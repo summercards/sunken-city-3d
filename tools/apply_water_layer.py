@@ -126,6 +126,12 @@ def numbered_building_family(asset_id):
         return None
     number = match.group('number')
     key = match.group('key')
+    if number == '005':
+        return {
+            None: ('amphibious', 'entity'),
+            'ABOVE': ('surface', 'part'),
+            'UNDERWATER': ('submerged', 'part'),
+        }.get(key)
     if number == '002':
         if key in NUMBERED_PLANT_KEYS:
             return 'none', 'none'

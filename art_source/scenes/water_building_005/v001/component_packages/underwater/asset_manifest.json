@@ -1,0 +1,74 @@
+{
+  "schema": "sea.scene.component_manifest",
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005-UNDERWATER",
+  "name": "小镇建筑05·水下底座",
+  "source": "art_source/scenes/water_building_005/v001/component_packages/underwater/water_building_005_underwater.blend",
+  "source_sha256": "3c9f5f4c9646250545cbb4151f235bb459fac6eccf28ba1159d8cff2dd0bb2d3",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-WATER-BUILDING-005-UNDERWATER",
+  "version": "v001",
+  "source_revision": "v004",
+  "category": "building",
+  "building_class": "underwater",
+  "water_layer": "submerged",
+  "water_layer_role": "part",
+  "runtime_status": "pending",
+  "license": "pending_user_reference_rights_review",
+  "provenance": {
+    "type": "original_blender_model_from_user_supplied_references",
+    "reference_rights": "pending"
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "up": "+Z",
+    "front": "-Y",
+    "interface_z_m": 0,
+    "assembly_origin_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "palette": {
+    "layout": "8x8 512px",
+    "uv_map": "PaletteUV",
+    "embedded": true,
+    "project_shared_palette_conversion": "pending"
+  },
+  "metrics": {
+    "underwater": {
+      "meshes": 2,
+      "polygons": 1337,
+      "triangles": 4122,
+      "world_bounds_m": [
+        [
+          -9.28,
+          -8.035,
+          -47.24
+        ],
+        [
+          8.96,
+          5.19,
+          0.0
+        ]
+      ]
+    }
+  },
+  "source_verification": {
+    "date": "2026-11-28",
+    "reopened": true,
+    "all_palette_uv_faces_verified": true,
+    "runtime_verification": "pending"
+  },
+  "description": "五层各 9.30 米，连续混凝土墙柱楼板，真实门窗洞口及大块斜断面。仅观赏。",
+  "parent_asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "internal_blender_asset_id": "SEA-ST-WATERLANE-TOWNHOUSE-001-B",
+  "source_original_bytes_preserved": true,
+  "storey_heights_m": [
+    9.3,
+    9.3,
+    9.3,
+    9.3,
+    9.3
+  ],
+  "visual_only": true
+}

@@ -15739,13 +15739,14 @@
     },
     {
       "path": "tools/apply_water_layer.py",
-      "sha256": "20c55bc053e63087dc00340e4774d5093bd05d4449eb1f1dc76276f0794f3edf",
-      "bytes": 15770,
+      "sha256": "f1539a9f82665c9d7fc2b0b7786f803683a485b325e688f0f8619bd2c90d2ea4",
+      "bytes": 15965,
       "asset_id": null,
       "owner": "SEA-ASSET",
       "status": "runtime_verified_rooftop_ranch_v014",
-      "audit_note": "保留既有分类记录。2026-11-23 新增 SEA-SCENE-ORF7- 水上总成及部件分类，独立花草不承担水层空间职责。",
-      "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md"
+      "audit_note": "保留既有分类记录。2026-11-23 新增 SEA-SCENE-ORF7- 水上总成及部件分类，独立花草不承担水层空间职责。 2026-11-28 补小镇建筑05总成、水上和水下分件的分类，复核派生视图。",
+      "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md",
+      "source_verification": "docs/development/2026-11-28_town_building_05.md"
     },
     {
       "path": "godot/scenes/components/minimal_main/deck.tscn",

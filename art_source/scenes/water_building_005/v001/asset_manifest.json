@@ -1,0 +1,94 @@
+{
+  "schema": "sea.scene.assembly_manifest",
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "name": "小镇建筑05",
+  "source": "art_source/scenes/water_building_005/v001/water_building_005_v001.blend",
+  "source_sha256": "71c63456e5e5a0c7282a9ae5c94fd0db7e1bcb23e9a4611acd05c476b750c935",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-WATER-BUILDING-005",
+  "version": "v001",
+  "source_revision": "v001",
+  "category": "scene_assembly",
+  "building_class": "above_water",
+  "water_layer": "amphibious",
+  "water_layer_role": "entity",
+  "runtime_status": "pending",
+  "license": "pending_user_reference_rights_review",
+  "provenance": {
+    "type": "original_blender_model_from_user_supplied_references",
+    "reference_rights": "pending"
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "up": "+Z",
+    "front": "-Y",
+    "interface_z_m": 0,
+    "assembly_origin_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "palette": {
+    "layout": "8x8 512px",
+    "uv_map": "PaletteUV",
+    "embedded": true,
+    "project_shared_palette_conversion": "pending"
+  },
+  "metrics": {
+    "above_water": {
+      "meshes": 82,
+      "polygons": 310358,
+      "triangles": 610452,
+      "world_bounds_m": [
+        [
+          -9.5862,
+          -6.699,
+          0.0
+        ],
+        [
+          8.6864,
+          6.149,
+          15.7585
+        ]
+      ]
+    },
+    "underwater": {
+      "meshes": 2,
+      "polygons": 1337,
+      "triangles": 4122,
+      "world_bounds_m": [
+        [
+          -9.28,
+          -8.035,
+          -47.24
+        ],
+        [
+          8.96,
+          5.19,
+          0.0
+        ]
+      ]
+    }
+  },
+  "source_verification": {
+    "date": "2026-11-28",
+    "reopened": true,
+    "all_palette_uv_faces_verified": true,
+    "runtime_verification": "pending"
+  },
+  "description": "水上商住楼与五层水下基座的 Blender 制作总成。按共用 Z=0 接合，216 帧落装。",
+  "component_asset_ids": [
+    "SEA-SCENE-WATER-BUILDING-005-ABOVE",
+    "SEA-SCENE-WATER-BUILDING-005-UNDERWATER"
+  ],
+  "animation": {
+    "frame_range": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "above_water_animated_groups": 36,
+    "underwater_animated_groups": 1,
+    "underwater_settled_frame": 38
+  }
+}
