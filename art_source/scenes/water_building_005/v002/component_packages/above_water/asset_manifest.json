@@ -1,0 +1,73 @@
+{
+  "schema": "sea.scene.component_manifest",
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005-ABOVE",
+  "name": "小镇建筑05·水上建筑",
+  "source": "art_source/scenes/water_building_005/v002/component_packages/above_water/water_building_005_above_water.blend",
+  "source_sha256": "dd6c27c7873b243f4259f2892e4d4d430dbe67b8630f5421f57e36d319f1d521",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-WATER-BUILDING-005-ABOVE",
+  "version": "v002",
+  "source_revision": "v002",
+  "category": "building",
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "runtime_status": "pending",
+  "license": "pending_user_reference_rights_review",
+  "provenance": {
+    "type": "original_blender_model_from_user_supplied_references",
+    "reference_rights": "pending"
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "up": "+Z",
+    "front": "-Y",
+    "interface_z_m": 0,
+    "assembly_origin_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "palette": {
+    "layout": "8x8 512px",
+    "uv_map": "PaletteUV",
+    "embedded": true,
+    "project_shared_palette_conversion": "pending"
+  },
+  "metrics": {
+    "above_water": {
+      "meshes": 82,
+      "polygons": 100188,
+      "triangles": 195376,
+      "world_bounds_m": [
+        [
+          -9.658,
+          -6.728,
+          0.0
+        ],
+        [
+          8.758,
+          6.218,
+          15.7585
+        ]
+      ],
+      "square_deck_tiles": 197,
+      "nominal_tile_joint_m": 0.01,
+      "quay_and_roof_design_shell_width_m": [
+        10.24,
+        10.24
+      ],
+      "main_shell_center_shift_m": 0.0
+    }
+  },
+  "source_verification": {
+    "date": "2026-11-30",
+    "reopened": true,
+    "all_palette_uv_faces_verified": true,
+    "runtime_verification": "pending"
+  },
+  "description": "v002 重新制作水上几何。主体等宽，铺面直边，平台外圈与踏板可见边向外单段。",
+  "parent_asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "internal_blender_asset_id": "SEA-ST-WATERLANE-TOWNHOUSE-001-A",
+  "component_plan": "art_source/scenes/water_building_005/v002/component_plan.json"
+}

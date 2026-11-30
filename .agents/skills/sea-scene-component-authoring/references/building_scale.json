@@ -103,19 +103,7 @@
       "bridge_board_width": 75.0,
       "terrace_board_width": 78.0
     },
-    "bevels_final_centimetres": {
-      "main_column": 9.5,
-      "platform_board": 9.4,
-      "dock_board": 9.4,
-      "roof_cap": 16.4,
-      "parapet": 12.1,
-      "canopy_post": 5.5,
-      "porch_return": 7.8,
-      "terrace_board": 4.5,
-      "concrete_strip": 4.4,
-      "thin_rod_reference": 0.8
-    },
-    "bevel_segments_default": 3,
+    "bevel_segments_default": 1,
     "caveats": [
       "door outer bounds are not a clear passage",
       "building kit remains its existing separate specification",
@@ -134,6 +122,19 @@
       "shared": "all defaults except the two waterline offsets",
       "surface_above_water": "above_water near-water platform only",
       "slab_bottom_above_water": "above_water near-water platform only"
-    }
+    },
+    "historical_bevels_final_centimetres": {
+      "main_column": 9.5,
+      "platform_board": 9.4,
+      "dock_board": 9.4,
+      "roof_cap": 16.4,
+      "parapet": 12.1,
+      "canopy_post": 5.5,
+      "porch_return": 7.8,
+      "terrace_board": 4.5,
+      "concrete_strip": 4.4,
+      "thin_rod_reference": 0.8
+    },
+    "bevel_direction": "outward"
   }
 }

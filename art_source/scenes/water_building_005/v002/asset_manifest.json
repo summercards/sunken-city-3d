@@ -1,0 +1,110 @@
+{
+  "schema": "sea.scene.assembly_manifest",
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "name": "小镇建筑05",
+  "source": "art_source/scenes/water_building_005/v002/water_building_005_v002.blend",
+  "source_sha256": "56b97361aeb1b7079db68f13c9a6144ab170e37bafd25fae61a5cd182307596e",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-WATER-BUILDING-005",
+  "version": "v002",
+  "source_revision": "v002",
+  "category": "scene_assembly",
+  "building_class": "above_water",
+  "water_layer": "amphibious",
+  "water_layer_role": "entity",
+  "runtime_status": "pending",
+  "license": "pending_user_reference_rights_review",
+  "provenance": {
+    "type": "original_blender_model_from_user_supplied_references",
+    "reference_rights": "pending"
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "up": "+Z",
+    "front": "-Y",
+    "interface_z_m": 0,
+    "assembly_origin_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "palette": {
+    "layout": "8x8 512px",
+    "uv_map": "PaletteUV",
+    "embedded": true,
+    "project_shared_palette_conversion": "pending"
+  },
+  "metrics": {
+    "above_water": {
+      "meshes": 82,
+      "polygons": 100188,
+      "triangles": 195376,
+      "world_bounds_m": [
+        [
+          -9.658,
+          -6.728,
+          0.0
+        ],
+        [
+          8.758,
+          6.218,
+          15.7585
+        ]
+      ],
+      "square_deck_tiles": 197,
+      "nominal_tile_joint_m": 0.01,
+      "quay_and_roof_design_shell_width_m": [
+        10.24,
+        10.24
+      ],
+      "main_shell_center_shift_m": 0.0
+    },
+    "underwater": {
+      "meshes": 2,
+      "polygons": 1337,
+      "triangles": 4122,
+      "world_bounds_m": [
+        [
+          -9.28,
+          -8.035,
+          -47.24
+        ],
+        [
+          8.96,
+          5.19,
+          0.0
+        ]
+      ],
+      "connected_concrete_meshes": 1,
+      "verified_floor_levels_m": [
+        -46.5,
+        -37.2,
+        -27.9,
+        -18.6,
+        -9.3
+      ]
+    }
+  },
+  "source_verification": {
+    "date": "2026-11-30",
+    "reopened": true,
+    "all_palette_uv_faces_verified": true,
+    "runtime_verification": "pending"
+  },
+  "description": "v002 工整主体与单段卡通外凸边。水上建筑、水下五层底座共用 Z=0 及原有 216 帧落装。",
+  "component_asset_ids": [
+    "SEA-SCENE-WATER-BUILDING-005-ABOVE",
+    "SEA-SCENE-WATER-BUILDING-005-UNDERWATER"
+  ],
+  "animation": {
+    "frame_range": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "above_water_animated_groups": 36,
+    "underwater_animated_groups": 1,
+    "underwater_settled_frame": 38
+  },
+  "component_plan": "art_source/scenes/water_building_005/v002/component_plan.json"
+}

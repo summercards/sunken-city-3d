@@ -107244,18 +107244,27 @@
       "water_layer": "amphibious",
       "water_layer_role": "entity",
       "stage": "source_verified_runtime_pending",
-      "source": "art_source/scenes/water_building_005/v001/water_building_005_v001.blend",
-      "source_sha256": "71c63456e5e5a0c7282a9ae5c94fd0db7e1bcb23e9a4611acd05c476b750c935",
-      "manifest": "art_source/scenes/water_building_005/v001/asset_manifest.json",
-      "version": "v001",
-      "source_revision": "v001",
+      "source": "art_source/scenes/water_building_005/v002/water_building_005_v002.blend",
+      "source_sha256": "56b97361aeb1b7079db68f13c9a6144ab170e37bafd25fae61a5cd182307596e",
+      "manifest": "art_source/scenes/water_building_005/v002/asset_manifest.json",
+      "version": "v002",
+      "source_revision": "v002",
       "license": "pending_user_reference_rights_review",
       "runtime_path": null,
       "prefab": null,
-      "note": "水上商住楼与五层水下基座的 Blender 制作总成。按共用 Z=0 接合，216 帧落装。",
+      "note": "v002 工整主体与单段卡通外凸边。水上建筑、水下五层底座共用 Z=0 及原有 216 帧落装。",
       "component_asset_ids": [
         "SEA-SCENE-WATER-BUILDING-005-ABOVE",
         "SEA-SCENE-WATER-BUILDING-005-UNDERWATER"
+      ],
+      "previous_sources": [
+        {
+          "source": "art_source/scenes/water_building_005/v001/water_building_005_v001.blend",
+          "source_sha256": "71c63456e5e5a0c7282a9ae5c94fd0db7e1bcb23e9a4611acd05c476b750c935",
+          "manifest": "art_source/scenes/water_building_005/v001/asset_manifest.json",
+          "version": "v001",
+          "source_revision": "v001"
+        }
       ]
     },
     {
@@ -107272,16 +107281,25 @@
       "water_layer": "surface",
       "water_layer_role": "part",
       "stage": "source_verified_runtime_pending",
-      "source": "art_source/scenes/water_building_005/v001/component_packages/above_water/water_building_005_above_water.blend",
-      "source_sha256": "1b8cb9054975d1ec41f04f120d0e049df723f9ca924c712dbfe5e34eb26f2628",
-      "manifest": "art_source/scenes/water_building_005/v001/component_packages/above_water/asset_manifest.json",
-      "version": "v001",
+      "source": "art_source/scenes/water_building_005/v002/component_packages/above_water/water_building_005_above_water.blend",
+      "source_sha256": "dd6c27c7873b243f4259f2892e4d4d430dbe67b8630f5421f57e36d319f1d521",
+      "manifest": "art_source/scenes/water_building_005/v002/component_packages/above_water/asset_manifest.json",
+      "version": "v002",
       "source_revision": "v002",
       "license": "pending_user_reference_rights_review",
       "runtime_path": null,
       "prefab": null,
-      "note": "首层商铺、二层住宅及浴厕、屋顶设施、外梯和临水平台。原始独立源。",
-      "parent_asset_id": "SEA-SCENE-WATER-BUILDING-005"
+      "note": "v002 重新制作水上几何。主体等宽，铺面直边，平台外圈与踏板可见边向外单段。",
+      "parent_asset_id": "SEA-SCENE-WATER-BUILDING-005",
+      "previous_sources": [
+        {
+          "source": "art_source/scenes/water_building_005/v001/component_packages/above_water/water_building_005_above_water.blend",
+          "source_sha256": "1b8cb9054975d1ec41f04f120d0e049df723f9ca924c712dbfe5e34eb26f2628",
+          "manifest": "art_source/scenes/water_building_005/v001/component_packages/above_water/asset_manifest.json",
+          "version": "v001",
+          "source_revision": "v002"
+        }
+      ]
     },
     {
       "asset_id": "SEA-SCENE-WATER-BUILDING-005-UNDERWATER",
@@ -107297,17 +107315,26 @@
       "water_layer": "submerged",
       "water_layer_role": "part",
       "stage": "source_verified_runtime_pending",
-      "source": "art_source/scenes/water_building_005/v001/component_packages/underwater/water_building_005_underwater.blend",
-      "source_sha256": "3c9f5f4c9646250545cbb4151f235bb459fac6eccf28ba1159d8cff2dd0bb2d3",
-      "manifest": "art_source/scenes/water_building_005/v001/component_packages/underwater/asset_manifest.json",
-      "version": "v001",
+      "source": "art_source/scenes/water_building_005/v002/component_packages/underwater/water_building_005_underwater.blend",
+      "source_sha256": "06b34ef19d32d2146c434bff151eff5f88d759309a4d94d5cc5443b02c389780",
+      "manifest": "art_source/scenes/water_building_005/v002/component_packages/underwater/asset_manifest.json",
+      "version": "v002",
       "source_revision": "v004",
       "license": "pending_user_reference_rights_review",
       "runtime_path": null,
       "prefab": null,
-      "note": "五层各 9.30 米，连续混凝土墙柱楼板，真实门窗洞口及大块斜断面。仅观赏。",
+      "note": "沿用 v004 的工整连续混凝土。五层各 9.30 米，保留真实门窗洞口、原边界和大块斜断面。仅观赏。",
       "parent_asset_id": "SEA-SCENE-WATER-BUILDING-005",
-      "collision": null
+      "collision": null,
+      "previous_sources": [
+        {
+          "source": "art_source/scenes/water_building_005/v001/component_packages/underwater/water_building_005_underwater.blend",
+          "source_sha256": "3c9f5f4c9646250545cbb4151f235bb459fac6eccf28ba1159d8cff2dd0bb2d3",
+          "manifest": "art_source/scenes/water_building_005/v001/component_packages/underwater/asset_manifest.json",
+          "version": "v001",
+          "source_revision": "v004"
+        }
+      ]
     }
   ]
 }

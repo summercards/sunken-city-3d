@@ -1,0 +1,52 @@
+{
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "name": "小镇建筑05",
+  "version": "v002",
+  "alignment": {
+    "assembly_origin_m": [
+      0,
+      0,
+      0
+    ],
+    "waterline_z_m": 0,
+    "up": "+Z",
+    "front": "-Y"
+  },
+  "stylized_form": {
+    "rule_version": 2,
+    "bodies": [
+      {
+        "id": "above_water_main",
+        "lower_width_m": 10.24,
+        "upper_width_m": 10.24,
+        "upper_offset_m": 0.0
+      }
+    ],
+    "bevel_profiles": [
+      {
+        "id": "platform_outer_rim",
+        "mode": "outward",
+        "segments": 1
+      },
+      {
+        "id": "stair_tread_outer_edges",
+        "mode": "outward",
+        "segments": 1
+      },
+      {
+        "id": "deck_tile_joints",
+        "mode": "square",
+        "segments": 0
+      },
+      {
+        "id": "underwater_window_reveals",
+        "mode": "square",
+        "segments": 0
+      }
+    ]
+  },
+  "component_asset_ids": [
+    "SEA-SCENE-WATER-BUILDING-005-ABOVE",
+    "SEA-SCENE-WATER-BUILDING-005-UNDERWATER"
+  ]
+}

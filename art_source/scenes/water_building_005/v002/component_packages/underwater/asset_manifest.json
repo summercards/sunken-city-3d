@@ -1,0 +1,83 @@
+{
+  "schema": "sea.scene.component_manifest",
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005-UNDERWATER",
+  "name": "小镇建筑05·水下底座",
+  "source": "art_source/scenes/water_building_005/v002/component_packages/underwater/water_building_005_underwater.blend",
+  "source_sha256": "06b34ef19d32d2146c434bff151eff5f88d759309a4d94d5cc5443b02c389780",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-WATER-BUILDING-005-UNDERWATER",
+  "version": "v002",
+  "source_revision": "v004",
+  "category": "building",
+  "building_class": "underwater",
+  "water_layer": "submerged",
+  "water_layer_role": "part",
+  "runtime_status": "pending",
+  "license": "pending_user_reference_rights_review",
+  "provenance": {
+    "type": "original_blender_model_from_user_supplied_references",
+    "reference_rights": "pending"
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "up": "+Z",
+    "front": "-Y",
+    "interface_z_m": 0,
+    "assembly_origin_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "palette": {
+    "layout": "8x8 512px",
+    "uv_map": "PaletteUV",
+    "embedded": true,
+    "project_shared_palette_conversion": "pending"
+  },
+  "metrics": {
+    "underwater": {
+      "meshes": 2,
+      "polygons": 1337,
+      "triangles": 4122,
+      "world_bounds_m": [
+        [
+          -9.28,
+          -8.035,
+          -47.24
+        ],
+        [
+          8.96,
+          5.19,
+          0.0
+        ]
+      ],
+      "connected_concrete_meshes": 1,
+      "verified_floor_levels_m": [
+        -46.5,
+        -37.2,
+        -27.9,
+        -18.6,
+        -9.3
+      ]
+    }
+  },
+  "source_verification": {
+    "date": "2026-11-30",
+    "reopened": true,
+    "all_palette_uv_faces_verified": true,
+    "runtime_verification": "pending"
+  },
+  "description": "沿用 v004 的工整连续混凝土。五层各 9.30 米，保留真实门窗洞口、原边界和大块斜断面。仅观赏。",
+  "parent_asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "internal_blender_asset_id": "SEA-ST-WATERLANE-TOWNHOUSE-001-B",
+  "storey_heights_m": [
+    9.3,
+    9.3,
+    9.3,
+    9.3,
+    9.3
+  ],
+  "visual_only": true,
+  "component_plan": "art_source/scenes/water_building_005/v002/component_plan.json",
+  "geometry_basis": "art_source/scenes/water_building_005/v001/component_packages/underwater/water_building_005_underwater.blend"
+}

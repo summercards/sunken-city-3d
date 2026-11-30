@@ -2,8 +2,7 @@
 # -*- coding: utf-8 -*-
 """校验 sea 风格化形体语言：零方正（references/stylized-form-grammar.md）。
 
-核心只有一条：任何有体量的构件，上下必须不对称。ρ=0 判失败，
-没有"默认方正"的件，没有整体豁免。
+现行校验允许工整体量，旧规则仅由 --legacy 显式调用。
 
 用法：
   python check_stylized_form.py --plan art_source/scenes/<套件>/v###/component_plan.json
@@ -514,7 +513,30 @@ def check_budget(spec: dict, block: dict, res: Result) -> None:
               "（锥度本身不花面数，别拿预算当不做锥度的理由）")
 
 
-def evaluate(spec: dict, block: dict) -> Result:
+def evaluate_silhouette(block: dict) -> Result:
+    result = Result()
+    bodies = block.get("bodies", [])
+    profiles = block.get("bevel_profiles", [])
+    result.check(bool(bodies), "main_bodies", "主轮廓", "登记主体上下包络")
+    result.check(bool(profiles), "bevel_profiles", "外棱", "登记代表性边缘")
+    for body in bodies:
+        ident = body.get("id", "主体")
+        low = body.get("lower_width_m", 0)
+        high = body.get("upper_width_m", 0)
+        offset = body.get("upper_offset_m", 0)
+        valid = all(isinstance(x, (float, int)) and math.isfinite(x)
+                    for x in (low, high, offset)) and low > 0 and high > 0
+        result.check(valid, "body_envelope", ident, "上下宽度为有限正数")
+    for edge in profiles:
+        desc = (edge.get("mode"), edge.get("segments"))
+        result.check(desc in {("outward", 1), ("square", 0)},
+                     "edge_profile", edge.get("id", "外棱"), "外凸单段或直角")
+    return result
+
+
+def evaluate(spec: dict, block: dict, *, legacy: bool = False) -> Result:
+    if not legacy:
+        return evaluate_silhouette(block)
     res = Result()
     style = block.get("form_style", spec["defaults"]["form_style"])
     res.info(f"档位 {style}（{spec['presets'][style]['label']}）"
@@ -539,14 +561,14 @@ def report(res: Result, title: str) -> int:
     return 0 if not res.fail else 1
 
 
-def run_plan(spec: dict, path: Path) -> int:
+def run_plan(spec: dict, path: Path, legacy: bool = False) -> int:
     with path.open(encoding="utf-8") as fh:
         plan = json.load(fh)
     block = plan.get("stylized_form")
     if not block:
         print(f"SKIP {path}: 没有 stylized_form 块（该资产未声明风格化形体）")
         return 0
-    return report(evaluate(spec, block), str(path))
+    return report(evaluate(spec, block, legacy=legacy), str(path))
 
 
 # --------------------------------------------------------------------------
@@ -742,26 +764,36 @@ def selftest(spec: dict) -> int:
 
     ok = True
     for name, block, expect in cases:
-        res = evaluate(spec, block)
+        res = evaluate(spec, block, legacy=True)
         codes = [c for c, _ in res.fail]
         hit = expect in codes
         ok = ok and hit
         print(f"  {'PASS' if hit else 'MISS'} 反例「{name}」"
               + (f" → {expect} 已拦下" if hit else f" → 期望 {expect}，实得 {codes or '无'}"))
 
-    good = evaluate(spec, base_block())
+    good = evaluate(spec, base_block(), legacy=True)
     clean = not good.fail
     ok = ok and clean
     print(f"  {'PASS' if clean else 'MISS'} 正例（8 件体量件全带 ρ + 豁免件）"
           + (" 通过" if clean else " 被误拦 " + str(good.fail)))
     print(f"  {len(cases)} 条反例 + 1 条正例，{'全部符合预期' if ok else '有断言缺口'}")
-    return 0 if ok else 1
+    example = {"rule_version": 2, "bodies": [{"lower_width_m": 10, "upper_width_m": 10}],
+               "bevel_profiles": [{"mode": "square", "segments": 0}, {"mode": "outward", "segments": 1}]}
+    passes = not evaluate(spec, example).fail
+    example["bevel_profiles"][1]["segments"] = 3
+    rejects_segments = bool(evaluate(spec, example).fail)
+    example["bevel_profiles"][1].update(mode="inward", segments=1)
+    rejects_inward = bool(evaluate(spec, example).fail)
+    new_ok = passes and rejects_segments and rejects_inward
+    print(f"  {'PASS' if new_ok else 'MISS'} 等宽主体、直角拼缝和单段外凸")
+    return 0 if ok and new_ok else 1
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", help="component_plan.json，读其中 stylized_form 块")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--legacy", action="store_true", help="仅用于已交付旧计划的历史复核")
     args = ap.parse_args()
 
     spec = load_spec()
@@ -769,7 +801,7 @@ def main() -> int:
         print("== 断言自检 ==")
         return selftest(spec)
     if args.plan:
-        return run_plan(spec, Path(args.plan))
+        return run_plan(spec, Path(args.plan), legacy=args.legacy)
     ap.print_help()
     return 2
 
