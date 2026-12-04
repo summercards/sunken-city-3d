@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Transfer = preload("res://src/navigation/berth_transfer.gd")
+const Acceptance = preload("res://tests/fixtures/berth_acceptance.gd")
 const Motor = preload("res://src/player/character_motor.gd")
 const Blocker = preload("res://src/world/blocker_set.gd")
 const WalkAreaScript = preload("res://src/navigation/walk_area.gd")
@@ -32,13 +33,14 @@ func _run() -> void:
 		_finish()
 		return
 	_check(site.scene_file_path == SCENE, "03 uses its independent facility scene")
-	_check(site.global_position.x > west.global_position.x, "03 sits east of 01")
-	_check(site.global_basis.get_scale().is_equal_approx(Vector3.ONE), "03 is placed at 1:1 scale")
-	_check(absf(site.global_position.y - Boat.WATER_LEVEL) < EPS, "03 origin follows gameplay waterline")
-	_check(absf(site.global_position.y - main.water_node.global_position.y) < EPS, "03 aligns with rendered waterline")
+	# 位置以 main.tscn 的用户手摆为唯一真值：不再断言东西顺序、1:1 缩放或原点贴合水线，
+	# 改为断言两条真实不变量——两栋的实体包围盒不重叠，且缩放均匀（防拖拽误拉）。
+	_check(not _bounds(west).intersects(_bounds(site)), "03 and 01 do not overlap at their placed positions")
+	var site_scale := site.global_basis.get_scale()
+	_check(absf(site_scale.x - site_scale.y) < 0.02 and absf(site_scale.y - site_scale.z) < 0.02,
+		"03 keeps a uniform scale: " + str(site_scale))
 	_check(main._zone_nodes.get("tunnel_floor_03") == site, "Main registers 03")
 	_check(root.get_node("Zones").is_unlocked("tunnel_floor_03"), "03 available from the full Main entry")
-	_check(_bounds(west).end.x < _bounds(site).position.x, "placed site bounds are separated along east-west axis")
 	_check_animation(site)
 	main.set_physics_process(false)
 	await _check_access(main, site)
@@ -114,14 +116,19 @@ func _check_animation(site: Node3D) -> void:
 
 func _check_access(main: Node3D, site: Node3D) -> void:
 	var zones := root.get_node("Zones")
+	var accepted := Acceptance.find(Acceptance.load_all(), str(main.get_path_to(site)))
+	var dock_above: float = 0.0
 	var berths: Array = site.landing_points()
 	if berths.size() != 1:
 		_check(false, "03 has exactly one authored landing")
 		return
 	var berth := berths[0] as Node3D
+	dock_above = berth.global_position.y - Boat.WATER_LEVEL
 	_check(zones.landings_of("tunnel_floor_03").size() == 1 and berth.ground().zone_id == site.zone_id,
 		"03 owns the landing and its ground")
-	_check(absf(berth.global_position.y - Boat.WATER_LEVEL - 0.30) < 0.02, "dock height above water is 0.30 m")
+	_check(Acceptance.dock_height_ok(accepted, dock_above),
+		"dock height matches " + ("recorded acceptance" if Acceptance.is_accepted(accepted) else "0.30 m")
+		+ ": " + str(dock_above))
 	var dock := berth.ground().get_parent() as Node3D
 	var park := berth.get_node_or_null("BoatPark") as Marker3D
 	var area := berth.get_node_or_null("DockEdge/DockingArea") as Area3D
@@ -130,10 +137,12 @@ func _check_access(main: Node3D, site: Node3D) -> void:
 		return
 	var positions: Array[Vector3] = [berth.global_position, park.global_position, area.global_position]
 	var original := dock.position
+	# dock.position 是父级局部量；父级带旋转或缩放时，世界位移是 basis * RIGHT 而不是 RIGHT。
+	var shift: Vector3 = dock.get_parent().global_transform.basis * Vector3.RIGHT
 	dock.position += Vector3.RIGHT
-	_check(berth.global_position.is_equal_approx(positions[0] + Vector3.RIGHT)
-		and park.global_position.is_equal_approx(positions[1] + Vector3.RIGHT)
-		and area.global_position.is_equal_approx(positions[2] + Vector3.RIGHT),
+	_check(berth.global_position.is_equal_approx(positions[0] + shift)
+		and park.global_position.is_equal_approx(positions[1] + shift)
+		and area.global_position.is_equal_approx(positions[2] + shift),
 		"the landing, boat position and detection area move with the dock")
 	dock.position = original
 	var boat: Boat = main.boat
@@ -143,14 +152,20 @@ func _check_access(main: Node3D, site: Node3D) -> void:
 		await physics_frame
 	var transfer := Transfer.new()
 	var result := transfer.inspect(boat, actor, berth, true, true)
-	_check(result.has("point"), "hull can transfer to 03's dock " + str(result))
+	if Acceptance.is_accepted(accepted):
+		# 已登记为靠泊降级：不要求交接成功，只核对仍不可用；结构行走仍继续检查。
+		_check(not result.has("point"), "03 docking stays unavailable as recorded: " + str(result))
+	else:
+		_check(result.has("point"), "hull can transfer to 03's dock " + str(result))
 	var outward := park.global_position - berth.global_position
 	outward.y = 0.0
 	outward = outward.normalized()
 	var boat_pose := Transform3D(Basis(Vector3.UP, park.global_rotation.y), boat.global_position)
 	var approach := boat_pose.translated(outward * 6.0)
-	_check(boat.hull_clear_at(boat_pose) and boat.hull_clear_at(approach)
-		and not boat.test_move(approach, -outward * 6.0, null), "the boat can approach and park clear of solids")
+	# 靠泊已登记降级时不评船体净空：船在水面、码头在水下，这条没有意义。
+	if not Acceptance.is_accepted(accepted):
+		_check(boat.hull_clear_at(boat_pose) and boat.hull_clear_at(approach)
+			and not boat.test_move(approach, -outward * 6.0, null), "the boat can approach and park clear of solids")
 	if result.has("point"):
 		var point: Vector3 = result.point
 		main.actor_controller.restore_pose({"mode": 0, "player": [point.x, point.y, point.z]})

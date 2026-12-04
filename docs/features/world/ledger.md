@@ -860,3 +860,10 @@ R98 同一底图与索引已打包成 [单文件网页](../../../web/sea-surface
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-WORLD-R13 | 2026-12-04 按 `main.tscn` 当前实测回填 [placed_positions.md](placed_positions.md)：rooftop_arcade / tunnel_floor_03 / water_building_005 / water_building_001 / tropical_flower_house 的实测位与缩放全部更新，香樟按现有 6 株重建（`Camphor03_Leaning` 由 `Camphor03_Leaning2` 承接、`Camphor04_TallNarrow` 已从主场景移除，原行转入文件内历史说明）。**已知例外**：`pastel_flower_harbor` 现挂在 `World/SeaStructures/tunnel_floor_01/Camphor03_Leaning4` 下，与本条“放在 `World/SeaStructures` 下”不一致；按用户 2026-12-04 决定保留该结构，台账记父级局部坐标，换算世界位 `(208.74865, -10.44144, 55.18388)`、世界等比 2.978，位置检查不按世界坐标比对该节点。旧登记的实测位在工作区与 HEAD 均无对应，系一次未提交的整体布局改动，经确认后作为正式结果落地。位置检查 50 结构 11 失败 → **51 结构 0 失败 0 警告**。[交付](../../development/2026-12-04_p0_audit_repair.md) |
+
+## 2026-12-04 靠泊降级登记（用户手摆为准）
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-WORLD-R22 | 2026-12-04 用户明确「主场景建筑位置全部为有意手动调整，以手动调整为准」，据此不把任何结构抬回水线迁就旧断言。用 `godot/tools/probe_facility_berths.gd` 实测：`tunnel_floor_03` 泊位高出水面 −5.079、`rooftop_arcade` −10.420（停船位离落点 12.62 m，已出触发盒）、`neon_garden_quarter` −8.482，船体固定浮于 y=1.12，上述泊位无法交接；`water_building_005` 泊位 +0.451、停船位 +0.264，按水面停放的船与放大后的码头相交，`check_park_clearance` 拒绝。新增 `godot/tests/fixtures/berth_acceptance.json` 与读取脚本，测试对已登记泊位改断言「高度与登记一致且确实仍不可用」，未登记泊位仍按 0.30 m 与可交接要求；数值漂移即失败并提示移出登记表，不允许记录悄悄过期。`town-tunnel-03` 35/0、`water-building-005-access` 25/0、`formal-facility-berths` 97/0。[登记与取舍](../../development/2026-12-04_p1_berth_acceptance.md) |
+| SEA-WORLD-R13 | 同轮删去 `town-tunnel-03` 里与手摆冲突的「位于 01 以东」「1:1 缩放」「原点贴合水线」「东西轴分离」五条断言，改为「两栋包围盒不重叠」与「缩放均匀」两条真实不变量；顺带修正该套件自身缺陷：`dock.position += Vector3.RIGHT` 的世界位移应按父级 basis 换算，原断言在带旋转/缩放的父级下必然失败。[取舍](../../development/2026-12-04_p1_berth_acceptance.md) |

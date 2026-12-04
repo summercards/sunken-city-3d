@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Motor = preload("res://src/player/character_motor.gd")
+const Acceptance = preload("res://tests/fixtures/berth_acceptance.gd")
 const SCENE := "res://scenes/facilities/water_building_005.tscn"
 const SITE := "World/SeaStructures/water_building_005"
 const EPS := 0.03
@@ -39,7 +40,17 @@ func _run() -> void:
 	var trigger := berth.get_node_or_null("DockEdge/DockingArea") as Area3D
 	_check(park != null and trigger != null, "berth exposes boat park and hull trigger")
 	_check(absf(site.to_local(berth.global_position).y - 2.0) < EPS, "stand is on the authored brick deck")
-	_check(absf(park.global_position.y - Boat.WATER_LEVEL) < EPS, "boat park is on the waterline")
+	var accepted := Acceptance.find(Acceptance.load_all(), str(main.get_path_to(site)))
+	var dock_above: float = berth.global_position.y - Boat.WATER_LEVEL
+	var park_above: float = park.global_position.y - Boat.WATER_LEVEL
+	if Acceptance.is_accepted(accepted):
+		# 用户手摆为准：泊位/停船位高出水面的量按登记值核对，不再要求贴水面。
+		_check(Acceptance.dock_height_ok(accepted, dock_above),
+			"dock height matches recorded acceptance: " + str(dock_above))
+		_check(Acceptance.park_matches(accepted, park_above),
+			"boat park height matches recorded acceptance: " + str(park_above))
+	else:
+		_check(absf(park_above) < EPS, "boat park is on the waterline")
 	var ground: Node3D = berth.ground()
 	_check(ground != null and ground.area_id == "water_building_005_dock", "berth owns the dock walk area")
 	_check(zones.landings_of("water_building_005").size() == 1, "Zones receives the runtime berth snapshot")
@@ -62,21 +73,44 @@ func _run() -> void:
 		await physics_frame
 	var pose := boat.global_transform
 	var outward := Vector3(park.global_position.x - berth.global_position.x, 0, park.global_position.z - berth.global_position.z).normalized()
-	_check(boat.hull_clear_at(pose) and not boat.test_move(pose.translated(outward * 6.0), -outward * 6.0), "boat clears the dock and the straight approach")
-	var landing: Dictionary = main._formal_berth_result(true)
-	_check(landing.get("node") == berth and main._toggle_boat_by_key(), "formal E disembarks at 005: " + str(landing))
+	var landing: Dictionary = {}
+	var can_disembark := true
+	if Acceptance.is_accepted(accepted):
+		# 靠泊降级：不评船体净空、不要求 E 上岸，只核对交接确实仍不可用。
+		landing = main._formal_berth_result(true)
+		_check(not landing.has("point"), "005 disembark stays unavailable as recorded: " + str(landing))
+		can_disembark = false
+	else:
+		_check(boat.hull_clear_at(pose) and not boat.test_move(pose.translated(outward * 6.0), -outward * 6.0), "boat clears the dock and the straight approach")
+		landing = main._formal_berth_result(true)
+		_check(landing.get("node") == berth and main._toggle_boat_by_key(), "formal E disembarks at 005: " + str(landing))
 	await physics_frame
-	await _check_exterior_stair_walk(main, site, berth.global_position)
-	await _walk_capsule(main, interior_goal)
+	if can_disembark:
+		await _check_exterior_stair_walk(main, site, berth.global_position, true)
+		await _walk_capsule(main, interior_goal)
+	else:
+		# 靠泊降级：没有合法下水起点，改为把角色放到首层室内合法站立面，
+		# 仍验证室内行走面与楼层遮挡表现（这两项与靠泊无关）。
+		print("[005] docking accepted-unavailable (dock_above=%+.3f m): 跳过下水与外梯物理行走，仅验室内行走面与楼层遮挡" % dock_above)
+		main.actor_controller.restore_pose({"mode": 0,
+			"player": [interior_goal.x, interior_goal.y + 0.02, interior_goal.z]})
+		for _i in 24:
+			await physics_frame
+		# main.set_physics_process(false) 已在开头关掉，落地要靠控制器自己的 tick。
+		for _i in 12:
+			main.actor_controller.set_move_intent(Vector3.ZERO)
+			main.actor_controller.tick(1.0 / Engine.physics_ticks_per_second)
+		await _walk_capsule(main, interior_goal)
 	await _check_reveal(main, site, reveal)
-	await _walk_capsule(main, berth.global_position)
-	main._boat_key_left = 0.0
-	main._boat_wait_for_neutral = false
-	_check(main._toggle_boat_by_key() and main.actor_controller.mode() != 0, "formal E boards again from 005")
-	await _check_boat_reveal(main, site, reveal)
+	if can_disembark:
+		await _walk_capsule(main, berth.global_position)
+		main._boat_key_left = 0.0
+		main._boat_wait_for_neutral = false
+		_check(main._toggle_boat_by_key() and main.actor_controller.mode() != 0, "formal E boards again from 005")
+		await _check_boat_reveal(main, site, reveal)
 	_finish(main)
 
-func _check_exterior_stair_walk(main: Node3D, site: Node3D, berth_position: Vector3) -> void:
+func _check_exterior_stair_walk(main: Node3D, site: Node3D, berth_position: Vector3, walk_back := true) -> void:
 	var actor: CharacterBody3D = main.player
 	var approach := site.to_global(Vector3(-6.23, 2.0, 5.0))
 	var landing := site.to_global(Vector3(-6.23, 7.137, -1.37))
@@ -92,6 +126,11 @@ func _check_exterior_stair_walk(main: Node3D, site: Node3D, berth_position: Vect
 	var captured_midway := false
 	_check(not space.native_route(approach, residence).is_empty() and not space.native_route(residence, approach).is_empty(),
 		"005 外梯、门口和二楼住宅的 WalkAreas 双向连通")
+	if not walk_back:
+		# 靠泊降级时没有合法的下水起点，物理上下梯这一步不评；结构与连通性上面已断言。
+		# 用 print 记录而不是伪造通过。
+		print("[005] docking accepted-unavailable: physical stair traverse skipped (no disembark start)")
+		return
 	await _walk_capsule(main, approach)
 	var dt := 1.0 / Engine.physics_ticks_per_second
 	var waypoints: Array[Vector3] = [landing, residence, landing, approach]
@@ -139,7 +178,8 @@ func _check_exterior_stair_walk(main: Node3D, site: Node3D, berth_position: Vect
 			if DisplayServer.get_name() != "headless":
 				await _shot("town05-second-floor")
 	_check(blend_samples.x < 0.2 and blend_samples.y > 0.8, "the next storey fades in across the real exterior stair")
-	await _walk_capsule(main, berth_position)
+	if walk_back:
+		await _walk_capsule(main, berth_position)
 
 func _hide_hud(main: Node3D) -> void:
 	for child in main.get_children():

@@ -20,7 +20,8 @@ func _run() -> void:
 	var water := float(Boat.WATER_LEVEL)
 	print("[probe] WATER_LEVEL = %.4f" % water)
 	print("[probe] rendered water node Y = %.4f" % main.water_node.global_position.y)
-	var ids := ["tunnel_floor_01", "tunnel_floor_03", "water_building_005", "water_building_001"]
+	var ids := ["tunnel_floor_01", "tunnel_floor_03", "water_building_005", "water_building_001",
+		"rooftop_arcade", "neon_garden_quarter"]
 	for id: String in ids:
 		var site := main.get_node_or_null("World/SeaStructures/" + id) as Node3D
 		if site == null:
@@ -41,6 +42,20 @@ func _run() -> void:
 				print("           BoatPark world=(%.3f, %.3f, %.3f) above_water=%.4f"
 					% [park.global_position.x, park.global_position.y, park.global_position.z,
 					   park.global_position.y - water])
+				var flat := Vector2(berth.global_position.x - park.global_position.x,
+					berth.global_position.z - park.global_position.z).length()
+				var area := berth.get_node_or_null("DockEdge/DockingArea") as Area3D
+				var line := "           stand->park=%.3f m" % flat
+				if area != null:
+					var box := _area_size(area)
+					line += "  docking_box=(%.2f, %.2f, %.2f)  center_off=%.3f m"
+					line = line % [box.x, box.y, box.z,
+						Vector2(area.global_position.x - berth.global_position.x,
+							area.global_position.z - berth.global_position.z).length()]
+					line += "  park_in_box=%s" % _inside(area, park.global_position)
+				else:
+					line += "  NO DockingArea"
+				print(line)
 			var box := _bounds(site)
 			print("           bounds pos=(%.2f, %.2f, %.2f) end=(%.2f, %.2f, %.2f)"
 				% [box.position.x, box.position.y, box.position.z,
@@ -60,3 +75,24 @@ func _bounds(node: Node) -> AABB:
 		result = box if first else result.merge(box)
 		first = false
 	return result
+
+
+func _area_size(area: Area3D) -> Vector3:
+	for child in area.find_children("*", "CollisionShape3D", true, false):
+		var shape := (child as CollisionShape3D).shape
+		if shape is BoxShape3D:
+			var box := shape as BoxShape3D
+			return box.size * area.global_basis.get_scale()
+	return Vector3.ZERO
+
+
+func _inside(area: Area3D, point: Vector3) -> bool:
+	var local := area.to_local(point)
+	for child in area.find_children("*", "CollisionShape3D", true, false):
+		var shape := (child as CollisionShape3D).shape
+		if shape is BoxShape3D:
+			var half := (shape as BoxShape3D).size * 0.5
+			var at := (child as CollisionShape3D).position
+			return absf(local.x - at.x) <= half.x and absf(local.y - at.y) <= half.y \
+				and absf(local.z - at.z) <= half.z
+	return false

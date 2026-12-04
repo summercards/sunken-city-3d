@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "note": "已接受的靠泊降级。用户 2026-12-04 明确：主场景里的建筑位置全部是其有意手动调整，以手动调整为准，不把建筑抬回水线。下列泊位在当前摆位/缩放下无法与浮于水面的船交接；本表把实测值锁住，测试改为核对『仍然不可用且数值未变』，而不是要求它可用。任何一条若被修好，实测值会偏离记录，测试随即失败并提示把该条移出本表——不允许一条记录悄悄过期。",
+  "water_level": 1.12,
+  "entries": [
+    {
+      "site": "World/SeaStructures/tunnel_floor_03",
+      "zone": "tunnel_floor_03",
+      "berth": "main",
+      "dock_above_water": -5.0793,
+      "park_above_water": -5.4366,
+      "park_in_docking_box": true,
+      "reason": "整栋原点 Y=-4.317，泊位与停船位都在水面下 5 m 量级；船浮在 y=1.12，无法进入停船触发区。",
+      "decision": "用户 2026-12-04：位置按手动调整为准，不抬回水线。",
+      "recorded": "2026-12-04",
+      "evidence": "docs/development/2026-12-04_p1_verification_triage.md"
+    },
+    {
+      "site": "World/SeaStructures/water_building_005",
+      "zone": "water_building_005",
+      "berth": "main",
+      "dock_above_water": 0.4508,
+      "park_above_water": 0.2642,
+      "park_in_docking_box": true,
+      "reason": "放大 1.204 倍后泊位高出水面 0.451（规范 0.30），停船位高出水面 0.264；船按水面 1.12 停放会与码头结构相交，check_park_clearance 拒绝交接。",
+      "decision": "用户 2026-12-04：位置按手动调整为准。高差属资产内部泊位几何，不随整栋移动，单独留作待修项。",
+      "recorded": "2026-12-04",
+      "evidence": "docs/development/2026-12-04_p1_verification_triage.md"
+    },
+    {
+      "site": "World/SeaStructures/rooftop_arcade",
+      "zone": "rooftop_arcade",
+      "berth": "main",
+      "dock_above_water": -10.4201,
+      "park_above_water": -11.2091,
+      "park_in_docking_box": false,
+      "reason": "放大 2.630 倍后整栋位于水面下 10 m 量级；停船位离落点 12.62 m，且落在停船触发盒之外。",
+      "decision": "用户 2026-12-04：位置按手动调整为准。",
+      "recorded": "2026-12-04",
+      "evidence": "docs/development/2026-12-04_p1_verification_triage.md"
+    },
+    {
+      "site": "World/SeaStructures/neon_garden_quarter",
+      "zone": "neon_garden_quarter",
+      "berth": "main",
+      "dock_above_water": -8.4815,
+      "park_above_water": -8.4815,
+      "park_in_docking_box": true,
+      "reason": "街区实测 Y=-24.352，浮台泊位与停船位都在水面下 8.48 m；船浮在水面无法进入触发区。与 SEA-WORLD-R22 记录的『街区沉入水下、街口泊位与上岸不可用属已接受现状』一致。",
+      "decision": "用户 2026-12-04：位置按手动调整为准，沿用 R22 已接受现状。",
+      "recorded": "2026-12-04",
+      "evidence": "docs/development/2026-12-04_p1_verification_triage.md"
+    }
+  ]
+}

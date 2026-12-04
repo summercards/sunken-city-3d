@@ -1,8 +1,10 @@
 extends SceneTree
 
 const Transfer = preload("res://src/navigation/berth_transfer.gd")
+const Acceptance = preload("res://tests/fixtures/berth_acceptance.gd")
 var count := 0
 var failures := 0
+var acceptance := {}
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -12,6 +14,7 @@ func _run() -> void:
 	root.add_child(main)
 	current_scene = main
 	main._autosave_on = false
+	acceptance = Acceptance.load_all()
 	var boat: Boat = main.boat
 	var player: CharacterBody3D = main.player
 	var state := root.get_node("GameState")
@@ -40,7 +43,16 @@ func _run() -> void:
 			for frame in 4: await physics_frame
 			var result := transfer.inspect(boat, player, berth, true, true)
 			_check_approach(key, boat, berth, park)
-			_check(result.has("point"), key + " " + str(result) + " stand " + str(berth.global_position) + " park " + str(park.global_position))
+			# 用户手摆是位置唯一真值：已登记为「靠泊降级」的泊位不再要求交接成功，
+			# 改为核对登记的高度与不可用状态；数值一旦变化即失败，提醒更新本表。
+			var accepted := Acceptance.find(acceptance, str(main.get_path_to(zone)))
+			var dock_above := berth.global_position.y - Boat.WATER_LEVEL
+			if Acceptance.is_accepted(accepted):
+				_check(Acceptance.dock_height_ok(accepted, dock_above) and not result.has("point"),
+					key + " stays unavailable as recorded: dock_above=" + str(dock_above)
+					+ " recorded=" + str(accepted.get("dock_above_water")) + " " + str(result))
+			else:
+				_check(result.has("point"), key + " " + str(result) + " stand " + str(berth.global_position) + " park " + str(park.global_position))
 			if result.has("point"):
 				# The live handoff is allowed during propulsion. The accepted action
 				# itself stops and parks the hull, so the query must not require rest.

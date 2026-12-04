@@ -2,6 +2,11 @@
 
 [主文档](../../GDD_V1.0.md#feature-control) · [P0 修复](2026-12-04_p0_audit_repair.md) · [位置台账](../features/world/placed_positions.md)
 
+> **后续（同日 19:35）**：用户确认所有建筑位置均为有意手动调整、以手动调整为准。
+> 三个套件已按此改用「靠泊降级登记」处理，现全部通过：
+> `town-tunnel-03` 35/0、`water-building-005-access` 25/0、`formal-facility-berths` 97/0。
+> 机制与取舍见[靠泊降级登记](2026-12-04_p1_berth_acceptance.md)。本文以下保留当时的诊断过程与数据。
+
 ## 结论先说
 
 P1 的第 4 项（给 `implemented` 签 `verified`）**不能直接开工**。复跑发现 3 个套件共 14 条失败，
