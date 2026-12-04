@@ -32,6 +32,7 @@
     "godot/src/room/room_decoration_controller.gd",
     "godot/src/room/room_decoration_placement.gd",
     "godot/src/ui/room_decoration_panel.gd",
+    "godot/src/keepsakes/keepsake_room_use.gd",
     "godot/tests/test_room_decoration.gd"
   ],
   "verification": [
@@ -157,4 +158,13 @@
 | SEA-ROOM-R21 | 沿用 v4 的房间局部落物和原存档门禁，不写临时预览。 | 真实 F5、出门重进、重复读档及新进程冷启均恢复两件陈设，确认品相与 UID、位置、朝向相同。 |
 | SEA-ROOM-R22 | 目录仅以方形物品图标承载物品选择，数量保留角标；`room_function` 可选声明由 `KeepsakeRoomUse` 接入 Main 的使用端口，普通摆件无使用入口。 | 新增脚本解析、普通摆件静态行为及功能交互端口已在装饰专项隔离启动；当前 20 种纪念品没有声明功能，未伪造具体功能按钮。 |
 
-`room-decoration` 91/0、`visual-room-decoration` 95/0（3 张实拍）、`room-decoration-restart` 9/0，均 exit 0。[交付、回归及未覆盖项](../../development/2026-12-04_room_decoration.md)。上述完成的是随身物品陈设，不把旧账本的固定家具搬动计划视为完成。
+`room-decoration` 95/0、`visual-room-decoration` 99/0（3 张实拍）、`room-decoration-restart` 9/0，均 exit 0。[交付、回归及未覆盖项](../../development/2026-12-04_room_decoration.md)。上述完成的是随身物品陈设，不把旧账本的固定家具搬动计划视为完成。
+
+## 2026-12-04 · 装饰目录与收回交互
+
+| 对应设计条款 | 当前实施状态 | 验证 |
+|---|---|---|
+| SEA-ROOM-R20 | 已改为装饰模式内明确收回：目录点击已摆物后显示「收回这件摆件」；普通摆件关闭装饰后不挂 `PickupTrigger`，走近和 `E` 均不拾取；满包收回保留原实体。 | `room-decoration` 95/0；覆盖图标格、收回、满包、关闭后不拾取。 |
+| SEA-ROOM-R22 | 目录改为三列方形 `AcIcon` 物品格，件数留在角标；未来声明 `room_function` / `room_verb` 的物品通过 `KeepsakeRoomUse` 接入 Main 使用端口，当前纪念品均未声明功能。 | `visual-room-decoration` 99/0、3 张 PNG；`room-decoration-restart` 9/0；普通摆件不生成使用入口。 |
+
+本次仍沿用 `keepsakes.land`、v4 存档和原 Inventory 所有权，不新增房间物品清单或自动拾取旁路。
