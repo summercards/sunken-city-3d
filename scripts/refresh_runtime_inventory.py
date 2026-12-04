@@ -42,6 +42,23 @@ def last_commit(rel_path: str):
     return parts[0], (parts[1] if len(parts) > 1 else '')
 
 
+def uncommitted(rel_path: str) -> bool:
+    """工作区内容与该路径最后一次提交的字节是否不同。
+
+    有未提交改动时不能登记：登记的哈希必须对应仓库里的字节，否则等于把
+    未审阅的工作副本固化成“已验证”。2026-12-04 发现 `tools/apply_water_layer.py`
+    被并行编辑时正是这种情形。
+    """
+    result = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', rel_path],
+                            cwd=str(ROOT))
+    if result.returncode != 0:
+        return True
+    # 新文件尚未被跟踪时 diff 不报差异，单独判一次。
+    tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', rel_path],
+                             cwd=str(ROOT), capture_output=True)
+    return tracked.returncode != 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--apply', action='store_true', help='写回库存（默认只报告）')
@@ -65,6 +82,9 @@ def main() -> int:
         actual = sha256_of(path)
         if actual == row.get('sha256'):
             continue
+        if uncommitted(rel):
+            untracked.append(rel)
+            continue
         commit = last_commit(rel)
         if commit is None:
             untracked.append(rel)
@@ -81,7 +101,7 @@ def main() -> int:
                   % (item['path'], item['old'][:12], item['new'][:12],
                      item['commit'], item['subject'][:72]))
         for rel in untracked:
-            print('  SKIP (no commit) %s' % rel)
+            print('  SKIP (uncommitted or no commit) %s' % rel)
         for rel in missing:
             print('  MISSING %s' % rel)
 
