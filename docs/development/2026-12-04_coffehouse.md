@@ -306,18 +306,21 @@ WalkArea 用 `local_surface_height = true`（如 `rooftop_arcade` 的 `surface_y
 
 ### 4.9 契约校验现状（未掩盖）
 
-`check_feature_contracts.py --sync` 报 **6 issues**，全部是 runtime hash drift + zones.json content ID drift：
+`check_feature_contracts.py --sync` 一度报 **6 issues**（5 条 runtime hash drift + zones.json content ID drift）。
+按 `scripts/refresh_runtime_inventory.py` 的规则「只处理能追到提交的文件；未跟踪/未提交的一律跳过」，
+本轮先把改动提交（`7b5cbf9e`），再登记哈希，**没有用重算哈希的方式掩盖任何 drift**：
 
-```
-FAIL: runtime hash drift: godot/assets/data/zones.json
-FAIL: runtime hash drift: godot/scenes/main.tscn
-FAIL: runtime hash drift: godot/src/bootstrap/main.gd
-FAIL: runtime hash drift: godot/src/core/play_scope.gd
-FAIL: runtime hash drift: tools/apply_water_layer.py
-FAIL: content ID drift/duplicate godot/assets/data/zones.json
-```
+| 文件 | 旧 → 新 | 依据 |
+|---|---|---|
+| `godot/assets/data/zones.json` | `cd9cd0e66ca1` → `87b9551a6ec8` | `7b5cbf9e` |
+| `godot/scenes/main.tscn` | `700bba1ec1fc` → `2f10aad77ef9` | `7b5cbf9e` |
+| `godot/src/bootstrap/main.gd` | `b9dbd0b6c227` → `d2ab50930055` | `c1cd41c9` |
+| `godot/src/core/play_scope.gd` | `8856627dec2f` → `a0d230d676fc` | `7b5cbf9e` |
 
-`scripts/refresh_runtime_inventory.py` 的规则是「只处理能追到提交的文件；未跟踪/未提交的一律跳过」。
-其中 `main.gd` 有明确提交依据（`c1cd41c9`），其余 4 个是本轮未提交改动，必须**先提交再登记**。
-`content_index.json` 的 `zones.json` `ids` 仍是 15 条，实际已 16 条（加了 coffehouse），同样待提交后更新。
-本轮未用任何方式重算哈希掩盖这些 drift。
+`content_index.json` 的 `zones.json` `ids` 由 15 条更新为 16 条（新增 `coffehouse`，原有 15 条相对顺序未变）。
+
+最终 `--sync` 与不带参数版本均为 **1 issue**：
+`FAIL: runtime hash drift: tools/apply_water_layer.py`。
+该文件的第一轮改动（coffehouse 的 CFH 水层分类规则 + `SEA-SCENE-CFH-KEEL` 进
+`UNDERWATER_VISUAL_COMPONENTS`）此前一直停在工作区未提交，这正是第二轮基线里那 1 条 issue 的来源；
+本轮已随 coffehouse 一起提交，登记后应清零。

@@ -214,6 +214,19 @@ def classify(asset_id):
         return 'surface', 'entity'
     if asset_id.startswith('SEA-SCENE-RAC-'):
         return 'surface', 'part'
+    # 海上咖啡屋 coffehouse：船形浮台，甲板在水面之上、船底吃水以下。
+    # 总成为 amphibious entity；船壳按水线拆成水上壳（surface part）与水下龙骨
+    # （submerged part，见 UNDERWATER_VISUAL_COMPONENTS）；屋顶咖啡园植物不承担
+    # 建筑空间职责，与花草一样 none/none。
+    if asset_id == 'SEA-SCENE-CFH':
+        return 'amphibious', 'entity'
+    if asset_id.startswith('SEA-SCENE-CFH-'):
+        key = asset_id.removeprefix('SEA-SCENE-CFH-')
+        if key == 'KEEL':
+            return 'submerged', 'part'
+        if key in {'COFFEE-BUSH', 'VINE-PLANT', 'POTTED-PLANT'}:
+            return 'none', 'none'
+        return 'surface', 'part'
     if asset_id.startswith('SEA-SCENE-B1109A-'):
         key = asset_id.removeprefix('SEA-SCENE-B1109A-')
         if key in {'LEAF-CLUSTER', 'SUCCULENT', 'VINE', 'CITRUS'}:
@@ -250,6 +263,7 @@ def insert_after(asset, fields):
 UNDERWATER_VISUAL_COMPONENTS = {
     'SEA-SCENE-GKS-HULL', 'SEA-SCENE-GKS-UNDERFRAME', 'SEA-SCENE-GKS-PONTOON',
     'SEA-SCENE-GKS-THRUSTER', 'SEA-SCENE-GKS-THRUSTER-GLOW', 'SEA-SCENE-GKS-PLAQUE',
+    'SEA-SCENE-CFH-KEEL',
     'SEA-SCENE-SOLAR-PIER', 'SEA-SCENE-SOLAR-FOUNDATION',
     'SEA-SCENE-SOLAR-BASE-SLAB', 'SEA-SCENE-SOLAR-STILT',
     'SEA-SCENE-SOLAR-STAGE-BASE',
