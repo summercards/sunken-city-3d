@@ -67,3 +67,11 @@ b2-session51/0覆盖三类22:59自动睡醒后closed、旧回调无库存变化�
 ### B2 最终状态（2026-11-14）· [主记录](../../development/2026-11-13_engine_deep_audit.md#b2-最后复测与签署范围2026-11-14)
 - 012421-b2-session-valid-confirm-d25e8b先保证真实可支付及旧确认Callable有效，自动睡醒后旧确认不能扣费/购买/升级，53/0、exit0；005741 sleep42/0、room763/0及005436 bedside1800/0均exit0。
 - 010438睡眠视觉产6PNG/exit0，仅目检sleep-wake：玩家在室外太阳房门口、HUD可见且无残留黑幕，不是室内醒来；其余睡眠图未逐图审阅，全库契约仍失败，登记头implemented不升verified。
+
+## 2026-12-05 `verified` 评估（未通过）
+
+承接 R01–R06。`sleep-cycle` 9 项 4 失败：门口与床的点击都解析不到（可达原因 `请走近后互动`），
+`minimum-loop` 仍崩在已退役的 `plan_route_to` / `_start_walk` / `_update_walk`。
+床交互与过场代码本身未改；问题在 `restore_world_state` 之后的站位与可达判定。
+套件原先在按钮数组为空时直接 `[0]` 越界、崩到超时，已改为判空并 `quit(1)` 并输出拾取节点与可达原因。
+登记头保持 `implemented`。[分诊](../../development/2026-12-05_verified_readiness.md)

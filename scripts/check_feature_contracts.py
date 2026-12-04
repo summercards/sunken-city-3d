@@ -258,7 +258,12 @@ def check(sync=False):
             require(source.is_file(), aid + ': missing source')
             if source.is_file(): require(hash_matches(source, asset['source_sha256']), aid + ': source hash drift')
             manifest = json.loads((ROOT / asset['manifest']).read_text())
-            require(manifest['asset_ledger'] == route['ledger'] + '#' + aid, aid + ': manifest ledger link')
+            # 缺字段要报成一条可读失败，不能让整个检查崩在 KeyError 上——
+            # 一次崩溃会把其余上百条结果一起藏掉（2026-12-05 新增资产 SEA-SCENE-CFH 时踩到）。
+            require('asset_ledger' in manifest,
+                    aid + ': manifest lacks asset_ledger (' + asset['manifest'] + ')')
+            require(manifest.get('asset_ledger') == route['ledger'] + '#' + aid,
+                    aid + ': manifest ledger link')
             source_rows.append({k:asset[k] for k in ['asset_id','source','source_sha256','manifest']})
     saved_sources = json.loads((ROOT / 'assets/registry/current_source_index.json').read_text())['sources']
     require(source_rows == saved_sources, 'source index differs from asset ledger')

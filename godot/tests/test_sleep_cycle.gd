@@ -82,7 +82,12 @@ func run() -> void:
 	main.cam.apply_pose()
 	await process_frame
 	var point: Vector2=main.cam.unproject_position(bed.global_position+Vector3.UP*0.55)
-	check(main.hover._pick(point).get("node")==bed,"bed world click resolves sleep")
+	var picked: Dictionary=main.hover._pick(point)
+	var picked_node=picked.get("node")
+	check(picked_node==bed,
+		"bed world click resolves sleep (picked %s, reach %s)"
+		% [str(picked_node.get_path()) if picked_node is Node else str(picked_node),
+		   str(main.hover.reach_reason(bed))])
 	if DisplayServer.get_name()!="headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://outputs/sleep-doorstep.png")
@@ -93,6 +98,13 @@ func run() -> void:
 	await click(point)
 	check(main.hud.world_actions.active and not sleep.busy,"bed click offers a sleep bubble before executing")
 	await create_timer(0.32).timeout
+	# 按钮数组为空时原来直接取 [0]，脚本崩在越界上、进程挂到超时才算失败，
+	# 既看不出原因又浪费 10 分钟。这里显式判空并立即结束。
+	if main.hud.world_actions.buttons.size()==0:
+		check(false,"bed click produced a sleep button")
+		print("[sleep-cycle] %d checks, %d failures" % [checks,failures])
+		quit(1)
+		return
 	var sleep_button: Button=main.hud.world_actions.buttons[0]
 	await click(sleep_button.get_global_transform_with_canvas()*(sleep_button.size*0.5))
 	await create_timer(0.20).timeout

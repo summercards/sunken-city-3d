@@ -1,0 +1,213 @@
+{
+  "removed_in": "36f9803c",
+  "note": "该提交把「目标点航线 / 步行推进」整条管线换成原生导航，删除 main.gd 的 36 个成员；下列为仍引用旧接口的测试与工具，属待偿技术债。 `_is_open_water` 已于 2026-12-05 恢复，移入 restored，不再计债。",
+  "retired": {
+    "_actor_in_boarding_zone": {
+      "callers": [
+        "godot/tests/test_facing_interaction.gd"
+      ]
+    },
+    "_approach": {
+      "callers": [
+        "godot/tests/test_click_controls.gd",
+        "godot/tests/test_unreachable_menu.gd",
+        "godot/tools/capture_cozy_ui.gd",
+        "godot/tools/record_promo_2min.gd",
+        "godot/tools/record_promo_90s.gd",
+        "godot/tools/record_showcase_2min.gd"
+      ]
+    },
+    "_approach_command": {
+      "callers": []
+    },
+    "_autosail": {
+      "callers": []
+    },
+    "_begin_pick_sail": {
+      "callers": [
+        "godot/tests/test_ocean_pickups.gd",
+        "godot/tests/test_wood_bundles.gd",
+        "godot/tools/capture_ocean_pickups.gd",
+        "godot/tools/capture_pickup_progress.gd",
+        "godot/tools/check_progress_bars.gd"
+      ]
+    },
+    "_board_player": {
+      "callers": [
+        "godot/tests/test_click_controls.gd"
+      ]
+    },
+    "_compute_reach_reason": {
+      "callers": [
+        "godot/tests/test_npc_conversation.gd",
+        "godot/tests/test_npc_integration.gd"
+      ]
+    },
+    "_construction_stand_point": {
+      "callers": [
+        "godot/tests/test_building_approach.gd"
+      ]
+    },
+    "_construction_walk": {
+      "callers": []
+    },
+    "_debug_source": {
+      "callers": []
+    },
+    "_depart": {
+      "callers": []
+    },
+    "_disembark_near": {
+      "callers": []
+    },
+    "_dock_route_ok": {
+      "callers": []
+    },
+    "_formal_water_step": {
+      "callers": []
+    },
+    "_key_intent_is_toward_shore": {
+      "callers": []
+    },
+    "_landing_data": {
+      "callers": [
+        "godot/tests/test_control_feel.gd",
+        "godot/tests/test_dock_hotspot.gd",
+        "godot/tests/test_facing_interaction.gd",
+        "godot/tests/test_keyboard_control.gd",
+        "godot/tests/test_keyboard_travel.gd",
+        "godot/tools/probe_indoor_keys.gd"
+      ]
+    },
+    "_landing_is_docked": {
+      "callers": [
+        "godot/tests/test_keyboard_control.gd",
+        "godot/tests/test_keyboard_travel.gd",
+        "godot/tests/test_npc_integration.gd",
+        "godot/tests/test_rooftop_npc_access.gd",
+        "godot/tools/probe_indoor_keys.gd"
+      ]
+    },
+    "_near_landing_key": {
+      "callers": [
+        "godot/tests/test_dock_hotspot.gd",
+        "godot/tests/test_facing_interaction.gd",
+        "godot/tests/test_keyboard_farm_loop.gd",
+        "godot/tests/test_keyboard_travel.gd"
+      ]
+    },
+    "_on_boat_arrived": {
+      "callers": [
+        "godot/tests/test_dock_and_seed.gd"
+      ]
+    },
+    "_on_destination": {
+      "callers": [
+        "godot/tests/test_click_controls.gd",
+        "godot/tests/test_minimum_loop.gd",
+        "godot/tests/test_plot_shipping_loop.gd",
+        "godot/tests/test_sleep_cycle.gd",
+        "godot/tools/capture_camera_follow.gd"
+      ]
+    },
+    "_park_glide_clear": {
+      "callers": [
+        "godot/tests/test_dock_hotspot.gd"
+      ]
+    },
+    "_sail_to_landing": {
+      "callers": [
+        "godot/tools/capture_ocean.gd"
+      ]
+    },
+    "_salvage_winch_spot": {
+      "callers": []
+    },
+    "_setup_ribbon": {
+      "callers": []
+    },
+    "_start_walk": {
+      "callers": [
+        "godot/tests/test_gift_kiosk.gd",
+        "godot/tests/test_gift_kiosk_interior.gd",
+        "godot/tests/test_minimum_loop.gd",
+        "godot/tests/test_npc_integration.gd",
+        "godot/tests/test_roof_reveal.gd",
+        "godot/tests/test_sea_supply.gd",
+        "godot/tools/capture_floating_shop.gd",
+        "godot/tools/capture_gift_kiosk.gd",
+        "godot/tools/capture_gift_kiosk_interior.gd",
+        "godot/tools/capture_roof_reveal.gd",
+        "godot/tools/capture_shop_sightline.gd"
+      ]
+    },
+    "_step_ashore": {
+      "callers": [
+        "godot/tools/capture_rooftop_ranch_v005.gd"
+      ]
+    },
+    "_try_sail_to": {
+      "callers": []
+    },
+    "_try_walk": {
+      "callers": []
+    },
+    "_update_walk": {
+      "callers": [
+        "godot/tests/test_dock_and_seed.gd",
+        "godot/tests/test_gift_kiosk.gd",
+        "godot/tests/test_gift_kiosk_interior.gd",
+        "godot/tests/test_minimum_loop.gd",
+        "godot/tests/test_roof_reveal.gd",
+        "godot/tests/test_sea_supply.gd",
+        "godot/tools/capture_floating_shop.gd",
+        "godot/tools/capture_gift_kiosk.gd",
+        "godot/tools/capture_gift_kiosk_interior.gd",
+        "godot/tools/capture_roof_reveal.gd",
+        "godot/tools/capture_shop_sightline.gd"
+      ]
+    },
+    "_valid_water_route": {
+      "callers": []
+    },
+    "_water_point": {
+      "callers": []
+    },
+    "_water_segment_clear": {
+      "callers": []
+    },
+    "nav_grid": {
+      "callers": []
+    },
+    "pick_walk_at": {
+      "callers": []
+    },
+    "plan_route_to": {
+      "callers": [
+        "godot/tests/test_facing_interaction.gd",
+        "godot/tests/test_minimum_loop.gd",
+        "godot/tools/record_promo_90s.gd"
+      ]
+    }
+  },
+  "restored": {
+    "_is_open_water": {
+      "restored_on": "2026-12-05",
+      "why": "纯查询委托（navigation.is_open_water），无管线语义；12 个测试与探针依赖它，重构时误删，原样恢复",
+      "callers": [
+        "godot/tests/test_control_feel.gd",
+        "godot/tests/test_facing_interaction.gd",
+        "godot/tests/test_floating_shop.gd",
+        "godot/tests/test_gift_kiosk.gd",
+        "godot/tests/test_keyboard_control.gd",
+        "godot/tests/test_minimum_loop.gd",
+        "godot/tests/test_npc_integration.gd",
+        "godot/tests/test_rooftop_npc_access.gd",
+        "godot/tests/test_sea_barrier.gd",
+        "godot/tests/test_sea_supply.gd",
+        "godot/tests/test_solar_cabin_asset.gd",
+        "godot/tools/probe_v005_access_runtime.gd"
+      ]
+    }
+  }
+}

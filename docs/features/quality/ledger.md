@@ -215,3 +215,13 @@ B4发行包/许可闭包、设备/跨平台、长期生命周期/性能仍未完
 配套要求写进[工程管理规范](../../standards/工程管理规范.md)：新证据必须写清「套件 / 退出码 / 时间 / commit」四要素，路径只是附加线索，不能只留一个可能失效的链接。本轮新增记录均按此格式（见[靠泊降级](../../development/2026-12-04_p1_berth_acceptance.md)与[P1 分诊](../../development/2026-12-04_p1_verification_triage.md)）。
 
 同轮修掉一处会误导执行的旧口径：规范里「只有 selftest 允许至多一次精确坏 JSON 预期诊断」的豁免已不存在（`inspect_log()` 无允许例外分支，仓库内也无 `selftest` 检查名），该句删除并注明 `selftest` 属历史名称。
+
+## 2026-12-05 退役接口门禁与检查器抗崩
+
+承接 SEA-QUALITY-R01。三件事：
+
+1. **新增 `scripts/check_test_api.py`**：校验测试与工具是否仍在调用 `main.gd` 已删除的成员。名单来自提交 `36f9803c` 的函数差集（36 个），记在 `tests/tooling/retired_main_api.json`；新增调用方失败，调用方消失也失败（还清即销账），已重新实现的成员自动跳过。当前 `PASS: 35 retired, 65 references, 1 restored`。起因：这些内部函数被删后 GDScript 不报编译错，套件跑到一半抛 `Nonexistent function`、跑满超时才算失败，单轮 32 分钟里有 3 个套件是这么耗掉的。
+2. **`check_feature_contracts.py` 不再整体崩掉**：清单缺 `asset_ledger` 字段时原先抛 `KeyError`，一次崩溃把其余上百条结果全藏掉；改为一条可读失败 `manifest lacks asset_ledger (<path>)`。
+3. **恢复 `main._is_open_water`**（一行委托 `navigation.is_open_water`）：12 个测试与探针依赖，属重构误删，不改断言语义。
+
+同轮把规范里「383 项套件」修成实测 **384**（154 带 `visual-`、230 不带，AST 解析 `TESTS` 与两次 `update` 去重），并写明 `structure` 是静态检查别名、不是 runner 套件。[分诊](../../development/2026-12-05_verified_readiness.md)

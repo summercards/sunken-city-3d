@@ -791,6 +791,14 @@ func _current_landing() -> Node3D:
 	var zone: Node3D = _zone_nodes.get(GameState.current_zone)
 	return zone.landing_point(GameState.landing_id) if zone != null else null
 
+## 可航行水面的测试/工具入口。
+##
+## 唯一判定在 `navigation.is_open_water()`；本函数只是薄委托。2026-12-04 的一次重构把
+## 它连同相邻代码删掉，12 个测试与探针仍在调用，导致它们崩在 “Nonexistent function”
+## 上、跑满超时才算失败。恢复原实现，不改断言，也不放宽水面判定。
+func _is_open_water(x: float, z: float) -> bool:
+	return navigation.is_open_water(x,z)
+
 ## 水面阻挡形状的唯一入口。
 ##
 ## 组成分两段，各自有明确所有者：

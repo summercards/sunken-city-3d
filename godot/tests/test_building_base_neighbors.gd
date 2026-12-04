@@ -37,9 +37,16 @@ func run() -> void:
 	economy = root.get_node("Economy")
 	# 玩家的真实存档里可能已经有板子：这条只测「贴着固定平台能不能接」，
 	# 所以先把布局清成新局状态（正式校验器照跑，不是绕过存档）。
-	check(preload("res://src/building/building_service.gd").validate_snapshot(
-		preload("res://src/building/building_service.gd").empty_snapshot()) == "", "empty layout fixture is valid")
-	main.building.from_dict(preload("res://src/building/building_service.gd").empty_snapshot())
+	# 2026-12-05：新局会自动铺初始种植床（`_place_starter_planters`），那六件会占住
+	# 平台旁边的格子、并让相邻判定报「接在同层平台边」。本套只测木板邻接，显式把
+	# 种植床标成已初始化且已打包，才是真正的空布局；不去放宽邻接规则。
+	var empty_layout := {
+		"version":1, "next_id":1, "instances":[],
+		"starter_planters":true, "starter_planters_packed":true,
+	}
+	check(preload("res://src/building/building_service.gd").validate_snapshot(empty_layout) == "",
+		"empty layout fixture is valid")
+	main.building.from_dict(empty_layout)
 	main.building_world.sync()
 	for i in 4: await process_frame
 	economy.inventory.set_count("wood", 120)

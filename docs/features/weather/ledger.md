@@ -83,3 +83,15 @@
 - 主线程已提供 `performance-equivalence` 19/0；本次只回填该批结果，不新增测试或复跑，不借旧 `visual-weather` 结果预签本批雨线/昼夜画面。
 
 [主记录](../../development/2026-11-11_performance_optimization.md)由主线程建立；最终视觉、存档及经营回归仍处理中，本节不预签。
+
+## 2026-12-05 `verified` 评估（未通过）
+
+承接 R01–R08。为签 `verified` 实跑当前基线：`framework-modules`、`framework-integration`、
+`daylight`、`visual-weather`（真实渲染）、`lighting-params` 全部通过（2026-12-05 01:58，exit 0）。
+两项未过：
+
+- `lighting-panel` 66 项 1 失败：状态栏写回结果不像资源文本（`light_slots.cfg` 写回后已还原原文件）。
+- `dock-seed` 崩在 `undefined function _update_walk`——R08「旧档雨不沿用 / v2 显式天气」的唯一证据在这条套件里。
+  该函数随 `36f9803c` 的管线替换被删，见[退役接口分诊](../../development/2026-12-05_verified_readiness.md)。
+
+因此登记头保持 `implemented`，不升 `verified`；要件见分诊记录「签署前置条件」。

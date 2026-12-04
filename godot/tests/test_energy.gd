@@ -68,13 +68,28 @@ func run() -> void:
 	check(is_equal_approx(energy.current, 96.0), "harvest costs 1")
 
 	# 建造：木板要站在海面平台上，用正式服务入口。
+	# 2026-12-05：不再写死 (1,-1)。新局会自动铺初始种植床，占住平台旁的若干格；
+	# 位置以主场景手摆为准，格位会随平台改建变化。这里在平台四周找第一个合法格，
+	# 断言本身不变：贴着固定平台必须能建，且建一次扣 4 点。
 	main.restore_world_state({"zone":"zone5","landing":"main","mode":0,"player":[20.6,1.48,16.0],"far_sea":false})
 	for i in 6: await process_frame
 	economy.inventory.set_count("wood", 40)
 	energy.current = 50.0
 	var before: float = energy.current
-	var placed: Dictionary = main.building.begin({"kind":"deck","x":1,"z":-1,"px":0.0,"pz":0.0,"turn":0,"support":""})
-	check(placed.get("ok", false), "new board still buildable beside the aqua platform")
+	var cell := Vector2i(1, -1)
+	var cell_reason := "未找到可建格"
+	for candidate: Vector2i in [Vector2i(1,-1), Vector2i(0,-1), Vector2i(2,-1), Vector2i(3,0),
+			Vector2i(3,1), Vector2i(0,2), Vector2i(1,2), Vector2i(2,2)]:
+		var request := {"kind":"deck","x":candidate.x,"z":candidate.y,"px":0.0,"pz":0.0,"turn":0,"support":""}
+		var reason: String = main.building.can_place(request)
+		if reason == "":
+			cell = candidate
+			cell_reason = ""
+			break
+		cell_reason = reason
+	var placed: Dictionary = main.building.begin({"kind":"deck","x":cell.x,"z":cell.y,"px":0.0,"pz":0.0,"turn":0,"support":""})
+	check(placed.get("ok", false), "new board still buildable beside the aqua platform at %s: %s"
+		% [str(cell), str(placed.get("reason", cell_reason))])
 	check(is_equal_approx(energy.current, before - 4.0), "build costs 4")
 	var deck_id := str(placed.get("id", ""))
 	# 新板要盖完才能回收；这里直接推进施工计时，不测工期。

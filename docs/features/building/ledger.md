@@ -299,3 +299,17 @@ SEA-BUILDING-R30/R34 当前快照已从正式 Main 实例化全目录 35 项。�
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-BUILDING-R39 | 家园建造和顶层牧场使用共用落装轨道生成。家园目录回归 2102/0，牧场实窗 1471/0。 [交付与证据](../../development/2026-11-24_rooftop_ranch_roof_joints.md)。 |
+
+## 2026-12-05 网格原点与初始平台对不上（发现，未改）
+
+承接 SEA-BUILDING-R22 / R25。`energy` 与 `building-base-neighbors` 报「木板要接在同层平台边」，
+探针 `godot/tools/probe_deck_join.gd` 量出真值：初始平台已改成 2×2 的 `platform_5x5` 加一个
+`workshop_dock`（左上角 `(-1.775, 2.425)`，右下 `(8.225, 12.425)`），而 `Catalog.BASE`
+仍是旧单块 `Rect2(-3.225, -2.575, 6.45, 5.15)`，两者错开 `(+1.45, +5.0)`。
+`Catalog.rect_for(cell)` 与 `cell_at()` 都以 `BASE.position` 为网格原点，于是按旧常量算出的
+环格与真实平台接触长度为 `0.000`，而真实平台覆盖的格报「同一楼层的平台不能重叠」。
+
+**没有改 `BASE`**：它是存档 `x/z` 格号的坐标系，换原点会重新解释所有已存木板。需要先定
+迁移方案（改 `BASE` 并写迁移，或让网格原点从 `starter_rows()` 推导并迁移坐标）。同期
+`building-base-neighbors` 的「空布局」夹具已改为显式 `starter_planters=true/packed=true`
+（新局会自动铺 6 张初始种植床，`empty_snapshot()` 不再等于空布局）。[分诊](../../development/2026-12-05_verified_readiness.md)
