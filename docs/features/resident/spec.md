@@ -415,3 +415,12 @@ NPC 路线由日程目标、`native_route()` 和 `CharacterMotor.move_ground()` 
 | 条款 ID | 设计要求 |
 |---|---|
 | SEA-RESIDENT-R28 | 菜园桥五个站位跟随桥组件，按土面坡度设置高度。豆豆现有住所 ID 由场地端口解释到桥上站位，首次装配与夜间休息都在桥上。桥上日程使用引擎寻路和角色胶囊。 |
+
+## 2026-12-04 补登记：原生寻路与跨区受阻（R26、R27）
+
+上节正文已描述该行为，此处补上可验收的条款行，使 spec 与 [ledger](../resident/ledger.md) 条款集合一致。
+
+| 条款 ID | 设计要求 |
+|---|---|
+| SEA-RESIDENT-R26 | NPC 移动由 `native_route()` 取引擎导航点、`CharacterMotor` 胶囊扫掠推进，不从 `WalkArea.surface_point()` 回写导航点。`world_snapshot()` 须能区分 moving / performing / blocked / idle 四态。日程到达后只播放与动作匹配的浇水、收获表现，**不得把表现当作真实业务结算**。验收覆盖世界观察、性能与规则套件。 |
+| SEA-RESIDENT-R27 | 跨区无连续地面路线时**不写 NPC 坐标**，转入受阻并尝试住所路线；同区物理受阻超过阈值后停止并记录 fallback。该项须在完整 Main 集成下验收，脚本编译通过不算通过。 |

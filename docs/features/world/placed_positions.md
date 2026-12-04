@@ -37,7 +37,9 @@
 python3 scripts/check_placed_positions.py
 ```
 
-2026-11-10 当前实测输出：6 个结构、0 失败、0 WARN。包含三个区块绑定及旧驿站、001、002三个非区块结构；旧驿站缩放已由用户确认为有意摆放。普通建筑不为位置检查创建虚假区块。
+2026-12-04 当前实测输出：**51 个结构、0 失败、0 WARN**（`check_placed_positions.py`）。覆盖区块绑定结构、非区块海上结构、`main.tscn` 的 6 株香樟、`main_minimal.tscn` 白盒件与各设施局部 Marker。此前 2026-11-10 记录的「6 个结构」是当时的检查范围，已随登记范围扩大而失效；数字一律以本行为准，不手抄到别处。
+
+同轮按 `main.tscn` 实测回填了 rooftop_arcade / tunnel_floor_03 / water_building_005 / water_building_001 / tropical_flower_house 与香樟 6 株；`pastel_flower_harbor` 现挂在 `tunnel_floor_01/Camphor03_Leaning4` 下，台账记父级局部坐标，属经用户确认的已知例外（详见对应行与 [SEA-WORLD-R13 账本](ledger.md)）。
 
 ## 2026-11-19 默认 3C 白盒入口 `main_minimal.tscn`
 
