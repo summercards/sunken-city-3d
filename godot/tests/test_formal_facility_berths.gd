@@ -29,9 +29,10 @@ func _run() -> void:
 		"neon_garden_quarter/main": "World/SeaStructures/neon_garden_quarter/Visual/StairFoot/SurfaceCollision",
 		"rooftop_arcade/main": "World/SeaStructures/rooftop_arcade/Visual/deck_surface_002/DeckCollision",
 		"tunnel_floor_01/tunnel_floor_01": "World/SeaStructures/tunnel_floor_01/StreetAndRail/dock_117/Solid",
+		"coffehouse/main": "World/SeaStructures/coffehouse/WalkAreas/Walk_coffehouse_platform",
 	}
 	var seen := []
-	var zone_ids := ["zone1", "zone2", "zone5", "sea_supply", "rooftop_ranch", "neon_garden_quarter", "rooftop_arcade", "tunnel_floor_01"]
+	var zone_ids := ["zone1", "zone2", "zone5", "sea_supply", "rooftop_ranch", "neon_garden_quarter", "rooftop_arcade", "tunnel_floor_01", "coffehouse"]
 	for id in zone_ids:
 		var zone: Node3D = main._zone_nodes[id]
 		for berth: Node3D in zone.landing_points():

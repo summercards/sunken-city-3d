@@ -251,6 +251,7 @@ python3 scripts/check_feature_contracts.py
 | `godot/tools/verify_coffehouse_blocking.gd` | **20 checks / 0 errors** |
 | `godot/tools/verify_coffehouse_main.gd` | **29 checks / 0 errors** |
 | `godot/tools/capture_coffehouse.gd` | **11 checks / 0 errors**，6 张实际场景截图 |
+| `godot/tests/test_formal_facility_berths.gd`（纳入 coffehouse 后） | **106 checks / 0 failures**（见 4.12） |
 | `scripts/check_placed_positions.py` | PASS 52 / 0 warning |
 | `check_stylized_form.py --plan` | 0 项超限 / 0 项跳过 |
 
@@ -319,8 +320,89 @@ WalkArea 用 `local_surface_height = true`（如 `rooftop_arcade` 的 `surface_y
 
 `content_index.json` 的 `zones.json` `ids` 由 15 条更新为 16 条（新增 `coffehouse`，原有 15 条相对顺序未变）。
 
-最终 `--sync` 与不带参数版本均为 **1 issue**：
-`FAIL: runtime hash drift: tools/apply_water_layer.py`。
-该文件的第一轮改动（coffehouse 的 CFH 水层分类规则 + `SEA-SCENE-CFH-KEEL` 进
-`UNDERWATER_VISUAL_COMPONENTS`）此前一直停在工作区未提交，这正是第二轮基线里那 1 条 issue 的来源；
-本轮已随 coffehouse 一起提交，登记后应清零。
+上面第 5 条 drift 是 `tools/apply_water_layer.py`：它的第一轮改动（coffehouse 的 CFH 水层分类规则 +
+`SEA-SCENE-CFH-KEEL` 进 `UNDERWATER_VISUAL_COMPONENTS`）此前一直停在工作区未提交 —— 这正是第二轮基线里
+那 1 条 issue 的真身。本轮先随 coffehouse 一起提交（`c4aed2cb`），再登记哈希（`b1188012`）。
+
+最终 `--sync` 与不带参数版本均为 **0 issues**：
+`PASS: 47 features, 1338 source assets, 2920 runtime resource hashes; 0 issues; 51 external evidence links unverified`。
+（那 51 条 NOTE 是既有的仓库外证据链接，脚本本身不做事后可达性断言，与本轮无关。）
+
+### 4.10 派生登记过期（改 `component_plan.json` 之后必须重跑 `refresh-motion`）
+
+第三轮改过 `component_plan.json`（`dimensions` 补顶棚新尺寸 `awning_front_y_m` / `awning_front_z_m` /
+`awning_back_y_m` / `awning_back_z_m`，`form_style_notes` 补净水桶摆位与里屋装饰说明），但当时只跑了
+`check_stylized_form.py`，**没有重跑派生登记**。结果是 `asset_manifest.json`、
+`runtime_export_manifest.json`、`package_report.json` 三处的 `plan` 哈希全部过期，`finish.py verify
+--require-packages` 真的报出来：
+
+```
+RuntimeError: 验收发现 1 项错误：路径、大小或 SHA-256 不匹配：art_source/scenes/coffehouse/v001/component_plan.json
+```
+
+修复：
+
+1. `finish.py refresh-motion` 同步派生登记（`plan` / `catalog` / `component_instances` / `optimized_blend` /
+   `scenes` / `motion_revision`），并**断言 50 个组件母版与静态 GLB 原哈希不变**。
+   它会重写 `coffehouse_optimized_v001.blend`（900133 → 899027 bytes），**但不会更新 `package_report.json`**。
+2. `finish.py verify --require-packages` 重新通过（`passed = True` / `errors = 0`）。
+3. `make_runtime_manifest.py` 两处 assert 改为**从磁盘现算哈希**。原先它读 `package_report.json` 的登记值
+   并断言一致，于是被自己的 assert 拦住两次（`component_plan.json` 与 `coffehouse_optimized_v001.blend`）。
+   改成现算 + 逐条比对登记值，report 过期时如实打印注意信息，而不是静默沿用一个文件已不具有的哈希。
+4. 重新生成 `runtime_export_manifest.json`，与文件实际哈希逐条核对：**不一致总数 = 0**
+   （sources 5/5、optimized_blend、runtime_scene、50 个组件 glb + staging 全部 OK）。
+
+**教训**：`component_plan.json` 是一份会被改动的手写源，任何改动之后都必须重跑 `refresh-motion` 再跑
+`verify`；`package_report.json`（在仓库外 `sea-work/coffehouse_v001/`）不会跟着 `refresh-motion` 更新，
+所以读它登记值的地方都要改成现算。
+
+`refresh-motion` 重写了 optimized blend 之后，Godot 侧运行时资产未受影响（已实测，见 4.5 / 4.6）：
+场景 82/0、阻挡 20/0、主场景 29/0、截图 11/0、`test_core` 422/0。
+
+### 4.11 截图脚本不能在 `--headless` 下跑
+
+`capture_coffehouse.gd` 要 `await RenderingServer.frame_post_draw` 再 `get_texture().get_image()`，
+`--headless` 没有渲染上下文，**帧永远等不到**，进程跑到超时被杀（exit 137 + stdout 全空）——
+和「GDScript parse error」的表征一模一样，容易误判成脚本坏了。
+
+正确跑法（两个参数都不能少，理由见脚本头部注释）：
+
+```
+/Applications/Godot.app/Contents/MacOS/Godot --path godot --resolution 1600x900 \
+  --script res://tools/capture_coffehouse.gd -- --skip-title --nosave
+```
+
+`--skip-title`：标题屏（`StartScreen`，CanvasLayer layer=100）不是场景节点，而是 `main.gd:477` 在 `_ready`
+里动态 new 的，不传会盖住画面。`--nosave`：存档里角色在卧室里，跳过标题屏后读档会走
+`main.gd:3744 → room_controller.resync_inside() → _hide_outdoor()` 把 `World/SeaStructures` 整个容器藏掉
+（11 个设施全部 `in_tree=false`）—— 这是正确的游戏逻辑，不是 bug。
+
+### 4.12 纳入正式泊位套件（`test_formal_facility_berths.gd`）
+
+原先 coffehouse 只由 `verify_coffehouse_main.gd` 覆盖，不在项目通用泊位套件里。本轮把它加进
+`supports` 与 `zone_ids`：
+
+```gdscript
+"coffehouse/main": "World/SeaStructures/coffehouse/WalkAreas/Walk_coffehouse_platform",
+```
+
+支撑节点选 `Walk_coffehouse_platform`（`Landing_main` 的父节点，承载整个登船踏台）。套件从 97 checks
+涨到 **106 checks**（+9：挂载跟随 4 项 + 进场净空 1 项 + 交接/行进中交接/登船 3 项 + 远处船体拒绝 1 项）。
+
+**已反向验证这 9 项确实在执行**，而不是静默跳过：把支撑路径临时改成 `WalkAreas/DOES_NOT_EXIST` 后，
+套件立刻报 `FAIL coffehouse/main missing dock support`（103 checks / 2 failures），改回即恢复。
+（套件只在失败时打印，正常项不输出，所以不能只看「没报错」就认为跑到了。）
+
+#### 顺带查出一条既有偶发断言（与 coffehouse 无关，未修）
+
+复跑时发现 `zone1/main rejects distant hull` **不稳定**：
+
+| 运行 | 结果 |
+|---|---|
+| 6 次（含一次改动前提交 `c1cd41c9` 的对照） | 5 次 `FAIL zone1/main rejects distant hull`，1 次通过 |
+
+它测的是「把船挪到泊位外 20 m 后 `transfer.hull_at_berth()` 应为 false」。在改动前的 `c1cd41c9` 上同样复现，
+**确认与本轮改动无关**。但它不是稳定基线红，而是**偶发** —— 既有交付记录里写的「`formal-facility-berths` 97/0」
+不准确，本轮如实更正。本轮**没有改这条断言**（属家园栈桥泊位，不在 coffehouse 范围内，改动需另立一轮）。
+6 次运行中 coffehouse 的 9 项从未失败。
+
