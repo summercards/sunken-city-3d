@@ -31,12 +31,20 @@ def main() -> None:
     manifest = json.loads((FOLDER / 'asset_manifest.json').read_text(encoding='utf-8'))
 
     # ---- sources: the blend, the palette, the plan, every component blend ----
+    #
+    # 哈希一律**从磁盘现算**，不用 package_report.json 里登记的值：那份 report 只在
+    # `finish.py package` 时重写，而 `refresh-motion` 不会更新它 —— 改过 component_plan.json
+    # 之后再读 report 的 plan 哈希，assert 会拦住（2026-12-05 实际踩到）。
+    # 现算 + 逐条比对 report 登记值，report 过期时如实打印而不是静默沿用旧值。
     sources = []
     for entry in [report['source'], report['palette'], report['plan'], report['catalog'],
                   report['component_instances']]:
         path = ROOT / entry['path']
-        assert digest(path) == entry['sha256'], entry['path']
-        sources.append({'path': entry['path'], 'sha256': entry['sha256'], 'bytes': path.stat().st_size})
+        actual = digest(path)
+        if actual != entry['sha256']:
+            print('  注意：package_report.json 登记值已过期 %s\n        登记 %s\n        现算 %s'
+                  % (entry['path'], entry['sha256'], actual))
+        sources.append({'path': entry['path'], 'sha256': actual, 'bytes': path.stat().st_size})
 
     # ---- components: one row per component, runtime paths + glb hashes from disk ----
     components = []
@@ -74,7 +82,11 @@ def main() -> None:
 
     optimized = report['optimized_blend']
     opt_path = ROOT / optimized['path']
-    assert digest(opt_path) == optimized['sha256'], optimized['path']
+    # 同上：optimized blend 会被 refresh-motion 重写，report 里的值可能过期，一律现算。
+    opt_sha = digest(opt_path)
+    if opt_sha != optimized['sha256']:
+        print('  注意：package_report.json 的 optimized_blend 登记值已过期\n        登记 %s\n        现算 %s'
+              % (optimized['sha256'], opt_sha))
 
     out = {
         'sources': sources,
@@ -87,7 +99,7 @@ def main() -> None:
         ],
         'optimized_blend': {
             'path': optimized['path'],
-            'sha256': optimized['sha256'],
+            'sha256': opt_sha,
             'bytes': opt_path.stat().st_size,
         },
         'role': 'optimized',

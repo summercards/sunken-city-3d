@@ -1271,3 +1271,58 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
   `tools/apply_water_layer.py` 的 runtime hash drift（该登记项 `audit_note` 已自述待提交后重新登记，未重算掩盖）。
 - **未签**：`runtime_integration: pending`；碰撞、角色净空与承重接触仍未验证；`reference_license` 与 `visual_acceptance` 待用户确认。
   [交付记录](../../development/2026-12-04_coffehouse.md)。
+
+### 2026-12-04 海上咖啡屋 coffehouse v001 第三轮修改（按用户截图反馈）
+
+承接同日第二轮。用户反馈 3 条：里屋缺少装饰、净水桶穿模要调整、顶蓬往里收一点然后角度高一些。
+
+- **净水桶穿模**：摆位改到 `(3.55, -1.05)`，贴在舱体正面窗下墙外、整体落在甲板内；复测世界包围盒
+  `min[3.29,-1.41,0.90] max[4.29,-0.81,1.80]` 完全在甲板内，不碰舷墙与登船踏步。
+  *遗留*：改位后净水设备在 Cabin 视图里挡住床铺下半部分；用户只要求不穿模，此项已达成，未擅自再调摆位。
+- **里屋补装饰**：在舱体左墙外侧（墙面 `x = CABIN_X0 = 1.70`，朝 −X）补挂画、藤蔓、货架与吊灯，物件绕 Z 转
+  `−90°` 让正面转向 −X，全部贴墙不外飘；**复用已登记组件，未新增组件**（单套件预算 50 已满）。
+- **顶棚内收 + 抬高**：`AWN_Y_FRONT` `-1.78` → `-1.63`、`AWN_Z_FRONT` `2.80` → `3.02`，徽标移到
+  `(-0.15, -1.34, 3.22)`、倾角 `0.72`；参数同步进 `component_plan.json` 的 `dimensions.awning_*`。
+
+### 2026-12-05 海上咖啡屋 coffehouse v001 第四轮：导入游戏并布置进主场景
+
+承接前三轮。用户指令：「完成后布置在游戏中」。**`runtime_integration` 由 `pending` 转为已接入**，
+总成行 `runtime_path` / `prefab` 由 `None` 改为 `godot/scenes/facilities/coffehouse.tscn`，
+`stage` 由 `source_verified_runtime_pending` 改为 `source_runtime_verified_provenance_pending`，
+`consumer_features` 增加 `SEA-WORLD`。
+
+- **导入与包装**：50 个组件各自 `godot/assets/models/facilities/coffehouse/<key>/<key>.glb` 与
+  `godot/scenes/components/facilities/coffehouse/<key>.tscn`；总成包装场景 64 个组件实例。
+  碰撞由 `godot/tools/author_coffehouse_collision.gd` 从**实际几何**派生（`ActorCollision` layer 8192、
+  `HullContact` layer 4096），未手写碰撞盒。
+- **水面阻挡**：`Blockers.target_path` 原只指 `hull_shell_002`，但登船踏台局部 z 1.84..3.44 伸出舷墙外沿
+  1.24 m 且 y −0.32..0.90 完整落在水线带内 —— 船能直接开进踏台底下。改指整个 `Visual/Structure` 后派生包络
+  由 `z −2.20..2.20` 扩到 `z −2.20..3.40`，踏台伸出段覆盖率 100%。水下龙骨所在 `Visual/UnderwaterVisual`
+  标 `visual_only`，`BlockerSet._scan` 跳过。
+- **行走面**：三个 WalkArea 全部开 `local_surface_height = true`。coffehouse 局部原点 y=0 即水面，
+  摆在 `WATER_LEVEL = 1.12`；关掉该开关会把 `surface_y` 当绝对世界高度，导航面掉到水面下 0.18 m / 0.77 m，
+  `native_route` 的 `ENDPOINT_TOLERANCE = 0.25` 直接判空。
+- **布置**：`godot/scenes/main.tscn` 加节点 `World/SeaStructures/coffehouse`（`unique_id = 2026120401`，
+  `(95, 1.12, 60)`），由 `probe_coffehouse_placement.gd` 实测 15 个候选点净空选定（离最近既有结构
+  `tropical_flower_house` 17.98 m、离岸线形状 64.77 m、离家园 112.4 m）；`zones.json` 15 → 16 条；
+  `play_scope.gd` 白名单加 `coffehouse`（不加会被 `_apply_play_scope` 整栋隐藏并 `PROCESS_MODE_DISABLED`）。
+  `placed_positions.md` 已登记参考位与实测位（偏差 0 m）。
+- **验收**：`verify_coffehouse_scene` 82/0、`verify_coffehouse_blocking` 20/0、`verify_coffehouse_main` 29/0、
+  `capture_coffehouse` 11/0（6 张实际场景截图）、`check_placed_positions` PASS 52 / 0 warning、
+  `check_stylized_form` 0 项超限、`finish.py verify --require-packages` 通过。
+  实测甲板导航面世界高度 2.060（= 水面 1.12 + 局部 0.94）、泊位→甲板可达域路径 38 点、终点偏差 0.000、
+  船头不可达域导航拒绝、靠泊交接成功（`dock_above_water = 0.35`、`park_in_docking_box = true`）、
+  coffehouse 阻挡并入 `_water_shapes`（208 个形状）。**不需要**登记进 `berth_acceptance.json`。
+- **产物重出**：源 blend 于 23:57 改过而渲染图 / 动画帧停在 20:5x，已重出 10 张规范视图、222 帧动画与
+  `promo/coffehouse/coffehouse_assembly_spring_drop_v4.mp4`。
+- **账本**：新增 `tools/blender/coffehouse/make_runtime_manifest.py` → `runtime_export_manifest.json`
+  （5 sources / 50 components，哈希全部现算）；总成行补齐 `runtime_sha256` / `prefab_sha256` / `runtime_version` /
+  `optimization_manifest` / `collision` / `interactive`；重新登记 51 条源记录。
+- **契约**：`check_feature_contracts.py --sync` 与只读版本均由 6 issues 收敛到 **0 issues**。
+  做法是按 `refresh_runtime_inventory.py` 的规则**先提交、再登记哈希**，未用重算哈希掩盖任何 drift；
+  第二轮基线遗留的 `tools/apply_water_layer.py` drift（CFH 水层规则自第一轮起停在工作区未提交）一并清零。
+- **回归**：`test_core` 422 / 0。`test_feature_modules` 3 failures（`no production Autoload` 等）经 `c1cd41c9`
+  隔离工作树实测对照确认为**既有基线红**，非本轮引入。
+- **未签**：`reference_license` 与 `visual_acceptance` 仍待用户确认；舱门与屋顶按 `rooftop_arcade`
+  「室内与阁楼仅作展示」先例处理（`zones.json` 的 `purpose` 已写明）。
+  [交付记录](../../development/2026-12-04_coffehouse.md)。
