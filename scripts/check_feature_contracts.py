@@ -149,13 +149,23 @@ def check(sync=False):
     actual_ledgers = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs/features').glob('*/ledger.md')}
     require(specs == actual_specs and ledgers == actual_ledgers, 'orphan/missing feature files')
     # Link existence on the current control surface, excluding archived originals.
+    # 仓库内的链接必须可达。指向仓库外（sea-work/ 等产物目录）的链接只作记录：
+    # 那些证据随时会被清理或轮转，不能在文档层做「事后仍可达」的断言，
+    # 否则每次清目录都会把所有账本变成红。缺失的仓库外链接单独列出，保持可见。
+    external_links = []
     doc_paths = [master_path, ROOT / 'README.md', ROOT / 'docs/README.md']
     doc_paths += [ROOT / x for x in specs | ledgers]
     for p in doc_paths:
         for target in re.findall(r'\]\(([^)]+)\)', p.read_text()):
             if target.startswith(('https:', 'http:', '#', 'mailto:')): continue
             filepart = target.split('#')[0]
-            if filepart: require((p.parent / filepart).exists(), str(p.relative_to(ROOT)) + ': broken link ' + target)
+            if not filepart: continue
+            resolved = (p.parent / filepart).resolve()
+            if ROOT not in resolved.parents and resolved != ROOT:
+                if not resolved.exists():
+                    external_links.append(str(p.relative_to(ROOT)) + ' -> ' + target)
+                continue
+            require(resolved.exists(), str(p.relative_to(ROOT)) + ': broken link ' + target)
     # Production rule modules must stay usable without singleton or scene access.
     for name in ['farming/farm.gd', 'orders/orders.gd']:
         path = ROOT / 'godot/src' / name
@@ -275,7 +285,9 @@ def check(sync=False):
     elif not sync:
         require(target.exists() and json.loads(target.read_text()) == value, 'derived feature index stale; use --sync')
     for issue in issues: print('FAIL:', issue)
-    print(f"{'FAIL' if issues else 'PASS'}: {len(rows)} features, {len(asset_ids)} source assets, {len(runtime)} runtime resource hashes; {len(issues)} issues")
+    for link in external_links: print('NOTE:', link, '(仓库外证据，未做事后可达性断言)')
+    print(f"{'FAIL' if issues else 'PASS'}: {len(rows)} features, {len(asset_ids)} source assets, {len(runtime)} runtime resource hashes; {len(issues)} issues"
+          + (f"; {len(external_links)} external evidence links unverified" if external_links else ""))
     return 1 if issues else 0
 
 

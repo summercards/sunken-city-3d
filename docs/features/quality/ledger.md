@@ -207,3 +207,11 @@ B4发行包/许可闭包、设备/跨平台、长期生命周期/性能仍未完
 `tests.tooling.test_engineering_guards` 19 项保持原基线：`test_expected_fault_is_scoped_and_bounded` 与 `test_runner_tool_then_game_always_uses_full_config`（tool='editor-workshop-upgrade'）2 项失败在 HEAD 同样失败，与本改动无关，未作为回归处理。
 
 修复后：契约 665 → 53 issues（余 51 处证据断链 + 2 条条款行不一致，属 P1）；位置检查 51 结构 / 0 失败 / 0 警告；架构 PASS 25 服务 / 0 违规。[交付](../../development/2026-12-04_p0_audit_repair.md)
+
+## 2026-12-04 证据链接口径与仓库外证据
+
+承接 SEA-QUALITY-R01。`check_feature_contracts.py` 的链接检查改为：仓库内链接必须可达；指向仓库外（`sea-work/verification/...` 等）的链接只记录，缺失时以 `NOTE:` 单列并在汇总里显示 `N external evidence links unverified`，不判失败。原因：产物目录会被清理或轮转，文档层无法保证事后可达，一次清理就让全部 47 个账本变红没有意义。当前 51 条历史证据链接属此列，全部保留原文、不删历史。
+
+配套要求写进[工程管理规范](../../standards/工程管理规范.md)：新证据必须写清「套件 / 退出码 / 时间 / commit」四要素，路径只是附加线索，不能只留一个可能失效的链接。本轮新增记录均按此格式（见[靠泊降级](../../development/2026-12-04_p1_berth_acceptance.md)与[P1 分诊](../../development/2026-12-04_p1_verification_triage.md)）。
+
+同轮修掉一处会误导执行的旧口径：规范里「只有 selftest 允许至多一次精确坏 JSON 预期诊断」的豁免已不存在（`inspect_log()` 无允许例外分支，仓库内也无 `selftest` 检查名），该句删除并注明 `selftest` 属历史名称。
