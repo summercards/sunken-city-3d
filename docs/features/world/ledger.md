@@ -854,3 +854,9 @@ R98 同一底图与索引已打包成 [单文件网页](../../../web/sea-surface
 | SEA-WORLD-R99 | 已将坐标限制在 [GDD §3.4](../../../GDD_V1.0.md#sea-surface-plan) 和设计用图册；海面和潜水图册的离线导出共用 `godot/tools/design_coordinates.gd`，正式运行时代码不引用。保留 50 米网格与坐标表，不改场景摆位、碰撞或存档。[范围与验证](../../development/2026-12-03_sea_surface_coordinate_grid.md#仅供设计的坐标)。 |
 
 **后续口径**：旧测绘坐标仍供设计；正式潜水按 [SEA-DIVE-R83–R85](../dive/spec.md#dive-grid-routing) 使用同格线的字母＋数字格，不新增玩家坐标界面。
+
+## 2026-12-04 摆放台账按主场景实测回填（P0）
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-WORLD-R13 | 2026-12-04 按 `main.tscn` 当前实测回填 [placed_positions.md](placed_positions.md)：rooftop_arcade / tunnel_floor_03 / water_building_005 / water_building_001 / tropical_flower_house 的实测位与缩放全部更新，香樟按现有 6 株重建（`Camphor03_Leaning` 由 `Camphor03_Leaning2` 承接、`Camphor04_TallNarrow` 已从主场景移除，原行转入文件内历史说明）。**已知例外**：`pastel_flower_harbor` 现挂在 `World/SeaStructures/tunnel_floor_01/Camphor03_Leaning4` 下，与本条“放在 `World/SeaStructures` 下”不一致；按用户 2026-12-04 决定保留该结构，台账记父级局部坐标，换算世界位 `(208.74865, -10.44144, 55.18388)`、世界等比 2.978，位置检查不按世界坐标比对该节点。旧登记的实测位在工作区与 HEAD 均无对应，系一次未提交的整体布局改动，经确认后作为正式结果落地。位置检查 50 结构 11 失败 → **51 结构 0 失败 0 警告**。[交付](../../development/2026-12-04_p0_audit_repair.md) |

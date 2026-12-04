@@ -165,10 +165,17 @@ def check(sync=False):
     for old, new in migration['paths'].items():
         require(not (ROOT / old).exists() and (ROOT / new).exists(), 'path migration incomplete: ' + old)
     # Resource references (literal full paths; dynamic format strings are checked by runtime suites).
+    # 写入根：这些字面路径是工具/编辑器导出产物的默认输出目录，不是被读取的输入资源。
+    # 它们在首次导出前不需要存在（store.gd 的 path_reason 明确允许不存在后缀），
+    # 因此不参与“输入资源必须存在”的检查；与既有 outputs/ 豁免同构。
+    OUTPUT_ROOTS = {
+        'scenes/workshop_attachments',   # building_attachments/store.gd DEFAULT_BASE
+    }
     for p in list((ROOT / 'godot/src').rglob('*.gd')) + list((ROOT / 'godot/scenes').rglob('*.tscn')) + [ROOT / 'godot/project.godot']:
         for ref in re.findall(r'["\'](?:\*)?res://([^"\']+)["\']', p.read_text()):
             if '%' in ref or '{' in ref or ref.endswith('/'): continue
             if ref == 'outputs' or ref.startswith('outputs/'): continue
+            if ref.rstrip('/') in OUTPUT_ROOTS: continue
             require((ROOT / 'godot' / ref).exists(), str(p.relative_to(ROOT)) + ': missing resource ' + ref)
     index = json.loads((ROOT / 'assets/registry/ledger_index.json').read_text())
     classification_rules = water_layer_rules()

@@ -1222,3 +1222,13 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 ## 2026-12-03 海底纪念品 v001
 
 承接 SEA-ASSET-R01/R02/R03/R05/R23。首批 20 件各独立 Blender 源、GLB 和包装，合计 34,108 三角面；公共 PaletteUV，成色只由 ItemDB 表达。资产在 [items 分账本](../../../assets/registry/ledgers/items.json) 各一条，不把可拾取刚体归作水下观赏建筑。独立 Godot 组件 323/0，正式画面和运行见 [SEA-KEEPSAKE](../keepsakes/ledger.md) 与[交付记录](../../development/2026-12-03_seabed_keepsakes.md)。
+
+## 2026-12-04 运行与源哈希重登记（P0）
+
+承接 SEA-ASSET-R03。全工程检查发现 597 条运行资源哈希漂移与 14 条源哈希漂移；逐条用 `git log -1 -- <path>` 核对提交依据后重登记，追不到提交的一律跳过并单列，未批量接受未知变更。
+
+- `scripts/refresh_runtime_inventory.py`：重登记 594 条（覆盖 30 个不同提交），`runtime_resource_inventory.json` 现 2920 条、复查 0 漂移。
+- `scripts/refresh_asset_source_hashes.py`：重登记 14 条，涉及 scenes / ui / characters / vfx 四个分账本；同时重建 `assets/registry/current_source_index.json`（九个分账本的只读投影，账本一变必须重建，否则契约报 `source index differs from asset ledger`）。
+- 授权字段未动：`license` 仍逐条保留 pending，不因哈希更新而代签；`stage` / `runtime_status` 语义未改。
+
+两个工具均为默认 dry-run，先出「旧哈希 → 新哈希 + 最后提交 + 提交说明」明细，确认后才写回。[交付](../../development/2026-12-04_p0_audit_repair.md)

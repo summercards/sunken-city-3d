@@ -199,3 +199,11 @@ B4发行包/许可闭包、设备/跨平台、长期生命周期/性能仍未完
 ## 2026-11-19 白盒海上 3C 分层验证
 
 承接 SEA-QUALITY-R01–R05（规则不改）：`minimal-skiff` 与 `visual-minimal-skiff` 走默认入口，无头和真实窗口脚本输入分列；旧入口另用隔离导入批。保留斜碰、拖拽及旧导入缓存失败；拒绝场景是预期业务结果，不是白名单引擎错误。报告、设备与未验项见[交付](../../development/2026-11-19_minimal_sea_3c.md#补读与契约复核)。
+
+## 2026-12-04 P0 门禁修复
+
+承接 SEA-QUALITY-R04。`check_feature_contracts.py` 的资源引用检查新增 `OUTPUT_ROOTS` 白名单：`res://scenes/workshop_attachments` 是编辑器候选导出根（`building_attachments/store.gd` 的 `path_reason` 明确允许不存在，`create_directory` 首次导出时自建整条路径），与被读取的输入资源语义不同，与既有 `outputs/` 豁免同构。**输入资源缺失仍然失败**，未放宽校验范围。
+
+`tests.tooling.test_engineering_guards` 19 项保持原基线：`test_expected_fault_is_scoped_and_bounded` 与 `test_runner_tool_then_game_always_uses_full_config`（tool='editor-workshop-upgrade'）2 项失败在 HEAD 同样失败，与本改动无关，未作为回归处理。
+
+修复后：契约 665 → 53 issues（余 51 处证据断链 + 2 条条款行不一致，属 P1）；位置检查 51 结构 / 0 失败 / 0 警告；架构 PASS 25 服务 / 0 违规。[交付](../../development/2026-12-04_p0_audit_repair.md)
