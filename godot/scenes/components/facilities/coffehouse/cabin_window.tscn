@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/cabin_window/cabin_window.glb" id="visual"]
+
+[node name="cabin_window" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-CABIN-WINDOW"
+metadata/asset_version = "v001"
+metadata/asset_key = "cabin_window"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

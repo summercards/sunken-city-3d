@@ -1,0 +1,58 @@
+{
+  "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+  "name": "蛋糕台",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/cake_stand.blend",
+  "source_sha256": "c96ff199d806ae281882a339c153327141ed993aeb109eb56c9c8f32ac4eceb9",
+  "manifest": "art_source/scenes/coffehouse/v001/components/cake_stand.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.23999999463558197,
+      -0.23999999463558197,
+      0.0
+    ],
+    "max_m": [
+      0.23999999463558197,
+      0.23999999463558197,
+      0.44999998807907104
+    ],
+    "size_m": [
+      0.47999998927116394,
+      0.47999998927116394,
+      0.44999998807907104
+    ]
+  },
+  "asset_key": "cake_stand",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-CAKE-STAND",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

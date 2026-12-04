@@ -1,0 +1,58 @@
+{
+  "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+  "name": "舱门",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/cabin_door.blend",
+  "source_sha256": "63f5fcc324a5c33456a72f45b8c67f0086c6bd0c471c29a42b84f7b802acd083",
+  "manifest": "art_source/scenes/coffehouse/v001/components/cabin_door.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      1.7579624652862549,
+      -0.6000000238418579,
+      0.0
+    ],
+    "max_m": [
+      2.8420374393463135,
+      -0.22808820009231567,
+      1.8666043281555176
+    ],
+    "size_m": [
+      1.0840749740600586,
+      0.37191182374954224,
+      1.8666043281555176
+    ]
+  },
+  "asset_key": "cabin_door",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-CABIN-DOOR",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

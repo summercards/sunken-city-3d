@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/straw_cup/straw_cup.glb" id="visual"]
+
+[node name="straw_cup" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-STRAW-CUP"
+metadata/asset_version = "v001"
+metadata/asset_key = "straw_cup"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

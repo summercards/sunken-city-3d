@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/hanging_cups/hanging_cups.glb" id="visual"]
+
+[node name="hanging_cups" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-HANGING-CUPS"
+metadata/asset_version = "v001"
+metadata/asset_key = "hanging_cups"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

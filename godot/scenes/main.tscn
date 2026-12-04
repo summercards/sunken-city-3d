@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" path="res://scenes/facilities/tropical_flower_house.tscn" id="tropical_flower_house"]
 [ext_resource type="Script" uid="uid://bnlpdixomk08r" path="res://src/ambient/vegetation/wind_controller.gd" id="vegetation_wind"]
 [ext_resource type="PackedScene" path="res://scenes/facilities/water_building_005.tscn" id="water_building_005"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/coffehouse.tscn" id="coffehouse"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_chjal"]
 _surfaces = [{
@@ -370,6 +371,9 @@ transform = Transform3D(1.2039902, 0, -0.0048402767, 0, 1.204, 0, 0.0048402767, 
 
 [node name="tropical_flower_house" parent="World/SeaStructures" unique_id=1307716665 instance=ExtResource("tropical_flower_house")]
 transform = Transform3D(2.0731485, 0, 0.08764003, 0, 2.075, 0, -0.08764003, 0, 2.0731485, 62.143036, -11.493005, 67.375084)
+
+[node name="coffehouse" parent="World/SeaStructures" unique_id=2026120401 instance=ExtResource("coffehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 1.12, 60)
 
 [node name="Interior" parent="World" unique_id=1830010001 instance=ExtResource("37_bedroom")]
 

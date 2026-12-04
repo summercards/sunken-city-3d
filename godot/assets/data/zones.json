@@ -613,6 +613,33 @@
     "scene_binding": "World/SeaStructures/rooftop_arcade"
   },
   {
+    "id": "coffehouse",
+    "name": "海上咖啡屋",
+    "role": "landmark",
+    "purpose": "船形咖啡吧：主甲板 L 形吧台与四张吧凳，右侧卧室舱，屋顶咖啡园；可停船登甲板，室内与屋顶仅作展示。",
+    "unlock": null,
+    "origin": [
+      95.0,
+      1.12,
+      60.0
+    ],
+    "camera": [
+      95.0,
+      2.5,
+      60.0
+    ],
+    "hover": [
+      95.0,
+      5.0,
+      60.0
+    ],
+    "site": null,
+    "landings": [],
+    "walk": [],
+    "harbor": [],
+    "scene_binding": "World/SeaStructures/coffehouse"
+  },
+  {
     "id": "rooftop_ranch",
     "name": "顶层牧场",
     "role": "facility",

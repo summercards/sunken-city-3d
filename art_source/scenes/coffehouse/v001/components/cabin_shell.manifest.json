@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+  "name": "卧室舱外壳",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/cabin_shell.blend",
+  "source_sha256": "eb2847d9d48acaf3a6ac5397b0e5365ff0b053f9c95c3b4f4ff538f2d3a56e06",
+  "manifest": "art_source/scenes/coffehouse/v001/components/cabin_shell.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      1.6999999284744263,
+      -0.5499999523162842,
+      0.0
+    ],
+    "max_m": [
+      4.299999713897705,
+      1.75,
+      2.3000001907348633
+    ],
+    "size_m": [
+      2.599999785423279,
+      2.299999952316284,
+      2.3000001907348633
+    ]
+  },
+  "asset_key": "cabin_shell",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-CABIN-SHELL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

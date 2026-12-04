@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+  "name": "吸管杯",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/straw_cup.blend",
+  "source_sha256": "9665f371736554f8af9a35e15b6423474ae78aca0360b5175db13f5957568a62",
+  "manifest": "art_source/scenes/coffehouse/v001/components/straw_cup.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.06499999761581421,
+      -0.061818674206733704,
+      0.0
+    ],
+    "max_m": [
+      0.06499999761581421,
+      0.061818674206733704,
+      0.2407829612493515
+    ],
+    "size_m": [
+      0.12999999523162842,
+      0.12363734841346741,
+      0.2407829612493515
+    ]
+  },
+  "asset_key": "straw_cup",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-STRAW-CUP",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -1,0 +1,284 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/sea_supply_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://src/world/blocker_set.gd" id="blocker"]
+[ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk"]
+[ext_resource type="Script" path="res://src/navigation/landing_point.gd" id="landing"]
+[ext_resource type="PackedScene" path="res://scenes/components/docking_area.tscn" id="dock_area"]
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/coffehouse_actor_collision.scn" id="actor_collision"]
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/coffehouse_hull_collision.scn" id="hull_collision"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/awning.tscn" id="awning"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/awning_pole.tscn" id="awning_pole"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/back_wall.tscn" id="back_wall"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bar_counter.tscn" id="bar_counter"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bar_stool.tscn" id="bar_stool"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bean_grinder.tscn" id="bean_grinder"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bean_jar.tscn" id="bean_jar"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bean_sack.tscn" id="bean_sack"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bedside_lamp.tscn" id="bedside_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/boarding_platform.tscn" id="boarding_platform"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bow_bench.tscn" id="bow_bench"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/bow_rail.tscn" id="bow_rail"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/cabin_door.tscn" id="cabin_door"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/cabin_front.tscn" id="cabin_front"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/cabin_shell.tscn" id="cabin_shell"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/cabin_window.tscn" id="cabin_window"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/cake_stand.tscn" id="cake_stand"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/coffee_bags.tscn" id="coffee_bags"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/coffee_bush.tscn" id="coffee_bush"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/counter_towel.tscn" id="counter_towel"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/deck_floor.tscn" id="deck_floor"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/espresso_machine.tscn" id="espresso_machine"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/fender.tscn" id="fender"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/flag.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/hanging_cups.tscn" id="hanging_cups"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/hull_shell.tscn" id="hull_shell"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/keel.tscn" id="keel"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/lantern.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/life_ring.tscn" id="life_ring"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/menu_board.tscn" id="menu_board"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/net_bag.tscn" id="net_bag"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pendant_lamp.tscn" id="pendant_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pergola_canopy.tscn" id="pergola_canopy"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pergola_frame.tscn" id="pergola_frame"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/potted_plant.tscn" id="potted_plant"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pour_over.tscn" id="pour_over"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/roof_crate.tscn" id="roof_crate"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/roof_planter_box.tscn" id="roof_planter_box"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/roof_rail.tscn" id="roof_rail"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/roof_slab.tscn" id="roof_slab"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/rope_ladder.tscn" id="rope_ladder"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/shelf_jars.tscn" id="shelf_jars"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/side_table.tscn" id="side_table"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/straw_cup.tscn" id="straw_cup"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/vine_plant.tscn" id="vine_plant"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/wall_frame.tscn" id="wall_frame"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/water_outlet.tscn" id="water_outlet"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/water_purifier.tscn" id="water_purifier"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/watering_can.tscn" id="watering_can"]
+
+[node name="coffehouse" type="Node3D"]
+script = ExtResource("zone")
+zone_id = "coffehouse"
+zone_label = "海上咖啡屋"
+asset_id = "SEA-SCENE-CFH"
+role = "landmark"
+water_layer = "amphibious"
+water_layer_role = "entity"
+metadata/asset_id = "SEA-SCENE-CFH"
+metadata/asset_version = "v001"
+metadata/building_class = "above_water"
+metadata/source_version = "v001"
+metadata/component_count = 50
+metadata/instance_count = 64
+metadata/deck_top_local = 0.94
+metadata/deck_reachable_area_m2 = 1.1116
+metadata/deck_unreachable_area_m2 = 6.246
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Structure" type="Node3D" parent="Visual"]
+
+[node name="Furnishings" type="Node3D" parent="Visual"]
+
+[node name="Plants" type="Node3D" parent="Visual"]
+
+[node name="UnderwaterVisual" type="Node3D" parent="Visual"]
+metadata/visual_only = true
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/water_layer_role = "part"
+
+[node name="awning_012" parent="Visual/Structure" instance=ExtResource("awning")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.817534, 0)
+[node name="awning_pole_013" parent="Visual/Structure" instance=ExtResource("awning_pole")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86833, 0)
+[node name="back_wall_005" parent="Visual/Structure" instance=ExtResource("back_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="bar_counter_006" parent="Visual/Structure" instance=ExtResource("bar_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="bar_stool_025" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.9, 1.15)
+[node name="bar_stool_026" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.9, 1.15)
+[node name="bar_stool_027" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.9, 1.15)
+[node name="bar_stool_028" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.9, 1.15)
+[node name="bean_grinder_032" parent="Visual/Furnishings" instance=ExtResource("bean_grinder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.8, 0.22)
+[node name="bean_jar_035" parent="Visual/Furnishings" instance=ExtResource("bean_jar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.8, 0.68)
+[node name="bean_sack_061" parent="Visual/Structure" instance=ExtResource("bean_sack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 3.455, -0.4)
+[node name="bed_044" parent="Visual/Furnishings" instance=ExtResource("bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.02, -1.15)
+[node name="bedside_lamp_045" parent="Visual/Furnishings" instance=ExtResource("bedside_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.5, -1.55)
+[node name="boarding_platform_004" parent="Visual/Structure" instance=ExtResource("boarding_platform")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+[node name="bow_bench_030" parent="Visual/Furnishings" instance=ExtResource("bow_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 0.9, 0.95)
+[node name="bow_rail_015" parent="Visual/Structure" instance=ExtResource("bow_rail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="cabin_door_009" parent="Visual/Structure" instance=ExtResource("cabin_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="cabin_front_008" parent="Visual/Structure" instance=ExtResource("cabin_front")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="cabin_shell_007" parent="Visual/Structure" instance=ExtResource("cabin_shell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="cabin_window_010" parent="Visual/Structure" instance=ExtResource("cabin_window")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
+[node name="cake_stand_034" parent="Visual/Furnishings" instance=ExtResource("cake_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.8, 0.3)
+[node name="coffee_bags_040" parent="Visual/Furnishings" instance=ExtResource("coffee_bags")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2.33, -1.48)
+[node name="coffee_bush_056" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 3.692883, 0.42)
+[node name="coffee_bush_057" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.65, 3.687672, 0.42)
+[node name="coffee_bush_058" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 1.6, 3.695489, 0.42)
+[node name="coffee_bush_059" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 2.55, 3.690278, 0.42)
+[node name="counter_towel_037" parent="Visual/Furnishings" instance=ExtResource("counter_towel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.448, 0.8)
+[node name="deck_floor_003" parent="Visual/Structure" instance=ExtResource("deck_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+[node name="espresso_machine_031" parent="Visual/Furnishings" instance=ExtResource("espresso_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.795, 0.25)
+[node name="fender_020" parent="Visual/Structure" instance=ExtResource("fender")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+[node name="flag_014" parent="Visual/Structure" instance=ExtResource("flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.667674, 0)
+[node name="hanging_cups_038" parent="Visual/Furnishings" instance=ExtResource("hanging_cups")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.75, -0.2)
+[node name="hull_shell_002" parent="Visual/Structure" instance=ExtResource("hull_shell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+[node name="keel_001" parent="Visual/UnderwaterVisual" instance=ExtResource("keel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0)
+[node name="lantern_043" parent="Visual/Furnishings" instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 2.83, 1)
+[node name="life_ring_023" parent="Visual/Structure" instance=ExtResource("life_ring")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675285, 0)
+[node name="menu_board_022" parent="Visual/Structure" instance=ExtResource("menu_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+[node name="net_bag_024" parent="Visual/Structure" instance=ExtResource("net_bag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.684474, 0)
+[node name="pendant_lamp_041" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 2.25, 0.9)
+[node name="pendant_lamp_042" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.25, 0.85)
+[node name="pendant_lamp_051" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.47, -0.4)
+[node name="pergola_canopy_018" parent="Visual/Structure" instance=ExtResource("pergola_canopy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.225, 0)
+[node name="pergola_frame_017" parent="Visual/Structure" instance=ExtResource("pergola_frame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.398637, 0)
+[node name="potted_plant_064" parent="Visual/Plants" instance=ExtResource("potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.8, 0.3)
+[node name="pour_over_033" parent="Visual/Furnishings" instance=ExtResource("pour_over")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.8, 0.3)
+[node name="roof_crate_060" parent="Visual/Structure" instance=ExtResource("roof_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 3.445, -0.62)
+[node name="roof_planter_box_052" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 3.445, 0.42)
+[node name="roof_planter_box_053" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 3.445, 0.42)
+[node name="roof_planter_box_054" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.445, 0.42)
+[node name="roof_planter_box_055" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 3.445, 0.42)
+[node name="roof_rail_016" parent="Visual/Structure" instance=ExtResource("roof_rail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+[node name="roof_slab_011" parent="Visual/Structure" instance=ExtResource("roof_slab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="rope_ladder_019" parent="Visual/Structure" instance=ExtResource("rope_ladder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.899197, 0)
+[node name="shelf_jars_039" parent="Visual/Furnishings" instance=ExtResource("shelf_jars")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 2.13, -1.5)
+[node name="shelf_jars_050" parent="Visual/Furnishings" instance=ExtResource("shelf_jars")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.52, 0.98, -0.55)
+[node name="side_table_029" parent="Visual/Furnishings" instance=ExtResource("side_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.9, 1.15)
+[node name="straw_cup_036" parent="Visual/Furnishings" instance=ExtResource("straw_cup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.8, 0.2)
+[node name="vine_plant_049" parent="Visual/Plants" instance=ExtResource("vine_plant")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.64, 1.970218, -1.15)
+[node name="vine_plant_063" parent="Visual/Plants" instance=ExtResource("vine_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.000218, -1.62)
+[node name="wall_frame_046" parent="Visual/Furnishings" instance=ExtResource("wall_frame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.13, -1.66)
+[node name="wall_frame_048" parent="Visual/Furnishings" instance=ExtResource("wall_frame")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.66, 1.83, -0.3)
+[node name="water_outlet_021" parent="Visual/Structure" instance=ExtResource("water_outlet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+[node name="water_purifier_047" parent="Visual/Furnishings" instance=ExtResource("water_purifier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.9, 1.05)
+[node name="watering_can_062" parent="Visual/Structure" instance=ExtResource("watering_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.62, 3.445, -1.1)
+
+[node name="WalkAreas" type="Node3D" parent="."]
+
+[node name="Walk_coffehouse_deck" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk")
+area_id = "coffehouse_deck"
+scene_collision = true
+zone_id = "coffehouse"
+local_surface_height = true
+surface_y = 0.94
+span_min = 0.64
+span_max = 1.39
+body_radius = 0.0
+rects = [Rect2(0.96, 1.62, 0.02, 0.02), Rect2(0.98, 1.62, 0.76, 0.16), Rect2(1, 1.6, 0.74, 0.02), Rect2(1.06, 1.58, 0.68, 0.02), Rect2(1.1, 1.56, 0.64, 0.02), Rect2(1.14, 1.54, 0.6, 0.02), Rect2(1.18, 1.52, 0.58, 0.02), Rect2(1.2, 1.5, 0.56, 0.02), Rect2(1.22, 1.48, 0.56, 0.02), Rect2(1.24, 1.46, 0.54, 0.02), Rect2(1.26, 1.44, 0.54, 0.02), Rect2(1.28, 1.4, 0.54, 0.04), Rect2(1.3, 1.38, 0.58, 0.02), Rect2(1.32, 1.34, 0.66, 0.04), Rect2(1.34, 1.28, 1.3, 0.06), Rect2(1.36, 1.04, 1.7, 0.16), Rect2(1.36, 1.2, 1.72, 0.08), Rect2(1.6, 1.02, 1.46, 0.02), Rect2(1.7, 1, 1.36, 0.02), Rect2(1.76, 0.98, 1.3, 0.02), Rect2(1.8, 0.96, 1.26, 0.02), Rect2(1.82, 0.94, 1.24, 0.02), Rect2(1.82, 1.4, 0.02, 0.02), Rect2(1.84, 0.92, 1.22, 0.02), Rect2(1.86, 0.9, 1.2, 0.02), Rect2(1.88, 0.88, 1.2, 0.02), Rect2(1.9, 0.82, 0.82, 0.02), Rect2(1.9, 0.84, 0.86, 0.02), Rect2(1.9, 0.86, 0.94, 0.02), Rect2(1.92, 0.8, 0.76, 0.02), Rect2(1.96, 0.78, 0.52, 0.02), Rect2(1.98, 1.34, 0.36, 0.02), Rect2(2, 0.76, 0.42, 0.02), Rect2(2.02, 0.74, 0.34, 0.02), Rect2(2.04, 0.72, 0.28, 0.02), Rect2(2.06, 0.7, 0.22, 0.02), Rect2(2.08, 0.68, 0.16, 0.02), Rect2(2.64, 1.28, 0.28, 0.04), Rect2(2.92, 1.28, 0.18, 0.02)]
+
+[node name="Walk_coffehouse_platform" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk")
+area_id = "coffehouse_platform"
+scene_collision = true
+zone_id = "coffehouse"
+local_surface_height = true
+surface_y = 0.35
+span_min = 0.05
+span_max = 0.65
+body_radius = 0.0
+rects = [Rect2(0.44, 2.79, 1.82, 0.64), Rect2(0.48, 3.43, 1.74, 0.02), Rect2(2.26, 2.79, 0.02, 0.14), Rect2(2.26, 2.97, 0.02, 0.18), Rect2(2.26, 3.19, 0.02, 0.2)]
+
+[node name="Walk_coffehouse_ramp" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk")
+area_id = "coffehouse_ramp"
+scene_collision = true
+zone_id = "coffehouse"
+local_surface_height = true
+surface_y = 0.35
+span_min = 0.3
+span_max = 0.99
+body_radius = 0.0
+surface_triangles = PackedVector3Array(0.98, 0.94, 1.78, 0.919406, 0.94, 2.12, 1.793861, 0.94, 2.12, 0.98, 0.94, 1.78, 1.793861, 0.94, 2.12, 1.74, 0.94, 1.78, 0.919406, 0.94, 2.12, 0.8, 0.35, 2.79, 1.9, 0.35, 2.79, 0.919406, 0.94, 2.12, 1.9, 0.35, 2.79, 1.793861, 0.94, 2.12)
+
+[node name="Landing_main" type="Marker3D" parent="WalkAreas/Walk_coffehouse_platform"]
+position = Vector3(1.35, 0.35, 3.11)
+script = ExtResource("landing")
+landing_label = "海上咖啡屋"
+
+[node name="BoatPark" type="Marker3D" parent="WalkAreas/Walk_coffehouse_platform/Landing_main"]
+position = Vector3(0, -0.35, 2.15)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="DockEdge" type="Marker3D" parent="WalkAreas/Walk_coffehouse_platform/Landing_main"]
+position = Vector3(0, 0, 0.45)
+
+[node name="DockingArea" parent="WalkAreas/Walk_coffehouse_platform/Landing_main/DockEdge" instance=ExtResource("dock_area")]
+position = Vector3(0, -0.35, 0.9)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="ActorCollision" parent="." instance=ExtResource("actor_collision")]
+
+[node name="HullContact" parent="." instance=ExtResource("hull_collision")]
+
+[node name="Blockers" type="Node3D" parent="."]
+script = ExtResource("blocker")
+target_path = NodePath("../Visual/Structure")
+cell = 0.2
+

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/bow_rail/bow_rail.glb" id="visual"]
+
+[node name="bow_rail" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-BOW-RAIL"
+metadata/asset_version = "v001"
+metadata/asset_key = "bow_rail"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

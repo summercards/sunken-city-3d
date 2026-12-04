@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/watering_can/watering_can.glb" id="visual"]
+
+[node name="watering_can" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-WATERING-CAN"
+metadata/asset_version = "v001"
+metadata/asset_key = "watering_can"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

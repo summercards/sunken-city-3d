@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+  "name": "盆栽",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "plant",
+  "category_label": "花草",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "plant"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/potted_plant.blend",
+  "source_sha256": "a173078527774b52c5bd9d34d92f2bf320777e97260b55903fb57d08c412b6d1",
+  "manifest": "art_source/scenes/coffehouse/v001/components/potted_plant.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.14499999582767487,
+      -0.1498270332813263,
+      0.0
+    ],
+    "max_m": [
+      0.14499999582767487,
+      0.1498270332813263,
+      0.6104354858398438
+    ],
+    "size_m": [
+      0.28999999165534973,
+      0.2996540665626526,
+      0.6104354858398438
+    ]
+  },
+  "asset_key": "potted_plant",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-POTTED-PLANT",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

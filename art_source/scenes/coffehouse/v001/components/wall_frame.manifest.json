@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+  "name": "挂画",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/wall_frame.blend",
+  "source_sha256": "96bcb86f465d1320cbde3858f87af4af093e17dea2311db5293f561f408c0c4b",
+  "manifest": "art_source/scenes/coffehouse/v001/components/wall_frame.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.3100000023841858,
+      -0.05000000074505806,
+      0.0
+    ],
+    "max_m": [
+      0.3100000023841858,
+      0.02500000037252903,
+      0.4399999976158142
+    ],
+    "size_m": [
+      0.6200000047683716,
+      0.07500000111758709,
+      0.4399999976158142
+    ]
+  },
+  "asset_key": "wall_frame",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-WALL-FRAME",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

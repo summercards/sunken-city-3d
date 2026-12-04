@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+  "name": "咖啡树",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "plant",
+  "category_label": "花草",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "plant"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/coffee_bush.blend",
+  "source_sha256": "23f6d182483f12d552d274ef775d4d5c057b696326856763f4cfd4949ac93608",
+  "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bush.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.2501809000968933,
+      -0.2387656271457672,
+      0.0
+    ],
+    "max_m": [
+      0.2665702700614929,
+      0.26842936873435974,
+      1.162414789199829
+    ],
+    "size_m": [
+      0.5167511701583862,
+      0.507194995880127,
+      1.162414789199829
+    ]
+  },
+  "asset_key": "coffee_bush",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-COFFEE-BUSH",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

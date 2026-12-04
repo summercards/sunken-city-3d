@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/bar_counter/bar_counter.glb" id="visual"]
+
+[node name="bar_counter" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-BAR-COUNTER"
+metadata/asset_version = "v001"
+metadata/asset_key = "bar_counter"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

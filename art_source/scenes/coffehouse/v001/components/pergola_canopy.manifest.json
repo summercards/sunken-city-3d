@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+  "name": "布幔",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/pergola_canopy.blend",
+  "source_sha256": "69f41ec8b8753aec04ab3ef835bb24fa781771d23095951d4d53c38603ecfddd",
+  "manifest": "art_source/scenes/coffehouse/v001/components/pergola_canopy.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      0.020164838060736656,
+      0.024019239470362663,
+      0.0
+    ],
+    "max_m": [
+      3.299835205078125,
+      1.5259807109832764,
+      0.44781494140625
+    ],
+    "size_m": [
+      3.2796703670173883,
+      1.5019614715129137,
+      0.44781494140625
+    ]
+  },
+  "asset_key": "pergola_canopy",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-PERGOLA-CANOPY",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

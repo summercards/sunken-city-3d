@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+  "name": "甲板铺板",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/deck_floor.blend",
+  "source_sha256": "2529e3d0a1d31e7d94068918280da1dcdc511840894f76e4f27c4799d3cb2b2b",
+  "manifest": "art_source/scenes/coffehouse/v001/components/deck_floor.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -4.997000217437744,
+      -1.8441463708877563,
+      0.0
+    ],
+    "max_m": [
+      4.75,
+      1.8441463708877563,
+      0.24500000476837158
+    ],
+    "size_m": [
+      9.747000217437744,
+      3.6882927417755127,
+      0.24500000476837158
+    ]
+  },
+  "asset_key": "deck_floor",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-DECK-FLOOR",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -1232,3 +1232,42 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 - 授权字段未动：`license` 仍逐条保留 pending，不因哈希更新而代签；`stage` / `runtime_status` 语义未改。
 
 两个工具均为默认 dry-run，先出「旧哈希 → 新哈希 + 最后提交 + 提交说明」明细，确认后才写回。[交付](../../development/2026-12-04_p0_audit_repair.md)
+
+## 2026-12-04 海上咖啡屋 coffehouse v001
+
+承接 SEA-ASSET-R01/R02/R03/R04/R05/R06。按用户参考图在 Blender 5.3.0 内经 Blender MCP（safe mode 开启）完成船形咖啡屋建模、室内结构与物件、组装下落动画、逐组件打包与登记；设施名 **coffehouse**，AssetID `SEA-SCENE-CFH`。
+
+- **源与规模**：`art_source/scenes/coffehouse/v001/coffehouse.blend`（890,648 bytes，sha256 `f8d3f768…6c50`）。50 个组件（建筑结构 24 / 固定设施与陈设 23 / 花草 3）、60 个静态实例；母版 810 个网格全部闭合流形，39,346 多边形 / 72,946 三角面，边界边、线边、非流形边、非流形顶点、游离顶点、反绕边均为 0。
+- **海上建筑分类**：`building_class: above_water`。水层按 `tools/apply_water_layer.py` 新登记的 `SEA-SCENE-CFH` 规则：总成 `amphibious/entity`；船壳等 46 件 `surface/part`；水下龙骨 `SEA-SCENE-CFH-KEEL` 为 `submerged/part` 并加入 `UNDERWATER_VISUAL_COMPONENTS`；屋顶咖啡树、藤蔓、盆栽三件 `none/none`（不承担建筑空间职责）。
+- **室内结构与物件**：23 件家具与陈设各自独立 AssetID 并进账本，含 L 形吧台、意式咖啡机、磨豆机、手冲壶、蛋糕台、咖啡豆罐、吊杯架、背墙货架、咖啡豆袋、卧室床铺、床头灯、挂画、净水设备、喷壶等；舱门净洞 0.8×1.5 m 与圆角窗洞 1.1×1.0 m 为真实开口（由六块墙板围出，非贴图）。
+- **组装动画**：`spring_drop_v4`，1–222 帧 / 24 fps，固定正交镜头，60 个实例只对 `location` Z 打关键帧、无可见性轨道。七阶段到位数 0/1/7/14/22/44/60 严格递增，末帧与静态总成 0 偏差（`MATRIX_TOL=1e-4`）；竖直运动 13,320 帧样本 0 错误，最小画外余量 0.16 m，最小连续穿越上沿 2.58 帧。成片 `promo/coffehouse/coffehouse_assembly_spring_drop_v4.mp4`。
+- **校验**：`finish.py verify --require-packages` 通过（50 个独立包与优化副本重开全过）；`validate_sea_scene.py` 的 16 项 PaletteUV / 材质检查全过，四材质角色 `SEA_Matte` / `SEA_Metal` / `SEA_Gloss` / `SEA_Emission`，色板外链共用已登记的 `SEA-PALETTE-COZY-64`，未新建、未复制进包。
+- **倾斜风格化例外**：现行 skill 为「工整优先」，按用户指令让倾斜只落在船体舷侧外飘、顶棚立柱与旗杆外倾、顶棚布面下垂、种植箱与货架微倾、招牌与菜单板斜挂，承重主体保持水平垂直；例外登记在 `component_plan.json` 的 `form_style_notes`。`stylized_form` 用 `rule_version: 2`，`check_stylized_form.py` 结论 0 项超限。
+- **交付范围**：不含海水网格、不含草对象（游戏内刷）、不含人物。
+- **登记**：51 条源记录进 `scenes.json`，`current_source_index.json` 同步重建，`buildings_above_water.json` +47、`buildings_underwater.json` +1（龙骨），`building_names.md` 水上第 22 栋。契约检查登记前后均 **54 issues，零新增**（源资产 1287 → 1338）。
+- **未签**：`runtime_integration: pending`（Godot 未接入，`runtime_path` 为 `None`）；承重与支撑接触、角色净空、碰撞及穿插均未验证；`reference_license` 与 `visual_acceptance` 待用户确认。[交付记录](../../development/2026-12-04_coffehouse.md)。
+
+### 2026-12-04 海上咖啡屋 coffehouse v001 第二轮修改（按用户参考图反馈）
+
+承接同日首次登记。用户反馈 5 条：屋顶种植要有培养土与木头箱子、一楼顶棚太大往里收、灯笼没有、旗子位置不对、
+部分穿插穿模要修复、咖啡店内装饰要工整。全部按参考图逐区域核对后改完并重跑完整交付链路。
+
+- **屋顶种植箱**：改为敞口浅木箱（四壁 + 底板 + 箱沿压条 + 三道铁箍带 + 咖啡豆徽标），培养土面抬到只比箱沿低 0.055 m
+  并起 5 处小土堆，俯视与斜视均可见成片深色土；咖啡树根颈沉进土面以下 0.05 m，从土里长出。
+- **一楼顶棚**：前伸由 2.5 m 收到 0.77 m（`y_front` `-3.05` → `-1.78`），`x` 由 `[-2.45, 1.55]` 收到 `[-1.30, 1.60]`，
+  后缘改搭屋檐封檐板，不再探出船舷。
+- **灯笼**：尺寸加大并整体发光，原点改到顶部吊环；摆位由船外 `(-4.35, -2.95)` 改到吊灯臂末端 `(-3.35, -1.00, 3.28)`，
+  落在船头护栏内侧上方。
+- **旗子位置**：参考图该物件是挂在屋顶左前角檐口下的**竖直橙色咖啡豆幡**，非甲板上的横飘旗；改为挂在檐口梁外侧
+  `x ∈ [-2.28, -1.44]`、`z ∈ [2.68, 3.22]`，两根短吊杆 + 金色挂饰，幡面朝正面竖直展开。
+- **穿插穿模修复**（逐项量世界包围盒确认）：木架立柱后移不再插种植箱；屋顶绳栏四边内缩 0.10 m；绳梯移到屋顶右端之外
+  不再穿屋顶板；网兜移到舱体右墙外侧不再与绳梯相交；菜单板移到承重柱正面不再撞舱门；顶棚立柱移到船头护栏内侧
+  甲板不再与吧台 / 边桌重叠、斜拉绳不再擦灯笼；边桌移回护栏内侧；咖啡豆幡收到顶棚左端之外。
+- **装饰工整化**：吧凳改等距并去掉随机旋转；长凳、屋顶木箱 / 豆袋 / 喷壶、种植箱与咖啡树全部对齐网格。
+- **重跑结果**：源文件更新为 897,193 bytes、sha256 `88d74cdf…1652`；母版 823 网格全闭合流形、40,104 多边形 /
+  74,278 三角面、边界 / 线 / 非流形 / 游离 / 反绕边均为 0；`verify --require-packages` 通过（60 实例末帧 0 偏差、
+  竖直运动 13,320 帧样本 0 错误、最小画外余量 0.16 m）；`validate_sea_scene.py` 16 项全过；10 张规范视图、222 帧动画
+  与 MP4 已重出；51 条源记录重新登记（哈希随源更新）。契约检查 `--sync` 与只读版本均 **1 issue**，即
+  `tools/apply_water_layer.py` 的 runtime hash drift（该登记项 `audit_note` 已自述待提交后重新登记，未重算掩盖）。
+- **未签**：`runtime_integration: pending`；碰撞、角色净空与承重接触仍未验证；`reference_license` 与 `visual_acceptance` 待用户确认。
+  [交付记录](../../development/2026-12-04_coffehouse.md)。

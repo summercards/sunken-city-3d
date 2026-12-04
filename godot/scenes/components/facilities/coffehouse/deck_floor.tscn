@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/deck_floor/deck_floor.glb" id="visual"]
+
+[node name="deck_floor" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-DECK-FLOOR"
+metadata/asset_version = "v001"
+metadata/asset_key = "deck_floor"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

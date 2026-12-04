@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/roof_slab/roof_slab.glb" id="visual"]
+
+[node name="roof_slab" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-ROOF-SLAB"
+metadata/asset_version = "v001"
+metadata/asset_key = "roof_slab"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

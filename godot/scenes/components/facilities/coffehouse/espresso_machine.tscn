@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/espresso_machine/espresso_machine.glb" id="visual"]
+
+[node name="espresso_machine" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-ESPRESSO-MACHINE"
+metadata/asset_version = "v001"
+metadata/asset_key = "espresso_machine"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]

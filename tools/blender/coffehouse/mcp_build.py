@@ -1,77 +1,105 @@
-"""Send authored geometry through the existing Blender MCP server, keeping safe mode enabled."""
+"""Send authored coffehouse geometry through the existing Blender MCP server, keeping safe mode on."""
 import asyncio
-import os
-from pathlib import Path
 import json
-import struct
-import zlib
+import os
+import sys
+from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = ROOT / 'art_source/scenes/rooftop_arcade/v001'
-PALETTE = ROOT / 'art_source/shared/palettes/sea_rooftop_arcade_8x8_512.png'
-KEYS = '''plaster cream chalk sand mortar brick bricklight brickdark coral terracotta rust wood woodlight wooddark gold honey amber yellow mint mintlight mintdark olive lime moss teal teallight turquoise blue bluelight navy darkblue ink gray graylight steel darksteel floor tile lilac pink canvas green screenblue screengreen warmwhite black white paper copper rope cyan sky violet wine beige aqua mosslight brass slate glass olivecloth driftwood oceanmist soot'''.split()
-HEX = '''D7C9AD F3DEB2 F1E4CB C6AA85 9A8175 A75044 C66C58 883E38 DF7C65 B75D42 A96C52 9B613D BF8752 664430 DBAD62 C18A45 D89944 F5C34D 91BCAF B8D8C2 619185 869657 B3CB63 637A52 3E8B89 83C5BD 45A9A7 487DA9 6A9ECC 2C4771 253B56 26333B 767A78 B5B6A5 8E9695 536167 A59C89 B7A598 9894A7 DD998C C6B891 668550 468EA5 527B50 FFE3A6 212A2D F7F2DF DFD3B3 B8754B B99D72 61C7BE 86C5D3 78718B 78565A CBB497 A1CBC7 A6BD82 C29756 444C59 426987 9BA359 D1BDA3 98ACAF 343C41'''.split()
+OUT = ROOT / 'art_source/scenes/coffehouse/v001'
+PALETTE = ROOT / 'art_source/shared/palettes/sea_cozy_8x8_512.png'
+STAGES = ('mesh', 'boat', 'arch', 'fittings', 'furniture', 'plants', 'house', 'motion')
+STAGE_FILES = {
+    'boat': ('boat.py',), 'arch': ('arch.py',), 'fittings': ('fittings.py',),
+    'furniture': ('furniture.py',), 'plants': ('plants.py',), 'house': ('house.py',),
+    'motion': ('motion.py',),
+}
 
 
-def palette():
-    assert len(KEYS) == len(HEX) == 64
-    def chunk(tag, data):
-        return struct.pack('!I', len(data))+tag+data+struct.pack('!I',zlib.crc32(tag+data))
-    rows = bytearray()
-    for j in range(512):
-        rows += b'\0'+b''.join(bytes.fromhex(HEX[j//64*8+i])*64 for i in range(8))
-    if not PALETTE.exists():
-        PALETTE.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('!2I5B',512,512,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows))+chunk(b'IEND',b''))
-    meta = {'grid':8,'resolution':512,'cells':[{'name':k,'hex':'#'+c,'row':i//8,'column':i%8} for i,(k,c) in enumerate(zip(KEYS,HEX))]}
-    PALETTE.with_suffix('.json').write_text(json.dumps(meta,indent=2)+'\n')
+def palette_colors():
+    meta = json.loads(PALETTE.with_suffix('.json').read_text(encoding='utf-8'))
+    return {cell['name']: cell['row'] * 8 + cell['column'] for cell in meta['cells']}
 
 
-async def main():
-    import sys
-    conf = json.loads((Path.home()/'.workbuddy/mcp.json').read_text())['mcpServers']['blender']
-    server = StdioServerParameters(command=conf['command'],env={**os.environ, **conf['env']})
-    async with stdio_client(server) as (r,w):
-        async with ClientSession(r,w) as c:
-            await c.initialize()
-            if '--probe' in sys.argv:
-                out = await c.call_tool('get_scene_info',arguments={'limit':3})
-            elif '--revise-motion' in sys.argv:
-                from blender_mcp.safe_mode import validate_code
-                code = f'DEST = {str(OUT / "rooftop_arcade.blend")!r}\n' + '\n'.join((HERE/f).read_text() for f in ('motion.py','revise_motion.py'))
-                validate_code(code)
-                out = await c.call_tool('execute_blender_code', arguments={'code':code, 'user_prompt':'快一点，带有物理动画节奏的感觉，会有些q弹的感受。'})
-            else:
-                palette()
-                plan = json.loads((OUT/'component_plan.json').read_text())
-                constants = f'PALETTE = {str(PALETTE)!r}\nDEST = {str(OUT / "rooftop_arcade.blend")!r}\nCOLORS = {dict(zip(KEYS,range(64)))!r}\nPLAN = {plan["components"]!r}\n'
-                from blender_mcp.safe_mode import validate_code
-                mesh, furniture, house = ((HERE/f).read_text() for f in ('mesh.py','furniture.py','house.py'))
-                recover = house[house.index('def recover():'):house.index('def finish_assembly():')]
-                chunks = {'architecture': (house+'\ninitialize()\n').replace('recover(); furniture(); fixtures()', 'recover()'), 'interior': furniture+'\n'+recover+'\nbuild_furnishings()\n', 'assembly': (house+'\nfinish_assembly()\n').replace('recover(); furniture(); fixtures()', 'recover()')}
-                motion = (HERE/'motion.py').read_text()
-                codes = {step: constants+mesh+'\n'+(motion+'\n' if step != 'interior' else '')+chunk for step,chunk in chunks.items()}
-                for code in codes.values():
-                    validate_code(code)
-                if '--validate' in sys.argv:
-                    print('All three modeling stages pass safe-mode validation')
-                    return
-                steps = [v for v in sys.argv[1:] if v in codes] or list(codes)
-                for step in steps:
-                    out = await c.call_tool('execute_blender_code',arguments={'code':codes[step],'user_prompt':'按照参考图的图纸，在blender，通过mcp，完成这栋房屋的外观及室内所有家具的制作，同时制作房屋和家具从下到上组件起来的动画，砖块可以分为多个砖块构成。'})
-                    report(out)
-                return
-            report(out)
+def builder_map(parts):
+    """组件键 -> build_* 函数名。safe-mode 要求裸名调用目标必须是同一脚本内的 def。"""
+    import re
+    names = []
+    for name, text in parts.items():
+        if name in ('house', 'motion'):
+            continue
+        names += re.findall(r'^def (build_[a-z_]+)\(\):', text, re.M)
+    return {name[len('build_'):]: name for name in names}
+
+
+def build_codes():
+    plan = json.loads((OUT / 'component_plan.json').read_text(encoding='utf-8'))
+    constants = ('PALETTE = %r\nDEST = %r\nCOLORS = %r\nPLAN = %r\n'
+                 % (str(PALETTE), str(OUT / 'coffehouse.blend'), palette_colors(), plan['components']))
+    mesh = (HERE / 'mesh.py').read_text(encoding='utf-8')
+    parts = {name: (HERE / (name + '.py')).read_text(encoding='utf-8') for name in
+             ('boat', 'arch', 'fittings', 'furniture', 'plants', 'house', 'motion')}
+    table = builder_map(parts)
+    groups = plan['components']
+    planned = {key for keys in groups.values() for key in keys}
+    missing = sorted(planned - set(table))
+    extra = sorted(set(table) - planned)
+    if missing or extra:
+        raise SystemExit(f'builder/plan mismatch: missing {missing}; extra {extra}')
+
+    def registry(keys):
+        """只生成 def build_all()：字典在模块层求值会早于 builder def，且 safe-mode 拒绝计算调用目标。"""
+        rows = ['def build_all():']
+        for key in keys:
+            rows.append('    %s()' % table[key])
+        return '\n'.join(rows) + '\n'
+
+    head = ('ARCHITECTURE_BUILDERS = %r\nFURNITURE_BUILDERS = %r\nPLANT_BUILDERS = %r\n'
+            % (groups['architecture'], groups['furniture'], groups['plants']))
+    house = parts['house']
+    common = constants + mesh + '\n' + parts['motion'] + '\n' + head
+    codes = {
+        'architecture': (common + registry(groups['architecture']) + parts['boat'] + '\n' + parts['arch'] + '\n'
+                         + parts['fittings'] + '\n' + house + '\ninitialize()\nbuild_all()\n'),
+        'interior': (common + registry(groups['furniture'] + groups['plants']) + parts['furniture'] + '\n'
+                     + parts['plants'] + '\n' + house + '\nrecover()\nbuild_all()\n'),
+        'assembly': (common + house + '\nfinish_assembly()\n'),
+    }
+    return codes
 
 
 def report(out):
-    texts = [x.text for x in out.content if x.type=='text']
+    texts = [x.text for x in out.content if x.type == 'text']
     for text in texts:
         print(text, flush=True)
-    if out.isError or any('error' in t.lower() and 'warning' not in t.lower() or 'rejected' in t.lower() for t in texts):
+    if out.isError or any(('error' in t.lower() and 'warning' not in t.lower()) or 'rejected' in t.lower() for t in texts):
         raise RuntimeError('Blender MCP did not complete the stage')
+
+
+async def main():
+    conf = json.loads((Path.home() / '.workbuddy/mcp.json').read_text())['mcpServers']['blender']
+    server = StdioServerParameters(command=conf['command'], env={**os.environ, **conf['env']})
+    codes = build_codes()
+    from blender_mcp.safe_mode import validate_code
+    for name, code in codes.items():
+        validate_code(code)
+        print(f'safe-mode OK: {name} ({len(code)} bytes)', flush=True)
+    if '--validate' in sys.argv:
+        return
+    steps = [v for v in sys.argv[1:] if v in codes] or list(codes)
+    prompt = ('按照参考图的图纸，在 Blender 中通过 MCP 完成这艘船形咖啡屋的外观、室内家具与花草制作，'
+              '并制作组件从上到下落到位的组装动画。')
+    async with stdio_client(server) as (r, w):
+        async with ClientSession(r, w) as c:
+            await c.initialize()
+            for step in steps:
+                out = await c.call_tool('execute_blender_code',
+                                        arguments={'code': codes[step], 'user_prompt': prompt})
+                print(f'== {step} ==', flush=True)
+                report(out)
 
 
 if __name__ == '__main__':

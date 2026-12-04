@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+  "name": "莓果木箱",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/roof_crate.blend",
+  "source_sha256": "be7716c373af0839df72a5d9ce36da516330258644757dcf434088026f38daca",
+  "manifest": "art_source/scenes/coffehouse/v001/components/roof_crate.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.33000001311302185,
+      -0.2199999988079071,
+      0.0
+    ],
+    "max_m": [
+      0.33000001311302185,
+      0.2199999988079071,
+      0.29499998688697815
+    ],
+    "size_m": [
+      0.6600000262260437,
+      0.4399999976158142,
+      0.29499998688697815
+    ]
+  },
+  "asset_key": "roof_crate",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-ROOF-CRATE",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

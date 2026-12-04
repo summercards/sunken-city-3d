@@ -1,0 +1,56 @@
+{
+  "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+  "name": "咖啡豆袋",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/coffee_bags.blend",
+  "source_sha256": "10c3e2ba6246ea0702c5881446811b3174ae82325b8a9a84c6a0ae6be5942b77",
+  "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bags.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.40764153003692627,
+      -0.17000000178813934,
+      0.0
+    ],
+    "max_m": [
+      0.40764153003692627,
+      0.1281956136226654,
+      0.5049999952316284
+    ],
+    "size_m": [
+      0.8152830600738525,
+      0.29819561541080475,
+      0.5049999952316284
+    ]
+  },
+  "asset_key": "coffee_bags",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-COFFEE-BAGS",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

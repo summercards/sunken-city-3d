@@ -1,0 +1,57 @@
+{
+  "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+  "name": "吊杯架",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v001",
+  "source": "art_source/scenes/coffehouse/v001/components/hanging_cups.blend",
+  "source_sha256": "5143cb4196a406420d76dd76044d2f905098f6e354689327cf8ab7431edac66d",
+  "manifest": "art_source/scenes/coffehouse/v001/components/hanging_cups.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": null,
+  "prefab": null,
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_verified_runtime_pending",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.3400000035762787,
+      -0.061818674206733704,
+      0.0
+    ],
+    "max_m": [
+      0.34200000762939453,
+      0.061818674206733704,
+      0.3199999928474426
+    ],
+    "size_m": [
+      0.6820000112056732,
+      0.12363734841346741,
+      0.3199999928474426
+    ]
+  },
+  "asset_key": "hanging_cups",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-HANGING-CUPS",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

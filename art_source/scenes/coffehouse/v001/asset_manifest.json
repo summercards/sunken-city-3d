@@ -1,0 +1,3135 @@
+{
+  "schema_version": 1,
+  "suite": "coffehouse",
+  "version": "v001",
+  "source": {
+    "path": "art_source/scenes/coffehouse/v001/coffehouse.blend",
+    "sha256": "3a33f9f873ba3e4a3ec8be9f24834abd5b90c5703a56d180b75aa2ee292f2a21",
+    "bytes": 900187
+  },
+  "source_sha256": "3a33f9f873ba3e4a3ec8be9f24834abd5b90c5703a56d180b75aa2ee292f2a21",
+  "display_name": "海上咖啡屋 coffehouse",
+  "feature_id": "SEA-ASSET",
+  "source_stage": "blender_only",
+  "runtime_integration": "pending",
+  "reference_license": "pending_user_reference_rights_review",
+  "references": [
+    {
+      "name": "Clipboard_Screenshot.png",
+      "sha256": "7fd9588f95497ac03aeb4718fac3b54100230fe7da8858714c099fdc7969de38",
+      "role": "船形咖啡屋外立面、甲板吧台、卧室舱、屋顶咖啡园与全部陈设的唯一参考图（1254x1254）"
+    }
+  ],
+  "palette": {
+    "path": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+    "sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+    "bytes": 5695
+  },
+  "plan": {
+    "path": "art_source/scenes/coffehouse/v001/component_plan.json",
+    "sha256": "94e9142624f47363633f8a00f9a5c158a1f7bd6257066937c58538fff0381bab",
+    "bytes": 7461
+  },
+  "catalog": {
+    "path": "art_source/scenes/coffehouse/v001/catalog.json",
+    "sha256": "0a3d589c47bc8b59d4c198740c007d4d3b3fc67e567ec1c91c98c1983304cdbc",
+    "bytes": 87274
+  },
+  "component_instances": {
+    "path": "art_source/scenes/coffehouse/v001/component_instances.json",
+    "sha256": "04dfe02d07270b89e080b24fb8c1bfb7775cc38957c2b52117d8c47548a7ef42",
+    "bytes": 60039
+  },
+  "scenes": [
+    "咖啡屋_参考装配",
+    "咖啡屋_室内剖视",
+    "咖啡屋_组件母版",
+    "咖啡屋_组装动画"
+  ],
+  "components": [
+    {
+      "asset_key": "awning",
+      "asset_id": "SEA-SCENE-CFH-AWNING",
+      "collection": "SEA-SCENE-CFH-AWNING",
+      "bounds": {
+        "min_m": [
+          -1.3131694793701172,
+          -1.6747958660125732,
+          0.0
+        ],
+        "max_m": [
+          1.613169550895691,
+          -0.9599999785423279,
+          0.7524659633636475
+        ],
+        "size_m": [
+          2.926339030265808,
+          0.7147958874702454,
+          0.7524659633636475
+        ]
+      },
+      "geometry_sha256": "184d91025e586d3447333718c60fe716c557b59292750f513ee1ba9ddb38aee1",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 27,
+      "vertices": 2044,
+      "polygons": 2066,
+      "triangles": 3980,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 27,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/awning.blend",
+        "sha256": "d494f58dd21d050788619d8972805204fe9dd127b94765cfd41d7d5c23dab2c2",
+        "bytes": 93893
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/awning.glb",
+        "sha256": "3b40f767b7750832d2369165717d3941c22c6b8cbd818ab79597a0b5eeaa7d6d",
+        "bytes": 255544,
+        "mesh_count": 27,
+        "primitive_count": 27,
+        "texcoord_0_primitive_count": 27,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "awning_pole",
+      "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+      "collection": "SEA-SCENE-CFH-AWNING-POLE",
+      "bounds": {
+        "min_m": [
+          -3.384600877761841,
+          -1.571366548538208,
+          0.0
+        ],
+        "max_m": [
+          -2.6999998092651367,
+          -0.8500000238418579,
+          2.491056442260742
+        ],
+        "size_m": [
+          0.6846010684967041,
+          0.7213665246963501,
+          2.491056442260742
+        ]
+      },
+      "geometry_sha256": "02744b31ff9fc85897be417cc73a2490ebad2931f9b1f893f1732ad3abafdb70",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 2,
+      "objects": 9,
+      "vertices": 328,
+      "polygons": 296,
+      "triangles": 620,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 9,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/awning_pole.blend",
+        "sha256": "4470dbe26018545108b29eedea4e994969a90cad485c8cc0cc2b2b70b8ceefeb",
+        "bytes": 75567
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/awning_pole.glb",
+        "sha256": "2f880a733e032eb383d61df5dcd7013091e4ca17c45a20993189aa830cfcf907",
+        "bytes": 47580,
+        "mesh_count": 9,
+        "primitive_count": 9,
+        "texcoord_0_primitive_count": 9,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "back_wall",
+      "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+      "collection": "SEA-SCENE-CFH-BACK-WALL",
+      "bounds": {
+        "min_m": [
+          -2.359999895095825,
+          1.5700000524520874,
+          0.0
+        ],
+        "max_m": [
+          4.5,
+          1.9800000190734863,
+          2.299999713897705
+        ],
+        "size_m": [
+          6.859999895095825,
+          0.4099999666213989,
+          2.299999713897705
+        ]
+      },
+      "geometry_sha256": "ffed7c4c32819c9834bf7d09edf9511c3de190b314b44b3823cd64029fcf45af",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 26,
+      "objects": 26,
+      "vertices": 624,
+      "polygons": 676,
+      "triangles": 1144,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 26,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/back_wall.blend",
+        "sha256": "7aadc27b724df581bc3f97bf434ea2a5321270e0536cca866a0f35addab000df",
+        "bytes": 81229
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/back_wall.glb",
+        "sha256": "2840c77ae1a6db0cf3a282dd97026d45b0561128d3855d8c1000deabb6a85382",
+        "bytes": 98500,
+        "mesh_count": 26,
+        "primitive_count": 26,
+        "texcoord_0_primitive_count": 26,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bar_counter",
+      "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+      "collection": "SEA-SCENE-CFH-BAR-COUNTER",
+      "bounds": {
+        "min_m": [
+          -2.0199999809265137,
+          -0.7450000047683716,
+          0.0
+        ],
+        "max_m": [
+          1.0,
+          0.9500000476837158,
+          0.8999999761581421
+        ],
+        "size_m": [
+          3.0199999809265137,
+          1.6950000524520874,
+          0.8999999761581421
+        ]
+      },
+      "geometry_sha256": "b8006af892d7507e2f72a00d027044994b406ed1b7be01d01c4a058e6f230e2b",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 21,
+      "objects": 22,
+      "vertices": 520,
+      "polygons": 556,
+      "triangles": 952,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 22,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bar_counter.blend",
+        "sha256": "0a3ca0a630a5afed0ea388afe42e0d404bb7acf96e65a24e915cd1a0f5855c74",
+        "bytes": 81497
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bar_counter.glb",
+        "sha256": "4b0384370fc6dc4310624ddcd552bd61a0b7fb6c01f36bab70f3edd06164c1f7",
+        "bytes": 82276,
+        "mesh_count": 22,
+        "primitive_count": 22,
+        "texcoord_0_primitive_count": 22,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bar_stool",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "collection": "SEA-SCENE-CFH-BAR-STOOL",
+      "bounds": {
+        "min_m": [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        "max_m": [
+          0.25,
+          0.25,
+          0.7199999690055847
+        ],
+        "size_m": [
+          0.5,
+          0.5,
+          0.7199999690055847
+        ]
+      },
+      "geometry_sha256": "b09255fa75350903dbb16a568e4dcca7ba1da9fe2731100b3862dfadddb0effd",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 4,
+      "objects": 10,
+      "vertices": 390,
+      "polygons": 372,
+      "triangles": 744,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 10,
+      "family": "furniture",
+      "instance_count": 4,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bar_stool.blend",
+        "sha256": "4aa4a02e0043415b43ec6a9007299c7dfb5f8aea4359acb6e5ef94bf84f658ab",
+        "bytes": 78067
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bar_stool.glb",
+        "sha256": "df6c032d53e85d27a82a2a08ecfcf1b871ab8e0dfa4bdca25abf3de91a56df99",
+        "bytes": 58788,
+        "mesh_count": 10,
+        "primitive_count": 10,
+        "texcoord_0_primitive_count": 10,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bean_grinder",
+      "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "collection": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "bounds": {
+        "min_m": [
+          -0.15000000596046448,
+          -0.23837117850780487,
+          0.0
+        ],
+        "max_m": [
+          0.15000000596046448,
+          0.15000000596046448,
+          0.5899999737739563
+        ],
+        "size_m": [
+          0.30000001192092896,
+          0.38837118446826935,
+          0.5899999737739563
+        ]
+      },
+      "geometry_sha256": "8cb97ee51f85307d074833c6d86cbbe68a3374301cd3b44dffaec59a8bfdb00a",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 2,
+      "objects": 8,
+      "vertices": 450,
+      "polygons": 472,
+      "triangles": 868,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 8,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bean_grinder.blend",
+        "sha256": "9eaea051c254bb3f97ab9ffb427b283c8b6e29809709e09eb30c81286a0ed256",
+        "bytes": 76972
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bean_grinder.glb",
+        "sha256": "cee0d089ad397619353f932ba0be1e8d235c9fa17ccdf998dd7d62579adbad66",
+        "bytes": 63776,
+        "mesh_count": 8,
+        "primitive_count": 8,
+        "texcoord_0_primitive_count": 8,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bean_jar",
+      "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
+      "collection": "SEA-SCENE-CFH-BEAN-JAR",
+      "bounds": {
+        "min_m": [
+          -0.26499998569488525,
+          -0.10499999672174454,
+          0.0
+        ],
+        "max_m": [
+          0.26499998569488525,
+          0.10499999672174454,
+          0.2900000214576721
+        ],
+        "size_m": [
+          0.5299999713897705,
+          0.20999999344348907,
+          0.2900000214576721
+        ]
+      },
+      "geometry_sha256": "fcb3a95e9515c483f8d856d39e3713005b1767daa489b95c166fe45e08a40478",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 8,
+      "vertices": 372,
+      "polygons": 340,
+      "triangles": 712,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 8,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bean_jar.blend",
+        "sha256": "694bd399434f40fce435d218821e5ab9bb7d01c165e3f5336ee4507b2458b16c",
+        "bytes": 74445
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bean_jar.glb",
+        "sha256": "4b81318ef0e39bf72d0c3a786131e11a56d0fdbc09eb5cfca49563b424f57c91",
+        "bytes": 49932,
+        "mesh_count": 8,
+        "primitive_count": 8,
+        "texcoord_0_primitive_count": 8,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bean_sack",
+      "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+      "collection": "SEA-SCENE-CFH-BEAN-SACK",
+      "bounds": {
+        "min_m": [
+          -0.1962180733680725,
+          -0.1899999976158142,
+          0.0
+        ],
+        "max_m": [
+          0.1962180733680725,
+          0.1471610814332962,
+          0.5049999952316284
+        ],
+        "size_m": [
+          0.392436146736145,
+          0.3371610790491104,
+          0.5049999952316284
+        ]
+      },
+      "geometry_sha256": "c827b924d95c030a620e7ead5ee70054813e4ac9d6c973b42717e6ea663c87ff",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 3,
+      "objects": 6,
+      "vertices": 312,
+      "polygons": 342,
+      "triangles": 600,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 6,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bean_sack.blend",
+        "sha256": "a9c0947ac9442742ee36f3b2ffdabf11dbe4f96b0db6ca2f023aaed31340bfeb",
+        "bytes": 73038
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bean_sack.glb",
+        "sha256": "5929720b892871e53ee01b0fbfc3ca95b897149d605c68d2b22aa76ea610f024",
+        "bytes": 46192,
+        "mesh_count": 6,
+        "primitive_count": 6,
+        "texcoord_0_primitive_count": 6,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bed",
+      "asset_id": "SEA-SCENE-CFH-BED",
+      "collection": "SEA-SCENE-CFH-BED",
+      "bounds": {
+        "min_m": [
+          -0.8299999833106995,
+          -0.5450000166893005,
+          0.0
+        ],
+        "max_m": [
+          0.8199999928474426,
+          0.5450000166893005,
+          0.7899999618530273
+        ],
+        "size_m": [
+          1.649999976158142,
+          1.090000033378601,
+          0.7899999618530273
+        ]
+      },
+      "geometry_sha256": "a58c2a7393470674dd682ba928246ea3efa73a2b75f70c67aa982f135cbe42a2",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 7,
+      "objects": 13,
+      "vertices": 384,
+      "polygons": 386,
+      "triangles": 716,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 13,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bed.blend",
+        "sha256": "5a80bd2084d596049bcca023d059561c73c3f31eb3ca9ce7a5df0f7185301f32",
+        "bytes": 74394
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bed.glb",
+        "sha256": "20c813d47a8f6f20b510d07f791f641c4dbef41a9249cd3705dad39d33b5e7b3",
+        "bytes": 53232,
+        "mesh_count": 13,
+        "primitive_count": 13,
+        "texcoord_0_primitive_count": 13,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bedside_lamp",
+      "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "collection": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "bounds": {
+        "min_m": [
+          -0.09000000357627869,
+          -0.09000000357627869,
+          0.0
+        ],
+        "max_m": [
+          0.09000000357627869,
+          0.09000000357627869,
+          0.4099999964237213
+        ],
+        "size_m": [
+          0.18000000715255737,
+          0.18000000715255737,
+          0.4099999964237213
+        ]
+      },
+      "geometry_sha256": "283b5824af766e2f9d3e3100bc6ebabbaae3773aeeb113d9f57ab832df7eb08b",
+      "materials": [
+        "SEA_Emission",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 1,
+      "objects": 4,
+      "vertices": 178,
+      "polygons": 178,
+      "triangles": 340,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 4,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bedside_lamp.blend",
+        "sha256": "bb5c7bc9d1227beb5c409b1759d58b180a10d2640c754e87fdc9c9f68bbfed71",
+        "bytes": 73862
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bedside_lamp.glb",
+        "sha256": "75f28730e19ce71bce2d605e61da8ee12cd174e97c17830fddf7591b827928af",
+        "bytes": 27444,
+        "mesh_count": 4,
+        "primitive_count": 4,
+        "texcoord_0_primitive_count": 4,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "boarding_platform",
+      "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "collection": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "bounds": {
+        "min_m": [
+          0.4500000476837158,
+          -3.440000057220459,
+          0.0
+        ],
+        "max_m": [
+          2.25,
+          -1.840000033378601,
+          1.2200000286102295
+        ],
+        "size_m": [
+          1.7999999523162842,
+          1.600000023841858,
+          1.2200000286102295
+        ]
+      },
+      "geometry_sha256": "e587e74519c9412cd61959022ea6c60e2aa97fd33783191579b3c82aaf74f862",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 10,
+      "objects": 12,
+      "vertices": 280,
+      "polygons": 284,
+      "triangles": 512,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 12,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/boarding_platform.blend",
+        "sha256": "78bcf8447973e57858a107c95f8b535a9096a430ba994dac07b7ee7754e3bfa3",
+        "bytes": 74931
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/boarding_platform.glb",
+        "sha256": "9a7dc52025707ba032d1f1d2b0c6af1c30b49090271894e3d03689970f003049",
+        "bytes": 44032,
+        "mesh_count": 12,
+        "primitive_count": 12,
+        "texcoord_0_primitive_count": 12,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bow_bench",
+      "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+      "collection": "SEA-SCENE-CFH-BOW-BENCH",
+      "bounds": {
+        "min_m": [
+          -0.6000000238418579,
+          -0.20999999344348907,
+          0.0
+        ],
+        "max_m": [
+          0.6000000238418579,
+          0.20999999344348907,
+          0.49000000953674316
+        ],
+        "size_m": [
+          1.2000000476837158,
+          0.41999998688697815,
+          0.49000000953674316
+        ]
+      },
+      "geometry_sha256": "1659351447b86e41ccc9de38dd972076e10bfdc61d40cd2871d0f1a9819e57aa",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 6,
+      "objects": 6,
+      "vertices": 144,
+      "polygons": 156,
+      "triangles": 264,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 6,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bow_bench.blend",
+        "sha256": "0ef969ca201cb3bd86fdc5fe54ebbfbbae6dcde77e32050bf9e7640fdc23fca9",
+        "bytes": 70313
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bow_bench.glb",
+        "sha256": "73b591240fd3a2658b37406fb6efa31bf7f0382df9828c9da9799a3e5a684d6f",
+        "bytes": 23352,
+        "mesh_count": 6,
+        "primitive_count": 6,
+        "texcoord_0_primitive_count": 6,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "bow_rail",
+      "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+      "collection": "SEA-SCENE-CFH-BOW-RAIL",
+      "bounds": {
+        "min_m": [
+          -4.640000343322754,
+          -1.8801238536834717,
+          0.0
+        ],
+        "max_m": [
+          -1.459999918937683,
+          -0.0732899010181427,
+          0.9299998879432678
+        ],
+        "size_m": [
+          3.180000424385071,
+          1.806833952665329,
+          0.9299998879432678
+        ]
+      },
+      "geometry_sha256": "c9cceba9d04b94713d2c6948e3efd49cc7867849feed75d3e122009236d77e6a",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 14,
+      "objects": 40,
+      "vertices": 832,
+      "polygons": 752,
+      "triangles": 1504,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 40,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/bow_rail.blend",
+        "sha256": "b30c5f14ea349452c0377c69ce10593d8c0d51a8b035c22346ff383ded6e4314",
+        "bytes": 89032
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/bow_rail.glb",
+        "sha256": "c00e50259d36a1dbccc52c402a81143eb8961416fd447f84add951c34fab784c",
+        "bytes": 124380,
+        "mesh_count": 40,
+        "primitive_count": 40,
+        "texcoord_0_primitive_count": 40,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "cabin_door",
+      "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+      "collection": "SEA-SCENE-CFH-CABIN-DOOR",
+      "bounds": {
+        "min_m": [
+          1.7579624652862549,
+          -0.6000000238418579,
+          0.0
+        ],
+        "max_m": [
+          2.8420374393463135,
+          -0.22808820009231567,
+          1.8666043281555176
+        ],
+        "size_m": [
+          1.0840749740600586,
+          0.37191182374954224,
+          1.8666043281555176
+        ]
+      },
+      "geometry_sha256": "f22ffc006484b4c3af46c5c5fccf4bda0d0f5cf00f1fdda61c49628139b7bd66",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 13,
+      "objects": 17,
+      "vertices": 796,
+      "polygons": 850,
+      "triangles": 1532,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 17,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/cabin_door.blend",
+        "sha256": "63f5fcc324a5c33456a72f45b8c67f0086c6bd0c471c29a42b84f7b802acd083",
+        "bytes": 86227
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/cabin_door.glb",
+        "sha256": "2e401ca68cef7d4b61d7f67846a5b25882bad5e325ec99b784c7469e6d903f44",
+        "bytes": 120384,
+        "mesh_count": 17,
+        "primitive_count": 17,
+        "texcoord_0_primitive_count": 17,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "cabin_front",
+      "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+      "collection": "SEA-SCENE-CFH-CABIN-FRONT",
+      "bounds": {
+        "min_m": [
+          1.600000023841858,
+          -0.5949999690055847,
+          0.0
+        ],
+        "max_m": [
+          4.400000095367432,
+          -0.3499999940395355,
+          2.3000001907348633
+        ],
+        "size_m": [
+          2.8000000715255737,
+          0.2449999749660492,
+          2.3000001907348633
+        ]
+      },
+      "geometry_sha256": "7f90a9f60b86e523ed780fa9ff61d01798f80e235faba40c5b15abd6b0a229a6",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 12,
+      "objects": 12,
+      "vertices": 288,
+      "polygons": 312,
+      "triangles": 528,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 12,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/cabin_front.blend",
+        "sha256": "28b29f5911f72f1ead545413ca096240ad267beca1bf22a0c0f630e3c4db4958",
+        "bytes": 73272
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/cabin_front.glb",
+        "sha256": "4383676cec896fd78ccbbad738ad869bf4145862db17a46238acc7a4ef8a21bf",
+        "bytes": 45948,
+        "mesh_count": 12,
+        "primitive_count": 12,
+        "texcoord_0_primitive_count": 12,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "cabin_shell",
+      "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+      "collection": "SEA-SCENE-CFH-CABIN-SHELL",
+      "bounds": {
+        "min_m": [
+          1.6999999284744263,
+          -0.5499999523162842,
+          0.0
+        ],
+        "max_m": [
+          4.299999713897705,
+          1.75,
+          2.3000001907348633
+        ],
+        "size_m": [
+          2.599999785423279,
+          2.299999952316284,
+          2.3000001907348633
+        ]
+      },
+      "geometry_sha256": "f7402bbf4bf9898fa09b21419cf14f94c0065bd5378ca257a10aa0bb9063d16b",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 19,
+      "objects": 19,
+      "vertices": 456,
+      "polygons": 494,
+      "triangles": 836,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 19,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/cabin_shell.blend",
+        "sha256": "eb2847d9d48acaf3a6ac5397b0e5365ff0b053f9c95c3b4f4ff538f2d3a56e06",
+        "bytes": 76772
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/cabin_shell.glb",
+        "sha256": "080fb3ad29e7e2b1610db480d21e06a578ccb2fcc741a605e23fcb80cab58e6f",
+        "bytes": 72360,
+        "mesh_count": 19,
+        "primitive_count": 19,
+        "texcoord_0_primitive_count": 19,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "cabin_window",
+      "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "collection": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "bounds": {
+        "min_m": [
+          2.819999933242798,
+          -0.6500000357627869,
+          0.0
+        ],
+        "max_m": [
+          4.179999828338623,
+          -0.4100000262260437,
+          1.1800000667572021
+        ],
+        "size_m": [
+          1.3599998950958252,
+          0.24000000953674316,
+          1.1800000667572021
+        ]
+      },
+      "geometry_sha256": "5c8a35a20e8ce2bcbd7ba0d9d51b3d67f5912db78290200bced989ecc288d569",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 10,
+      "objects": 11,
+      "vertices": 248,
+      "polygons": 266,
+      "triangles": 452,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 11,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/cabin_window.blend",
+        "sha256": "be820cff1a773ca87f3b41ca8b5685e04c478cec64741b4fecca358297016786",
+        "bytes": 74134
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/cabin_window.glb",
+        "sha256": "004694ca296649a18c7619fa69fa95140029ffacc666a194734a044a78a98018",
+        "bytes": 41932,
+        "mesh_count": 11,
+        "primitive_count": 11,
+        "texcoord_0_primitive_count": 11,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "cake_stand",
+      "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+      "collection": "SEA-SCENE-CFH-CAKE-STAND",
+      "bounds": {
+        "min_m": [
+          -0.23999999463558197,
+          -0.23999999463558197,
+          0.0
+        ],
+        "max_m": [
+          0.23999999463558197,
+          0.23999999463558197,
+          0.44999998807907104
+        ],
+        "size_m": [
+          0.47999998927116394,
+          0.47999998927116394,
+          0.44999998807907104
+        ]
+      },
+      "geometry_sha256": "ef44f107504a5811ea8727d6fcc7218acfca6c95b4f95cc882ebccaaa6698580",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 17,
+      "vertices": 1230,
+      "polygons": 1278,
+      "triangles": 2392,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 17,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/cake_stand.blend",
+        "sha256": "c96ff199d806ae281882a339c153327141ed993aeb109eb56c9c8f32ac4eceb9",
+        "bytes": 85891
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/cake_stand.glb",
+        "sha256": "f71390d6ab4b394e23c890dfc58d4b9bc62a02da04242b0930a928f55beed8be",
+        "bytes": 165100,
+        "mesh_count": 17,
+        "primitive_count": 17,
+        "texcoord_0_primitive_count": 17,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "coffee_bags",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "collection": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "bounds": {
+        "min_m": [
+          -0.40764153003692627,
+          -0.17000000178813934,
+          0.0
+        ],
+        "max_m": [
+          0.40764153003692627,
+          0.1281956136226654,
+          0.5049999952316284
+        ],
+        "size_m": [
+          0.8152830600738525,
+          0.29819561541080475,
+          0.5049999952316284
+        ]
+      },
+      "geometry_sha256": "831973c09f3e8240ee6dea5be46ba9fa0aecf5dea945a5baedb025e6cda41dea",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 6,
+      "objects": 12,
+      "vertices": 624,
+      "polygons": 684,
+      "triangles": 1200,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 12,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/coffee_bags.blend",
+        "sha256": "10c3e2ba6246ea0702c5881446811b3174ae82325b8a9a84c6a0ae6be5942b77",
+        "bytes": 76382
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/coffee_bags.glb",
+        "sha256": "2d989e0d0acc1e0ace92c1d1f8a4e604bc33d7516bc25299e50a0b1e235723b7",
+        "bytes": 89460,
+        "mesh_count": 12,
+        "primitive_count": 12,
+        "texcoord_0_primitive_count": 12,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "coffee_bush",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "collection": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "bounds": {
+        "min_m": [
+          -0.2501809000968933,
+          -0.2387656271457672,
+          0.0
+        ],
+        "max_m": [
+          0.2665702700614929,
+          0.26842936873435974,
+          1.162414789199829
+        ],
+        "size_m": [
+          0.5167511701583862,
+          0.507194995880127,
+          1.162414789199829
+        ]
+      },
+      "geometry_sha256": "706a790a3692fb81add577c4d756f6bcf5c441a492a283a8108b54dab7661184",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 35,
+      "vertices": 3594,
+      "polygons": 4010,
+      "triangles": 7048,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 35,
+      "family": "plants",
+      "instance_count": 4,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/coffee_bush.blend",
+        "sha256": "23f6d182483f12d552d274ef775d4d5c057b696326856763f4cfd4949ac93608",
+        "bytes": 120547
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/coffee_bush.glb",
+        "sha256": "6be4c095ea3580cccc38b3c379ac13d441d3655dc9e45aa19ed1a77692803e55",
+        "bytes": 479208,
+        "mesh_count": 35,
+        "primitive_count": 35,
+        "texcoord_0_primitive_count": 35,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "counter_towel",
+      "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "collection": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "bounds": {
+        "min_m": [
+          -0.25233373045921326,
+          -0.02199999988079071,
+          0.0
+        ],
+        "max_m": [
+          0.25233373045921326,
+          0.18000000715255737,
+          0.38199999928474426
+        ],
+        "size_m": [
+          0.5046674609184265,
+          0.20200000703334808,
+          0.38199999928474426
+        ]
+      },
+      "geometry_sha256": "5094e2ba0a7740ca2faa06e32f9928db84a747a6be7b5910142d580183b2c9c8",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 5,
+      "vertices": 210,
+      "polygons": 200,
+      "triangles": 400,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 5,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/counter_towel.blend",
+        "sha256": "eac6e7bbb8fafbede853ad7383e28b1057d6f422049d09ab196324a3a186987d",
+        "bytes": 69329
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/counter_towel.glb",
+        "sha256": "f881e6c421aa029dacdeb9fc75c83e53407d0bd87506edf6cfca883705e7d938",
+        "bytes": 25548,
+        "mesh_count": 5,
+        "primitive_count": 5,
+        "texcoord_0_primitive_count": 5,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "deck_floor",
+      "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+      "collection": "SEA-SCENE-CFH-DECK-FLOOR",
+      "bounds": {
+        "min_m": [
+          -4.997000217437744,
+          -1.8441463708877563,
+          0.0
+        ],
+        "max_m": [
+          4.75,
+          1.8441463708877563,
+          0.24500000476837158
+        ],
+        "size_m": [
+          9.747000217437744,
+          3.6882927417755127,
+          0.24500000476837158
+        ]
+      },
+      "geometry_sha256": "b87bd7d50db4eb4a8a43263df0f28e9d131c98e67a7c9752fdd823c9e037202e",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 23,
+      "objects": 23,
+      "vertices": 704,
+      "polygons": 750,
+      "triangles": 1316,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 23,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/deck_floor.blend",
+        "sha256": "2529e3d0a1d31e7d94068918280da1dcdc511840894f76e4f27c4799d3cb2b2b",
+        "bytes": 83135
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/deck_floor.glb",
+        "sha256": "01540b80fadec8138a9bfd7e739ffbbf49d78440aff580cbbff3b6b3de8523cb",
+        "bytes": 108896,
+        "mesh_count": 23,
+        "primitive_count": 23,
+        "texcoord_0_primitive_count": 23,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "espresso_machine",
+      "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "collection": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "bounds": {
+        "min_m": [
+          -0.3199999928474426,
+          -0.4000000059604645,
+          0.0
+        ],
+        "max_m": [
+          0.3777906894683838,
+          0.23000000417232513,
+          0.5768672227859497
+        ],
+        "size_m": [
+          0.6977906823158264,
+          0.6300000101327896,
+          0.5768672227859497
+        ]
+      },
+      "geometry_sha256": "1cc83e4a1a8ab77b1142f696439c079bfe41a369f36591f4547bbd0ae3c64cc0",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 5,
+      "objects": 21,
+      "vertices": 810,
+      "polygons": 792,
+      "triangles": 1536,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 21,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/espresso_machine.blend",
+        "sha256": "d35992abdef37d56aa8367a5d57ef635e2e9e4cb29a4898bc90134ba4c597899",
+        "bytes": 83677
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/espresso_machine.glb",
+        "sha256": "eb82a3f2d80b89c63c64a6e4f4c2cfff5fb3addf385f982d97a0bfaf93d7130b",
+        "bytes": 113416,
+        "mesh_count": 21,
+        "primitive_count": 21,
+        "texcoord_0_primitive_count": 21,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "fender",
+      "asset_id": "SEA-SCENE-CFH-FENDER",
+      "collection": "SEA-SCENE-CFH-FENDER",
+      "bounds": {
+        "min_m": [
+          -1.9850000143051147,
+          -2.214146137237549,
+          0.0
+        ],
+        "max_m": [
+          3.484999895095825,
+          2.214146137237549,
+          0.7199999690055847
+        ],
+        "size_m": [
+          5.46999990940094,
+          4.428292274475098,
+          0.7199999690055847
+        ]
+      },
+      "geometry_sha256": "51062740aaeb7d3c1b88775f6ed97d5332da0d5c5e4008491149ca374fa72443",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 36,
+      "vertices": 1800,
+      "polygons": 1800,
+      "triangles": 3456,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 36,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/fender.blend",
+        "sha256": "0b2df20d59702cf152872aab8afd9987c90dce3af5b64e61b8c08a0d0502adda",
+        "bytes": 88342
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/fender.glb",
+        "sha256": "8d78a7862318e27e5626063dfd843dd8270e0e8da38edc24d14a1d746fb4e08b",
+        "bytes": 239756,
+        "mesh_count": 36,
+        "primitive_count": 36,
+        "texcoord_0_primitive_count": 36,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "flag",
+      "asset_id": "SEA-SCENE-CFH-FLAG",
+      "collection": "SEA-SCENE-CFH-FLAG",
+      "bounds": {
+        "min_m": [
+          -2.282221555709839,
+          -1.149999976158142,
+          0.0
+        ],
+        "max_m": [
+          -1.4353814125061035,
+          -0.9544963240623474,
+          0.7323262691497803
+        ],
+        "size_m": [
+          0.8468401432037354,
+          0.19550365209579468,
+          0.7323262691497803
+        ]
+      },
+      "geometry_sha256": "7458b0dab23668d3f904a415bdd115575779e0560676f435b498433a301c46df",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 6,
+      "vertices": 520,
+      "polygons": 552,
+      "triangles": 1016,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 6,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/flag.blend",
+        "sha256": "6c4b9910f298109458e1a0cf439712c91ee93c44556f1b1a265f4988f7ac7b98",
+        "bytes": 79070
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/flag.glb",
+        "sha256": "3297ff3f8a01a1ea187fa7c488ab812428a3d912e0af72b7ff300e977dfe569b",
+        "bytes": 71328,
+        "mesh_count": 6,
+        "primitive_count": 6,
+        "texcoord_0_primitive_count": 6,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "hanging_cups",
+      "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+      "collection": "SEA-SCENE-CFH-HANGING-CUPS",
+      "bounds": {
+        "min_m": [
+          -0.3400000035762787,
+          -0.061818674206733704,
+          0.0
+        ],
+        "max_m": [
+          0.34200000762939453,
+          0.061818674206733704,
+          0.3199999928474426
+        ],
+        "size_m": [
+          0.6820000112056732,
+          0.12363734841346741,
+          0.3199999928474426
+        ]
+      },
+      "geometry_sha256": "04440627bc6f0e866b90655c455cf2d7516429a8b010c5e47bebb80e36f2dd8f",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 12,
+      "vertices": 171,
+      "polygons": 117,
+      "triangles": 294,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 12,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/hanging_cups.blend",
+        "sha256": "5143cb4196a406420d76dd76044d2f905098f6e354689327cf8ab7431edac66d",
+        "bytes": 73150
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/hanging_cups.glb",
+        "sha256": "e05162b4da7eb4667d5015ddb61102c0c3b592904e38d6da3593439eac1cf4da",
+        "bytes": 26252,
+        "mesh_count": 12,
+        "primitive_count": 12,
+        "texcoord_0_primitive_count": 12,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "hull_shell",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "collection": "SEA-SCENE-CFH-HULL-SHELL",
+      "bounds": {
+        "min_m": [
+          -4.77488899230957,
+          -2.202390193939209,
+          0.0
+        ],
+        "max_m": [
+          4.819999694824219,
+          2.204113721847534,
+          1.62294340133667
+        ],
+        "size_m": [
+          9.594888687133789,
+          4.406503915786743,
+          1.62294340133667
+        ]
+      },
+      "geometry_sha256": "a6a0b4de263a34f849a74ef12b06b64586d91101ec9f9fc1353e81a4175f62cf",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 8,
+      "objects": 21,
+      "vertices": 2888,
+      "polygons": 2878,
+      "triangles": 5668,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 21,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/hull_shell.blend",
+        "sha256": "b258b7fd00bde2701cd5896897e1da98ca5adcc70028049f9b926ffa2ae03ec5",
+        "bytes": 117495
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/hull_shell.glb",
+        "sha256": "05b029542c5e0686f39cd1a0dd0c688301e684e08e4cb7a6e14f78b3e580d5ee",
+        "bytes": 401720,
+        "mesh_count": 21,
+        "primitive_count": 21,
+        "texcoord_0_primitive_count": 21,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "keel",
+      "asset_id": "SEA-SCENE-CFH-KEEL",
+      "collection": "SEA-SCENE-CFH-KEEL",
+      "bounds": {
+        "min_m": [
+          -4.679938316345215,
+          -1.3083850145339966,
+          0.0
+        ],
+        "max_m": [
+          4.699999809265137,
+          1.3083850145339966,
+          1.0199999809265137
+        ],
+        "size_m": [
+          9.379938125610352,
+          2.616770029067993,
+          1.0199999809265137
+        ]
+      },
+      "geometry_sha256": "4e20d0c42a6f2b70cc101adb1615b3d2980be097e51cd905a6917076ec4b947b",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 8,
+      "objects": 8,
+      "vertices": 472,
+      "polygons": 483,
+      "triangles": 912,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 8,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/keel.blend",
+        "sha256": "0b9037fad860f1d82af89e7015e44d80a598685eb7d6976b3ed047f42b68dd79",
+        "bytes": 79464
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/keel.glb",
+        "sha256": "7dc3f92ab699407305f0f4468978b000cb015b990e3c606a64f76e06753a3cf9",
+        "bytes": 70104,
+        "mesh_count": 8,
+        "primitive_count": 8,
+        "texcoord_0_primitive_count": 8,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "lantern",
+      "asset_id": "SEA-SCENE-CFH-LANTERN",
+      "collection": "SEA-SCENE-CFH-LANTERN",
+      "bounds": {
+        "min_m": [
+          -0.18000000715255737,
+          -0.18000000715255737,
+          0.0
+        ],
+        "max_m": [
+          0.18000000715255737,
+          0.18000000715255737,
+          0.6100000143051147
+        ],
+        "size_m": [
+          0.36000001430511475,
+          0.36000001430511475,
+          0.6100000143051147
+        ]
+      },
+      "geometry_sha256": "35da47956523aff2b2416e67f49433bc5559d8ae7a733865581138d2513b3127",
+      "materials": [
+        "SEA_Emission",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 12,
+      "vertices": 384,
+      "polygons": 354,
+      "triangles": 720,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 12,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/lantern.blend",
+        "sha256": "a231395fd99fc5c973dabb31b004e7e704e5782885a95b7fea2406eaa9fad935",
+        "bytes": 77163
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/lantern.glb",
+        "sha256": "8a0a5eeb6a0ebec653d1b94269e4cec8b65001a0106b799e0809078aa75fa597",
+        "bytes": 54372,
+        "mesh_count": 12,
+        "primitive_count": 12,
+        "texcoord_0_primitive_count": 12,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "life_ring",
+      "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+      "collection": "SEA-SCENE-CFH-LIFE-RING",
+      "bounds": {
+        "min_m": [
+          4.825001239776611,
+          0.4752841591835022,
+          0.0
+        ],
+        "max_m": [
+          5.014998912811279,
+          1.2247158288955688,
+          0.7747145295143127
+        ],
+        "size_m": [
+          0.18999767303466797,
+          0.7494316697120667,
+          0.7747145295143127
+        ]
+      },
+      "geometry_sha256": "b8e20e01c878239bbc02bbcd3fa123ea15c862ff52c3d42ea923728b14feeabd",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 1,
+      "objects": 13,
+      "vertices": 408,
+      "polygons": 338,
+      "triangles": 764,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 13,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/life_ring.blend",
+        "sha256": "9375f3ad7481e399b2f80b9a07424a4ba52ebca0c1634ff72c253c72048a6727",
+        "bytes": 76268
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/life_ring.glb",
+        "sha256": "8a72cc665225da50d3cd8b54d09aa7608b347988613d3cf8c14bffea7f0e255b",
+        "bytes": 55040,
+        "mesh_count": 13,
+        "primitive_count": 13,
+        "texcoord_0_primitive_count": 13,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "menu_board",
+      "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+      "collection": "SEA-SCENE-CFH-MENU-BOARD",
+      "bounds": {
+        "min_m": [
+          0.8999999761581421,
+          -0.8299999833106995,
+          0.0
+        ],
+        "max_m": [
+          1.6999999284744263,
+          -0.6899999976158142,
+          1.1999998092651367
+        ],
+        "size_m": [
+          0.7999999523162842,
+          0.13999998569488525,
+          1.1999998092651367
+        ]
+      },
+      "geometry_sha256": "d967f3f9a9372609d58a170140536166eda5db1bf22d72f9951e9180a8bf38d8",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 8,
+      "objects": 11,
+      "vertices": 534,
+      "polygons": 592,
+      "triangles": 1024,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 11,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/menu_board.blend",
+        "sha256": "f626f2331a5725130a31ed60df784556ed49cafaf0ae9963a4a621f6677e7061",
+        "bytes": 75602
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/menu_board.glb",
+        "sha256": "dd2bf3e3b1e397fe15c8dc539aee7e952b582588227dcb74b214fcf3388c24b9",
+        "bytes": 77628,
+        "mesh_count": 11,
+        "primitive_count": 11,
+        "texcoord_0_primitive_count": 11,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "net_bag",
+      "asset_id": "SEA-SCENE-CFH-NET-BAG",
+      "collection": "SEA-SCENE-CFH-NET-BAG",
+      "bounds": {
+        "min_m": [
+          4.223999977111816,
+          0.7331138849258423,
+          0.0
+        ],
+        "max_m": [
+          4.657754898071289,
+          1.1668860912322998,
+          0.6755259037017822
+        ],
+        "size_m": [
+          0.43375492095947266,
+          0.4337722063064575,
+          0.6755259037017822
+        ]
+      },
+      "geometry_sha256": "452758240c9b229f6038b9f2ec010f16c3ebaa71e1c685c87ad2089df6a1c6db",
+      "materials": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 1,
+      "objects": 13,
+      "vertices": 408,
+      "polygons": 400,
+      "triangles": 776,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 13,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/net_bag.blend",
+        "sha256": "42721927d615468d47f05d7fa20e378b3a662e18e062747ff0e10baa3fbf5520",
+        "bytes": 77943
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/net_bag.glb",
+        "sha256": "83df830ac699733b334d28395028cec2f01e72285d311565a0e80e38a87ff945",
+        "bytes": 61648,
+        "mesh_count": 13,
+        "primitive_count": 13,
+        "texcoord_0_primitive_count": 13,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "pendant_lamp",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "collection": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "bounds": {
+        "min_m": [
+          -0.19200000166893005,
+          -0.18718615174293518,
+          0.0
+        ],
+        "max_m": [
+          0.19200000166893005,
+          0.18718615174293518,
+          0.6499999761581421
+        ],
+        "size_m": [
+          0.3840000033378601,
+          0.37437230348587036,
+          0.6499999761581421
+        ]
+      },
+      "geometry_sha256": "d9d46e4f69dafcad40071e12ad75ded8503de2cf46939444c9b1b3a22dc86576",
+      "materials": [
+        "SEA_Emission",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 4,
+      "vertices": 198,
+      "polygons": 190,
+      "triangles": 380,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 4,
+      "family": "furniture",
+      "instance_count": 3,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/pendant_lamp.blend",
+        "sha256": "16812120725c1a0b56d5e2502e020eaa48da32f604f6dcde0f4b099d0fc9441b",
+        "bytes": 74080
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/pendant_lamp.glb",
+        "sha256": "5767ebbd5bb43a66ae85b1e1d840c226b59df34ace067a62cc895adffaabbbe8",
+        "bytes": 29680,
+        "mesh_count": 4,
+        "primitive_count": 4,
+        "texcoord_0_primitive_count": 4,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "pergola_canopy",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "collection": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "bounds": {
+        "min_m": [
+          0.020164838060736656,
+          0.024019239470362663,
+          0.0
+        ],
+        "max_m": [
+          3.299835205078125,
+          1.5259807109832764,
+          0.44781494140625
+        ],
+        "size_m": [
+          3.2796703670173883,
+          1.5019614715129137,
+          0.44781494140625
+        ]
+      },
+      "geometry_sha256": "d7028379c0d3f76eab76e058059f9de7cb0054450cfbbc8ff009cca6c2f10b62",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 8,
+      "vertices": 380,
+      "polygons": 352,
+      "triangles": 728,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 8,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/pergola_canopy.blend",
+        "sha256": "69f41ec8b8753aec04ab3ef835bb24fa781771d23095951d4d53c38603ecfddd",
+        "bytes": 74103
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/pergola_canopy.glb",
+        "sha256": "42d8194fc2feb6cc569dafc63f2f3d8ce5ba6c837cb44a8f034b1aac5a9e5f69",
+        "bytes": 49828,
+        "mesh_count": 8,
+        "primitive_count": 8,
+        "texcoord_0_primitive_count": 8,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "pergola_frame",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "collection": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "bounds": {
+        "min_m": [
+          -0.07999999821186066,
+          -0.5,
+          0.0
+        ],
+        "max_m": [
+          3.380000114440918,
+          1.6299999952316284,
+          2.2713634967803955
+        ],
+        "size_m": [
+          3.4600001126527786,
+          2.1299999952316284,
+          2.2713634967803955
+        ]
+      },
+      "geometry_sha256": "d4eec9423dc32cf00607cfa365f7bc22f4d3cff6b0ae1124d7374b273426e334",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 4,
+      "objects": 21,
+      "vertices": 368,
+      "polygons": 274,
+      "triangles": 652,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 21,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/pergola_frame.blend",
+        "sha256": "5f1b5469d0897f9d77e5e535cecc85148c1108c4c4217dacb6a71a01c799ab12",
+        "bytes": 76720
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/pergola_frame.glb",
+        "sha256": "ec68a36e82973be3845959e4e5253517439be91ce5aaa0ff4f7130cf91df2210",
+        "bytes": 51504,
+        "mesh_count": 21,
+        "primitive_count": 21,
+        "texcoord_0_primitive_count": 21,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "potted_plant",
+      "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+      "collection": "SEA-SCENE-CFH-POTTED-PLANT",
+      "bounds": {
+        "min_m": [
+          -0.14499999582767487,
+          -0.1498270332813263,
+          0.0
+        ],
+        "max_m": [
+          0.14499999582767487,
+          0.1498270332813263,
+          0.6104354858398438
+        ],
+        "size_m": [
+          0.28999999165534973,
+          0.2996540665626526,
+          0.6104354858398438
+        ]
+      },
+      "geometry_sha256": "1e3ac2ff2a941fed31df920d6b838484eadfc6a05a91b403d57a325c137ba662",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 18,
+      "vertices": 1782,
+      "polygons": 1962,
+      "triangles": 3492,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 18,
+      "family": "plants",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/potted_plant.blend",
+        "sha256": "a173078527774b52c5bd9d34d92f2bf320777e97260b55903fb57d08c412b6d1",
+        "bytes": 93241
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/potted_plant.glb",
+        "sha256": "f63b90116567cf914bb97b3e1e5459ad330a5f16946fb4e263001f5e51449fb6",
+        "bytes": 237500,
+        "mesh_count": 18,
+        "primitive_count": 18,
+        "texcoord_0_primitive_count": 18,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "pour_over",
+      "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+      "collection": "SEA-SCENE-CFH-POUR-OVER",
+      "bounds": {
+        "min_m": [
+          -0.17152921855449677,
+          -0.09035036712884903,
+          0.0
+        ],
+        "max_m": [
+          0.4350000023841858,
+          0.09035036712884903,
+          0.25999999046325684
+        ],
+        "size_m": [
+          0.6065292209386826,
+          0.18070073425769806,
+          0.25999999046325684
+        ]
+      },
+      "geometry_sha256": "2491576fb8df81cbf313413251e0ef0aaea01fc9ca6acb08bf1cdd2112939f16",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 1,
+      "objects": 9,
+      "vertices": 402,
+      "polygons": 390,
+      "triangles": 768,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 9,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/pour_over.blend",
+        "sha256": "763d77fb16da1c691b69af0cf14d7e3db5dfd7e8598da710f13af35a3e6530c5",
+        "bytes": 78059
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/pour_over.glb",
+        "sha256": "c940843926d9e54823d469c3f9ef37d744a5fd5285f4a1364754aca5959abb23",
+        "bytes": 57876,
+        "mesh_count": 9,
+        "primitive_count": 9,
+        "texcoord_0_primitive_count": 9,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "roof_crate",
+      "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+      "collection": "SEA-SCENE-CFH-ROOF-CRATE",
+      "bounds": {
+        "min_m": [
+          -0.33000001311302185,
+          -0.2199999988079071,
+          0.0
+        ],
+        "max_m": [
+          0.33000001311302185,
+          0.2199999988079071,
+          0.29499998688697815
+        ],
+        "size_m": [
+          0.6600000262260437,
+          0.4399999976158142,
+          0.29499998688697815
+        ]
+      },
+      "geometry_sha256": "312ad962e1cb29d235724e8a91bb136d700b5460c7b22f01e822d1605d4509b2",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 6,
+      "objects": 14,
+      "vertices": 1056,
+      "polygons": 1180,
+      "triangles": 2056,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 14,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/roof_crate.blend",
+        "sha256": "be7716c373af0839df72a5d9ce36da516330258644757dcf434088026f38daca",
+        "bytes": 81894
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/roof_crate.glb",
+        "sha256": "050197903c40cd8cdf955d33de0f622cae0cddf3e8b8edbaf2e0ac94ac781521",
+        "bytes": 145664,
+        "mesh_count": 14,
+        "primitive_count": 14,
+        "texcoord_0_primitive_count": 14,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "roof_planter_box",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "collection": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "bounds": {
+        "min_m": [
+          -0.44999998807907104,
+          -0.3100000023841858,
+          0.0
+        ],
+        "max_m": [
+          0.44999998807907104,
+          0.27000001072883606,
+          0.3269999921321869
+        ],
+        "size_m": [
+          0.8999999761581421,
+          0.5800000131130219,
+          0.3269999921321869
+        ]
+      },
+      "geometry_sha256": "ec8cc70d467ed227123c711eeb68590002694e7bcb4b872c583e069acb44fbea",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 15,
+      "objects": 22,
+      "vertices": 1158,
+      "polygons": 1286,
+      "triangles": 2228,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 22,
+      "family": "furniture",
+      "instance_count": 4,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/roof_planter_box.blend",
+        "sha256": "1b96b00c020966bfdaa83bf07bb12f1abc80a7222b9b00f3aede48732f75cab5",
+        "bytes": 86676
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/roof_planter_box.glb",
+        "sha256": "0ede89ca12dd6dc9a77ae734835c9c1fd3d56131b64569e3b51201dcb8236e51",
+        "bytes": 164552,
+        "mesh_count": 22,
+        "primitive_count": 22,
+        "texcoord_0_primitive_count": 22,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "roof_rail",
+      "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
+      "collection": "SEA-SCENE-CFH-ROOF-RAIL",
+      "bounds": {
+        "min_m": [
+          -2.299999952316284,
+          -0.9500000476837158,
+          0.0
+        ],
+        "max_m": [
+          4.5,
+          1.9500000476837158,
+          0.8299999237060547
+        ],
+        "size_m": [
+          6.799999952316284,
+          2.9000000953674316,
+          0.8299999237060547
+        ]
+      },
+      "geometry_sha256": "9d95fa2b80cc8aeea36d59c013b52e1fbe4d4fbdcf4b2b04d04571a60c2be485",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 36,
+      "objects": 44,
+      "vertices": 1128,
+      "polygons": 1168,
+      "triangles": 2080,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 44,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/roof_rail.blend",
+        "sha256": "d16fe9b431dd5c78ddd4ab059b8158382a050bc9d9d26841004faff1fcba120d",
+        "bytes": 92027
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/roof_rail.glb",
+        "sha256": "797f8a832bf9e202659e58102d836b8861b5dee75b16dcf32440c7bf4475ffaf",
+        "bytes": 172092,
+        "mesh_count": 44,
+        "primitive_count": 44,
+        "texcoord_0_primitive_count": 44,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "roof_slab",
+      "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+      "collection": "SEA-SCENE-CFH-ROOF-SLAB",
+      "bounds": {
+        "min_m": [
+          -2.379999876022339,
+          -1.0649999380111694,
+          0.0
+        ],
+        "max_m": [
+          4.580000400543213,
+          1.9500000476837158,
+          2.549999713897705
+        ],
+        "size_m": [
+          6.960000276565552,
+          3.0149999856948853,
+          2.549999713897705
+        ]
+      },
+      "geometry_sha256": "0278e9bb4305546d148a1695f303bcb01dcd888ac1b0f4fdf8c730d3bb99a45f",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 36,
+      "objects": 36,
+      "vertices": 864,
+      "polygons": 936,
+      "triangles": 1584,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 36,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/roof_slab.blend",
+        "sha256": "0c74ccc43179a18d68e46b8e3eb08de504fff378e03ec16c610937d53c9e9fbc",
+        "bytes": 87087
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/roof_slab.glb",
+        "sha256": "02ffdb7e61af06207737ded665a9e342a91fd904fbc83793cfec294e2d5a9fa9",
+        "bytes": 135864,
+        "mesh_count": 36,
+        "primitive_count": 36,
+        "texcoord_0_primitive_count": 36,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "rope_ladder",
+      "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+      "collection": "SEA-SCENE-CFH-ROPE-LADDER",
+      "bounds": {
+        "min_m": [
+          4.451784133911133,
+          -0.4703066051006317,
+          0.0
+        ],
+        "max_m": [
+          4.78000020980835,
+          0.07030661404132843,
+          2.5450525283813477
+        ],
+        "size_m": [
+          0.3282160758972168,
+          0.5406132191419601,
+          2.5450525283813477
+        ]
+      },
+      "geometry_sha256": "6f36ae0b833f089a47ba0a55c6a73b17effad75dd029e5ec6bef9e18e7c35bb5",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 8,
+      "objects": 28,
+      "vertices": 456,
+      "polygons": 392,
+      "triangles": 800,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 28,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/rope_ladder.blend",
+        "sha256": "9ae2865cead7ef5d168f9613498d3352bfa58640af854221a0ea1a5d603771df",
+        "bytes": 79652
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/rope_ladder.glb",
+        "sha256": "9f8016858662db475455dcc101d205be7c6f356dfb314f4b71b17b87371f1fa7",
+        "bytes": 70084,
+        "mesh_count": 28,
+        "primitive_count": 28,
+        "texcoord_0_primitive_count": 28,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "shelf_jars",
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "collection": "SEA-SCENE-CFH-SHELF-JARS",
+      "bounds": {
+        "min_m": [
+          -0.75,
+          -0.13499999046325684,
+          0.0
+        ],
+        "max_m": [
+          0.75,
+          0.14000000059604645,
+          0.7549999952316284
+        ],
+        "size_m": [
+          1.5,
+          0.2749999910593033,
+          0.7549999952316284
+        ]
+      },
+      "geometry_sha256": "c1cfe45b8f27113018aa35994e3074e36edb15dac3fc657dc2622388c497b886",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 6,
+      "objects": 28,
+      "vertices": 568,
+      "polygons": 412,
+      "triangles": 1024,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 28,
+      "family": "furniture",
+      "instance_count": 2,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/shelf_jars.blend",
+        "sha256": "547d691f4073ef8fc6fb3fc6634feed2e9acee8f7fe03dadc1aad98499b009df",
+        "bytes": 83088
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/shelf_jars.glb",
+        "sha256": "7f700122dde3ea760b67289a9d867206fd660ba325a2908f7b1acc953481f1c7",
+        "bytes": 78304,
+        "mesh_count": 28,
+        "primitive_count": 28,
+        "texcoord_0_primitive_count": 28,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "side_table",
+      "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+      "collection": "SEA-SCENE-CFH-SIDE-TABLE",
+      "bounds": {
+        "min_m": [
+          -0.4399999976158142,
+          -0.4399999976158142,
+          0.0
+        ],
+        "max_m": [
+          0.4399999976158142,
+          0.4399999976158142,
+          0.9600000381469727
+        ],
+        "size_m": [
+          0.8799999952316284,
+          0.8799999952316284,
+          0.9600000381469727
+        ]
+      },
+      "geometry_sha256": "7a4f851c3706470321f51c87ecfee70ce0f08f4ee0cdb7cfce51816c572c9a2c",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 14,
+      "vertices": 874,
+      "polygons": 882,
+      "triangles": 1692,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 14,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/side_table.blend",
+        "sha256": "812f701fc39e4757dbff7acce481f946e65e28ef7e5cc1f66a57782400c25e1e",
+        "bytes": 79762
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/side_table.glb",
+        "sha256": "81a02a01a4628e7073b0b7edae386e1372e595017372fa7e5215e24d88d9b27d",
+        "bytes": 117192,
+        "mesh_count": 14,
+        "primitive_count": 14,
+        "texcoord_0_primitive_count": 14,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "straw_cup",
+      "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+      "collection": "SEA-SCENE-CFH-STRAW-CUP",
+      "bounds": {
+        "min_m": [
+          -0.06499999761581421,
+          -0.061818674206733704,
+          0.0
+        ],
+        "max_m": [
+          0.06499999761581421,
+          0.061818674206733704,
+          0.2407829612493515
+        ],
+        "size_m": [
+          0.12999999523162842,
+          0.12363734841346741,
+          0.2407829612493515
+        ]
+      },
+      "geometry_sha256": "c2fbf34a3d039c814452584af339ba3f0ebb323b787710cfe5e9493a07c84bb7",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 9,
+      "vertices": 110,
+      "polygons": 73,
+      "triangles": 184,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 9,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/straw_cup.blend",
+        "sha256": "9665f371736554f8af9a35e15b6423474ae78aca0360b5175db13f5957568a62",
+        "bytes": 71016
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/straw_cup.glb",
+        "sha256": "33343b3234c36199d1ef0e4684865f5ab373e441be3fccf1f10e2296c65878ff",
+        "bytes": 17264,
+        "mesh_count": 9,
+        "primitive_count": 9,
+        "texcoord_0_primitive_count": 9,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "vine_plant",
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "collection": "SEA-SCENE-CFH-VINE-PLANT",
+      "bounds": {
+        "min_m": [
+          -0.3211507201194763,
+          -0.09787137806415558,
+          0.0
+        ],
+        "max_m": [
+          0.3440319299697876,
+          0.01787138357758522,
+          0.9534189105033875
+        ],
+        "size_m": [
+          0.6651826500892639,
+          0.1157427616417408,
+          0.9534189105033875
+        ]
+      },
+      "geometry_sha256": "3252bebb1ac1affa471ff026b126b0eb56bf9fd87dd2953e9c7cb95b7e6ace6c",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 40,
+      "vertices": 4190,
+      "polygons": 4665,
+      "triangles": 8220,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 40,
+      "family": "plants",
+      "instance_count": 2,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/vine_plant.blend",
+        "sha256": "a67e620ea3b8a870b7d4d153b7f77a2a57afcb49b990155c1bd2662cf0b5ddd2",
+        "bytes": 131645
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/vine_plant.glb",
+        "sha256": "caa23c202b6394cac7cf97cd85c698d63e36543c69cb5d0cfbb19fb0ad64879b",
+        "bytes": 558028,
+        "mesh_count": 40,
+        "primitive_count": 40,
+        "texcoord_0_primitive_count": 40,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "wall_frame",
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "collection": "SEA-SCENE-CFH-WALL-FRAME",
+      "bounds": {
+        "min_m": [
+          -0.3100000023841858,
+          -0.05000000074505806,
+          0.0
+        ],
+        "max_m": [
+          0.3100000023841858,
+          0.02500000037252903,
+          0.4399999976158142
+        ],
+        "size_m": [
+          0.6200000047683716,
+          0.07500000111758709,
+          0.4399999976158142
+        ]
+      },
+      "geometry_sha256": "3c2db6747a8d6411a5f04090040c49e32e040980ce22d3edad4f1fae297b6a51",
+      "materials": [
+        "SEA_Matte"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 4,
+      "objects": 5,
+      "vertices": 210,
+      "polygons": 232,
+      "triangles": 400,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 5,
+      "family": "furniture",
+      "instance_count": 2,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/wall_frame.blend",
+        "sha256": "96bcb86f465d1320cbde3858f87af4af093e17dea2311db5293f561f408c0c4b",
+        "bytes": 72113
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/wall_frame.glb",
+        "sha256": "d66cbbf6ea6b55b71ff3996a0651d3bba07284e878d7e27bb08fcd977b46f33c",
+        "bytes": 32408,
+        "mesh_count": 5,
+        "primitive_count": 5,
+        "texcoord_0_primitive_count": 5,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "water_outlet",
+      "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+      "collection": "SEA-SCENE-CFH-WATER-OUTLET",
+      "bounds": {
+        "min_m": [
+          4.420000076293945,
+          -1.2200000286102295,
+          0.0
+        ],
+        "max_m": [
+          4.989713668823242,
+          -0.9800000190734863,
+          0.8041267395019531
+        ],
+        "size_m": [
+          0.5697135925292969,
+          0.24000000953674316,
+          0.8041267395019531
+        ]
+      },
+      "geometry_sha256": "9abd4b491751a5c6598d09613107e7a36fc6a832cf45a8f98f682b75482290bb",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 5,
+      "vertices": 402,
+      "polygons": 428,
+      "triangles": 784,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 5,
+      "family": "architecture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/water_outlet.blend",
+        "sha256": "a5049a00e1cb0c563270296d491ebe8181341db14da43c12add215534b6791fa",
+        "bytes": 73927
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/water_outlet.glb",
+        "sha256": "2eb84cbb2814b8898d76ffa775137848ba099b64ce581706813af6fa96bb1bbb",
+        "bytes": 56112,
+        "mesh_count": 5,
+        "primitive_count": 5,
+        "texcoord_0_primitive_count": 5,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "water_purifier",
+      "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "collection": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "bounds": {
+        "min_m": [
+          -0.25999999046325684,
+          -0.36181867122650146,
+          0.0
+        ],
+        "max_m": [
+          0.7400000095367432,
+          0.23999999463558197,
+          0.8999999761581421
+        ],
+        "size_m": [
+          1.0,
+          0.6018186658620834,
+          0.8999999761581421
+        ]
+      },
+      "geometry_sha256": "1c1ccc34c28ba968d016353ba481e1c42ba5c3818364ec90fea1da65e18a3952",
+      "materials": [
+        "SEA_Gloss",
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 2,
+      "objects": 17,
+      "vertices": 924,
+      "polygons": 938,
+      "triangles": 1780,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 17,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/water_purifier.blend",
+        "sha256": "e0a3cf4a41f31d03d85ba8dd5f21fbda93ce8496141047fdeeb14432e42f2955",
+        "bytes": 81665
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/water_purifier.glb",
+        "sha256": "3fb4d4e78e9ff63c5eccafea32102972823c78c922629e0467dc026e99d04cc7",
+        "bytes": 126160,
+        "mesh_count": 17,
+        "primitive_count": 17,
+        "texcoord_0_primitive_count": 17,
+        "image_count": 0
+      }
+    },
+    {
+      "asset_key": "watering_can",
+      "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+      "collection": "SEA-SCENE-CFH-WATERING-CAN",
+      "bounds": {
+        "min_m": [
+          -0.19353458285331726,
+          -0.11999999731779099,
+          0.0
+        ],
+        "max_m": [
+          0.4046079218387604,
+          0.11999999731779099,
+          0.35747113823890686
+        ],
+        "size_m": [
+          0.5981425046920776,
+          0.23999999463558197,
+          0.35747113823890686
+        ]
+      },
+      "geometry_sha256": "73e6db61fd45097dc2d86f6ad2f888e5fe88a35bacde12ae1018bedb8fb6d146",
+      "materials": [
+        "SEA_Metal"
+      ],
+      "weighted_normal_modifier_meshes": 0,
+      "custom_normal_meshes": 0,
+      "objects": 6,
+      "vertices": 312,
+      "polygons": 318,
+      "triangles": 600,
+      "wire_edges": 0,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_vertices": 0,
+      "loose_vertices": 0,
+      "inconsistent_winding_edges": 0,
+      "closed_manifold_meshes": 6,
+      "family": "furniture",
+      "instance_count": 1,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "component_blend": {
+        "path": "art_source/scenes/coffehouse/v001/components/watering_can.blend",
+        "sha256": "d48e961e71cec3eb777a0c4b7455d05ce0ffb3250e713c08cdc76be170d7e0d7",
+        "bytes": 73264
+      },
+      "staging_glb": {
+        "path": "art_source/scenes/coffehouse/v001/export/v001/watering_can.glb",
+        "sha256": "057450d4d421ff10c9bb5a90fea2cce825a08b298942613d5433e8987980342d",
+        "bytes": 44508,
+        "mesh_count": 6,
+        "primitive_count": 6,
+        "texcoord_0_primitive_count": 6,
+        "image_count": 0
+      }
+    }
+  ],
+  "component_count": 50,
+  "assembly": {
+    "static_instance_count": 64,
+    "animation_instance_count": 64,
+    "keyed_instance_count": 64,
+    "source_fps": 24.0,
+    "landed_counts": [
+      {
+        "frame": 1,
+        "landed": 0,
+        "by_phase": {}
+      },
+      {
+        "frame": 42,
+        "landed": 1,
+        "by_phase": {
+          "0": 1
+        }
+      },
+      {
+        "frame": 86,
+        "landed": 7,
+        "by_phase": {
+          "0": 4,
+          "1": 3
+        }
+      },
+      {
+        "frame": 126,
+        "landed": 14,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 4
+        }
+      },
+      {
+        "frame": 166,
+        "landed": 22,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 6,
+          "3": 6
+        }
+      },
+      {
+        "frame": 205,
+        "landed": 47,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 6,
+          "3": 7,
+          "4": 17,
+          "5": 7
+        }
+      },
+      {
+        "frame": 222,
+        "landed": 64,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 6,
+          "3": 7,
+          "4": 27,
+          "5": 7,
+          "6": 7
+        }
+      }
+    ],
+    "landed_definition": "实例可见（对象可见性标志）且求值后的世界矩阵与静态实例相符；不代表碰撞或支撑接触验证。",
+    "matrix_tolerance": 0.0001,
+    "final_mismatches": [],
+    "vertical_motion": {
+      "mode": "spring_drop_v4",
+      "fixed_orthographic_camera": true,
+      "instances": 64,
+      "frame_samples": 14208,
+      "errors": 0,
+      "no_visibility_tracks": true,
+      "minimum_offscreen_margin_m": 0.16,
+      "minimum_top_edge_crossing_frames": 2.5833
+    },
+    "expanded_polygons": 62797,
+    "expanded_triangles": 114742
+  },
+  "master_mesh_stats": {
+    "objects": 823,
+    "polygons": 40104,
+    "triangles": 74278,
+    "closed_manifold_meshes": 823,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "loose_vertices": 0,
+    "inconsistent_winding_edges": 0,
+    "weighted_normal_modifier_meshes": 0,
+    "custom_normal_meshes": 328
+  },
+  "optimized_blend": {
+    "path": "art_source/scenes/coffehouse/v001/export/v001/coffehouse_optimized_v001.blend",
+    "sha256": "1d1f7d6c56439b66ab52d9c86dab17c8c78fcc91237ccdcc57bae4e8cf2548d6",
+    "bytes": 900133,
+    "unused_local_datablocks_removed": {
+      "meshes": 0,
+      "curves": 0,
+      "cameras": 0,
+      "lights": 0,
+      "materials": 0,
+      "images": 0
+    },
+    "geometry_policy": "原网格不修改；仅清理零用户的本地叶数据块并压缩写盘。",
+    "visual_comparison": "pending"
+  },
+  "contact_dimensions": {
+    "status": "descriptive_only",
+    "planned_dimensions": {
+      "hull_length_m": 9.4,
+      "hull_beam_m": 4.8,
+      "hull_bottom_m": -0.9,
+      "waterline_m": 0.0,
+      "deck_top_m": 0.9,
+      "boarding_platform_top_m": 0.3,
+      "boarding_platform_bottom_m": 0.1,
+      "bar_clear_height_m": 2.3,
+      "roof_slab_bottom_m": 3.2,
+      "roof_top_m": 3.4,
+      "cabin_clear_height_m": 2.3,
+      "cabin_door_clear_width_m": 0.8,
+      "cabin_door_clear_height_m": 1.5,
+      "counter_top_m": 1.8,
+      "stool_seat_m": 1.5,
+      "approximate_top_m": 5.7,
+      "scale_exception": "采用参考图的紧凑船屋体量，非阳光房同族 4.9 米净高；已按角色胶囊（半径 0.22、高 1.30）留出 1.5 米净门洞与 2.3 米净高，但只验证 Blender 表现与几何，未测 Godot 角色净空、泊位或阻挡。"
+    },
+    "planned_thickness_m": {
+      "hull_shell": 0.2,
+      "deck_slab": 0.2,
+      "wall_shell": 0.2,
+      "roof_slab": 0.2,
+      "counter_top": 0.1,
+      "glass": 0.04,
+      "door": 0.06,
+      "awning_canvas": 0.03,
+      "boarding_platform": 0.2,
+      "stair_tread": 0.08
+    },
+    "not_verified": [
+      "承重与支撑接触",
+      "角色净空",
+      "碰撞及穿插",
+      "Godot 接入"
+    ]
+  },
+  "staging_glb_policy": {
+    "texcoord_0": "required on all primitives",
+    "images": "none",
+    "runtime_palette_binding": "pending"
+  },
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "asset_id": "SEA-SCENE-CFH",
+  "name": "海上咖啡屋 coffehouse",
+  "domain": "scenes",
+  "category": "building_assembly",
+  "category_label": "建筑总成",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "building_assembly"
+  },
+  "building_class": "above_water",
+  "water_layer": "amphibious",
+  "water_layer_role": "entity",
+  "manifest": "art_source/scenes/coffehouse/v001/asset_manifest.json",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/scenes/facilities/coffehouse.tscn",
+  "prefab": "godot/scenes/facilities/coffehouse.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-WORLD"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Emission",
+    "SEA_Gloss",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "instance_count": 64,
+  "runtime_sha256": "df1678dcba1ed031a4071a6f261de5b905ec61831494968282cf94fc70d43c25",
+  "prefab_sha256": "df1678dcba1ed031a4071a6f261de5b905ec61831494968282cf94fc70d43c25",
+  "runtime_version": "v001",
+  "optimization_manifest": "art_source/scenes/coffehouse/v001/export/v001/runtime_export_manifest.json",
+  "collision": {
+    "walkable_deck": true,
+    "water_blocker": "hull_and_structure_geometry"
+  },
+  "interactive": false,
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

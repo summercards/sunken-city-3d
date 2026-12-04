@@ -103404,6 +103404,2682 @@
       "runtime_path": "godot/assets/models/facilities/tunnel_floor_03/v001/side_display.glb",
       "runtime_sha256": "53db1eccf3ae10b0697fe0165edcbbabf4a452063e3608b194e7feceb739370a",
       "prefab": "godot/scenes/components/facilities/tunnel_floor_03/v001/side_display.tscn"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH",
+      "name": "海上咖啡屋 coffehouse",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "building_assembly",
+      "category_label": "建筑总成",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "building_assembly"
+      },
+      "building_class": "above_water",
+      "water_layer": "amphibious",
+      "water_layer_role": "entity",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/coffehouse.blend",
+      "source_sha256": "3a33f9f873ba3e4a3ec8be9f24834abd5b90c5703a56d180b75aa2ee292f2a21",
+      "manifest": "art_source/scenes/coffehouse/v001/asset_manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": "godot/scenes/facilities/coffehouse.tscn",
+      "prefab": "godot/scenes/facilities/coffehouse.tscn",
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-WORLD"
+      ],
+      "stage": "source_runtime_verified_provenance_pending",
+      "material_roles": [
+        "SEA_Emission",
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "component_count": 50,
+      "instance_count": 64,
+      "runtime_sha256": "df1678dcba1ed031a4071a6f261de5b905ec61831494968282cf94fc70d43c25",
+      "prefab_sha256": "df1678dcba1ed031a4071a6f261de5b905ec61831494968282cf94fc70d43c25",
+      "runtime_version": "v001",
+      "optimization_manifest": "art_source/scenes/coffehouse/v001/export/v001/runtime_export_manifest.json",
+      "collision": {
+        "walkable_deck": true,
+        "water_blocker": "hull_and_structure_geometry"
+      },
+      "interactive": false
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-AWNING",
+      "name": "条纹顶棚",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/awning.blend",
+      "source_sha256": "d494f58dd21d050788619d8972805204fe9dd127b94765cfd41d7d5c23dab2c2",
+      "manifest": "art_source/scenes/coffehouse/v001/components/awning.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -1.3131694793701172,
+          -1.6747958660125732,
+          0.0
+        ],
+        "max_m": [
+          1.613169550895691,
+          -0.9599999785423279,
+          0.7524659633636475
+        ],
+        "size_m": [
+          2.926339030265808,
+          0.7147958874702454,
+          0.7524659633636475
+        ]
+      },
+      "asset_key": "awning"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+      "name": "顶棚立柱",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/awning_pole.blend",
+      "source_sha256": "4470dbe26018545108b29eedea4e994969a90cad485c8cc0cc2b2b70b8ceefeb",
+      "manifest": "art_source/scenes/coffehouse/v001/components/awning_pole.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -3.384600877761841,
+          -1.571366548538208,
+          0.0
+        ],
+        "max_m": [
+          -2.6999998092651367,
+          -0.8500000238418579,
+          2.491056442260742
+        ],
+        "size_m": [
+          0.6846010684967041,
+          0.7213665246963501,
+          2.491056442260742
+        ]
+      },
+      "asset_key": "awning_pole"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+      "name": "承重背墙",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/back_wall.blend",
+      "source_sha256": "7aadc27b724df581bc3f97bf434ea2a5321270e0536cca866a0f35addab000df",
+      "manifest": "art_source/scenes/coffehouse/v001/components/back_wall.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -2.359999895095825,
+          1.5700000524520874,
+          0.0
+        ],
+        "max_m": [
+          4.5,
+          1.9800000190734863,
+          2.299999713897705
+        ],
+        "size_m": [
+          6.859999895095825,
+          0.4099999666213989,
+          2.299999713897705
+        ]
+      },
+      "asset_key": "back_wall"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+      "name": "L 形吧台",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bar_counter.blend",
+      "source_sha256": "0a3ca0a630a5afed0ea388afe42e0d404bb7acf96e65a24e915cd1a0f5855c74",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bar_counter.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -2.0199999809265137,
+          -0.7450000047683716,
+          0.0
+        ],
+        "max_m": [
+          1.0,
+          0.9500000476837158,
+          0.8999999761581421
+        ],
+        "size_m": [
+          3.0199999809265137,
+          1.6950000524520874,
+          0.8999999761581421
+        ]
+      },
+      "asset_key": "bar_counter"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "name": "吧凳",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bar_stool.blend",
+      "source_sha256": "4aa4a02e0043415b43ec6a9007299c7dfb5f8aea4359acb6e5ef94bf84f658ab",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bar_stool.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        "max_m": [
+          0.25,
+          0.25,
+          0.7199999690055847
+        ],
+        "size_m": [
+          0.5,
+          0.5,
+          0.7199999690055847
+        ]
+      },
+      "asset_key": "bar_stool"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "name": "磨豆机",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bean_grinder.blend",
+      "source_sha256": "9eaea051c254bb3f97ab9ffb427b283c8b6e29809709e09eb30c81286a0ed256",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bean_grinder.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.15000000596046448,
+          -0.23837117850780487,
+          0.0
+        ],
+        "max_m": [
+          0.15000000596046448,
+          0.15000000596046448,
+          0.5899999737739563
+        ],
+        "size_m": [
+          0.30000001192092896,
+          0.38837118446826935,
+          0.5899999737739563
+        ]
+      },
+      "asset_key": "bean_grinder"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
+      "name": "咖啡豆罐",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bean_jar.blend",
+      "source_sha256": "694bd399434f40fce435d218821e5ab9bb7d01c165e3f5336ee4507b2458b16c",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bean_jar.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.26499998569488525,
+          -0.10499999672174454,
+          0.0
+        ],
+        "max_m": [
+          0.26499998569488525,
+          0.10499999672174454,
+          0.2900000214576721
+        ],
+        "size_m": [
+          0.5299999713897705,
+          0.20999999344348907,
+          0.2900000214576721
+        ]
+      },
+      "asset_key": "bean_jar"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+      "name": "屋顶豆袋",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bean_sack.blend",
+      "source_sha256": "a9c0947ac9442742ee36f3b2ffdabf11dbe4f96b0db6ca2f023aaed31340bfeb",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bean_sack.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.1962180733680725,
+          -0.1899999976158142,
+          0.0
+        ],
+        "max_m": [
+          0.1962180733680725,
+          0.1471610814332962,
+          0.5049999952316284
+        ],
+        "size_m": [
+          0.392436146736145,
+          0.3371610790491104,
+          0.5049999952316284
+        ]
+      },
+      "asset_key": "bean_sack"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BED",
+      "name": "卧室床铺",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bed.blend",
+      "source_sha256": "5a80bd2084d596049bcca023d059561c73c3f31eb3ca9ce7a5df0f7185301f32",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bed.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.8299999833106995,
+          -0.5450000166893005,
+          0.0
+        ],
+        "max_m": [
+          0.8199999928474426,
+          0.5450000166893005,
+          0.7899999618530273
+        ],
+        "size_m": [
+          1.649999976158142,
+          1.090000033378601,
+          0.7899999618530273
+        ]
+      },
+      "asset_key": "bed"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "name": "床头灯",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bedside_lamp.blend",
+      "source_sha256": "bb5c7bc9d1227beb5c409b1759d58b180a10d2640c754e87fdc9c9f68bbfed71",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bedside_lamp.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Emission",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.09000000357627869,
+          -0.09000000357627869,
+          0.0
+        ],
+        "max_m": [
+          0.09000000357627869,
+          0.09000000357627869,
+          0.4099999964237213
+        ],
+        "size_m": [
+          0.18000000715255737,
+          0.18000000715255737,
+          0.4099999964237213
+        ]
+      },
+      "asset_key": "bedside_lamp"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "name": "登船踏台",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/boarding_platform.blend",
+      "source_sha256": "78bcf8447973e57858a107c95f8b535a9096a430ba994dac07b7ee7754e3bfa3",
+      "manifest": "art_source/scenes/coffehouse/v001/components/boarding_platform.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          0.4500000476837158,
+          -3.440000057220459,
+          0.0
+        ],
+        "max_m": [
+          2.25,
+          -1.840000033378601,
+          1.2200000286102295
+        ],
+        "size_m": [
+          1.7999999523162842,
+          1.600000023841858,
+          1.2200000286102295
+        ]
+      },
+      "asset_key": "boarding_platform"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+      "name": "船头长凳",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bow_bench.blend",
+      "source_sha256": "0ef969ca201cb3bd86fdc5fe54ebbfbbae6dcde77e32050bf9e7640fdc23fca9",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bow_bench.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.6000000238418579,
+          -0.20999999344348907,
+          0.0
+        ],
+        "max_m": [
+          0.6000000238418579,
+          0.20999999344348907,
+          0.49000000953674316
+        ],
+        "size_m": [
+          1.2000000476837158,
+          0.41999998688697815,
+          0.49000000953674316
+        ]
+      },
+      "asset_key": "bow_bench"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+      "name": "船头护栏",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/bow_rail.blend",
+      "source_sha256": "b30c5f14ea349452c0377c69ce10593d8c0d51a8b035c22346ff383ded6e4314",
+      "manifest": "art_source/scenes/coffehouse/v001/components/bow_rail.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -4.640000343322754,
+          -1.8801238536834717,
+          0.0
+        ],
+        "max_m": [
+          -1.459999918937683,
+          -0.0732899010181427,
+          0.9299998879432678
+        ],
+        "size_m": [
+          3.180000424385071,
+          1.806833952665329,
+          0.9299998879432678
+        ]
+      },
+      "asset_key": "bow_rail"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+      "name": "舱门",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/cabin_door.blend",
+      "source_sha256": "63f5fcc324a5c33456a72f45b8c67f0086c6bd0c471c29a42b84f7b802acd083",
+      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_door.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          1.7579624652862549,
+          -0.6000000238418579,
+          0.0
+        ],
+        "max_m": [
+          2.8420374393463135,
+          -0.22808820009231567,
+          1.8666043281555176
+        ],
+        "size_m": [
+          1.0840749740600586,
+          0.37191182374954224,
+          1.8666043281555176
+        ]
+      },
+      "asset_key": "cabin_door"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+      "name": "舱体正面墙",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/cabin_front.blend",
+      "source_sha256": "28b29f5911f72f1ead545413ca096240ad267beca1bf22a0c0f630e3c4db4958",
+      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_front.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          1.600000023841858,
+          -0.5949999690055847,
+          0.0
+        ],
+        "max_m": [
+          4.400000095367432,
+          -0.3499999940395355,
+          2.3000001907348633
+        ],
+        "size_m": [
+          2.8000000715255737,
+          0.2449999749660492,
+          2.3000001907348633
+        ]
+      },
+      "asset_key": "cabin_front"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+      "name": "卧室舱外壳",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/cabin_shell.blend",
+      "source_sha256": "eb2847d9d48acaf3a6ac5397b0e5365ff0b053f9c95c3b4f4ff538f2d3a56e06",
+      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_shell.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          1.6999999284744263,
+          -0.5499999523162842,
+          0.0
+        ],
+        "max_m": [
+          4.299999713897705,
+          1.75,
+          2.3000001907348633
+        ],
+        "size_m": [
+          2.599999785423279,
+          2.299999952316284,
+          2.3000001907348633
+        ]
+      },
+      "asset_key": "cabin_shell"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "name": "圆角舱窗",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/cabin_window.blend",
+      "source_sha256": "be820cff1a773ca87f3b41ca8b5685e04c478cec64741b4fecca358297016786",
+      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_window.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          2.819999933242798,
+          -0.6500000357627869,
+          0.0
+        ],
+        "max_m": [
+          4.179999828338623,
+          -0.4100000262260437,
+          1.1800000667572021
+        ],
+        "size_m": [
+          1.3599998950958252,
+          0.24000000953674316,
+          1.1800000667572021
+        ]
+      },
+      "asset_key": "cabin_window"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+      "name": "蛋糕台",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/cake_stand.blend",
+      "source_sha256": "c96ff199d806ae281882a339c153327141ed993aeb109eb56c9c8f32ac4eceb9",
+      "manifest": "art_source/scenes/coffehouse/v001/components/cake_stand.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.23999999463558197,
+          -0.23999999463558197,
+          0.0
+        ],
+        "max_m": [
+          0.23999999463558197,
+          0.23999999463558197,
+          0.44999998807907104
+        ],
+        "size_m": [
+          0.47999998927116394,
+          0.47999998927116394,
+          0.44999998807907104
+        ]
+      },
+      "asset_key": "cake_stand"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "name": "咖啡豆袋",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/coffee_bags.blend",
+      "source_sha256": "10c3e2ba6246ea0702c5881446811b3174ae82325b8a9a84c6a0ae6be5942b77",
+      "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bags.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.40764153003692627,
+          -0.17000000178813934,
+          0.0
+        ],
+        "max_m": [
+          0.40764153003692627,
+          0.1281956136226654,
+          0.5049999952316284
+        ],
+        "size_m": [
+          0.8152830600738525,
+          0.29819561541080475,
+          0.5049999952316284
+        ]
+      },
+      "asset_key": "coffee_bags"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "name": "咖啡树",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "plant",
+      "category_label": "花草",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "plant"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/coffee_bush.blend",
+      "source_sha256": "23f6d182483f12d552d274ef775d4d5c057b696326856763f4cfd4949ac93608",
+      "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bush.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.2501809000968933,
+          -0.2387656271457672,
+          0.0
+        ],
+        "max_m": [
+          0.2665702700614929,
+          0.26842936873435974,
+          1.162414789199829
+        ],
+        "size_m": [
+          0.5167511701583862,
+          0.507194995880127,
+          1.162414789199829
+        ]
+      },
+      "asset_key": "coffee_bush"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "name": "条纹抹布",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/counter_towel.blend",
+      "source_sha256": "eac6e7bbb8fafbede853ad7383e28b1057d6f422049d09ab196324a3a186987d",
+      "manifest": "art_source/scenes/coffehouse/v001/components/counter_towel.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.25233373045921326,
+          -0.02199999988079071,
+          0.0
+        ],
+        "max_m": [
+          0.25233373045921326,
+          0.18000000715255737,
+          0.38199999928474426
+        ],
+        "size_m": [
+          0.5046674609184265,
+          0.20200000703334808,
+          0.38199999928474426
+        ]
+      },
+      "asset_key": "counter_towel"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+      "name": "甲板铺板",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/deck_floor.blend",
+      "source_sha256": "2529e3d0a1d31e7d94068918280da1dcdc511840894f76e4f27c4799d3cb2b2b",
+      "manifest": "art_source/scenes/coffehouse/v001/components/deck_floor.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -4.997000217437744,
+          -1.8441463708877563,
+          0.0
+        ],
+        "max_m": [
+          4.75,
+          1.8441463708877563,
+          0.24500000476837158
+        ],
+        "size_m": [
+          9.747000217437744,
+          3.6882927417755127,
+          0.24500000476837158
+        ]
+      },
+      "asset_key": "deck_floor"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "name": "意式咖啡机",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/espresso_machine.blend",
+      "source_sha256": "d35992abdef37d56aa8367a5d57ef635e2e9e4cb29a4898bc90134ba4c597899",
+      "manifest": "art_source/scenes/coffehouse/v001/components/espresso_machine.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.3199999928474426,
+          -0.4000000059604645,
+          0.0
+        ],
+        "max_m": [
+          0.3777906894683838,
+          0.23000000417232513,
+          0.5768672227859497
+        ],
+        "size_m": [
+          0.6977906823158264,
+          0.6300000101327896,
+          0.5768672227859497
+        ]
+      },
+      "asset_key": "espresso_machine"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-FENDER",
+      "name": "护舷浮球",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/fender.blend",
+      "source_sha256": "0b2df20d59702cf152872aab8afd9987c90dce3af5b64e61b8c08a0d0502adda",
+      "manifest": "art_source/scenes/coffehouse/v001/components/fender.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -1.9850000143051147,
+          -2.214146137237549,
+          0.0
+        ],
+        "max_m": [
+          3.484999895095825,
+          2.214146137237549,
+          0.7199999690055847
+        ],
+        "size_m": [
+          5.46999990940094,
+          4.428292274475098,
+          0.7199999690055847
+        ]
+      },
+      "asset_key": "fender"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-FLAG",
+      "name": "咖啡豆旗",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/flag.blend",
+      "source_sha256": "6c4b9910f298109458e1a0cf439712c91ee93c44556f1b1a265f4988f7ac7b98",
+      "manifest": "art_source/scenes/coffehouse/v001/components/flag.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -2.282221555709839,
+          -1.149999976158142,
+          0.0
+        ],
+        "max_m": [
+          -1.4353814125061035,
+          -0.9544963240623474,
+          0.7323262691497803
+        ],
+        "size_m": [
+          0.8468401432037354,
+          0.19550365209579468,
+          0.7323262691497803
+        ]
+      },
+      "asset_key": "flag"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+      "name": "吊杯架",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/hanging_cups.blend",
+      "source_sha256": "5143cb4196a406420d76dd76044d2f905098f6e354689327cf8ab7431edac66d",
+      "manifest": "art_source/scenes/coffehouse/v001/components/hanging_cups.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.3400000035762787,
+          -0.061818674206733704,
+          0.0
+        ],
+        "max_m": [
+          0.34200000762939453,
+          0.061818674206733704,
+          0.3199999928474426
+        ],
+        "size_m": [
+          0.6820000112056732,
+          0.12363734841346741,
+          0.3199999928474426
+        ]
+      },
+      "asset_key": "hanging_cups"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "name": "船壳",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/hull_shell.blend",
+      "source_sha256": "b258b7fd00bde2701cd5896897e1da98ca5adcc70028049f9b926ffa2ae03ec5",
+      "manifest": "art_source/scenes/coffehouse/v001/components/hull_shell.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -4.77488899230957,
+          -2.202390193939209,
+          0.0
+        ],
+        "max_m": [
+          4.819999694824219,
+          2.204113721847534,
+          1.62294340133667
+        ],
+        "size_m": [
+          9.594888687133789,
+          4.406503915786743,
+          1.62294340133667
+        ]
+      },
+      "asset_key": "hull_shell"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-KEEL",
+      "name": "水下龙骨",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "underwater",
+      "water_layer": "submerged",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/keel.blend",
+      "source_sha256": "0b9037fad860f1d82af89e7015e44d80a598685eb7d6976b3ed047f42b68dd79",
+      "manifest": "art_source/scenes/coffehouse/v001/components/keel.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -4.679938316345215,
+          -1.3083850145339966,
+          0.0
+        ],
+        "max_m": [
+          4.699999809265137,
+          1.3083850145339966,
+          1.0199999809265137
+        ],
+        "size_m": [
+          9.379938125610352,
+          2.616770029067993,
+          1.0199999809265137
+        ]
+      },
+      "asset_key": "keel"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-LANTERN",
+      "name": "船头提灯",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/lantern.blend",
+      "source_sha256": "a231395fd99fc5c973dabb31b004e7e704e5782885a95b7fea2406eaa9fad935",
+      "manifest": "art_source/scenes/coffehouse/v001/components/lantern.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Emission",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.18000000715255737,
+          -0.18000000715255737,
+          0.0
+        ],
+        "max_m": [
+          0.18000000715255737,
+          0.18000000715255737,
+          0.6100000143051147
+        ],
+        "size_m": [
+          0.36000001430511475,
+          0.36000001430511475,
+          0.6100000143051147
+        ]
+      },
+      "asset_key": "lantern"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+      "name": "救生圈",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/life_ring.blend",
+      "source_sha256": "9375f3ad7481e399b2f80b9a07424a4ba52ebca0c1634ff72c253c72048a6727",
+      "manifest": "art_source/scenes/coffehouse/v001/components/life_ring.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          4.825001239776611,
+          0.4752841591835022,
+          0.0
+        ],
+        "max_m": [
+          5.014998912811279,
+          1.2247158288955688,
+          0.7747145295143127
+        ],
+        "size_m": [
+          0.18999767303466797,
+          0.7494316697120667,
+          0.7747145295143127
+        ]
+      },
+      "asset_key": "life_ring"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+      "name": "菜单黑板",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/menu_board.blend",
+      "source_sha256": "f626f2331a5725130a31ed60df784556ed49cafaf0ae9963a4a621f6677e7061",
+      "manifest": "art_source/scenes/coffehouse/v001/components/menu_board.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          0.8999999761581421,
+          -0.8299999833106995,
+          0.0
+        ],
+        "max_m": [
+          1.6999999284744263,
+          -0.6899999976158142,
+          1.1999998092651367
+        ],
+        "size_m": [
+          0.7999999523162842,
+          0.13999998569488525,
+          1.1999998092651367
+        ]
+      },
+      "asset_key": "menu_board"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-NET-BAG",
+      "name": "网兜",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/net_bag.blend",
+      "source_sha256": "42721927d615468d47f05d7fa20e378b3a662e18e062747ff0e10baa3fbf5520",
+      "manifest": "art_source/scenes/coffehouse/v001/components/net_bag.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          4.223999977111816,
+          0.7331138849258423,
+          0.0
+        ],
+        "max_m": [
+          4.657754898071289,
+          1.1668860912322998,
+          0.6755259037017822
+        ],
+        "size_m": [
+          0.43375492095947266,
+          0.4337722063064575,
+          0.6755259037017822
+        ]
+      },
+      "asset_key": "net_bag"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "name": "吊灯",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/pendant_lamp.blend",
+      "source_sha256": "16812120725c1a0b56d5e2502e020eaa48da32f604f6dcde0f4b099d0fc9441b",
+      "manifest": "art_source/scenes/coffehouse/v001/components/pendant_lamp.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Emission",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.19200000166893005,
+          -0.18718615174293518,
+          0.0
+        ],
+        "max_m": [
+          0.19200000166893005,
+          0.18718615174293518,
+          0.6499999761581421
+        ],
+        "size_m": [
+          0.3840000033378601,
+          0.37437230348587036,
+          0.6499999761581421
+        ]
+      },
+      "asset_key": "pendant_lamp"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "name": "布幔",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/pergola_canopy.blend",
+      "source_sha256": "69f41ec8b8753aec04ab3ef835bb24fa781771d23095951d4d53c38603ecfddd",
+      "manifest": "art_source/scenes/coffehouse/v001/components/pergola_canopy.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          0.020164838060736656,
+          0.024019239470362663,
+          0.0
+        ],
+        "max_m": [
+          3.299835205078125,
+          1.5259807109832764,
+          0.44781494140625
+        ],
+        "size_m": [
+          3.2796703670173883,
+          1.5019614715129137,
+          0.44781494140625
+        ]
+      },
+      "asset_key": "pergola_canopy"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "name": "屋顶木架",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/pergola_frame.blend",
+      "source_sha256": "5f1b5469d0897f9d77e5e535cecc85148c1108c4c4217dacb6a71a01c799ab12",
+      "manifest": "art_source/scenes/coffehouse/v001/components/pergola_frame.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.07999999821186066,
+          -0.5,
+          0.0
+        ],
+        "max_m": [
+          3.380000114440918,
+          1.6299999952316284,
+          2.2713634967803955
+        ],
+        "size_m": [
+          3.4600001126527786,
+          2.1299999952316284,
+          2.2713634967803955
+        ]
+      },
+      "asset_key": "pergola_frame"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+      "name": "盆栽",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "plant",
+      "category_label": "花草",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "plant"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/potted_plant.blend",
+      "source_sha256": "a173078527774b52c5bd9d34d92f2bf320777e97260b55903fb57d08c412b6d1",
+      "manifest": "art_source/scenes/coffehouse/v001/components/potted_plant.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.14499999582767487,
+          -0.1498270332813263,
+          0.0
+        ],
+        "max_m": [
+          0.14499999582767487,
+          0.1498270332813263,
+          0.6104354858398438
+        ],
+        "size_m": [
+          0.28999999165534973,
+          0.2996540665626526,
+          0.6104354858398438
+        ]
+      },
+      "asset_key": "potted_plant"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+      "name": "手冲壶",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/pour_over.blend",
+      "source_sha256": "763d77fb16da1c691b69af0cf14d7e3db5dfd7e8598da710f13af35a3e6530c5",
+      "manifest": "art_source/scenes/coffehouse/v001/components/pour_over.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.17152921855449677,
+          -0.09035036712884903,
+          0.0
+        ],
+        "max_m": [
+          0.4350000023841858,
+          0.09035036712884903,
+          0.25999999046325684
+        ],
+        "size_m": [
+          0.6065292209386826,
+          0.18070073425769806,
+          0.25999999046325684
+        ]
+      },
+      "asset_key": "pour_over"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+      "name": "莓果木箱",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/roof_crate.blend",
+      "source_sha256": "be7716c373af0839df72a5d9ce36da516330258644757dcf434088026f38daca",
+      "manifest": "art_source/scenes/coffehouse/v001/components/roof_crate.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.33000001311302185,
+          -0.2199999988079071,
+          0.0
+        ],
+        "max_m": [
+          0.33000001311302185,
+          0.2199999988079071,
+          0.29499998688697815
+        ],
+        "size_m": [
+          0.6600000262260437,
+          0.4399999976158142,
+          0.29499998688697815
+        ]
+      },
+      "asset_key": "roof_crate"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "name": "屋顶种植箱",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/roof_planter_box.blend",
+      "source_sha256": "1b96b00c020966bfdaa83bf07bb12f1abc80a7222b9b00f3aede48732f75cab5",
+      "manifest": "art_source/scenes/coffehouse/v001/components/roof_planter_box.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.44999998807907104,
+          -0.3100000023841858,
+          0.0
+        ],
+        "max_m": [
+          0.44999998807907104,
+          0.27000001072883606,
+          0.3269999921321869
+        ],
+        "size_m": [
+          0.8999999761581421,
+          0.5800000131130219,
+          0.3269999921321869
+        ]
+      },
+      "asset_key": "roof_planter_box"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
+      "name": "屋顶绳栏",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/roof_rail.blend",
+      "source_sha256": "d16fe9b431dd5c78ddd4ab059b8158382a050bc9d9d26841004faff1fcba120d",
+      "manifest": "art_source/scenes/coffehouse/v001/components/roof_rail.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -2.299999952316284,
+          -0.9500000476837158,
+          0.0
+        ],
+        "max_m": [
+          4.5,
+          1.9500000476837158,
+          0.8299999237060547
+        ],
+        "size_m": [
+          6.799999952316284,
+          2.9000000953674316,
+          0.8299999237060547
+        ]
+      },
+      "asset_key": "roof_rail"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+      "name": "屋顶板",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/roof_slab.blend",
+      "source_sha256": "0c74ccc43179a18d68e46b8e3eb08de504fff378e03ec16c610937d53c9e9fbc",
+      "manifest": "art_source/scenes/coffehouse/v001/components/roof_slab.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -2.379999876022339,
+          -1.0649999380111694,
+          0.0
+        ],
+        "max_m": [
+          4.580000400543213,
+          1.9500000476837158,
+          2.549999713897705
+        ],
+        "size_m": [
+          6.960000276565552,
+          3.0149999856948853,
+          2.549999713897705
+        ]
+      },
+      "asset_key": "roof_slab"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+      "name": "绳梯",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/rope_ladder.blend",
+      "source_sha256": "9ae2865cead7ef5d168f9613498d3352bfa58640af854221a0ea1a5d603771df",
+      "manifest": "art_source/scenes/coffehouse/v001/components/rope_ladder.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          4.451784133911133,
+          -0.4703066051006317,
+          0.0
+        ],
+        "max_m": [
+          4.78000020980835,
+          0.07030661404132843,
+          2.5450525283813477
+        ],
+        "size_m": [
+          0.3282160758972168,
+          0.5406132191419601,
+          2.5450525283813477
+        ]
+      },
+      "asset_key": "rope_ladder"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "name": "背墙货架",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/shelf_jars.blend",
+      "source_sha256": "547d691f4073ef8fc6fb3fc6634feed2e9acee8f7fe03dadc1aad98499b009df",
+      "manifest": "art_source/scenes/coffehouse/v001/components/shelf_jars.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.75,
+          -0.13499999046325684,
+          0.0
+        ],
+        "max_m": [
+          0.75,
+          0.14000000059604645,
+          0.7549999952316284
+        ],
+        "size_m": [
+          1.5,
+          0.2749999910593033,
+          0.7549999952316284
+        ]
+      },
+      "asset_key": "shelf_jars"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+      "name": "圆边桌",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/side_table.blend",
+      "source_sha256": "812f701fc39e4757dbff7acce481f946e65e28ef7e5cc1f66a57782400c25e1e",
+      "manifest": "art_source/scenes/coffehouse/v001/components/side_table.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.4399999976158142,
+          -0.4399999976158142,
+          0.0
+        ],
+        "max_m": [
+          0.4399999976158142,
+          0.4399999976158142,
+          0.9600000381469727
+        ],
+        "size_m": [
+          0.8799999952316284,
+          0.8799999952316284,
+          0.9600000381469727
+        ]
+      },
+      "asset_key": "side_table"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+      "name": "吸管杯",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/straw_cup.blend",
+      "source_sha256": "9665f371736554f8af9a35e15b6423474ae78aca0360b5175db13f5957568a62",
+      "manifest": "art_source/scenes/coffehouse/v001/components/straw_cup.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.06499999761581421,
+          -0.061818674206733704,
+          0.0
+        ],
+        "max_m": [
+          0.06499999761581421,
+          0.061818674206733704,
+          0.2407829612493515
+        ],
+        "size_m": [
+          0.12999999523162842,
+          0.12363734841346741,
+          0.2407829612493515
+        ]
+      },
+      "asset_key": "straw_cup"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "name": "垂挂藤蔓",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "plant",
+      "category_label": "花草",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "plant"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/vine_plant.blend",
+      "source_sha256": "a67e620ea3b8a870b7d4d153b7f77a2a57afcb49b990155c1bd2662cf0b5ddd2",
+      "manifest": "art_source/scenes/coffehouse/v001/components/vine_plant.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.3211507201194763,
+          -0.09787137806415558,
+          0.0
+        ],
+        "max_m": [
+          0.3440319299697876,
+          0.01787138357758522,
+          0.9534189105033875
+        ],
+        "size_m": [
+          0.6651826500892639,
+          0.1157427616417408,
+          0.9534189105033875
+        ]
+      },
+      "asset_key": "vine_plant"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "name": "挂画",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/wall_frame.blend",
+      "source_sha256": "96bcb86f465d1320cbde3858f87af4af093e17dea2311db5293f561f408c0c4b",
+      "manifest": "art_source/scenes/coffehouse/v001/components/wall_frame.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.3100000023841858,
+          -0.05000000074505806,
+          0.0
+        ],
+        "max_m": [
+          0.3100000023841858,
+          0.02500000037252903,
+          0.4399999976158142
+        ],
+        "size_m": [
+          0.6200000047683716,
+          0.07500000111758709,
+          0.4399999976158142
+        ]
+      },
+      "asset_key": "wall_frame"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+      "name": "船尾排水管",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/water_outlet.blend",
+      "source_sha256": "a5049a00e1cb0c563270296d491ebe8181341db14da43c12add215534b6791fa",
+      "manifest": "art_source/scenes/coffehouse/v001/components/water_outlet.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          4.420000076293945,
+          -1.2200000286102295,
+          0.0
+        ],
+        "max_m": [
+          4.989713668823242,
+          -0.9800000190734863,
+          0.8041267395019531
+        ],
+        "size_m": [
+          0.5697135925292969,
+          0.24000000953674316,
+          0.8041267395019531
+        ]
+      },
+      "asset_key": "water_outlet"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "name": "净水设备",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/water_purifier.blend",
+      "source_sha256": "e0a3cf4a41f31d03d85ba8dd5f21fbda93ce8496141047fdeeb14432e42f2955",
+      "manifest": "art_source/scenes/coffehouse/v001/components/water_purifier.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Gloss",
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.25999999046325684,
+          -0.36181867122650146,
+          0.0
+        ],
+        "max_m": [
+          0.7400000095367432,
+          0.23999999463558197,
+          0.8999999761581421
+        ],
+        "size_m": [
+          1.0,
+          0.6018186658620834,
+          0.8999999761581421
+        ]
+      },
+      "asset_key": "water_purifier"
+    },
+    {
+      "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+      "name": "喷壶",
+      "suite": "coffehouse",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "固定设施",
+      "scope": "scene_local",
+      "classification": {
+        "category": "building",
+        "subcategory": "furnishing"
+      },
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "version": "v001",
+      "source": "art_source/scenes/coffehouse/v001/components/watering_can.blend",
+      "source_sha256": "d48e961e71cec3eb777a0c4b7455d05ce0ffb3250e713c08cdc76be170d7e0d7",
+      "manifest": "art_source/scenes/coffehouse/v001/components/watering_can.manifest.json",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "runtime_path": null,
+      "prefab": null,
+      "license_status": "pending",
+      "consumer_features": [
+        "SEA-ASSET"
+      ],
+      "stage": "source_verified_runtime_pending",
+      "material_roles": [
+        "SEA_Metal"
+      ],
+      "bounds": {
+        "min_m": [
+          -0.19353458285331726,
+          -0.11999999731779099,
+          0.0
+        ],
+        "max_m": [
+          0.4046079218387604,
+          0.11999999731779099,
+          0.35747113823890686
+        ],
+        "size_m": [
+          0.5981425046920776,
+          0.23999999463558197,
+          0.35747113823890686
+        ]
+      },
+      "asset_key": "watering_can"
     }
   ]
 }

@@ -16,7 +16,7 @@ def group(parent,name):
 
 def materials():
     image = bpy.data.images.load(PALETTE, check_existing=True)
-    image.filepath = '//../../../shared/palettes/sea_rooftop_arcade_8x8_512.png'
+    image.filepath = '//../../../shared/palettes/sea_cozy_8x8_512.png'
     for role,metal,rough in [('Matte',0,.79),('Metal',.65,.4),('Gloss',.08,.2),('Emission',0,.37)]:
         m=bpy.data.materials.get('SEA_'+role) or bpy.data.materials.new('SEA_'+role)
         m.use_nodes=True; n=m.node_tree.nodes; n.clear(); links=m.node_tree.links
@@ -35,9 +35,11 @@ def part(key):
     CURRENT.append(PARTS[key])
 
 
-def new_mesh(name,v,f,col,mat='Matte',b=0,seg=2,smooth=False):
+def new_mesh(name,v,f,col,mat='Matte',b=0,seg=1,smooth=False,weld=0):
     m=bpy.data.meshes.new(name); m.from_pydata(v,[],f); m.update()
-    bm=bmesh.new(); bm.from_mesh(m); bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(m); bm.free()
+    bm=bmesh.new(); bm.from_mesh(m)
+    if weld: bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=weld)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(m); bm.free()
     o=bpy.data.objects.new(name+(' | emission' if mat=='Emission' else ''),m); CURRENT[0].objects.link(o); m.materials.append(MATS[mat]); o['palette_color']=col
     layer=m.uv_layers.new(name='PaletteUV'); layer.active_render=True
     slot=COLORS[col]; x=(slot%8+.5)/8; y=1-(slot//8+.5)/8
@@ -53,21 +55,40 @@ def new_mesh(name,v,f,col,mat='Matte',b=0,seg=2,smooth=False):
     return o
 
 
-def box(name,center,size,col,b=.015,rho=.028,skew=(0,0),rot=(0,0,0),mat='Matte',seg=None):
+def loft(name,rings,col,mat='Matte',b=0,smooth=False,caps=True,weld=1e-6,loop=False):
+    n=len(rings[0]); v=[]; f=[]
+    for r in rings:
+        for p in r: v.append(tuple(p))
+    m=len(rings)
+    for i in range(m if loop else m-1):
+        a=i*n; c=((i+1)%m)*n
+        for j in range(n):
+            k=(j+1)%n; f.append((a+j,a+k,c+k,c+j))
+    if caps and not loop:
+        f.append(tuple(range(n-1,-1,-1))); f.append(tuple(range((m-1)*n,m*n)))
+    return new_mesh(name,v,f,col,mat,b,1,smooth,weld)
+
+
+def cyl(name,center,radius,height,col,mat='Matte',sides=12,taper=0.0):
+    x,y,z=center
+    return tube(name,[(x,y,z),(x,y,z+height)],radius,col,mat,taper=taper,sides=sides)
+
+
+def box(name,center,size,col,b=.015,rho=0.0,skew=(0,0),rot=(0,0,0),mat='Matte',seg=1):
     a,d,h=(i/2 for i in size); v=[]; r=Euler(rot).to_matrix(); c=Vector(center)
     for j in (-1,1):
         for x,y in ((-a,-d),(a,-d),(a,d),(-a,d)):
             v.append(c+r@Vector((x*(1-rho*(j==1))+skew[0]*(j==1), y*(1-rho*(j==1))+skew[1]*(j==1),j*h)))
-    return new_mesh(name,v,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],col,mat,min(b,min(size)*.35),seg or (3 if b>=.024 else 1 if b<=.011 else 2))
+    return new_mesh(name,v,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],col,mat,min(b,min(size)*.35),seg)
 
 
-def extrude(name,points,depth,col,axis=1,offset=0,b=.015,mat='Matte'):
+def extrude(name,points,depth,col,axis=1,offset=0,b=.015,mat='Matte',seg=1):
     n=len(points); v=[]
     for k in (-1,1):
         for a,c in points:
             q=offset+k*depth/2; v.append((a,q,c) if axis==1 else (q,a,c) if axis==0 else (a,c,q))
     f=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
-    return new_mesh(name,v,f,col,mat,min(b,depth*.31),3 if b>=.024 else 2)
+    return new_mesh(name,v,f,col,mat,min(b,depth*.31),seg)
 
 
 def profile(name,pts,depth,y,col,b=.015,mat='Matte'):
@@ -89,7 +110,7 @@ def sheet(name,grid,thickness,col,mat='Matte'):
     return new_mesh(name,v,faces,col,mat,smooth=True)
 
 
-def tube(name,points,rad,col,mat='Matte',taper=.065,sides=10):
+def tube(name,points,rad,col,mat='Matte',taper=0.0,sides=10):
     pn=[Vector(p) for p in points]; closed=(pn[-1]-pn[0]).length<.00001
     if closed: pn=pn[:-1]
     n=len(pn); v=[]; f=[]; ref=Vector((0,0,1))
@@ -147,6 +168,8 @@ def finalize_master(master):
     bpy.context.window.scene=master
     view=bpy.context.view_layer
     for c in PARTS.values():
+        if c.get('meters'):   # 幂等：已归零并应用过倒角的组件不再重跑，否则 original_min_z 会被覆盖成 0。
+            continue
         work=list(c.objects)
         mn=min(v.co.z for o in work for v in o.data.vertices)
         for o in work:

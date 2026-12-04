@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/bean_grinder/bean_grinder.glb" id="visual"]
+
+[node name="bean_grinder" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-CFH-BEAN-GRINDER"
+metadata/asset_version = "v001"
+metadata/asset_key = "bean_grinder"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]
