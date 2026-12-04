@@ -1,0 +1,37 @@
+{
+  "key": "cafe_counter",
+  "name": "咖啡柜台和面包陈列",
+  "asset_id": "SEA-SCENE-TFL1-CAFE-COUNTER",
+  "family": "retail",
+  "role": "object",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 16000,
+  "collection": "母版 | cafe_counter | 咖啡柜台和面包陈列",
+  "bounds_m": [
+    3.5999999046325684,
+    2.3949999809265137,
+    1.8725000619888306
+  ],
+  "datum_to_pivot": [
+    -0.14500004053115845,
+    -0.2224999964237213,
+    0.0
+  ],
+  "instances": 2,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/cafe_counter/cafe_counter.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/cafe_counter/asset_manifest.json",
+  "source_sha256": "061836aa5952561ec4b3a4d1550cbecd9d19944d8116b59231972951c227568d",
+  "source_faces": 258,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 43,
+  "triangles": 8084,
+  "glb_sha256": "dfe1ce80e38c3bf382eb4f2d20114dd9d81574e0888fe4c2b2ea53ded709b03b",
+  "glb_filename": "cafe_counter.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-CAFE-COUNTER"
+}

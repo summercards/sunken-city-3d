@@ -1,0 +1,85 @@
+{
+  "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
+  "name": "隧道楼层区01",
+  "version": "v002",
+  "stage": "source_verified_exported",
+  "source": "art_source/scenes/tunnel_floor_01/v002/tunnel_floor_01_v002.blend",
+  "source_sha256": "2d245363fba8f4b0f4e9d997b9384a83feffc3eccc95a697497fb25d3b1b0262",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-ASSEMBLY",
+  "building_class": "above_water",
+  "front_axis": "-Y",
+  "origin": "local_waterline_datum",
+  "waterline_z_m": 0,
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "reference_sources": [
+    {
+      "filename": "codex-clipboard-80f9ea92-b1d8-4a94-a9e7-295e96d681bd.png",
+      "sha256": "1f47d30141fa0369026090250bfa9b8996cf280828b2475882066ec6dbb9ea33",
+      "purpose": "外部主视参考"
+    },
+    {
+      "filename": "codex-clipboard-5d07f023-08c9-4cf7-81b6-7d0c379b1e01.png",
+      "sha256": "82fd42992d5765f0a479f187c24f216c739d4a8122c0c29d51f56f94ddf7e961",
+      "purpose": "室内结构和陈设辅助参考"
+    },
+    {
+      "filename": "codex-clipboard-0ec53700-f2bd-4154-b3dd-9f6f9f5206a4.png",
+      "sha256": "8c73075852085e2e5f5b1ac6e6eddcc0c28956144b321d86d650cb2aca575390"
+    }
+  ],
+  "reference_license": "user_reference; commercial clearance pending",
+  "component_count": 56,
+  "instance_count": 315,
+  "evaluated_triangles_at_completion": 1038228,
+  "component_plan": "component_plan.json",
+  "component_instances": "component_instances.json",
+  "runtime_status": "pending_godot_assembly",
+  "verification": "docs/development/2026-11-24_tunnel_floor_01_west_wing.md",
+  "optimized_sha256": "1668092f353f7b9cbab2e77b6ed61090c957a27a276cfb45484a48552b881c89",
+  "construction_animation": {
+    "clip": "construction",
+    "frames": [
+      1,
+      205
+    ],
+    "fps": 24,
+    "duration_seconds": 8.5,
+    "trigger": "Blender timeline",
+    "default_frame": 205
+  },
+  "section_scene": "02 隧道楼层区01 · 室内剖面",
+  "berth": {
+    "owner": "dock",
+    "landing_deck_m": 0.3,
+    "waterline_m": 0,
+    "approach_axis": "-Y",
+    "docking_area_candidate_size_m": [
+      6.7,
+      3.2,
+      1.2
+    ],
+    "scope": "source interface"
+  },
+  "runtime_scope": {
+    "town_placement": "pending",
+    "repairs": "unspecified",
+    "train_behavior": "static_display"
+  },
+  "revision": {
+    "parent_sha256": "ad5739ade7d5f5402eb4f91c871b9dd563318641b0b890cbe7b35c90d57763c7",
+    "new_instances": 49,
+    "revised_signs": [
+      "sign_roof",
+      "sign_cafe"
+    ],
+    "new_parts": [
+      "west_deck",
+      "west_plinth",
+      "west_roof",
+      "west_shop",
+      "west_terrace",
+      "west_upper"
+    ]
+  },
+  "sign_art": "hand-authored raised typography and pictograms in PaletteUV"
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">sea 海面分块规划 V02</title>
+  <desc id="desc">以太阳能木屋现行世界位置为锚点的100米家园区块，以及右下方向200米小镇区块。</desc>
+  <rect width="1200" height="760" fill="#102d39"/>
+  <rect x="36" y="36" width="820" height="688" rx="14" fill="#1c5260" stroke="#8bd5c7" stroke-width="2"/>
+  <rect x="888" y="36" width="276" height="688" rx="14" fill="#172f3b" stroke="#3d6770"/>
+
+  <!-- 规划坐标：家园西北角 (-50,-33.3)，比例 3 px/m；图上 +X 向右，+Z 向下。 -->
+  <g transform="translate(180 112)">
+    <rect x="0" y="0" width="300" height="300" fill="#a7dfc1" fill-opacity=".18" stroke="#d6f3d9" stroke-width="3" stroke-dasharray="10 7"/>
+    <rect x="300" y="300" width="600" height="600" fill="#e3ae71" fill-opacity=".14" stroke="#f1c582" stroke-width="3" stroke-dasharray="12 8"/>
+
+    <path d="M0 0h300M0 0v300" stroke="#d6f3d9" stroke-width="1" opacity=".65"/>
+    <path d="M300 300h600M300 300v600" stroke="#f1c582" stroke-width="1" opacity=".65"/>
+
+    <!-- 阳光房锚点：世界 (0,0)，位于家园区块横向中部、从北侧起约三分之一。 -->
+    <circle cx="150" cy="100" r="15" fill="#f5d7b1" stroke="#193b45" stroke-width="4"/>
+    <path d="M150 78v44M128 100h44" stroke="#193b45" stroke-width="3"/>
+    <text x="150" y="67" text-anchor="middle" fill="#f8f2db" font-size="18" font-family="sans-serif" font-weight="700">阳光房 · 局部规划原点</text>
+    <text x="150" y="145" text-anchor="middle" fill="#d8f3df" font-size="15" font-family="sans-serif">横向中部 · 上方约三分之一</text>
+
+    <text x="150" y="185" text-anchor="middle" fill="#f8f2db" font-size="27" font-family="sans-serif" font-weight="700">家园区块</text>
+    <text x="150" y="216" text-anchor="middle" fill="#d8f3df" font-size="20" font-family="monospace">100 m × 100 m</text>
+    <text x="150" y="242" text-anchor="middle" fill="#b9ddd5" font-size="14" font-family="sans-serif">建筑、码头、修缮与近海生活</text>
+
+    <text x="600" y="570" text-anchor="middle" fill="#f8f2db" font-size="31" font-family="sans-serif" font-weight="700">小镇区块</text>
+    <text x="600" y="606" text-anchor="middle" fill="#f1c582" font-size="23" font-family="monospace">200 m × 200 m</text>
+    <text x="600" y="635" text-anchor="middle" fill="#e6cfaa" font-size="15" font-family="sans-serif">家园区块右下方向 · 后续建设区</text>
+
+    <path d="M326 326l52 52" stroke="#f1c582" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="348" y="318" fill="#f1c582" font-size="14" font-family="sans-serif">右下</text>
+
+    <g fill="#b7e8c8" fill-opacity=".35" stroke="#b7e8c8" stroke-width="1">
+      <path d="M0 150h300M150 0v300"/>
+    </g>
+    <g fill="#f1c582" fill-opacity=".24" stroke="#f1c582" stroke-width="1">
+      <path d="M300 600h600M600 300v600"/>
+    </g>
+  </g>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="9" refY="6" orient="auto">
+      <path d="M1 1l10 5-10 5 2-5z" fill="#f1c582"/>
+    </marker>
+  </defs>
+
+  <g transform="translate(916 80)" fill="#e4f0df" font-family="sans-serif">
+    <text x="0" y="0" fill="#a8dfc6" font-size="14" letter-spacing="2">SEA / ZONING V02</text>
+    <text x="0" y="46" font-size="26" font-weight="700">海面分块</text>
+    <text x="0" y="75" fill="#a9c8c6" font-size="15">2026-11-24</text>
+    <line x1="0" y1="104" x2="230" y2="104" stroke="#3d6770"/>
+    <rect x="0" y="135" width="20" height="20" fill="#a7dfc1" fill-opacity=".38" stroke="#d6f3d9"/>
+    <text x="34" y="151" font-size="15">家园 100 × 100 m</text>
+    <rect x="0" y="180" width="20" height="20" fill="#e3ae71" fill-opacity=".30" stroke="#f1c582"/>
+    <text x="34" y="196" font-size="15">小镇 200 × 200 m</text>
+    <text x="0" y="253" fill="#a9c8c6" font-size="14">坐标约定</text>
+    <text x="0" y="279" fill="#d8e9df" font-size="14">+X 向右 · +Z 向下</text>
+    <text x="0" y="305" fill="#d8e9df" font-size="14">北向为 −Z</text>
+    <text x="0" y="370" fill="#f1c582" font-size="14">仅设计分块</text>
+    <text x="0" y="396" fill="#a9c8c6" font-size="14">不生成碰撞、泊位</text>
+    <text x="0" y="420" fill="#a9c8c6" font-size="14">或航行边界</text>
+  </g>
+  <text x="44" y="744" fill="#9fc6bd" font-size="13" font-family="monospace">WORLD DESIGN / SURFACE LAYER · current scene transforms remain authoritative</text>
+</svg>

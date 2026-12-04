@@ -1,0 +1,69 @@
+{
+  "key": "street_lamp",
+  "name": "一楼街灯",
+  "asset_id": "SEA-SCENE-TFL1-STREET-LAMP",
+  "role": "solid",
+  "building_class": "above_water",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v005",
+  "collection": "母版 | street_lamp | v005",
+  "datum_to_pivot": [
+    0.2524999976158142,
+    0.0,
+    0.0
+  ],
+  "bounds_m": [
+    0.934999942779541,
+    0.4399999976158142,
+    3.125
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v005/component_packages/street_lamp/street_lamp.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v005/component_packages/street_lamp/asset_manifest.json",
+  "instances": 9,
+  "source_sha256": "63dd18f6ea12c6a03ea461d2dc7cf919d38496b67e284c4e781815566937a882",
+  "source_faces": 30,
+  "collision_mesh_candidates": [
+    "street_lamp.plinth",
+    "street_lamp.pole"
+  ],
+  "mesh_objects": 5,
+  "local_solids": [
+    {
+      "part": "plinth",
+      "low": [
+        -0.4675000011920929,
+        -0.2199999988079071,
+        0.0
+      ],
+      "high": [
+        -0.03749999403953552,
+        0.2199999988079071,
+        0.18000000715255737
+      ]
+    },
+    {
+      "part": "pole",
+      "low": [
+        -0.3199999928474426,
+        -0.06750000268220901,
+        0.09499990940093994
+      ],
+      "high": [
+        -0.1850000023841858,
+        0.06750000268220901,
+        2.744999885559082
+      ]
+    }
+  ],
+  "triangles": 940,
+  "glb_sha256": "35cbfa9e261d6f7b74ffbfae0ad754ba34467d3ef2aea3035dfee45d0e75229a",
+  "glb_filename": "street_lamp.glb",
+  "version": "v005",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-STREET-LAMP"
+}

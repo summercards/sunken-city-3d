@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/keepsakes/v001/piggy_bank.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_item"]
+size = Vector3(0.219220, 0.230932, 0.330528)
+
+[node name="ItemRoot" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="HoldAnchor" type="Marker3D" parent="."]
+position = Vector3(-0.068000, 0.093000, 0.022000)
+
+[node name="PhysicsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.000000, 0.115466, -0.005000)
+shape = SubResource("Shape_item")

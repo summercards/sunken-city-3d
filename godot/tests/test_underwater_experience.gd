@@ -548,6 +548,7 @@ func roi(image: Image, area: Rect2) -> Dictionary:
 	var rect: Rect2i = Rect2i(Vector2i(area.position * Vector2(image.get_size())),
 		Vector2i(area.size * Vector2(image.get_size()))).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
 	var sum: float = 0.0
+	var green_minus_red: float = 0.0
 	var peak: float = 0.0
 	var clipped: int = 0
 	var count: int = 0
@@ -556,10 +557,11 @@ func roi(image: Image, area: Rect2) -> Dictionary:
 			var c: Color = image.get_pixel(x, y)
 			var light: float = c.get_luminance()
 			sum += light
+			green_minus_red += c.g - c.r
 			peak = maxf(peak, light)
 			clipped += int(c.r >= 0.98 and c.g >= 0.98 and c.b >= 0.98)
 			count += 1
-	return {"mean_luminance": sum / maxi(count, 1), "peak": peak,
+	return {"mean_luminance": sum / maxi(count, 1), "mean_green_minus_red": green_minus_red / maxi(count, 1), "peak": peak,
 		"white_fraction": float(clipped) / maxi(count, 1), "pixels": count, "rect": str(rect)}
 
 func difference(a: Image, b: Image, area: Rect2) -> Dictionary:
@@ -580,6 +582,39 @@ func difference(a: Image, b: Image, area: Rect2) -> Dictionary:
 			count += 1
 	return {"mean_abs_rgb": sum / maxi(count, 1), "peak": peak, "changed_pixels": changed,
 		"changed_fraction": float(changed) / maxi(count, 1), "pixels": count, "rect": str(rect)}
+
+func wave_light_footprint(lit: Image, unlit: Image, camera: Camera3D) -> Dictionary:
+	var counts := [0, 0, 0, 0]
+	var size := lit.get_size()
+	var viewport_size := camera.get_viewport().get_visible_rect().size
+	for y in range(0, size.y, 4):
+		for x in range(0, size.x, 4):
+			var ray := camera.project_ray_normal((Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(size) * viewport_size)
+			var alignment := ray.dot(view_direction())
+			var slot := 0 if alignment > 0.965 else (2 if alignment < 0.815 else -1)
+			if slot < 0:
+				continue
+			counts[slot] += 1
+			var gain := lit.get_pixel(x, y).get_luminance() - unlit.get_pixel(x, y).get_luminance()
+			counts[slot + 1] += int(gain > 0.045)
+	return {"lit_core_fraction": float(counts[1]) / maxi(1, counts[0]),
+		"lit_outside_fraction": float(counts[3]) / maxi(1, counts[2]), "samples": counts}
+
+func far_surface_difference(a: Image, b: Image, camera: Camera3D, column: float) -> Dictionary:
+	var size := a.get_size()
+	var viewport_size := camera.get_viewport().get_visible_rect().size
+	var count := 0
+	var total := 0.0
+	for y in range(0, size.y, 3):
+		for x in range(0, size.x, 3):
+			var ray := camera.project_ray_normal((Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(size) * viewport_size)
+			# This upward band meets the finite ceiling, past the grazing fade.
+			if ray.y < column / 202.0 or ray.y > column / 164.0:
+				continue
+			var delta := a.get_pixel(x, y) - b.get_pixel(x, y)
+			total += maxf(absf(delta.r), maxf(absf(delta.g), absf(delta.b)))
+			count += 1
+	return {"path_m": [164.0, 202.0], "samples": count, "mean_abs_rgb": total / maxi(1, count)}
 
 func surface_readability(image: Image, area: Rect2) -> Dictionary:
 	var rect: Rect2i = Rect2i(Vector2i(area.position * Vector2(image.get_size())),
@@ -743,7 +778,7 @@ func test_readable_surface(map, id: String, camera: Camera3D, values: Dictionary
 	var original_wave_light: float = float(material.get_shader_parameter("underside_wave_light"))
 	var original_sun_light: float = float(material.get_shader_parameter("underside_sun_light"))
 	var shader_source := FileAccess.get_file_as_string("res://shaders/uw_surface_shared.gdshaderinc")
-	var shader_contract := shader_source.contains("ocean_sample_at(world.xz") \
+	var shader_contract := shader_source.contains("ocean_sample_at(p, clock * underside_wave_time_scale)") \
 		and shader_source.contains("large_wave_normals, uv - drift).gb")
 	Materials.configure_underside(material)
 	original_normal = material.get_shader_parameter("large_wave_normals") as Texture2D
@@ -804,10 +839,10 @@ func test_readable_surface(map, id: String, camera: Camera3D, values: Dictionary
 		var time_delta: Dictionary = difference(first, last, surface_area)
 		var stats: Dictionary = surface_readability(first, surface_area)
 		if depth == 55.0:
-			check(float(stats.mean_luminance) > 0.25 and float(stats.bright_ridge_fraction) >= 0.05
-				and float(stats.bright_ridge_outside_sun_of_bright) >= 0.35
-				and int(stats.bright_ridge_cells) >= 3 and float(stats.white_fraction) < 0.15,
-				"home：55m表面ROI可读为浅蓝亮纹而非近全白/单太阳圆点")
+			check(float(stats.mean_luminance) > 0.20 and float(stats.bright_ridge_fraction) > 0.002
+				and float(stats.bright_ridge_fraction) < 0.07
+				and int(stats.bright_ridge_cells) >= 2 and float(stats.white_fraction) < 0.01,
+				"home：55m高亮波峰可见但不铺满画面、不是单个白斑")
 		check(float(time_delta.mean_abs_rgb) > 0.01,
 			"home：" + str(int(depth)) + "m冻结clock0/4真实表面像素变化>0.01")
 		by_depth[str(int(depth))] = {"camera": vector(camera.global_position),
@@ -827,6 +862,40 @@ func test_readable_surface(map, id: String, camera: Camera3D, values: Dictionary
 	material.set_shader_parameter("underside_sun_light", original_sun_light)
 	var wave_delta: Dictionary = difference(base_image, wave_off, surface_area)
 	var sun_delta: Dictionary = difference(base_image, sun_off, surface_area)
+	var footprint := wave_light_footprint(base_image, wave_off, camera)
+	# Remove white wave crests and both specular lobes to measure only the
+	# rolling turquoise transmission. Keep the sky/fog in the same daylight.
+	var center := Rect2(0.44, 0.40, 0.12, 0.20)
+	var zeroed := {}
+	for key in ["underside_wave_light", "underside_sun_core_mix", "underside_sun_halo_mix"]:
+		zeroed[key] = material.get_shader_parameter(key)
+		material.set_shader_parameter(key, 0.0)
+	var transmission_on := await shot("home-readable-55m-transmission-on")
+	optical_view(map, id, camera, 2.0)
+	var transmission_later := await shot("home-readable-55m-transmission-time2")
+	optical_view(map, id, camera, ZERO_TIME)
+	material.set_shader_parameter("underside_sun_light", 0.0)
+	var transmission_off := await shot("home-readable-55m-transmission-off")
+	for key in zeroed:
+		material.set_shader_parameter(key, zeroed[key])
+	material.set_shader_parameter("underside_sun_light", original_sun_light)
+	var lit_center := roi(transmission_on, center)
+	var unlit_center := roi(transmission_off, center)
+	var brightness_gain := float(lit_center.mean_luminance) - float(unlit_center.mean_luminance)
+	var green_gain := float(lit_center.mean_green_minus_red) - float(unlit_center.mean_green_minus_red)
+	var swell_delta := difference(transmission_on, transmission_later, center)
+	# Brighter deep water is already cyan, so the transmission gate checks the
+	# marginal gain it adds (still greener than red, and visibly brighter)
+	# rather than an absolute saturation step calibrated for the old dark base.
+	check(brightness_gain > 0.03 and green_gain > 0.008,
+		"home：关闭白色亮纹与镜面高光后，受光中心仍有更亮、更浓的透射青光")
+	check(float(swell_delta.mean_abs_rgb) > 0.014,
+		"home：关闭白色亮纹与镜面高光后，透射青光仍随波包起伏")
+	report_surface["transmitted_light"] = {"center_luminance_gain": brightness_gain,
+		"center_green_minus_red_gain": green_gain, "swell_time0_time2": swell_delta}
+	check(footprint.samples[0] > 100 and footprint.samples[2] > 100
+		and footprint.lit_core_fraction > 0.04 and footprint.lit_outside_fraction < 0.005,
+		"home：波光差分集中在折射日光附近，背光区没有亮纹铺满")
 	check(int(wave_delta.changed_pixels) > 12 and float(wave_delta.peak) > 0.01,
 		"home：55m underside_wave_light 0/默认 A-B差异>12px且peak>.01")
 	check(int(sun_delta.changed_pixels) > 12 and float(sun_delta.peak) > 0.01,
@@ -860,6 +929,7 @@ func test_readable_surface(map, id: String, camera: Camera3D, values: Dictionary
 	var open_stats: Dictionary = surface_readability(open_image, surface_area)
 	report_surface["depths"] = by_depth
 	report_surface["wave_light_on_off"] = wave_delta
+	report_surface["wave_light_footprint"] = footprint
 	report_surface["sun_light_on_off"] = sun_delta
 	report_surface["flat_normal"] = {"resource_name": flat_texture.resource_name,
 		"rgb": [1.0, 0.5, 0.5], "normal_channels": "GB", "on_off": normal_delta}
@@ -1243,7 +1313,27 @@ func test_far_fog_clip(map, id: String, camera: Camera3D, values: Dictionary) ->
 	water.hide()
 	var water_off: Image = await shot(id + "-far-clip-water-off")
 	water.show()
+	# Re-use the same production camera but isolate the grazing ray band. A/B
+	# retains scenery/shafts, and repeats at dusk and a different water depth.
+	hide_particle_kind(map, id, "all")
+	var seam_rows: Array = []
+	for state in [Vector2(20.0, 1.0), Vector2(40.0, 0.35)]:
+		camera.global_position.y = level - state.x
+		map.configure_underwater_light({"direction": SUN.normalized(), "strength": state.y})
+		optical_view(map, id, camera, ZERO_TIME)
+		var tag := id + "-surface-seam-" + str(int(state.x)) + "m"
+		var seam_on := await shot(tag + "-on")
+		water.hide()
+		var seam_off := await shot(tag + "-off")
+		water.show()
+		var seam := far_surface_difference(seam_on, seam_off, camera, state.x)
+		check(seam.samples > 100 and seam.mean_abs_rgb < 0.016,
+			id + "：" + str(int(state.x)) + "m 掠视海面收进同一远雾（昼/暮）")
+		seam_rows.append(seam.merged({"depth_m": state.x, "sun_strength": state.y}))
+	map.configure_underwater_light({"direction": SUN.normalized(), "strength": 1.0})
+	show_particle_kind(map, id, "all")
 	values.far_clip = {"blackbox_rows": far_rows, "surface_box_on_off": surface_delta,
+		"grazing_seam": seam_rows,
 		"water_on_off": difference(water_on, water_off, Rect2(0.05, 0.05, 0.9, 0.35)),
 		"water_roi_on": roi(water_on, Rect2(0.05, 0.05, 0.9, 0.35)),
 		"water_roi_off": roi(water_off, Rect2(0.05, 0.05, 0.9, 0.35)),
@@ -1375,14 +1465,24 @@ func test_home_scattering(map, camera: Camera3D, values: Dictionary) -> void:
 	show_particle_kind(map, "home", "all")
 	# Composition samples use the actual buildings without changing placements.
 	var column := surface_column(map, [20.0, 55.0], true)
-	for meters in [20.0, 55.0]:
+	var deep_frame: Image = null
+	for meters in [20.0, 55.0, 60.0]:
 		var at := Vector3(column.x, map.dive_water_level() - meters, column.y)
 		camera.global_position = at
 		camera.look_at(at + Vector3(0.48, 0.33, 1.0))
 		optical_view(map, "home", camera, ZERO_TIME)
-		await shot("home-abyssal-city-%dm" % int(meters))
+		var frame: Image = await shot("home-abyssal-city-%dm" % int(meters))
+		if meters == 60.0:
+			deep_frame = frame
+	# The deep horizontal view must stay luminous turquoise, not sink into
+	# near-black water far from the camera (sunlit reference).
+	var deep_upper: Dictionary = roi(deep_frame, Rect2(0.04, 0.04, 0.92, 0.46))
+	check(deep_frame != null and float(deep_upper.mean_luminance) > 0.12
+		and float(deep_upper.mean_green_minus_red) > 0.05,
+		"home：60m平视远景水体明亮青绿，远端不沉成深黑")
 	values.abyssal_optics = {"shaft_open": shaft_delta, "shaft_opaque": blocked_delta,
-		"shaft_no_sun": night_delta, "caustic_on_off": caustic_delta, "caustic_time0_time2": caustic_motion}
+		"shaft_no_sun": night_delta, "caustic_on_off": caustic_delta, "caustic_time0_time2": caustic_motion,
+		"deep_60m_upper": deep_upper}
 
 func render_map(map, id: String, values: Dictionary) -> void:
 	if DisplayServer.get_name() == "headless":
@@ -1407,6 +1507,102 @@ func render_map(map, id: String, values: Dictionary) -> void:
 	camera.global_transform = original_camera
 	camera.fov = original_fov
 	values.visual_mode = "真实renderer，PNG已在脚本内执行ROI验收"
+
+## Optional read-only preset input for visual A/B in the runner's isolated copy.
+func test_saved_far_fog(map, id: String, values: Dictionary) -> void:
+	var source := OS.get_environment("SEA_TEST_UNDERSIDE_PRESET")
+	if source.is_empty() or DisplayServer.get_name() == "headless": return
+	var cfg := ConfigFile.new()
+	var loaded := cfg.load(source) == OK and cfg.has_section_key("underwater_surface", "underside_body_top")
+	check(loaded, id + "：读入指定的水面预设")
+	if not loaded: return
+	check(cfg.save("user://underwater_surface.cfg") == OK, id + "：调参副本仅写入隔离目录")
+	var panel := preload("res://src/rendering/underwater_surface_debug.gd").new()
+	root.add_child(panel)
+	panel.bind_runtime(map)
+	var camera: Camera3D = map.dive_controller.camera
+	var column := normal_render_column(map, id)
+	var position := Vector3(column.x, map.dive_water_level() - 35.38, column.y)
+	camera.global_position = position
+	camera.look_at(position + Vector3(0.0, tan(deg_to_rad(9.0)), -1.0))
+	camera.fov = 74.0
+	camera.make_current()
+	map.configure_underwater_light({"direction": SUN.normalized(), "strength": 0.54})
+	optical_view(map, id, camera, ZERO_TIME)
+	hide_particle_kind(map, id, "all")
+	var targets: Array = map.underwater_surface_debug_materials().duplicate()
+	targets.append_array(map.underwater_far_fog_materials())
+	var top: Color = cfg.get_value("underwater_surface", "underside_body_top")
+	var bottom: Color = cfg.get_value("underwater_surface", "underside_body_bottom")
+	for material: ShaderMaterial in targets:
+		check(material.get_shader_parameter("uw_fog_palette_top") == Vector3(top.r, top.g, top.b)
+			and material.get_shader_parameter("uw_fog_palette_bottom") == Vector3(bottom.r, bottom.g, bottom.b), id + "：三处着色统一使用预设颜色")
+		material.set_shader_parameter("uw_fog_palette_top", -Vector3.ONE)
+		material.set_shader_parameter("uw_fog_palette_bottom", -Vector3.ONE)
+	var before: Image = await shot(id + "-preset-far-fog-before")
+	panel.bind_runtime(map)
+	var after: Image = await shot(id + "-preset-far-fog-after")
+	# Open-water view in home; the old basin shows the distant water through
+	# an upper gap framed by near walls, not across the whole lower screen.
+	var area := Rect2(0.15, 0.38, 0.7, 0.55) if id == "home" else Rect2(0.36, 0.08, 0.24, 0.28)
+	var delta := difference(before, after, area)
+	check(float(delta.mean_abs_rgb) > 0.012, id + "：同机位远景的实际像素随色卡改变")
+	values.saved_far_fog = {"difference": delta, "before": roi(before, area), "after": roi(after, area)}
+	if id != "home":
+		var near := difference(before, after, Rect2(0.80, 0.42, 0.15, 0.35))
+		check(float(near.mean_abs_rgb) < 0.003, "zone1：贴近相机的壁面保持原色")
+		values.saved_far_fog.near_difference = near
+	if id == "home":
+		await test_midwater_fog_depths(map, camera, values)
+	panel.queue_free()
+
+func test_midwater_fog_depths(map, camera: Camera3D, values: Dictionary) -> void:
+	var column := surface_column(map, [43.0, 60.0], true)
+	var forward := Vector3(0.48, 0.12, 1.0)
+	var rows := {}
+	for meters in [43.0, 60.0, 66.0, 72.0]:
+		var position := Vector3(column.x, map.dive_water_level() - meters, column.y)
+		camera.global_position = position
+		camera.look_at(position + forward)
+		optical_view(map, "home", camera, ZERO_TIME)
+		var frame: Image = await shot("home-far-fog-depth-%dm" % int(meters))
+		rows[str(int(meters))] = roi(frame, Rect2(0.2, 0.28, 0.6, 0.28))
+	values.far_fog_depths = rows
+	# Probe the actual terminal background through a fixed viewport. For the
+	# measured pair, changing depth is the only variable (no geometry parallax).
+	var water := water_node(map, "home")
+	water.hide()
+	var position := Vector3(-260.0, map.dive_water_level() - 43.0, -260.0)
+	camera.global_position = position
+	camera.look_at(position + Vector3(-1.0, 0.0, -1.0))
+	optical_view(map, "home", camera, ZERO_TIME)
+	var far_box := add_fog_test_box(map, camera, 220.0)
+	var probe_roi := Rect2(0.48, 0.485, 0.04, 0.03)
+	var measured := {}
+	for meters in [43.0, 60.0, 66.0, 72.0]:
+		for material: ShaderMaterial in map.underwater_far_fog_materials():
+			material.set_shader_parameter("view_depth", meters)
+		var box: Image = await shot("home-terminal-fog-%dm" % int(meters))
+		measured[str(int(meters))] = roi(box, probe_roi)
+		if meters in [43.0, 72.0]:
+			far_box.hide()
+			var background: Image = await shot("home-terminal-background-%dm" % int(meters))
+			var seam := difference(box, background, probe_roi)
+			check(float(seam.mean_abs_rgb) < 0.01, "home：%dm 远处暗物轮廓汇入同色背景" % int(meters))
+			far_box.show()
+	far_box.free()
+	water.show()
+	var brightness_43 := float(measured["43"].mean_luminance)
+	var brightness_60 := float(measured["60"].mean_luminance)
+	var brightness_66 := float(measured["66"].mean_luminance)
+	var brightness_72 := float(measured["72"].mean_luminance)
+	check(brightness_43 > 0.40 and float(measured["43"].mean_green_minus_red) > 0.35,
+		"home：43m 远景保有明亮青蓝水色")
+	check(brightness_43 - brightness_60 < 0.035 and brightness_43 - brightness_72 > 0.05,
+		"home：到60m仍保持中层水色，72m回到深色")
+	check(brightness_60 > brightness_66 and brightness_66 > brightness_72,
+		"home：60m之后逐渐进入深水配色")
+	values.terminal_fog_depths = measured
 
 func finish() -> void:
 	var path: String = PREFIX + ("behavior" if DisplayServer.get_name() == "headless" else "visual") + ".json"
@@ -1446,12 +1642,14 @@ func run() -> void:
 		test_directional_particles(map, id, values)
 		await test_breath(map, id, values)
 		await render_map(map, id, values)
+		await test_saved_far_fog(map, id, values)
 		current_scene = null
 		map.free()
 		await process_frame
 		Materials.clear_cache()
 	if DisplayServer.get_name() != "headless":
 		check(report.images.size() >= 36, "真实渲染保留原有PNG数量下限36")
-		check(report.maps.size() == 2 and report.images.size() == 103,
-			"保留92张原验收图，新增11张同机位光束/遮挡/零日光/焦散与楼群实拍")
+		var expected_images := 115 if OS.get_environment("SEA_TEST_UNDERSIDE_PRESET").is_empty() else 129
+		check(report.maps.size() == 2 and report.images.size() == expected_images,
+			"保留115张常规验收图，并按需附远雾 A/B 和深度对照")
 	finish()

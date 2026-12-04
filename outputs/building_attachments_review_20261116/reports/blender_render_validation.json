@@ -1,0 +1,71 @@
+{
+  "renderer": "Cycles CPU",
+  "device": "CPU",
+  "threads": 4,
+  "samples": 16,
+  "version": "v002",
+  "started_at": "2026-11-16T05:40:02.962838+08:00",
+  "completed_at": "2026-11-16T05:41:20.314268+08:00",
+  "gpu_render_used": false,
+  "views": [
+    {
+      "path": "/Users/zyq/work/sea-work/building_attachments_source/v002/overview_front.png",
+      "sha256": "7350d1dc412170dc0fc441aa0d1598b85a90889f150a9a8274950852e5f546f0",
+      "camera_position": [
+        32,
+        70,
+        65
+      ],
+      "camera_target": [
+        32,
+        -18,
+        0
+      ],
+      "orthographic_scale": 82.36000061035156
+    },
+    {
+      "path": "/Users/zyq/work/sea-work/building_attachments_source/v002/overview_oblique.png",
+      "sha256": "2749801a4b8c4a011e4a1903a5a43a65efedca1c4a48f9f0a27c7e6f8cdf28d4",
+      "camera_position": [
+        85,
+        55,
+        70
+      ],
+      "camera_target": [
+        32,
+        -18,
+        0
+      ],
+      "orthographic_scale": 95.13999938964844
+    },
+    {
+      "path": "/Users/zyq/work/sea-work/building_attachments_source/v002/overview_top.png",
+      "sha256": "9e2ca35f440532925bbbef00f1539c2669c995b8937ff72e4a681bf5afd8f886",
+      "camera_position": [
+        32,
+        -18,
+        100
+      ],
+      "camera_target": [
+        32,
+        -18,
+        0
+      ],
+      "orthographic_scale": 80.94000244140625
+    },
+    {
+      "path": "/Users/zyq/work/sea-work/building_attachments_source/v002/sign_close.png",
+      "sha256": "5f5878d24eb5d3fe1bbba2b0dcd9a5e671bab506816d5205fb646752d81e5ef3",
+      "camera_position": [
+        5.5,
+        12.0,
+        5.0
+      ],
+      "orthographic_scale": 17
+    }
+  ],
+  "source_modified": false,
+  "visual_review": "已目检三张总览缩图及横招近景：96格完整入镜，无明显格间重叠或边缘裁切；横招三态SEA正向可读且板框损伤不同。细杆与文字全景低对比，不能据此签全部支撑/接缝审计。",
+  "contact_audit": "partial native witnesses retained; full assembly contact audit pending",
+  "display_order": "front从+Y看向-Y，屏幕每组三态左至右ruined/damaged/fresh；top沿source X为fresh/damaged/ruined"
+}

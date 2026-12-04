@@ -1,0 +1,189 @@
+{
+  "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
+  "name": "隧道楼层区01",
+  "version": "v006",
+  "stage": "runtime_integrated_verified",
+  "source": "art_source/scenes/tunnel_floor_01/v006/tunnel_floor_01_v006.blend",
+  "source_sha256": "7265a802fe07bbe01e9c80793696a61364043680e36b4970546ad7f3ea002e91",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-ASSEMBLY",
+  "building_class": "above_water",
+  "front_axis": "-Y",
+  "origin": "persistent_v001_origin",
+  "waterline_z_m": 5.59,
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "reference_sources": [
+    {
+      "filename": "codex-clipboard-80f9ea92-b1d8-4a94-a9e7-295e96d681bd.png",
+      "sha256": "1f47d30141fa0369026090250bfa9b8996cf280828b2475882066ec6dbb9ea33",
+      "purpose": "外部主视参考"
+    },
+    {
+      "filename": "codex-clipboard-5d07f023-08c9-4cf7-81b6-7d0c379b1e01.png",
+      "sha256": "82fd42992d5765f0a479f187c24f216c739d4a8122c0c29d51f56f94ddf7e961",
+      "purpose": "室内结构和陈设辅助参考"
+    },
+    {
+      "filename": "codex-clipboard-0ec53700-f2bd-4154-b3dd-9f6f9f5206a4.png",
+      "sha256": "8c73075852085e2e5f5b1ac6e6eddcc0c28956144b321d86d650cb2aca575390"
+    }
+  ],
+  "reference_license": "user_reference; commercial clearance pending",
+  "component_count": 65,
+  "instance_count": 415,
+  "evaluated_triangles_at_completion": 1315904,
+  "component_plan": "component_plan.json",
+  "component_instances": "component_instances.json",
+  "runtime_status": "runtime_integrated_verified",
+  "verification": "docs/development/2026-11-24_tunnel_floor_01_independent.md",
+  "optimized_sha256": "a85f2106cd5755fd92d0948607a709dbf7413af6f811bdc2d5119dfcbb9d548c",
+  "construction_animation": {
+    "clip": "construction",
+    "frames": [
+      1,
+      205
+    ],
+    "fps": 24,
+    "duration_seconds": 8.5,
+    "trigger": "Blender timeline",
+    "default_frame": 205
+  },
+  "section_scene": "02 隧道楼层区01 · 室内剖面",
+  "berth": {
+    "owner": "dock",
+    "landing_deck_m": 5.89,
+    "waterline_m": 5.59,
+    "approach_axis": "-Y",
+    "docking_area_candidate_size_m": [
+      6.7,
+      3.2,
+      1.2
+    ],
+    "scope": "source interface",
+    "local_markers": {
+      "Dock/LandingPoint": [
+        0.0,
+        -2.1599998474121094,
+        0.19999980926513672
+      ],
+      "Dock/BoatPark": [
+        0.0,
+        -6.279998779296875,
+        -0.09999990463256836
+      ],
+      "Dock/DockingArea": [
+        0.0,
+        -5.779998779296875,
+        -0.09999990463256836
+      ]
+    }
+  },
+  "runtime_scope": {
+    "town_placement": "planning_area",
+    "repairs": "unspecified",
+    "train_behavior": "static_display",
+    "scene_binding": "World/SeaStructures/tunnel_floor_01"
+  },
+  "revision": {
+    "parent_sha256": "30069bc04b801b0341c66b7517d90154a6bcea4756cddd86f36f1e40c3b944c0",
+    "streets_sha256": "ce8be82cd8c15e6ea3954f552df7c2b8cb209d5e028846750a40c8233252ce76",
+    "removed_infill_components": [
+      "bank_foundation",
+      "rail_foundation"
+    ]
+  },
+  "sign_art": "hand-authored raised typography and pictograms in PaletteUV",
+  "trackside_layout": {
+    "orientation": "railway -Y, west side of rail",
+    "placement": "ahead of the original blue street canopy",
+    "scene_local_only": true,
+    "rear_door": "faces the retained blue canopy terrace",
+    "revised_parts": [
+      "west_plinth",
+      "west_shop",
+      "west_upper"
+    ],
+    "apron_interfaces": [
+      "118 | 临水砖基与下层平台",
+      "126 | 方截面铁栏杆",
+      "127 | 方截面铁栏杆"
+    ]
+  },
+  "flood_revision": {
+    "parent_sha256": "7aeae65962cdd6cd9e9eef3dc9969dab774b2ff65fd2506f574112f5cb628c69",
+    "new_components": [
+      {
+        "key": "street_deck",
+        "name": "二楼石板步道",
+        "asset_id": "SEA-SCENE-TFL1-STREET-DECK",
+        "family": "flooded_street",
+        "role": "walk",
+        "building_class": "above_water",
+        "origin": "bottom_center",
+        "front_axis": "-Y",
+        "triangle_budget": 3000,
+        "collection": "母版 | street_deck | 二楼水线 v004",
+        "bounds_m": [
+          6.0,
+          6.0,
+          0.20000000298023224
+        ],
+        "datum_to_pivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_version": "v004",
+        "source": "art_source/scenes/tunnel_floor_01/v004/component_packages/street_deck/street_deck.blend",
+        "manifest": "art_source/scenes/tunnel_floor_01/v004/component_packages/street_deck/asset_manifest.json",
+        "instances": 7
+      },
+      {
+        "key": "rail_crossing",
+        "name": "二楼跨轨接板",
+        "asset_id": "SEA-SCENE-TFL1-RAIL-CROSSING",
+        "family": "flooded_street",
+        "role": "walk",
+        "building_class": "above_water",
+        "origin": "bottom_center",
+        "front_axis": "-Y",
+        "triangle_budget": 3000,
+        "collection": "母版 | rail_crossing | 二楼水线 v004",
+        "bounds_m": [
+          3.680000066757202,
+          1.899999976158142,
+          0.22599999606609344
+        ],
+        "datum_to_pivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_version": "v004",
+        "source": "art_source/scenes/tunnel_floor_01/v004/component_packages/rail_crossing/rail_crossing.blend",
+        "manifest": "art_source/scenes/tunnel_floor_01/v004/component_packages/rail_crossing/asset_manifest.json",
+        "instances": 1
+      }
+    ],
+    "street_floor": "二楼",
+    "waterline_reference": "rail head and ties",
+    "route_roles": [
+      "dock",
+      "east_street",
+      "rail_crossing",
+      "west_street"
+    ],
+    "water_geometry": "Blender review only, production sea uses local waterline metadata"
+  },
+  "ground_floor": {
+    "street_z_m": 0.3,
+    "waterline_z_m": 5.59,
+    "walk_z_m": 5.89,
+    "depth_m": 5.29,
+    "deep_street_depths_m": [
+      5.1,
+      10.3,
+      15.0
+    ]
+  },
+  "prefab": "godot/scenes/facilities/tunnel_floor_01.tscn"
+}

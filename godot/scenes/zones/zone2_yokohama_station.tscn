@@ -111,9 +111,11 @@ area_id = "zone2_east"
 scene_collision = true
 zone_id = "zone2"
 source_path = NodePath("..")
-precision = 0.25
+precision = 0.1
 target_y = 2.60
 band_tolerance = 0.45
+flatten_slopes = false
+erode_body = false
 min_layer_area = 6.0
 surface_y = 2.65
 

@@ -115,8 +115,10 @@ func show_menu(target := "pause") -> void:
 		_previous_pause = get_tree().paused
 		get_tree().paused = true
 		active = true;visible = true;history.clear()
-		if hud: hud._toast_box.hide();hud._launch.hide();hud._world_actions.hide()
-		if hud: hud.corner.set_expanded(false)
+		if hud:
+			hud._toast_box.hide()
+			hud.refresh_corner_visibility()
+			hud.corner.set_expanded(false)
 		if hud and hud._panel_open: hud._panel.hide();hud.pockets.hide();hud.services.hide();hud.notebook.hide();hud._hints.hide();hud._backdrop.hide()
 		page = target
 		_render()
@@ -133,8 +135,8 @@ func close_menu() -> void:
 	get_tree().paused = _previous_pause
 	history.clear()
 	if hud:
-		hud._launch.visible=not hud._panel_open and not external_open()
-		hud._world_actions.visible=hud._launch.visible
+		_sync_backdrop()
+		hud.refresh_corner_visibility()
 	if hud and hud._panel_open: hud._refresh_panel();hud._hints.show();hud._backdrop.show()
 	if is_instance_valid(_focus) and _focus.is_visible_in_tree(): _focus.grab_focus()
 
@@ -243,7 +245,7 @@ func _render() -> void:
 			button("return","返回",back)
 		"help":
 			_title.text="海上的生活指南";_subtitle.text="鼠标与键盘都能生活 · 当前焦点始终可见"
-			for line in ["WASD / 方向键移动 · Q 切换附近目标","按住 E 操作 · 船上 E 打捞或靠岸","菜单方向键选择 · E / Enter 确认 · Esc 逐级返回","B / Tab 背包 · N 笔记与航海图 · K 建造","口袋左右调数量 · PgUp / PgDn 翻页","[ / ] 转镜头 · - / = 缩放 · F 回到角色","进屋按 E 上床睡觉 · X 出门 · 出货每天 07:00 结算","F5 保存 · F9 读取确认"]: _body.add_child(label(line,17))
+			for line in ["WASD / 方向键移动 · Q 切换附近目标","按住 E 操作 · 船上 E 打捞或靠岸","菜单方向键选择 · E / Enter 确认 · Esc 逐级返回","B / Tab 背包 · N 笔记与航海图 · K 建造","口袋左右调数量 · PgUp / PgDn 翻页","[ / ] 转镜头 · - / = 缩放 · F 回到角色","屋里 E 交互 · I 装饰 · X 出门 · 07:00 出货结算","F5 保存 · F9 读取确认"]: _body.add_child(label(line,17))
 			button("return","记住啦",back,Cozy.GOLD)
 	_place.call_deferred()
 	if not buttons.is_empty(): buttons.values()[0].grab_focus.call_deferred()

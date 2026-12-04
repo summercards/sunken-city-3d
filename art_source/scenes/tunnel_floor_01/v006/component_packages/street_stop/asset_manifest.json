@@ -1,0 +1,39 @@
+{
+  "key": "street_stop",
+  "name": "候车长椅与站牌",
+  "asset_id": "SEA-SCENE-TFL1-STREET-STOP",
+  "role": "visual",
+  "building_class": "underwater",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v006",
+  "collection": "母版 | street_stop | v005",
+  "datum_to_pivot": [
+    0.17250001430511475,
+    0.016249991953372955,
+    0.0
+  ],
+  "bounds_m": [
+    2.065000057220459,
+    0.4925000071525574,
+    2.1600000858306885
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v006/component_packages/street_stop/street_stop.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v006/component_packages/street_stop/asset_manifest.json",
+  "instances": 4,
+  "source_sha256": "2e52546d4a40b808465b9a36a33ed8b8fcf88785abdabb93ece811e4148f301f",
+  "source_faces": 48,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 8,
+  "local_solids": [],
+  "triangles": 1504,
+  "glb_sha256": "4c65fd8085451e7b54245e3367676029ec6af470251886f65c2b748d084af9fd",
+  "glb_filename": "street_stop.glb",
+  "version": "v006",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-STREET-STOP"
+}

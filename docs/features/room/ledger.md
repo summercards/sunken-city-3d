@@ -2,6 +2,8 @@
 
 [主文档中控](../../../GDD_V1.0.md#sea-room) · [功能文档](spec.md)
 
+## 登记头
+
 ```json
 {
   "feature_id": "SEA-ROOM",
@@ -26,7 +28,11 @@
     "godot/src/save/save_schema.gd",
     "godot/src/save/save_game.gd",
     "godot/src/bootstrap/main.gd",
-    "godot/src/core/play_scope.gd"
+    "godot/src/core/play_scope.gd",
+    "godot/src/room/room_decoration_controller.gd",
+    "godot/src/room/room_decoration_placement.gd",
+    "godot/src/ui/room_decoration_panel.gd",
+    "godot/tests/test_room_decoration.gd"
   ],
   "verification": [
     "room",
@@ -39,7 +45,10 @@
     "minimum-loop",
     "save-protection",
     "building-simulate",
-    "energy"
+    "energy",
+    "room-decoration",
+    "visual-room-decoration",
+    "room-decoration-restart"
   ]
 }
 ```
@@ -137,3 +146,15 @@
 ### B2 最终状态（2026-11-14）· [主记录](../../development/2026-11-13_engine_deep_audit.md#b2-最后复测与签署范围2026-11-14)
 - 005436 bedside1800/0、005741 room763/0与sleep42/0均PASS/exit0；010438 visual-room产8张PNG、visual-sleep-cycle产6张，入口均exit0。
 - 本轮相关目检仅room-inside与sleep-wake；前者家具/人物可见，后者是室外太阳房门口、不是室内醒来。未逐图审完，不签全房间美术；全库契约仍失败，登记头不变、不升verified。
+
+## 2026-12-04 · 卧室装饰
+
+| 对应设计条款 | 当前实施状态 | 验证 |
+|---|---|---|
+| SEA-ROOM-R18 | 正式 Main 的卧室 HUD 新增「装饰」，保留「出门」；目录只读随身背包。 | 实际点按入口、空状态、有两种成色和件数，以及其它模态／过场不触发。 |
+| SEA-ROOM-R19 | 卧室地面和指定矮柜台面可摆；使用实际模型虚影、旋转、当下支撑和包络检查。 | 实测有效地板与柜面、镜头环绕、方向键和 45° 旋转，拒绝门道、家具、角色、柜边及已经占位的摆件。 |
+| SEA-ROOM-R20 | 确认通过正式背包事务；收回改为装饰模式内的明确操作。关闭装饰后普通摆件不注册拾取入口；满包收回保留原物。 | `room-decoration` 95/0 验证方形图标、装饰模式收回、满包拒绝、关闭后 E 不拾取；视觉入口 99/0。 |
+| SEA-ROOM-R21 | 沿用 v4 的房间局部落物和原存档门禁，不写临时预览。 | 真实 F5、出门重进、重复读档及新进程冷启均恢复两件陈设，确认品相与 UID、位置、朝向相同。 |
+| SEA-ROOM-R22 | 目录仅以方形物品图标承载物品选择，数量保留角标；`room_function` 可选声明由 `KeepsakeRoomUse` 接入 Main 的使用端口，普通摆件无使用入口。 | 新增脚本解析、普通摆件静态行为及功能交互端口已在装饰专项隔离启动；当前 20 种纪念品没有声明功能，未伪造具体功能按钮。 |
+
+`room-decoration` 91/0、`visual-room-decoration` 95/0（3 张实拍）、`room-decoration-restart` 9/0，均 exit 0。[交付、回归及未覆盖项](../../development/2026-12-04_room_decoration.md)。上述完成的是随身物品陈设，不把旧账本的固定家具搬动计划视为完成。

@@ -1,0 +1,39 @@
+{
+  "key": "ground_road",
+  "name": "一楼马路与缘石",
+  "asset_id": "SEA-SCENE-TFL1-GROUND-ROAD",
+  "role": "visual",
+  "building_class": "underwater",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v006",
+  "collection": "母版 | ground_road | v005",
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bounds_m": [
+    6.0,
+    6.0,
+    0.26600000262260437
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v006/component_packages/ground_road/ground_road.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v006/component_packages/ground_road/asset_manifest.json",
+  "instances": 7,
+  "source_sha256": "d239eae16c60bfe94d1cd2c2b8044e7427c946dea8d928db7771dbb38928767a",
+  "source_faces": 108,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 18,
+  "local_solids": [],
+  "triangles": 3384,
+  "glb_sha256": "ee57549149ef7fff4e5abb7b0235e3e9d628b21e2f3eb1bc174abeadca34bdfa",
+  "glb_filename": "ground_road.glb",
+  "version": "v006",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-GROUND-ROAD"
+}

@@ -15,7 +15,7 @@ extends "res://src/navigation/walk_area.gd"
 ## 几何来源。留空则取父节点的兄弟 `../Visual`。
 @export var source_path: NodePath
 ## 栅格边长（米）。0.5 对楼顶够用：女儿墙内侧锯齿不超过半格。
-@export_range(0.2, 2.0, 0.1) var precision := 0.5
+@export_range(0.1, 2.0, 0.05) var precision := 0.5
 ## 选层策略：
 ##   largest —— 水平面总面积最大的那一层（楼顶、种植屋面通常是最大面）。
 ##   highest —— 最高的一层（会被屋顶楼梯间/水箱顶抢走，慎用）。
@@ -322,8 +322,8 @@ func _build_band(tris: PackedVector3Array) -> void:
 						continue
 				best_in_cell[key2] = [a3, b3, c3, cell_y]
 	var solid := best_in_cell
-	if not flatten_slopes:
-		# 精确斜面：已内收过，之后让 GroundSpace 别再腐蚀一遍。
+	if not flatten_slopes and erode_body:
+		# 内收后的斜面由 GroundSpace 直接使用。
 		solid = _erode(best_in_cell)
 	derived_layer_area = area_total
 	derived_cells = cells.size()
@@ -383,7 +383,8 @@ func _build_band(tris: PackedVector3Array) -> void:
 	rects = []
 	surface_triangles = slope_tris
 	derived_rects = 0
-	body_radius = 0.0
+	if erode_body:
+		body_radius = 0.0
 	active = true
 
 

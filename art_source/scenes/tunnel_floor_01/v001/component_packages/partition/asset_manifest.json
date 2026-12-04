@@ -1,0 +1,43 @@
+{
+  "key": "partition",
+  "name": "带门洞木隔墙",
+  "asset_id": "SEA-SCENE-TFL1-PARTITION",
+  "family": "partition",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 9000,
+  "collection": "母版 | partition | 带门洞木隔墙",
+  "bounds_m": [
+    4.0,
+    0.24500000476837158,
+    4.880000114440918
+  ],
+  "datum_to_pivot": [
+    0.0,
+    -0.03749999776482582,
+    0.0
+  ],
+  "instances": 2,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/partition/partition.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/partition/asset_manifest.json",
+  "source_sha256": "04bca334488e3cbf50f67d80875d825a413f151320cdd9bbdf162a207fcd5224",
+  "source_faces": 30,
+  "collision_mesh_candidates": [
+    "partition.panel_-1.46",
+    "partition.panel_1.46",
+    "partition.lintel",
+    "partition.door_trim_-0.93",
+    "partition.door_trim_0.93"
+  ],
+  "mesh_objects": 5,
+  "triangles": 940,
+  "glb_sha256": "dd9aa70d492b9f9086fb640ddf3e4fafda8190bcd6efae09efde0413d68efc23",
+  "glb_filename": "partition.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-PARTITION"
+}

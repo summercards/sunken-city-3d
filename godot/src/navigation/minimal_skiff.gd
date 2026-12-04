@@ -13,7 +13,7 @@ const CRUISE_TURN_ACCEL_MULTIPLIER := 3.8
 const CRUISE_TURN_PROPULSION_DOT := 0.65
 
 @export var water: MeshInstance3D
-@export_range(0.1, 8.0, 0.1) var cruise_speed := LegacyTuning.SPEED
+@export_range(0.1, 8.0, 0.1) var cruise_speed := 2.6
 @export_range(0.1, 4.0, 0.1) var turn_speed := LegacyTuning.TURN_RATE
 @onready var hull: CollisionShape3D = $HullCollision
 @onready var model: Node3D = $Model

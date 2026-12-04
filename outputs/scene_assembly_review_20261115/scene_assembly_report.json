@@ -1,0 +1,18 @@
+{
+	"can_drop_seen": true,
+	"checks": 70,
+	"drag_start": "(1720.5, 281.0)",
+	"drop_seen": true,
+	"drop_surface": {
+		"class": "Node3DEditorViewport",
+		"position": "(287.0, 117.0)",
+		"size": "(1346.0, 798.0)"
+	},
+	"enginehint": true,
+	"failures": [],
+	"hovered": "null",
+	"input_chain": "Input.parse_input_event → ItemList._get_drag_data → Control._can_drop_data/_drop_data → EditorUndoRedoManager",
+	"passed": true,
+	"surface_path": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/SceneAssemblyDrop",
+	"surface_visible": true
+}

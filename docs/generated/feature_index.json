@@ -19,9 +19,9 @@
         "visual-title-screen-day",
         "visual-title-screen-night",
         "visual-title-screen-dawn",
-        "selftest",
         "framework-integration",
-        "save-protection"
+        "save-protection",
+        "visual-formal-default-launch"
       ]
     },
     {
@@ -89,8 +89,8 @@
     },
     {
       "feature_id": "SEA-WORLD",
-      "name": "区块与世界装配",
-      "group": "世界",
+      "name": "区块与世界装配（含编辑器候选库与单实例回编）",
+      "group": "世界/内容装配",
       "dependencies": [
         "SEA-BOOT"
       ],
@@ -104,7 +104,10 @@
         "godot/src/navigation/actor_collision_body.gd",
         "godot/scenes/zones",
         "godot/scenes/world",
-        "godot/assets/data/zones.json"
+        "godot/assets/data/zones.json",
+        "godot/addons/scene_assembly",
+        "godot/tests/test_scene_assembly_editor.gd",
+        "godot/tests/test_building_attachments_editor.gd"
       ],
       "verification": [
         "shop-sightline",
@@ -119,8 +122,6 @@
         "water-layer",
         "submerged-neighborhood",
         "visual-submerged-neighborhood",
-        "selftest",
-        "surface",
         "visual-sea-style",
         "visual-blockers",
         "decorations",
@@ -134,7 +135,11 @@
         "visual-fishery-environment",
         "seabed-scene",
         "visual-sunken-seabed",
-        "sunken-city"
+        "sunken-city",
+        "editor-scene-assembly",
+        "editor-building-attachments",
+        "editor-workshop-attachments",
+        "formal-facility-berths"
       ]
     },
     {
@@ -211,13 +216,14 @@
         "visual-walk-facing",
         "walk-deck-fit",
         "visual-walk-deck",
-        "surface",
         "click",
         "framework-modules",
         "framework-integration",
         "sleep-cycle",
         "building-kit",
-        "character-space-save"
+        "character-space-save",
+        "visual-formal-surface-handoff",
+        "formal-facility-berths"
       ]
     },
     {
@@ -234,13 +240,13 @@
       "owner": "WaterNavigation / Boat",
       "code_paths": [
         "godot/src/navigation/water_navigation.gd",
-        "godot/src/navigation/sail_nav.gd",
         "godot/src/navigation/boat.gd",
-        "godot/src/navigation/route_ribbon.gd"
+        "godot/src/navigation/formal_hull_motion.gd",
+        "godot/src/navigation/minimal_skiff.gd"
       ],
       "verification": [
-        "boat-unstick",
-        "visual-boat-unstick",
+        "minimal-skiff",
+        "visual-minimal-skiff",
         "facing-interaction",
         "visual-facing-interaction",
         "gift-kiosk",
@@ -254,16 +260,15 @@
         "boat-water-contact",
         "visual-boat-water-contact",
         "visual-corner-notebook",
-        "surface",
-        "selftest",
         "framework-modules",
         "minimum-loop",
         "visual-home-lighting",
         "visual-atmosphere",
         "visual-boat-lamp",
-        "visual-route-ripple",
         "sail-bounds",
-        "sea-supply"
+        "sea-supply",
+        "visual-formal-manual-sea",
+        "formal-facility-berths"
       ]
     },
     {
@@ -281,6 +286,8 @@
         "godot/src/camera"
       ],
       "verification": [
+        "dive-transition",
+        "visual-dive-transition",
         "keyboard-travel",
         "visual-keyboard-farm-loop",
         "control-feel",
@@ -322,7 +329,6 @@
         "keyboard-control",
         "visual-corner-notebook",
         "click",
-        "surface",
         "framework-integration",
         "visual-pocket-bubbles",
         "visual-plot-shipping",
@@ -352,7 +358,6 @@
       "verification": [
         "interaction-reach",
         "visual-interaction-reach",
-        "selftest",
         "framework-integration"
       ]
     },
@@ -371,7 +376,6 @@
       ],
       "verification": [
         "visual-corner-notebook",
-        "selftest",
         "management",
         "minimum-loop",
         "visual-plot-shipping",
@@ -422,7 +426,6 @@
         "godot/src/construction"
       ],
       "verification": [
-        "selftest",
         "management",
         "framework-modules"
       ]
@@ -456,6 +459,8 @@
         "building-space",
         "building-ocean",
         "building-integration",
+        "building-construction",
+        "visual-building-construction",
         "building-restart",
         "building-open-restart",
         "visual-building",
@@ -509,7 +514,6 @@
       ],
       "verification": [
         "management",
-        "selftest",
         "framework-modules"
       ]
     },
@@ -531,8 +535,8 @@
       ],
       "verification": [
         "management",
-        "surface",
-        "framework-modules"
+        "framework-modules",
+        "visual-formal-manual-sea"
       ]
     },
     {
@@ -620,7 +624,6 @@
         "godot/src/salvage"
       ],
       "verification": [
-        "selftest",
         "management",
         "modules",
         "framework-integration"
@@ -647,16 +650,48 @@
       "verification": [
         "dive-control",
         "visual-dive-control",
+        "dive-transition",
+        "visual-dive-transition",
         "sunroom-collision",
         "dive-maps",
         "visual-dive-maps",
         "sunroom-underwater",
         "visual-sunroom-underwater",
-        "selftest",
         "modules",
         "framework-integration",
         "decorations",
         "visual-decorations"
+      ]
+    },
+    {
+      "feature_id": "SEA-KEEPSAKE",
+      "name": "海底纪念品：发现、带回与陈设",
+      "group": "探索/生活",
+      "dependencies": [
+        "SEA-DIVE",
+        "SEA-INVENTORY",
+        "SEA-ROOM",
+        "SEA-ASSET"
+      ],
+      "spec": "docs/features/keepsakes/spec.md",
+      "ledger": "docs/features/keepsakes/ledger.md",
+      "status": "implemented",
+      "owner": "Keepsakes / Main 与 DiveSession 装配 / Inventory 结算",
+      "code_paths": [
+        "godot/src/keepsakes",
+        "godot/src/inventory/item_db.gd",
+        "godot/assets/data/items.json",
+        "godot/scenes/components/items/keepsakes/v001",
+        "godot/tests/test_keepsakes.gd",
+        "godot/scenes/underwater/sunroom_region.tscn",
+        "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn",
+        "godot/tests/test_home_seabed_keepsakes.gd"
+      ],
+      "verification": [
+        "keepsakes",
+        "visual-keepsakes",
+        "home-seabed-keepsakes",
+        "visual-home-seabed-keepsakes"
       ]
     },
     {
@@ -675,7 +710,6 @@
         "godot/src/pickups"
       ],
       "verification": [
-        "selftest",
         "visual-sea-style",
         "visual-fish-schools",
         "framework-integration",
@@ -708,7 +742,6 @@
       ],
       "verification": [
         "management",
-        "selftest",
         "modules",
         "framework-integration",
         "minimum-loop",
@@ -913,6 +946,8 @@
         "godot/src/room/room_controller.gd",
         "godot/src/room/room_bed.gd",
         "godot/src/room/room_door.gd",
+        "godot/src/room/room_exit_point.gd",
+        "godot/src/room/room_cutaway.gd",
         "godot/src/room/room_cutaway.gd",
         "godot/scenes/rooms/bedroom.tscn",
         "godot/scenes/components/room/bed.tscn",
@@ -924,7 +959,11 @@
         "godot/src/save/save_schema.gd",
         "godot/src/save/save_game.gd",
         "godot/src/bootstrap/main.gd",
-        "godot/src/core/play_scope.gd"
+        "godot/src/core/play_scope.gd",
+        "godot/src/room/room_decoration_controller.gd",
+        "godot/src/room/room_decoration_placement.gd",
+        "godot/src/ui/room_decoration_panel.gd",
+        "godot/tests/test_room_decoration.gd"
       ],
       "verification": [
         "room",
@@ -937,7 +976,10 @@
         "minimum-loop",
         "save-protection",
         "building-simulate",
-        "energy"
+        "energy",
+        "room-decoration",
+        "visual-room-decoration",
+        "room-decoration-restart"
       ]
     },
     {
@@ -1132,7 +1174,7 @@
         "godot/scenes/vegetation_authoring"
       ],
       "verification": [
-        "selftest",
+        "plant-authoring",
         "decorations",
         "visual-decorations",
         "visual-birds",
@@ -1148,7 +1190,8 @@
         "visual-scenic-fish-structure",
         "visual-scenic-fish-distribution",
         "sunroom-underwater",
-        "visual-sunroom-underwater"
+        "visual-sunroom-underwater",
+        "framework-integration"
       ]
     },
     {
@@ -1167,11 +1210,11 @@
         "godot/src/save"
       ],
       "verification": [
-        "selftest",
         "management",
         "framework-modules",
         "framework-integration",
         "save-protection",
+        "save-boundaries",
         "building-save-compat",
         "visual-building-save-compat",
         "minimum-loop",
@@ -1225,9 +1268,19 @@
       "code_paths": [
         "art_source",
         "assets/registry",
-        "tools/blender"
+        "tools/blender",
+        "godot/src/building_attachments",
+        "godot/data/building_attachments/catalog_v1.json",
+        "godot/scenes/components/facilities/building_attachments/v002",
+        "godot/tools/build_attachment_library.gd",
+        "godot/tests/test_building_attachments.gd",
+        "godot/tests/test_building_attachments_library.gd",
+        "godot/tests/test_building_attachments_visual.gd",
+        "tools/apply_water_layer.py"
       ],
       "verification": [
+        "building-construction",
+        "visual-building-construction",
         "gift-kiosk-interior",
         "visual-gift-kiosk-interior",
         "gift-kiosk",
@@ -1249,7 +1302,11 @@
         "fishery-environment",
         "visual-fishery-environment",
         "sunroom-underwater",
-        "visual-sunroom-underwater"
+        "visual-sunroom-underwater",
+        "building-attachments",
+        "build-attachment-library",
+        "verify-attachment-library",
+        "visual-building-attachments"
       ]
     },
     {
@@ -1298,6 +1355,162 @@
       ],
       "verification": [
         "test-tools"
+      ]
+    },
+    {
+      "feature_id": "SEA-WORKSHOP",
+      "name": "编辑器楼房工坊与独立制作资产（运行版保留）",
+      "group": "工程/内容生产",
+      "dependencies": [
+        "SEA-ASSET",
+        "SEA-WORLD",
+        "SEA-AMBIENT"
+      ],
+      "spec": "docs/features/workshop/spec.md",
+      "ledger": "docs/features/workshop/ledger.md",
+      "status": "partial",
+      "owner": "WorkshopSession / WorkshopStore；正式资产登记归SEA-ASSET，正式摆位归SEA-WORLD",
+      "code_paths": [
+        "godot/src/workshop/recipe.gd",
+        "godot/src/workshop/catalog.gd",
+        "godot/src/workshop/generator.gd",
+        "godot/src/workshop/mesh_builder.gd",
+        "godot/src/workshop/session.gd",
+        "godot/src/workshop/store.gd",
+        "godot/src/workshop/preview.gd",
+        "godot/src/workshop/panel.gd",
+        "godot/src/workshop/host.gd",
+        "godot/src/bootstrap/main.gd",
+        "godot/src/ui/island_menu.gd",
+        "godot/data/workshop/standards_v1.json",
+        "godot/data/workshop/catalog_v1.json",
+        "godot/data/workshop/palette_cells_v1.json",
+        "godot/scenes/tools/building_workshop.tscn",
+        "godot/addons/building_workshop/plugin.cfg",
+        "godot/addons/building_workshop/plugin.gd",
+        "godot/addons/building_workshop/editor_screen.gd",
+        "godot/addons/building_workshop/editor_preview.gd",
+        "godot/addons/building_workshop/editor_store.gd",
+        "godot/addons/building_workshop/catalog_adapter.gd",
+        "godot/addons/building_workshop/editor_verification.gd",
+        "godot/src/workshop/shell_geometry.gd",
+        "godot/src/workshop/shell_generator.gd",
+        "godot/src/workshop/architecture_config.gd",
+        "godot/src/workshop/shell_window_geometry.gd",
+        "godot/src/workshop/roof_edge_geometry.gd",
+        "godot/src/workshop/shell_union_geometry.gd",
+        "godot/addons/building_workshop/upgrade_verification.gd",
+        "godot/tests/test_workshop_union.gd",
+        "godot/src/workshop/random_recipe.gd",
+        "godot/tests/test_workshop_random.gd",
+        "godot/src/workshop/structural_damage.gd",
+        "godot/tests/test_workshop_damage.gd",
+        "godot/src/workshop/generation_adjustment.gd",
+        "godot/tests/test_workshop_adjustment.gd",
+        "godot/tests/test_workshop_shell.gd",
+        "godot/addons/building_workshop/attachment_editor.gd",
+        "godot/addons/building_workshop/attachment_history.gd",
+        "godot/addons/building_workshop/attachment_preview_input.gd",
+        "godot/addons/building_workshop/attachment_work_data.gd",
+        "godot/addons/building_workshop/attachment_verification.gd",
+        "godot/tests/test_workshop_attachments.gd"
+      ],
+      "verification": [
+        "workshop-damage",
+        "workshop-rules",
+        "workshop-deep",
+        "visual-workshop",
+        "workshop-samples",
+        "workshop-integration",
+        "editor-workshop",
+        "workshop-shell",
+        "workshop-architecture",
+        "workshop-union",
+        "editor-workshop-upgrade",
+        "editor-workshop-switch",
+        "workshop-random",
+        "editor-scene-assembly",
+        "workshop-adjustment",
+        "workshop-attachments",
+        "editor-workshop-attachments"
+      ]
+    },
+    {
+      "feature_id": "SEA-PLANT-EDITOR",
+      "name": "独立植物工坊、真实树种树干枝叶与附生植物制作",
+      "group": "工程/内容生产",
+      "dependencies": [
+        "SEA-ASSET",
+        "SEA-AMBIENT"
+      ],
+      "spec": "docs/features/plant_editor/spec.md",
+      "ledger": "docs/features/plant_editor/ledger.md",
+      "status": "implemented",
+      "owner": "PlantAuthoringSession拥有树制作配方；EditorPlugin拥有本地预览；运行风/草仍归SEA-AMBIENT，正式资产归SEA-ASSET",
+      "code_paths": [
+        "godot/src/plant_authoring/recipe.gd",
+        "godot/src/plant_authoring/species.gd",
+        "godot/src/plant_authoring/geometry.gd",
+        "godot/src/plant_authoring/generator.gd",
+        "godot/src/plant_authoring/session.gd",
+        "godot/src/plant_authoring/store.gd",
+        "godot/src/plant_authoring/leaf.gdshader",
+        "godot/addons/plant_editor/plugin.gd",
+        "godot/addons/plant_editor/editor_screen.gd",
+        "godot/addons/plant_editor/preview.gd",
+        "godot/addons/plant_editor/editor_verification.gd",
+        "godot/addons/plant_editor/switch_verification.gd",
+        "godot/tests/test_plant_authoring.gd",
+        "godot/src/plant_authoring/trunk_path.gd",
+        "godot/src/plant_authoring/game_wind.gdshaderinc",
+        "godot/src/plant_authoring/wind_runtime.gd",
+        "godot/src/plant_authoring/host_attachment.gd",
+        "godot/src/plant_authoring/host_scene_guard.gd",
+        "godot/tests/test_plant_integration.gd",
+        "godot/tests/test_host_scene_guard.gd",
+        "godot/tests/test_plant_performance.gd",
+        "godot/src/plant_authoring/lightweight_foliage.gd",
+        "godot/src/plant_authoring/foliage_batch.gd",
+        "godot/src/plant_authoring/leaf_card.gdshader",
+        "godot/src/plant_authoring/leaf_volume.gdshader",
+        "godot/tests/test_plant_canopy.gd"
+      ],
+      "verification": [
+        "plant-authoring",
+        "plant-integration",
+        "plant-performance",
+        "plant-canopy",
+        "host-scene-guard",
+        "editor-plant",
+        "editor-workshop-upgrade",
+        "editor-workshop-switch",
+        "editor-scene-assembly"
+      ]
+    },
+    {
+      "feature_id": "SEA-QUICKTOOLS",
+      "name": "Alt 快捷工具环",
+      "group": "交互/表现",
+      "dependencies": [
+        "SEA-UI",
+        "SEA-MOVE",
+        "SEA-BUILDING",
+        "SEA-PICKUP",
+        "SEA-DIVE"
+      ],
+      "spec": "docs/features/quick_tools/spec.md",
+      "ledger": "docs/features/quick_tools/ledger.md",
+      "status": "partial",
+      "owner": "QuickTools / Main薄适配",
+      "code_paths": [
+        "godot/src/quick_tools/quick_tools.gd",
+        "godot/src/ui/quick_tool_glyph.gd",
+        "godot/src/ui/world_action_bubbles.gd",
+        "godot/src/bootstrap/main.gd"
+      ],
+      "verification": [
+        "quick-tools",
+        "visual-quick-tools"
       ]
     },
     {

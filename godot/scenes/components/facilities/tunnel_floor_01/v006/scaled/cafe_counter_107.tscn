@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_01/v006/cafe_counter.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="CounterShape"]
+size = Vector3(2.92, 1.13, 0.60)
+
+[sub_resource type="BoxShape3D" id="TableShape"]
+size = Vector3(1.13, 0.86, 0.68)
+
+[sub_resource type="BoxShape3D" id="StoolShape"]
+size = Vector3(0.38, 0.59, 0.37)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL1-CAFE-COUNTER"
+metadata/building_class = "above_water"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+scale = Vector3(0.89, 1, 0.85)
+
+[node name="FurnitureCollision" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Counter" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(0.129, 0.565, -0.702)
+shape = SubResource("CounterShape")
+
+[node name="Table" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-0.636, 0.43, 0.678)
+shape = SubResource("TableShape")
+
+[node name="LeftStool" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(-1.41, 0.295, 0.661)
+shape = SubResource("StoolShape")
+
+[node name="RightStool" type="CollisionShape3D" parent="FurnitureCollision"]
+position = Vector3(0.138, 0.295, 0.661)
+shape = SubResource("StoolShape")

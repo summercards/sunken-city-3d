@@ -1,5 +1,6 @@
 extends SceneTree
 const Catalog = preload("res://src/diving/dive_map_catalog.gd")
+const Grid = preload("res://src/diving/dive_grid.gd")
 const Storage = preload("res://src/save/save_game.gd")
 var checks := 0
 var failures := 0
@@ -15,6 +16,22 @@ func check(ok: bool,label: String) -> void:
 		failures += 1
 		printerr("FAIL ",label)
 func _init() -> void: call_deferred("run")
+func check_grid(host: Node) -> void:
+	check(Grid.validate().is_empty(), "dive rectangles have no overlap")
+	for id: String in Grid.REGIONS:
+		check(not Catalog.get_map(id).is_empty(), "grid map is registered: " + id)
+	check(Grid.label(Grid.chart_cell(Vector2(-150, 50))) == "A5", "A5 chart address")
+	check(Grid.label(Grid.chart_cell(Vector2(-100, 50))) == "B5", "half-open chart edge")
+	check(host._dive_source_at(Vector3(999, 0, 999)).is_empty(), "uncharted sea has no fallback")
+	var a := Grid.resolve(Vector3(110, 0, 2))
+	var b := Grid.resolve(Vector3(160, 0, 2))
+	var c := Grid.resolve(Vector3(110, 0, 30))
+	check(a.source == "neon_garden_quarter" and a.source == b.source and a.cell != b.cell, "two garden sea cells share the same underwater region")
+	check(not a.bounds.intersects(b.bounds) and a.bounds.has_point(a.point) and b.bounds.has_point(b.point), "same underwater region has distinct matching cells")
+	check(a.cell == c.cell and a.point != c.point, "relative position within the sea cell is retained")
+	var home := Grid.resolve(Vector3(7, 10, 5))
+	check(home.source == "home_seabed" and home.point == Vector2(7, 5), "home keeps world X/Z")
+
 func finish_map() -> void:
 	var runtime = main.dive.runtime
 	runtime.surface()
@@ -62,19 +79,7 @@ func run() -> void:
 	var before_snapshot: Dictionary = Storage.encode(main)
 	check(not main.dive.enter_map("unknown") and main.is_inside_tree(),"unknown source rejects without removing main")
 	check(not session.dive(main.boat.position,"unknown"),"explicit unknown source never falls back")
-	for id in main._zone_nodes:
-		if not preload("res://src/core/play_scope.gd").zone_enabled(str(id)) or Catalog.get_map(str(id)).is_empty(): continue
-		var points: Array = main._zone_nodes[id].landing_points()
-		if points.is_empty(): continue
-		var landing_source: String = main._dive_source_at(points[0].global_position)
-		var home_water: bool = Catalog.is_home_water(points[0].global_position,main._home_seabed_anchor())
-		check(landing_source==("home_seabed" if home_water else str(id)),"source follows live installed landing "+str(id))
-	var saved_zone: String = root.get_node("GameState").current_zone
-	main.actor_controller.machine.change("ashore_idle",{},true)
-	root.get_node("GameState").current_zone="zone2"
-	check(main._dive_source_at(Vector3(999,0,999))=="zone2","ashore selects current stable zone ID")
-	root.get_node("GameState").current_zone=saved_zone
-	main.actor_controller.machine.change("boat_idle" if before_mode==1 else "ashore_idle",{},true)
+	check_grid(main)
 	var ids := {}
 	var paths := {}
 	var all_chests := {}

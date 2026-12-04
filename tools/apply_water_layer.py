@@ -54,6 +54,21 @@ FAMILIES = [
     # 独立建筑外挂库不是建筑空间实体；人物碰撞由具体实例显式配置，
     # 不从资产家族自动生成水面阻挡/岸线/行走职责，亦不继承宿主水层。
     ('SEA-SCENE-BAT-', 'none', 'none'),
+    ('SEA-SCENE-TFL3-VINE', 'none', 'none'),
+    ('SEA-SCENE-TFL3-POTTED-BLOOM', 'none', 'none'),
+    ('SEA-SCENE-TFL3-ASSEMBLY', 'amphibious', 'entity'),
+    ('SEA-SCENE-TFL3-', 'surface', 'part'),
+    ('SEA-SCENE-TFL1-VINE', 'none', 'none'),
+    ('SEA-SCENE-TFL1-FLOWERS', 'none', 'none'),
+    ('SEA-SCENE-TFL1-TRAM', 'none', 'none'),
+    ('SEA-SCENE-TFL1-DEEP-', 'submerged', 'part'),
+    ('SEA-SCENE-TFL1-GROUND-', 'submerged', 'part'),
+    ('SEA-SCENE-TFL1-STREET-LAMP', 'submerged', 'part'),
+    ('SEA-SCENE-TFL1-STREET-STOP', 'submerged', 'part'),
+    ('SEA-SCENE-TFL1-STREET-SERVICE', 'submerged', 'part'),
+    ('SEA-SCENE-TFL1-ASSEMBLY', 'amphibious', 'entity'),
+    ('SEA-SCENE-TOWN-HARBOR', 'amphibious', 'entity'),
+    ('SEA-SCENE-TFL1-', 'surface', 'assembly'),
     # Standalone 3C whitebox: two collision-bearing surface components, no boat/navigation.
     ('SEA-SCENE-MIN3C-', 'surface', 'part'),
     # 工坊已登记的水上样楼；未放入主场景，空间接入仍须设施专项验收。

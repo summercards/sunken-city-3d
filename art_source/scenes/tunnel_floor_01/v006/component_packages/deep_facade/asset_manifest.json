@@ -1,0 +1,39 @@
+{
+  "key": "deep_facade",
+  "name": "沉没街墙与残柱",
+  "asset_id": "SEA-SCENE-TFL1-DEEP-FACADE",
+  "role": "visual",
+  "building_class": "underwater",
+  "family": "submerged_streetscape",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v006",
+  "collection": "母版 | deep_facade | v005",
+  "datum_to_pivot": [
+    -0.3125,
+    -0.14750000834465027,
+    0.0
+  ],
+  "bounds_m": [
+    6.355000019073486,
+    1.934999942779541,
+    3.479454517364502
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v006/component_packages/deep_facade/deep_facade.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v006/component_packages/deep_facade/asset_manifest.json",
+  "instances": 18,
+  "source_sha256": "bf15552262579d6b5898992376d59668ac49807c538a02204b8a1495ab883bb5",
+  "source_faces": 102,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 17,
+  "local_solids": [],
+  "triangles": 3196,
+  "glb_sha256": "40b6b53ce4abe75b465d6c70425acac8cdcaadb4e514fe1e6e775dd0a774212f",
+  "glb_filename": "deep_facade.glb",
+  "version": "v006",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-DEEP-FACADE"
+}

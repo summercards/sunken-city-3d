@@ -6,13 +6,15 @@ extends SceneTree
 ## 跟着变 —— 新加的楼既不受管，child_count()==6 反而变红。
 ##
 ## 这里改成按节点自己声明的 water_layer 派生义务：
-##   surface / amphibious  → 有人能站上去（行走面），船必须绕开（BlockerSet）
+##   surface / amphibious  → 由场景实体挡船，功能建筑另有活动区域
 ##   submerged             → 无阻挡、无碰撞、无交互、整体低于水面
 ##   backdrop              → 纯远景，不挡船，不参与玩法
 ## 规则出处：docs/standards/水层分类与空间职责.md
 
 const BlockerSet = preload("res://src/world/blocker_set.gd")
 const WalkArea = preload("res://src/navigation/walk_area.gd")
+const Motor = preload("res://src/player/character_motor.gd")
+const HULL_LAYER := 4096
 const LAYERS := ["surface", "amphibious", "submerged", "backdrop", "none"]
 ## 水下资产的包围盒顶面必须比水面低这么多，避免「半沉」的楼被当成水下。
 const SUBMERGED_CLEARANCE := 0.25
@@ -88,6 +90,14 @@ func has_activity(node: Node) -> bool:
 		ancestor = ancestor.get_parent()
 	return false
 
+func has_solid(node: Node, layers: int) -> bool:
+	for body: PhysicsBody3D in node.find_children("*", "PhysicsBody3D", true, false):
+		if body.collision_layer & layers:
+			for shape in body.get_children():
+				if shape is CollisionShape3D and shape.shape != null and not shape.disabled:
+					return true
+	return false
+
 
 func collect(node: Node, found: Array) -> void:
 	var layer := layer_of(node)
@@ -105,8 +115,9 @@ func run() -> void:
 	main.world_clock.paused = true
 	main.weather_service.paused = true
 	main.cam.set_process(false)
-	for i in 4:
-		await process_frame
+	# The upgraded fishery installs its own hull solids only while active.
+	main._fishery_visual.apply_upgrade(true)
+	for i in 4: await physics_frame
 	water_y = main.water_node.global_position.y
 
 	var declared: Array = []
@@ -133,16 +144,7 @@ func run() -> void:
 
 		match layer:
 			"surface", "amphibious":
-				# 主人的判据：水上的东西有活动区域，并且会影响航线。
-				# 两条合法的占用出口：区块/结构物的 BlockerSet，或自己实现 water_shapes()
-				# （渔场用后者，因为它要靠 upgraded 状态决定围网在不在）。
-				var routes: Array = []
-				if blocker != null and blocker.mode != "none" and blocker.blocks_water:
-					routes.append("blocker")
-				if node.has_method("water_shapes"):
-					routes.append("water_shapes")
-				check(not routes.is_empty(),
-					label + " (" + layer + "): needs a boat-blocking route (BlockerSet or water_shapes)")
+				check(has_solid(node, HULL_LAYER), label + " (" + layer + "): needs scene-owned boat collision")
 				if has_activity(node):
 					check(true, label + ": active facility provides walk/landing")
 				else:
@@ -153,7 +155,7 @@ func run() -> void:
 						label + ": missing activity requires explicit navigation-only role")
 					check(node.get("zone_id") == null or str(node.get("zone_id")).is_empty(),
 						label + ": navigation-only structure is not a registered playable zone")
-					check(node.find_children("*", "CollisionObject3D", true, false).is_empty(),
+					check(not has_solid(node, Motor.SCENE_GROUND_LAYER | Motor.GROUND_LAYER),
 						label + ": navigation-only structure has no actor collision")
 					check(not node.is_in_group("interactable") and node.find_children("*", "Node3D", true, false).filter(func(n): return n.is_in_group("interactable")).is_empty(),
 						label + ": navigation-only structure has no interaction")

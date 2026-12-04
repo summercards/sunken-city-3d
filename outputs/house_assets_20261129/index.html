@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sea 房子资产状态 · 2026-11-29</title>
+<style>
+  :root{
+    --bg:#12161c; --panel:#1a2028; --panel2:#202732; --line:#2c3746;
+    --text:#e6edf6; --dim:#8fa0b5; --faint:#5f7387;
+    --ok:#4ec9a6; --warn:#e0b356; --bad:#e0725f; --info:#6aa9e0; --new:#c792ea;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:32px 28px 64px; background:var(--bg); color:var(--text);
+    font:15px/1.65 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:26px}
+  .sub code{background:var(--panel2);padding:1px 6px;border-radius:4px;color:var(--info);font-size:12px}
+  h2{font-size:17px;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  h2 .tag{font-size:11px;font-weight:400;color:var(--faint);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:8px}
+  .kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kpi b{display:block;font-size:28px;font-weight:600;line-height:1.2}
+  .kpi span{color:var(--dim);font-size:12px}
+  .kpi .g{color:var(--ok)} .kpi .y{color:var(--warn)} .kpi .r{color:var(--bad)} .kpi .p{color:var(--new)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--faint);font-weight:500;font-size:11.5px;letter-spacing:.4px;
+     padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid rgba(44,55,70,.55);vertical-align:middle}
+  tr:hover td{background:rgba(106,169,224,.05)}
+  td.name{font-weight:600;white-space:nowrap}
+  td.small{color:var(--dim);font-size:12.5px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--dim)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;white-space:nowrap;
+         border:1px solid transparent}
+  .b-ok{background:rgba(78,201,166,.13);color:var(--ok);border-color:rgba(78,201,166,.3)}
+  .b-new{background:rgba(199,146,234,.15);color:var(--new);border-color:rgba(199,146,234,.35)}
+  .b-warn{background:rgba(224,179,86,.13);color:var(--warn);border-color:rgba(224,179,86,.3)}
+  .b-bad{background:rgba(224,114,95,.12);color:var(--bad);border-color:rgba(224,114,95,.3)}
+  .b-dim{background:rgba(143,160,181,.1);color:var(--dim);border-color:var(--line)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  .card h3{margin:0 0 10px;font-size:15px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  figure{margin:0}
+  figure img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+  figcaption{color:var(--faint);font-size:12px;margin-top:7px}
+
+  .section-bar{display:flex;align-items:center;gap:8px;margin-top:26px}
+  .section-bar .cnt{color:var(--faint);font-size:12.5px}
+
+  .heightbar{display:flex;align-items:stretch;gap:2px;height:54px;border-radius:6px;overflow:hidden;margin:14px 0 8px}
+  .heightbar div{display:flex;align-items:center;justify-content:center;font-size:11.5px;
+                 color:#0f1419;font-weight:600;overflow:hidden;white-space:nowrap}
+  .legend{display:flex;gap:16px;color:var(--faint);font-size:12px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin:5px 0;color:var(--dim)}
+  li b{color:var(--text);font-weight:600}
+  .note{background:var(--panel2);border-left:3px solid var(--info);padding:11px 14px;border-radius:0 8px 8px 0;
+        color:var(--dim);font-size:13px;margin-top:14px}
+  .note b{color:var(--text)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>sea · 房子资产状态</h1>
+  <div class="sub">
+    2026-11-29 02:30 · 数据源 <code>assets/registry/ledgers/scenes.json</code>（1285 条）+
+    <code>godot/scenes/main.tscn</code> 引用链实测 · 本轮新增 <b style="color:var(--new)">小镇建筑05</b>
+  </div>
+
+  <div class="kpi">
+    <div><b class="g">10</b><span>处海上结构已在主场景</span></div>
+    <div><b class="p">+1</b><span>本轮新带入（建筑05）</span></div>
+    <div><b class="y">4</b><span>已导出、未摆进主场景</span></div>
+    <div><b class="r">5</b><span>只有 Blender 源（0 GLB）</span></div>
+    <div><b>1062</b><span>建筑类账本条目</span></div>
+  </div>
+
+  <h2>已在主场景 <span class="tag">main.tscn 实测位置</span></h2>
+  <table>
+    <thead><tr>
+      <th>房子</th><th>状态</th><th>条目</th><th>版本</th><th>三角面</th><th>主场景位置（X, Y, Z）</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="name">小镇建筑05</td>
+        <td><span class="badge b-new">本轮新增</span></td>
+        <td>3</td><td class="mono">v001</td><td class="mono">614,574</td>
+        <td class="mono">210.00, 1.12, 178.00</td>
+      </tr>
+      <tr>
+        <td class="name">水上普通建筑 002</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>23</td><td class="mono">v003</td><td class="mono">11,805</td>
+        <td class="mono">190.25, −24.08, 159.76</td>
+      </tr>
+      <tr>
+        <td class="name">水上普通建筑 001</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>47</td><td class="mono">v004_lowpoly</td><td class="mono">640,760</td>
+        <td class="mono">110.69, −9.23, 167.98</td>
+      </tr>
+      <tr>
+        <td class="name">隧道楼层区 03</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>42</td><td class="mono">v001</td><td class="mono">139,964</td>
+        <td class="mono">175.00, 1.12, 139.93</td>
+      </tr>
+      <tr>
+        <td class="name">隧道楼层区 01</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>67</td><td class="mono">v007</td><td class="mono">493,268</td>
+        <td class="mono">114.77, −5.59, 139.93</td>
+      </tr>
+      <tr>
+        <td class="name">屋顶牧场</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>152</td><td class="mono">v014</td><td class="mono">255,720</td>
+        <td class="mono">−87.47, −55.92, 6.71</td>
+      </tr>
+      <tr>
+        <td class="name">霓虹花园区</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>46</td><td class="mono">v003</td><td class="mono">1,089,404</td>
+        <td class="mono">106.56, −15.87, 88.88</td>
+      </tr>
+      <tr>
+        <td class="name">屋顶街机维修铺</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>42</td><td class="mono">v001</td><td class="mono">—</td>
+        <td class="mono">148.00, 1.00, 163.00</td>
+      </tr>
+      <tr>
+        <td class="name">水上补给商店</td>
+        <td><span class="badge b-ok">在场景</span></td>
+        <td>52</td><td class="mono">v003</td><td class="mono">520,185</td>
+        <td class="mono">79.81, 1.12, 153.34</td>
+      </tr>
+      <tr>
+        <td class="name">旧驿站（已降级为景观）</td>
+        <td><span class="badge b-dim">在场景</span></td>
+        <td>—</td><td class="mono">—</td><td class="mono">—</td>
+        <td class="mono">69.91, −18.10, 46.38</td>
+      </tr>
+      <tr>
+        <td class="name">礼品商亭 + 室内</td>
+        <td><span class="badge b-ok">随区域挂载</span></td>
+        <td>19</td><td class="mono">v001</td><td class="mono">547,338</td>
+        <td class="small">挂在区域场景内部，无独立 SeaStructures 实例</td>
+      </tr>
+      <tr>
+        <td class="name">沉没之都</td>
+        <td><span class="badge b-ok">随海床挂载</span></td>
+        <td>73</td><td class="mono">v008</td><td class="mono">1,864,878</td>
+        <td class="small">World/SunkenCity，水下观赏</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>已导出 GLB、但没摆进主场景 <span class="tag">4 套</span></h2>
+  <table>
+    <thead><tr><th>房子</th><th>状态</th><th>条目</th><th>版本</th><th>已有 GLB</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="name">晴天花憩居</td>
+        <td><span class="badge b-warn">未接入</span></td>
+        <td>64</td><td class="mono">v003–v008</td><td class="mono">74 件（solar_cabin/）</td>
+        <td class="small">整套 GLB 与材质齐全，main.tscn 无引用；2026-11-27 小镇设施移除后悬空</td>
+      </tr>
+      <tr>
+        <td class="name">花憩居·下半楼</td>
+        <td><span class="badge b-warn">未接入</span></td>
+        <td>24</td><td class="mono">v002</td><td class="mono">22 件</td>
+        <td class="small">预定接在花憩居下方，宿主未进场景故一并悬空</td>
+      </tr>
+      <tr>
+        <td class="name">沉水街</td>
+        <td><span class="badge b-warn">未接入</span></td>
+        <td>11</td><td class="mono">v001</td><td class="mono">10 件</td>
+        <td class="small">十栋沉水楼＋预制体齐备，未写入 main</td>
+      </tr>
+      <tr>
+        <td class="name">七灯住所港</td>
+        <td><span class="badge b-warn">未接入</span></td>
+        <td>9</td><td class="mono">v001</td><td class="mono">4 件</td>
+        <td class="small">NPC 住所群，账本仍标记 runtime_visual_pending</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>只有 Blender 源，一件 GLB 都没有 <span class="tag">5 套 · 219 件</span></h2>
+  <table>
+    <thead><tr><th>房子</th><th>状态</th><th>条目</th><th>版本</th><th>三角面</th><th>先做什么</th></tr></thead>
+    <tbody>
+      <tr><td class="name">太阳能花屋</td><td><span class="badge b-bad">仅源</span></td><td>72</td><td class="mono">v004</td><td class="mono">—</td><td class="small">导出 → 预制体 → 接入</td></tr>
+      <tr><td class="name">围挡白盒</td><td><span class="badge b-bad">仅源</span></td><td>46</td><td class="mono">v001</td><td class="mono">390,100</td><td class="small">船阻挡需按几何派生</td></tr>
+      <tr><td class="name">热带花屋</td><td><span class="badge b-bad">仅源</span></td><td>39</td><td class="mono">v001</td><td class="mono">—</td><td class="small">导出 → 预制体 → 接入</td></tr>
+      <tr><td class="name">巨手灯塔</td><td><span class="badge b-bad">仅源</span></td><td>31</td><td class="mono">v001</td><td class="mono">—</td><td class="small">砼柱＋观景平台，需碰撞与观景路</td></tr>
+      <tr><td class="name">清新错层花屋码头</td><td><span class="badge b-bad">仅源</span></td><td>31</td><td class="mono">v001</td><td class="mono">—</td><td class="small">导出 → 预制体 → 接入</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>其余「不在场景」的账本条目不是欠账：</b>屋顶牧场 152 条里有 94 条是 v001/v003 历史版本留档；
+    隧道 01 的 3 条、霓虹花园的 4 条同理。低模水上楼 A 的 47 条 v001 拆件库已被 v004 整栋替换。
+    现网建筑参照库 103 条是旧网资产转存，只作参照，不进游戏。
+  </div>
+
+  <h2>本轮带入：小镇建筑05 <span class="tag">层高比例核对</span></h2>
+  <div class="grid2">
+    <figure>
+      <img src="wb005_front.png" alt="小镇建筑05 水上外观">
+      <figcaption>水上外观：色板正确，百叶/条纹棚/水塔/外梯齐全，甲板贴着水线</figcaption>
+    </figure>
+    <figure>
+      <img src="wb005_under.png" alt="小镇建筑05 水下基座">
+      <figcaption>水下基座：五层洞口＋绿色腰线，从 Z=0 连续下落 47.24 m</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>剖面比例</h3>
+    <div class="heightbar">
+      <div style="flex:15.76;background:#e8d0a9" title="水上 15.7585 m">水上 15.76 m</div>
+      <div style="flex:47.24;background:#6d8496;color:#e6edf6" title="水下 47.24 m">水下 47.24 m</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#e8d0a9"></i>水上件：Z 0 → 15.7585</span>
+      <span><i style="background:#6d8496"></i>水下件：Z 0 → −47.24</span>
+      <span>宽度按真实米数比例</span>
+    </div>
+    <table style="margin-top:16px">
+      <thead><tr><th>部位</th><th>实测（米）</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td class="name">水上层高</td><td class="mono">5.10</td><td class="small">一层地面 2.008 → 二层楼板 7.10</td></tr>
+        <tr><td class="name">水上总高</td><td class="mono">15.7585</td><td class="small">首层→二层→屋顶露台 11.10→梯间顶 15.76</td></tr>
+        <tr><td class="name">水下层高</td><td class="mono">9.30 × 5 层</td><td class="small">五层等分，共 46.5 m ＋ 底部 0.74 m</td></tr>
+        <tr><td class="name">水下总深</td><td class="mono">47.24</td><td class="small">顶面 Z=0，底面 Z=−47.24</td></tr>
+        <tr><td class="name">水线接口</td><td class="mono">Z = 0</td><td class="small">上下两件都落在 0，整栋 Y=1.12 即贴合水面</td></tr>
+        <tr><td class="name">平面尺寸</td><td class="mono">18.22 × 12.85</td><td class="small">X −9.586…8.686，Y −6.699…6.149</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:14px">
+      导出脚本对上述数值逐项断言，包围盒偏离容差 <b>1 mm</b> 即失败；层高不是靠截图目测。
+      摆放处海床实测 <b>−61.99 m</b>，47.24 m 的基座完全落在深水里，不会戳穿海底。
+    </div>
+  </div>
+
+  <h2>本轮改动 <span class="tag">文件清单</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>导出</b>：<span class="mono">tools/blender/water_building_005/v001/{plan,export,register}.py</span>；派生源与导出清单落在 <span class="mono">art_source/scenes/water_building_005/v001/export/v001/</span></li>
+      <li><b>运行时资源</b>：2 件 GLB（54.85 MB / 0.24 MB）· 4 档材质 · 预制体 <span class="mono">godot/scenes/facilities/water_building_005.tscn</span>（443 行，84 网格全部带材质覆盖）</li>
+      <li><b>色板</b>：<span class="mono">sea_town_waterbuilding_8x8_512.png</span>，512² / 8×8 / 最近邻 / 不生成 MipMap，与既有 cozy·timber·muted 三块并列</li>
+      <li><b>主场景</b>：<span class="mono">World/SeaStructures/water_building_005</span> @ (210, 1.12, 178)，占据小镇东侧开阔水域</li>
+      <li><b>台账</b>：位置台账新增一行；场景账本三条改为 <span class="mono">runtime_integrated_user_art_review_pending</span>；源索引与运行资源清单同步（+20 条）</li>
+      <li><b>文档</b>：<span class="mono">docs/development/2026-11-29_town_building_005_runtime.md</span>、资产账本 2026-11-29 章节</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>没验的部分照实挂着：</b>船体航线端到端、你的美术验收、商业参考授权、性能实测四项仍 pending。
+    包装场景只承担视觉＋水面阻挡，<b>不提供</b>行走地面、泊位、交互与存档——和 001/002 同一条契约。
+    水下部分 <span class="mono">cast_shadow=0</span>、<span class="mono">visual_only</span>，不参与空间派生。
+  </div>
+
+  <footer>
+    校验：<span class="mono">check_placed_positions.py</span> 45 个结构，本次新增行 0 失败（既有 2 项 sea_supply / water_building_001 未变）·
+    <span class="mono">check_feature_contracts.py</span> 664 项失败全为既有基线，无新增 ·
+    导出 UV 抽样 108,564 环 / 0 越界
+  </footer>
+
+</div>
+</body>
+</html>

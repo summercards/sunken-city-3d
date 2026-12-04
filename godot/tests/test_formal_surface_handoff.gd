@@ -159,6 +159,10 @@ func run() -> void:
 	boat = main.boat
 	player = main.player
 	camera = main.cam
+	var opening_pitch := rad_to_deg(asin(camera.global_basis.z.y))
+	check(absf(opening_pitch - 38.0) < 0.05 and is_equal_approx(camera.distance, 29.0) and absf(camera.global_position.distance_to(camera._cur_target) - 29.0) < 0.01, "new traveler starts play at the far outdoor pose after the portrait")
+	check(is_equal_approx(root.get_visible_rect().size.aspect(), 16.0/9.0), "new traveler plays on a 16:9 canvas")
+	await shot("00-fresh-shore")
 	var berth: Node3D = main._current_landing()
 	var park: Marker3D = berth.get_node("BoatPark")
 	var away := horizontal(park.global_position-berth.stand_position()).normalized()
@@ -222,12 +226,13 @@ func run() -> void:
 	await tick(180)
 	check(player.animation_state() == "rowing", "original seated rowing remains active under manual propulsion")
 	var regular_speed := boat.velocity.length()
+	check(absf(regular_speed - 3.9) < 0.05, "regular rowing reaches the former Shift speed")
 	key(KEY_SHIFT, true)
 	Input.flush_buffered_events()
 	await tick(80)
 	var power_speed := boat.velocity.length()
-	check(power_speed >= regular_speed * 1.42 and boat.rowing_pose().power > 0.90,
-		"Shift makes the real boat and rowing pose work harder")
+	check(absf(power_speed - regular_speed * 1.5) < 0.05 and boat.rowing_pose().power > 0.90,
+		"Shift retains exactly the 50% speed bonus and the stronger rowing pose")
 	await shot("02-power-stroke")
 	key(KEY_SHIFT, false)
 	Input.flush_buffered_events()

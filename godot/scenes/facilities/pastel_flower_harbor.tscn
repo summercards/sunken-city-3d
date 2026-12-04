@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/world/sea_structure.gd" id="structure"]
+[ext_resource type="Script" path="res://src/world/blocker_set.gd" id="blocker"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/pastel_flower_harbor/pastel_flower_harbor.glb" id="visual"]
+[ext_resource type="Material" path="res://assets/materials/pastel_flower_harbor/matte.tres" id="m_matte"]
+[ext_resource type="Material" path="res://assets/materials/pastel_flower_harbor/gloss.tres" id="m_gloss"]
+[ext_resource type="Material" path="res://assets/materials/pastel_flower_harbor/metal.tres" id="m_metal"]
+[ext_resource type="Material" path="res://assets/materials/pastel_flower_harbor/emission.tres" id="m_emission"]
+
+[sub_resource type="BoxShape3D" id="hull_box"]
+size = Vector3(8.797, 2.0, 10.954)
+
+[node name="PastelFlowerHarbor" type="Node3D"]
+script = ExtResource("structure")
+asset_id = "SEA-SCENE-PFH-ASSEMBLY"
+role = "ordinary_building"
+metadata/asset_id = "SEA-SCENE-PFH-ASSEMBLY"
+metadata/label = "清新错层花屋码头"
+metadata/asset_version = "v001"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "entity"
+metadata/classification = "building/floating_flower_cabin"
+metadata/role = "visual_and_water_blocker_only"
+metadata/activity_role = "navigation_only"
+metadata/description = "L 形错层奶油花屋加高花架与太阳能前廊"
+metadata/triangles = 274840
+metadata/instances = 143
+metadata/interface_z_m = 0.0
+metadata/palette = "res://assets/textures/shared/sea_cozy_8x8_512.png"
+metadata/license = "pending_user_reference_rights_review"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="pastel_flower_harbor" parent="Visual" instance=ExtResource("visual")]
+
+[node name="body" parent="Visual/pastel_flower_harbor" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+surface_material_override/2 = ExtResource("m_metal")
+surface_material_override/3 = ExtResource("m_emission")
+
+[node name="Blockers" type="Node3D" parent="."]
+script = ExtResource("blocker")
+mode = "auto"
+target_path = NodePath("../Visual")
+blocks_water = true
+cell = 0.4
+
+[node name="Hull" type="StaticBody3D" parent="."]
+collision_layer = 4096
+collision_mask = 0
+
+[node name="Platform" type="CollisionShape3D" parent="Hull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0, 2.405)
+shape = SubResource("hull_box")

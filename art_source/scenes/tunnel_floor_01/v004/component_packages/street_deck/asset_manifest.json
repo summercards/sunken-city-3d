@@ -1,0 +1,40 @@
+{
+  "key": "street_deck",
+  "name": "二楼石板步道",
+  "asset_id": "SEA-SCENE-TFL1-STREET-DECK",
+  "family": "flooded_street",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 3000,
+  "collection": "母版 | street_deck | 二楼水线 v004",
+  "bounds_m": [
+    6.0,
+    6.0,
+    0.20000000298023224
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_version": "v004",
+  "source": "art_source/scenes/tunnel_floor_01/v004/component_packages/street_deck/street_deck.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v004/component_packages/street_deck/asset_manifest.json",
+  "instances": 7,
+  "source_sha256": "58edec5b39ab61ad5af1659edc47b24a443b1e7e1682411afa7e625acf90a347",
+  "source_faces": 18,
+  "collision_mesh_candidates": [
+    "street_deck.walking_slab"
+  ],
+  "mesh_objects": 3,
+  "triangles": 564,
+  "glb_sha256": "86a5e2b7fdd9b67ee20f956c037d1ad8541a4f025a99811e44d2000dcd83dfbc",
+  "glb_filename": "street_deck.glb",
+  "version": "v004",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-STREET-DECK"
+}

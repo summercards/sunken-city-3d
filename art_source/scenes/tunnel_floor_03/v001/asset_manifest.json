@@ -1,0 +1,81 @@
+{
+  "asset_id": "SEA-SCENE-TFL3-ASSEMBLY",
+  "name": "隧道楼层区03",
+  "key": "assembly",
+  "category": "building_assembly",
+  "version": "v001",
+  "stage": "runtime_integrated_verified",
+  "source": "art_source/scenes/tunnel_floor_03/v001/tunnel_floor_03_v001.blend",
+  "source_sha256": "5d0f6098eb469ddb9d5a6b9ae5a1e6fb6b22f5a4caaa7b93cef493257c35c184",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL3-ASSEMBLY",
+  "building_class": "above_water",
+  "front_axis": "-Y",
+  "origin": "local_waterline_datum",
+  "waterline_z_m": 0,
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "reference_sources": [
+    {
+      "filename": "codex-clipboard-a7cb2afe-06d2-4ca0-999c-548ee615590f.png",
+      "sha256": "ed51520c35a6b5a5b0af3014558072c8590e082318c3ad5bc418287b0fb6e512",
+      "purpose": "用户提供的建筑外观、四立面、楼层平面和房间剖视设计稿"
+    }
+  ],
+  "reference_license": "user reference; commercial clearance pending",
+  "component_count": 43,
+  "instance_count": 496,
+  "evaluated_triangles_at_completion": 893180,
+  "component_plan": "component_plan.json",
+  "component_instances": "component_instances.json",
+  "construction_animation": {
+    "clip": "construction",
+    "frames": [
+      1,
+      217
+    ],
+    "fps": 24,
+    "duration_seconds": 9.0,
+    "trigger": "Blender timeline",
+    "default_frame": 217
+  },
+  "runtime_status": "runtime_integrated_verified",
+  "verification": "docs/development/2026-11-27_tunnel_floor_03_runtime.md",
+  "berth": {
+    "owner": "320 | 独立木码头与护舷",
+    "landing_deck_z_m": 0.3,
+    "local_markers": {
+      "Dock/BoatPark": [
+        0.0,
+        -3.314499855041504,
+        0.019999995827674866
+      ],
+      "Dock/DockingArea": [
+        0.0,
+        -2.7144994735717773,
+        0.019999995827674866
+      ],
+      "Dock/LandingPoint": [
+        0.0,
+        0.4955005645751953,
+        0.3199999928474426
+      ]
+    },
+    "docking_area_candidate_size_m": [
+      4.0,
+      3.2,
+      1.2
+    ]
+  },
+  "domain": "scenes",
+  "category_label": "建筑总成",
+  "asset_key": "assembly",
+  "manifest": "art_source/scenes/tunnel_floor_03/v001/asset_manifest.json",
+  "water_layer": "amphibious",
+  "water_layer_role": "entity",
+  "license": "project-authored geometry; commercial reference clearance pending",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-WORLD"
+  ],
+  "prefab": "godot/scenes/facilities/tunnel_floor_03.tscn",
+  "scene_binding": "World/SeaStructures/tunnel_floor_03"
+}

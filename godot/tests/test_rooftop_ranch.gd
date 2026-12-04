@@ -112,7 +112,7 @@ func _run() -> void:
 	var west: Node3D = pieces["Paving 04.02"]
 	var west_floor := west.get_node("Solid") as StaticBody3D
 	var west_final := ranch.to_global(Vector3(-9.675, 62.60 - drop, 3.435))
-	var walk: Node3D = berth.get_parent()
+	var walk: Node3D = berth.ground()
 	for key: StringName in REPAIRS:
 		var target: Vector3 = ranch.get_node("RepairPrompts/" + key).global_position
 		_check(not ranch.ground_space.native_route(stand, target).is_empty(), str(key) + " connects to dock navigation before repair")

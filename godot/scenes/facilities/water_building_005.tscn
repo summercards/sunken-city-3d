@@ -1,0 +1,670 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://src/facilities/water_building_005_zone.gd" id="zone005"]
+[ext_resource type="Script" path="res://src/world/sea_structure.gd" id="structure"]
+[ext_resource type="Script" path="res://src/world/blocker_set.gd" id="blocker"]
+[ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk005"]
+[ext_resource type="Script" path="res://src/navigation/landing_point.gd" id="landing005"]
+[ext_resource type="PackedScene" path="res://scenes/components/docking_area.tscn" id="dock_area005"]
+[ext_resource type="Script" path="res://src/world/occlusion_reveal.gd" id="occlusion"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/water_building_005/water_building_005_above_water.glb" id="above"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/water_building_005/water_building_005_underwater.glb" id="under"]
+[ext_resource type="Material" path="res://assets/materials/water_building_005/matte.tres" id="m_matte"]
+[ext_resource type="Material" path="res://assets/materials/water_building_005/gloss.tres" id="m_gloss"]
+[ext_resource type="Material" path="res://assets/materials/water_building_005/metal.tres" id="m_metal"]
+[ext_resource type="Material" path="res://assets/materials/water_building_005/emission.tres" id="m_emission"]
+
+[sub_resource type="BoxShape3D" id="hull_box"]
+size = Vector3(18.416, 2.0, 12.946)
+
+[sub_resource type="BoxShape3D" id="walk_floor"]
+size = Vector3(17.2, 0.22, 3.45)
+
+[sub_resource type="BoxShape3D" id="interior_floor"]
+size = Vector3(9.15, 0.22, 5.70)
+
+[sub_resource type="BoxShape3D" id="wall_long"]
+size = Vector3(0.24, 4.5, 5.8)
+
+[sub_resource type="BoxShape3D" id="wall_back"]
+size = Vector3(9.6, 4.5, 0.24)
+
+[sub_resource type="BoxShape3D" id="front_wall_left"]
+size = Vector3(3.70, 4.5, 0.24)
+
+[sub_resource type="BoxShape3D" id="front_wall_right"]
+size = Vector3(3.70, 4.5, 0.24)
+
+[sub_resource type="BoxShape3D" id="dock_floor"]
+size = Vector3(17.2, 0.22, 4.0)
+
+; 外梯沿两侧梯梁的全长平滑踏步，末点接转台上表面。
+[sub_resource type="ConvexPolygonShape3D" id="stair_ramp"]
+points = PackedVector3Array(-6.98, 2, 4.37, -5.48, 2, 4.37, -6.98, 7.137, -0.8755, -5.48, 7.137, -0.8755, -6.98, 1.78, 4.37, -5.48, 1.78, 4.37, -6.98, 6.917, -0.8755, -5.48, 6.917, -0.8755)
+
+[sub_resource type="BoxShape3D" id="stair_landing"]
+size = Vector3(1.57, 0.22, 1.5745)
+
+; 把 2.9 cm 的转台与木地板高差摊在门槛内，避免胶囊顶住直坎。
+[sub_resource type="ConvexPolygonShape3D" id="residence_threshold"]
+points = PackedVector3Array(-5.415, 7.137, -2.055, -5.415, 7.137, -0.685, -4.935, 7.108, -2.055, -4.935, 7.108, -0.685, -5.415, 6.917, -2.055, -5.415, 6.917, -0.685, -4.935, 6.888, -2.055, -4.935, 6.888, -0.685)
+
+[sub_resource type="BoxShape3D" id="residence_floor"]
+size = Vector3(9.955, 0.22, 5.7)
+
+[sub_resource type="BoxShape3D" id="residence_jamb_north"]
+size = Vector3(0.452, 4, 0.995)
+
+[sub_resource type="BoxShape3D" id="residence_jamb_south"]
+size = Vector3(0.452, 4, 3.735)
+
+[sub_resource type="BoxShape3D" id="residence_cross_wall"]
+size = Vector3(10.48, 4, 0.24)
+
+[sub_resource type="ConvexPolygonShape3D" id="stair_rail"]
+points = PackedVector3Array(-0.065, 1.95, 4.37, 0.065, 1.95, 4.37, -0.065, 2.9, 4.37, 0.065, 2.9, 4.37, -0.065, 7.087, -0.8755, 0.065, 7.087, -0.8755, -0.065, 8.037, -0.8755, 0.065, 8.037, -0.8755)
+
+[sub_resource type="BoxShape3D" id="landing_rail_west"]
+size = Vector3(0.13, 0.95, 1.65)
+
+[sub_resource type="BoxShape3D" id="landing_rail_north"]
+size = Vector3(1.92, 0.95, 0.13)
+
+[node name="WaterBuilding005" type="Node3D"]
+script = ExtResource("zone005")
+zone_id = "water_building_005"
+zone_label = "水上建筑005"
+water_layer = "amphibious"
+asset_id = "SEA-SCENE-WATER-BUILDING-005"
+role = "ordinary_building"
+metadata/asset_id = "SEA-SCENE-WATER-BUILDING-005"
+metadata/display_number = "005"
+metadata/label = "小镇建筑05"
+metadata/asset_version = "v002"
+metadata/building_class = "above_water"
+metadata/water_layer = "amphibious"
+metadata/water_layer_role = "entity"
+metadata/classification = "building/coastal_town_building"
+metadata/role = "visual_and_water_blocker_only"
+metadata/activity_role = "navigation_only"
+metadata/triangles = 199498
+metadata/instances = 84
+metadata/interface_z_m = 0.0
+metadata/storey_pitch_above_m = 5.1
+metadata/storey_heights_below_m = "[9.3, 9.3, 9.3, 9.3, 9.3]"
+metadata/palette = "res://assets/textures/shared/sea_town_waterbuilding_8x8_512.png"
+metadata/license = "pending_user_reference_rights_review"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Above" parent="Visual" instance=ExtResource("above")]
+metadata/asset_id = "SEA-SCENE-WATER-BUILDING-005-ABOVE"
+
+[node name="二层 · 住宅拼木地面及过梁" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="二层 · 六扇外挑廊窗与红瓦短檐" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="二层 · 双人床、矮床柜、书柜和储衣柜" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="二层 · 后壁和东墙内侧" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="二层 · 暖灰边梁和承重楼板" parent="Visual/Above" index="0"]
+metadata/sightline_floor = true
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="二层 · 木厨房、洗涤槽与小茶桌" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="二层 · 正面大墙、左墙和错缝薄砖" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="二层 · 绿色百叶窗和入户框" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="二层 · 绿色百叶窗和入户框 · 灯芯" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_emission")
+cast_shadow = 1
+
+[node name="二层 · 编织地毯、挂灯与织物" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="二层 · 编织地毯、挂灯与织物 · 内壁发光体" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_emission")
+cast_shadow = 1
+
+[node name="住宅 · 靠墙木梯与屋顶逃口" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="外墙 · 雨水管、铁卡箍与双拼空调" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_metal")
+cast_shadow = 1
+
+[node name="外楼梯 · 双侧方柱栏杆与入户雨篷" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="外楼梯 · 青绿开口踏步与入户转台" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="屋顶 · 弧面布篷、系结与方木柱" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="屋顶 · 晾衣绳、三幅织物与木夹" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="屋顶 · 梯间砖墙、舷窗与瓦板" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="屋顶 · 水平露台、空口楼板与方砖" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="屋顶 · 砖砌矮墙、木格栏板与护栏" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="屋顶 · 茶桌、三把椅子和木储箱" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="木制陈列柜" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="木制陈列柜 2" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="木制陈列柜 2_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+cast_shadow = 1
+
+[node name="木制陈列柜 2_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="木制陈列柜_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+cast_shadow = 1
+
+[node name="木制陈列柜_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="木制陈列柜_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="木床与软装" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 2" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 2_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 2_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 2_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 3" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 3_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 3_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 3_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 4" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 5" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 6" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳 7" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="木椅或凳_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="桌子" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="桌子 2" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="桌子_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="桌子_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="桌子_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="桌子_004" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="水上 · 加宽不规则大砖铺面" parent="Visual/Above" index="0"]
+metadata/sightline_exclude = true
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="水上 · 水线接口与整圈临水承台" parent="Visual/Above" index="0"]
+metadata/sightline_exclude = true
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="水上 · 泊位系缆桩与护木" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="水塔 · 回水弯管、栓阀和金属梯" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_metal")
+cast_shadow = 1
+
+[node name="水塔 · 方木四柱、交叉撑与检修台" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="水塔 · 银灰锥身、环箍与圆顶" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_metal")
+cast_shadow = 1
+
+[node name="浴厕隔间" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="码头 · 圆形遮阳伞、露天茶座与木箱" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="装货木箱" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 2" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 2_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 2_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 2_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 3" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 3_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱 4" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱_001" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱_002" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="装货木箱_003" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="首层 · 临街暖石灰墙与局部砖层" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="首层 · 厚楼板与浅色拼木" parent="Visual/Above" index="0"]
+metadata/sightline_exclude = true
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="首层 · 吊灯发光体" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_emission")
+cast_shadow = 1
+
+[node name="首层 · 后墙靠柜、厨房搁架和木箱" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="首层 · 后壁与东壁、方柱和窗" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="首层 · 壁灯、工作灯与吊灯" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+cast_shadow = 1
+
+[node name="首层 · 壁灯、工作灯与吊灯 · 内壁发光体" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_emission")
+cast_shadow = 1
+
+[node name="首层 · 方桌圆桌、椅凳和小宗杂货" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="首层 · 木门、橱窗与外摆货柜" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_metal")
+surface_material_override/2 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="首层 · 珊瑚奶油条纹篷" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 1
+
+[node name="首层 · 珊瑚奶油条纹篷 · 灯芯" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_emission")
+cast_shadow = 1
+
+[node name="首层 · 青色岛台、木服务柜和台面物件" parent="Visual/Above" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+cast_shadow = 1
+
+[node name="Underwater" parent="Visual" instance=ExtResource("under")]
+metadata/asset_id = "SEA-SCENE-WATER-BUILDING-005-UNDERWATER"
+metadata/visual_only = true
+
+[node name="水下旧楼 · 连续现浇混凝土结构" parent="Visual/Underwater" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+cast_shadow = 0
+
+[node name="部分保留的嵌入式窗框" parent="Visual/Underwater" index="0"]
+surface_material_override/0 = ExtResource("m_metal")
+cast_shadow = 0
+
+[node name="WalkAreas" type="Node3D" parent="."]
+
+[node name="Walk_005_Dock" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk005")
+area_id = "water_building_005_dock"
+zone_id = "water_building_005"
+surface_y = 2.0
+local_surface_height = true
+span_min = 1.80
+span_max = 2.20
+scene_collision = true
+rects = [Rect2(-8.6, 2.7, 17.2, 3.85)]
+
+[node name="Walk_005_Interior" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk005")
+area_id = "water_building_005_interior"
+zone_id = "water_building_005"
+surface_y = 2.008
+local_surface_height = true
+span_min = 1.80
+span_max = 2.20
+scene_collision = true
+rects = [Rect2(-4.7, -2.7, 9.4, 5.55)]
+
+; 外梯沿 -Z 上升，转台对正 Z=-1.37 后沿 +X 穿过住宅门洞。
+[node name="Walk_005_ExteriorStair" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk005")
+area_id = "water_building_005_exterior_stair"
+zone_id = "water_building_005"
+local_surface_height = true
+span_min = 1.80
+span_max = 7.30
+scene_collision = true
+surface_triangles = PackedVector3Array(-6.895, 2, 4.37, -5.565, 2, 4.37, -5.565, 7.137, -0.8755, -6.895, 2, 4.37, -5.565, 7.137, -0.8755, -6.895, 7.137, -0.8755)
+
+[node name="Walk_005_UpperLanding" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk005")
+area_id = "water_building_005_upper_landing"
+zone_id = "water_building_005"
+surface_y = 7.137
+local_surface_height = true
+span_min = 7.0
+span_max = 7.30
+scene_collision = true
+rects = [Rect2(-6.935, -2.405, 1.52, 1.5295)]
+
+[node name="Walk_005_ResidenceThreshold" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk005")
+area_id = "water_building_005_residence_threshold"
+zone_id = "water_building_005"
+local_surface_height = true
+span_min = 7.0
+span_max = 7.30
+scene_collision = true
+surface_triangles = PackedVector3Array(-5.415, 7.137, -2.055, -5.415, 7.137, -0.685, -4.935, 7.108, -0.685, -5.415, 7.137, -2.055, -4.935, 7.108, -0.685, -4.935, 7.108, -2.055)
+
+[node name="Walk_005_Residence" type="Node3D" parent="WalkAreas"]
+script = ExtResource("walk005")
+area_id = "water_building_005_residence"
+zone_id = "water_building_005"
+surface_y = 7.108
+local_surface_height = true
+span_min = 7.0
+span_max = 7.30
+scene_collision = true
+rects = [Rect2(-4.935, -2.81, 9.955, 5.62)]
+
+[node name="Landing_main" type="Marker3D" parent="WalkAreas/Walk_005_Dock"]
+position = Vector3(-0.17, 2.0, 6.0)
+script = ExtResource("landing005")
+landing_label = "小镇建筑005泊位"
+walk_area_path = NodePath("..")
+metadata/check_park_clearance = true
+
+[node name="BoatPark" type="Marker3D" parent="WalkAreas/Walk_005_Dock/Landing_main"]
+position = Vector3(0, -0.155, 1.9)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="DockEdge" type="Marker3D" parent="WalkAreas/Walk_005_Dock/Landing_main"]
+position = Vector3(0, 0, 0.55)
+
+[node name="DockingArea" parent="WalkAreas/Walk_005_Dock/Landing_main/DockEdge" instance=ExtResource("dock_area005")]
+position = Vector3(0, -0.155, 0.85)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="GroundCollision" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 512
+
+[node name="DockFloor" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(0, 1.89, 4.775)
+shape = SubResource("dock_floor")
+
+[node name="InteriorFloor" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(0, 1.898, 0.075)
+shape = SubResource("interior_floor")
+
+[node name="LeftWall" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-4.9, 4.15, 0.0)
+shape = SubResource("wall_long")
+
+[node name="RightWall" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(4.9, 4.15, 0.0)
+shape = SubResource("wall_long")
+
+[node name="BackWall" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(0, 4.15, -2.9)
+shape = SubResource("wall_back")
+
+[node name="FrontWallLeft" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-3.05, 4.15, 3.02)
+shape = SubResource("front_wall_left")
+
+[node name="FrontWallRight" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(2.875, 4.15, 3.02)
+shape = SubResource("front_wall_right")
+
+[node name="ExteriorStairRamp" type="CollisionShape3D" parent="GroundCollision"]
+shape = SubResource("stair_ramp")
+
+[node name="ExteriorStairWestRail" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-6.95, 0, 0)
+shape = SubResource("stair_rail")
+
+[node name="ExteriorStairEastRail" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-5.51, 0, 0)
+shape = SubResource("stair_rail")
+
+[node name="UpperLandingFloor" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-6.20, 7.027, -1.66275)
+shape = SubResource("stair_landing")
+
+[node name="UpperLandingWestRail" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-7.0, 7.612, -1.66275)
+shape = SubResource("landing_rail_west")
+
+[node name="UpperLandingNorthRail" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-6.105, 7.612, -2.47)
+shape = SubResource("landing_rail_north")
+
+[node name="ResidenceThreshold" type="CollisionShape3D" parent="GroundCollision"]
+shape = SubResource("residence_threshold")
+
+[node name="ResidenceFloor" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(0.0425, 6.998, 0)
+shape = SubResource("residence_floor")
+
+[node name="ResidenceJambNorth" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-5.184, 9.10, -2.5525)
+shape = SubResource("residence_jamb_north")
+
+[node name="ResidenceJambSouth" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-5.184, 9.10, 1.1825)
+shape = SubResource("residence_jamb_south")
+
+[node name="ResidenceEastWall" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(5.14, 9.10, 0)
+shape = SubResource("wall_long")
+
+[node name="ResidenceBackWall" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-0.13, 9.10, -2.97)
+shape = SubResource("residence_cross_wall")
+
+[node name="ResidenceFrontWall" type="CollisionShape3D" parent="GroundCollision"]
+position = Vector3(-0.13, 9.10, 2.97)
+shape = SubResource("residence_cross_wall")
+
+[node name="OcclusionReveal" type="Node3D" parent="."]
+script = ExtResource("occlusion")
+visual_path = NodePath("../Visual/Above")
+palette_shell = true
+story_levels = PackedFloat32Array(2.008, 7.108, 11.315)
+story_rooms = [AABB(-4.82, 1.87, -2.85, 9.69, 0.65, 5.92), AABB(-6.92, 7.0, -2.85, 11.93, 0.74, 5.66)]
+story_stairs = [AABB(-7.02, 1.94, -0.90, 1.54, 5.33, 5.28)]
+story_slab_depth = 0.39
+boat_occluder_root_path = NodePath("../GroundCollision")
+boat_occluder_mesh_paths = [NodePath("../Visual/Above/屋顶 · 水平露台、空口楼板与方砖"), NodePath("../Visual/Above/屋顶 · 梯间砖墙、舷窗与瓦板")]
+
+[node name="Blockers" type="Node3D" parent="."]
+script = ExtResource("blocker")
+mode = "auto"
+target_path = NodePath("../Visual/Above")
+blocks_water = true
+cell = 0.4
+
+[node name="Hull" type="StaticBody3D" parent="."]
+collision_layer = 4096
+collision_mask = 0
+
+[node name="Platform" type="CollisionShape3D" parent="Hull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.0, 0.255)
+shape = SubResource("hull_box")

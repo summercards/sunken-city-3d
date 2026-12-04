@@ -1,0 +1,869 @@
+{
+	"batch_comparisons": [],
+	"benchmark": {
+		"comparisons": [],
+		"geometry_64": "未测：geometry默认逐实例资源较重；按约定只测1/16棵，不外推64棵",
+		"runs": [],
+		"summary": []
+	},
+	"budget": {
+		"scope": "三树种volumes默认12外叶/cards及volumes_pure完整树，保留默认苔藓、藤蔓和草",
+		"surfaces": 8,
+		"triangles": 12000
+	},
+	"capture_policy": "force_draw截图；无Store、无性能采样，不代表完整专项通过",
+	"checks": 259,
+	"device": "Apple M6 (Apple9)",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": 0,
+	"failures_detail": [],
+	"fps_measured": false,
+	"full_suite_passed": false,
+	"models": [
+		{
+			"cpu_array_payload_bytes": 1187424,
+			"foliage_mode": "volumes",
+			"leaf_count": 608,
+			"mesh_nodes": 7,
+			"mode": "volumes",
+			"nodes": 33,
+			"species": "camphor",
+			"surface_card_count": 600,
+			"surfaces": 7,
+			"triangles": 7128,
+			"vertices": 15304,
+			"volume_leaf_cards": 12
+		},
+		{
+			"cpu_array_payload_bytes": 1061088,
+			"foliage_mode": "cards",
+			"leaf_count": 608,
+			"mesh_nodes": 6,
+			"mode": "cards",
+			"nodes": 32,
+			"species": "camphor",
+			"surface_card_count": 0,
+			"surfaces": 6,
+			"triangles": 6968,
+			"vertices": 13576,
+			"volume_leaf_cards": 12
+		},
+		{
+			"cpu_array_payload_bytes": 899424,
+			"foliage_mode": "volumes",
+			"leaf_count": 608,
+			"mesh_nodes": 6,
+			"mode": "volumes_pure",
+			"nodes": 32,
+			"species": "camphor",
+			"surface_card_count": 0,
+			"surfaces": 6,
+			"triangles": 4728,
+			"vertices": 11704,
+			"volume_leaf_cards": 0
+		},
+		{
+			"cpu_array_payload_bytes": 926232,
+			"foliage_mode": "volumes",
+			"leaf_count": 368,
+			"mesh_nodes": 7,
+			"mode": "volumes",
+			"nodes": 31,
+			"species": "maple",
+			"surface_card_count": 432,
+			"surfaces": 7,
+			"triangles": 5510,
+			"vertices": 11946,
+			"volume_leaf_cards": 12
+		},
+		{
+			"cpu_array_payload_bytes": 767064,
+			"foliage_mode": "cards",
+			"leaf_count": 368,
+			"mesh_nodes": 6,
+			"mode": "cards",
+			"nodes": 30,
+			"species": "maple",
+			"surface_card_count": 0,
+			"surfaces": 6,
+			"triangles": 4918,
+			"vertices": 9834,
+			"volume_leaf_cards": 12
+		},
+		{
+			"cpu_array_payload_bytes": 718872,
+			"foliage_mode": "volumes",
+			"leaf_count": 368,
+			"mesh_nodes": 6,
+			"mode": "volumes_pure",
+			"nodes": 30,
+			"species": "maple",
+			"surface_card_count": 0,
+			"surfaces": 6,
+			"triangles": 3782,
+			"vertices": 9354,
+			"volume_leaf_cards": 0
+		},
+		{
+			"cpu_array_payload_bytes": 1600608,
+			"foliage_mode": "volumes",
+			"leaf_count": 728,
+			"mesh_nodes": 7,
+			"mode": "volumes",
+			"nodes": 37,
+			"species": "birch",
+			"surface_card_count": 864,
+			"surfaces": 7,
+			"triangles": 9688,
+			"vertices": 20616,
+			"volume_leaf_cards": 12
+		},
+		{
+			"cpu_array_payload_bytes": 1322208,
+			"foliage_mode": "cards",
+			"leaf_count": 728,
+			"mesh_nodes": 6,
+			"mode": "cards",
+			"nodes": 36,
+			"species": "birch",
+			"surface_card_count": 0,
+			"surfaces": 6,
+			"triangles": 8664,
+			"vertices": 16920,
+			"volume_leaf_cards": 12
+		},
+		{
+			"cpu_array_payload_bytes": 1185888,
+			"foliage_mode": "volumes",
+			"leaf_count": 728,
+			"mesh_nodes": 6,
+			"mode": "volumes_pure",
+			"nodes": 36,
+			"species": "birch",
+			"surface_card_count": 0,
+			"surfaces": 6,
+			"triangles": 6232,
+			"vertices": 15432,
+			"volume_leaf_cards": 0
+		}
+	],
+	"not_executed": "仅外观计数与截图；未执行配方/几何专项、Store往返、风固定验收或性能基准",
+	"preview_only": true,
+	"renderer": "forward_plus",
+	"roundtrips": [],
+	"schema_version": 1,
+	"scope": "visual_only",
+	"source_hashes": {
+		"res://assets/textures/vegetation/workshop_leaf_atlas_512.png": "9c00769e2198bfee97e710198079d88792f8f9c7a38e451528107037336ac135",
+		"res://assets/textures/vegetation/workshop_leaf_atlas_512.png.import": "d429ffea8eefcd9ca9d71359841657cfde45ed1da172c74b0a13634a966b5e1d",
+		"res://assets/textures/vegetation/workshop_leaf_clusters_512.png": "e99a5efed856b6a258e00dbb4967bff752094c9dbc9ded14ba677239aa8ee970",
+		"res://assets/textures/vegetation/workshop_leaf_clusters_512.png.import": "f93c016b18f992ed508bb85a6f6b5ed39af9546e8433249a3f244cadf2dddd67",
+		"res://outputs/plant_canopy_sources/clusters_preparation.json": "6fbca61d7496e3942925d727e6b7a283316b1da592509ce6e09eb84571d11922",
+		"res://outputs/plant_canopy_sources/preparation.json": "db646297ba8ff9275180b256ffeab241de394bbfd4ffd2d5974de2b54869128f",
+		"res://src/plant_authoring/foliage_batch.gd": "2537a77f72059bee4cd4d4c61b3bcc9ef0d9efc9e4b769d0d0282899d57b36d9",
+		"res://src/plant_authoring/game_wind.gdshaderinc": "cc27a706f87808834019750ff8dfca2efeafe4c131a1d1b5f79f75cf67c2a23a",
+		"res://src/plant_authoring/generator.gd": "626c6e59a23ddccca7be80698b642f1a5c16bc9a07723290dda9480ee84bcdfa",
+		"res://src/plant_authoring/geometry.gd": "495049e98f19efe70c4215a544123d7483ea992c5a8cd3c8bf7d243eb192e784",
+		"res://src/plant_authoring/leaf.gdshader": "a4bb848b18d816c5b42676235ed0e520a366be96450a4d5afc9ef8e9ee06280b",
+		"res://src/plant_authoring/leaf_card.gdshader": "c13dd4b5de09e1621d29215e4bca3e7dc4224c6705c38d0d7616ff31ad149bf9",
+		"res://src/plant_authoring/leaf_volume.gdshader": "0a7b6eddb3a2e86c5bdbe25b095c4e0e7f21dd2736d680a68d56231f0566f966",
+		"res://src/plant_authoring/lightweight_foliage.gd": "2e979f7ffd7cee988b2a0179b094a96ff907acf212be4715986db0db38853774",
+		"res://src/plant_authoring/recipe.gd": "83a66907fb2a11440128f9dd75ef09bc638c140039d682756af9b2f402bda960",
+		"res://src/plant_authoring/species.gd": "f6c7cfaa9ee6ef8dfe4461227611ba63a6ae41d10c85f59e2763a4a696dac298",
+		"res://src/plant_authoring/store.gd": "b73ca5ec0e57d6b02f8dac0b2db4fbb9022f51d199aa332a73368b816ad35fb5",
+		"res://src/plant_authoring/trunk_path.gd": "ca875f26cb8b4752c8777678db7a1c5e196bbbbcf8aea2fe5af308adcf051e87",
+		"res://src/plant_authoring/wind_runtime.gd": "9224ace3ad918cbc8bf2297377953dc4e56edcdf97657ffe8e784b9b3eccdfa9",
+		"res://tests/test_plant_canopy.gd": "a3a9fd8cdeb0fb1666dee7d6da294e9feae8715168f19a364ad64c9558739974"
+	},
+	"stage_timings": [],
+	"texture_decodes": [],
+	"textures": [
+		{
+			"height": 512,
+			"mipmaps": true,
+			"path": "res://assets/textures/vegetation/workshop_leaf_atlas_512.png",
+			"sha256": "9c00769e2198bfee97e710198079d88792f8f9c7a38e451528107037336ac135",
+			"source_format": 5,
+			"tiles": [
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 36144,
+					"tile": 0,
+					"transparent_pixels": 28653
+				},
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 25259,
+					"tile": 1,
+					"transparent_pixels": 39066
+				},
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 28816,
+					"tile": 2,
+					"transparent_pixels": 35730
+				},
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 35524,
+					"tile": 3,
+					"transparent_pixels": 29299
+				}
+			],
+			"width": 512
+		},
+		{
+			"height": 512,
+			"mipmaps": true,
+			"path": "res://assets/textures/vegetation/workshop_leaf_clusters_512.png",
+			"sha256": "e99a5efed856b6a258e00dbb4967bff752094c9dbc9ded14ba677239aa8ee970",
+			"source_format": 5,
+			"tiles": [
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 39529,
+					"tile": 0,
+					"transparent_pixels": 25052
+				},
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 33862,
+					"tile": 1,
+					"transparent_pixels": 30044
+				},
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 35848,
+					"tile": 2,
+					"transparent_pixels": 28446
+				},
+				{
+					"alpha_cutoff": 0.42,
+					"envelope_max": [
+						247,
+						247
+					],
+					"envelope_min": [
+						8,
+						8
+					],
+					"opaque_pixels": 45402,
+					"tile": 3,
+					"transparent_pixels": 19118
+				}
+			],
+			"width": 512
+		}
+	],
+	"visual": [
+		{
+			"camera_size": 10.7101173400879,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (10.86595, 10.6552, 15.56895)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_whole_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 10.7101173400879,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (10.86595, 10.6552, 15.56895)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_whole_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.57907, 11.16309, 17.58687)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_close_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.57907, 11.16309, 17.58687)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_close_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.21693, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.78236, 6.644976, 6.561864)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_edge_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.21693, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.78236, 6.644976, 6.561864)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_edge_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 10.7101173400879,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (10.86595, 10.6552, 15.56895)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_cards_whole_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 10.7101173400879,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (10.86595, 10.6552, 15.56895)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_cards_whole_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.57907, 11.16309, 17.58687)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_cards_close_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.57907, 11.16309, 17.58687)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_cards_close_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.21693, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.78236, 6.644976, 6.561864)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_cards_edge_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.21693, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.78236, 6.644976, 6.561864)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_cards_edge_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 10.7101173400879,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (10.86595, 10.6552, 15.56895)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_pure_whole_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 10.7101173400879,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (10.86595, 10.6552, 15.56895)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_pure_whole_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.57907, 11.16309, 17.58687)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_pure_close_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.57907, 11.16309, 17.58687)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_pure_close_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.21693, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.78236, 6.644976, 6.561864)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_pure_edge_t0.0.png",
+			"species": "camphor",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.21693, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.78236, 6.644976, 6.561864)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_camphor_volumes_pure_edge_t1.75.png",
+			"species": "camphor",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 9.62150955200195,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.19523, 8.595537, 15.85316)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_whole_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 9.62150955200195,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.19523, 8.595537, 15.85316)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_whole_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.38867, 8.880962, 17.93954)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_close_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.38867, 8.880962, 17.93954)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_close_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.59195, 4.362849, 6.914529)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_edge_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.59195, 4.362849, 6.914529)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_edge_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 9.62150955200195,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.19523, 8.595537, 15.85316)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_cards_whole_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 9.62150955200195,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.19523, 8.595537, 15.85316)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_cards_whole_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.38867, 8.880962, 17.93954)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_cards_close_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.38867, 8.880962, 17.93954)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_cards_close_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.59195, 4.362849, 6.914529)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_cards_edge_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.59195, 4.362849, 6.914529)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_cards_edge_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 9.62150955200195,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.19523, 8.595537, 15.85316)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_pure_whole_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 9.62150955200195,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.19523, 8.595537, 15.85316)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_pure_whole_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.38867, 8.880962, 17.93954)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_pure_close_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (13.38867, 8.880962, 17.93954)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_pure_close_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.59195, 4.362849, 6.914529)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_pure_edge_t0.0.png",
+			"species": "maple",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (21.59195, 4.362849, 6.914529)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_maple_volumes_pure_edge_t1.75.png",
+			"species": "maple",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 11.517617225647,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.3447, 11.01897, 15.48718)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_whole_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 11.517617225647,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.3447, 11.01897, 15.48718)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_whole_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (12.64724, 13.64713, 16.21575)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_close_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (12.64724, 13.64713, 16.21575)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_close_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (20.85052, 9.129016, 5.190742)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_edge_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (20.85052, 9.129016, 5.190742)]",
+			"forced_draw": true,
+			"mode": "volumes",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_edge_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 11.517617225647,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.3447, 11.01897, 15.48718)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_cards_whole_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 11.517617225647,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.3447, 11.01897, 15.48718)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_cards_whole_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (12.64724, 13.64713, 16.21575)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_cards_close_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (12.64724, 13.64713, 16.21575)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_cards_close_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (20.85052, 9.129016, 5.190742)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_cards_edge_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (20.85052, 9.129016, 5.190742)]",
+			"forced_draw": true,
+			"mode": "cards",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_cards_edge_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "edge"
+		},
+		{
+			"camera_size": 11.517617225647,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.3447, 11.01897, 15.48718)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_pure_whole_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "whole"
+		},
+		{
+			"camera_size": 11.517617225647,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (11.3447, 11.01897, 15.48718)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_pure_whole_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "whole"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (12.64724, 13.64713, 16.21575)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_pure_close_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.806405, 0.0, -0.591364), Y: (-0.181541, 0.951714, -0.247556), Z: (0.562809, 0.306987, 0.767467), O: (12.64724, 13.64713, 16.21575)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_pure_close_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "close"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (20.85052, 9.129016, 5.190742)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_pure_edge_t0.0.png",
+			"species": "birch",
+			"time": 0.0,
+			"view": "edge"
+		},
+		{
+			"camera_size": 1.60000002384186,
+			"camera_transform": "[X: (0.216931, 0.0, -0.976187), Y: (-0.07915, 0.996707, -0.017589), Z: (0.972973, 0.081081, 0.216216), O: (20.85052, 9.129016, 5.190742)]",
+			"forced_draw": true,
+			"mode": "volumes_pure",
+			"path": "/Users/zyq/work/sea-work/verification/20261115-111037-canopy-cluster-visual-r4-1d4a87/project/outputs/plant_canopy/preview_birch_volumes_pure_edge_t1.75.png",
+			"species": "birch",
+			"time": 1.75,
+			"view": "edge"
+		}
+	],
+	"visual_review": "待人工检查三树种整树及单叶可辨近景；像素变化与截图存在不等于外观通过",
+	"volume_cards": [],
+	"wind": []
+}

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://broushxet0rao" path="res://scenes/underwater/sunroom_region/sunken_city_layout.tscn" id="city_layout"]
 [ext_resource type="Script" uid="uid://dwcg3ftw4kv3m" path="res://src/diving/sunroom_diver_visual.gd" id="diver_visual"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/ecology.tscn" id="ecology"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/keepsake_layout.tscn" id="keepsake_layout"]
 [ext_resource type="PackedScene" path="res://scenes/decorations/animals/fish_school.tscn" id="fish"]
 [ext_resource type="Script" uid="uid://ctrgq6wp1ooml" path="res://src/diving/sunroom_region.gd" id="region"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/sunken_seabed_layout.tscn" id="seabed_layout"]
@@ -118,6 +119,8 @@ metadata/role = "same_water_level_local_underwater_view_surface"
 [node name="Ecology" parent="." unique_id=1590693995 instance=ExtResource("ecology")]
 
 [node name="Atmosphere" parent="." unique_id=2066796425 instance=ExtResource("atmosphere")]
+
+[node name="KeepsakeLayout" parent="." instance=ExtResource("keepsake_layout")]
 
 [node name="FishSchools" type="Node3D" parent="." unique_id=791962318]
 

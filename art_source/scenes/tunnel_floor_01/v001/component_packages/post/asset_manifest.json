@@ -1,0 +1,39 @@
+{
+  "key": "post",
+  "name": "方截面承重柱",
+  "asset_id": "SEA-SCENE-TFL1-POST",
+  "family": "post",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 1500,
+  "collection": "母版 | post | 方截面承重柱",
+  "bounds_m": [
+    0.5,
+    0.5,
+    4.889999866485596
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 44,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/post/post.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/post/asset_manifest.json",
+  "source_sha256": "71e494711977ed12ad02b284a087f1877b5c43999abf6c5bdbeb94ad6674ef87",
+  "source_faces": 6,
+  "collision_mesh_candidates": [
+    "post.column"
+  ],
+  "mesh_objects": 1,
+  "triangles": 188,
+  "glb_sha256": "1658adbc8b9105c4e27925a950e38b0d91913a0e2d852482578f970d0d2d6e84",
+  "glb_filename": "post.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-POST"
+}

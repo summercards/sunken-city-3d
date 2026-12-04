@@ -1,0 +1,46 @@
+{
+  "key": "west_terrace",
+  "name": "左前翼楼临街露台",
+  "asset_id": "SEA-SCENE-TFL1-WEST-TERRACE",
+  "family": "west_wing",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 14000,
+  "collection": "母版 | west_terrace | 左前翼楼临街露台 v002",
+  "bounds_m": [
+    6.022000312805176,
+    4.451999664306641,
+    0.531000018119812
+  ],
+  "datum_to_pivot": [
+    -14.529001235961914,
+    -7.013999938964844,
+    -0.2800000011920929
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v002/component_packages/west_terrace/west_terrace.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v002/component_packages/west_terrace/asset_manifest.json",
+  "source_version": "v002",
+  "instances": 1,
+  "source_sha256": "0db527f90fc5f92bad81f10e94d88ed95d40d7029c8d9230d90c31ef51261462",
+  "source_faces": 54,
+  "collision_mesh_candidates": [
+    "west_terrace.concrete_terrace",
+    "west_terrace.deck_strip_0",
+    "west_terrace.deck_strip_1",
+    "west_terrace.deck_strip_2",
+    "west_terrace.deck_strip_3",
+    "west_terrace.deck_strip_4",
+    "west_terrace.deck_strip_5"
+  ],
+  "mesh_objects": 9,
+  "triangles": 1692,
+  "glb_sha256": "7be2a1c8253af8a31a1095cf71b0e9be4fd005afd7c371db0eee6fb79a702b48",
+  "glb_filename": "west_terrace.glb",
+  "version": "v002",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-WEST-TERRACE"
+}

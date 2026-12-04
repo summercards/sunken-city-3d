@@ -1,0 +1,62 @@
+{
+  "reference": "user_attachment_1",
+  "measurements": {
+    "width_m": 18.0,
+    "depth_m": 22.0,
+    "height_m": 24.0,
+    "floors_visible": 5,
+    "door_outer_h_m": 3.1,
+    "door_outer_w_m": 1.8,
+    "floor_to_floor_m": 5.1
+  },
+  "form_style": "SF-B",
+  "building_class": "above_water",
+  "components": [
+    {
+      "id": "RFB-STRUCT-001",
+      "name": "foundation",
+      "kind": "base",
+      "rho": 0.018,
+      "collection": "01_建筑结构"
+    },
+    {
+      "id": "RFB-STRUCT-002",
+      "name": "floor_masses",
+      "kind": "wall_shell",
+      "rho": 0.018,
+      "collection": "01_建筑结构"
+    },
+    {
+      "id": "RFB-STRUCT-003",
+      "name": "roof_block",
+      "kind": "roof_mass",
+      "rho": 0.022,
+      "collection": "01_建筑结构"
+    },
+    {
+      "id": "RFB-FAC-001",
+      "name": "door_and_steps",
+      "kind": "entry",
+      "rho": 0.02,
+      "collection": "02_固定设施"
+    },
+    {
+      "id": "RFB-FAC-002",
+      "name": "windows_hvac_tank",
+      "kind": "fixtures",
+      "rho": -0.08,
+      "collection": "02_固定设施"
+    },
+    {
+      "id": "RFB-PLANT-001",
+      "name": "vines_leaf_clusters",
+      "kind": "plants",
+      "collection": "03_植物"
+    }
+  ],
+  "notes": [
+    "Reference dimensions measured from annotated image; depth inferred from footprint annotation.",
+    "Visual source only; collision and gameplay pending.",
+    "All volume components tapered or bevelled; plants separate."
+  ]
+}

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_01/v005/stair_core.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(3.23, 0.1999998, 0.6956001)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(1.45, 0.14, 4.0010776)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(1.45, 0.14, 4.0010776)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL1-STAIR-CORE"
+metadata/building_class = "above_water"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+scale = Vector3(1, 1, 0.94)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Piece0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 2.6900001, -1.575675)
+shape = SubResource("Shape0")
+
+[node name="Piece1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.82, 1.38, 0.30456)
+shape = SubResource("Shape1")
+rotation = Vector3(0.6910262, 0, 0)
+
+[node name="Piece2" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0.82, 3.93, 0.30456)
+shape = SubResource("Shape2")
+rotation = Vector3(-0.6910262, 0, 0)

@@ -1,0 +1,37 @@
+{
+  "key": "living",
+  "name": "起居沙发茶几与书柜",
+  "asset_id": "SEA-SCENE-TFL1-LIVING",
+  "family": "living",
+  "role": "object",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 17000,
+  "collection": "母版 | living | 起居沙发茶几与书柜",
+  "bounds_m": [
+    3.8072500228881836,
+    2.6700000762939453,
+    2.25
+  ],
+  "datum_to_pivot": [
+    0.028625011444091797,
+    -0.17500001192092896,
+    0.0
+  ],
+  "instances": 2,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/living/living.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/living/asset_manifest.json",
+  "source_sha256": "bfe51120eba8801ecdbee6f797b27457e005e0f0058227034f9217dfca1f0742",
+  "source_faces": 240,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 40,
+  "triangles": 7520,
+  "glb_sha256": "54218acd5d71b6e2d7dfd1b1751624429a4b644d6dd1871c51a9a3e458e2ae5f",
+  "glb_filename": "living.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-LIVING"
+}

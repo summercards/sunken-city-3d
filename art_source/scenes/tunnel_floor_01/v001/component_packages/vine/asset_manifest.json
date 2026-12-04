@@ -1,0 +1,37 @@
+{
+  "key": "vine",
+  "name": "沿檐攀藤装饰",
+  "asset_id": "SEA-SCENE-TFL1-VINE",
+  "family": "vegetation",
+  "role": "visual",
+  "building_class": null,
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 11000,
+  "collection": "母版 | vine | 沿檐攀藤装饰",
+  "bounds_m": [
+    1.4779459238052368,
+    0.7972177267074585,
+    1.8641421794891357
+  ],
+  "datum_to_pivot": [
+    -0.03222876787185669,
+    -0.04139505326747894,
+    0.15646526217460632
+  ],
+  "instances": 27,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/vine/vine.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/vine/asset_manifest.json",
+  "source_sha256": "f992a9bc69c712530c5b329a20ccedf322e3236b811af0fd61adac6751a8b12d",
+  "source_faces": 360,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 45,
+  "triangles": 360,
+  "glb_sha256": "1444a34f33f9f827e786ed622a0683f2d38844694a4d112dac7e173bec47859a",
+  "glb_filename": "vine.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-VINE"
+}

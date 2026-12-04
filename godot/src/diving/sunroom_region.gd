@@ -92,6 +92,7 @@ var _lamp: SpotLight3D
 ## 入水点是否已在物理提交后复核过净空；Terrain3D 碰撞是延后提交的。
 var entry_verified := false
 var _surface_entry := Vector3.ZERO
+var _entry_cell := Rect2()
 var _entry_face := Vector3.ZERO
 
 func _ready() -> void:
@@ -154,6 +155,9 @@ func _verify_depth_contract() -> void:
 ## 日光注入：direction 是指向太阳的世界方向；缺省键恢复白天配置。
 func underwater_surface_debug_materials() -> Array:
 	return [_surface_material] if is_instance_valid(_surface_material) else []
+
+func underwater_far_fog_materials() -> Array[ShaderMaterial]:
+	return [_fog_material, _sky_material]
 
 func underwater_surface_debug_runtime() -> Dictionary:
 	var viewer_y: float = dive_position().y if _diving else $Camera.global_position.y
@@ -369,8 +373,9 @@ func _process(delta: float) -> void:
 ## 世界对齐入水：海面 XZ 原样保留，只在水面下方找一处真实净空。
 ## 刚进树时物理空间还没有这座旧城的碰撞体，此刻选点等于闭眼——先占住水面点，
 ## 等碰撞提交后再真正定位，然后再开放游动与耗氧。
-func begin_dive(surface_point: Vector3) -> bool:
+func begin_dive(surface_point: Vector3, entry_cell := Rect2()) -> bool:
 	if _diving or dive_controller == null: return false
+	_entry_cell = entry_cell
 	_surface_entry = surface_point
 	_diver_reset_for_entry(surface_point)
 	if not dive_controller.begin({"surface_point": surface_point}):
@@ -585,6 +590,9 @@ func _resolve_entry() -> void:
 
 ## 水面下 4.8 米的稳定点。除终点净空外，还要求从水下 1.6 米至终点的
 ## 完整胶囊扫掠无阻挡；不能只检查终点就穿过楼顶/横梁。
+func _entry_column_allowed(column: Vector2) -> bool:
+	return city_bounds.has_point(column) and (not _entry_cell.has_area() or _entry_cell.has_point(column))
+
 func _entry_spot_below_surface(surface_point: Vector3) -> Vector3:
 	var entry_y: float = water_level - float(entry_depth_below_surface)
 	var space := get_world_3d().direct_space_state
@@ -594,7 +602,7 @@ func _entry_spot_below_surface(surface_point: Vector3) -> Vector3:
 		for step in steps:
 			var angle := TAU * float(step) / 12.0
 			var column := Vector2(surface_point.x, surface_point.z) + Vector2(cos(angle), sin(angle)) * float(radius)
-			if not city_bounds.has_point(column): continue
+			if not _entry_column_allowed(column): continue
 			var candidate := Vector3(column.x, entry_y, column.y)
 			if _ray_distance(space, candidate, Vector3.UP, 3.0) < 2.0: continue
 			if not collision_runtime.try_set_viewer_position(candidate): continue
@@ -623,7 +631,7 @@ func _entry_spot(surface_point: Vector3) -> Vector3:
 		for step in 12:
 			var angle := TAU*float(step)/12.0
 			var column := Vector2(surface_point.x,surface_point.z)+Vector2(cos(angle),sin(angle))*float(radius)
-			if not city_bounds.has_point(column): continue
+			if not _entry_column_allowed(column): continue
 			var road := surface_height(column.x,column.y,entry_street_y,9.0,9.0)
 			if not is_finite(road) or road > -8.0: continue
 			# 楼层之间：比路面高 6~12 米，低于屋顶，视线正好平着看街道两侧。
@@ -665,7 +673,7 @@ func _entry_spot(surface_point: Vector3) -> Vector3:
 		for step in 12:
 			var angle := TAU*float(step)/12.0
 			var column := Vector2(surface_point.x,surface_point.z)+Vector2(cos(angle),sin(angle))*float(radius)
-			if not city_bounds.has_point(column): continue
+			if not _entry_column_allowed(column): continue
 			var road := surface_height(column.x,column.y,entry_street_y,9.0,9.0)
 			var fallback_y := road + entry_rise if is_finite(road) else entry_street_y + entry_rise
 			var candidate := Vector3(column.x,fallback_y,column.y)
@@ -684,7 +692,7 @@ func _entry_spot(surface_point: Vector3) -> Vector3:
 		for step in 12:
 			var angle := TAU * float(step) / 12.0
 			var column := Vector2(surface_point.x, surface_point.z) + Vector2(cos(angle), sin(angle)) * float(radius)
-			if not city_bounds.has_point(column): continue
+			if not _entry_column_allowed(column): continue
 			var road := surface_height(column.x, column.y, entry_street_y, 80.0, 80.0)
 			var candidate := Vector3(column.x, road + entry_rise if is_finite(road) else entry_street_y + entry_rise, column.y)
 			if candidate.y > water_level - float(entry_drop): continue

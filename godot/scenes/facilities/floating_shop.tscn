@@ -63,9 +63,8 @@
 [ext_resource type="PackedScene" path="res://scenes/components/surface_collision/shop_deck_collision.scn" id="shop_deck_collision"]
 [ext_resource type="PackedScene" path="res://scenes/components/surface_collision/shop_walls_collision.scn" id="shop_walls_collision"]
 [ext_resource type="PackedScene" path="res://scenes/components/docking_area.tscn" id="dock_area"]
-
-[sub_resource type="BoxShape3D" id="HullContact"]
-size = Vector3(17.75, 1.18, 17.75)
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/shop_fender_collision.scn" id="fender_collision"]
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/shop_waterline_collision.scn" id="waterline_collision"]
 
 [node name="FloatingGiftKiosk" type="Node3D"]
 script = ExtResource("structure")
@@ -101,6 +100,27 @@ metadata/water_layer_role = "part"
 
 [node name="deck_001" parent="Visual/Structure" instance=ExtResource("deck")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000001, -0)
+
+[node name="DeckCollision" parent="Visual/Structure/deck_001" instance=ExtResource("shop_deck_collision")]
+position = Vector3(0, -0.1, 0)
+collision_layer = 12288
+
+[node name="Landing_main" type="Marker3D" parent="Visual/Structure/deck_001"]
+position = Vector3(0, 0.2, 7.9)
+script = ExtResource("landing")
+landing_label = "海上补给站"
+walk_area_path = NodePath("../../../../WalkAreas/Walk_sea_supply_deck")
+
+[node name="BoatPark" type="Marker3D" parent="Visual/Structure/deck_001/Landing_main"]
+position = Vector3(0, -0.3, 3)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="DockEdge" type="Marker3D" parent="Visual/Structure/deck_001/Landing_main"]
+position = Vector3(0, 0, 1.1)
+
+[node name="DockingArea" parent="Visual/Structure/deck_001/Landing_main/DockEdge" instance=ExtResource("dock_area")]
+position = Vector3(0, -0.3, 1.2)
+rotation = Vector3(0, 1.570796, 0)
 
 [node name="hull_001" parent="Visual/UnderwaterVisual" instance=ExtResource("hull")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01999998, -0)
@@ -1332,18 +1352,6 @@ span_min = 1.07
 span_max = 1.77
 rects = [Rect2(-7.62, -8.26, 15.24, 0.36), Rect2(-7.9, -7.9, 15.8, 0.28), Rect2(-8.26, -7.62, 0.64, 1.24), Rect2(-6.38, -7.62, 12.76, 1.24), Rect2(7.62, -7.62, 0.64, 1.24), Rect2(-8.26, -6.38, 16.52, 0.7), Rect2(-8.26, -5.68, 2.58, 4.07), Rect2(5.68, -5.68, 2.58, 2.77), Rect2(-4, -4, 8, 0.13275001), Rect2(-4, -3.86724999, 6.98274991, 0.58224999), Rect2(3.71724989, -3.86724999, 0.282750105, 0.58224999), Rect2(-4, -0.670000038, 8, 1.33000009), Rect2(-4, -1.4, 6.16999992, 0.729999962), Rect2(3.02999989, -1.4, 0.97000011, 0.729999962), Rect2(-4, 0.660000048, 0.934999952, 0.249999952), Rect2(-0.834999952, 0.660000048, 4.83499995, 0.249999952), Rect2(-4, -1.535, 0.6, 0.135), Rect2(-2.18, -1.535, 6.18, 0.00499999046), Rect2(-2.18, -1.53000001, 4.34999992, 0.13000001), Rect2(3.02999989, -1.53000001, 0.97000011, 0.13000001), Rect2(-4, -3.285, 0.48, 1.75), Rect2(0.42, -3.13275001, 3.58, 0.352749911), Rect2(0.42, -3.285, 2.56274991, 0.15224999), Rect2(3.71724989, -3.285, 0.282750105, 0.15224999), Rect2(0.42, -2.02000009, 3.58, 0.485000092), Rect2(0.42, -2.7800001, 1.24999998, 0.760000007), Rect2(3.33000002, -2.7800001, 0.669999979, 0.760000007), Rect2(5.68, -2.91, 0.8, 3.22), Rect2(7.62, -2.91, 0.64, 3.22), Rect2(-8.26, -1.61, 0.64, 3.22), Rect2(-6.48, -1.61, 0.8, 3.22), Rect2(5.68, 0.31, 2.58, 1.59), Rect2(-4, 0.91, 0.934999952, 1), Rect2(-0.834999952, 0.91, 1.67499995, 1), Rect2(3.78, 0.91, 0.22, 1), Rect2(-8.26, 1.61, 2.58, 4.07), Rect2(6.54, 1.9, 1.72, 2.27), Rect2(-4, 2.24000005, 8, 0.742749867), Rect2(-4, 3.71724989, 8, 0.282750105), Rect2(-4, 2.98274991, 0.532750105, 0.73449998), Rect2(-2.73274991, 2.98274991, 6.73274991, 0.73449998), Rect2(-4, 1.91, 0.934999952, 0.330000048), Rect2(-0.834999952, 1.91, 4.83499995, 0.330000048), Rect2(-1.13, 4, 2.26, 1.59), Rect2(5.68, 4.17, 2.58, 1.51), Rect2(-0.77, 5.59, 1.9, 0.09), Rect2(-8.26, 5.68, 3.5, 0.7), Rect2(-3.91, 5.68, 1.96, 0.1), Rect2(-0.77, 5.68, 1.93, 0.69), Rect2(1.85, 5.68, 6.41, 0.69), Rect2(-3.91, 5.78, 0.49, 0.63), Rect2(-2.18, 5.78, 0.23, 0.74), Rect2(-0.77, 6.37, 9.03, 0.01), Rect2(-8.26, 6.38, 0.64, 1.24), Rect2(-6.38, 6.38, 1.62, 0.03), Rect2(-0.77, 6.38, 7.15, 0.14), Rect2(7.62, 6.38, 0.64, 1.24), Rect2(-6.38, 6.41, 2.96, 0.47), Rect2(-2.18, 6.52, 8.56, 0.36), Rect2(-6.38, 6.88, 12.76, 0.74), Rect2(-7.9, 7.62, 15.8, 0.2), Rect2(-7.9, 7.82, 4.7, 0.08), Rect2(-2.4, 7.82, 4.8, 0.44), Rect2(3.2, 7.82, 4.7, 0.08), Rect2(-7.62, 7.9, 4.42, 0.36), Rect2(3.2, 7.9, 4.42, 0.36)]
 
-[node name="Landing_main" type="Marker3D" parent="WalkAreas/Walk_sea_supply_deck"]
-position = Vector3(0, 0.3, 7.9)
-script = ExtResource("landing")
-landing_label = "海上补给站"
-
-[node name="BoatPark" type="Marker3D" parent="WalkAreas/Walk_sea_supply_deck/Landing_main"]
-position = Vector3(0, -0.3, 3)
-rotation = Vector3(0, 1.570796, 0)
-
-[node name="DockEdge" type="Marker3D" parent="WalkAreas/Walk_sea_supply_deck/Landing_main"]
-position = Vector3(0, 0, 1.1)
-
 [node name="Objects" type="Node3D" parent="."]
 
 [node name="NpcStations" parent="Objects" instance=ExtResource("npc_stations")]
@@ -1395,18 +1403,28 @@ script = ExtResource("roof_reveal")
 [node name="SightlineReveal" type="Node3D" parent="."]
 script = ExtResource("sightline")
 
-[node name="DeckCollision" parent="Visual" instance=ExtResource("shop_deck_collision")]
-
 [node name="WallCollision" parent="Visual" instance=ExtResource("shop_walls_collision")]
 
-[node name="DockingArea" parent="WalkAreas/Walk_sea_supply_deck/Landing_main/DockEdge" instance=ExtResource("dock_area")]
-position = Vector3(0, -0.3, 1.2)
-rotation = Vector3(0, 1.570796, 0)
+[node name="WaterlineCollision" parent="Visual" instance=ExtResource("waterline_collision")]
 
-[node name="HullContact" type="StaticBody3D" parent="Visual"]
-position = Vector3(0, -0.44, 0)
-collision_layer = 4096
-collision_mask = 0
+[node name="HullContact" parent="Visual/Furnishings/fender_001" instance=ExtResource("fender_collision")]
 
-[node name="Shape" type="CollisionShape3D" parent="Visual/HullContact"]
-shape = SubResource("HullContact")
+[node name="HullContact" parent="Visual/Furnishings/fender_002" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_003" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_004" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_005" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_006" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_007" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_008" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_009" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_010" instance=ExtResource("fender_collision")]
+
+[node name="HullContact" parent="Visual/Furnishings/fender_011" instance=ExtResource("fender_collision")]

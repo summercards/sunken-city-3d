@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/keepsakes/v001/watering_can.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_item"]
+size = Vector3(0.221782, 0.189839, 0.192158)
+
+[node name="ItemRoot" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="HoldAnchor" type="Marker3D" parent="."]
+position = Vector3(-0.229000, 0.144000, 0.000000)
+
+[node name="PhysicsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.059000, 0.094920, 0.000000)
+shape = SubResource("Shape_item")

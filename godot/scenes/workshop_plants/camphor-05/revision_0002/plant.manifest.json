@@ -1,0 +1,453 @@
+{
+	"animated_geometry": {
+		"bounds_position": [
+			-5.897355079650879,
+			-0.016224922612309456,
+			-5.687155246734619
+		],
+		"bounds_size": [
+			11.623291015625,
+			12.52620792388916,
+			12.505504608154297
+		],
+		"cameras": 0,
+		"collisions": 0,
+		"geometry_fingerprint": "680b487c9d0c96013da67db23425d8208ffcfcced244592bb08dd545b21db75d",
+		"has_bounds": true,
+		"lights": 0,
+		"material_fingerprint": "1158e501cc7b7f59a86a676bc888995834e134dfa1dbf3da7e852124f95ae270",
+		"materials": {
+			"Leaves/Batch_00/overlay": {},
+			"Leaves/Batch_00/surface_0": {
+				"class": "ShaderMaterial",
+				"external": {
+					"class": "ShaderMaterial",
+					"path": "",
+					"sha256": ""
+				},
+				"local": true,
+				"name": "Plant_leaf",
+				"properties": {
+					"local_time": 0.0,
+					"palette_color": "(0.3882, 0.6, 0.1961, 1.0)",
+					"palette_saturation": 0.7,
+					"palette_value": 0.88,
+					"preview_wind": true,
+					"surface_roughness": 0.86,
+					"wind_speed": 1.0,
+					"wind_strength": 0.35,
+					"wind_vertex_weights": true,
+					"wind_weight": 1.0,
+					"world_wind_direction": "(0.864507, 0.50262)",
+					"world_wind_strength": 1.1
+				},
+				"shader": {
+					"class": "Shader",
+					"path": "res://src/plant_authoring/leaf_volume.gdshader",
+					"sha256": "0a7b6eddb3a2e86c5bdbe25b095c4e0e7f21dd2736d680a68d56231f0566f966"
+				},
+				"shader_code_hash": "0a7b6eddb3a2e86c5bdbe25b095c4e0e7f21dd2736d680a68d56231f0566f966"
+			},
+			"Leaves/Batch_01/overlay": {},
+			"Leaves/Batch_01/surface_0": {
+				"class": "ShaderMaterial",
+				"external": {
+					"class": "ShaderMaterial",
+					"path": "",
+					"sha256": ""
+				},
+				"local": true,
+				"name": "Plant_leaf",
+				"properties": {
+					"detail_range": "(0.7, 1.08)",
+					"detail_scale": 1.15,
+					"leaf_atlas": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/vegetation/workshop_leaf_clusters_512.png",
+						"sha256": "e99a5efed856b6a258e00dbb4967bff752094c9dbc9ded14ba677239aa8ee970"
+					},
+					"local_time": 0.0,
+					"palette_saturation": 0.7,
+					"palette_texture": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/shared/sea_cabin_timber_8x8_512.png",
+						"sha256": "f4b1f52544e9e785b2ef7ae5eabbe378a551f1c48b5ef0f79905f2a9f8f15d09"
+					},
+					"palette_value": 0.88,
+					"preview_wind": true,
+					"surface_roughness": 0.86,
+					"wind_speed": 1.0,
+					"wind_strength": 0.35,
+					"wind_vertex_weights": true,
+					"wind_weight": 1.0,
+					"world_wind_direction": "(0.864507, 0.50262)",
+					"world_wind_strength": 1.1
+				},
+				"shader": {
+					"class": "Shader",
+					"path": "res://src/plant_authoring/leaf_card.gdshader",
+					"sha256": "c13dd4b5de09e1621d29215e4bca3e7dc4224c6705c38d0d7616ff31ad149bf9"
+				},
+				"shader_code_hash": "c13dd4b5de09e1621d29215e4bca3e7dc4224c6705c38d0d7616ff31ad149bf9"
+			},
+			"Trunk/Batch_00/overlay": {},
+			"Trunk/Batch_00/surface_0": {
+				"class": "ShaderMaterial",
+				"external": {
+					"class": "ShaderMaterial",
+					"path": "",
+					"sha256": ""
+				},
+				"local": true,
+				"name": "Plant_trunk",
+				"properties": {
+					"grass_mask": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/vegetation/meadow_atlas.png",
+						"sha256": "c4f6e6fc6f51551bb105b9a052b9d61c73b29a106f786152a22ae1be61b63d48"
+					},
+					"local_time": 0.0,
+					"palette_texture": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/shared/sea_cabin_timber_8x8_512.png",
+						"sha256": "f4b1f52544e9e785b2ef7ae5eabbe378a551f1c48b5ef0f79905f2a9f8f15d09"
+					},
+					"preview_wind": true,
+					"surface_roughness": 0.94,
+					"wind_speed": 1.0,
+					"wind_strength": 0.35,
+					"wind_vertex_weights": true,
+					"wind_weight": 0.0,
+					"world_wind_direction": "(0.864507, 0.50262)",
+					"world_wind_strength": 1.1
+				},
+				"shader": {
+					"class": "Shader",
+					"path": "res://src/plant_authoring/leaf.gdshader",
+					"sha256": "a4bb848b18d816c5b42676235ed0e520a366be96450a4d5afc9ef8e9ee06280b"
+				},
+				"shader_code_hash": "a4bb848b18d816c5b42676235ed0e520a366be96450a4d5afc9ef8e9ee06280b"
+			}
+		},
+		"node_fingerprints": {
+			".": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Grass": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Leaves": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Leaves/Batch_00": "f59be66c0fac8933dd9f79c2cfecd7a93917fce960299da8ff46711515b24dbe",
+			"Leaves/Batch_01": "d5bd4ad727ba63b06007944132001d6b5fd0e4081587178b72d2ea3fb5d0764f",
+			"Leaves/branch_00": "9a8462dd93031293699d9fb73004de768fa869f674000b89cde57c9811b8db1a",
+			"Leaves/branch_01": "9325ea94b931aa027d671968d88722e30a6c22f1a5ceb65311f40f0794d9286f",
+			"Leaves/branch_02": "c8bc80004faa041f0f8f4c36b2dfd792145be2d24bfaac63414eb8f5570168aa",
+			"Leaves/branch_03": "c6a3eefcc0de62d86ea965964b23281ddf4f08d239904778ef7d9f49a05209ad",
+			"Leaves/branch_04": "2c2cfc16cf1c5c84aed7425988ecc899051a39e00432bbf578981147636d9882",
+			"Leaves/branch_05": "2a174cdedc4b3e0fbfc93d8577b56b2b013a4fb4f4c8c3aa60d5ba89dac94e25",
+			"Leaves/branch_06": "56a2505df60f5445647e0df498a9c422488c36e383dbbdbe41ff053bb589424e",
+			"Leaves/branch_07": "e90e86628a9f54fc8c4756af08e16256a98af28a392c92240b4a1466bd0c1ee1",
+			"Leaves/branch_08": "e6a91e50e869da7559b93749b92aa0cbaec38a4a7526f966919a6fbde24ed474",
+			"Leaves/branch_09": "645929d7109e402f9b203550050c88506940289e3bcaf5b425110bca7acf78b0",
+			"Leaves/branch_10": "4890a681b666439676f55610325fd435c650c3830d7216706ed7b121bdb8fb55",
+			"Leaves/branch_11": "aec215783433735edca43ba1a93179ffd1d617bae9e7a10936fb34ac3553d459",
+			"Leaves/branch_12": "5901fbd92a309bd783dd40429f2fcff059e8cfa6bf099a9e31281779fc25fce2",
+			"Leaves/branch_13": "1eb25f4463b47c392c3a79e36485b98e9a6b07883a46f4d1aa53b06c23da3513",
+			"Leaves/branch_14": "49df0d2ab280f19c90dcc2d961cd817a4efab84aa24c3f86ccf164501c0814a6",
+			"Moss": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Trunk": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Trunk/Batch_00": "2d44203c3b72b9cf6fe5ef8a11799363df2dbeaa41799c2c45ac03f1445c37b3",
+			"Trunk/branch_00": "9a8462dd93031293699d9fb73004de768fa869f674000b89cde57c9811b8db1a",
+			"Trunk/branch_01": "9325ea94b931aa027d671968d88722e30a6c22f1a5ceb65311f40f0794d9286f",
+			"Trunk/branch_02": "c8bc80004faa041f0f8f4c36b2dfd792145be2d24bfaac63414eb8f5570168aa",
+			"Trunk/branch_03": "c6a3eefcc0de62d86ea965964b23281ddf4f08d239904778ef7d9f49a05209ad",
+			"Trunk/branch_04": "2c2cfc16cf1c5c84aed7425988ecc899051a39e00432bbf578981147636d9882",
+			"Trunk/branch_05": "2a174cdedc4b3e0fbfc93d8577b56b2b013a4fb4f4c8c3aa60d5ba89dac94e25",
+			"Trunk/branch_06": "56a2505df60f5445647e0df498a9c422488c36e383dbbdbe41ff053bb589424e",
+			"Trunk/branch_07": "e90e86628a9f54fc8c4756af08e16256a98af28a392c92240b4a1466bd0c1ee1",
+			"Trunk/branch_08": "e6a91e50e869da7559b93749b92aa0cbaec38a4a7526f966919a6fbde24ed474",
+			"Trunk/branch_09": "645929d7109e402f9b203550050c88506940289e3bcaf5b425110bca7acf78b0",
+			"Trunk/branch_10": "4890a681b666439676f55610325fd435c650c3830d7216706ed7b121bdb8fb55",
+			"Trunk/branch_11": "aec215783433735edca43ba1a93179ffd1d617bae9e7a10936fb34ac3553d459",
+			"Trunk/branch_12": "5901fbd92a309bd783dd40429f2fcff059e8cfa6bf099a9e31281779fc25fce2",
+			"Trunk/branch_13": "1eb25f4463b47c392c3a79e36485b98e9a6b07883a46f4d1aa53b06c23da3513",
+			"Trunk/branch_14": "49df0d2ab280f19c90dcc2d961cd817a4efab84aa24c3f86ccf164501c0814a6",
+			"Vines": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180"
+		},
+		"scripts": 0,
+		"triangles": 11174,
+		"unreadable_multimeshes": 0,
+		"uv_fingerprint": "461d9469455006b7ee353c9fa28f1d22f8f8c0feae7adbd1c2d013cd2958080a",
+		"visual_meshes": 3
+	},
+	"animated_scene_path": "plant_wind.tscn",
+	"animated_scene_sha256": "084edce123ee4ea1f040103039427df335f4bec4d41b9c4664216df49f9a6798",
+	"animated_script_whitelist": [
+		"res://src/plant_authoring/wind_runtime.gd"
+	],
+	"candidate_id": "camphor-05/revision_0002",
+	"candidate_only": true,
+	"dynamic_scene": true,
+	"file_list": [
+		"plant.recipe.json",
+		"plant.tscn",
+		"plant.manifest.json",
+		"plant_wind.tscn"
+	],
+	"foliage_mode": "volumes",
+	"formal_registry_written": false,
+	"generator": "res://src/plant_authoring/generator.gd",
+	"geometry": {
+		"bounds_position": [
+			-5.897355079650879,
+			-0.016224922612309456,
+			-5.687155246734619
+		],
+		"bounds_size": [
+			11.623291015625,
+			12.52620792388916,
+			12.505504608154297
+		],
+		"cameras": 0,
+		"collisions": 0,
+		"geometry_fingerprint": "d137c37502d9128791cb118e4c7474b3b98f921c45ea59250e7c88751ef96094",
+		"has_bounds": true,
+		"lights": 0,
+		"material_fingerprint": "f24bfa5873bd7be386397daafc2a4dc6568b7c2d59cf9adc79f7ef3c3e8d2d0d",
+		"materials": {
+			"Leaves/Batch_00/overlay": {},
+			"Leaves/Batch_00/surface_0": {
+				"class": "ShaderMaterial",
+				"external": {
+					"class": "ShaderMaterial",
+					"path": "",
+					"sha256": ""
+				},
+				"local": true,
+				"name": "Plant_leaf",
+				"properties": {
+					"local_time": 0.0,
+					"palette_color": "(0.3882, 0.6, 0.1961, 1.0)",
+					"palette_saturation": 0.7,
+					"palette_value": 0.88,
+					"preview_wind": false,
+					"surface_roughness": 0.86,
+					"wind_speed": 1.0,
+					"wind_strength": 0.35,
+					"wind_vertex_weights": true,
+					"wind_weight": 1.0,
+					"world_wind_direction": "(0.864507, 0.50262)",
+					"world_wind_strength": 1.1
+				},
+				"shader": {
+					"class": "Shader",
+					"path": "res://src/plant_authoring/leaf_volume.gdshader",
+					"sha256": "0a7b6eddb3a2e86c5bdbe25b095c4e0e7f21dd2736d680a68d56231f0566f966"
+				},
+				"shader_code_hash": "0a7b6eddb3a2e86c5bdbe25b095c4e0e7f21dd2736d680a68d56231f0566f966"
+			},
+			"Leaves/Batch_01/overlay": {},
+			"Leaves/Batch_01/surface_0": {
+				"class": "ShaderMaterial",
+				"external": {
+					"class": "ShaderMaterial",
+					"path": "",
+					"sha256": ""
+				},
+				"local": true,
+				"name": "Plant_leaf",
+				"properties": {
+					"detail_range": "(0.7, 1.08)",
+					"detail_scale": 1.15,
+					"leaf_atlas": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/vegetation/workshop_leaf_clusters_512.png",
+						"sha256": "e99a5efed856b6a258e00dbb4967bff752094c9dbc9ded14ba677239aa8ee970"
+					},
+					"local_time": 0.0,
+					"palette_saturation": 0.7,
+					"palette_texture": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/shared/sea_cabin_timber_8x8_512.png",
+						"sha256": "f4b1f52544e9e785b2ef7ae5eabbe378a551f1c48b5ef0f79905f2a9f8f15d09"
+					},
+					"palette_value": 0.88,
+					"preview_wind": false,
+					"surface_roughness": 0.86,
+					"wind_speed": 1.0,
+					"wind_strength": 0.35,
+					"wind_vertex_weights": true,
+					"wind_weight": 1.0,
+					"world_wind_direction": "(0.864507, 0.50262)",
+					"world_wind_strength": 1.1
+				},
+				"shader": {
+					"class": "Shader",
+					"path": "res://src/plant_authoring/leaf_card.gdshader",
+					"sha256": "c13dd4b5de09e1621d29215e4bca3e7dc4224c6705c38d0d7616ff31ad149bf9"
+				},
+				"shader_code_hash": "c13dd4b5de09e1621d29215e4bca3e7dc4224c6705c38d0d7616ff31ad149bf9"
+			},
+			"Trunk/Batch_00/overlay": {},
+			"Trunk/Batch_00/surface_0": {
+				"class": "ShaderMaterial",
+				"external": {
+					"class": "ShaderMaterial",
+					"path": "",
+					"sha256": ""
+				},
+				"local": true,
+				"name": "Plant_trunk",
+				"properties": {
+					"grass_mask": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/vegetation/meadow_atlas.png",
+						"sha256": "c4f6e6fc6f51551bb105b9a052b9d61c73b29a106f786152a22ae1be61b63d48"
+					},
+					"local_time": 0.0,
+					"palette_texture": {
+						"class": "CompressedTexture2D",
+						"path": "res://assets/textures/shared/sea_cabin_timber_8x8_512.png",
+						"sha256": "f4b1f52544e9e785b2ef7ae5eabbe378a551f1c48b5ef0f79905f2a9f8f15d09"
+					},
+					"preview_wind": false,
+					"surface_roughness": 0.94,
+					"wind_speed": 1.0,
+					"wind_strength": 0.35,
+					"wind_vertex_weights": false,
+					"wind_weight": 0.0,
+					"world_wind_direction": "(0.864507, 0.50262)",
+					"world_wind_strength": 1.1
+				},
+				"shader": {
+					"class": "Shader",
+					"path": "res://src/plant_authoring/leaf.gdshader",
+					"sha256": "a4bb848b18d816c5b42676235ed0e520a366be96450a4d5afc9ef8e9ee06280b"
+				},
+				"shader_code_hash": "a4bb848b18d816c5b42676235ed0e520a366be96450a4d5afc9ef8e9ee06280b"
+			}
+		},
+		"node_fingerprints": {
+			".": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Grass": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Leaves": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Leaves/Batch_00": "f59be66c0fac8933dd9f79c2cfecd7a93917fce960299da8ff46711515b24dbe",
+			"Leaves/Batch_01": "2c2f2fd31a769455dce4bc84daf1aacdbd99f6775d40fa8d77b00e62f07f8377",
+			"Leaves/branch_00": "9a8462dd93031293699d9fb73004de768fa869f674000b89cde57c9811b8db1a",
+			"Leaves/branch_01": "9325ea94b931aa027d671968d88722e30a6c22f1a5ceb65311f40f0794d9286f",
+			"Leaves/branch_02": "c8bc80004faa041f0f8f4c36b2dfd792145be2d24bfaac63414eb8f5570168aa",
+			"Leaves/branch_03": "c6a3eefcc0de62d86ea965964b23281ddf4f08d239904778ef7d9f49a05209ad",
+			"Leaves/branch_04": "2c2cfc16cf1c5c84aed7425988ecc899051a39e00432bbf578981147636d9882",
+			"Leaves/branch_05": "2a174cdedc4b3e0fbfc93d8577b56b2b013a4fb4f4c8c3aa60d5ba89dac94e25",
+			"Leaves/branch_06": "56a2505df60f5445647e0df498a9c422488c36e383dbbdbe41ff053bb589424e",
+			"Leaves/branch_07": "e90e86628a9f54fc8c4756af08e16256a98af28a392c92240b4a1466bd0c1ee1",
+			"Leaves/branch_08": "e6a91e50e869da7559b93749b92aa0cbaec38a4a7526f966919a6fbde24ed474",
+			"Leaves/branch_09": "645929d7109e402f9b203550050c88506940289e3bcaf5b425110bca7acf78b0",
+			"Leaves/branch_10": "4890a681b666439676f55610325fd435c650c3830d7216706ed7b121bdb8fb55",
+			"Leaves/branch_11": "aec215783433735edca43ba1a93179ffd1d617bae9e7a10936fb34ac3553d459",
+			"Leaves/branch_12": "5901fbd92a309bd783dd40429f2fcff059e8cfa6bf099a9e31281779fc25fce2",
+			"Leaves/branch_13": "1eb25f4463b47c392c3a79e36485b98e9a6b07883a46f4d1aa53b06c23da3513",
+			"Leaves/branch_14": "49df0d2ab280f19c90dcc2d961cd817a4efab84aa24c3f86ccf164501c0814a6",
+			"Moss": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Trunk": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180",
+			"Trunk/Batch_00": "1c3d540e25f64668b218a7ad89ebf53f436cb8c672a134620f733473ee38f85e",
+			"Trunk/branch_00": "9a8462dd93031293699d9fb73004de768fa869f674000b89cde57c9811b8db1a",
+			"Trunk/branch_01": "9325ea94b931aa027d671968d88722e30a6c22f1a5ceb65311f40f0794d9286f",
+			"Trunk/branch_02": "c8bc80004faa041f0f8f4c36b2dfd792145be2d24bfaac63414eb8f5570168aa",
+			"Trunk/branch_03": "c6a3eefcc0de62d86ea965964b23281ddf4f08d239904778ef7d9f49a05209ad",
+			"Trunk/branch_04": "2c2cfc16cf1c5c84aed7425988ecc899051a39e00432bbf578981147636d9882",
+			"Trunk/branch_05": "2a174cdedc4b3e0fbfc93d8577b56b2b013a4fb4f4c8c3aa60d5ba89dac94e25",
+			"Trunk/branch_06": "56a2505df60f5445647e0df498a9c422488c36e383dbbdbe41ff053bb589424e",
+			"Trunk/branch_07": "e90e86628a9f54fc8c4756af08e16256a98af28a392c92240b4a1466bd0c1ee1",
+			"Trunk/branch_08": "e6a91e50e869da7559b93749b92aa0cbaec38a4a7526f966919a6fbde24ed474",
+			"Trunk/branch_09": "645929d7109e402f9b203550050c88506940289e3bcaf5b425110bca7acf78b0",
+			"Trunk/branch_10": "4890a681b666439676f55610325fd435c650c3830d7216706ed7b121bdb8fb55",
+			"Trunk/branch_11": "aec215783433735edca43ba1a93179ffd1d617bae9e7a10936fb34ac3553d459",
+			"Trunk/branch_12": "5901fbd92a309bd783dd40429f2fcff059e8cfa6bf099a9e31281779fc25fce2",
+			"Trunk/branch_13": "1eb25f4463b47c392c3a79e36485b98e9a6b07883a46f4d1aa53b06c23da3513",
+			"Trunk/branch_14": "49df0d2ab280f19c90dcc2d961cd817a4efab84aa24c3f86ccf164501c0814a6",
+			"Vines": "2330e6a16f97a5420bbc8695c1ca6727224afbb9ba82e91c61ccbe8644046180"
+		},
+		"scripts": 0,
+		"triangles": 11174,
+		"unreadable_multimeshes": 0,
+		"uv_fingerprint": "461d9469455006b7ee353c9fa28f1d22f8f8c0feae7adbd1c2d013cd2958080a",
+		"visual_meshes": 3
+	},
+	"geometry_fingerprint": "d137c37502d9128791cb118e4c7474b3b98f921c45ea59250e7c88751ef96094",
+	"has_camera": false,
+	"has_collision": false,
+	"has_lights": false,
+	"has_scripts": true,
+	"material_fingerprint": "f24bfa5873bd7be386397daafc2a4dc6568b7c2d59cf9adc79f7ef3c3e8d2d0d",
+	"name": "香樟 · 粗干宽冠 / Camphor 05",
+	"noMain": true,
+	"recipe_fingerprint": "{\"bark_cell\":12,\"bark_detail\":0.11,\"branch_count\":15,\"branch_droop\":0.12,\"branch_overrides\":{\"branch_00\":{\"length_scale\":1.14,\"radius_scale\":1.2},\"branch_03\":{\"length_scale\":1.1},\"branch_06\":{\"length_scale\":1.13},\"branch_09\":{\"length_scale\":1.07},\"branch_12\":{\"length_scale\":0.94},\"branch_14\":{\"length_scale\":0.72}},\"branch_rise\":0.42,\"branch_spread\":1.1,\"branch_start\":3.25,\"cluster_jitter\":0.24,\"cluster_size\":1.19,\"color_mode\":\"manual\",\"color_variation\":0.16,\"crown_radius\":3.35,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":false,\"height\":10.6,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":false,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"香樟 · 粗干宽冠 / Camphor 05\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":98117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[{\"x\":0,\"y\":0,\"z\":0},{\"x\":-0.32,\"y\":2.3,\"z\":0.15},{\"x\":-0.51,\"y\":4.2,\"z\":0.34},{\"x\":0.08,\"y\":6.75,\"z\":0.17},{\"x\":-0.28,\"y\":8.75,\"z\":-0.24},{\"x\":-0.6,\"y\":10.6,\"z\":-0.37}],\"trunk_radius\":0.59,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":false,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}",
+	"recipe_sha256": "036005e5bb704ecf6c17c73254509124374d55e3d585bb643da0a14af6d48510",
+	"reload_tolerance": 0.0002,
+	"revision": 2,
+	"scene_sha256": "9194ab183e72fa2c2a3a50ba7ff80e9978b5ac054181612d62a26f35936fc77d",
+	"schema_version": 2,
+	"slug": "camphor-05",
+	"source_path_hashes": {
+		"res://assets/textures/shared/sea_cabin_timber_8x8_512.png": "f4b1f52544e9e785b2ef7ae5eabbe378a551f1c48b5ef0f79905f2a9f8f15d09",
+		"res://assets/textures/vegetation/workshop_leaf_clusters_512.png": "e99a5efed856b6a258e00dbb4967bff752094c9dbc9ded14ba677239aa8ee970",
+		"res://data/vegetation/catalog.json": "92eaba798376e559c713fce40ecbada7164c537896fdd23e3053ec815fb94205",
+		"res://src/ambient/vegetation/library.gd": "e4a5f42f94b48f6c472d0108afdf58b9e327005862908ce7a9ddca89235c528b",
+		"res://src/plant_authoring/foliage_batch.gd": "2537a77f72059bee4cd4d4c61b3bcc9ef0d9efc9e4b769d0d0282899d57b36d9",
+		"res://src/plant_authoring/game_wind.gdshaderinc": "cc27a706f87808834019750ff8dfca2efeafe4c131a1d1b5f79f75cf67c2a23a",
+		"res://src/plant_authoring/generator.gd": "ac8c1c007a612a23840006aa0be08ac21be35a43652e601c387bc5379ebf3e81",
+		"res://src/plant_authoring/geometry.gd": "495049e98f19efe70c4215a544123d7483ea992c5a8cd3c8bf7d243eb192e784",
+		"res://src/plant_authoring/leaf.gdshader": "a4bb848b18d816c5b42676235ed0e520a366be96450a4d5afc9ef8e9ee06280b",
+		"res://src/plant_authoring/leaf_card.gdshader": "c13dd4b5de09e1621d29215e4bca3e7dc4224c6705c38d0d7616ff31ad149bf9",
+		"res://src/plant_authoring/leaf_volume.gdshader": "0a7b6eddb3a2e86c5bdbe25b095c4e0e7f21dd2736d680a68d56231f0566f966",
+		"res://src/plant_authoring/lightweight_foliage.gd": "2e979f7ffd7cee988b2a0179b094a96ff907acf212be4715986db0db38853774",
+		"res://src/plant_authoring/recipe.gd": "83a66907fb2a11440128f9dd75ef09bc638c140039d682756af9b2f402bda960",
+		"res://src/plant_authoring/species.gd": "f6c7cfaa9ee6ef8dfe4461227611ba63a6ae41d10c85f59e2763a4a696dac298",
+		"res://src/plant_authoring/store.gd": "b73ca5ec0e57d6b02f8dac0b2db4fbb9022f51d199aa332a73368b816ad35fb5",
+		"res://src/plant_authoring/wind_runtime.gd": "9224ace3ad918cbc8bf2297377953dc4e56edcdf97657ffe8e784b9b3eccdfa9"
+	},
+	"species": "camphor",
+	"static_scene": true,
+	"static_scene_path": "plant.tscn",
+	"stats": {
+		"bark_patch_budget": 64,
+		"bark_triangle_budget": 4096,
+		"bark_triangles": 80,
+		"batched": true,
+		"bounds": "[P: (-5.897355, -0.016225, -5.687155), S: (11.62329, 12.52621, 12.5055)]",
+		"branch_count": 15,
+		"branch_slots": 15,
+		"card_count": 900,
+		"cluster_count": 75,
+		"foliage_mode": "volumes",
+		"has_bounds": true,
+		"leaf_budget": 1800,
+		"leaf_count": 900,
+		"mesh_nodes": 3,
+		"moss_patch_budget": 28,
+		"moss_triangle_budget": 8192,
+		"moss_triangles": 0,
+		"subtwig_count": 75,
+		"surface_card_count": 900,
+		"surfaces": 3,
+		"triangles": 11174,
+		"trunk_rings": 81,
+		"vertices": 23202
+	},
+	"status": "candidate_only",
+	"uv_fingerprint": "461d9469455006b7ee353c9fa28f1d22f8f8c0feae7adbd1c2d013cd2958080a",
+	"volume_leaf_cards": 12,
+	"wind": "runtime",
+	"wind_source": {
+		"algorithm": "soft_cards",
+		"fallback": "local_clock",
+		"include": "res://src/plant_authoring/game_wind.gdshaderinc",
+		"owner_access": "read_only",
+		"owner_group": "vegetation_wind_owner",
+		"owner_properties": [
+			"elapsed",
+			"strength",
+			"direction"
+		],
+		"runtime": "res://src/plant_authoring/wind_runtime.gd",
+		"wind_speed": 1.0,
+		"wind_strength": 0.35
+	}
+}

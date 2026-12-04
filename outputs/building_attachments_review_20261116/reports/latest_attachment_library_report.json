@@ -1,0 +1,1269 @@
+{
+	"checks": 12103,
+	"exit_code": 0,
+	"expected_errors": [],
+	"failures": [],
+	"generator_version": "sea_attachments_native_v2_support",
+	"passed": true,
+	"real_rendering": false,
+	"scope": "可信正式v002静态库独立加载与隔离user重存；未Main/未Blender/非新模型生成验收",
+	"totals": {
+		"collision_shapes": 441,
+		"default_collision_variants": 15,
+		"loaded_scenes": 96,
+		"reloaded_scenes": 96,
+		"surfaces": 221,
+		"triangles": 45376,
+		"vertices": 136128
+	},
+	"variants": [
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_fascia__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_fascia/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "sign_fascia"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_fascia__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_fascia/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "sign_fascia"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_fascia__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_fascia/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 408,
+				"vertices": 1224
+			},
+			"type_id": "sign_fascia"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_vertical__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_vertical/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "sign_vertical"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_vertical__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_vertical/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "sign_vertical"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_vertical__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_vertical/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 408,
+				"vertices": 1224
+			},
+			"type_id": "sign_vertical"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_projecting__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_projecting/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 564,
+				"vertices": 1692
+			},
+			"type_id": "sign_projecting"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_projecting__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_projecting/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 564,
+				"vertices": 1692
+			},
+			"type_id": "sign_projecting"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_projecting__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_projecting/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 564,
+				"vertices": 1692
+			},
+			"type_id": "sign_projecting"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_rooftop__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_rooftop/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 576,
+				"vertices": 1728
+			},
+			"type_id": "sign_rooftop"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_rooftop__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_rooftop/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 576,
+				"vertices": 1728
+			},
+			"type_id": "sign_rooftop"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_rooftop__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_rooftop/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "sign_rooftop"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_letters__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_letters/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "sign_letters"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_letters__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_letters/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 408,
+				"vertices": 1224
+			},
+			"type_id": "sign_letters"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_letters__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_letters/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 380,
+				"vertices": 1140
+			},
+			"type_id": "sign_letters"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_lightbox__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_lightbox/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 4,
+				"surfaces": 4,
+				"triangles": 544,
+				"vertices": 1632
+			},
+			"type_id": "sign_lightbox"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_lightbox__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_lightbox/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 4,
+				"surfaces": 4,
+				"triangles": 516,
+				"vertices": 1548
+			},
+			"type_id": "sign_lightbox"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_lightbox__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_lightbox/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 404,
+				"vertices": 1212
+			},
+			"type_id": "sign_lightbox"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_arrow__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_arrow/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 260,
+				"vertices": 780
+			},
+			"type_id": "sign_arrow"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_arrow__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_arrow/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 260,
+				"vertices": 780
+			},
+			"type_id": "sign_arrow"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_arrow__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_arrow/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 260,
+				"vertices": 780
+			},
+			"type_id": "sign_arrow"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_hanging__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_hanging/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 396,
+				"vertices": 1188
+			},
+			"type_id": "sign_hanging"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_hanging__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_hanging/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 396,
+				"vertices": 1188
+			},
+			"type_id": "sign_hanging"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/sign_hanging__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/sign_hanging/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 396,
+				"vertices": 1188
+			},
+			"type_id": "sign_hanging"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_wall_single__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_wall_single/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 848,
+				"vertices": 2544
+			},
+			"type_id": "ac_wall_single"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_wall_single__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_wall_single/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 724,
+				"vertices": 2172
+			},
+			"type_id": "ac_wall_single"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_wall_single__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_wall_single/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 596,
+				"vertices": 1788
+			},
+			"type_id": "ac_wall_single"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_wall_twin__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_wall_twin/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 1040,
+				"vertices": 3120
+			},
+			"type_id": "ac_wall_twin"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_wall_twin__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_wall_twin/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 876,
+				"vertices": 2628
+			},
+			"type_id": "ac_wall_twin"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_wall_twin__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_wall_twin/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 560,
+				"vertices": 1680
+			},
+			"type_id": "ac_wall_twin"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_roof_upflow__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_roof_upflow/fresh.tscn",
+			"stats": {
+				"collision_shapes": 37,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 852,
+				"vertices": 2556
+			},
+			"type_id": "ac_roof_upflow"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_roof_upflow__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_roof_upflow/damaged.tscn",
+			"stats": {
+				"collision_shapes": 32,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 756,
+				"vertices": 2268
+			},
+			"type_id": "ac_roof_upflow"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/ac_roof_upflow__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/ac_roof_upflow/ruined.tscn",
+			"stats": {
+				"collision_shapes": 25,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 600,
+				"vertices": 1800
+			},
+			"type_id": "ac_roof_upflow"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/fan_wall__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/fan_wall/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 480,
+				"vertices": 1440
+			},
+			"type_id": "fan_wall"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/fan_wall__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/fan_wall/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 412,
+				"vertices": 1236
+			},
+			"type_id": "fan_wall"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/fan_wall__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/fan_wall/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 284,
+				"vertices": 852
+			},
+			"type_id": "fan_wall"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/utility_junction__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/utility_junction/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "utility_junction"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/utility_junction__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/utility_junction/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "utility_junction"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/utility_junction__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/utility_junction/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "utility_junction"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/utility_meter_pair__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/utility_meter_pair/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 504,
+				"vertices": 1512
+			},
+			"type_id": "utility_meter_pair"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/utility_meter_pair__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/utility_meter_pair/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "utility_meter_pair"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/utility_meter_pair__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/utility_meter_pair/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 3,
+				"surfaces": 3,
+				"triangles": 412,
+				"vertices": 1236
+			},
+			"type_id": "utility_meter_pair"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/satellite_dish__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/satellite_dish/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "satellite_dish"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/satellite_dish__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/satellite_dish/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "satellite_dish"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/satellite_dish__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/satellite_dish/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 304,
+				"vertices": 912
+			},
+			"type_id": "satellite_dish"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/tv_antenna__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tv_antenna/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 556,
+				"vertices": 1668
+			},
+			"type_id": "tv_antenna"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/tv_antenna__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tv_antenna/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 528,
+				"vertices": 1584
+			},
+			"type_id": "tv_antenna"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/tv_antenna__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tv_antenna/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 472,
+				"vertices": 1416
+			},
+			"type_id": "tv_antenna"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_round_short__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_round_short/fresh.tscn",
+			"stats": {
+				"collision_shapes": 22,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 448,
+				"vertices": 1344
+			},
+			"type_id": "tank_round_short"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_round_short__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_round_short/damaged.tscn",
+			"stats": {
+				"collision_shapes": 36,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 512,
+				"vertices": 1536
+			},
+			"type_id": "tank_round_short"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_round_short__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_round_short/ruined.tscn",
+			"stats": {
+				"collision_shapes": 31,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 444,
+				"vertices": 1332
+			},
+			"type_id": "tank_round_short"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_tower_cone__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_tower_cone/fresh.tscn",
+			"stats": {
+				"collision_shapes": 32,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 472,
+				"vertices": 1416
+			},
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_tower_cone__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_tower_cone/damaged.tscn",
+			"stats": {
+				"collision_shapes": 37,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 500,
+				"vertices": 1500
+			},
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_tower_cone__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_tower_cone/ruined.tscn",
+			"stats": {
+				"collision_shapes": 31,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_horizontal__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_horizontal/fresh.tscn",
+			"stats": {
+				"collision_shapes": 34,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 368,
+				"vertices": 1104
+			},
+			"type_id": "tank_horizontal"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_horizontal__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_horizontal/damaged.tscn",
+			"stats": {
+				"collision_shapes": 37,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 376,
+				"vertices": 1128
+			},
+			"type_id": "tank_horizontal"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_horizontal__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_horizontal/ruined.tscn",
+			"stats": {
+				"collision_shapes": 30,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 292,
+				"vertices": 876
+			},
+			"type_id": "tank_horizontal"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_rect__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_rect/fresh.tscn",
+			"stats": {
+				"collision_shapes": 22,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 624,
+				"vertices": 1872
+			},
+			"type_id": "tank_rect"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_rect__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_rect/damaged.tscn",
+			"stats": {
+				"collision_shapes": 20,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 568,
+				"vertices": 1704
+			},
+			"type_id": "tank_rect"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/tank_rect__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/tank_rect/ruined.tscn",
+			"stats": {
+				"collision_shapes": 15,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "tank_rect"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_downspout__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_downspout/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 456,
+				"vertices": 1368
+			},
+			"type_id": "pipe_downspout"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_downspout__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_downspout/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 528,
+				"vertices": 1584
+			},
+			"type_id": "pipe_downspout"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_downspout__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_downspout/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 352,
+				"vertices": 1056
+			},
+			"type_id": "pipe_downspout"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_elbow__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_elbow/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 480,
+				"vertices": 1440
+			},
+			"type_id": "pipe_elbow"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_elbow__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_elbow/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 392,
+				"vertices": 1176
+			},
+			"type_id": "pipe_elbow"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_elbow__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_elbow/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "pipe_elbow"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_t_valve__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_t_valve/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 476,
+				"vertices": 1428
+			},
+			"type_id": "pipe_t_valve"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_t_valve__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_t_valve/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 432,
+				"vertices": 1296
+			},
+			"type_id": "pipe_t_valve"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_t_valve__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_t_valve/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 380,
+				"vertices": 1140
+			},
+			"type_id": "pipe_t_valve"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_bundle__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_bundle/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 704,
+				"vertices": 2112
+			},
+			"type_id": "pipe_bundle"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_bundle__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_bundle/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 780,
+				"vertices": 2340
+			},
+			"type_id": "pipe_bundle"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/pipe_bundle__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/pipe_bundle/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 452,
+				"vertices": 1356
+			},
+			"type_id": "pipe_bundle"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/duct_straight__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/duct_straight/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 448,
+				"vertices": 1344
+			},
+			"type_id": "duct_straight"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/duct_straight__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/duct_straight/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 392,
+				"vertices": 1176
+			},
+			"type_id": "duct_straight"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/duct_straight__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/duct_straight/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "duct_straight"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/duct_elbow__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/duct_elbow/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 588,
+				"vertices": 1764
+			},
+			"type_id": "duct_elbow"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/duct_elbow__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/duct_elbow/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 476,
+				"vertices": 1428
+			},
+			"type_id": "duct_elbow"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/duct_elbow__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/duct_elbow/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 364,
+				"vertices": 1092
+			},
+			"type_id": "duct_elbow"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/vent_louver__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/vent_louver/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "vent_louver"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/vent_louver__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/vent_louver/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 252,
+				"vertices": 756
+			},
+			"type_id": "vent_louver"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/vent_louver__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/vent_louver/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 140,
+				"vertices": 420
+			},
+			"type_id": "vent_louver"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/vent_mushroom__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/vent_mushroom/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 268,
+				"vertices": 804
+			},
+			"type_id": "vent_mushroom"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/vent_mushroom__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/vent_mushroom/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 232,
+				"vertices": 696
+			},
+			"type_id": "vent_mushroom"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/vent_mushroom__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/vent_mushroom/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 188,
+				"vertices": 564
+			},
+			"type_id": "vent_mushroom"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/chimney__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/chimney/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 252,
+				"vertices": 756
+			},
+			"type_id": "chimney"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/chimney__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/chimney/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 252,
+				"vertices": 756
+			},
+			"type_id": "chimney"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/chimney__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/chimney/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 196,
+				"vertices": 588
+			},
+			"type_id": "chimney"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/awning_slope__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/awning_slope/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "awning_slope"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/awning_slope__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/awning_slope/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 364,
+				"vertices": 1092
+			},
+			"type_id": "awning_slope"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/awning_slope__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/awning_slope/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "awning_slope"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/awning_barrel__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/awning_barrel/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 1204,
+				"vertices": 3612
+			},
+			"type_id": "awning_barrel"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/awning_barrel__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/awning_barrel/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 1120,
+				"vertices": 3360
+			},
+			"type_id": "awning_barrel"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/awning_barrel__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/awning_barrel/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 644,
+				"vertices": 1932
+			},
+			"type_id": "awning_barrel"
+		},
+		{
+			"condition": "fresh",
+			"roundtrip": "user://building_attachments/library_roundtrip/canopy_entry__fresh.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/canopy_entry/fresh.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 448,
+				"vertices": 1344
+			},
+			"type_id": "canopy_entry"
+		},
+		{
+			"condition": "damaged",
+			"roundtrip": "user://building_attachments/library_roundtrip/canopy_entry__damaged.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/canopy_entry/damaged.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "canopy_entry"
+		},
+		{
+			"condition": "ruined",
+			"roundtrip": "user://building_attachments/library_roundtrip/canopy_entry__ruined.tscn",
+			"scene": "res://scenes/components/facilities/building_attachments/v002/canopy_entry/ruined.tscn",
+			"stats": {
+				"collision_shapes": 0,
+				"mesh_nodes": 2,
+				"surfaces": 2,
+				"triangles": 364,
+				"vertices": 1092
+			},
+			"type_id": "canopy_entry"
+		}
+	]
+}

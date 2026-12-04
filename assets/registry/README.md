@@ -28,7 +28,7 @@
 | scenes | [scenes](ledgers/scenes.json) | 已有源记录，逐行维护验证阶段 |
 | ui | [ui](ledgers/ui.json) | 已有源记录，逐行维护验证阶段 |
 | characters | [characters](ledgers/characters.json) | pending；分类空账本，不代表该类资产已制作/授权/接入 |
-| items | [items](ledgers/items.json) | pending；分类空账本，不代表该类资产已制作/授权/接入 |
+| items | [items](ledgers/items.json) | 海底纪念品 v001 已逐件登记；旧道具未核验的来源和接入继续保留 pending |
 | vfx | [vfx](ledgers/vfx.json) | pending；分类空账本，不代表该类资产已制作/授权/接入 |
 | music | [music](ledgers/music.json) | pending；分类空账本，不代表该类资产已制作/授权/接入 |
 | sfx | [sfx](ledgers/sfx.json) | pending；分类空账本，不代表该类资产已制作/授权/接入 |

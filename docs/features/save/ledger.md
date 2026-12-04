@@ -19,6 +19,7 @@
     "framework-modules",
     "framework-integration",
     "save-protection",
+    "save-boundaries",
     "building-save-compat",
     "visual-building-save-compat",
     "minimum-loop",
@@ -269,3 +270,16 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-SAVE-R26 | 旧布局迁移、作物接续、手动搬移与拆除记录通过码头专项。原始玩家档副本和冷启动读档通过。[交付和验证](../../development/2026-11-23_workshop_dock.md#培养土贴边排列)。 |
+
+## 2026-11-24 小镇早期试装存档
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-SAVE-R27 | 设施专项通过两种旧 `town` 存档的恢复。原隧道泊位继续保留船位与角色落脚，旧白盒西码头的岸上档恢复到存档船位的船上。存档边界专项中六项历史格式断言在变更前后结果相同。[交付与验证](../../development/2026-11-24_tunnel_floor_01_independent.md)。 |
+
+## 2026-12-04 设施位移后的世界姿态修复
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-SAVE-R28 | `SaveGame.read` / `read_recoverable` / `write` 增加可选宿主修复钩子；`Main._repair_world_pose` 只处理两类世界姿态错误，在同区现存泊位内迁移角色与船，修复后仍走完整注册表校验并立即写回槽位。真实玩家槽副本（第 159 天、`tunnel_floor_01`、80 瓶盖、10 建造件、7 种植格）恢复成功且进度不变；`save-boundaries` 180/0、`save-reset` 207/0。 [交付与验证](../../development/2026-12-04_save_pose_repair.md)。 |
+| SEA-SAVE-R29 | `decode` 在 `version<4` 的空建造快照迁移中同步丢弃 `dynamic/*` 农田格；v0–v3 迁移用例转绿，普通种植格保留由同专项断言。 [同记录](../../development/2026-12-04_save_pose_repair.md)。 |

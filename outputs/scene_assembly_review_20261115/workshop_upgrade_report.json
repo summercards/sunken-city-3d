@@ -1,0 +1,5452 @@
+{
+	"actual_window": "(1920, 967)",
+	"artifacts": [
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_01_default.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_02_thick_frame_2p5.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_03_large_windows_2p5.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_04_structure_off.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_04_structure_on.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/workshop_editor/upgrade_large/revision_0001/building.tscn",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_05_editor_sliders.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_06_vegetation_fixed.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_07_vegetation_varied.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/workshop_editor/upgrade_vegetation/revision_0001/building.tscn",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_08_vegetation_sliders.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_09_palette_manual.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_10_palette_auto_ui.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/workshop_editor/upgrade_palette/revision_0001/building.recipe.json",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_12_random_house.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/compact_layout_1280x800.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/compact_layout_1000x700.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/compact_layout_860x600.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_11_compact_editor.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_damage_ellipse.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_damage_jagged.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_damage_arch.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_damage_breach.png",
+		"/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project/outputs/upgrade_damage_ui.png"
+	],
+	"checks": [
+		{
+			"detail": "",
+			"name": "真实编辑器且未运行游戏",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "隔离副本无游戏Autoload",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "只写工程外隔离副本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "建筑信息按需打开，不常驻占空间",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块横栏位于红框要求的预览上方",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认模组按需打开，不常驻占空间",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "右侧槽位栏默认收起",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "左侧编辑区不重复放置身份和模块导航",
+			"passed": true
+		},
+		{
+			"detail": "res://data/workshop/samples/workshop_default_sea_breeze.recipe.json",
+			"name": "默认模组JSON可读取 海风公寓",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认模组配方合规 海风公寓",
+			"passed": true
+		},
+		{
+			"detail": "res://data/workshop/samples/workshop_default_harbor_market.recipe.json",
+			"name": "默认模组JSON可读取 码头商铺",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认模组配方合规 码头商铺",
+			"passed": true
+		},
+		{
+			"detail": "res://data/workshop/samples/workshop_default_lighthouse_studio.recipe.json",
+			"name": "默认模组JSON可读取 灯塔工作室",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认模组配方合规 灯塔工作室",
+			"passed": true
+		},
+		{
+			"detail": "res://data/workshop/samples/workshop_default_courtyard.recipe.json",
+			"name": "默认模组JSON可读取 回廊庭院",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认模组配方合规 回廊庭院",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认楼房真实union可创建",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认楼房真实预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认有最终结构mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认单连通闭合定向正体积",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh slab_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m8",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m9",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m10",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m11",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m12",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_0_m13",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh slab_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh wall_shell_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m8",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m9",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m10",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m11",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m12",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_1_m13",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh band_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh slab_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh wall_shell_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m8",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m9",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m10",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m11",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m12",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh pilaster_2_m13",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh belt_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh plinth_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认结构源非拼接可见mesh roof_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认静态根无CSG或脚本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider open_angle",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider frame_width",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 frame_width",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider frame_depth",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 frame_depth",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider glass_thickness",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 glass_thickness",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider recess",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider width",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 width",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider height",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 height",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider sill",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider sill_projection",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 sill_projection",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider sill_thickness",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 sill_thickness",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窗参数为HSlider sill_extension",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "上限至少默认2.5倍 sill_extension",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "01_default真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "01_default截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "框宽0.22自动预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "无需应用按钮自动提交",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "实际渲染网格改变，不只改snapshot",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "滑块预览保持相机",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "框宽2.5倍",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "一次拖动仅一条撤销",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "不提交不丢失其它楼宽输入",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "02_thick_frame_2p5真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "02_thick_frame_2p5截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "楼层与立面组合覆盖后的窗洞越界",
+			"name": "层高不足必须拒绝",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "无效尺寸保留上一成功模型及配方",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "失败保留滑块输入及原因",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "修正无效输入",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大开间高楼层fixture",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "2.5倍窗和框真实组合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "存在真实窗洞",
+			"passed": true
+		},
+		{
+			"detail": "{ \"id\": \"opening_front_0_1\", \"facade\": \"front\", \"floor\": 0, \"center\": (3.0, 3.325, -5.85), \"clear_width\": 3.75, \"clear_height\": 4.75, \"axis\": (1.0, 0.0, 0.0), \"outward\": (0.0, 0.0, -1.0), \"wall_thickness\": 0.3, \"width_bottom\": 3.75, \"width_top\": 3.75, \"type\": \"window\", \"profile_pull\": 0.0, \"settings\": { \"width\": 3.75, \"height\": 4.75, \"sill\": 0.95, \"enabled\": true, \"type\": \"fixed\", \"open_angle\": 0.0, \"frame_width\": 0.275, \"frame_depth\": 0.3, \"glass_thickness\": 0.05, \"recess\": 0.15, \"sill_enabled\": true, \"sill_projection\": 0.45, \"sill_thickness\": 0.25, \"sill_extension\": 0.2, \"color_mode\": \"auto\", \"color_cell\": [0, 0], \"color_seed\": 11010 }, \"window_type\": \"fixed\", \"open_angle\": 0.0, \"frame_inner_width\": 3.75, \"frame_inner_height\": 4.75, \"glass_clear_width\": 3.746, \"glass_clear_height\": 4.746, \"glass_thickness\": 0.05, \"frame_front_depth\": 0.0, \"frame_back_depth\": 0.3, \"sash_profile\": 0.0, \"sweep_envelope_before_taper\": { \"min\": (7.127, 0.952, 0.002), \"max\": (10.873, 5.698, 0.298), \"side_min\": 7.1269998550415, \"side_max\": 10.8730001449585 }, \"assembly_envelope_before_taper\": { \"min\": (6.65, 0.422, -0.45), \"max\": (11.35, 5.975, 0.3) }, \"recess_limits\": (-0.124, 0.424), \"frame_depth_policy\": \"允许向外或室内突出；框与墙洞返回面安全区须保持至少3mm深度交集，不自动改值\", \"hinge_space\": \"变形前world；旋转后统一global taper\" }",
+			"name": "实际净洞达到3.75x4.75m",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗有最终结构mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗单连通闭合定向正体积",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh slab_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_0_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh band_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh band_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh band_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh band_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh slab_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh wall_shell_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh pilaster_1_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh belt_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh plinth_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗结构源非拼接可见mesh roof_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "大窗静态根无CSG或脚本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "03_large_windows_2p5真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "03_large_windows_2p5截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "floor局部实时预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "floor不改全局",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "facade局部实时预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "facade不改全局",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "single局部实时预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "single不改全局",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "柱腰线开关 false",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false有最终结构mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false单连通闭合定向正体积",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh slab_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh belt_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh slab_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh wall_shell_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh belt_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh plinth_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false结构源非拼接可见mesh roof_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关false静态根无CSG或脚本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "04_structure_off真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "04_structure_off截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "柱腰线开关 true",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true有最终结构mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true单连通闭合定向正体积",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh slab_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_0_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh band_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh band_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh band_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh band_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh slab_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh wall_shell_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_c1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_c2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_c3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_m4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_m5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_m6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh pilaster_1_m7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh belt_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh plinth_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true结构源非拼接可见mesh roof_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "开关true静态根无CSG或脚本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "04_structure_on真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "04_structure_on截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "编辑源模块导出 wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块标明编辑源而非融合切片 wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "编辑源模块导出 pilaster_0_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块标明编辑源而非融合切片 pilaster_0_c0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "编辑源模块导出 band_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块标明编辑源而非融合切片 band_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "五件bundle实际保存重载",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "静态保存的一体网格严格拓扑",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "导出无CSG及重建脚本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "05_editor_sliders真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "05_editor_sliders截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物旧配方默认兼容",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物兼容默认保持旧fingerprint",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_random_enabled\", 1]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_random_enabled\", \"false\"]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_variation\", -0.01]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_variation\", 1.01]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_variation\", true]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_variation\", nan]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_seed\", -1]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_seed\", 0.5]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_seed\", 9007199254740992.0]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方非法值拒绝 [\"vegetation_variaton\", 0.5]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物合法边界和指纹 [\"vegetation_random_enabled\", false]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物合法边界和指纹 [\"vegetation_variation\", 1.0]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物合法边界和指纹 [\"vegetation_seed\", 0]",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物JSON规范化与指纹稳定",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1 shrub基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrubrandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1shrub锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1 tree基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1treerandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1tree锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1 moss基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1mossrandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1moss锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1 vine基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vinerandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "modular_v1vine锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2 shrub基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_1_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_1_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_1_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_1_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_2_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_2_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_2_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_2_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_2_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_2_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_4_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_4_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_4_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_4_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_4_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_4_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_4_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_4_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_4_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_4_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_5_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_5_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_5_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_5_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_5_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_5_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub保留medium生长语义 plant_roof_5_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub元数据匹配真实变换Mesh plant_roof_5_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrubrandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2shrub锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2 tree基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_1_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_1_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_1_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_1_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_2_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_2_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_2_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_2_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_2_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_2_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_4_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_4_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_4_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_4_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_4_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_4_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_4_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_4_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_4_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_4_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_5_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_5_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_5_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_5_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_5_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_5_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree保留medium生长语义 plant_roof_5_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree元数据匹配真实变换Mesh plant_roof_5_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2treerandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2tree锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2 moss基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_1_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_1_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_1_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_1_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_2_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_2_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_2_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_2_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_2_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_2_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_4_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_4_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_4_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_4_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_4_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_4_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_4_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_4_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_4_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_4_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_5_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_5_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_5_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_5_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_5_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_5_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss保留medium生长语义 plant_roof_5_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss元数据匹配真实变换Mesh plant_roof_5_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2mossrandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2moss锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2 vine基线真实生成",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine不消耗全局玩法随机流",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine幅度不改变密度槽集合",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_3_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_3_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_3_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_4_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_5_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_6_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_6_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_7_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_7_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_7_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_7_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_7_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_7_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_7_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_7_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_7_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_7_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_7_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_7_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_8_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_8_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_9_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_9_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_10_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_10_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_11_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_11_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_11_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_11_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_11_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_11_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_11_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_11_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_11_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_11_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_11_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_11_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_12_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_12_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_13_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_13_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_14_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_14_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_15_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_15_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_15_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_15_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_15_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_15_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_15_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_15_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_15_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_15_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine保留medium生长语义 plant_roof_edge_15_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine元数据匹配真实变换Mesh plant_roof_edge_15_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine真实尺寸旋转不再平均",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine真实位置变化或藤蔓檐边保持",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine同seed逐槽Mesh确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine换seed实际模型变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vinerandom off完全固定不受seed影响",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine根指纹保留真实配方seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "shell_v2vine锁定位置生长档且密度0仍保留",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "密度仍是阈值且已有slot姿态不漂移",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_2_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_2_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_2_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_3_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "幅度线性收放同一slot抽样 plant_roof_3_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "三档权重保持原生长档 small",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "三档权重保持原生长档 medium",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "三档权重保持原生长档 large",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "小中大实际Mesh体量仍递增",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物真实编辑器fixture",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 vegetation_density",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 vegetation_random_enabled",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 vegetation_variation",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 vegetation_seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 growth_small",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 growth_medium",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物控件类型 growth_large",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "06_vegetation_fixed真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "06_vegetation_fixed截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物幅度0.5自动预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物幅度1自动预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物滑块改变真实Mesh位置尺寸旋转而非仅snapshot",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物一次拖动一条撤销",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物实时预览保持相机",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物预览不提交或丢失其它输入",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "07_vegetation_varied真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "07_vegetation_varied截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "growth_weights必须是三个非负数且总和大于0",
+			"name": "植物全零权重原子拒绝",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物非法输入保留最后成功配方Mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物修正权重恢复",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物随机开关自动预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物seed滑块自动预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "真实UI关闭随机后换seed完全固定",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物重新开启随机",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物密度滑块自动预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物随机五件bundle保存",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物配方保存重载fingerprint",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "植物TSCN重载逐槽真实Mesh变换一致",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "08_vegetation_sliders真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "08_vegetation_sliders截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "材质角色选择器存在",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "着色器参数滑块 roughness",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "着色器参数滑块 metallic",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "着色器参数滑块 specular",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "着色器参数滑块 emission_energy",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "着色器参数滑块 transparency",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "Matte粗糙度实例实时预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "Matte粗糙度写入配方",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "Matte实例参数写入最终可见Mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "材质参数修改产生配方变化",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "材质操作后底部高亮提示",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "材质实例参数静态保存",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "材质参数配方重载",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "静态TSCN重载保留Matte实例参数",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "64色真实编辑器fixture",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "真实8x8 GridContainer64格",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "真实mode和seed滑块",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 结构",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 门窗",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 配色",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 破旧",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 植物",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 空间",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 构架",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 形体",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮可见 文件",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "底部状态提示字号可读",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "底部状态提示可复制",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "固定窗手动选第64格真实预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "固定窗颜色改变真实UV/hash且不改几何",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "手动[row,column]进入配方",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "配色点击后有实时结果反馈",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "调色不提交其他未应用楼宽",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "调色不重置镜头",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "09_palette_manual真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "09_palette_manual截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "wall独立64格选色",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "wall最终可见Mesh真实命中所选格（含union保色）",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "pillar独立64格选色",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "pillar最终可见Mesh真实命中所选格（含union保色）",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "band独立64格选色",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "band最终可见Mesh真实命中所选格（含union保色）",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "frame独立64格选色",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "frame最终可见Mesh真实命中所选格（含union保色）",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "plant独立64格选色",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "plant最终可见Mesh真实命中所选格（含union保色）",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "auto种子真实UV预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "auto色板高亮匹配真实玻璃槽稳定落点",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "auto真实落点不同于manual",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "auto种子拖动第一次",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "auto种子拖动第二次",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "颜色seed一次拖动一条撤销",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "恢复相同seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "同seed实际UV确定性",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "按共享材质球SEA_Matte选格",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "材质球选色实际改变未被部件覆盖的面",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "Matte角色不改变Gloss玻璃",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "非法色格原子拒绝保留配方历史与真实预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "10_palette_auto_ui真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "10_palette_auto_ui截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "64色五件bundle保存",
+			"passed": true
+		},
+		{
+			"detail": "expected=[[\"canopy_front\",[\"(2, 1)\"]],[\"canopy_post_0\",[\"(2, 2)\"]],[\"canopy_post_1\",[\"(2, 2)\"]],[\"door_front_0_1\",[\"(4, 4)\"]],[\"frame_back_0_0\",[\"(4, 4)\"]],[\"frame_back_0_1\",[\"(4, 4)\"]],[\"frame_back_0_2\",[\"(4, 4)\"]],[\"frame_back_0_3\",[\"(4, 4)\"]],[\"frame_back_1_0\",[\"(4, 4)\"]],[\"frame_back_1_1\",[\"(4, 4)\"]],[\"frame_back_1_2\",[\"(4, 4)\"]],[\"frame_back_1_3\",[\"(4, 4)\"]],[\"frame_front_0_0\",[\"(4, 4)\"]],[\"frame_front_0_1\",[\"(4, 4)\"]],[\"frame_front_0_2\",[\"(4, 4)\"]],[\"frame_front_0_3\",[\"(4, 4)\"]],[\"frame_front_1_0\",[\"(4, 4)\"]],[\"frame_front_1_1\",[\"(4, 4)\"]],[\"frame_front_1_2\",[\"(4, 4)\"]],[\"frame_front_1_3\",[\"(4, 4)\"]],[\"frame_left_0_0\",[\"(4, 4)\"]],[\"frame_left_0_1\",[\"(4, 4)\"]],[\"frame_left_0_2\",[\"(4, 4)\"]],[\"frame_left_1_0\",[\"(4, 4)\"]],[\"frame_left_1_1\",[\"(4, 4)\"]],[\"frame_left_1_2\",[\"(4, 4)\"]],[\"frame_right_0_0\",[\"(4, 4)\"]],[\"frame_right_0_1\",[\"(4, 4)\"]],[\"frame_right_0_2\",[\"(4, 4)\"]],[\"frame_right_1_0\",[\"(4, 4)\"]],[\"frame_right_1_1\",[\"(4, 4)\"]],[\"frame_right_1_2\",[\"(4, 4)\"]],[\"glass_back_0_0\",[\"(7, 3)\"]],[\"glass_back_0_1\",[\"(7, 7)\"]],[\"glass_back_0_2\",[\"(6, 2)\"]],[\"glass_back_0_3\",[\"(6, 4)\"]],[\"glass_back_1_0\",[\"(3, 3)\"]],[\"glass_back_1_1\",[\"(5, 4)\"]],[\"glass_back_1_2\",[\"(2, 1)\"]],[\"glass_back_1_3\",[\"(3, 7)\"]],[\"glass_front_0_0\",[\"(0, 2)\"]],[\"glass_front_0_2\",[\"(4, 1)\"]],[\"glass_front_0_3\",[\"(6, 1)\"]],[\"glass_front_1_0\",[\"(1, 4)\"]],[\"glass_front_1_1\",[\"(1, 2)\"]],[\"glass_front_1_2\",[\"(5, 1)\"]],[\"glass_front_1_3\",[\"(0, 0)\"]],[\"glass_left_0_0\",[\"(0, 0)\"]],[\"glass_left_0_1\",[\"(0, 2)\"]],[\"glass_left_0_2\",[\"(4, 0)\"]],[\"glass_left_1_0\",[\"(1, 2)\"]],[\"glass_left_1_1\",[\"(2, 1)\"]],[\"glass_left_1_2\",[\"(1, 2)\"]],[\"glass_right_0_0\",[\"(6, 3)\"]],[\"glass_right_0_1\",[\"(5, 4)\"]],[\"glass_right_0_2\",[\"(6, 6)\"]],[\"glass_right_1_0\",[\"(1, 5)\"]],[\"glass_right_1_1\",[\"(0, 2)\"]],[\"glass_right_1_2\",[\"(6, 0)\"]],[\"parapet_main\",[\"(1, 1)\"]],[\"plant_roof_0_4\",[\"(5, 5)\"]],[\"plant_roof_0_5\",[\"(5, 5)\"]],[\"plant_roof_0_6\",[\"(5, 5)\"]],[\"plant_roof_11_1\",[\"(5, 5)\"]],[\"plant_roof_11_5\",[\"(5, 5)\"]],[\"plant_roof_1_0\",[\"(5, 5)\"]],[\"plant_roof_1_1\",[\"(5, 5)\"]],[\"plant_roof_3_1\",[\"(5, 5)\"]],[\"plant_roof_3_7\",[\"(5, 5)\"]],[\"plant_roof_5_1\",[\"(5, 5)\"]],[\"plant_roof_6_4\",[\"(5, 5)\"]],[\"plant_roof_7_2\",[\"(5, 5)\"]],[\"plant_roof_8_6\",[\"(5, 5)\"]],[\"plant_roof_9_1\",[\"(5, 5)\"]],[\"roofcap_main\",[\"(2, 1)\"]],[\"structure_union\",[\"(2, 1)\",\"(1, 1)\",\"(2, 2)\",\"(3, 3)\"]]] restored=[[\"canopy_front\",[\"(2, 1)\"]],[\"canopy_post_0\",[\"(2, 2)\"]],[\"canopy_post_1\",[\"(2, 2)\"]],[\"door_front_0_1\",[\"(4, 4)\"]],[\"frame_back_0_0\",[\"(4, 4)\"]],[\"frame_back_0_1\",[\"(4, 4)\"]],[\"frame_back_0_2\",[\"(4, 4)\"]],[\"frame_back_0_3\",[\"(4, 4)\"]],[\"frame_back_1_0\",[\"(4, 4)\"]],[\"frame_back_1_1\",[\"(4, 4)\"]],[\"frame_back_1_2\",[\"(4, 4)\"]],[\"frame_back_1_3\",[\"(4, 4)\"]],[\"frame_front_0_0\",[\"(4, 4)\"]],[\"frame_front_0_1\",[\"(4, 4)\"]],[\"frame_front_0_2\",[\"(4, 4)\"]],[\"frame_front_0_3\",[\"(4, 4)\"]],[\"frame_front_1_0\",[\"(4, 4)\"]],[\"frame_front_1_1\",[\"(4, 4)\"]],[\"frame_front_1_2\",[\"(4, 4)\"]],[\"frame_front_1_3\",[\"(4, 4)\"]],[\"frame_left_0_0\",[\"(4, 4)\"]],[\"frame_left_0_1\",[\"(4, 4)\"]],[\"frame_left_0_2\",[\"(4, 4)\"]],[\"frame_left_1_0\",[\"(4, 4)\"]],[\"frame_left_1_1\",[\"(4, 4)\"]],[\"frame_left_1_2\",[\"(4, 4)\"]],[\"frame_right_0_0\",[\"(4, 4)\"]],[\"frame_right_0_1\",[\"(4, 4)\"]],[\"frame_right_0_2\",[\"(4, 4)\"]],[\"frame_right_1_0\",[\"(4, 4)\"]],[\"frame_right_1_1\",[\"(4, 4)\"]],[\"frame_right_1_2\",[\"(4, 4)\"]],[\"glass_back_0_0\",[\"(7, 3)\"]],[\"glass_back_0_1\",[\"(7, 7)\"]],[\"glass_back_0_2\",[\"(6, 2)\"]],[\"glass_back_0_3\",[\"(6, 4)\"]],[\"glass_back_1_0\",[\"(3, 3)\"]],[\"glass_back_1_1\",[\"(5, 4)\"]],[\"glass_back_1_2\",[\"(2, 1)\"]],[\"glass_back_1_3\",[\"(3, 7)\"]],[\"glass_front_0_0\",[\"(0, 2)\"]],[\"glass_front_0_2\",[\"(4, 1)\"]],[\"glass_front_0_3\",[\"(6, 1)\"]],[\"glass_front_1_0\",[\"(1, 4)\"]],[\"glass_front_1_1\",[\"(1, 2)\"]],[\"glass_front_1_2\",[\"(5, 1)\"]],[\"glass_front_1_3\",[\"(0, 0)\"]],[\"glass_left_0_0\",[\"(0, 0)\"]],[\"glass_left_0_1\",[\"(0, 2)\"]],[\"glass_left_0_2\",[\"(4, 0)\"]],[\"glass_left_1_0\",[\"(1, 2)\"]],[\"glass_left_1_1\",[\"(2, 1)\"]],[\"glass_left_1_2\",[\"(1, 2)\"]],[\"glass_right_0_0\",[\"(6, 3)\"]],[\"glass_right_0_1\",[\"(5, 4)\"]],[\"glass_right_0_2\",[\"(6, 6)\"]],[\"glass_right_1_0\",[\"(1, 5)\"]],[\"glass_right_1_1\",[\"(0, 2)\"]],[\"glass_right_1_2\",[\"(6, 0)\"]],[\"parapet_main\",[\"(1, 1)\"]],[\"plant_roof_0_4\",[\"(5, 5)\"]],[\"plant_roof_0_5\",[\"(5, 5)\"]],[\"plant_roof_0_6\",[\"(5, 5)\"]],[\"plant_roof_11_1\",[\"(5, 5)\"]],[\"plant_roof_11_5\",[\"(5, 5)\"]],[\"plant_roof_1_0\",[\"(5, 5)\"]],[\"plant_roof_1_1\",[\"(5, 5)\"]],[\"plant_roof_3_1\",[\"(5, 5)\"]],[\"plant_roof_3_7\",[\"(5, 5)\"]],[\"plant_roof_5_1\",[\"(5, 5)\"]],[\"plant_roof_6_4\",[\"(5, 5)\"]],[\"plant_roof_7_2\",[\"(5, 5)\"]],[\"plant_roof_8_6\",[\"(5, 5)\"]],[\"plant_roof_9_1\",[\"(5, 5)\"]],[\"roofcap_main\",[\"(2, 1)\"]],[\"structure_union\",[\"(2, 1)\",\"(1, 1)\",\"(2, 2)\",\"(3, 3)\"]]] expected_nodes={ \"frame_front_0_0\": [\"(4, 4)\"], \"glass_front_0_0\": [\"(0, 2)\"], \"frame_front_0_1\": [\"(4, 4)\"], \"door_front_0_1\": [\"(4, 4)\"], \"frame_front_0_2\": [\"(4, 4)\"], \"glass_front_0_2\": [\"(4, 1)\"], \"frame_front_0_3\": [\"(4, 4)\"], \"glass_front_0_3\": [\"(6, 1)\"], \"frame_right_0_0\": [\"(4, 4)\"], \"glass_right_0_0\": [\"(6, 3)\"], \"frame_right_0_1\": [\"(4, 4)\"], \"glass_right_0_1\": [\"(5, 4)\"], \"frame_right_0_2\": [\"(4, 4)\"], \"glass_right_0_2\": [\"(6, 6)\"], \"frame_back_0_0\": [\"(4, 4)\"], \"glass_back_0_0\": [\"(7, 3)\"], \"frame_back_0_1\": [\"(4, 4)\"], \"glass_back_0_1\": [\"(7, 7)\"], \"frame_back_0_2\": [\"(4, 4)\"], \"glass_back_0_2\": [\"(6, 2)\"], \"frame_back_0_3\": [\"(4, 4)\"], \"glass_back_0_3\": [\"(6, 4)\"], \"frame_left_0_0\": [\"(4, 4)\"], \"glass_left_0_0\": [\"(0, 0)\"], \"frame_left_0_1\": [\"(4, 4)\"], \"glass_left_0_1\": [\"(0, 2)\"], \"frame_left_0_2\": [\"(4, 4)\"], \"glass_left_0_2\": [\"(4, 0)\"], \"canopy_front\": [\"(2, 1)\"], \"canopy_post_0\": [\"(2, 2)\"], \"canopy_post_1\": [\"(2, 2)\"], \"frame_front_1_0\": [\"(4, 4)\"], \"glass_front_1_0\": [\"(1, 4)\"], \"frame_front_1_1\": [\"(4, 4)\"], \"glass_front_1_1\": [\"(1, 2)\"], \"frame_front_1_2\": [\"(4, 4)\"], \"glass_front_1_2\": [\"(5, 1)\"], \"frame_front_1_3\": [\"(4, 4)\"], \"glass_front_1_3\": [\"(0, 0)\"], \"frame_right_1_0\": [\"(4, 4)\"], \"glass_right_1_0\": [\"(1, 5)\"], \"frame_right_1_1\": [\"(4, 4)\"], \"glass_right_1_1\": [\"(0, 2)\"], \"frame_right_1_2\": [\"(4, 4)\"], \"glass_right_1_2\": [\"(6, 0)\"], \"frame_back_1_0\": [\"(4, 4)\"], \"glass_back_1_0\": [\"(3, 3)\"], \"frame_back_1_1\": [\"(4, 4)\"], \"glass_back_1_1\": [\"(5, 4)\"], \"frame_back_1_2\": [\"(4, 4)\"], \"glass_back_1_2\": [\"(2, 1)\"], \"frame_back_1_3\": [\"(4, 4)\"], \"glass_back_1_3\": [\"(3, 7)\"], \"frame_left_1_0\": [\"(4, 4)\"], \"glass_left_1_0\": [\"(1, 2)\"], \"frame_left_1_1\": [\"(4, 4)\"], \"glass_left_1_1\": [\"(2, 1)\"], \"frame_left_1_2\": [\"(4, 4)\"], \"glass_left_1_2\": [\"(1, 2)\"], \"parapet_main\": [\"(1, 1)\"], \"roofcap_main\": [\"(2, 1)\"], \"structure_union\": [\"(2, 1)\", \"(1, 1)\", \"(2, 2)\", \"(3, 3)\"], \"plant_roof_0_4\": [\"(5, 5)\"], \"plant_roof_0_5\": [\"(5, 5)\"], \"plant_roof_0_6\": [\"(5, 5)\"], \"plant_roof_1_0\": [\"(5, 5)\"], \"plant_roof_1_1\": [\"(5, 5)\"], \"plant_roof_3_1\": [\"(5, 5)\"], \"plant_roof_3_7\": [\"(5, 5)\"], \"plant_roof_5_1\": [\"(5, 5)\"], \"plant_roof_6_4\": [\"(5, 5)\"], \"plant_roof_7_2\": [\"(5, 5)\"], \"plant_roof_8_6\": [\"(5, 5)\"], \"plant_roof_9_1\": [\"(5, 5)\"], \"plant_roof_11_1\": [\"(5, 5)\"], \"plant_roof_11_5\": [\"(5, 5)\"] } restored_nodes={ \"frame_front_0_0\": [\"(4, 4)\"], \"glass_front_0_0\": [\"(0, 2)\"], \"frame_front_0_1\": [\"(4, 4)\"], \"door_front_0_1\": [\"(4, 4)\"], \"frame_front_0_2\": [\"(4, 4)\"], \"glass_front_0_2\": [\"(4, 1)\"], \"frame_front_0_3\": [\"(4, 4)\"], \"glass_front_0_3\": [\"(6, 1)\"], \"frame_right_0_0\": [\"(4, 4)\"], \"glass_right_0_0\": [\"(6, 3)\"], \"frame_right_0_1\": [\"(4, 4)\"], \"glass_right_0_1\": [\"(5, 4)\"], \"frame_right_0_2\": [\"(4, 4)\"], \"glass_right_0_2\": [\"(6, 6)\"], \"frame_back_0_0\": [\"(4, 4)\"], \"glass_back_0_0\": [\"(7, 3)\"], \"frame_back_0_1\": [\"(4, 4)\"], \"glass_back_0_1\": [\"(7, 7)\"], \"frame_back_0_2\": [\"(4, 4)\"], \"glass_back_0_2\": [\"(6, 2)\"], \"frame_back_0_3\": [\"(4, 4)\"], \"glass_back_0_3\": [\"(6, 4)\"], \"frame_left_0_0\": [\"(4, 4)\"], \"glass_left_0_0\": [\"(0, 0)\"], \"frame_left_0_1\": [\"(4, 4)\"], \"glass_left_0_1\": [\"(0, 2)\"], \"frame_left_0_2\": [\"(4, 4)\"], \"glass_left_0_2\": [\"(4, 0)\"], \"canopy_front\": [\"(2, 1)\"], \"canopy_post_0\": [\"(2, 2)\"], \"canopy_post_1\": [\"(2, 2)\"], \"frame_front_1_0\": [\"(4, 4)\"], \"glass_front_1_0\": [\"(1, 4)\"], \"frame_front_1_1\": [\"(4, 4)\"], \"glass_front_1_1\": [\"(1, 2)\"], \"frame_front_1_2\": [\"(4, 4)\"], \"glass_front_1_2\": [\"(5, 1)\"], \"frame_front_1_3\": [\"(4, 4)\"], \"glass_front_1_3\": [\"(0, 0)\"], \"frame_right_1_0\": [\"(4, 4)\"], \"glass_right_1_0\": [\"(1, 5)\"], \"frame_right_1_1\": [\"(4, 4)\"], \"glass_right_1_1\": [\"(0, 2)\"], \"frame_right_1_2\": [\"(4, 4)\"], \"glass_right_1_2\": [\"(6, 0)\"], \"frame_back_1_0\": [\"(4, 4)\"], \"glass_back_1_0\": [\"(3, 3)\"], \"frame_back_1_1\": [\"(4, 4)\"], \"glass_back_1_1\": [\"(5, 4)\"], \"frame_back_1_2\": [\"(4, 4)\"], \"glass_back_1_2\": [\"(2, 1)\"], \"frame_back_1_3\": [\"(4, 4)\"], \"glass_back_1_3\": [\"(3, 7)\"], \"frame_left_1_0\": [\"(4, 4)\"], \"glass_left_1_0\": [\"(1, 2)\"], \"frame_left_1_1\": [\"(4, 4)\"], \"glass_left_1_1\": [\"(2, 1)\"], \"frame_left_1_2\": [\"(4, 4)\"], \"glass_left_1_2\": [\"(1, 2)\"], \"parapet_main\": [\"(1, 1)\"], \"roofcap_main\": [\"(2, 1)\"], \"structure_union\": [\"(2, 1)\", \"(1, 1)\", \"(2, 2)\", \"(3, 3)\"], \"plant_roof_0_4\": [\"(5, 5)\"], \"plant_roof_0_5\": [\"(5, 5)\"], \"plant_roof_0_6\": [\"(5, 5)\"], \"plant_roof_1_0\": [\"(5, 5)\"], \"plant_roof_1_1\": [\"(5, 5)\"], \"plant_roof_3_1\": [\"(5, 5)\"], \"plant_roof_3_7\": [\"(5, 5)\"], \"plant_roof_5_1\": [\"(5, 5)\"], \"plant_roof_6_4\": [\"(5, 5)\"], \"plant_roof_7_2\": [\"(5, 5)\"], \"plant_roof_8_6\": [\"(5, 5)\"], \"plant_roof_9_1\": [\"(5, 5)\"], \"plant_roof_11_1\": [\"(5, 5)\"], \"plant_roof_11_5\": [\"(5, 5)\"] }",
+			"name": "静态TSCN重载颜色UV包含植物一致",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 door_front_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_right_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_right_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_right_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_right_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_right_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_right_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_0_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_left_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_left_0_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_left_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_left_0_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_left_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_left_0_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 canopy_front",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 canopy_post_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 canopy_post_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_front_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_front_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_right_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_right_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_right_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_right_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_right_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_right_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_back_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_back_1_3",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_left_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_left_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_left_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_left_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 frame_left_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 glass_left_1_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 parapet_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 roofcap_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 structure_union",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_0_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_0_5",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_0_6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_1_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_1_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_3_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_3_7",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_5_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_6_4",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_7_2",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_8_6",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_9_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_11_1",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "重载仍外链原共享材质 plant_roof_11_5",
+			"passed": true
+		},
+		{
+			"detail": "open_ok=true expected=[[\"canopy_front\",[\"(2, 1)\"]],[\"canopy_post_0\",[\"(2, 2)\"]],[\"canopy_post_1\",[\"(2, 2)\"]],[\"door_front_0_1\",[\"(4, 4)\"]],[\"frame_back_0_0\",[\"(4, 4)\"]],[\"frame_back_0_1\",[\"(4, 4)\"]],[\"frame_back_0_2\",[\"(4, 4)\"]],[\"frame_back_0_3\",[\"(4, 4)\"]],[\"frame_back_1_0\",[\"(4, 4)\"]],[\"frame_back_1_1\",[\"(4, 4)\"]],[\"frame_back_1_2\",[\"(4, 4)\"]],[\"frame_back_1_3\",[\"(4, 4)\"]],[\"frame_front_0_0\",[\"(4, 4)\"]],[\"frame_front_0_1\",[\"(4, 4)\"]],[\"frame_front_0_2\",[\"(4, 4)\"]],[\"frame_front_0_3\",[\"(4, 4)\"]],[\"frame_front_1_0\",[\"(4, 4)\"]],[\"frame_front_1_1\",[\"(4, 4)\"]],[\"frame_front_1_2\",[\"(4, 4)\"]],[\"frame_front_1_3\",[\"(4, 4)\"]],[\"frame_left_0_0\",[\"(4, 4)\"]],[\"frame_left_0_1\",[\"(4, 4)\"]],[\"frame_left_0_2\",[\"(4, 4)\"]],[\"frame_left_1_0\",[\"(4, 4)\"]],[\"frame_left_1_1\",[\"(4, 4)\"]],[\"frame_left_1_2\",[\"(4, 4)\"]],[\"frame_right_0_0\",[\"(4, 4)\"]],[\"frame_right_0_1\",[\"(4, 4)\"]],[\"frame_right_0_2\",[\"(4, 4)\"]],[\"frame_right_1_0\",[\"(4, 4)\"]],[\"frame_right_1_1\",[\"(4, 4)\"]],[\"frame_right_1_2\",[\"(4, 4)\"]],[\"glass_back_0_0\",[\"(7, 3)\"]],[\"glass_back_0_1\",[\"(7, 7)\"]],[\"glass_back_0_2\",[\"(6, 2)\"]],[\"glass_back_0_3\",[\"(6, 4)\"]],[\"glass_back_1_0\",[\"(3, 3)\"]],[\"glass_back_1_1\",[\"(5, 4)\"]],[\"glass_back_1_2\",[\"(2, 1)\"]],[\"glass_back_1_3\",[\"(3, 7)\"]],[\"glass_front_0_0\",[\"(0, 2)\"]],[\"glass_front_0_2\",[\"(4, 1)\"]],[\"glass_front_0_3\",[\"(6, 1)\"]],[\"glass_front_1_0\",[\"(1, 4)\"]],[\"glass_front_1_1\",[\"(1, 2)\"]],[\"glass_front_1_2\",[\"(5, 1)\"]],[\"glass_front_1_3\",[\"(0, 0)\"]],[\"glass_left_0_0\",[\"(0, 0)\"]],[\"glass_left_0_1\",[\"(0, 2)\"]],[\"glass_left_0_2\",[\"(4, 0)\"]],[\"glass_left_1_0\",[\"(1, 2)\"]],[\"glass_left_1_1\",[\"(2, 1)\"]],[\"glass_left_1_2\",[\"(1, 2)\"]],[\"glass_right_0_0\",[\"(6, 3)\"]],[\"glass_right_0_1\",[\"(5, 4)\"]],[\"glass_right_0_2\",[\"(6, 6)\"]],[\"glass_right_1_0\",[\"(1, 5)\"]],[\"glass_right_1_1\",[\"(0, 2)\"]],[\"glass_right_1_2\",[\"(6, 0)\"]],[\"parapet_main\",[\"(1, 1)\"]],[\"plant_roof_0_4\",[\"(5, 5)\"]],[\"plant_roof_0_5\",[\"(5, 5)\"]],[\"plant_roof_0_6\",[\"(5, 5)\"]],[\"plant_roof_11_1\",[\"(5, 5)\"]],[\"plant_roof_11_5\",[\"(5, 5)\"]],[\"plant_roof_1_0\",[\"(5, 5)\"]],[\"plant_roof_1_1\",[\"(5, 5)\"]],[\"plant_roof_3_1\",[\"(5, 5)\"]],[\"plant_roof_3_7\",[\"(5, 5)\"]],[\"plant_roof_5_1\",[\"(5, 5)\"]],[\"plant_roof_6_4\",[\"(5, 5)\"]],[\"plant_roof_7_2\",[\"(5, 5)\"]],[\"plant_roof_8_6\",[\"(5, 5)\"]],[\"plant_roof_9_1\",[\"(5, 5)\"]],[\"roofcap_main\",[\"(2, 1)\"]],[\"structure_union\",[\"(2, 1)\",\"(1, 1)\",\"(2, 2)\",\"(3, 3)\"]]] reopened=[[\"canopy_front\",[\"(2, 1)\"]],[\"canopy_post_0\",[\"(2, 2)\"]],[\"canopy_post_1\",[\"(2, 2)\"]],[\"door_front_0_1\",[\"(4, 4)\"]],[\"frame_back_0_0\",[\"(4, 4)\"]],[\"frame_back_0_1\",[\"(4, 4)\"]],[\"frame_back_0_2\",[\"(4, 4)\"]],[\"frame_back_0_3\",[\"(4, 4)\"]],[\"frame_back_1_0\",[\"(4, 4)\"]],[\"frame_back_1_1\",[\"(4, 4)\"]],[\"frame_back_1_2\",[\"(4, 4)\"]],[\"frame_back_1_3\",[\"(4, 4)\"]],[\"frame_front_0_0\",[\"(4, 4)\"]],[\"frame_front_0_1\",[\"(4, 4)\"]],[\"frame_front_0_2\",[\"(4, 4)\"]],[\"frame_front_0_3\",[\"(4, 4)\"]],[\"frame_front_1_0\",[\"(4, 4)\"]],[\"frame_front_1_1\",[\"(4, 4)\"]],[\"frame_front_1_2\",[\"(4, 4)\"]],[\"frame_front_1_3\",[\"(4, 4)\"]],[\"frame_left_0_0\",[\"(4, 4)\"]],[\"frame_left_0_1\",[\"(4, 4)\"]],[\"frame_left_0_2\",[\"(4, 4)\"]],[\"frame_left_1_0\",[\"(4, 4)\"]],[\"frame_left_1_1\",[\"(4, 4)\"]],[\"frame_left_1_2\",[\"(4, 4)\"]],[\"frame_right_0_0\",[\"(4, 4)\"]],[\"frame_right_0_1\",[\"(4, 4)\"]],[\"frame_right_0_2\",[\"(4, 4)\"]],[\"frame_right_1_0\",[\"(4, 4)\"]],[\"frame_right_1_1\",[\"(4, 4)\"]],[\"frame_right_1_2\",[\"(4, 4)\"]],[\"glass_back_0_0\",[\"(7, 3)\"]],[\"glass_back_0_1\",[\"(7, 7)\"]],[\"glass_back_0_2\",[\"(6, 2)\"]],[\"glass_back_0_3\",[\"(6, 4)\"]],[\"glass_back_1_0\",[\"(3, 3)\"]],[\"glass_back_1_1\",[\"(5, 4)\"]],[\"glass_back_1_2\",[\"(2, 1)\"]],[\"glass_back_1_3\",[\"(3, 7)\"]],[\"glass_front_0_0\",[\"(0, 2)\"]],[\"glass_front_0_2\",[\"(4, 1)\"]],[\"glass_front_0_3\",[\"(6, 1)\"]],[\"glass_front_1_0\",[\"(1, 4)\"]],[\"glass_front_1_1\",[\"(1, 2)\"]],[\"glass_front_1_2\",[\"(5, 1)\"]],[\"glass_front_1_3\",[\"(0, 0)\"]],[\"glass_left_0_0\",[\"(0, 0)\"]],[\"glass_left_0_1\",[\"(0, 2)\"]],[\"glass_left_0_2\",[\"(4, 0)\"]],[\"glass_left_1_0\",[\"(1, 2)\"]],[\"glass_left_1_1\",[\"(2, 1)\"]],[\"glass_left_1_2\",[\"(1, 2)\"]],[\"glass_right_0_0\",[\"(6, 3)\"]],[\"glass_right_0_1\",[\"(5, 4)\"]],[\"glass_right_0_2\",[\"(6, 6)\"]],[\"glass_right_1_0\",[\"(1, 5)\"]],[\"glass_right_1_1\",[\"(0, 2)\"]],[\"glass_right_1_2\",[\"(6, 0)\"]],[\"parapet_main\",[\"(1, 1)\"]],[\"plant_roof_0_4\",[\"(5, 5)\"]],[\"plant_roof_0_5\",[\"(5, 5)\"]],[\"plant_roof_0_6\",[\"(5, 5)\"]],[\"plant_roof_11_1\",[\"(5, 5)\"]],[\"plant_roof_11_5\",[\"(5, 5)\"]],[\"plant_roof_1_0\",[\"(5, 5)\"]],[\"plant_roof_1_1\",[\"(5, 5)\"]],[\"plant_roof_3_1\",[\"(5, 5)\"]],[\"plant_roof_3_7\",[\"(5, 5)\"]],[\"plant_roof_5_1\",[\"(5, 5)\"]],[\"plant_roof_6_4\",[\"(5, 5)\"]],[\"plant_roof_7_2\",[\"(5, 5)\"]],[\"plant_roof_8_6\",[\"(5, 5)\"]],[\"plant_roof_9_1\",[\"(5, 5)\"]],[\"roofcap_main\",[\"(2, 1)\"]],[\"structure_union\",[\"(2, 1)\",\"(1, 1)\",\"(2, 2)\",\"(3, 3)\"]]] before_fp=aeef8bd107565316fb2f9012ef2050415893f2b2568794714a0afa74a225586e reopened_fp=de1b73fc2708995dad45134df761c70e1e6c4eb72bdcc230b7e11a23714028f5 expected_nodes={ \"frame_front_0_0\": [\"(4, 4)\"], \"glass_front_0_0\": [\"(0, 2)\"], \"frame_front_0_1\": [\"(4, 4)\"], \"door_front_0_1\": [\"(4, 4)\"], \"frame_front_0_2\": [\"(4, 4)\"], \"glass_front_0_2\": [\"(4, 1)\"], \"frame_front_0_3\": [\"(4, 4)\"], \"glass_front_0_3\": [\"(6, 1)\"], \"frame_right_0_0\": [\"(4, 4)\"], \"glass_right_0_0\": [\"(6, 3)\"], \"frame_right_0_1\": [\"(4, 4)\"], \"glass_right_0_1\": [\"(5, 4)\"], \"frame_right_0_2\": [\"(4, 4)\"], \"glass_right_0_2\": [\"(6, 6)\"], \"frame_back_0_0\": [\"(4, 4)\"], \"glass_back_0_0\": [\"(7, 3)\"], \"frame_back_0_1\": [\"(4, 4)\"], \"glass_back_0_1\": [\"(7, 7)\"], \"frame_back_0_2\": [\"(4, 4)\"], \"glass_back_0_2\": [\"(6, 2)\"], \"frame_back_0_3\": [\"(4, 4)\"], \"glass_back_0_3\": [\"(6, 4)\"], \"frame_left_0_0\": [\"(4, 4)\"], \"glass_left_0_0\": [\"(0, 0)\"], \"frame_left_0_1\": [\"(4, 4)\"], \"glass_left_0_1\": [\"(0, 2)\"], \"frame_left_0_2\": [\"(4, 4)\"], \"glass_left_0_2\": [\"(4, 0)\"], \"canopy_front\": [\"(2, 1)\"], \"canopy_post_0\": [\"(2, 2)\"], \"canopy_post_1\": [\"(2, 2)\"], \"frame_front_1_0\": [\"(4, 4)\"], \"glass_front_1_0\": [\"(1, 4)\"], \"frame_front_1_1\": [\"(4, 4)\"], \"glass_front_1_1\": [\"(1, 2)\"], \"frame_front_1_2\": [\"(4, 4)\"], \"glass_front_1_2\": [\"(5, 1)\"], \"frame_front_1_3\": [\"(4, 4)\"], \"glass_front_1_3\": [\"(0, 0)\"], \"frame_right_1_0\": [\"(4, 4)\"], \"glass_right_1_0\": [\"(1, 5)\"], \"frame_right_1_1\": [\"(4, 4)\"], \"glass_right_1_1\": [\"(0, 2)\"], \"frame_right_1_2\": [\"(4, 4)\"], \"glass_right_1_2\": [\"(6, 0)\"], \"frame_back_1_0\": [\"(4, 4)\"], \"glass_back_1_0\": [\"(3, 3)\"], \"frame_back_1_1\": [\"(4, 4)\"], \"glass_back_1_1\": [\"(5, 4)\"], \"frame_back_1_2\": [\"(4, 4)\"], \"glass_back_1_2\": [\"(2, 1)\"], \"frame_back_1_3\": [\"(4, 4)\"], \"glass_back_1_3\": [\"(3, 7)\"], \"frame_left_1_0\": [\"(4, 4)\"], \"glass_left_1_0\": [\"(1, 2)\"], \"frame_left_1_1\": [\"(4, 4)\"], \"glass_left_1_1\": [\"(2, 1)\"], \"frame_left_1_2\": [\"(4, 4)\"], \"glass_left_1_2\": [\"(1, 2)\"], \"parapet_main\": [\"(1, 1)\"], \"roofcap_main\": [\"(2, 1)\"], \"structure_union\": [\"(2, 1)\", \"(1, 1)\", \"(2, 2)\", \"(3, 3)\"], \"plant_roof_0_4\": [\"(5, 5)\"], \"plant_roof_0_5\": [\"(5, 5)\"], \"plant_roof_0_6\": [\"(5, 5)\"], \"plant_roof_1_0\": [\"(5, 5)\"], \"plant_roof_1_1\": [\"(5, 5)\"], \"plant_roof_3_1\": [\"(5, 5)\"], \"plant_roof_3_7\": [\"(5, 5)\"], \"plant_roof_5_1\": [\"(5, 5)\"], \"plant_roof_6_4\": [\"(5, 5)\"], \"plant_roof_7_2\": [\"(5, 5)\"], \"plant_roof_8_6\": [\"(5, 5)\"], \"plant_roof_9_1\": [\"(5, 5)\"], \"plant_roof_11_1\": [\"(5, 5)\"], \"plant_roof_11_5\": [\"(5, 5)\"] } reopened_nodes={ \"frame_front_0_0\": [\"(4, 4)\"], \"glass_front_0_0\": [\"(0, 2)\"], \"frame_front_0_1\": [\"(4, 4)\"], \"door_front_0_1\": [\"(4, 4)\"], \"frame_front_0_2\": [\"(4, 4)\"], \"glass_front_0_2\": [\"(4, 1)\"], \"frame_front_0_3\": [\"(4, 4)\"], \"glass_front_0_3\": [\"(6, 1)\"], \"frame_right_0_0\": [\"(4, 4)\"], \"glass_right_0_0\": [\"(6, 3)\"], \"frame_right_0_1\": [\"(4, 4)\"], \"glass_right_0_1\": [\"(5, 4)\"], \"frame_right_0_2\": [\"(4, 4)\"], \"glass_right_0_2\": [\"(6, 6)\"], \"frame_back_0_0\": [\"(4, 4)\"], \"glass_back_0_0\": [\"(7, 3)\"], \"frame_back_0_1\": [\"(4, 4)\"], \"glass_back_0_1\": [\"(7, 7)\"], \"frame_back_0_2\": [\"(4, 4)\"], \"glass_back_0_2\": [\"(6, 2)\"], \"frame_back_0_3\": [\"(4, 4)\"], \"glass_back_0_3\": [\"(6, 4)\"], \"frame_left_0_0\": [\"(4, 4)\"], \"glass_left_0_0\": [\"(0, 0)\"], \"frame_left_0_1\": [\"(4, 4)\"], \"glass_left_0_1\": [\"(0, 2)\"], \"frame_left_0_2\": [\"(4, 4)\"], \"glass_left_0_2\": [\"(4, 0)\"], \"canopy_front\": [\"(2, 1)\"], \"canopy_post_0\": [\"(2, 2)\"], \"canopy_post_1\": [\"(2, 2)\"], \"frame_front_1_0\": [\"(4, 4)\"], \"glass_front_1_0\": [\"(1, 4)\"], \"frame_front_1_1\": [\"(4, 4)\"], \"glass_front_1_1\": [\"(1, 2)\"], \"frame_front_1_2\": [\"(4, 4)\"], \"glass_front_1_2\": [\"(5, 1)\"], \"frame_front_1_3\": [\"(4, 4)\"], \"glass_front_1_3\": [\"(0, 0)\"], \"frame_right_1_0\": [\"(4, 4)\"], \"glass_right_1_0\": [\"(1, 5)\"], \"frame_right_1_1\": [\"(4, 4)\"], \"glass_right_1_1\": [\"(0, 2)\"], \"frame_right_1_2\": [\"(4, 4)\"], \"glass_right_1_2\": [\"(6, 0)\"], \"frame_back_1_0\": [\"(4, 4)\"], \"glass_back_1_0\": [\"(3, 3)\"], \"frame_back_1_1\": [\"(4, 4)\"], \"glass_back_1_1\": [\"(5, 4)\"], \"frame_back_1_2\": [\"(4, 4)\"], \"glass_back_1_2\": [\"(2, 1)\"], \"frame_back_1_3\": [\"(4, 4)\"], \"glass_back_1_3\": [\"(3, 7)\"], \"frame_left_1_0\": [\"(4, 4)\"], \"glass_left_1_0\": [\"(1, 2)\"], \"frame_left_1_1\": [\"(4, 4)\"], \"glass_left_1_1\": [\"(2, 1)\"], \"frame_left_1_2\": [\"(4, 4)\"], \"glass_left_1_2\": [\"(1, 2)\"], \"parapet_main\": [\"(1, 1)\"], \"roofcap_main\": [\"(2, 1)\"], \"structure_union\": [\"(2, 1)\", \"(1, 1)\", \"(2, 2)\", \"(3, 3)\"], \"plant_roof_0_4\": [\"(5, 5)\"], \"plant_roof_0_5\": [\"(5, 5)\"], \"plant_roof_0_6\": [\"(5, 5)\"], \"plant_roof_1_0\": [\"(5, 5)\"], \"plant_roof_1_1\": [\"(5, 5)\"], \"plant_roof_3_1\": [\"(5, 5)\"], \"plant_roof_3_7\": [\"(5, 5)\"], \"plant_roof_5_1\": [\"(5, 5)\"], \"plant_roof_6_4\": [\"(5, 5)\"], \"plant_roof_7_2\": [\"(5, 5)\"], \"plant_roof_8_6\": [\"(5, 5)\"], \"plant_roof_9_1\": [\"(5, 5)\"], \"plant_roof_11_1\": [\"(5, 5)\"], \"plant_roof_11_5\": [\"(5, 5)\"] }",
+			"name": "真实编辑器打开配方恢复颜色和seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "共享材质身份及文件hash不变 SEA_Matte",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "共享材质身份及文件hash不变 SEA_Metal",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "共享材质身份及文件hash不变 SEA_Gloss",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "共享材质身份及文件hash不变 SEA_Emission",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "顶部随机房屋入口存在",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋真实按钮点击先确认",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋未保存或未应用输入先确认",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机确认前不改配方模型历史",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "取消随机保留输入和实际模型",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "失败路径同样需要确认",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机生成失败完整回滚模型输入历史",
+			"passed": true
+		},
+		{
+			"detail": "{ \"ok\": true, \"seed\": 17, \"reason\": \"\", \"attempts\": 1 }",
+			"name": "确认后真实随机生成成功",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机一次实际模型变化只提交一次历史",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机不改变当前文档身份和版本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋有最终结构mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋单连通闭合定向正体积",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋结构源非拼接可见mesh slab_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋结构源非拼接可见mesh wall_shell_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋结构源非拼接可见mesh belt_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋结构源非拼接可见mesh plinth_0",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋结构源非拼接可见mesh roof_main",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机房屋静态根无CSG或脚本",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机一次撤销恢复前房与未应用输入",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机重做恢复相同实际模型",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "未保存随机房再次替换仍需确认",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "同seed随机实际复现且无空历史",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "12_random_house真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "12_random_house截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1280, 800)\", \"screen\": \"(1280.0, 800.0)\", \"preview\": \"[P: (323.0, 180.0), S: (957.0, 569.0)]\", \"preview_height_ratio\": 0.71125, \"module_strip\": \"[P: (323.0, 91.0), S: (957.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1280.0, 658.0)]\", \"left_width\": 320.0, \"status_height\": 47.0 }",
+			"name": "主屏不被最小尺寸撑出容器 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1280, 800)\", \"screen\": \"(1280.0, 800.0)\", \"preview\": \"[P: (323.0, 180.0), S: (957.0, 569.0)]\", \"preview_height_ratio\": 0.71125, \"module_strip\": \"[P: (323.0, 91.0), S: (957.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1280.0, 658.0)]\", \"left_width\": 320.0, \"status_height\": 47.0 }",
+			"name": "实际模型预览面积门禁 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1280, 800)\", \"screen\": \"(1280.0, 800.0)\", \"preview\": \"[P: (323.0, 180.0), S: (957.0, 569.0)]\", \"preview_height_ratio\": 0.71125, \"module_strip\": \"[P: (323.0, 91.0), S: (957.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1280.0, 658.0)]\", \"left_width\": 320.0, \"status_height\": 47.0 }",
+			"name": "模块横栏对齐模型上方红框 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1280, 800)\", \"screen\": \"(1280.0, 800.0)\", \"preview\": \"[P: (323.0, 180.0), S: (957.0, 569.0)]\", \"preview_height_ratio\": 0.71125, \"module_strip\": \"[P: (323.0, 91.0), S: (957.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1280.0, 658.0)]\", \"left_width\": 320.0, \"status_height\": 47.0 }",
+			"name": "模块不换行增高挤压预览 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1280, 800)\", \"screen\": \"(1280.0, 800.0)\", \"preview\": \"[P: (323.0, 180.0), S: (957.0, 569.0)]\", \"preview_height_ratio\": 0.71125, \"module_strip\": \"[P: (323.0, 91.0), S: (957.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1280.0, 658.0)]\", \"left_width\": 320.0, \"status_height\": 47.0 }",
+			"name": "常驻顶部与底栏高度受控 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "(1280.0, 44.0)",
+			"name": "随机按钮同一行且不增加栏高 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机按钮三档完整可见且只连一次 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1280, 800)\", \"screen\": \"(1280.0, 800.0)\", \"preview\": \"[P: (323.0, 180.0), S: (957.0, 569.0)]\", \"preview_height_ratio\": 0.71125, \"module_strip\": \"[P: (323.0, 91.0), S: (957.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1280.0, 658.0)]\", \"left_width\": 320.0, \"status_height\": 47.0 }",
+			"name": "参数栏宽度可读且不过宽 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "预览不被全局滚动容器包裹 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 0(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 0(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 1(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 1(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 2(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 2(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 3(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 3(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 4(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 4(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 5(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 5(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 6(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 6(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 7(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 7(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 8(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 8(1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "末端模块点击并滚入视野 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "真实定尺寸布局截图 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窄屏双侧栏不同时挤占预览 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "(669.0, 569.0)",
+			"name": "槽位栏展开后预览仍可用 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "从宽窗口缩窄时自动收起多余侧栏",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "长提示不挤占编辑区域 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "复制完整提示而非省略文本 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "详情可选择复制完整提示 (1280, 800)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1000, 700)\", \"screen\": \"(1000.0, 700.0)\", \"preview\": \"[P: (288.0, 180.0), S: (712.0, 469.0)]\", \"preview_height_ratio\": 0.67, \"module_strip\": \"[P: (288.0, 91.0), S: (712.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1000.0, 558.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "主屏不被最小尺寸撑出容器 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1000, 700)\", \"screen\": \"(1000.0, 700.0)\", \"preview\": \"[P: (288.0, 180.0), S: (712.0, 469.0)]\", \"preview_height_ratio\": 0.67, \"module_strip\": \"[P: (288.0, 91.0), S: (712.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1000.0, 558.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "实际模型预览面积门禁 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1000, 700)\", \"screen\": \"(1000.0, 700.0)\", \"preview\": \"[P: (288.0, 180.0), S: (712.0, 469.0)]\", \"preview_height_ratio\": 0.67, \"module_strip\": \"[P: (288.0, 91.0), S: (712.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1000.0, 558.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "模块横栏对齐模型上方红框 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1000, 700)\", \"screen\": \"(1000.0, 700.0)\", \"preview\": \"[P: (288.0, 180.0), S: (712.0, 469.0)]\", \"preview_height_ratio\": 0.67, \"module_strip\": \"[P: (288.0, 91.0), S: (712.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1000.0, 558.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "模块不换行增高挤压预览 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1000, 700)\", \"screen\": \"(1000.0, 700.0)\", \"preview\": \"[P: (288.0, 180.0), S: (712.0, 469.0)]\", \"preview_height_ratio\": 0.67, \"module_strip\": \"[P: (288.0, 91.0), S: (712.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1000.0, 558.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "常驻顶部与底栏高度受控 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "(1000.0, 44.0)",
+			"name": "随机按钮同一行且不增加栏高 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机按钮三档完整可见且只连一次 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(1000, 700)\", \"screen\": \"(1000.0, 700.0)\", \"preview\": \"[P: (288.0, 180.0), S: (712.0, 469.0)]\", \"preview_height_ratio\": 0.67, \"module_strip\": \"[P: (288.0, 91.0), S: (712.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (1000.0, 558.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "参数栏宽度可读且不过宽 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "预览不被全局滚动容器包裹 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 0(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 0(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 1(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 1(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 2(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 2(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 3(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 3(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 4(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 4(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 5(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 5(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 6(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 6(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 7(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 7(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 8(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 8(1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "末端模块点击并滚入视野 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "真实定尺寸布局截图 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窄屏双侧栏不同时挤占预览 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "(712.0, 455.0)",
+			"name": "槽位栏展开后预览仍可用 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "长提示不挤占编辑区域 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "复制完整提示而非省略文本 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "详情可选择复制完整提示 (1000, 700)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(860, 600)\", \"screen\": \"(860.0, 600.0)\", \"preview\": \"[P: (288.0, 180.0), S: (572.0, 369.0)]\", \"preview_height_ratio\": 0.615, \"module_strip\": \"[P: (288.0, 91.0), S: (572.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (860.0, 458.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "主屏不被最小尺寸撑出容器 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(860, 600)\", \"screen\": \"(860.0, 600.0)\", \"preview\": \"[P: (288.0, 180.0), S: (572.0, 369.0)]\", \"preview_height_ratio\": 0.615, \"module_strip\": \"[P: (288.0, 91.0), S: (572.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (860.0, 458.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "实际模型预览面积门禁 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(860, 600)\", \"screen\": \"(860.0, 600.0)\", \"preview\": \"[P: (288.0, 180.0), S: (572.0, 369.0)]\", \"preview_height_ratio\": 0.615, \"module_strip\": \"[P: (288.0, 91.0), S: (572.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (860.0, 458.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "模块横栏对齐模型上方红框 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(860, 600)\", \"screen\": \"(860.0, 600.0)\", \"preview\": \"[P: (288.0, 180.0), S: (572.0, 369.0)]\", \"preview_height_ratio\": 0.615, \"module_strip\": \"[P: (288.0, 91.0), S: (572.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (860.0, 458.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "模块不换行增高挤压预览 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(860, 600)\", \"screen\": \"(860.0, 600.0)\", \"preview\": \"[P: (288.0, 180.0), S: (572.0, 369.0)]\", \"preview_height_ratio\": 0.615, \"module_strip\": \"[P: (288.0, 91.0), S: (572.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (860.0, 458.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "常驻顶部与底栏高度受控 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "(860.0, 44.0)",
+			"name": "随机按钮同一行且不增加栏高 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "随机按钮三档完整可见且只连一次 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "{ \"target\": \"(860, 600)\", \"screen\": \"(860.0, 600.0)\", \"preview\": \"[P: (288.0, 180.0), S: (572.0, 369.0)]\", \"preview_height_ratio\": 0.615, \"module_strip\": \"[P: (288.0, 91.0), S: (572.0, 42.0)]\", \"workspace\": \"[P: (0.0, 91.0), S: (860.0, 458.0)]\", \"left_width\": 285.0, \"status_height\": 47.0 }",
+			"name": "参数栏宽度可读且不过宽 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "预览不被全局滚动容器包裹 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 0(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 0(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 1(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 1(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 2(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 2(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 3(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 3(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 4(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 4(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 5(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 5(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 6(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 6(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 7(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 7(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮只触发一次 8(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "模块按钮保持单行 8(860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "末端模块点击并滚入视野 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "真实定尺寸布局截图 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "窄屏双侧栏不同时挤占预览 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "(572.0, 355.0)",
+			"name": "槽位栏展开后预览仍可用 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "长提示不挤占编辑区域 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "复制完整提示而非省略文本 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "详情可选择复制完整提示 (860, 600)",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "默认模组入口打开选择窗",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "载入模组前明确确认且草稿不变",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "取消载入保留未应用输入",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "11_compact_editor真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "11_compact_editor截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构损毁UI基线",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞滑块 center_u",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞滑块 center_y",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞滑块 width",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞滑块 height",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞滑块 roughness",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞滑块 seed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "启用结构大洞",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞改变实际mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞拖拽宽4米",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞拖拽宽4.8米",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞一次拖动一次撤销",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞形状 ellipse",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_ellipse真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_ellipse截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞形状 jagged",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_jagged真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_jagged截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞形状 arch",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_arch真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_arch截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞形状 breach",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_breach真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_breach截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "结构洞中心不在立面内；roof/slab不支持",
+			"name": "结构洞越界拒绝",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞失败保原配方/预览",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞失败保滑块输入",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞修正继续",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_ui真实渲染图",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "damage_ui截图落盘",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞五件bundle保存",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞静态重载宿主接口",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "结构洞重载实际闭合mesh",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "清除结构洞",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "清除结构洞状态",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "清除结构洞恢复实际完整几何",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "不改当前编辑scene",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "不改编辑树暂停",
+			"passed": true
+		}
+	],
+	"enginehint": true,
+	"failures": [],
+	"input_method": "真实HSlider值和drag信号，经Timer自动提交；非人工鼠标操作",
+	"is_playing": false,
+	"layout_metrics": [
+		{
+			"left_width": 320.0,
+			"module_strip": "[P: (323.0, 91.0), S: (957.0, 42.0)]",
+			"preview": "[P: (323.0, 180.0), S: (957.0, 569.0)]",
+			"preview_height_ratio": 0.71125,
+			"screen": "(1280.0, 800.0)",
+			"status_height": 47.0,
+			"target": "(1280, 800)",
+			"workspace": "[P: (0.0, 91.0), S: (1280.0, 658.0)]"
+		},
+		{
+			"left_width": 285.0,
+			"module_strip": "[P: (288.0, 91.0), S: (712.0, 42.0)]",
+			"preview": "[P: (288.0, 180.0), S: (712.0, 469.0)]",
+			"preview_height_ratio": 0.67,
+			"screen": "(1000.0, 700.0)",
+			"status_height": 47.0,
+			"target": "(1000, 700)",
+			"workspace": "[P: (0.0, 91.0), S: (1000.0, 558.0)]"
+		},
+		{
+			"left_width": 285.0,
+			"module_strip": "[P: (288.0, 91.0), S: (572.0, 42.0)]",
+			"preview": "[P: (288.0, 180.0), S: (572.0, 369.0)]",
+			"preview_height_ratio": 0.615,
+			"screen": "(860.0, 600.0)",
+			"status_height": 47.0,
+			"target": "(860, 600)",
+			"workspace": "[P: (0.0, 91.0), S: (860.0, 458.0)]"
+		}
+	],
+	"passed": true,
+	"scene_unchanged": true,
+	"timings": [
+		{
+			"label": "框宽0.22自动预览",
+			"result": {
+				"fields": [
+					"architecture_window_frame_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 1049
+		},
+		{
+			"label": "框宽2.5倍",
+			"result": {
+				"fields": [
+					"architecture_window_frame_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 1060
+		},
+		{
+			"label": "层高不足必须拒绝",
+			"result": {
+				"fields": [
+					"architecture_window_height"
+				],
+				"ok": false,
+				"reason": "楼层与立面组合覆盖后的窗洞越界"
+			},
+			"wait_and_build_ms": 6
+		},
+		{
+			"label": "修正无效输入",
+			"result": {
+				"fields": [
+					"architecture_window_height"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 1080
+		},
+		{
+			"label": "2.5倍窗和框真实组合",
+			"result": {
+				"fields": [
+					"architecture_window_width",
+					"architecture_window_height",
+					"architecture_window_frame_width",
+					"architecture_window_frame_depth",
+					"architecture_window_glass_thickness",
+					"architecture_window_sill_projection",
+					"architecture_window_sill_thickness",
+					"architecture_window_sill_extension"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 352
+		},
+		{
+			"label": "floor局部实时预览",
+			"result": {
+				"fields": [
+					"architecture_window_frame_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 351
+		},
+		{
+			"label": "facade局部实时预览",
+			"result": {
+				"fields": [
+					"architecture_window_frame_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 356
+		},
+		{
+			"label": "single局部实时预览",
+			"result": {
+				"fields": [
+					"architecture_window_frame_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 397
+		},
+		{
+			"label": "植物幅度0.5自动预览",
+			"result": {
+				"fields": [
+					"vegetation_variation"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 378
+		},
+		{
+			"label": "植物幅度1自动预览",
+			"result": {
+				"fields": [
+					"vegetation_variation"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 382
+		},
+		{
+			"label": "植物全零权重原子拒绝",
+			"result": {
+				"fields": [
+					"growth_medium"
+				],
+				"ok": false,
+				"reason": "growth_weights必须是三个非负数且总和大于0"
+			},
+			"wait_and_build_ms": 8
+		},
+		{
+			"label": "植物修正权重恢复",
+			"result": {
+				"fields": [
+					"growth_medium"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 423
+		},
+		{
+			"label": "植物随机开关自动预览",
+			"result": {
+				"fields": [
+					"vegetation_random_enabled"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 382
+		},
+		{
+			"label": "植物seed滑块自动预览",
+			"result": {
+				"fields": [
+					"vegetation_seed"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 383
+		},
+		{
+			"label": "植物重新开启随机",
+			"result": {
+				"fields": [
+					"vegetation_random_enabled"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 390
+		},
+		{
+			"label": "植物密度滑块自动预览",
+			"result": {
+				"fields": [
+					"vegetation_density"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 424
+		},
+		{
+			"label": "Matte粗糙度实例实时预览",
+			"result": {
+				"fields": [
+					"shading_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 412
+		},
+		{
+			"label": "固定窗手动选第64格真实预览",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 624
+		},
+		{
+			"label": "wall独立64格选色",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 631
+		},
+		{
+			"label": "pillar独立64格选色",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 621
+		},
+		{
+			"label": "band独立64格选色",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 622
+		},
+		{
+			"label": "frame独立64格选色",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 621
+		},
+		{
+			"label": "plant独立64格选色",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 642
+		},
+		{
+			"label": "auto种子真实UV预览",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 637
+		},
+		{
+			"label": "auto种子拖动第一次",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 644
+		},
+		{
+			"label": "auto种子拖动第二次",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 634
+		},
+		{
+			"label": "恢复相同seed",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 642
+		},
+		{
+			"label": "按共享材质球SEA_Matte选格",
+			"result": {
+				"fields": [
+					"palette_settings"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 643
+		},
+		{
+			"label": "启用结构大洞",
+			"result": {
+				"fields": [
+					"structural_damage_enabled"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 921
+		},
+		{
+			"label": "结构洞拖拽宽4米",
+			"result": {
+				"fields": [
+					"structural_damage_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 907
+		},
+		{
+			"label": "结构洞拖拽宽4.8米",
+			"result": {
+				"fields": [
+					"structural_damage_width"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 916
+		},
+		{
+			"label": "结构洞形状 ellipse",
+			"result": {
+				"fields": [
+					"structural_damage_shape"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 908
+		},
+		{
+			"label": "结构洞形状 jagged",
+			"result": {
+				"fields": [
+					"structural_damage_shape"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 906
+		},
+		{
+			"label": "结构洞形状 arch",
+			"result": {
+				"fields": [
+					"structural_damage_shape"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 904
+		},
+		{
+			"label": "结构洞形状 breach",
+			"result": {
+				"fields": [
+					"structural_damage_shape"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 900
+		},
+		{
+			"label": "结构洞越界拒绝",
+			"result": {
+				"fields": [
+					"structural_damage_center_y"
+				],
+				"ok": false,
+				"reason": "结构洞中心不在立面内；roof/slab不支持"
+			},
+			"wait_and_build_ms": 197
+		},
+		{
+			"label": "结构洞修正继续",
+			"result": {
+				"fields": [
+					"structural_damage_center_y"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 926
+		},
+		{
+			"label": "清除结构洞",
+			"result": {
+				"fields": [
+					"structural_damage_enabled"
+				],
+				"ok": true,
+				"reason": ""
+			},
+			"wait_and_build_ms": 927
+		}
+	],
+	"visual_acceptance": "需主线程目检，截图非空不等于美术终验"
+}

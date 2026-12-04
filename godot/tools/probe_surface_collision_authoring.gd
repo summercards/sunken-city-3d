@@ -13,6 +13,12 @@ func _run() -> void:
 	var sites := scene.get_node("World/SeaStructures")
 	var shop := sites.get_node("floating_shop")
 	var arcade := sites.get_node("rooftop_arcade")
+	if OS.get_environment("SEA_DOCK_COLLISION_ONLY") == "1":
+		_export_dock_changes(shop, arcade)
+		scene.free()
+		print("[surface-collision-authoring] complete")
+		quit()
+		return
 	var neon := sites.get_node("neon_garden_quarter")
 	var ranch := sites.get_node("rooftop_ranch")
 	var bedroom := scene.get_node("World/Interior")
@@ -25,7 +31,7 @@ func _run() -> void:
 	_export("aqua_collision", aqua.find_child("unit_01", true, false), ["."], [], 12288)
 	_export("shop_deck_collision", shop.get_node("Visual"), ["Structure/deck_001"], [], 8192, true)
 	_export("shop_walls_collision", shop.get_node("Visual"), [], ["glass_bay_", "back_panel_", "back_door_", "rail_bar_", "rail_corner_"], 8192, true)
-	_export("arcade_deck_collision", arcade, ["Visual/deck_surface_002", "Visual/arcade_blue_333", "Visual/arcade_yellow_334", "Visual/heater_339"], ["brick_mortar_", "window_", "loft_deck_"], 8192)
+	_export_dock_changes(shop, arcade)
 	_export("arcade_hull_collision", arcade, ["Visual/float_base_001"], [], 4096)
 	var stair_foot := neon.get_node("Visual/StairFoot")
 	_export("neon_stair_foot_collision", stair_foot, ["Deck"], [], 12288)
@@ -53,7 +59,13 @@ func _run() -> void:
 	print("[surface-collision-authoring] complete")
 	quit()
 
-func _export(label: String, source: Node3D, paths: Array, prefixes: Array, layer: int, moving := false) -> void:
+func _export_dock_changes(shop: Node3D, arcade: Node3D) -> void:
+	_export("arcade_west_deck_collision", arcade.get_node("Visual/deck_surface_002"), ["Visual"], [], 8192)
+	_export("arcade_deck_collision", arcade, ["Visual/arcade_blue_333", "Visual/arcade_yellow_334", "Visual/heater_339"], ["brick_mortar_", "window_", "loft_deck_"], 8192)
+	_export("shop_fender_collision", shop.get_node("Visual/Furnishings/fender_001"), ["Visual"], [], 4096, true)
+	_export("shop_waterline_collision", shop.get_node("Visual"), ["UnderwaterVisual/hull_001"], [], 4096, true, Vector2(-0.5, 0.3))
+
+func _export(label: String, source: Node3D, paths: Array, prefixes: Array, layer: int, moving := false, height_band := Vector2(-INF, INF)) -> void:
 	var faces := PackedVector3Array()
 	for path: String in paths:
 		var node := source.get_node_or_null(path) as Node3D
@@ -66,6 +78,8 @@ func _export(label: String, source: Node3D, paths: Array, prefixes: Array, layer
 			if str(node.name).begins_with(prefix):
 				faces.append_array(_faces(node, _pose(source, node)))
 				break
+	if height_band.x != -INF:
+		faces = _faces_at_waterline(faces, height_band)
 	if faces.is_empty():
 		push_error(label + " no geometry")
 		return
@@ -87,6 +101,16 @@ func _export(label: String, source: Node3D, paths: Array, prefixes: Array, layer
 	ResourceSaver.save(packed, "res://outputs/" + label + ".scn", ResourceSaver.FLAG_COMPRESS)
 	body.free()
 	print(label, " faces=", faces.size() / 3)
+
+func _faces_at_waterline(faces: PackedVector3Array, band: Vector2) -> PackedVector3Array:
+	var result := PackedVector3Array()
+	for i in range(0, faces.size(), 3):
+		var section := PackedVector3Array([faces[i], faces[i + 1], faces[i + 2]])
+		section = Geometry3D.clip_polygon(section, Plane(Vector3.DOWN, -band.x))
+		section = Geometry3D.clip_polygon(section, Plane(Vector3.UP, band.y))
+		for j in range(1, section.size() - 1):
+			result.append_array(PackedVector3Array([section[0], section[j], section[j + 1]]))
+	return result
 
 func _pose(root_node: Node3D, node: Node3D) -> Transform3D:
 	var pose := Transform3D.IDENTITY

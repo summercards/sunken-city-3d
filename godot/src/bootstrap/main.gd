@@ -24,6 +24,9 @@ const MarkersScript = preload("res://src/ui/landing_markers.gd")
 const CharacterScript = preload("res://src/player/character.gd")
 const PropsScript = preload("res://src/pickups/sea_props.gd")
 const DiveSession = preload("res://src/diving/dive_session.gd")
+const KeepsakeService = preload("res://src/keepsakes/keepsake_service.gd")
+const KeepsakeSnapshot = preload("res://src/keepsakes/keepsake_snapshot.gd")
+const RoomDecoration = preload("res://src/room/room_decoration_controller.gd")
 const GatherFieldScript = preload("res://src/gathering/gather_field.gd")
 const BuildFieldScript = preload("res://src/construction/build_field.gd")
 const FarmFieldScript = preload("res://src/farming/farm_field.gd")
@@ -95,6 +98,8 @@ var actor_controller = preload("res://src/player/actor_controller.gd").new()
 var room_service = preload("res://src/room/room_service.gd").new()
 var room_controller = preload("res://src/room/room_controller.gd").new()
 var room: Node3D
+var room_decoration: RoomDecoration
+var keepsakes: KeepsakeService
 var sunroom_surface: Node3D
 var sunroom_view: Node3D
 ## 截图/回归用：把鼠标「钉」在某个屏幕位置（真实鼠标在 headless 截图里永远在 0,0）。
@@ -266,6 +271,8 @@ func _ready() -> void:
 	_setup_npc_systems()
 	_setup_workshop()
 	_setup_quick_tools()
+	_setup_keepsakes()
+	_setup_room_decoration()
 	_setup_save_registry()
 	_setup_avatar()
 	# 提前准备漂流物和建造所需的水域占用查询。
@@ -525,8 +532,8 @@ func save_game(path := "", quiet := false, toast_seconds := 2.6) -> Dictionary:
 		return {"ok": false, "reason": "打捞进行中不能存档"}
 	var target := path if path != "" else _save_path
 	if _save_protected and target == _save_path:
-		return {"ok":false,"reason":"Original slot protected after failed load; choose another slot"}
-	var res: Dictionary = SaveGameLib.write(target, self)
+		return {"ok":false,"reason":"原存档读取失败，已保护旧档不被覆盖；按 F9 可重试读档，或重置存档（旧档会归档保留）"}
+	var res: Dictionary = SaveGameLib.write(target, self, Callable(self, "_repair_world_pose"))
 	_autosave_left = AUTOSAVE_SECONDS
 	if not quiet:
 		if res.get("ok", false):
@@ -547,7 +554,8 @@ func load_game(path := "") -> Dictionary:
 		return {"ok": false, "reason": "潜水时不能读档"}
 	var target := path if path != "" else _save_path
 	# 启动加载必须用完整注册表做语义校验；仅通过 wire/schema 的主档不能挤掉可恢复备份。
-	var doc: Dictionary = SaveGameLib.read_recoverable(target, save_registry)
+	# 设施被搬动导致的老姿态由宿主修复，修完仍走同一套完整校验。
+	var doc: Dictionary = SaveGameLib.read_recoverable(target, save_registry, Callable(self, "_repair_world_pose"))
 	if not doc.get("ok", false):
 		hud.toast(str(doc.get("reason", "读档失败")))
 		print("[save] load %s failed: %s" % [target, doc.get("reason", "")])
@@ -560,13 +568,22 @@ func load_game(path := "") -> Dictionary:
 	# 显式替代档成功后接管该槽；不能回头自动覆盖受保护的坏槽。
 	_save_path = target
 	_autosave_left = AUTOSAVE_SECONDS
+	# 修好的姿态要立刻落盘：否则每次启动都重算一遍，而且下一次普通写盘
+	# 会把「校验不过的旧文件」当坏档拒绝。写失败不否定本次内存读档。
+	if doc.get("repaired", false):
+		var written: Dictionary = SaveGameLib.write(target, self, Callable(self, "_repair_world_pose"))
+		print("[save] repaired world pose persisted=%s %s" % [str(written.get("ok", false)), str(written.get("reason", ""))])
 	# 读档后如果人已经在岸上，同样按「岸上免费补满」给满水壶。
 	# 存档里可能存着 0 滴水 —— 那是旧版本卡死局留下的，不该让它继续卡住。
 	if actor_controller != null and actor_controller.mode() == 0 and Economy.farm != null:
 		Economy.farm.refill()
-	hud.toast("已读档 · %s" % str(doc.get("snapshot", {}).get("saved_at", "上次进度")))
-	print("[save] load %s ok (v%d%s)" % [target, int(doc.get("version", 0)),
-		", migrated" if doc.get("migrated", false) else ""])
+	var message := "已读档 · %s" % str(doc.get("snapshot", {}).get("saved_at", "上次进度"))
+	if doc.get("repaired", false):
+		message += " · " + str(doc.get("repair_note", "场景已改动，角色已移到安全位置"))
+	hud.toast(message, 5.0 if doc.get("repaired", false) else 2.6)
+	print("[save] load %s ok (v%d%s%s)" % [target, int(doc.get("version", 0)),
+		", migrated" if doc.get("migrated", false) else "",
+		", repaired: " + str(doc.get("repair_note", "")) if doc.get("repaired", false) else ""])
 	return res
 
 
@@ -890,6 +907,7 @@ func _surface_movement_held() -> bool:
 func _on_surface_focus_exited() -> void:
 	_surface_has_focus = false
 	_boat_wait_for_neutral = true
+	if is_instance_valid(room_decoration): room_decoration.close()
 	if not is_inside_tree(): return
 	if is_instance_valid(cam):
 		cam.rotating = false
@@ -1076,7 +1094,7 @@ func _set_shore_uniforms() -> void:
 	# Slice actual visible scene geometry at sea level; no hand-authored shore boxes.
 	var shore_region: Rect2 = get_node("Camera").pan_bounds.grow(24.0)
 	var shore_roots: Array = [_zone_nodes["zone1"],_zone_nodes["zone5"]] if Scope.minimal() else [get_node("World/Environment"),get_node("World/Zones")]
-	# 区块之外的海上结构也要有吃水线（SEA-OCEAN-R23）。
+	# 区块之外的海上结构也要有吃水线（SEA-OCEAN-R24）。
 	#
 	# `World/SeaStructures` 里的东西没有 ZoneScene：船的水面阻挡早就单独收集了
 	# （`_water_shapes()`），但岸线图只扫 zone 根节点 —— 于是「船知道这块东西
@@ -1090,10 +1108,20 @@ func _set_shore_uniforms() -> void:
 	var outlines: Array = []
 	if structures != null:
 		for item in structures.get_children():
-			outlines.append_array(_structure_outline(item))
+			var geometry := _structure_shore_geometry(item)
+			if geometry != null:
+				shore_roots.append(geometry)
+			else:
+				outlines.append_array(_structure_outline(item))
 		var extent := _subtree_xz_bounds(structures)
 		if extent.has_area(): shore_region = shore_region.merge(extent)
 	water_node.rebuild_shoreline(shore_roots,shore_region,outlines)
+
+
+## 有真实水线几何的设施显式声明采样子树，不再用导航轮廓兜底。
+func _structure_shore_geometry(item: Node) -> Node3D:
+	var path: NodePath = item.get_meta("shore_geometry_path", NodePath())
+	return null if path.is_empty() else item.get_node_or_null(path) as Node3D
 
 
 ## 一个海上结构在水面处的占地轮廓（世界 XZ）。
@@ -1537,6 +1565,7 @@ func _setup_trade() -> void:
 			if order_panel != null and order_panel.is_open():
 				order_panel.refresh())
 	_bind_supply_counter()
+	_bind_occlusion_reveals()
 	var fishery_zone: Node3D = _zone_nodes.get("zone1")
 	_fishery_visual = _salvage_site.get_node("WildFishery")
 	_fishery_visual.configure(fishery_zone, water_node)
@@ -1614,6 +1643,21 @@ func _bind_supply_counter() -> void:
 	var counter := shop.get_node_or_null("Objects/SupplyCounter")
 	if counter != null and counter.has_signal("opened"):
 		counter.opened.connect(_open_supply)
+
+
+## 街区级遮挡透视：室内 / 隧道 / 船在建筑背面，都要能看见人。
+##
+## 礼品商店那套（RoofReveal + SightlineReveal）只认单间店铺，街区有 452 个实例、
+## 66 种组件，逐个列 asset_id 不现实。这里由 `occlusion_reveal.gd` 按类别后缀自己选件，
+## Main 只负责两件事：把玩家与相机交进去、别在编辑器里插手。
+func _bind_occlusion_reveals() -> void:
+	for zone_id in _zone_nodes:
+		var zone: Node = _zone_nodes[zone_id]
+		var reveal := zone.get_node_or_null("OcclusionReveal")
+		if reveal != null and reveal.has_method("configure_subject"):
+			reveal.configure_subject(player, cam)
+			if reveal.has_method("configure_story_mode"):
+				reveal.configure_story_mode(func() -> int: return actor_controller.mode())
 
 
 func _open_supply(_counter: Node3D) -> void:
@@ -2007,6 +2051,9 @@ func _on_click_command(command: String) -> void:
 	if _title_active or (sleep_cycle != null and sleep_cycle.busy): return
 	if building_controller!=null and building_controller.active and command not in ["craft","save"]: building_controller.close()
 	if not Scope.command_enabled(command): return
+	if is_instance_valid(room_decoration) and room_decoration.is_open() and command not in ["room_exit", "save", "load_menu", "load", "reset"]:
+		if command == "cancel": room_decoration.close()
+		return
 	if command != "cancel" and (salvage_panel.is_open() or order_panel.is_open()):
 		hud.toast("请先关闭当前操作面板")
 		return
@@ -2033,13 +2080,17 @@ func _on_click_command(command: String) -> void:
 			if salvage_panel.is_open(): salvage_panel.cancel()
 			elif order_panel.is_open(): order_panel.set_open(false)
 			else: _cancel_action()
+		"room_decorate":
+			if is_instance_valid(room_decoration) and not input_blocked(): room_decoration.open()
 		"room_exit":
 			if room_service.inside:
+				if is_instance_valid(room_decoration): room_decoration.close()
 				actor_controller.cancel()
 				interactor.require_release()
 				hover.hide_near_focus()
 				room_controller.exit()
 		"save": save_game()
+		"load_menu": hud.menu.show_menu("load")
 		"load":
 			_cancel_action()
 			load_game()
@@ -2068,6 +2119,7 @@ func _on_click_command(command: String) -> void:
 
 ## 按下必须发生在世界里；拖出去再拖回来也仍是拖动。
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(room_decoration): room_decoration.track_pointer(event)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_world_press = false
 		_dragged = false
@@ -2082,6 +2134,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hud.narrative_active():
 		_world_press=false
+		return
+	if is_instance_valid(room_decoration) and room_decoration.is_open():
+		if room_decoration.handle_world_input(event): get_viewport().set_input_as_handled()
 		return
 	if workshop_host != null and workshop_host.is_open():
 		_world_press = false
@@ -2154,13 +2209,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and not input_blocked():
 		var world_key: int = event.physical_keycode if event.physical_keycode else event.keycode
+		if world_key in [KEY_T, KEY_V] and keepsakes != null and _keepsake_controls_available():
+			keepsakes.request_release(world_key == KEY_V)
+			get_viewport().set_input_as_handled()
+			return
 		if world_key == KEY_ALT:
 			_world_press = false
 			if quick_tools != null: quick_tools.toggle()
 			get_viewport().set_input_as_handled()
 			return
-		if world_key == KEY_X and room_service.inside:
-			_on_click_command("room_exit")
+		if world_key in [KEY_I, KEY_X] and room_service.inside:
+			_on_click_command("room_decorate" if world_key == KEY_I else "room_exit")
 			get_viewport().set_input_as_handled()
 			return
 		if world_key == KEY_K:
@@ -2563,29 +2622,8 @@ func _on_dive_exited() -> void:
 	hud.set_diving(false)
 	hud.toast("回到水面")
 
-func _dive_source_at(boat_position: Vector3) -> String:
-	# 家园海域：阳光房附近与「家园海底」共用一套世界坐标，下水点即入水点。
-	var home := preload("res://src/diving/dive_map_catalog.gd").home_map()
-	if not home.is_empty() and preload("res://src/diving/dive_map_catalog.gd").is_home_water(boat_position, _home_seabed_anchor()):
-		return "home_seabed"
-	if actor_controller != null and actor_controller.mode() == GameState.Mode.ASHORE:
-		return GameState.current_zone
-	# Nearest installed, enabled sea area wins. Anchors come from live scene landings,
-	# never zones.json reference origins; moving a facility moves its catchment.
-	var chosen := ""
-	var nearest := INF
-	for id in _zone_nodes:
-		if not Scope.zone_enabled(str(id)): continue
-		if preload("res://src/diving/dive_map_catalog.gd").get_map(str(id)).is_empty(): continue
-		var zone = _zone_nodes[id]
-		var points: Array = zone.landing_points()
-		for point in points:
-			var anchor: Vector3 = point.global_position
-			var distance := Vector2(anchor.x-boat_position.x,anchor.z-boat_position.z).length_squared()
-			if distance < nearest or (is_equal_approx(distance,nearest) and str(id) < chosen):
-				nearest = distance
-				chosen = str(id)
-	return chosen
+func _dive_source_at(position: Vector3) -> String:
+	return str(preload("res://src/diving/dive_grid.gd").resolve(position).get("source", ""))
 
 
 ## 阳光房的真实海面位置由手摆场景决定，不写死在脚本里；挪动木屋会一起挪动入水归属。
@@ -2626,10 +2664,9 @@ func _on_dive() -> void:
 	# The surface actor keeps its original mode and position while removed from tree.
 	# The separate dive map owns its diver, camera, environment and HUD.
 	# 世界对齐地图要用角色的真实落水点：岸上取人、船上取船。
-	var entry := boat.position
+	var entry := boat.global_position
 	if actor_controller.mode() == GameState.Mode.ASHORE: entry = player.global_position
-	var source: String = _dive_source_at(entry)
-	dive.request_dive(entry, source)
+	dive.request_dive(entry)
 
 
 ## 建造页直接进入前往和自动交付流程。
@@ -3470,8 +3507,112 @@ func _on_npc_interaction_requested(npc_id: String = "") -> Dictionary:
 		"dialogue_active": hud.narrative_active()
 	}
 
+func _keepsake_controls_available() -> bool:
+	return _surface_has_focus and not get_tree().paused and not _title_active and not _exhausted_rest \
+		and not workshop_host.is_open() and not sleep_cycle.busy and not room_controller.busy \
+		and not dive.active and not dive.switching and not building_controller.active \
+		and actor_controller.state_id() in ["ashore_idle", "strolling", "interacting"]
+
+func _setup_keepsakes() -> void:
+	keepsakes = KeepsakeService.new()
+	keepsakes.name = "Keepsakes"
+	keepsakes.room_query = func() -> bool: return room_service.inside
+	keepsakes.carry_query = func() -> bool: return _keepsake_controls_available() and (not is_instance_valid(room_decoration) or not room_decoration.is_open())
+	keepsakes.enabled_query = func() -> bool: return _keepsake_controls_available() and not input_blocked()
+	keepsakes.release_query = func() -> bool: return actor_controller.state_id() == "ashore_idle"
+	keepsakes.day_query = func() -> int: return int(world_clock.day)
+	keepsakes.notify = func(text: String) -> void: hud.toast(text)
+	keepsakes.sea_level = WATER_LEVEL
+	keepsakes.configure(Economy.inventory, player, world_root, room)
+	add_child(keepsakes)
+	hud.keepsake_options = _keepsake_pocket_options
+	hud.keepsake_command = _keepsake_pocket_command
+	dive.keepsake_taken = keepsakes.dive_taken
+	dive.keepsake_collect = keepsakes.collect_dive
+	dive.keepsake_day = keepsakes.day_query
+	dive.keepsake_held = keepsakes.held_id
+	dive.keepsake_release = keepsakes.release_dive
+	dive.keepsake_drops_query = keepsakes.dive_drops
+	dive.keepsake_drops_commit = keepsakes.store_dive_drops
+
+func _setup_room_decoration() -> void:
+	if not is_instance_valid(room): return
+	room_decoration = RoomDecoration.new()
+	room_decoration.name = "RoomDecoration"
+	add_child(room_decoration)
+	var view := preload("res://src/ui/room_decoration_panel.gd").new()
+	view.name = "RoomDecorationPanel"
+	hud.mount_room_decoration_panel(view)
+	room_decoration.configure(room, cam, view, {"available": _room_decoration_available,
+		"items": keepsakes.decoration_items, "problem": keepsakes.decoration_problem,
+		"commit": keepsakes.place_room_decoration, "reclaim": keepsakes.reclaim_room_decoration,
+		"label": ItemDB.label, "notify": hud.toast})
+	keepsakes.room_decoration_query = func() -> bool: return room_decoration.is_open() and _room_decoration_available()
+	keepsakes.room_decoration_plan = room_decoration.placement_plan
+	keepsakes.room_use = func(function_id: String, item_id: String, body: RigidBody3D) -> Dictionary:
+		return _use_room_keepsake(function_id, item_id, body)
+	room_decoration.active_changed.connect(_on_room_decoration_changed)
+	room_decoration.command_requested.connect(_on_click_command)
+	room_controller.exited.connect(room_decoration.close)
+	Economy.inventory.changed.connect(func(_id: String, _delta: int) -> void: room_decoration.catalog_changed())
+	Economy.inventory.order_changed.connect(room_decoration.catalog_changed)
+	# Chain into the same owned modal arbiter as the building, workshop and shop panels.
+	var previous_query: Callable = hud.owned_modal_query
+	var previous_close: Callable = hud.owned_modal_close
+	var previous_input: Callable = hud.owned_modal_input
+	var previous_camera: Callable = hud.owned_modal_camera_query
+	hud.owned_modal_query = func() -> bool: return room_decoration.is_open() or (previous_query.is_valid() and previous_query.call())
+	hud.owned_modal_close = func() -> void:
+		if room_decoration.is_open(): room_decoration.close()
+		elif previous_close.is_valid(): previous_close.call()
+	hud.owned_modal_input = func(event: InputEvent) -> bool:
+		return room_decoration.handle_key(event) if room_decoration.is_open() else (previous_input.is_valid() and previous_input.call(event))
+	hud.owned_modal_camera_query = func() -> bool:
+		return room_decoration.allows_camera() if room_decoration.is_open() else (previous_camera.is_valid() and previous_camera.call())
+
+func _room_decoration_available() -> bool:
+	return room_service.inside and _keepsake_controls_available() and not hud.narrative_active() \
+		and actor_controller.state_id() in ["ashore_idle", "strolling"]
+
+func _use_room_keepsake(function_id: String, item_id: String, _body: RigidBody3D) -> Dictionary:
+	# Functional keepsakes opt into this port through item data. No current item
+	# claims a function yet; ordinary decorations therefore remain inert after close.
+	match function_id:
+		"": return {"ok": false, "reason": "这个摆件没有可用功能"}
+		_: return {"ok": false, "reason": "%s 暂无可用功能" % ItemDB.label(item_id)}
+
+func _on_room_decoration_changed(active: bool) -> void:
+	_world_press = false
+	_dragged = false
+	if active:
+		_cancel_pending_pick()
+		actor_controller.cancel()
+		interactor.active = false
+		if hover != null: hover.clear()
+	else:
+		_boat_wait_for_neutral = true
+	interactor.require_release()
+	hud.set_external_modal(hud.owned_modal_query.call() or hud.menu.external_open(), false)
+
+func _keepsake_pocket_options(id: String) -> Array:
+	if not ItemDB.is_keepsake(id): return []
+	if keepsakes.held_id() == id: return [{"id": "keepsake_stow", "label": "收起手持物"}]
+	return [{"id": "keepsake_hold", "label": "拿在手上", "disabled": not _keepsake_controls_available()}]
+
+func _keepsake_pocket_command(id: String, command: String) -> Dictionary:
+	if command == "keepsake_stow" and keepsakes.held_id() == id:
+		keepsakes.stow()
+		interactor.require_release()
+		return {"ok": true, "message": "已收起纪念品"}
+	if command != "keepsake_hold": return {"ok": false, "reason": "这项操作不可用"}
+	var result := keepsakes.equip(id)
+	if result.get("ok", false):
+		interactor.require_release()
+		result.message = "手持：%s · T 丢出%s" % [ItemDB.label(id), " · V 摆放" if room_service.inside else ""]
+	return result
+
 func _setup_save_registry() -> void:
-	save_registry.busy_query = func(): return dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() or npc_service.is_busy() or props.is_busy() or sleep_cycle.busy or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
+	save_registry.busy_query = func(): return dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() or npc_service.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
 	var schemas: Dictionary = preload("res://src/save/save_schema.gd").schemas()
 	save_registry.register("profile",avatar_profile.to_dict,avatar_profile.from_dict,schemas.profile,avatar_profile.to_dict(),avatar_profile.validate_snapshot,[avatar_profile])
 	save_registry.snapshot_validator = _validate_building_world
@@ -3485,6 +3626,8 @@ func _setup_save_registry() -> void:
 	save_registry.register("game",capture_world_state,restore_world_state,schemas.game,capture_world_state(),Callable(),[GameState])
 	save_registry.register("room",room_service.to_dict,room_service.from_dict,schemas.room,room_service.to_dict(),room_service.validate_snapshot,[room_service])
 	save_registry.register("npc",npc_service.to_dict,npc_service.from_dict,schemas.npc,npc_service.to_dict(),npc_service.validate_snapshot,[npc_service])
+	save_registry.register("keepsakes", keepsakes.to_dict, keepsakes.from_dict, schemas.keepsakes,
+		KeepsakeSnapshot.empty(), KeepsakeSnapshot.validate, [keepsakes])
 	save_registry.restored.connect(_after_restore)
 
 func capture_world_state() -> Dictionary:
@@ -3572,6 +3715,7 @@ func restore_world_state(data: Dictionary) -> void:
 	GameState.enter_zone(zone_id)
 
 func _after_restore() -> void:
+	if is_instance_valid(room_decoration): room_decoration.close()
 	for id: String in building.take_introduced_planters():
 		Economy.farm.restore_retired_workshop_crop("dynamic/" + id)
 	player.apply_avatar(avatar_profile.query())
@@ -3674,6 +3818,70 @@ static func _is_retired_workshop_park(pose: Array) -> bool:
 	var center := Vector2(pose[0], pose[2])
 	return center.distance_to(Vector2(16.42,15.91)) < 0.25 or center.distance_to(Vector2(17.725,27.725)) < 0.25
 
+## 场景设施被手工搬走后，旧档保存的站位会落在「已经搬走的地面」上。
+## 这是场景改动造成的姿态失效，不是进度损坏：只把角色/船迁回同区现存泊位，
+## 其他模块原样保留；迁移后仍由注册表完整校验，其他失败原因不在此放行。
+const POSE_ERRORS := ["Saved player is outside walkable ground", "Saved boat intersects a structure"]
+
+func _repair_world_pose(snapshot: Dictionary, error: String) -> Dictionary:
+	if not POSE_ERRORS.has(error): return {"ok": false, "changed": false}
+	if not snapshot.get("game") is Dictionary: return {"ok": false, "changed": false}
+	var game: Dictionary = snapshot["game"]
+	var zone: Variant = _zone_nodes.get(str(game.get("zone", "zone1")))
+	if zone == null: return {"ok": false, "changed": false}
+	var points: Array = zone.landing_points()
+	if points.is_empty(): return {"ok": false, "changed": false}
+	var notes: Array = []
+	var preferred := str(game.get("landing", "main"))
+	var boat_moved := false
+	# 岸上：脚下必须有实体支撑。船上模式 player 本来就是空的，不参与。
+	if int(game.get("mode", 1)) == 0:
+		var saved: Array = game.get("player", [])
+		var supported := saved.size() == 3 and _berth_transfer.safe_feet(player,
+			Vector3(saved[0], saved[1], saved[2]), 0.45, 0.45).is_finite()
+		if not supported:
+			var stand_point: Node3D = _repair_landing(points, preferred, false)
+			if stand_point == null: return {"ok": false, "changed": false}
+			var stand: Vector3 = stand_point.stand_position()
+			game.player = [stand.x, stand.y, stand.z]
+			game.landing = str(stand_point.landing_id)
+			notes.append("角色已移到「%s」安全落脚点" % str(stand_point.landing_label))
+			# 泊位随设施一起移动：人搬回新码头，船必须停在同一个泊位，
+			# 否则船会留在旧位置、与角色隔着一整段水面。
+			var parked: Array = game.get("boat", [])
+			if parked.size() == 4:
+				var berth: Dictionary = stand_point.data()
+				game.boat = [berth.boatPark[0], berth.boatPark[1], berth.boatPark[2], berth.boatYaw]
+				boat_moved = true
+	# 船：船壳不能压在岸或结构里。
+	var pose: Array = game.get("boat", [])
+	if pose.size() == 4 and not boat_moved:
+		var hull := Transform3D(Basis(Vector3.UP, float(pose[3])), Vector3(pose[0], WATER_LEVEL, pose[2]))
+		if not boat.hull_clear_at(hull):
+			var park_point: Node3D = _repair_landing(points, str(game.get("landing", preferred)), true)
+			if park_point == null: return {"ok": false, "changed": false}
+			var park: Dictionary = park_point.data()
+			game.boat = [park.boatPark[0], park.boatPark[1], park.boatPark[2], park.boatYaw]
+			notes.append("船已回到「%s」泊位" % str(park_point.landing_label))
+	if notes.is_empty(): return {"ok": false, "changed": false}
+	return {"ok": true, "changed": true, "note": "；".join(notes)}
+
+## 优先用存档里原来的泊位 ID；它不存在或自身不安全时，用同区第一个真正能站/能停的泊位。
+func _repair_landing(points: Array, preferred_id: String, for_boat: bool) -> Node3D:
+	var fallback: Node3D = null
+	for point in points:
+		if not point is Node3D: continue
+		if for_boat:
+			var data: Dictionary = point.data()
+			var park := Vector3(data.boatPark[0], data.boatPark[1], data.boatPark[2])
+			var hull := Transform3D(Basis(Vector3.UP, float(data.boatYaw)), Vector3(park.x, WATER_LEVEL, park.z))
+			if not boat.hull_clear_at(hull): continue
+		elif not _berth_transfer.safe_feet(player, point.stand_position(), 0.45, 0.45).is_finite():
+			continue
+		if str(point.landing_id) == preferred_id: return point
+		if fallback == null: fallback = point
+	return fallback
+
 func _apply_play_scope() -> void:
 	if not Scope.minimal(): return
 	for id in _zone_nodes:
@@ -3733,6 +3941,7 @@ func _begin_title() -> void:
 	start_screen.start_requested.connect(_enter_game)
 
 func _suspend_for_avatar_or_title() -> void:
+	if is_instance_valid(room_decoration): room_decoration.close()
 	_title_active = true
 	daylight_rig.apply(world_clock.query().hour)
 	(_sunroom_facility("RoomDoor") as Node3D).hide() if _sunroom_facility("RoomDoor") != null else null
@@ -3856,8 +4065,8 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 	if unreachable != "":
 		hud.toast(unreachable)
 		return
-	# 居民点击直接接近交谈，不先弹物体操作气泡。
-	if spot.has_signal("npc_requested"):
+	# 居民对话及单动作纪念品不再额外弹菜单。
+	if spot.has_signal("npc_requested") or str(spot.id).begins_with("keepsake/"):
 		_interact_here(spot)
 		return
 	actor_controller.cancel()
@@ -4041,6 +4250,7 @@ func _outdoor_nodes() -> Array:
 
 
 func _close_owned_modals() -> void:
+	if is_instance_valid(room_decoration): room_decoration.close()
 	if shop_panel != null: shop_panel.close()
 	if npc_career_panel != null: npc_career_panel.close()
 	if npc_world_presenter != null: npc_world_presenter.cancel_session()

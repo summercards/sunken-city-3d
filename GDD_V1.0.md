@@ -20,12 +20,33 @@
 - 目标设计与当前实现分别保留；已有代码不能自动取代用户目标，旧完成度百分比不代表当前状态。
 - **位置权威链（2026-11-06 用户指定）：主场景 `godot/scenes/main.tscn` 里用户手动摆放的 `transform` > 场景回填（`Zones.bind_scene` 从场景取 landings／walk）> `zones.json` 的 `origin`（参考位）> 本文与功能文档里写的坐标（参考位）。** 文档中的绝对坐标一律读作「初次带入时的参考位」，不是验收标准；用户手动摆过之后以他摆的为准，不得改回参考值，也不得据此判失败。参考与实测的偏差必须记在 `docs/features/world/placed_positions.md`，由 `python3 scripts/check_placed_positions.py` 盯着：台账漏行、台账与 TSCN 不符才失败。详见 [AGENTS.md 第 12 条](AGENTS.md)。
 - 本次分类只管理海上主场景，独立海底／潜水场景另外处理。海上场景建筑职责只有水上功能建筑与水下观赏建筑两类；海下基座归水下，只负责观赏，不提供任何阻挡、活动区域或玩法功能。以[两类账本入口](assets/registry/BUILDING_CLASSES.md)及职责规范为准。
+- 海上建筑及固定设施的新制、改造和替换统一按组件局部实体、正式泊位与独立物件热区装配。可修复建筑从已定义的初始状态验证通路、交互和逐区施工。归 SEA-WORLD-R63，设计与验收入口见[海上建筑与设施交互规范](docs/standards/海上建筑与设施交互规范.md)。
 
 [功能导航](#feature-control) · [海上总平面规划图](#sea-surface-plan) · [模块接口与状态机](docs/architecture/module_contracts.md) · [场景组件分类](assets/registry/SCENE_COMPONENTS.md) · [工程约定](docs/standards/工程管理规范.md) · [本次拆分记录](docs/development/2026-10-23_feature_split.md) · [拆分前完整主文档](docs/archive/pre_split_20261023/GDD_V1.0.md)
 
 ---
 
 ## 当前可玩版本与阶段记录
+
+**2026-12-04 · 旧档世界姿态修复。** 主场景手工搬动设施后，旧档里的人物站位可能落在已搬走的地面上。读档只对「角色不在可行走面 / 船与结构相交」两类错误做同区泊位迁移：人物回该区泊位落脚点，船停同一泊位，其余进度原样保留；修好的姿态立即写回槽位。v4 之前的旧档在空建造快照迁移时同步丢弃失去宿主的动态种植格。归 SEA-SAVE-R28、SEA-SAVE-R29。[修复与验证](docs/development/2026-12-04_save_pose_repair.md)。
+
+**2026-12-04 · 家园海底纪念品放大。** 在不拉近潜水镜头的前提下放大家园海底的定点纪念品与自然刷新物，小件达到角色同框可辨的尺寸，问号盒、地球仪、玩具船等再大一档。三组仍在旧城街面，按新物件占地重新留出空隙。拾取、背包、手持、卧室和存档均沿用原契约。归 [SEA-KEEPSAKE](#sea-keepsake) R13；[布置与验证](docs/development/2026-12-04_home_seabed_keepsakes.md#家园海底尺寸复调)。
+
+**2026-12-04 · 家园海底旧物布置。** 20 种现有纪念品各一件，放在沉没旧城的东侧街角、生活街边和低位小广场。各点有真实承托和可拾空间，仍按原潜水操作拾取；这批定点物各存档只捡一次，不替代每日自然刷新或玩家丢出物。归 [SEA-KEEPSAKE](#sea-keepsake) R11–R12，加载与游动沿用 [SEA-DIVE](#sea-dive)。[布置与验证](docs/development/2026-12-04_home_seabed_keepsakes.md)。
+
+**2026-12-04 · 卧室装饰。** 卧室的「装饰」与「出门」并列；从随身背包挑选可摆的纪念品，目录使用方形物品图标，预览、旋转、确认后才从背包取出。只在卧室地面和指定的空柜面摆放，保留门口通路；装饰模式内可明确选中已摆物并收回，关闭装饰后普通摆件不因走近或 E 自动拾取；带功能声明的物品才提供使用入口。陈设走原有房间坐标与 v4 存档。归 [SEA-ROOM](#sea-room) R18–R22，物品所有权沿用 [SEA-KEEPSAKE](#sea-keepsake)、[SEA-INVENTORY](#sea-inventory)，写盘沿用 [SEA-SAVE](#sea-save)。[交付与验证](docs/development/2026-12-04_room_decoration.md)。
+
+**2026-12-03 · 海底纪念品。** 首批 20 件原创 Blender 低模接入海底、岸上和房间。潜水按海域及游戏日随机出物，近处闪星；岸上可手持或丢出，屋里可摆放。每件一格，三种成色只改文字，水下自然生成的电子件没有完好态。落物可随海面存档恢复，定价保留在数据层，不显示售价或新增交易。归 [SEA-KEEPSAKE](#sea-keepsake)；[交付与验证记录](docs/development/2026-12-03_seabed_keepsakes.md)。
+
+**2026-12-02 · 小船巡航提速与加大桨幅。** 普通划船采用原 Shift 航速 3.9 米/秒，按住 Shift 仍增加 50% 至 5.85 米/秒。两档都加大水平桨幅，保留靠泊减速和贴边脱困。归 SEA-NAV-R40、SEA-MOVE-R48。[实现与验证](docs/development/2026-11-23_manual_rowing.md#2026-12-02-巡航提速与加大桨幅)。
+
+**2026-12-01 · 正式开局远景与 16:9。** 进入日常玩法默认使用现有最远档 29 m、约 38° 向下俯视，不改手动缩放与俯仰范围。游戏画面统一 16:9，宿主窗口比例不同时等比留边。归 SEA-CAMERA-R24、SEA-BOOT-R11。[实现与验证](docs/development/2026-12-01_camera_start_widescreen.md)。
+
+**2026-11-27 · 隧道楼层区03接入小镇。** 正式 Main 按原比例将区03水上楼体放到区01东侧，保留商铺、住宅、屋顶露台、码头与落装动画。归 SEA-ASSET-R107、SEA-WORLD-R72。[制作与验证](docs/development/2026-11-27_tunnel_floor_03.md)。
+
+**2026-11-27 · 隧道楼层区03 Blender 源。** 交付小镇临水商铺、二层住宅、屋顶露台及 9 秒逐件落装。Blender 重开与独立组件导出已核对，Godot 接入待验。归 SEA-ASSET-R107、SEA-WORLD-R63。[交付与验证](docs/development/2026-11-27_tunnel_floor_03.md)。
+
+**2026-11-25 · 隧道楼层区01轨道返程小楼梯。** 现有跨轨木踏板两端各安装一段四级小楼梯，接通低位轨道槽与两侧步道。归 SEA-WORLD-R70、SEA-ASSET-R101。[交付与实测](docs/development/2026-11-25_tunnel_rail_access_stair.md)。
 
 **2026-11-24 · 顶层牧场下沉及水下七层。** v014 沿窗下水线降低楼体，重做较短的双段折返梯，补齐水下七层各自的坍塌结构。归 SEA-ASSET-R94、SEA-WORLD-R62。[交付与验证](docs/development/2026-11-24_rooftop_ranch_submerged.md)。
 
@@ -354,6 +375,9 @@
 
 ### 3.1 区域尺度与整体构图
 
+- **当前海面分块规划（2026-11-24）**：海面视觉模型扩大到约 **4096 × 4096 米** 的运行时覆盖，以降低镜头看到水面边缘的概率；它是渲染覆盖，不是玩法边界、碰撞边界或航行围栏。现有区块和设施仍按主场景实际挂载与手摆位置运行。
+- **家园区块**：以太阳能木屋当前手摆位置建立局部规划原点，规划局部 `X=-50..50、Z=-33.3..66.7` 的 **100 × 100 米** 区域。阳光房位于该区域横向中部、从北侧起约三分之一的位置。该框为设计分块和后续资产归属范围，暂不生成碰撞、泊位或自动吸附边界，世界坐标仍以 Main 手摆为准。
+- **小镇区块**位于家园区块东南侧，局部范围为 `X=50..250、Z=66.7..266.7`，尺寸 **200 × 200 米**。该框用于规划小镇建筑、道路、水面活动和水下景观。隧道楼层区01、区03及入口商店各自作为独立建筑摆入正式 Main。归 SEA-WORLD-R67、SEA-WORLD-R72。
 - **核心生活区**建议约为 **45 × 40 米**；代码里的家园水域参考是 `HOME_WATER = Rect2(-18, -12, 55, 48)`（约 55 × 48 米），只描述「家里这一片」，**不代表船能开多远**。
 - **可航行范围不等同核心区**（2026-11-06 现状）：默认范围已包含横滨铁道、浅水养殖台、海上补给站、顶层牧场、**霓虹花园（太阳房正东 150 米）**、**围栏内沉没旧城（240 × 240 米）** 与室内房间；`play_scope.gd` 的 `SAIL_BOUNDS = Rect2(-75, -75, 150, 150)` 是历史取景参考，原文已注明**不再作为航行围栏**，也不再夹回远处的合法存档。
 - 现存实体：太阳能木屋、水道、横滨沉没铁道、浅水养殖台、浮店、顶层牧场、霓虹花园街区、沉没旧城与周边水下建筑景观。
@@ -379,19 +403,34 @@
 
 <a id="sea-surface-plan"></a>
 
-### 3.4 海上总平面规划图
+### 3.4 海面坐标网格与总平面规划
 
-**SEA–01 / V01 · 2026-11-19 · 可修订的概念稿。** 本图以当前海上主场景为底图，用于重新设计分区、地标关系和游玩动线；不替代 3.1–3.3 的早期设计记录。现状地标按 Godot 场景手摆位置投影，早期文档里的参考位不是当前坐标。
+**SEA–01 / V03 · 2026-12-03 · 正式主场景现状图。** 底图从 `godot/scenes/main.tscn` 以垂直正交相机实拍。使用 Godot 世界 X/Z 米制坐标：右为东（+X），上为北（−Z）；每格 **50 × 50 米**。例如 `E00·S00` 代表 `0 ≤ X < 50、0 ≤ Z < 50`，`W01·N01` 代表 `−50 ≤ X < 0、−50 ≤ Z < 0`。可直接用「区块号 + 地标名」指位置。
 
-![SEA–01 V01 海上总平面规划图：现状地标、泊位示意、建议航线与预留区](docs/features/world/sea-surface-plan/v01/sea-surface-plan.png)
+**设计坐标（仅供制作与沟通）**：这是一套虚构海域的米制坐标，不使用地球经纬度或 GPS。描述位置时写「地图名／格号／X、Z（米）」，例如 `海面／W01·N01／X=-23.5, Z=-12.5 m`；需要说明高度或水深时另写 `Y` 或注明相对哪张图的水面。海面与家园海底共用世界 X/Z；其他潜水图用局部坐标，必须带地图名。米制坐标和旧测绘格号用于设计文档和离线图册，不加入正式游戏界面。参考坐标不锁定场景摆位，实测以正式场景手摆为准。
 
-- **现状层**：家园近海为阳光房、横滨铁道、浅水种植台与绞盘打捞台；西侧为顶层牧场，向东南是霓虹花园与海上补给站。霓虹花园标注的是左楼屋顶入口，水下街口不作为泊位；旧驿站、沉没旧城和沉没建筑列仅作景观参考。建筑外形、水深线与泊位符号都是示意。
-- **提案层**：薄荷色虚线为建议航线，未做通航验证。琥珀色 **A** 为家园东北侧扩建浮台，**B** 为外海中途泊点，均未落地；此处 A/B 是图纸代号，与 3.2 的旧分区代号无关。
-- **下次改版**：打开下表当前版 SVG，另存为 `v02` 等新版并导出同版 PNG；替换本节的图和当前版标识，在下表追加变更，保留旧版。更新现状先核对场景，提案确认前不回写摆位。具体规则见 [SEA-WORLD 图纸维护流程](docs/features/world/spec.md#surface-plan-maintenance)。
+**正式潜水格网**：沿用 50 米格线，横列用字母（向东）、纵行用数字（向南）；一块连续矩形格决定进入哪张潜水图，同名格决定该图内的入水位置。例如海面 `F4` 对应霓虹沉街花园的 `F4` 子格。家园保留世界 X/Z，独立潜图用格内比例映射到局部 X/Z。它不参与泊位、导航、碰撞或存档，仅用于选图及限制入水选点，不在玩家界面显示。范围和安全规则见 [SEA-DIVE 正式潜水格网](docs/features/dive/spec.md#dive-grid-routing)。
+
+![SEA–01 V03 海面坐标网格现状图：垂直俯视、50 米分格和地标泊位状态](docs/features/world/sea-surface-plan/v03/sea-surface-grid.png)
+
+**[打开交互地图：海面](web/sea-surface-grid.html)** · **[直接打开潜水海底](web/sea-surface-grid.html#dive)** · [高清海面图](docs/features/world/sea-surface-plan/v03/sea-surface-grid.svg) · [海面地标索引](docs/features/world/sea-surface-plan/v03/sea-surface-grid.json)
+
+页首可切换「海面 / 潜水海底」，潜水页可选择具体海域；两边默认保留 50 米 X/Z 经纬网格，切换时保留网格开关。网页支持滚轮缩放、拖动、按名称或区块号搜索。家园海底与海面共用 X/Z，其他独立潜水场景使用各自局部坐标，不能和海面叠看。潜图目录、现行入口与生成方式见 [SEA-DIVE 潜水图册](docs/features/dive/spec.md#dive-atlas)。网页是离线快照，不随运行中的游戏实时变化。
+
+- **读图**：有泊位的编号引线指向实际登岸点，无泊位地标则指向设施根节点。绿色表示船岸交接与近泊净空检查通过；琥珀色表示泊位检查未通过，详因见 JSON；灰蓝色表示无已启用的固定泊位。图只覆盖当前地标所在海面，不代表跨区航线已经验收，也不包括独立潜水地图。
+- **重新调用**：在仓库根目录运行下方命令。以终端打印的 `Evidence:` 目录为准，在其 `project/outputs/` 读取 `sea-surface-grid.svg` 和 `sea-surface-grid.json`。它会读取当前工作树中的正式主场景，不自动覆盖 GDD 快照、不回写场景。
+
+```bash
+GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verification.py visual-sea-surface-grid --label sea-surface-grid
+```
+
+- **规划另看 V02**：家园 100×100 米、小镇 200×200 米是规划分块；V01 的建议航线与预留位同样不是现状。规划分块、V03 网格和海面视觉覆盖都不是碰撞或航行边界。
 
 | 版本 | 日期 | 变更摘要 | 文件 |
 | --- | --- | --- | --- |
-| **V01（当前）** | 2026-11-19 | 建立海上分区底图，标注现状、建议航线与两处预留。 | [可编辑 SVG](docs/features/world/sea-surface-plan/v01/sea-surface-plan.svg) · [高清 PNG](docs/features/world/sea-surface-plan/v01/sea-surface-plan.png) |
+| V01 | 2026-11-19 | 建立海上分区示意、建议航线与两处预留。 | [可编辑 SVG](docs/features/world/sea-surface-plan/v01/sea-surface-plan.svg) · [高清 PNG](docs/features/world/sea-surface-plan/v01/sea-surface-plan.png) |
+| V02（规划） | 2026-11-24 | 以阳光房为局部规划参考，加入家园与小镇规划框。 | [分块规划 SVG](docs/features/world/sea-surface-plan/v02/zoning-plan.svg) |
+| **V03（当前现状）** | 2026-12-03 | 改用正式场景垂直俯视、世界坐标等距网格和实时泊位取样。 | [俯视 SVG](docs/features/world/sea-surface-plan/v03/sea-surface-grid.svg) · [地标 JSON](docs/features/world/sea-surface-plan/v03/sea-surface-grid.json) |
 
 ---
 
@@ -492,7 +531,7 @@
 > | P1 打捞站作为资源来源 | 部分：场景交互点可用，`salvage` 菜单命令默认禁用；SEA-SALVAGE `partial` |
 > | P2-1 开放浅水养殖台 | 已达成：zone5 在默认范围与主场景 |
 > | P2-2 居民、生活动画、聚落关系 | **未开始**：SEA-RESIDENT `planned`，零代码路径 |
-> | P2-4 存档读档与跨刷新恢复 | 已达成：SEA-SAVE，15 个验证入口 |
+> | P2-4 存档读档与跨刷新恢复 | 已达成：SEA-SAVE，16 个验证入口 |
 > | P3-1 任务、成就、区域复兴 | 未开始：SEA-QUEST `planned` |
 > | P3-3 性能、兼容、视觉回归 | 已建：SEA-QUALITY（隔离 runner + 静态架构门禁） |
 >
@@ -560,6 +599,7 @@
 | <a id="sea-farm"></a>SEA-FARM | 种植与日常照料 | 经营 | SEA-INVENTORY, SEA-FACILITY, SEA-WORLD, SEA-CROP | [文档](docs/features/farm/spec.md) | [账本](docs/features/farm/ledger.md) | 部分实现 |
 | <a id="sea-salvage"></a>SEA-SALVAGE | 绞盘打捞 | 探索 | SEA-INTERACT, SEA-INVENTORY | [文档](docs/features/salvage/spec.md) | [账本](docs/features/salvage/ledger.md) | 部分实现 |
 | <a id="sea-dive"></a>SEA-DIVE | 按海域切换独立地图的潜水探索与宝箱 | 探索 | SEA-WORLD, SEA-INVENTORY, SEA-SAVE, SEA-BOOT | [文档](docs/features/dive/spec.md) | [账本](docs/features/dive/ledger.md) | 部分实现 |
+| <a id="sea-keepsake"></a>SEA-KEEPSAKE | 海底纪念品：发现、带回与陈设 | 探索/生活 | SEA-DIVE, SEA-INVENTORY, SEA-ROOM, SEA-ASSET | [文档](docs/features/keepsakes/spec.md) | [账本](docs/features/keepsakes/ledger.md) | 已实现待完整验收 |
 | <a id="sea-pickup"></a>SEA-PICKUP | 海面漂流物与鱼群收取 | 探索 | SEA-NAV, SEA-INVENTORY | [文档](docs/features/pickup/spec.md) | [账本](docs/features/pickup/ledger.md) | 部分实现 |
 | <a id="sea-order"></a>SEA-ORDER | 交易与订单 | 经营 | SEA-INVENTORY, SEA-BUILD, SEA-SHIP | [文档](docs/features/order/spec.md) | [账本](docs/features/order/ledger.md) | 部分实现 |
 | <a id="sea-shop"></a>SEA-SHOP | 花店与综合商店 | 经营 | SEA-INVENTORY, SEA-CROP, SEA-INTERACT | [文档](docs/features/shop/spec.md) | [账本](docs/features/shop/ledger.md) | 已实现待完整验收 |
@@ -975,6 +1015,8 @@ OceanR30–R35 与 AmbientR32–R36 的逐条证据、失败边界及主线程�
 
 保存使用`user://underwater_surface.cfg`的`[underwater_surface]`段，支持保存当前、加载已保存、恢复默认、复制参数。不写`water.tres`、`water.cfg`、Main、玩家存档或`light_slots.cfg`。实现为`godot/src/rendering/underwater_surface_params.gd`、`underwater_surface_debug.gd`，接入`DiveSession`、`sunroom_region`、`underwater_world`、`uw_deco`和`uw_surface_shared`；专用`underwater-surface-debug`入口110/0。
 
+自定义「顶部蓝色／底部蓝色」也用来调和水下远雾、远景背景和背面淡出终色；不新增 P 面板参数，不改近雾或保存值。详见 [SEA-DIVE-R87](docs/features/dive/spec.md#2026-12-03-远雾跟随水下海面色卡)。
+
 最终整合批：`D:/sea-visual-check/verification/20261109-213426-underwater-surface-debug-signed-82ad44/report.json`。7入口全部exit0/PASS、unexpected=[]：调试110/0、真实水下475/0、行为179/0、过场226/0、操控396/0、地图338/0、原海面147/0。首次参数化曾因显示色uniform标记`source_color`导致默认颜色被二次转换，造成zone1 41m单调减光失败；已去掉额外颜色空间转换并复跑通过，没有放宽断言。低端设备、长时性能、完整物理折射、用户终审和全局资源登记门禁仍未签。
 
 ## 2026-11-10 可见扑通入水、惯性下沉与镜头回稳
@@ -1192,3 +1234,14 @@ import及每项exit0、passed=true、completion_marker=true、unexpected_errors=
 ## 2026-11-22 船边泡沫与阳光房二楼
 
 船边泡沫的边缘平滑不再受计算半径分支影响。阳光房二楼楼板由场景实体持续支撑，梯修好后可在露台上行走。归 SEA-OCEAN-R50 与 SEA-SUNROOM-R23。[开发与验证](docs/development/2026-11-22_boat_ring_sunroom_upper_deck.md)。
+## 2026-11-24 海上小镇与商店迁址
+
+海面分块的右下 200 × 200 米区域落成独立 `town` 海上小镇初版。小镇由三座错落浮岛、南北主水道、东西支水道、两条步行栈桥和西码头组成。水道是船只道路，保持开放水面；角色 WalkArea 只覆盖浮岛和步行栈桥。房屋引用房屋工坊独立场景，树木引用植物工坊场景，均保持独立对象边界。现有 `floating_shop` 迁至小镇西北入口 `(48, 1.12, 88)`，靠近家园与阳光房方向，继续保留 `sea_supply` 的独立泊位、补给交互、室内与屋顶表现。归 SEA-WORLD-R65 / SEA-ASSET。
+
+## 2026-11-24 小镇规划与独立建筑
+
+小镇按 200 × 200 米规划范围管理。隧道楼层区01直接装配在正式 Main 的海上设施下，二楼铁轨对齐海面，木码头和步道由建筑登记。旧小镇初版白盒退为规划参考。归 SEA-WORLD-R67、SEA-ASSET-R99、SEA-SAVE-R27。[交付与验证](docs/development/2026-11-24_tunnel_floor_01_independent.md)。
+
+## 2026-11-24 隧道楼层区01下层修补
+
+保留一楼原有沉水地砖，封补缺口并向外圈扩展大小错落、轻微倾斜和略低标高的地砖。左右楼房及后塔下层墙体按楼体脚线复位。补件归水下观赏子树，不增加角色或船只碰撞。归 SEA-WORLD-R69、SEA-ASSET-R100。[交付与验证](docs/development/2026-11-24_tunnel_floor_01_lower_repairs.md)。

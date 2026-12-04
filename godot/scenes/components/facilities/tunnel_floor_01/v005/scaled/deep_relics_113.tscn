@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_01/v005/deep_relics.glb" id="model"]
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL1-DEEP-RELICS"
+metadata/building_class = "underwater"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+scale = Vector3(0.75, 0.81, 0.75)

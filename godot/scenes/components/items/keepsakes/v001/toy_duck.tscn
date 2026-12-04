@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/keepsakes/v001/toy_duck.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_item"]
+size = Vector3(0.213500, 0.221760, 0.312376)
+
+[node name="ItemRoot" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="HoldAnchor" type="Marker3D" parent="."]
+position = Vector3(-0.033000, 0.088000, 0.020000)
+
+[node name="PhysicsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.000000, 0.110880, 0.006000)
+shape = SubResource("Shape_item")

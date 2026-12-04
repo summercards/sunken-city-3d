@@ -1,0 +1,97 @@
+{
+	"bark_cell": 12,
+	"bark_detail": 0.11,
+	"branch_count": 11,
+	"branch_droop": 0.17,
+	"branch_overrides": {
+		"branch_00": {
+			"length_scale": 1.11
+		},
+		"branch_01": {
+			"angle_offset": -0.5,
+			"length_scale": 0.63
+		},
+		"branch_04": {
+			"length_scale": 0.7
+		},
+		"branch_05": {
+			"length_scale": 1.23
+		},
+		"branch_08": {
+			"length_scale": 1.16
+		},
+		"branch_10": {
+			"length_scale": 0.7
+		}
+	},
+	"branch_rise": 0.34,
+	"branch_spread": 1.0,
+	"branch_start": 2.1,
+	"cluster_jitter": 0.24,
+	"cluster_size": 0.84,
+	"color_mode": "manual",
+	"color_variation": 0.16,
+	"crown_radius": 2.42,
+	"foliage_mode": "volumes",
+	"grass_asset": "grass_soft",
+	"grass_count": 12,
+	"grass_enabled": false,
+	"height": 6.1,
+	"leaf_cell": 28,
+	"leaf_density": 1.0,
+	"leaf_geometry": "balanced",
+	"leaf_size": 0.36,
+	"leaves_visible": true,
+	"moss_amount": 0.24,
+	"moss_bias": 0.0,
+	"moss_cell": 34,
+	"moss_color_variation": 0.16,
+	"moss_enabled": false,
+	"moss_height": 0.78,
+	"moss_scale": 0.175,
+	"name": "香樟 · 偏干斜冠 / Camphor 03",
+	"normal_blend": 0.68,
+	"random_enabled": true,
+	"seed": 60871,
+	"species": "camphor",
+	"subtwig_count": 5,
+	"trunk_cell": 13,
+	"trunk_curve": 0.22,
+	"trunk_path": [
+		{
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		{
+			"x": 0.03,
+			"y": 1.16,
+			"z": -0.08
+		},
+		{
+			"x": 0.66,
+			"y": 2.58,
+			"z": -0.28
+		},
+		{
+			"x": 1.72,
+			"y": 4.36,
+			"z": 0.07
+		},
+		{
+			"x": 2.68,
+			"y": 6.1,
+			"z": 0.39
+		}
+	],
+	"trunk_radius": 0.265,
+	"trunk_visible": true,
+	"variation": 1.0,
+	"vine_cell": 29,
+	"vine_count": 2,
+	"vine_enabled": false,
+	"vine_length": 2.2,
+	"volume_leaf_cards": 12,
+	"wind_speed": 1.0,
+	"wind_strength": 0.35
+}

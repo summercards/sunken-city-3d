@@ -17,7 +17,18 @@ GODOT_ROOT = ROOT / 'godot'
 MINIMAL_MAIN_CHECKS = {'minimal-main', 'visual-minimal-main', 'minimal-main-launch', 'minimal-skiff', 'visual-minimal-skiff', 'visual-minimal-surface-reuse'}
 LEGACY_MAIN_CHECK = 'legacy-main-restore'
 TESTS = {
+    'visual-dive-atlas': ('tools/capture_dive_atlas.gd', r'\[dive-atlas\] [1-9]\d* maps, 0 failures'),
+    'visual-sea-surface-grid': ('tools/capture_sea_surface_grid.gd', r'\[sea-surface-grid\] [1-9]\d* landmarks, 0 failures'),
+    'town-tunnel': ('tests/test_town_tunnel.gd', r'\[town-tunnel\] \d+ checks, 0 failures'),
+    'visual-town-tunnel': ('tests/test_town_tunnel.gd', r'\[town-tunnel\] \d+ checks, 0 failures'),
+    'town-tunnel-03': ('tests/test_town_tunnel_03.gd', r'\[town-tunnel-03\] [1-9]\d* checks, 0 failures'),
+    'visual-town-tunnel-03': ('tests/test_town_tunnel_03.gd', r'\[town-tunnel-03\] [1-9]\d* checks, 0 failures'),
     'formal-facility-berths': ('tests/test_formal_facility_berths.gd', r'\[formal-facility-berths\] [1-9]\d* checks, 0 failures'),
+    'water-building-005-access': ('tests/test_water_building_005_access.gd', r'\[water-building-005-access\] [1-9]\d* checks, 0 failures'),
+    'visual-water-building-005-access': ('tests/test_water_building_005_access.gd', r'\[water-building-005-access\] [1-9]\d* checks, 0 failures'),
+    'occlusion-reveal': ('tests/test_occlusion_reveal.gd', r'\[occlusion-reveal\] [1-9]\d* checks, 0 failures'),
+    'tunnel-shoreline': ('tests/test_tunnel_shoreline.gd', r'\[tunnel-shoreline\] [1-9]\d* checks, 0 failures'),
+    'visual-tunnel-shoreline': ('tests/test_tunnel_shoreline.gd', r'\[tunnel-shoreline\] [1-9]\d* checks, 0 failures'),
     'underwater-experience': ('tests/test_underwater_experience.gd', r'\[underwater-experience\] \d+ checks, 0 failures'),
     'visual-underwater-experience': ('tests/test_underwater_experience.gd', r'\[underwater-experience\] \d+ checks, 0 failures'),
     'underwater-surface-debug': ('tests/test_underwater_surface_debug.gd', r'\[underwater-surface-debug\] \d+ checks, 0 failures'),
@@ -64,8 +75,6 @@ TESTS = {
     'visual-rooftop-arcade': ('tests/test_rooftop_arcade.gd', r'\[rooftop-arcade\] \d+ checks, 0 failures'),
     'gift-kiosk': ('tests/test_gift_kiosk.gd', r'\[gift-kiosk\] \d+ checks, 0 failures'),
     'visual-gift-kiosk': ('tools/capture_gift_kiosk.gd', r'\[gift-kiosk-render\] \d+ checks, 0 failures'),
-    'water-building-002': ('tests/test_water_building_002.gd', r'\[water-building-002\] \d+ checks, 0 failures'),
-    'visual-water-building-002': ('tools/capture_water_building_002.gd', r'\[water-building-002-render\] \d+ checks, 0 failures'),
     'seabed-scene': ('tools/test_seabed_scene.gd', r'\[seabed-scene\] \d+ checks, 0 failures'),
     'seabed-authoring': ('tools/build_sunken_seabed.gd', r'\[seabed-authoring\] \d+ checks, 0 failures'),
     'scenic-fish-distribution': ('tests/test_scenic_fish_distribution.gd', r'\[scenic-fish-distribution\] \d+ checks, 0 failures'),
@@ -354,6 +363,13 @@ TESTS.update({
     'sleep-cycle': ('tests/test_sleep_cycle.gd', r'\[sleep-cycle\].*0 failures'),
     # SEA-ROOM：从门口进屋的过场、剖切换面、室内行走、床上睡觉、床铺布置与存档往返。
     'room': ('tests/test_room.gd', r'\[room\] \d+ checks, 0 failures'),
+    'room-decoration': ('tests/test_room_decoration.gd', r'\[room-decoration\] [1-9]\d* checks, 0 failures'),
+    'visual-room-decoration': ('tests/test_room_decoration.gd', r'\[room-decoration\] 3 PNG\s+\[room-decoration\] [1-9]\d* checks, 0 failures'),
+    'room-decoration-restart': ('tests/test_room_decoration.gd', r'\[room-decoration\] [1-9]\d* checks, 0 failures'),
+    'keepsakes': ('tests/test_keepsakes.gd', r'\[keepsakes\] [1-9]\d* checks, 0 failures'),
+    'visual-keepsakes': ('tests/test_keepsakes.gd', r'(?s)\[keepsakes\] room PNG: .+?\n.*\[keepsakes\] [1-9]\d* checks, 0 failures'),
+    'home-seabed-keepsakes': ('tests/test_home_seabed_keepsakes.gd', r'\[home-seabed-keepsakes\] [1-9]\d* checks, 0 failures'),
+    'visual-home-seabed-keepsakes': ('tests/test_home_seabed_keepsakes.gd', r'\[home-seabed-keepsakes\] 4 PNG\s+\[home-seabed-keepsakes\] [1-9]\d* checks, 0 failures'),
     # 同一份专项的真实渲染版：门口 / 室内 / 床铺 / 前厅 / 换面剖切 / 夜景。
     'visual-room': ('tools/capture_room.gd', r'\[room-render\] 0 failures'),
     # 室内环绕机位的实拍：绕房间转一圈（四个方位）+ 最近/最远/最低/最高，
@@ -864,6 +880,13 @@ def main():
     if 'npc-save-restart' in checks and 'npc-save-seed' not in checks:
         checks = list(checks)
         checks.insert(checks.index('npc-save-restart'), 'npc-save-seed')
+    if 'room-decoration-restart' in checks:
+        checks = list(checks)
+        if 'room-decoration' not in checks:
+            checks.insert(checks.index('room-decoration-restart'), 'room-decoration')
+        elif checks.index('room-decoration') > checks.index('room-decoration-restart'):
+            checks.remove('room-decoration')
+            checks.insert(checks.index('room-decoration-restart'), 'room-decoration')
     unknown = set(checks) - set(TESTS)
     if unknown:
         parser.error('unknown checks: ' + ', '.join(sorted(unknown)))
@@ -1014,6 +1037,7 @@ def main():
                  'avatar-restart' if name in ['avatar','avatar-restart'] else
                  'building-open-restart' if name in ['building-open-seed','building-open-restart'] else
                  'building-restart' if name in ['building-seed','building-restart'] else
+                 'room-decoration' if name in ['room-decoration', 'room-decoration-restart'] else
                  'title-clock' if name == 'title-clock-seed' or name in title_cases else
                  'restart' if name in ['save-seed', 'framework-integration'] else
                  'protection' if name in ['save-corrupt-seed', 'save-protection'] else name)
@@ -1032,7 +1056,8 @@ def main():
         if not is_visual:
             cmd.append('--headless')
         else:
-            cmd += ['--resolution', '1280x800']
+            if name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff'}:
+                cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
                 cmd += ['--fixed-fps', '60']
@@ -1066,6 +1091,8 @@ def main():
         if name in title_cases:
             if '--' not in cmd: cmd.append('--')
             cmd.append('--title-fixture=' + name.rsplit('-', 1)[-1])
+        if name == 'room-decoration-restart':
+            cmd.append('--room-decoration-restart')
         if name == 'building-seed':
             if '--' not in cmd: cmd.append('--')
             cmd.append('--building-seed')

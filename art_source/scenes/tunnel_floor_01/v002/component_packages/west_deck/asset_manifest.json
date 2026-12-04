@@ -1,0 +1,43 @@
+{
+  "key": "west_deck",
+  "name": "左前翼楼楼板",
+  "asset_id": "SEA-SCENE-TFL1-WEST-DECK",
+  "family": "west_wing",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 3000,
+  "collection": "母版 | west_deck | 左前翼楼楼板 v002",
+  "bounds_m": [
+    5.860001564025879,
+    7.599999904632568,
+    0.20000000298023224
+  ],
+  "datum_to_pivot": [
+    -14.440000534057617,
+    -0.9799997806549072,
+    0.0
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v002/component_packages/west_deck/west_deck.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v002/component_packages/west_deck/asset_manifest.json",
+  "source_version": "v002",
+  "instances": 2,
+  "source_sha256": "4081e75f81f90a199e01ade60d4c20e2045ddfd5a5b14b6b5627b93427d30c27",
+  "source_faces": 24,
+  "collision_mesh_candidates": [
+    "west_deck.concrete_0",
+    "west_deck.concrete_1",
+    "west_deck.concrete_2",
+    "west_deck.concrete_3"
+  ],
+  "mesh_objects": 4,
+  "triangles": 752,
+  "glb_sha256": "13b590f1392d3b2a7615462d5afc72a5316e739a73b4ddcfaabb97da311a83ca",
+  "glb_filename": "west_deck.glb",
+  "version": "v002",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-WEST-DECK"
+}

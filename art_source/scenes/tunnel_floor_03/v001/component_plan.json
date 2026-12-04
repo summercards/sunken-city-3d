@@ -1,0 +1,8331 @@
+{
+  "name": "隧道楼层区03",
+  "asset_id": "SEA-SCENE-TFL3-ASSEMBLY",
+  "version": "v001",
+  "sources": [
+    {
+      "filename": "codex-clipboard-a7cb2afe-06d2-4ca0-999c-548ee615590f.png",
+      "sha256": "ed51520c35a6b5a5b0af3014558072c8590e082318c3ad5bc418287b0fb6e512",
+      "purpose": "用户提供的建筑外观、四立面、楼层平面和房间剖视设计稿"
+    }
+  ],
+  "building_class": "above_water",
+  "form_style": "SF-B",
+  "front_axis": "-Y",
+  "waterline_z_m": 0.0,
+  "dock_board_bottom_m": 0.1,
+  "dock_deck_m": 0.3,
+  "levels_m": {
+    "street": 0.3,
+    "home": 5.4,
+    "roof": 10.5,
+    "headhouse": 13.6
+  },
+  "scale_m": {
+    "footprint": [
+      12,
+      9
+    ],
+    "floor_pitch": 5.1,
+    "clear_ground_level": 4.9,
+    "floor": 0.2,
+    "column": 0.5,
+    "door_frame_reference": [
+      1.8,
+      3.1
+    ],
+    "headhouse_room": [
+      3.5,
+      3.2,
+      3.1
+    ]
+  },
+  "states": {
+    "default": "complete",
+    "animation": "construction",
+    "frames": [
+      1,
+      217
+    ],
+    "fps": 24,
+    "activation": "Blender timeline"
+  },
+  "scope": {
+    "includes": [
+      "错缝实体砌石",
+      "临水码头与护舷",
+      "商铺与备餐区",
+      "住宅与卫浴",
+      "室内外独立陈设",
+      "屋顶遮阳与水塔",
+      "盆花和垂藤"
+    ],
+    "omits": [
+      "海水网格",
+      "游戏散布草",
+      "室内灯具",
+      "玩法触发"
+    ]
+  },
+  "components": [
+    {
+      "key": "foundation_block",
+      "name": "临水错缝承托砌块",
+      "asset_id": "SEA-SCENE-TFL3-FOUNDATION-BLOCK",
+      "family": "foundation",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "paving_tile",
+      "name": "临水石板",
+      "asset_id": "SEA-SCENE-TFL3-PAVING-TILE",
+      "family": "paving",
+      "role": "walk",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "floor_panel",
+      "name": "室内及屋顶厚楼板",
+      "asset_id": "SEA-SCENE-TFL3-FLOOR-PANEL",
+      "family": "floor",
+      "role": "walk",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "column",
+      "name": "方截面承重柱",
+      "asset_id": "SEA-SCENE-TFL3-COLUMN",
+      "family": "framing",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "wall_solid",
+      "name": "奶油灰砖墙跨",
+      "asset_id": "SEA-SCENE-TFL3-WALL-SOLID",
+      "family": "opaque_wall",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "wall_window",
+      "name": "绿百叶开窗墙",
+      "asset_id": "SEA-SCENE-TFL3-WALL-WINDOW",
+      "family": "opening_wall",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "wall_door",
+      "name": "开口入口墙",
+      "asset_id": "SEA-SCENE-TFL3-WALL-DOOR",
+      "family": "opening_wall",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "wall_shop",
+      "name": "开放商铺开间",
+      "asset_id": "SEA-SCENE-TFL3-WALL-SHOP",
+      "family": "shopfront",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "wall_bay",
+      "name": "外挑窗与木格栏",
+      "asset_id": "SEA-SCENE-TFL3-WALL-BAY",
+      "family": "opening_wall",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "upper_wall",
+      "name": "屋顶小间窗墙",
+      "asset_id": "SEA-SCENE-TFL3-UPPER-WALL",
+      "family": "headhouse_wall",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "roof_tile",
+      "name": "陶红起伏屋面板",
+      "asset_id": "SEA-SCENE-TFL3-ROOF-TILE",
+      "family": "roof",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "awning",
+      "name": "珊瑚奶油条纹篷",
+      "asset_id": "SEA-SCENE-TFL3-AWNING",
+      "family": "awning",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "awning_teal",
+      "name": "鼠尾草奶油条纹篷",
+      "asset_id": "SEA-SCENE-TFL3-AWNING-TEAL",
+      "family": "awning",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "rail",
+      "name": "露台方柱栏杆",
+      "asset_id": "SEA-SCENE-TFL3-RAIL",
+      "family": "guard",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "stair_flight",
+      "name": "青绿外梯梯段",
+      "asset_id": "SEA-SCENE-TFL3-STAIR-FLIGHT",
+      "family": "stair",
+      "role": "walk",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "stair_landing",
+      "name": "青绿外梯承台",
+      "asset_id": "SEA-SCENE-TFL3-STAIR-LANDING",
+      "family": "stair",
+      "role": "walk",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "dock",
+      "name": "独立木码头与护舷",
+      "asset_id": "SEA-SCENE-TFL3-DOCK",
+      "family": "berth",
+      "role": "berth",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "counter",
+      "name": "沿街木柜台",
+      "asset_id": "SEA-SCENE-TFL3-COUNTER",
+      "family": "retail",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 30000
+    },
+    {
+      "key": "shelf",
+      "name": "分层货架及瓶罐",
+      "asset_id": "SEA-SCENE-TFL3-SHELF",
+      "family": "retail",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 30000
+    },
+    {
+      "key": "vending",
+      "name": "饮料售货柜",
+      "asset_id": "SEA-SCENE-TFL3-VENDING",
+      "family": "retail",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 30000
+    },
+    {
+      "key": "table",
+      "name": "餐桌与杯碟",
+      "asset_id": "SEA-SCENE-TFL3-TABLE",
+      "family": "seating",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "chair",
+      "name": "木框餐椅",
+      "asset_id": "SEA-SCENE-TFL3-CHAIR",
+      "family": "seating",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "bed",
+      "name": "珊瑚格纹床",
+      "asset_id": "SEA-SCENE-TFL3-BED",
+      "family": "bedroom",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "dresser",
+      "name": "木斗柜与日常物件",
+      "asset_id": "SEA-SCENE-TFL3-DRESSER",
+      "family": "bedroom",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "rug",
+      "name": "青绿边织毯",
+      "asset_id": "SEA-SCENE-TFL3-RUG",
+      "family": "textile",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "bath",
+      "name": "卫浴洁具",
+      "asset_id": "SEA-SCENE-TFL3-BATH",
+      "family": "bath",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "vanity",
+      "name": "卫浴台盆柜",
+      "asset_id": "SEA-SCENE-TFL3-VANITY",
+      "family": "bath",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "kitchenette",
+      "name": "独立餐厨备餐柜",
+      "asset_id": "SEA-SCENE-TFL3-KITCHENETTE",
+      "family": "kitchen",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "water_tank",
+      "name": "银灰屋顶圆罐与进水管",
+      "asset_id": "SEA-SCENE-TFL3-WATER-TANK",
+      "family": "tank",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "tank_stand",
+      "name": "水罐方柱木托架",
+      "asset_id": "SEA-SCENE-TFL3-TANK-STAND",
+      "family": "tank",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "sail",
+      "name": "屋顶张拉遮阳布",
+      "asset_id": "SEA-SCENE-TFL3-SAIL",
+      "family": "shade",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "umbrella",
+      "name": "临水户外遮阳伞",
+      "asset_id": "SEA-SCENE-TFL3-UMBRELLA",
+      "family": "shade",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "laundry",
+      "name": "屋顶晾衣杆与布巾",
+      "asset_id": "SEA-SCENE-TFL3-LAUNDRY",
+      "family": "laundry",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "planter",
+      "name": "独立木框花箱",
+      "asset_id": "SEA-SCENE-TFL3-PLANTER",
+      "family": "plant_container",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "flowerpot",
+      "name": "独立陶盆",
+      "asset_id": "SEA-SCENE-TFL3-FLOWERPOT",
+      "family": "plant_container",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "aircon",
+      "name": "墙挂空调外机",
+      "asset_id": "SEA-SCENE-TFL3-AIRCON",
+      "family": "equipment",
+      "role": "object",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "vine",
+      "name": "垂沿宽叶藤",
+      "asset_id": "SEA-SCENE-TFL3-VINE",
+      "family": "vegetation",
+      "role": "visual",
+      "building_class": null,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 30000
+    },
+    {
+      "key": "potted_bloom",
+      "name": "盆栽宽叶和花簇",
+      "asset_id": "SEA-SCENE-TFL3-POTTED-BLOOM",
+      "family": "vegetation",
+      "role": "visual",
+      "building_class": null,
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 30000
+    },
+    {
+      "key": "partition",
+      "name": "有门洞的卫浴隔墙",
+      "asset_id": "SEA-SCENE-TFL3-PARTITION",
+      "family": "partition",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "parapet",
+      "name": "浅米色屋顶女儿墙段",
+      "asset_id": "SEA-SCENE-TFL3-PARAPET",
+      "family": "parapet",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "quarter_wall",
+      "name": "屋顶小间无窗山墙",
+      "asset_id": "SEA-SCENE-TFL3-QUARTER-WALL",
+      "family": "headhouse_wall",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "masonry_band",
+      "name": "层间砖边和压梁",
+      "asset_id": "SEA-SCENE-TFL3-MASONRY-BAND",
+      "family": "framing",
+      "role": "solid",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    },
+    {
+      "key": "side_display",
+      "name": "独立临街菜单牌及货箱",
+      "asset_id": "SEA-SCENE-TFL3-SIDE-DISPLAY",
+      "family": "sign",
+      "role": "visual",
+      "building_class": "above_water",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22000
+    }
+  ],
+  "stylized_form": {
+    "form_style": "SF-B",
+    "wall_thickness": 0.3,
+    "relief": {
+      "brick_blocks": 76,
+      "brick_protrusion": 0.074,
+      "layers": 2
+    },
+    "components": [
+      {
+        "id": "foundation_block.ashlar_core",
+        "kind": "vertical_structure",
+        "bottom": 1.145,
+        "top": 1.11981,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          1.145,
+          0.9,
+          0.75
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "foundation_block.face_stone_0",
+        "kind": "vertical_structure",
+        "bottom": 0.263,
+        "top": 0.257214,
+        "extent": [
+          0.6930000000000001,
+          0.099,
+          0.263
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "foundation_block.face_stone_1",
+        "kind": "vertical_structure",
+        "bottom": 0.263,
+        "top": 0.257214,
+        "extent": [
+          0.384,
+          0.099,
+          0.263
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "foundation_block.face_stone_2",
+        "kind": "vertical_structure",
+        "bottom": 0.263,
+        "top": 0.257214,
+        "extent": [
+          0.405,
+          0.099,
+          0.263
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "foundation_block.face_stone_3",
+        "kind": "vertical_structure",
+        "bottom": 0.263,
+        "top": 0.257214,
+        "extent": [
+          0.669,
+          0.099,
+          0.263
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "foundation_block.turned_stone_0",
+        "kind": "vertical_structure",
+        "bottom": 0.26,
+        "top": 0.25428,
+        "extent": [
+          0.078,
+          0.47,
+          0.26
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "foundation_block.turned_stone_1",
+        "kind": "vertical_structure",
+        "bottom": 0.26,
+        "top": 0.25428,
+        "extent": [
+          0.078,
+          0.47,
+          0.26
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "paving_tile.stone_slab",
+        "kind": "vertical_structure",
+        "bottom": 0.994,
+        "top": 0.972132,
+        "extent": [
+          0.994,
+          0.994,
+          0.2
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "paving_tile.corner_patch_0",
+        "kind": "vertical_structure",
+        "bottom": 0.12,
+        "top": 0.11735999999999999,
+        "extent": [
+          0.19,
+          0.12,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "paving_tile.corner_patch_1",
+        "kind": "vertical_structure",
+        "bottom": 0.13,
+        "top": 0.12714,
+        "extent": [
+          0.13,
+          0.17,
+          0.012
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.thick_slab",
+        "kind": "vertical_structure",
+        "bottom": 2.99,
+        "top": 2.92422,
+        "extent": [
+          3.99,
+          2.99,
+          0.156
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_0_0",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_2_0",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_3_0",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_0_1",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_2_1",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_3_1",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_0_2",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_2_2",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "floor_panel.floor_tile_3_2",
+        "kind": "vertical_structure",
+        "bottom": 0.987,
+        "top": 0.965286,
+        "extent": [
+          0.988,
+          0.987,
+          0.042
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "column.square_shaft",
+        "kind": "vertical_structure",
+        "bottom": 0.5,
+        "top": 0.489,
+        "extent": [
+          0.5,
+          0.5,
+          4.89
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "column.column_collar_0.19",
+        "kind": "vertical_structure",
+        "bottom": 0.542,
+        "top": 0.530076,
+        "extent": [
+          0.542,
+          0.542,
+          0.18
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "column.column_collar_4.70",
+        "kind": "vertical_structure",
+        "bottom": 0.542,
+        "top": 0.530076,
+        "extent": [
+          0.542,
+          0.542,
+          0.18
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.plaster",
+        "kind": "vertical_structure",
+        "bottom": 2.985,
+        "top": 2.91933,
+        "extent": [
+          2.985,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.quoin_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.embedded_brick_0",
+        "kind": "vertical_structure",
+        "bottom": 0.173,
+        "top": 0.16919399999999998,
+        "extent": [
+          0.39,
+          0.075,
+          0.173
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.embedded_brick_1",
+        "kind": "vertical_structure",
+        "bottom": 0.173,
+        "top": 0.16919399999999998,
+        "extent": [
+          0.39,
+          0.075,
+          0.173
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.embedded_brick_2",
+        "kind": "vertical_structure",
+        "bottom": 0.173,
+        "top": 0.16919399999999998,
+        "extent": [
+          0.39,
+          0.075,
+          0.173
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.embedded_brick_3",
+        "kind": "vertical_structure",
+        "bottom": 0.173,
+        "top": 0.16919399999999998,
+        "extent": [
+          0.39,
+          0.075,
+          0.173
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_solid.embedded_brick_4",
+        "kind": "vertical_structure",
+        "bottom": 0.173,
+        "top": 0.16919399999999998,
+        "extent": [
+          0.39,
+          0.075,
+          0.173
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.left_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.6625,
+        "top": 0.647925,
+        "extent": [
+          0.6625,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.right_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.6625,
+        "top": 0.647925,
+        "extent": [
+          0.6625,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.header",
+        "kind": "vertical_structure",
+        "bottom": 1.644,
+        "top": 1.607832,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          1.644,
+          0.3,
+          1.5310000000000001
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "wall_window.sill_wall",
+        "kind": "vertical_structure",
+        "bottom": 1.644,
+        "top": 1.607832,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          1.644,
+          0.3,
+          1.241
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "wall_window.wood_jamb_-0.78",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          2.101
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.wood_jamb_+0.78",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          2.101
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.opening_cap",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          1.46,
+          0.17,
+          0.106
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.stone_sill",
+        "kind": "vertical_structure",
+        "bottom": 0.31,
+        "top": 0.30318,
+        "extent": [
+          1.915,
+          0.31,
+          0.129
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.blue_glass_0",
+        "kind": "vertical_structure",
+        "bottom": 0.722,
+        "top": 0.706116,
+        "extent": [
+          0.722,
+          0.047,
+          1.95
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.blue_glass_1",
+        "kind": "vertical_structure",
+        "bottom": 0.722,
+        "top": 0.706116,
+        "extent": [
+          0.722,
+          0.047,
+          1.95
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.window_upright_-0.78",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          2.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.window_upright_+0.00",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          2.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.window_upright_+0.78",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          2.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.window_rail_1.32",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          1.646,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.window_rail_2.30",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          1.646,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.window_rail_3.29",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          1.646,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.shutter_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.415,
+        "top": 0.40586999999999995,
+        "extent": [
+          0.415,
+          0.139,
+          1.95
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_4",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_5",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_6",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_7",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_8",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_9",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_-1_10",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.shutter_1",
+        "kind": "vertical_structure",
+        "bottom": 0.415,
+        "top": 0.40586999999999995,
+        "extent": [
+          0.415,
+          0.139,
+          1.95
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_4",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_5",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_6",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_7",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_8",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_9",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.louver_1_10",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_window.quoin_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.left_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.6625,
+        "top": 0.647925,
+        "extent": [
+          0.6625,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.right_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.6625,
+        "top": 0.647925,
+        "extent": [
+          0.6625,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.header",
+        "kind": "vertical_structure",
+        "bottom": 1.644,
+        "top": 1.607832,
+        "extent": [
+          1.644,
+          0.3,
+          1.791
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.wood_jamb_-0.78",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          3.091
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.wood_jamb_+0.78",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          3.091
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.opening_cap",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          1.46,
+          0.17,
+          0.106
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_door.quoin_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.left_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.3,
+        "top": 0.2934,
+        "extent": [
+          0.2174999999999998,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.right_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.3,
+        "top": 0.2934,
+        "extent": [
+          0.2174999999999998,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.header",
+        "kind": "vertical_structure",
+        "bottom": 2.5340000000000003,
+        "top": 2.4782520000000003,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          2.5340000000000003,
+          0.3,
+          1.791
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "wall_shop.wood_jamb_-1.23",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          3.091
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.wood_jamb_+1.23",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          3.091
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.opening_cap",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          2.35,
+          0.17,
+          0.106
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_shop.quoin_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.left_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.3,
+        "top": 0.2934,
+        "extent": [
+          0.27749999999999986,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.right_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.3,
+        "top": 0.2934,
+        "extent": [
+          0.27749999999999986,
+          0.3,
+          4.891
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.header",
+        "kind": "vertical_structure",
+        "bottom": 2.414,
+        "top": 2.360892,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          2.414,
+          0.3,
+          1.5310000000000001
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "wall_bay.sill_wall",
+        "kind": "vertical_structure",
+        "bottom": 2.414,
+        "top": 2.360892,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          2.414,
+          0.3,
+          1.241
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "wall_bay.wood_jamb_-1.17",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          2.101
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.wood_jamb_+1.17",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          2.101
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.opening_cap",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          2.23,
+          0.17,
+          0.106
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.stone_sill",
+        "kind": "vertical_structure",
+        "bottom": 0.31,
+        "top": 0.30318,
+        "extent": [
+          2.685,
+          0.31,
+          0.129
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.blue_glass_0",
+        "kind": "vertical_structure",
+        "bottom": 1.107,
+        "top": 1.082646,
+        "extent": [
+          1.107,
+          0.047,
+          1.95
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.blue_glass_1",
+        "kind": "vertical_structure",
+        "bottom": 1.107,
+        "top": 1.082646,
+        "extent": [
+          1.107,
+          0.047,
+          1.95
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.window_upright_-1.17",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          2.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.window_upright_+0.00",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          2.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.window_upright_+1.17",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          2.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.window_rail_1.32",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          2.416,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.window_rail_2.30",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          2.416,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.window_rail_3.29",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          2.416,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.bay_bottom",
+        "kind": "vertical_structure",
+        "bottom": 0.81,
+        "top": 0.79218,
+        "extent": [
+          2.685,
+          0.81,
+          0.18
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.bay_return_-1.18",
+        "kind": "vertical_structure",
+        "bottom": 0.57,
+        "top": 0.55746,
+        "extent": [
+          0.135,
+          0.57,
+          2.03
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.bay_return_+1.18",
+        "kind": "vertical_structure",
+        "bottom": 0.57,
+        "top": 0.55746,
+        "extent": [
+          0.135,
+          0.57,
+          2.03
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_0",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_1",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_2",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_3",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_4",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_5",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_6",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_7",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_8",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_9",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_spindle_10",
+        "kind": "vertical_structure",
+        "bottom": 0.085,
+        "top": 0.08313000000000001,
+        "extent": [
+          0.062,
+          0.085,
+          0.62
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_rail_1.30",
+        "kind": "vertical_structure",
+        "bottom": 0.12,
+        "top": 0.11735999999999999,
+        "extent": [
+          2.62,
+          0.12,
+          0.105
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.balcony_rail_1.92",
+        "kind": "vertical_structure",
+        "bottom": 0.12,
+        "top": 0.11735999999999999,
+        "extent": [
+          2.62,
+          0.12,
+          0.105
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "wall_bay.quoin_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.44,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.left_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.5225,
+        "top": 0.5110049999999999,
+        "extent": [
+          0.5225,
+          0.3,
+          3.091
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.right_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.5225,
+        "top": 0.5110049999999999,
+        "extent": [
+          0.5225,
+          0.3,
+          3.091
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.header",
+        "kind": "vertical_structure",
+        "bottom": 1.924,
+        "top": 1.8816719999999998,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          1.924,
+          0.3,
+          0.5210000000000004
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "upper_wall.sill_wall",
+        "kind": "vertical_structure",
+        "bottom": 1.924,
+        "top": 1.8816719999999998,
+        "tilt_deg": 0,
+        "source_extent_m": [
+          1.924,
+          0.3,
+          0.721
+        ],
+        "axis_exception": "vertical opening or masonry cross section"
+      },
+      {
+        "id": "upper_wall.wood_jamb_-0.92",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          1.831
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.wood_jamb_+0.92",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          0.105,
+          0.17,
+          1.831
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.opening_cap",
+        "kind": "vertical_structure",
+        "bottom": 0.17,
+        "top": 0.16626000000000002,
+        "extent": [
+          1.74,
+          0.17,
+          0.106
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.stone_sill",
+        "kind": "vertical_structure",
+        "bottom": 0.31,
+        "top": 0.30318,
+        "extent": [
+          2.195,
+          0.31,
+          0.129
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.blue_glass_0",
+        "kind": "vertical_structure",
+        "bottom": 0.862,
+        "top": 0.843036,
+        "extent": [
+          0.862,
+          0.047,
+          1.68
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.blue_glass_1",
+        "kind": "vertical_structure",
+        "bottom": 0.862,
+        "top": 0.843036,
+        "extent": [
+          0.862,
+          0.047,
+          1.68
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.window_upright_-0.92",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          1.8099999999999998
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.window_upright_+0.00",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          1.8099999999999998
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.window_upright_+0.92",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          0.088,
+          0.126,
+          1.8099999999999998
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.window_rail_0.80",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          1.926,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.window_rail_1.65",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          1.926,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.window_rail_2.50",
+        "kind": "vertical_structure",
+        "bottom": 0.126,
+        "top": 0.123228,
+        "extent": [
+          1.926,
+          0.126,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.shutter_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.415,
+        "top": 0.40586999999999995,
+        "extent": [
+          0.415,
+          0.139,
+          1.68
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_4",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_5",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_6",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_7",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_8",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_9",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_-1_10",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.shutter_1",
+        "kind": "vertical_structure",
+        "bottom": 0.415,
+        "top": 0.40586999999999995,
+        "extent": [
+          0.415,
+          0.139,
+          1.68
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_4",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_5",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_6",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_7",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_8",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_9",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.louver_1_10",
+        "kind": "vertical_structure",
+        "bottom": 0.062,
+        "top": 0.060635999999999995,
+        "extent": [
+          0.322,
+          0.036,
+          0.062
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.31,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.42,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "upper_wall.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.229,
+        "top": 0.223962,
+        "extent": [
+          0.29,
+          0.084,
+          0.229
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_0",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_0",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_1",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_1",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_2",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_2",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_3",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_3",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_4",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_4",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_5",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_5",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_6",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_6",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_7",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_7",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "roof_tile.roof_strip_8",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          2.6604444311897804,
+          0.105
+        ],
+        "taper_along": "y",
+        "tilt_deg": 20,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "roof_tile.overlap_rib_8",
+        "kind": "vertical_structure",
+        "bottom": 0.078,
+        "top": 0.076284,
+        "extent": [
+          0.078,
+          2.6604444311897804,
+          0.069
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "awning.roof_strip_0",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_0",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_1",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_1",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_2",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_2",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_3",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_3",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_4",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_4",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_5",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_5",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_6",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_6",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_7",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_7",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.roof_strip_8",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning.canvas_drop_8",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning.awning_bracket_-1.45",
+        "kind": "vertical_structure",
+        "bottom": 0.083,
+        "top": 0.081174,
+        "extent": [
+          0.083,
+          0.083,
+          1.2769592972329409
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "awning.awning_bracket_+1.45",
+        "kind": "vertical_structure",
+        "bottom": 0.083,
+        "top": 0.081174,
+        "extent": [
+          0.083,
+          0.083,
+          1.2769592972329409
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "awning_teal.roof_strip_0",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_0",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_1",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_1",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_2",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_2",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_3",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_3",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_4",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_4",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_5",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_5",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_6",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_6",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_7",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_7",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.roof_strip_8",
+        "kind": "horizontal_cover",
+        "bottom": 0.3632222222222222,
+        "top": 0.35232555555555556,
+        "extent": [
+          0.3632222222222222,
+          1.4463825226177456,
+          0.07
+        ],
+        "taper_along": "y",
+        "tilt_deg": 26,
+        "tilt_kind": "canopy_pitch"
+      },
+      {
+        "id": "awning_teal.canvas_drop_8",
+        "kind": "horizontal_cover",
+        "bottom": 0.208,
+        "top": 0.20279999999999998,
+        "extent": [
+          0.3602222222222222,
+          0.083,
+          0.208
+        ],
+        "taper_along": "x",
+        "tilt_deg": 8
+      },
+      {
+        "id": "awning_teal.awning_bracket_-1.45",
+        "kind": "vertical_structure",
+        "bottom": 0.083,
+        "top": 0.081174,
+        "extent": [
+          0.083,
+          0.083,
+          1.2769592972329409
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "awning_teal.awning_bracket_+1.45",
+        "kind": "vertical_structure",
+        "bottom": 0.083,
+        "top": 0.081174,
+        "extent": [
+          0.083,
+          0.083,
+          1.2769592972329409
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_square_post_0",
+        "kind": "vertical_structure",
+        "bottom": 0.188,
+        "top": 0.183864,
+        "extent": [
+          0.128,
+          0.188,
+          1.152
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_post_cap_0",
+        "kind": "horizontal_cover",
+        "bottom": 0.154,
+        "top": 0.159544,
+        "extent": [
+          0.154,
+          0.193,
+          0.052
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_square_post_1",
+        "kind": "vertical_structure",
+        "bottom": 0.188,
+        "top": 0.183864,
+        "extent": [
+          0.128,
+          0.188,
+          1.152
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_post_cap_1",
+        "kind": "horizontal_cover",
+        "bottom": 0.154,
+        "top": 0.159544,
+        "extent": [
+          0.154,
+          0.193,
+          0.052
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.handrail",
+        "kind": "vertical_structure",
+        "bottom": 0.125,
+        "top": 0.12225,
+        "extent": [
+          1.98,
+          0.125,
+          0.105
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.lower_rail",
+        "kind": "vertical_structure",
+        "bottom": 0.105,
+        "top": 0.10268999999999999,
+        "extent": [
+          1.86,
+          0.105,
+          0.083
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_0",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_1",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_2",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_3",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_4",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_5",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rail.rail_fill_6",
+        "kind": "vertical_structure",
+        "bottom": 0.088,
+        "top": 0.08606399999999999,
+        "extent": [
+          0.071,
+          0.088,
+          0.723
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_0",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_1",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_2",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_3",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_4",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_5",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_6",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_7",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_8",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_9",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_10",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_11",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_12",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.tread_13",
+        "kind": "vertical_structure",
+        "bottom": 0.3414285714285714,
+        "top": 0.33391714285714286,
+        "extent": [
+          1.58,
+          0.3414285714285714,
+          0.176
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.stringer_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.245,
+        "top": 0.23961,
+        "extent": [
+          0.145,
+          0.245,
+          5.424850087357843
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.handrail_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.094,
+        "top": 0.091932,
+        "extent": [
+          0.094,
+          0.094,
+          5.380799646617232
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_-1_6",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_-1_9",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_-1_12",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_-1_13",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.stringer_1",
+        "kind": "vertical_structure",
+        "bottom": 0.245,
+        "top": 0.23961,
+        "extent": [
+          0.145,
+          0.245,
+          5.424850087357843
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.handrail_1",
+        "kind": "vertical_structure",
+        "bottom": 0.094,
+        "top": 0.091932,
+        "extent": [
+          0.094,
+          0.094,
+          5.380799646617232
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_1_6",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_1_9",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_1_12",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_flight.square_upright_1_13",
+        "kind": "vertical_structure",
+        "bottom": 0.093,
+        "top": 0.090954,
+        "extent": [
+          0.092,
+          0.093,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "stair_landing.green_landing",
+        "kind": "vertical_structure",
+        "bottom": 1.65,
+        "top": 1.6137,
+        "extent": [
+          1.65,
+          1.65,
+          0.2
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.berth_plank_0",
+        "kind": "vertical_structure",
+        "bottom": 0.782,
+        "top": 0.764796,
+        "extent": [
+          0.782,
+          2.5,
+          0.2
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.berth_plank_1",
+        "kind": "vertical_structure",
+        "bottom": 0.782,
+        "top": 0.764796,
+        "extent": [
+          0.782,
+          2.5,
+          0.2
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.berth_plank_2",
+        "kind": "vertical_structure",
+        "bottom": 0.782,
+        "top": 0.764796,
+        "extent": [
+          0.782,
+          2.5,
+          0.2
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.berth_plank_3",
+        "kind": "vertical_structure",
+        "bottom": 0.782,
+        "top": 0.764796,
+        "extent": [
+          0.782,
+          2.5,
+          0.2
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.berth_plank_4",
+        "kind": "vertical_structure",
+        "bottom": 0.782,
+        "top": 0.764796,
+        "extent": [
+          0.782,
+          2.5,
+          0.2
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.mooring_bollard_-1.64",
+        "kind": "vertical_structure",
+        "bottom": 0.23,
+        "top": 0.22494,
+        "extent": [
+          0.23,
+          0.23,
+          0.33
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.mooring_cap_-1.64",
+        "kind": "horizontal_cover",
+        "bottom": 0.28,
+        "top": 0.28896000000000005,
+        "extent": [
+          0.28,
+          0.28,
+          0.075
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.mooring_bollard_+1.64",
+        "kind": "vertical_structure",
+        "bottom": 0.23,
+        "top": 0.22494,
+        "extent": [
+          0.23,
+          0.23,
+          0.33
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.mooring_cap_+1.64",
+        "kind": "horizontal_cover",
+        "bottom": 0.28,
+        "top": 0.28896000000000005,
+        "extent": [
+          0.28,
+          0.28,
+          0.075
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dock.buffer_-1.32",
+        "kind": "linear",
+        "d_bottom": 0.322,
+        "d_top": 0.304
+      },
+      {
+        "id": "dock.buffer_+0.00",
+        "kind": "linear",
+        "d_bottom": 0.322,
+        "d_top": 0.304
+      },
+      {
+        "id": "dock.buffer_+1.32",
+        "kind": "linear",
+        "d_bottom": 0.322,
+        "d_top": 0.304
+      },
+      {
+        "id": "counter.case",
+        "kind": "vertical_structure",
+        "bottom": 0.918,
+        "top": 0.897804,
+        "extent": [
+          2.4,
+          0.75,
+          0.918
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.cap",
+        "kind": "vertical_structure",
+        "bottom": 0.824,
+        "top": 0.8058719999999999,
+        "extent": [
+          2.463,
+          0.824,
+          0.086
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.face_0",
+        "kind": "vertical_structure",
+        "bottom": 0.571,
+        "top": 0.558438,
+        "extent": [
+          0.571,
+          0.067,
+          0.7242
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.pull_0",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.face_1",
+        "kind": "vertical_structure",
+        "bottom": 0.571,
+        "top": 0.558438,
+        "extent": [
+          0.571,
+          0.067,
+          0.7242
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.pull_1",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.face_2",
+        "kind": "vertical_structure",
+        "bottom": 0.571,
+        "top": 0.558438,
+        "extent": [
+          0.571,
+          0.067,
+          0.7242
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.pull_2",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.face_3",
+        "kind": "vertical_structure",
+        "bottom": 0.571,
+        "top": 0.558438,
+        "extent": [
+          0.571,
+          0.067,
+          0.7242
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.pull_3",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.toe_kick",
+        "kind": "vertical_structure",
+        "bottom": 0.688,
+        "top": 0.6728639999999999,
+        "extent": [
+          2.335,
+          0.688,
+          0.09
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.display_riser",
+        "kind": "vertical_structure",
+        "bottom": 0.39,
+        "top": 0.38142,
+        "extent": [
+          2.14,
+          0.39,
+          0.115
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "counter.jar_0",
+        "kind": "linear",
+        "d_bottom": 0.21,
+        "d_top": 0.198
+      },
+      {
+        "id": "counter.jar_lid_0",
+        "kind": "linear",
+        "d_bottom": 0.204,
+        "d_top": 0.192
+      },
+      {
+        "id": "counter.jar_1",
+        "kind": "linear",
+        "d_bottom": 0.21,
+        "d_top": 0.198
+      },
+      {
+        "id": "counter.jar_lid_1",
+        "kind": "linear",
+        "d_bottom": 0.204,
+        "d_top": 0.192
+      },
+      {
+        "id": "counter.jar_2",
+        "kind": "linear",
+        "d_bottom": 0.21,
+        "d_top": 0.198
+      },
+      {
+        "id": "counter.jar_lid_2",
+        "kind": "linear",
+        "d_bottom": 0.204,
+        "d_top": 0.192
+      },
+      {
+        "id": "counter.jar_3",
+        "kind": "linear",
+        "d_bottom": 0.21,
+        "d_top": 0.198
+      },
+      {
+        "id": "counter.jar_lid_3",
+        "kind": "linear",
+        "d_bottom": 0.204,
+        "d_top": 0.192
+      },
+      {
+        "id": "counter.jar_4",
+        "kind": "linear",
+        "d_bottom": 0.21,
+        "d_top": 0.198
+      },
+      {
+        "id": "counter.jar_lid_4",
+        "kind": "linear",
+        "d_bottom": 0.204,
+        "d_top": 0.192
+      },
+      {
+        "id": "counter.jar_5",
+        "kind": "linear",
+        "d_bottom": 0.21,
+        "d_top": 0.198
+      },
+      {
+        "id": "counter.jar_lid_5",
+        "kind": "linear",
+        "d_bottom": 0.204,
+        "d_top": 0.192
+      },
+      {
+        "id": "shelf.shelf_side_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.535,
+        "top": 0.52323,
+        "extent": [
+          0.115,
+          0.535,
+          2.14
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.shelf_side_1",
+        "kind": "vertical_structure",
+        "bottom": 0.535,
+        "top": 0.52323,
+        "extent": [
+          0.115,
+          0.535,
+          2.14
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.back",
+        "kind": "vertical_structure",
+        "bottom": 2.04,
+        "top": 1.99512,
+        "extent": [
+          2.04,
+          0.069,
+          2.07
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.shelf_0",
+        "kind": "vertical_structure",
+        "bottom": 0.55,
+        "top": 0.5379,
+        "extent": [
+          2.12,
+          0.55,
+          0.107
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.stock_0_0",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_0",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_0_1",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_1",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_0_2",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_2",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_0_3",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_3",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_0_4",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_4",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_0_5",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_5",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_0_6",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_0_6",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.shelf_1",
+        "kind": "vertical_structure",
+        "bottom": 0.55,
+        "top": 0.5379,
+        "extent": [
+          2.12,
+          0.55,
+          0.107
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.stock_1_0",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_0",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_1_1",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_1",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_1_2",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_2",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_1_3",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_3",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_1_4",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_4",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_1_5",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_5",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_1_6",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_1_6",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.shelf_2",
+        "kind": "vertical_structure",
+        "bottom": 0.55,
+        "top": 0.5379,
+        "extent": [
+          2.12,
+          0.55,
+          0.107
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.stock_2_0",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_0",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_2_1",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_1",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_2_2",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_2",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_2_3",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_3",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_2_4",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_4",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_2_5",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_5",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_2_6",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_2_6",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.shelf_3",
+        "kind": "vertical_structure",
+        "bottom": 0.55,
+        "top": 0.5379,
+        "extent": [
+          2.12,
+          0.55,
+          0.107
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "shelf.stock_3_0",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_0",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_3_1",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_1",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_3_2",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_2",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_3_3",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_3",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_3_4",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_4",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_3_5",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_5",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "shelf.stock_3_6",
+        "kind": "linear",
+        "d_bottom": 0.212,
+        "d_top": 0.2
+      },
+      {
+        "id": "shelf.stock_cap_3_6",
+        "kind": "linear",
+        "d_bottom": 0.14,
+        "d_top": 0.132
+      },
+      {
+        "id": "vending.machine_body",
+        "kind": "vertical_structure",
+        "bottom": 0.87,
+        "top": 0.85086,
+        "extent": [
+          0.87,
+          0.49,
+          2.06
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.blue_trim",
+        "kind": "vertical_structure",
+        "bottom": 0.72,
+        "top": 0.70416,
+        "extent": [
+          0.72,
+          0.063,
+          1.08
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_0_0",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_0_1",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_0_2",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_0_3",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_2_0",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_2_1",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_2_2",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.drink_2_3",
+        "kind": "vertical_structure",
+        "bottom": 0.11,
+        "top": 0.10758,
+        "extent": [
+          0.11,
+          0.044,
+          0.197
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vending.delivery_tray",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.55,
+          0.11,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "table.leg_0",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.78
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "table.leg_1",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.78
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "table.leg_2",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.78
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "table.leg_3",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.78
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "table.top",
+        "kind": "vertical_structure",
+        "bottom": 0.9,
+        "top": 0.8802,
+        "extent": [
+          1.5,
+          0.9,
+          0.103
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "table.plate_0",
+        "kind": "linear",
+        "d_bottom": 0.29,
+        "d_top": 0.274
+      },
+      {
+        "id": "table.cup_0",
+        "kind": "linear",
+        "d_bottom": 0.142,
+        "d_top": 0.134
+      },
+      {
+        "id": "table.plate_1",
+        "kind": "linear",
+        "d_bottom": 0.29,
+        "d_top": 0.274
+      },
+      {
+        "id": "table.cup_1",
+        "kind": "linear",
+        "d_bottom": 0.142,
+        "d_top": 0.134
+      },
+      {
+        "id": "table.bottle",
+        "kind": "linear",
+        "d_bottom": 0.166,
+        "d_top": 0.154
+      },
+      {
+        "id": "chair.leg_0",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.43
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.leg_1",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.43
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.leg_2",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.43
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.leg_3",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.43
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.top",
+        "kind": "vertical_structure",
+        "bottom": 0.48,
+        "top": 0.46943999999999997,
+        "extent": [
+          0.48,
+          0.49,
+          0.103
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.back_post_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.071,
+        "top": 0.06943799999999999,
+        "extent": [
+          0.058,
+          0.071,
+          0.57
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.back_post_1",
+        "kind": "vertical_structure",
+        "bottom": 0.071,
+        "top": 0.06943799999999999,
+        "extent": [
+          0.058,
+          0.071,
+          0.57
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "chair.back",
+        "kind": "vertical_structure",
+        "bottom": 0.139,
+        "top": 0.135942,
+        "extent": [
+          0.39,
+          0.059,
+          0.139
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.leg_0",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.24
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.leg_1",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.24
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.leg_2",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.24
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.leg_3",
+        "kind": "vertical_structure",
+        "bottom": 0.086,
+        "top": 0.08410799999999999,
+        "extent": [
+          0.086,
+          0.086,
+          0.24
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.bedframe",
+        "kind": "vertical_structure",
+        "bottom": 1.91,
+        "top": 1.86798,
+        "extent": [
+          1.91,
+          2.54,
+          0.22
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.headboard",
+        "kind": "vertical_structure",
+        "bottom": 1.09,
+        "top": 1.06602,
+        "extent": [
+          1.97,
+          0.12,
+          1.09
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.mattress",
+        "kind": "vertical_structure",
+        "bottom": 1.8,
+        "top": 1.7604,
+        "extent": [
+          1.8,
+          2.37,
+          0.17
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt",
+        "kind": "vertical_structure",
+        "bottom": 1.76,
+        "top": 1.72128,
+        "extent": [
+          1.84,
+          1.76,
+          0.119
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_0_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_0_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_0_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_0_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_0_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_0_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_1_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_1_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_2_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_2_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_2_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_2_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_2_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_2_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_3_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_3_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_3_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_3_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_3_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_3_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_4_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_4_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_4_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_4_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_4_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_4_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_5_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_5_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_5_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_5_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_5_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_5_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_6_0",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_6_1",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_6_2",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_6_3",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_6_4",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.quilt_check_6_5",
+        "kind": "vertical_structure",
+        "bottom": 0.238,
+        "top": 0.232764,
+        "extent": [
+          0.238,
+          0.264,
+          0.014
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.pillow_0",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.7,
+          0.49,
+          0.188
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bed.pillow_1",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.7,
+          0.49,
+          0.188
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.case",
+        "kind": "vertical_structure",
+        "bottom": 0.792,
+        "top": 0.774576,
+        "extent": [
+          1.29,
+          0.61,
+          0.792
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.cap",
+        "kind": "vertical_structure",
+        "bottom": 0.6839999999999999,
+        "top": 0.6689519999999999,
+        "extent": [
+          1.353,
+          0.6839999999999999,
+          0.086
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.face_0",
+        "kind": "vertical_structure",
+        "bottom": 0.616,
+        "top": 0.602448,
+        "extent": [
+          0.616,
+          0.067,
+          0.6248
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.pull_0",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.face_1",
+        "kind": "vertical_structure",
+        "bottom": 0.616,
+        "top": 0.602448,
+        "extent": [
+          0.616,
+          0.067,
+          0.6248
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.pull_1",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.toe_kick",
+        "kind": "vertical_structure",
+        "bottom": 0.548,
+        "top": 0.535944,
+        "extent": [
+          1.225,
+          0.548,
+          0.09
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.book_0",
+        "kind": "vertical_structure",
+        "bottom": 0.18,
+        "top": 0.17604,
+        "extent": [
+          0.108,
+          0.18,
+          0.23
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.book_1",
+        "kind": "vertical_structure",
+        "bottom": 0.18,
+        "top": 0.17604,
+        "extent": [
+          0.108,
+          0.18,
+          0.23
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.book_2",
+        "kind": "vertical_structure",
+        "bottom": 0.18,
+        "top": 0.17604,
+        "extent": [
+          0.108,
+          0.18,
+          0.23
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.book_3",
+        "kind": "vertical_structure",
+        "bottom": 0.18,
+        "top": 0.17604,
+        "extent": [
+          0.108,
+          0.18,
+          0.23
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "dresser.bowl",
+        "kind": "linear",
+        "d_bottom": 0.27,
+        "d_top": 0.256
+      },
+      {
+        "id": "rug.rug",
+        "kind": "vertical_structure",
+        "bottom": 1.58,
+        "top": 1.54524,
+        "extent": [
+          1.58,
+          2.08,
+          0.04
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.border_edge_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.07,
+        "top": 0.06846000000000001,
+        "extent": [
+          0.07,
+          1.91,
+          0.012
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.border_end_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.077,
+        "top": 0.075306,
+        "extent": [
+          1.4,
+          0.077,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.border_edge_1",
+        "kind": "vertical_structure",
+        "bottom": 0.07,
+        "top": 0.06846000000000001,
+        "extent": [
+          0.07,
+          1.91,
+          0.012
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.border_end_1",
+        "kind": "vertical_structure",
+        "bottom": 0.077,
+        "top": 0.075306,
+        "extent": [
+          1.4,
+          0.077,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.pattern_0",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.29,
+          0.29,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.pattern_1",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.29,
+          0.29,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.pattern_2",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.29,
+          0.29,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.pattern_3",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.29,
+          0.29,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "rug.pattern_4",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.29,
+          0.29,
+          0.012
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.bath_plinth",
+        "kind": "vertical_structure",
+        "bottom": 0.79,
+        "top": 0.77262,
+        "extent": [
+          0.79,
+          1.31,
+          0.2
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.bath_side_0",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.14,
+          1.3,
+          0.49
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.bath_end_0",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.51,
+          0.136,
+          0.49
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.bath_side_1",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.14,
+          1.3,
+          0.49
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.bath_end_1",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.51,
+          0.136,
+          0.49
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.bath_inside",
+        "kind": "vertical_structure",
+        "bottom": 0.49,
+        "top": 0.47922,
+        "extent": [
+          0.49,
+          1.08,
+          0.137
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "bath.tap",
+        "kind": "vertical_structure",
+        "bottom": 0.048,
+        "top": 0.046944,
+        "extent": [
+          0.048,
+          0.048,
+          0.16037772438001657
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.case",
+        "kind": "vertical_structure",
+        "bottom": 0.801,
+        "top": 0.783378,
+        "extent": [
+          1.14,
+          0.58,
+          0.801
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.cap",
+        "kind": "vertical_structure",
+        "bottom": 0.6539999999999999,
+        "top": 0.639612,
+        "extent": [
+          1.2029999999999998,
+          0.6539999999999999,
+          0.086
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.face_0",
+        "kind": "vertical_structure",
+        "bottom": 0.5409999999999999,
+        "top": 0.529098,
+        "extent": [
+          0.5409999999999999,
+          0.067,
+          0.6319
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.pull_0",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.face_1",
+        "kind": "vertical_structure",
+        "bottom": 0.5409999999999999,
+        "top": 0.529098,
+        "extent": [
+          0.5409999999999999,
+          0.067,
+          0.6319
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.pull_1",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.toe_kick",
+        "kind": "vertical_structure",
+        "bottom": 0.518,
+        "top": 0.506604,
+        "extent": [
+          1.075,
+          0.518,
+          0.09
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vanity.basin",
+        "kind": "linear",
+        "d_bottom": 0.49,
+        "d_top": 0.466
+      },
+      {
+        "id": "vanity.basin_inner",
+        "kind": "linear",
+        "d_bottom": 0.346,
+        "d_top": 0.326
+      },
+      {
+        "id": "vanity.tap",
+        "kind": "vertical_structure",
+        "bottom": 0.046,
+        "top": 0.044988,
+        "extent": [
+          0.046,
+          0.046,
+          0.25000005960463767
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.case",
+        "kind": "vertical_structure",
+        "bottom": 0.864,
+        "top": 0.844992,
+        "extent": [
+          2.6,
+          0.64,
+          0.864
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.cap",
+        "kind": "vertical_structure",
+        "bottom": 0.714,
+        "top": 0.6982919999999999,
+        "extent": [
+          2.6630000000000003,
+          0.714,
+          0.086
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.face_0",
+        "kind": "vertical_structure",
+        "bottom": 0.621,
+        "top": 0.6073379999999999,
+        "extent": [
+          0.621,
+          0.067,
+          0.6816
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.pull_0",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.face_1",
+        "kind": "vertical_structure",
+        "bottom": 0.621,
+        "top": 0.6073379999999999,
+        "extent": [
+          0.621,
+          0.067,
+          0.6816
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.pull_1",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.face_2",
+        "kind": "vertical_structure",
+        "bottom": 0.621,
+        "top": 0.6073379999999999,
+        "extent": [
+          0.621,
+          0.067,
+          0.6816
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.pull_2",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.face_3",
+        "kind": "vertical_structure",
+        "bottom": 0.621,
+        "top": 0.6073379999999999,
+        "extent": [
+          0.621,
+          0.067,
+          0.6816
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.pull_3",
+        "kind": "vertical_structure",
+        "bottom": 0.041,
+        "top": 0.040098,
+        "extent": [
+          0.145,
+          0.041,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.toe_kick",
+        "kind": "vertical_structure",
+        "bottom": 0.5780000000000001,
+        "top": 0.565284,
+        "extent": [
+          2.535,
+          0.5780000000000001,
+          0.09
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.sink_rim",
+        "kind": "vertical_structure",
+        "bottom": 0.43,
+        "top": 0.42053999999999997,
+        "extent": [
+          0.65,
+          0.43,
+          0.039
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.sink_recess",
+        "kind": "vertical_structure",
+        "bottom": 0.32,
+        "top": 0.31296,
+        "extent": [
+          0.54,
+          0.32,
+          0.016
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.faucet",
+        "kind": "vertical_structure",
+        "bottom": 0.045,
+        "top": 0.04401,
+        "extent": [
+          0.045,
+          0.045,
+          0.3000000680486284
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.spout",
+        "kind": "vertical_structure",
+        "bottom": 0.045,
+        "top": 0.04401,
+        "extent": [
+          0.045,
+          0.045,
+          0.12999999704269258
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "kitchenette.pot_0",
+        "kind": "linear",
+        "d_bottom": 0.186,
+        "d_top": 0.176
+      },
+      {
+        "id": "kitchenette.pot_1",
+        "kind": "linear",
+        "d_bottom": 0.186,
+        "d_top": 0.176
+      },
+      {
+        "id": "kitchenette.pot_2",
+        "kind": "linear",
+        "d_bottom": 0.186,
+        "d_top": 0.176
+      },
+      {
+        "id": "water_tank.tank_belly",
+        "kind": "shell",
+        "bottom": 1.636,
+        "top": 1.554
+      },
+      {
+        "id": "water_tank.ring_0",
+        "kind": "horizontal_cover",
+        "bottom": 1.68,
+        "top": 1.62624
+      },
+      {
+        "id": "water_tank.ring_1",
+        "kind": "horizontal_cover",
+        "bottom": 1.656,
+        "top": 1.6030079999999998
+      },
+      {
+        "id": "water_tank.ring_2",
+        "kind": "horizontal_cover",
+        "bottom": 1.632,
+        "top": 1.5797759999999998
+      },
+      {
+        "id": "water_tank.ring_3",
+        "kind": "horizontal_cover",
+        "bottom": 1.6079999999999999,
+        "top": 1.556544
+      },
+      {
+        "id": "water_tank.shoulder",
+        "kind": "horizontal_cover",
+        "bottom": 1.528,
+        "top": 1.41
+      },
+      {
+        "id": "water_tank.top_cover",
+        "kind": "linear",
+        "d_bottom": 0.406,
+        "d_top": 0.384
+      },
+      {
+        "id": "water_tank.side_pipe",
+        "kind": "linear",
+        "d_bottom": 0.152,
+        "d_top": 0.14
+      },
+      {
+        "id": "water_tank.return_pipe",
+        "kind": "vertical_structure",
+        "bottom": 0.135,
+        "top": 0.13203,
+        "extent": [
+          0.135,
+          0.135,
+          0.38999997680003756
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.post_-0.86_-0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.213,
+        "top": 0.208314,
+        "extent": [
+          0.213,
+          0.213,
+          2.38
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.post_-0.86_0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.213,
+        "top": 0.208314,
+        "extent": [
+          0.213,
+          0.213,
+          2.38
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.post_0.86_-0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.213,
+        "top": 0.208314,
+        "extent": [
+          0.213,
+          0.213,
+          2.38
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.post_0.86_0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.213,
+        "top": 0.208314,
+        "extent": [
+          0.213,
+          0.213,
+          2.38
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.cross_rising_-0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.136,
+        "top": 0.13300800000000002,
+        "extent": [
+          0.136,
+          0.136,
+          2.4429490730608214
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.cross_falling_-0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.131,
+        "top": 0.128118,
+        "extent": [
+          0.131,
+          0.131,
+          2.4429490730608214
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.cross_rising_0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.136,
+        "top": 0.13300800000000002,
+        "extent": [
+          0.136,
+          0.136,
+          2.4429490730608214
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.cross_falling_0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.131,
+        "top": 0.128118,
+        "extent": [
+          0.131,
+          0.131,
+          2.4429490730608214
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.cross_side_-0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.14,
+        "top": 0.13692000000000001,
+        "extent": [
+          0.14,
+          0.14,
+          2.4429490730608214
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.cross_side_0.86",
+        "kind": "vertical_structure",
+        "bottom": 0.14,
+        "top": 0.13692000000000001,
+        "extent": [
+          0.14,
+          0.14,
+          2.4429490730608214
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "tank_stand.stand_deck",
+        "kind": "vertical_structure",
+        "bottom": 2.04,
+        "top": 1.99512,
+        "extent": [
+          2.04,
+          2.04,
+          0.2
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "sail.wood_pole_0",
+        "kind": "linear",
+        "d_bottom": 0.172,
+        "d_top": 0.16
+      },
+      {
+        "id": "sail.pole_cap_0",
+        "kind": "linear",
+        "d_bottom": 0.206,
+        "d_top": 0.194
+      },
+      {
+        "id": "sail.wood_pole_1",
+        "kind": "linear",
+        "d_bottom": 0.172,
+        "d_top": 0.16
+      },
+      {
+        "id": "sail.pole_cap_1",
+        "kind": "linear",
+        "d_bottom": 0.206,
+        "d_top": 0.194
+      },
+      {
+        "id": "sail.wood_pole_2",
+        "kind": "linear",
+        "d_bottom": 0.172,
+        "d_top": 0.16
+      },
+      {
+        "id": "sail.pole_cap_2",
+        "kind": "linear",
+        "d_bottom": 0.206,
+        "d_top": 0.194
+      },
+      {
+        "id": "sail.wood_pole_3",
+        "kind": "linear",
+        "d_bottom": 0.172,
+        "d_top": 0.16
+      },
+      {
+        "id": "sail.pole_cap_3",
+        "kind": "linear",
+        "d_bottom": 0.206,
+        "d_top": 0.194
+      },
+      {
+        "id": "sail.sewn_catenary_canvas",
+        "kind": "soft"
+      },
+      {
+        "id": "umbrella.umbrella_post",
+        "kind": "linear",
+        "d_bottom": 0.166,
+        "d_top": 0.154
+      },
+      {
+        "id": "umbrella.umbrella_canvas",
+        "kind": "soft"
+      },
+      {
+        "id": "laundry.laundry_post_-1",
+        "kind": "linear",
+        "d_bottom": 0.144,
+        "d_top": 0.134
+      },
+      {
+        "id": "laundry.laundry_post_1",
+        "kind": "linear",
+        "d_bottom": 0.144,
+        "d_top": 0.134
+      },
+      {
+        "id": "laundry.line_0",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_1",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_2",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_3",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_4",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_5",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_6",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_7",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_8",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_9",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_10",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.line_11",
+        "kind": "linear",
+        "d_bottom": 0.04,
+        "d_top": 0.038
+      },
+      {
+        "id": "laundry.linen_0",
+        "kind": "flat_attached",
+        "bottom": 0.52,
+        "top": 0.50856,
+        "extent": [
+          0.52,
+          0.028,
+          0.67
+        ],
+        "taper_along": "z",
+        "tilt_deg": 6
+      },
+      {
+        "id": "laundry.linen_1",
+        "kind": "flat_attached",
+        "bottom": 0.52,
+        "top": 0.50856,
+        "extent": [
+          0.52,
+          0.028,
+          0.67
+        ],
+        "taper_along": "z",
+        "tilt_deg": 6
+      },
+      {
+        "id": "laundry.linen_2",
+        "kind": "flat_attached",
+        "bottom": 0.52,
+        "top": 0.50856,
+        "extent": [
+          0.52,
+          0.028,
+          0.67
+        ],
+        "taper_along": "z",
+        "tilt_deg": 6
+      },
+      {
+        "id": "planter.box_floor",
+        "kind": "vertical_structure",
+        "bottom": 0.6,
+        "top": 0.5868,
+        "extent": [
+          1.23,
+          0.6,
+          0.14
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "planter.plank_wall_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.37,
+        "top": 0.36186,
+        "extent": [
+          1.32,
+          0.098,
+          0.37
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "planter.end_wall_-1",
+        "kind": "vertical_structure",
+        "bottom": 0.37,
+        "top": 0.36186,
+        "extent": [
+          0.087,
+          0.51,
+          0.37
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "planter.plank_wall_1",
+        "kind": "vertical_structure",
+        "bottom": 0.37,
+        "top": 0.36186,
+        "extent": [
+          1.32,
+          0.098,
+          0.37
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "planter.end_wall_1",
+        "kind": "vertical_structure",
+        "bottom": 0.37,
+        "top": 0.36186,
+        "extent": [
+          0.087,
+          0.51,
+          0.37
+        ],
+        "taper_along": "y",
+        "tilt_deg": 0
+      },
+      {
+        "id": "planter.soil",
+        "kind": "vertical_structure",
+        "bottom": 0.386,
+        "top": 0.377508,
+        "extent": [
+          1.126,
+          0.386,
+          0.041
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "flowerpot.terracotta_body",
+        "kind": "freestanding",
+        "bottom": 0.436,
+        "top": 0.466
+      },
+      {
+        "id": "flowerpot.rim",
+        "kind": "freestanding",
+        "bottom": 0.506,
+        "top": 0.532
+      },
+      {
+        "id": "flowerpot.soil",
+        "kind": "horizontal_cover",
+        "bottom": 0.432,
+        "top": 0.412
+      },
+      {
+        "id": "aircon.enamel_housing",
+        "kind": "vertical_structure",
+        "bottom": 0.73,
+        "top": 0.71394,
+        "extent": [
+          0.95,
+          0.36,
+          0.73
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.fan_grille",
+        "kind": "linear",
+        "d_bottom": 0.51,
+        "d_top": 0.48
+      },
+      {
+        "id": "aircon.vent_0",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.vent_1",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.vent_2",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.vent_3",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.vent_4",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.vent_5",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "aircon.vent_6",
+        "kind": "vertical_structure",
+        "bottom": 0.043,
+        "top": 0.042053999999999994,
+        "extent": [
+          0.203,
+          0.043,
+          0.036
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "vine.runner_0_1",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_2",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_3",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_4",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_5",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_6",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_7",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_0_8",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_1",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_2",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_3",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_4",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_5",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_6",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_1_7",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_2_1",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_2_2",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_2_3",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_2_4",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_2_5",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "vine.runner_2_6",
+        "kind": "linear",
+        "d_bottom": 0.024,
+        "d_top": 0.0226
+      },
+      {
+        "id": "potted_bloom.flower_stem_0",
+        "kind": "linear",
+        "d_bottom": 0.03,
+        "d_top": 0.0282
+      },
+      {
+        "id": "potted_bloom.pollen_0",
+        "kind": "linear",
+        "d_bottom": 0.06,
+        "d_top": 0.056
+      },
+      {
+        "id": "potted_bloom.flower_stem_1",
+        "kind": "linear",
+        "d_bottom": 0.03,
+        "d_top": 0.0282
+      },
+      {
+        "id": "potted_bloom.pollen_1",
+        "kind": "linear",
+        "d_bottom": 0.06,
+        "d_top": 0.056
+      },
+      {
+        "id": "potted_bloom.flower_stem_2",
+        "kind": "linear",
+        "d_bottom": 0.03,
+        "d_top": 0.0282
+      },
+      {
+        "id": "potted_bloom.pollen_2",
+        "kind": "linear",
+        "d_bottom": 0.06,
+        "d_top": 0.056
+      },
+      {
+        "id": "potted_bloom.flower_stem_3",
+        "kind": "linear",
+        "d_bottom": 0.03,
+        "d_top": 0.0282
+      },
+      {
+        "id": "potted_bloom.pollen_3",
+        "kind": "linear",
+        "d_bottom": 0.06,
+        "d_top": 0.056
+      },
+      {
+        "id": "potted_bloom.flower_stem_4",
+        "kind": "linear",
+        "d_bottom": 0.03,
+        "d_top": 0.0282
+      },
+      {
+        "id": "potted_bloom.pollen_4",
+        "kind": "linear",
+        "d_bottom": 0.06,
+        "d_top": 0.056
+      },
+      {
+        "id": "partition.partition_jamb_0",
+        "kind": "vertical_structure",
+        "bottom": 0.68,
+        "top": 0.6650400000000001,
+        "extent": [
+          0.68,
+          0.17,
+          3.098
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "partition.partition_jamb_1",
+        "kind": "vertical_structure",
+        "bottom": 0.68,
+        "top": 0.6650400000000001,
+        "extent": [
+          0.68,
+          0.17,
+          3.098
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "partition.partition_header",
+        "kind": "vertical_structure",
+        "bottom": 0.8,
+        "top": 0.7824,
+        "extent": [
+          2.98,
+          0.17,
+          0.8
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "partition.door_jamb_0",
+        "kind": "vertical_structure",
+        "bottom": 0.2,
+        "top": 0.1956,
+        "extent": [
+          0.11,
+          0.2,
+          3.1
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "partition.door_jamb_1",
+        "kind": "vertical_structure",
+        "bottom": 0.2,
+        "top": 0.1956,
+        "extent": [
+          0.11,
+          0.2,
+          3.1
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "partition.door_top_jamb",
+        "kind": "vertical_structure",
+        "bottom": 0.2,
+        "top": 0.1956,
+        "extent": [
+          1.66,
+          0.2,
+          0.092
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_0_0",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.4660000000000001,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_0_1",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.831,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_0_2",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.631,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_0_3",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.42600000000000005,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.7160000000000001,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.831,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.cut_stone_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.376,
+        "top": 0.367728,
+        "extent": [
+          0.8160000000000001,
+          0.32,
+          0.376
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "parapet.coping",
+        "kind": "horizontal_cover",
+        "bottom": 0.445,
+        "top": 0.45568000000000003,
+        "extent": [
+          2.39,
+          0.445,
+          0.122
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.plaster_masonry",
+        "kind": "vertical_structure",
+        "bottom": 2.98,
+        "top": 2.91444,
+        "extent": [
+          2.98,
+          0.3,
+          3.1
+        ],
+        "taper_along": "z",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_-1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.44,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_-1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.32,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_-1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.44,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_-1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.32,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_1_0",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.44,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_1_1",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.32,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_1_2",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.44,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "quarter_wall.quoin_1_3",
+        "kind": "vertical_structure",
+        "bottom": 0.22,
+        "top": 0.21516,
+        "extent": [
+          0.32,
+          0.095,
+          0.22
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "masonry_band.cut_stone_0_0",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.763,
+          0.29,
+          0.181
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "masonry_band.cut_stone_0_1",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.831,
+          0.29,
+          0.181
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "masonry_band.cut_stone_0_2",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.631,
+          0.29,
+          0.181
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "masonry_band.cut_stone_0_3",
+        "kind": "vertical_structure",
+        "bottom": 0.29,
+        "top": 0.28362,
+        "extent": [
+          0.723,
+          0.29,
+          0.181
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "masonry_band.coping",
+        "kind": "horizontal_cover",
+        "bottom": 0.415,
+        "top": 0.42496,
+        "extent": [
+          2.984,
+          0.415,
+          0.122
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "side_display.menu_plate",
+        "kind": "flat_attached",
+        "bottom": 0.63,
+        "top": 0.6048,
+        "extent": [
+          0.63,
+          0.063,
+          0.93
+        ],
+        "taper_along": "z",
+        "tilt_deg": 8
+      },
+      {
+        "id": "side_display.menu_foot",
+        "kind": "vertical_structure",
+        "bottom": 0.47,
+        "top": 0.45965999999999996,
+        "extent": [
+          0.64,
+          0.47,
+          0.16
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "side_display.menu_decoration_0",
+        "kind": "vertical_structure",
+        "bottom": 0.035,
+        "top": 0.034230000000000003,
+        "extent": [
+          0.38,
+          0.018,
+          0.035
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "side_display.menu_decoration_1",
+        "kind": "vertical_structure",
+        "bottom": 0.035,
+        "top": 0.034230000000000003,
+        "extent": [
+          0.29,
+          0.018,
+          0.035
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "side_display.menu_decoration_2",
+        "kind": "vertical_structure",
+        "bottom": 0.035,
+        "top": 0.034230000000000003,
+        "extent": [
+          0.34,
+          0.018,
+          0.035
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "side_display.menu_decoration_3",
+        "kind": "vertical_structure",
+        "bottom": 0.035,
+        "top": 0.034230000000000003,
+        "extent": [
+          0.24,
+          0.018,
+          0.035
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      },
+      {
+        "id": "side_display.menu_decoration_4",
+        "kind": "vertical_structure",
+        "bottom": 0.035,
+        "top": 0.034230000000000003,
+        "extent": [
+          0.32,
+          0.018,
+          0.035
+        ],
+        "taper_along": "x",
+        "tilt_deg": 0
+      }
+    ],
+    "contacts": []
+  }
+}

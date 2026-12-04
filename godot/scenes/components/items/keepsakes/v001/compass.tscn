@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/keepsakes/v001/compass.glb" id="1_visual"]
+
+[sub_resource type="CylinderShape3D" id="Shape_item"]
+height = 0.072270
+radius = 0.107910
+
+[node name="ItemRoot" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="HoldAnchor" type="Marker3D" parent="."]
+position = Vector3(-0.046000, 0.033000, 0.000000)
+
+[node name="PhysicsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.000000, 0.036135, -0.014000)
+shape = SubResource("Shape_item")

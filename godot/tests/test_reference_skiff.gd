@@ -46,7 +46,7 @@ func run() -> void:
 	check(main.boat.scale==Vector3.ONE and main.boat.model.scale==Vector3.ONE,"unit runtime root scale")
 	check(main.boat._oar_l.get_parent()==main.boat.model and main.boat._oar_r.get_parent()==main.boat.model,"oars follow hull heave/pitch/roll")
 	var left: Transform3D=main.boat._oar_l.transform
-	main.boat._sailing=true;main.boat._vel=main.boat.cruise_speed()
+	main.boat.manual_drive=true;main.boat._vel=main.boat.cruise_speed()
 	for i in 90:main.boat._animate_oars(1.0/60.0)
 	check(main.boat._row_blend>.99 and main.boat._oar_l.transform!=left,"existing rowing state drives authored oars")
 	check(main.boat._oar_l.rotation.y*main.boat._oar_r.rotation.y<0.0,"paired oars mirror their stroke")
@@ -57,13 +57,13 @@ func run() -> void:
 		var blade_y: float=box(main.boat._oar_l,main.boat.model).position.y
 		lowest_blade=minf(lowest_blade,blade_y);recovered_blade=maxf(recovered_blade,blade_y)
 	check(lowest_blade<0.0 and recovered_blade>.3,"authored blade enters water and clears on recovery")
-	main.boat._sailing=false;main.boat._vel=0.0
+	main.boat.manual_drive=false;main.boat._vel=0.0
 	for i in 180:main.boat._animate_oars(1.0/60.0)
 	check(absf(main.boat._oar_l.rotation.y-.08)<.001 and absf(main.boat._oar_r.rotation.y+.08)<.001,"idle rests both oars within seated reach")
 	var lamp: SpotLight3D=main.boat.model.get_node("BoatLamp")
 	check(lamp.is_in_group("boat_lamps") and lamp.shadow_enabled,"existing physical navigation lamp retained")
 	check(main.boat.model.get_node("BowLantern").instance_id=="boat/furnishing/bow_lantern","lantern stable identity")
-	check(main.boat.SPEED==2.6 and main.boat.TURN_RATE==1.8,"navigation tuning unchanged")
+	check(is_equal_approx(main.boat.SPEED, 3.9) and is_equal_approx(main.boat.TURN_RATE, 1.8), "formal cruise tuning and fine turn rate")
 	evidence={"hull_min":str(hull.position),"hull_max":str(hull.end),"hull_size":str(hull.size),"component_count":12,"instance_count":44,"expected_faults":[],"unexecuted":["commercial reference rights review","manual gamepad play"]}
 	if DisplayServer.get_name()!="headless":
 		main.hud.hide();main.markers.hide();main.ribbon.hide();main._calendar_label.hide();main.get_node("Birds").hide()
@@ -83,11 +83,11 @@ func run() -> void:
 		var shadows: bool=sun.shadow_enabled
 		sun.shadow_enabled=false;await shot("day-shadow-diagnostic");sun.shadow_enabled=shadows
 		main.cam.distance=12.0;main.cam.orbit_dir=Vector3(.60,.95,-.85);main.cam.refresh();await shot("bow")
-		main.boat._sailing=true;main.boat._vel=main.boat.cruise_speed()
+		main.boat.manual_drive=true;main.boat._vel=main.boat.cruise_speed()
 		for i in 50:main.boat._animate_oars(1.0/60.0)
 		main.cam.distance=15.5;main.cam.orbit_dir=Vector3(-.65,1.30,.80);main.cam.refresh();await shot("rowing")
 		main.player.show();main.actor_controller.restore_pose({"mode":1});main.player._process(1.0/60.0);await shot("with-player")
-		main.boat._sailing=false;main.boat._vel=0
+		main.boat.manual_drive=false;main.boat._vel=0
 		for i in 180:main.boat._animate_oars(1.0/60.0)
 		main.daylight_rig.apply(21.0);await shot("night")
 		var landing: Dictionary=main._current_landing().data()

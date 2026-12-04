@@ -1,0 +1,47 @@
+{
+  "key": "rail_crossing",
+  "name": "二楼跨轨接板",
+  "asset_id": "SEA-SCENE-TFL1-RAIL-CROSSING",
+  "family": "flooded_street",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 3000,
+  "collection": "母版 | rail_crossing | 二楼水线 v004",
+  "bounds_m": [
+    3.680000066757202,
+    1.899999976158142,
+    0.22599999606609344
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_version": "v004",
+  "source": "art_source/scenes/tunnel_floor_01/v004/component_packages/rail_crossing/rail_crossing.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v004/component_packages/rail_crossing/asset_manifest.json",
+  "instances": 1,
+  "source_sha256": "987501b03e3754f52141b5d4ad9d92a6775f62d1cf5f811aaed64a9339d15c4f",
+  "source_faces": 48,
+  "collision_mesh_candidates": [
+    "rail_crossing.crossing_deck",
+    "rail_crossing.crossing_plank_0",
+    "rail_crossing.crossing_plank_1",
+    "rail_crossing.crossing_plank_2",
+    "rail_crossing.crossing_plank_3",
+    "rail_crossing.crossing_plank_4",
+    "rail_crossing.crossing_plank_5",
+    "rail_crossing.crossing_plank_6"
+  ],
+  "mesh_objects": 8,
+  "triangles": 1504,
+  "glb_sha256": "b63df17e02e3f99fca5bae3e4387daaab451cccdde0ca02e04219f3af7601784",
+  "glb_filename": "rail_crossing.glb",
+  "version": "v004",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-RAIL-CROSSING"
+}

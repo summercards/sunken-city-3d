@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/world/sea_structure.gd" id="structure"]
+[ext_resource type="Script" path="res://src/world/blocker_set.gd" id="blocker"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tropical_flower_house/tropical_flower_house.glb" id="visual"]
+[ext_resource type="Material" path="res://assets/materials/tropical_flower_house/matte.tres" id="m_matte"]
+[ext_resource type="Material" path="res://assets/materials/tropical_flower_house/gloss.tres" id="m_gloss"]
+[ext_resource type="Material" path="res://assets/materials/tropical_flower_house/emission.tres" id="m_emission"]
+
+[sub_resource type="BoxShape3D" id="hull_box"]
+size = Vector3(8.428, 2.0, 8.868)
+
+[node name="TropicalFlowerHouse" type="Node3D"]
+script = ExtResource("structure")
+asset_id = "SEA-SCENE-TFH-ASSEMBLY"
+role = "ordinary_building"
+metadata/asset_id = "SEA-SCENE-TFH-ASSEMBLY"
+metadata/label = "饱满卡通热带花屋"
+metadata/asset_version = "v001"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "entity"
+metadata/classification = "building/floating_flower_cabin"
+metadata/role = "visual_and_water_blocker_only"
+metadata/activity_role = "navigation_only"
+metadata/description = "双层奶白水上花屋，软布棚与双列栈桥"
+metadata/triangles = 111948
+metadata/instances = 270
+metadata/interface_z_m = 0.0
+metadata/palette = "res://assets/textures/shared/sea_cozy_8x8_512.png"
+metadata/license = "pending_user_reference_rights_review"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="tropical_flower_house" parent="Visual" instance=ExtResource("visual")]
+
+[node name="body" parent="Visual/tropical_flower_house" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+surface_material_override/1 = ExtResource("m_gloss")
+surface_material_override/2 = ExtResource("m_emission")
+
+[node name="Blockers" type="Node3D" parent="."]
+script = ExtResource("blocker")
+mode = "auto"
+target_path = NodePath("../Visual")
+blocks_water = true
+cell = 0.4
+
+[node name="Hull" type="StaticBody3D" parent="."]
+collision_layer = 4096
+collision_mask = 0
+
+[node name="Platform" type="CollisionShape3D" parent="Hull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.078, 0, 1.238)
+shape = SubResource("hull_box")

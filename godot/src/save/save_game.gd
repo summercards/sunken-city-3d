@@ -27,7 +27,7 @@ static func encode(host: Node) -> Dictionary:
 	data.wall_time = int(Time.get_unix_time_from_system())
 	return data
 
-static func write(path: String, host: Node) -> Dictionary:
+static func write(path: String, host: Node, repair := Callable()) -> Dictionary:
 	if _reset_active or ResetTransaction.new().pending(path):
 		return {"ok":false,"reason":"重置事务未完成，请先恢复槽位"}
 	if host.save_registry.is_busy(): return {"ok":false,"reason":"恢复或结算期间不能写入中间快照"}
@@ -41,8 +41,9 @@ static func write(path: String, host: Node) -> Dictionary:
 	var backup := _read_one(path+".bak")
 	if existing.get("future",false): return existing
 	if backup.get("future",false): return backup
-	existing = validate_read_result(existing, host.save_registry)
-	backup = validate_read_result(backup, host.save_registry)
+	# 与读档同一修复口径：可迁移的世界姿态不算坏档，否则修好能读却不能覆盖写。
+	existing = validate_read_result(existing, host.save_registry, repair)
+	backup = validate_read_result(backup, host.save_registry, repair)
 	if FileAccess.file_exists(path) and not existing.ok and not backup.ok:
 		return {"ok":false,"reason":"原存档损坏且无可用备份，请另存新槽位"}
 	var text := JSON.stringify(snapshot,"\t")
@@ -57,15 +58,17 @@ static func _read_one(path: String) -> Dictionary:
 	return decode(file.get_as_text())
 
 # 不传 registry 的旧接口仅保证 wire 有效；宿主加载应传入其完整注册表。
-static func read(path: String, registry = null) -> Dictionary:
+# `repair` 只由宿主提供，用于把「场景搬动导致的世界姿态失效」迁回同区现存泊位；
+# 修复后仍走完整注册表校验，其他任何结构/语义错误照旧拒绝。
+static func read(path: String, registry = null, repair := Callable()) -> Dictionary:
 	if _reset_active or ResetTransaction.new().pending(path):
 		return {"ok":false,"reason":"重置事务未完成，请使用 read_recoverable 恢复槽位"}
 	var result := _read_one(path)
 	var backup := _read_one(path+".bak")
 	if result.get("future",false): return result
 	if backup.get("future",false): return backup
-	result = validate_read_result(result, registry)
-	backup = validate_read_result(backup, registry)
+	result = validate_read_result(result, registry, repair)
+	backup = validate_read_result(backup, registry, repair)
 	if result.ok: return result
 	if backup.ok:
 		backup.recovered = true
@@ -73,7 +76,7 @@ static func read(path: String, registry = null) -> Dictionary:
 		return backup
 	return result
 
-static func read_recoverable(path: String, registry) -> Dictionary:
+static func read_recoverable(path: String, registry, repair := Callable()) -> Dictionary:
 	if registry == null: return {"ok":false,"reason":"完整恢复读取需要注册表"}
 	if _reset_active or registry.is_busy(): return {"ok":false,"reason":"正在恢复、重置或结算"}
 	var recovered: Dictionary = ResetTransaction.new().recover(path)
@@ -83,15 +86,22 @@ static func read_recoverable(path: String, registry) -> Dictionary:
 		var fresh: Dictionary = registry.defaults()
 		fresh.version = VERSION
 		return {"ok":true,"reason":"已恢复未提交的空槽重置","snapshot":fresh,"version":VERSION,"reset_recovered":true,"empty_slot":true}
-	var result := read(path, registry)
+	var result := read(path, registry, repair)
 	if recovered.get("reset_recovered", false):
 		result.reset_recovered = true
 		result.reset_committed = recovered.reset_committed
 	return result
 
-static func validate_read_result(result: Dictionary, registry) -> Dictionary:
+static func validate_read_result(result: Dictionary, registry, repair := Callable()) -> Dictionary:
 	if not result.ok or registry == null: return result
 	var error: String = registry.validate(result.snapshot)
+	if error != "" and repair.is_valid():
+		var fixed: Dictionary = repair.call(result.snapshot, error)
+		if fixed.get("ok", false):
+			error = registry.validate(result.snapshot)
+			if error == "":
+				result.repaired = true
+				result.repair_note = str(fixed.get("note", ""))
 	if error != "": return {"ok":false,"reason":error}
 	var validated := result.duplicate(true)
 	validated.semantic_validated = true
@@ -148,7 +158,11 @@ static func decode(text: String) -> Dictionary:
 		doc.weather = {"kind":"clear","remaining":240.0,"seed":3701,"duration":240.0}
 	if version<3 and doc.get("economy") is Dictionary and not doc.economy.has("daily_loop"):
 		doc.economy.daily_loop = {"version":1,"cargo":{"capacity":48,"counts":{}},"last_morning":-1,"receipt":{}}
-	if version<4: doc.building=preload("res://src/building/building_service.gd").empty_snapshot()
+	if version<4:
+		doc.building=preload("res://src/building/building_service.gd").empty_snapshot()
+		# v4 之前没有建造模块，`dynamic/*` 种植格必然失去宿主（格子随建造件创建）。
+		# 迁移必须和空建造快照一起丢掉，否则 schema 会按孤儿作物拒绝整份旧档。
+		_drop_dynamic_plots(doc)
 	doc.version=VERSION
 	_migrate_optional(doc)
 	var validation := Schema.validate_result(doc)
@@ -156,11 +170,34 @@ static func decode(text: String) -> Dictionary:
 	doc.profile=preload("res://src/avatar/avatar_profile.gd").normalize(doc.profile)
 	return {"ok":true,"reason":"","snapshot":doc,"version":VERSION,"migrated":version<VERSION}
 
+## v4 之前的档没有建造模块：`dynamic/*` 种植格的宿主（建造件）不存在，
+## 与空建造快照一起丢弃；普通种植格原样保留。
+static func _drop_dynamic_plots(snapshot: Dictionary) -> void:
+	var economy: Variant = snapshot.get("economy")
+	if not economy is Dictionary: return
+	var farm: Variant = economy.get("farm")
+	if not farm is Dictionary: return
+	var plots: Variant = farm.get("plots")
+	if not plots is Dictionary: return
+	for id in plots.keys():
+		if str(id).begins_with("dynamic/"): plots.erase(id)
+
 static func _migrate_optional(snapshot: Dictionary) -> void:
+	var game: Variant = snapshot.get("game")
+	if game is Dictionary and game.get("zone") == "town":
+		if game.get("landing") == "tunnel_floor_01":
+			game.zone = "tunnel_floor_01"
+		elif game.get("landing") == "main":
+			# The planning whitebox no longer provides ground. Resume aboard at the saved boat.
+			game.zone = "zone1"
+			if game.get("mode") == 0:
+				game.mode = 1
+				game.player = []
 	if not snapshot.has("profile"): snapshot.profile=preload("res://src/avatar/avatar_profile.gd").fresh(true)
 	if not snapshot.has("room"):
 		snapshot.room={"version":1,"bed":{"position":[-1.86,0.0,-1.425],"yaw":0.0},"inside":false}
 	if not snapshot.has("npc"): snapshot.npc=preload("res://src/npc/npc_save_codec.gd").empty_snapshot()
+	if not snapshot.has("keepsakes"): snapshot.keepsakes=preload("res://src/keepsakes/keepsake_snapshot.gd").empty()
 	if snapshot.get("economy") is Dictionary and not snapshot.economy.has("sunroom"):
 		snapshot.economy.sunroom=preload("res://src/facilities/sunroom_service.gd").new().to_dict()
 

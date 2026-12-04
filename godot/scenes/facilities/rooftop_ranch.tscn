@@ -209,23 +209,6 @@ surface_y = 60.44
 span_min = 57.04
 span_max = 61.20
 
-[node name="Landing_main" type="Marker3D" parent="WalkAreas/Walk_rooftop_ranch_access"]
-position = Vector3(18.36, 57.35, 6.28)
-script = ExtResource("landing")
-landing_id = "main"
-landing_label = "顶层牧场上岸入口"
-metadata/check_park_clearance = true
-
-[node name="BoatPark" type="Marker3D" parent="WalkAreas/Walk_rooftop_ranch_access/Landing_main"]
-position = Vector3(0, -0.31, 2.65)
-rotation = Vector3(0, 1.570796327, 0)
-
-[node name="DockEdge" type="Marker3D" parent="WalkAreas/Walk_rooftop_ranch_access/Landing_main"]
-position = Vector3(0, -0.01, 0.95)
-
-[node name="DockingArea" parent="WalkAreas/Walk_rooftop_ranch_access/Landing_main/DockEdge" instance=ExtResource("docking")]
-position = Vector3(0, -0.30, 1.45)
-
 [node name="west" type="Node3D" parent="RepairPrompts"]
 position = Vector3(-14.3, 62.6, 5.65)
 script = ExtResource("prompt")
@@ -615,6 +598,23 @@ metadata/placement = "Pier Dock"
 
 [node name="Floor" parent="Models/Pier_Dock_123/Solid" index="0"]
 shape = SubResource("Floor_Pier_Dock_123")
+
+[node name="Landing_main" type="Marker3D" parent="Models/Pier_Dock_123"]
+position = Vector3(0, 0.82, 0.4)
+script = ExtResource("landing")
+landing_label = "顶层牧场上岸入口"
+walk_area_path = NodePath("../../../WalkAreas/Walk_rooftop_ranch_access")
+metadata/check_park_clearance = true
+
+[node name="BoatPark" type="Marker3D" parent="Models/Pier_Dock_123/Landing_main"]
+position = Vector3(0, -0.31, 2.65)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="DockEdge" type="Marker3D" parent="Models/Pier_Dock_123/Landing_main"]
+position = Vector3(0, -0.01, 0.95)
+
+[node name="DockingArea" parent="Models/Pier_Dock_123/Landing_main/DockEdge" instance=ExtResource("docking")]
+position = Vector3(0, -0.30, 1.45)
 
 [node name="Access_Stairs_124" parent="Models" instance=ExtResource("access_stairs")]
 position = Vector3(18.549999, 7.00871, 2.14)

@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/world/sea_structure.gd" id="structure"]
+[ext_resource type="Script" path="res://src/world/blocker_set.gd" id="blocker"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/solar_flower_house/solar_flower_house.glb" id="visual"]
+[ext_resource type="Material" path="res://assets/materials/solar_flower_house/matte.tres" id="m_matte"]
+
+[sub_resource type="BoxShape3D" id="hull_box"]
+size = Vector3(13.47, 2.0, 10.633)
+
+[node name="SolarFlowerHouse" type="Node3D"]
+script = ExtResource("structure")
+asset_id = "SEA-SCENE-SOLAR-FLOWER-HOUSE"
+role = "ordinary_building"
+metadata/asset_id = "SEA-SCENE-SOLAR-FLOWER-HOUSE"
+metadata/label = "太阳能花屋参考装配"
+metadata/asset_version = "v004"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "entity"
+metadata/classification = "building/floating_flower_cabin"
+metadata/role = "visual_and_water_blocker_only"
+metadata/activity_role = "navigation_only"
+metadata/description = "双层太阳能水上小屋，含六块太阳能板、条纹棚、栈桥与泊位小船"
+metadata/triangles = 221932
+metadata/instances = 340
+metadata/interface_z_m = 0.0
+metadata/palette = "res://assets/textures/shared/sea_cozy_8x8_512.png"
+metadata/license = "pending_user_reference_rights_review"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="solar_flower_house" parent="Visual" instance=ExtResource("visual")]
+
+[node name="body" parent="Visual/solar_flower_house" index="0"]
+surface_material_override/0 = ExtResource("m_matte")
+
+[node name="Blockers" type="Node3D" parent="."]
+script = ExtResource("blocker")
+mode = "auto"
+target_path = NodePath("../Visual")
+blocks_water = true
+cell = 0.4
+
+[node name="Hull" type="StaticBody3D" parent="."]
+collision_layer = 4096
+collision_mask = 0
+
+[node name="Platform" type="CollisionShape3D" parent="Hull"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.218, 0, 2.536)
+shape = SubResource("hull_box")

@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_01/v005/wall_mint.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(0.3969998, 4.8839998, 0.34)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(3.0999999, 1.122, 0.34)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(3.0999999, 1.2060001, 0.34)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(0.1300399, 2.5400001, 0.242)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(0.13004, 2.5400001, 0.242)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(0.6902699, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape6"]
+size = Vector3(0.644037, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape7"]
+size = Vector3(0.6440369, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape8"]
+size = Vector3(0.69027, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape9"]
+size = Vector3(0.284, 4.8839998, 0.34)
+
+[sub_resource type="BoxShape3D" id="Shape10"]
+size = Vector3(3.72, 1.122, 0.34)
+
+[sub_resource type="BoxShape3D" id="Shape11"]
+size = Vector3(3.72, 1.2060001, 0.34)
+
+[sub_resource type="BoxShape3D" id="Shape12"]
+size = Vector3(0.13748, 2.5400001, 0.242)
+
+[sub_resource type="BoxShape3D" id="Shape13"]
+size = Vector3(0.13748, 2.5400001, 0.242)
+
+[sub_resource type="BoxShape3D" id="Shape14"]
+size = Vector3(0.8475115, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape15"]
+size = Vector3(0.7988861, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape16"]
+size = Vector3(0.7988861, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape17"]
+size = Vector3(0.8475113, 1.6334801, 0.027)
+
+[sub_resource type="BoxShape3D" id="Shape18"]
+size = Vector3(0.4169998, 4.8839998, 0.34)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL1-WALL-MINT"
+metadata/building_class = "above_water"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+scale = Vector3(1, 1, 1)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Piece0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-3.7865, 2.4419999, -0.1315)
+shape = SubResource("Shape0")
+
+[node name="Piece1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-2.0250001, 0.561, -0.1315)
+shape = SubResource("Shape1")
+
+[node name="Piece2" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-2.0250001, 4.2810003, -0.1315)
+shape = SubResource("Shape2")
+
+[node name="Piece3" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-3.51498, 2.4, -0.0705)
+shape = SubResource("Shape3")
+
+[node name="Piece4" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.53502, 2.4, -0.0705)
+shape = SubResource("Shape4")
+
+[node name="Piece5" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-3.1304519, 2.0497401, 0.001)
+shape = SubResource("Shape5")
+
+[node name="Piece6" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-2.3893129, 2.0497401, 0.001)
+shape = SubResource("Shape6")
+
+[node name="Piece7" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-1.660687, 2.0497401, 0.001)
+shape = SubResource("Shape7")
+
+[node name="Piece8" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.9195481, 2.0497401, 0.001)
+shape = SubResource("Shape8")
+
+[node name="Piece9" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.32, 2.4419999, -0.1315)
+shape = SubResource("Shape9")
+
+[node name="Piece10" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.6950001, 0.561, -0.1315)
+shape = SubResource("Shape10")
+
+[node name="Piece11" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.6950001, 4.2810003, -0.1315)
+shape = SubResource("Shape11")
+
+[node name="Piece12" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.10126, 2.4, -0.0705)
+shape = SubResource("Shape12")
+
+[node name="Piece13" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.4912599, 2.4, -0.0705)
+shape = SubResource("Shape13")
+
+[node name="Piece14" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0.3584706, 2.0497401, 0.001)
+shape = SubResource("Shape14")
+
+[node name="Piece15" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.2532625, 2.0497401, 0.001)
+shape = SubResource("Shape15")
+
+[node name="Piece16" type="CollisionShape3D" parent="Solid"]
+position = Vector3(2.1367375, 2.0497401, 0.001)
+shape = SubResource("Shape16")
+
+[node name="Piece17" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.0315294, 2.0497401, 0.001)
+shape = SubResource("Shape17")
+
+[node name="Piece18" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.7765, 2.4419999, -0.1315)
+shape = SubResource("Shape18")

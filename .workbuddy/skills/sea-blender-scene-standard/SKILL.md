@@ -11,6 +11,8 @@ sea 是**海上治愈系**世界：奶油白/暖木/海蓝的厚实体量，圆�
 
 **开工五步**：读 SEA-ASSET 与最近交付记录 → 冻结 `component_plan.json`（含 `visual_priorities`、`bevel`、`thickness_m`）→ 按 §3 建几何 → 按 §4 分材质与 UV → 跑 §7 机检 + 四视图渲染。
 
+海上建筑先读项目根 `docs/standards/海上建筑与设施交互规范.md` 和 `sea-scene-component-authoring`。按规范确认真实水线、常驻通路、修复站位、分区动画和落装件。按破损需求独立设计坍塌与植物生长，完整态沿用下文风格基准。Godot 的泊位、实体阻挡和独立物件热区由导入环节装配。
+
 本机 Blender：`~/Applications/Blender.app/Contents/MacOS/Blender`（5.2.2 LTS）。
 
 ## 1. 适用范围

@@ -12,6 +12,8 @@ func run() -> void:
 	root.add_child(main)
 	main._autosave_on = false
 	check(main._title_active and main.start_screen != null,"default boot shows title")
+	check(root.content_scale_size == Vector2i(1600,900) and root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_KEEP, "fixed 16:9 game canvas")
+	check(is_equal_approx(root.get_visible_rect().size.aspect(), 16.0/9.0), "actual game canvas stays 16:9 in the host window")
 	check(is_equal_approx(main.cam.fov,31.0), "title lens remains 31 degrees")
 	var time: Dictionary = main.world_clock.to_dict()
 	var coins: int = root.get_node("Economy").coins
@@ -20,7 +22,6 @@ func run() -> void:
 	for entry in main._title_layers:
 		check(not entry.node.visible,"title hides "+entry.node.name)
 	main._on_click_command("bag")
-	main._on_destination("zone5")
 	check(not main.hud.is_panel_open() and not main.boat.starts_sailing(),"title blocks gameplay commands")
 	await create_timer(2.1).timeout
 	check(main.world_clock.to_dict()==time and root.get_node("Economy").coins==coins,"title does not advance economy or clock")
@@ -38,7 +39,8 @@ func run() -> void:
 	check(main.avatar_profile.commit(traveler).ok,"completed traveler fixture commits")
 	# Deliver an actual GUI click, not a direct game-start call.
 	var button: Button = main.start_screen.start_button
-	var position: Vector2 = button.get_global_transform_with_canvas() * (button.size*0.5)
+	# KEEP aspect adds a letterbox transform on non-16:9 hosts; inject in window pixels.
+	var position: Vector2 = button.get_screen_transform() * (button.size*0.5)
 	for pressed in [true,false]:
 		var click := InputEventMouseButton.new()
 		click.button_index = MOUSE_BUTTON_LEFT
@@ -48,14 +50,16 @@ func run() -> void:
 		await process_frame
 	await create_timer(1.9).timeout
 	check(not main._title_active and main.start_screen==null,"actual start click enters world")
-	check(is_equal_approx(main.cam.fov,46.0), "title hands off to selected outdoor lens")
+	var cam: OrbitCam = main.cam
+	check(is_equal_approx(cam.fov,46.0), "title hands off to selected outdoor lens")
+	check(is_equal_approx(cam.distance,cam.zoom_max) and absf(cam.global_position.distance_to(cam._cur_target)-cam.zoom_max)<.01 and absf(rad_to_deg(asin(cam.global_basis.z.y))-38.0)<.05, "continuing traveler enters at the far outdoor pose")
 	check(main.hud.visible and main.markers.visible,"gameplay UI restored")
 	check(main.world_clock.seconds>float(time.seconds),"world time resumes")
-	main._on_click_command("shop")
-	check(main.hud.is_panel_open(),"game controls work after entry")
 	if DisplayServer.get_name() != "headless":
-		await create_timer(0.4).timeout
-		root.get_texture().get_image().save_png("res://outputs/sea-start-entered.png")
+		await RenderingServer.frame_post_draw
+		check(root.get_texture().get_image().save_png("res://outputs/sea-start-entered.png") == OK, "captured returning traveler at the start of play")
+	main._on_click_command("bag")
+	check(main.hud.is_panel_open(),"backpack controls work after entry")
 	print("[title-screen] ",checks," checks, ",failures," failures")
 	main.queue_free()
 	await process_frame

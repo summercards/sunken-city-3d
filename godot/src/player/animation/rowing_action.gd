@@ -11,8 +11,10 @@ func sample(a, _delta: float) -> void:
 		seat=contacts.seat
 	var local_seat: Transform3D=a.global_transform.affine_inverse()*seat
 	var power := float(contacts.get("power", 0.0))
-	# During a power stroke the shoulders travel with the wider grip arc.
-	var lean := (0.035 + sin(rowing.x) * lerpf(0.055, -0.12, power)) * rowing.y
+	# Follow the wider grip arc with the shoulders, without extending the arms.
+	var extra_sweep := float(contacts.get("extra_sweep", 0.0))
+	var regular_lean := 0.055 - 2.5 * extra_sweep
+	var lean := (0.035 + sin(rowing.x) * lerpf(regular_lean, -0.12, power)) * rowing.y
 	var body_basis := local_seat.basis*Basis(Vector3.RIGHT,lean)
 	var hip_height: float=a._avatar_factors.hip_y
 	a.body_pivot.basis=body_basis

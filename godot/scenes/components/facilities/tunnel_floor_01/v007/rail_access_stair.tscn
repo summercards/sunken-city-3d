@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_01/v007/rail_access_stair.glb" id="visual"]
+
+[sub_resource type="ConcavePolygonShape3D" id="Ramp"]
+backface_collision = true
+data = PackedVector3Array(-1.78, 0, 0.76, 1.78, 0.647, -0.76, 1.78, 0, 0.76, -1.78, 0, 0.76, -1.78, 0.647, -0.76, 1.78, 0.647, -0.76)
+
+[node name="RailAccessStair" type="Node3D"]
+script = ExtResource("walk")
+zone_id = "tunnel_floor_01"
+surface_y = 0.3235
+local_surface_height = true
+span_min = 0.0
+span_max = 0.647
+scene_collision = true
+surface_triangles = PackedVector3Array(-1.78, 0, 0.76, 1.78, 0, 0.76, 1.78, 0.647, -0.76, -1.78, 0, 0.76, 1.78, 0.647, -0.76, -1.78, 0.647, -0.76)
+metadata/asset_id = "SEA-SCENE-TFL1-RAIL-ACCESS-STAIR"
+metadata/building_class = "above_water"
+
+[node name="Visual" parent="." instance=ExtResource("visual")]
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Ramp" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("Ramp")

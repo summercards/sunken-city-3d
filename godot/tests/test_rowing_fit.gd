@@ -32,11 +32,26 @@ func stroke(phase: float, effort: float, turn: float, delta: float, power := 0.0
 func fixture() -> void:
 	world=Node3D.new();root.add_child(world)
 	boat=preload("res://src/navigation/boat.gd").new();world.add_child(boat);boat.build()
+	# Keep the sampled oars fixed until their matching hand pose is captured.
+	boat.set_process(false)
 	actor=preload("res://src/player/character.gd").new();boat.add_child(actor);actor.build();actor.set_grounded_motion(false)
 	actor.set_process(false);actor.rowing_query=boat.rowing_state;actor.rowing_pose_query=boat.rowing_pose
 	controller=preload("res://src/player/actor_controller.gd").new()
 	controller.configure(actor,boat,world,null,{"notify":func(_s): pass,"landing":func(): return null})
 	controller.restore_pose({"mode":1})
+func inspect_sweep() -> void:
+	for power in [0.0, 1.0]:
+		stroke(PI * 0.5, 1.0, 0.0, 0.0, power)
+		var left: float = boat._oar_l.rotation.y
+		var right: float = boat._oar_r.rotation.y
+		stroke(PI * 1.5, 1.0, 0.0, 0.0, power)
+		var left_sweep := (left - float(boat._oar_l.rotation.y)) * 0.5
+		var right_sweep := (float(boat._oar_r.rotation.y) - right) * 0.5
+		var expected := 0.09 if power == 0.0 else 0.14
+		print("[rowing-sweep] power=", power, " left=", left_sweep, " right=", right_sweep)
+		check(is_equal_approx(left_sweep, expected) and is_equal_approx(right_sweep, expected),
+			"both oars reach the larger horizontal sweep with power=%.1f" % power)
+
 func inspect_contacts() -> void:
 	var bench: AABB=bounds(boat.model.get_node("Parts/bench_020"),boat.model)
 	var original_root: Transform3D=actor.transform
@@ -151,6 +166,7 @@ func shot(label: String, direction: Vector3) -> void:
 	root.get_texture().get_image().save_png("res://outputs/rowing-fit-"+label+".png")
 func run() -> void:
 	fixture()
+	inspect_sweep()
 	inspect_contacts()
 	lifecycle()
 	if DisplayServer.get_name()!="headless":

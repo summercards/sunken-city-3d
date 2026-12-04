@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+; SEA-KEEPSAKE-R11. Leave room for the full-size underwater finds and the swimmer's view between them.
+; Runtime verifies each marker against the actual street; the other copies keep their inventory scale.
+[node name="KeepsakeLayout" type="Node3D"]
+
+[node name="StreetCorner" type="Node3D" parent="."]
+metadata/label = "东侧街角"
+
+[node name="QuestionBox" type="Marker3D" parent="StreetCorner"]
+position = Vector3(46.65, -18.055, 26.65)
+rotation = Vector3(0, 0.70, 0)
+metadata/item_id = "keepsake_question_box_worn"
+
+[node name="Radio" type="Marker3D" parent="StreetCorner"]
+position = Vector3(43.20, -18.745, 25.55)
+rotation = Vector3(0, 1.00, 0)
+metadata/item_id = "keepsake_radio_broken"
+
+[node name="Camera" type="Marker3D" parent="StreetCorner"]
+position = Vector3(50.25, -17.813, 24.25)
+rotation = Vector3(0, 0.28, 0)
+metadata/item_id = "keepsake_camera_worn"
+
+[node name="MP3" type="Marker3D" parent="StreetCorner"]
+position = Vector3(39.65, -19.455, 25.50)
+rotation = Vector3(0, -0.75, 0)
+metadata/item_id = "keepsake_mp3_broken"
+
+[node name="AlarmClock" type="Marker3D" parent="StreetCorner"]
+position = Vector3(39.90, -19.405, 21.30)
+rotation = Vector3(0, -1.02, 0)
+metadata/item_id = "keepsake_alarm_clock_worn"
+
+[node name="Lantern" type="Marker3D" parent="StreetCorner"]
+position = Vector3(45.75, -18.235, 22.10)
+rotation = Vector3(0, -0.45, 0)
+metadata/item_id = "keepsake_lantern_worn"
+
+[node name="Neighborhood" type="Node3D" parent="."]
+metadata/label = "生活街边"
+
+[node name="Globe" type="Marker3D" parent="Neighborhood"]
+position = Vector3(53.25, -17.813, 31.75)
+rotation = Vector3(0, 0.18, 0)
+metadata/item_id = "keepsake_globe_worn"
+
+[node name="Vase" type="Marker3D" parent="Neighborhood"]
+position = Vector3(53.25, -17.813, 28.25)
+rotation = Vector3(0, 0.52, 0)
+metadata/item_id = "keepsake_vase"
+
+[node name="PiggyBank" type="Marker3D" parent="Neighborhood"]
+position = Vector3(49.75, -17.813, 28.25)
+rotation = Vector3(0, 1.01, 0)
+metadata/item_id = "keepsake_piggy_bank_broken"
+
+[node name="TeaKettle" type="Marker3D" parent="Neighborhood"]
+position = Vector3(49.75, -17.813, 31.75)
+rotation = Vector3(0, 0.43, 0)
+metadata/item_id = "keepsake_tea_kettle_worn"
+
+[node name="Mug" type="Marker3D" parent="Neighborhood"]
+position = Vector3(49.75, -17.813, 35.25)
+rotation = Vector3(0, -0.22, 0)
+metadata/item_id = "keepsake_mug"
+
+[node name="SeashellFrame" type="Marker3D" parent="Neighborhood"]
+position = Vector3(53.25, -17.813, 35.25)
+rotation = Vector3(0, 0.73, 0)
+metadata/item_id = "keepsake_seashell_frame_worn"
+
+[node name="LowerPlaza" type="Node3D" parent="."]
+metadata/label = "低位小广场"
+
+[node name="ToyDuck" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(43.36, -18.713, 48.54)
+rotation = Vector3(0, -0.92, 0)
+metadata/item_id = "keepsake_toy_duck"
+
+[node name="ToyBoat" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(43.60, -18.665, 52.50)
+rotation = Vector3(0, -1.22, 0)
+metadata/item_id = "keepsake_toy_boat_worn"
+
+[node name="Bottle" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(36.20, -20.145, 52.50)
+rotation = Vector3(0, -0.62, 0)
+metadata/item_id = "keepsake_bottle_worn"
+
+[node name="Compass" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(36.20, -20.145, 55.75)
+rotation = Vector3(0, -0.15, 0)
+metadata/item_id = "keepsake_compass_worn"
+
+[node name="TinBox" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(43.60, -18.665, 55.75)
+rotation = Vector3(0, -0.86, 0)
+metadata/item_id = "keepsake_tin_box_broken"
+
+[node name="Book" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(39.40, -19.505, 55.75)
+rotation = Vector3(0, -1.03, 0)
+metadata/item_id = "keepsake_book_worn"
+
+[node name="Spool" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(46.20, -18.145, 55.75)
+rotation = Vector3(0, -0.47, 0)
+metadata/item_id = "keepsake_spool_worn"
+
+[node name="WateringCan" type="Marker3D" parent="LowerPlaza"]
+position = Vector3(46.20, -18.145, 52.50)
+rotation = Vector3(0, -1.45, 0)
+metadata/item_id = "keepsake_watering_can_broken"

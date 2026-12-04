@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_03/v001/column.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(0.542, 0.1795982, 0.5407901)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(0.542, 0.1795988, 0.5407901)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(0.4997863, 4.8899999, 0.4997863)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL3-COLUMN"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "part"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.19, 0)
+shape = SubResource("Shape0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 4.6999998, 0)
+shape = SubResource("Shape1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 2.4449999, 0)
+shape = SubResource("Shape2")

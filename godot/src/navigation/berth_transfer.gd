@@ -14,7 +14,8 @@ func inspect(vessel: Node3D, actor: CharacterBody3D, berth: Node3D, afloat: bool
 	var park := berth.get_node_or_null("BoatPark") as Marker3D
 	if park == null: return {"reason":"请靠近泊位"}
 	if not hull_at_berth(vessel, berth): return {"reason":"请把船靠近栈桥"}
-	if berth.get_meta("check_park_clearance", false) and not vessel.hull_clear_at(Transform3D(park.global_basis, park.global_position)):
+	var park_at := Vector3(park.global_position.x, Boat.WATER_LEVEL, park.global_position.z)
+	if berth.get_meta("check_park_clearance", false) and not vessel.hull_clear_at(Transform3D(Basis(Vector3.UP, park.global_rotation.y), park_at)):
 		return {"reason":"请保留泊位外侧的停船水面"}
 	if not afloat and not _neutral:
 		return {"reason":"松开方向键，等小船停稳"}
@@ -31,7 +32,7 @@ func inspect(vessel: Node3D, actor: CharacterBody3D, berth: Node3D, afloat: bool
 			return {"reason":"请站稳在码头上"}
 	var target := safe_feet(actor, shore, 0.25, 0.25)
 	if not target.is_finite(): return {"reason":"岸上落脚点不安全"}
-	return {"point": target, "dock_position": park.global_position, "dock_yaw": park.global_rotation.y}
+	return {"point": target, "dock_position": park_at, "dock_yaw": park.global_rotation.y}
 
 func safe_feet(actor: CharacterBody3D, anchor: Vector3, above: float, below: float) -> Vector3:
 	var collider := actor.get_node_or_null("BodyCollision") as CollisionShape3D

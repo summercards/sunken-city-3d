@@ -8,6 +8,10 @@ uniform float surface_window_strength : hint_range(0.0, 1.5, 0.01) = 1.0;
 uniform float surface_reflection_strength : hint_range(0.0, 2.0, 0.01) = 0.78;
 uniform float sun_disk_strength : hint_range(0.0, 2.0, 0.01) = 0.14;
 uniform float sun_glint_strength : hint_range(0.0, 2.0, 0.01) = 0.28;
+// Display-space RGB from the active underside palette (not source_color).
+// A negative component denotes the original palette, e.g. without a custom P preset.
+uniform vec3 uw_fog_palette_top = vec3(-1.0);
+uniform vec3 uw_fog_palette_bottom = vec3(-1.0);
 
 vec3 uw_srgb_to_linear(vec3 c) {
     return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c));
@@ -26,7 +30,9 @@ vec3 uw_display_to_hdr(vec3 c) {
 }
 
 float uw_depth_light(float depth) {
-    return mix(1.0, 0.26, smoothstep(5.0, 120.0, max(depth, 0.0)));
+    // Keep deep water luminous instead of sinking to near-black: the far
+    // water should still read as bright turquoise, only dimmed by the column.
+    return mix(1.0, 0.76, smoothstep(5.0, 120.0, max(depth, 0.0)));
 }
 // Sky-source ambient energy is not a reliable scale for sky irradiance.
 // Apply the artistic shallow-water lift once, in the cubemap itself.
@@ -35,12 +41,44 @@ float uw_irradiance_gain(float depth) {
         * mix(0.32, 1.0, sun_strength);
 }
 
-vec3 uw_gradient_display(vec2 screen_uv, float depth) {
+vec3 uw_water_palette_display(vec2 screen_uv, float depth, bool follow_surface) {
     float d = clamp((depth - 3.0) / 117.0, 0.0, 1.0);
-    vec3 top = mix(vec3(0.12, 0.91, 0.87), vec3(0.018, 0.20, 0.34), d);
-    vec3 bottom = mix(vec3(0.025, 0.36, 0.62), vec3(0.004, 0.045, 0.12), d);
-    vec3 gradient = mix(bottom, top, pow(clamp(1.0 - screen_uv.y, 0.0, 1.0), 0.8));
+    // Bright turquoise water body (sunlit reference): deep blends stay vivid
+    // teal instead of navy, so distant shapes dissolve into luminous water.
+    vec3 top = mix(vec3(0.12, 0.93, 0.93), vec3(0.02, 0.90, 1.0), d);
+    vec3 bottom = mix(vec3(0.03, 0.52, 0.74), vec3(0.02, 0.48, 0.72), d);
+    // Follow the tuned surface hue without tinting the whole column flat.
+    // The lower fog stays a little darker so distant seabed silhouettes read.
+    if (follow_surface && uw_fog_palette_top.r >= 0.0) {
+        top = mix(top, uw_fog_palette_top, 0.82);
+    }
+    if (follow_surface && uw_fog_palette_bottom.r >= 0.0) {
+        bottom = mix(bottom, uw_fog_palette_bottom * 0.78, 0.72);
+    }
+    float upper = pow(clamp(1.0 - screen_uv.y, 0.0, 1.0), 0.8);
+    vec3 gradient = mix(bottom, top, upper);
+    if (follow_surface) {
+        // Keep the far midwater reading as blue-green sea, even below the
+        // bright surface. Lift the lower part most to soften the dark band.
+        // Keep the original deep-water palette intact below the crossfade.
+        float midwater = smoothstep(32.0, 42.0, depth) * (1.0 - smoothstep(60.0, 72.0, depth));
+        // In full sun the water is already bright; keep room for transmitted
+        // cyan highlights rather than lightening their background to the same colour.
+        midwater *= mix(1.0, 0.20, smoothstep(0.54, 1.0, sun_strength));
+        vec3 clear_sea = min(gradient + vec3(0.008, 0.18, 0.22) * mix(1.0, 0.10, upper), vec3(1.0));
+        gradient = mix(gradient, clear_sea, midwater);
+    }
     return gradient * uw_depth_light(depth) * mix(0.28, 1.0, sun_strength);
+}
+vec3 uw_gradient_display(vec2 screen_uv, float depth) {
+    return uw_water_palette_display(screen_uv, depth, false);
+}
+vec3 uw_far_fog_display(vec2 screen_uv, float depth) {
+    return uw_water_palette_display(screen_uv, depth, true);
+}
+vec3 uw_fog_display_at_distance(vec2 screen_uv, float depth, float distance_m) {
+    return mix(uw_gradient_display(screen_uv, depth), uw_far_fog_display(screen_uv, depth),
+        smoothstep(24.0, 95.0, distance_m));
 }
 vec3 uw_gradient(vec2 screen_uv, float depth) {
     return uw_display_to_hdr(uw_gradient_display(screen_uv, depth));

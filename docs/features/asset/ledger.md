@@ -31,8 +31,6 @@
     "visual-gift-kiosk-interior",
     "gift-kiosk",
     "visual-gift-kiosk",
-    "water-building-002",
-    "visual-water-building-002",
     "water-layer",
     "submerged-neighborhood",
     "visual-submerged-neighborhood",
@@ -1026,6 +1024,69 @@ R74 v4 `spring_drop_v4`：355 件以画外加速落入、接触后两次衰减�
 |---|---|
 | SEA-ASSET-R94 | v014 增加七层、674 个水下独立构件实例。七层的断裂分布不同。十个新版本 Blender 组件包重开，逐件导出并接入正式场景，水下侧的九种组件归观赏职责。[交付与证据](../../development/2026-11-24_rooftop_ranch_submerged.md)。 |
 
+## 2026-11-24 海上小镇隧道楼层区01
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R95 | `SEA-SCENE-TFL1-ASSEMBLY` v001 已通过 Blender MCP 制作和源级重开。登记 50 个可编辑组件包、266 个总装实例，50 个视觉 GLB 从优化副本逐件导出。`construction` 为 1–205 帧、24 fps，末帧逐件归位。另有室内剖面可审阅。商业参考授权、正式场景摆放、碰撞和泊位实测待验。[交付与证据](../../development/2026-11-24_tunnel_floor_01.md)。 |
+
+## 2026-11-24 隧道楼层区01左前翼楼和招牌
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R96 | `SEA-SCENE-TFL1-ASSEMBLY` 推进到 v002。左前翼楼补件套组有 6 个独立组件，蓝色站牌和红色屋顶牌沿用原 AssetID 换版。8 个组件重开与 GLB 导出通过，总装有 56 个组件母版和 315 个实例。保留原有 264 个非标牌实例的位姿及时间点，新增实例在原 205 帧内归位。Image-2 无访问权限，牌面交付为手制可编辑几何。Godot 装配与空间实测待验。[换版与证据](../../development/2026-11-24_tunnel_floor_01_west_wing.md)。 |
+
+## 2026-11-24 隧道楼层区01翼楼临轨摆位
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R97 | v003 在 Blender 将翼楼移至原蓝白棚前、铁轨左侧。50 个实例随翼楼和站牌调整，262 个实例沿用 v002 摆位。三件墙体换版重开及 GLB 导出通过，新增一件复用入口承台。总装 56 个组件母版、316 个实例，205 帧完工姿态和五处棚前踏面采样通过。Godot 装配和运行通行待验。[制作与验证](../../development/2026-11-24_tunnel_floor_01_trackside.md)。 |
+
+## 2026-11-24 隧道楼层区01二楼步行与水线
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R98 | v004 补齐两岸砌石基座和铁路路基，二楼步道与抬高后的木码头同层。四件新增组件和铁路组件重开及 GLB 导出通过，338 个实例沿用 1–205 帧落装时间线。23 处踏面有支撑，钢轨部分浸水，三个泊位标记随码头移动。Godot 装配与实际上下船待验。[制作与验证](../../development/2026-11-24_tunnel_floor_01_flooded_street.md)。 |
+
+## 2026-11-24 隧道楼层区01沉水一楼
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R99 | v006 保留二楼水线与架空铁轨，恢复开放的一楼街道。8 个街景源包重开，65 个视觉 GLB、132 个包装场景和 415 个实例接入小镇，默认展示完工态。正式 Main 的上下船、二楼踏面、落装和水层检查通过。[制作与验证](../../development/2026-11-24_tunnel_floor_01_submerged_ground.md)。 |
+
+## 2026-11-24 隧道楼层区01独立接入
+
+SEA-ASSET-R99 的 v006 资产和装配场景沿用，正式引用移到 Main 的海上设施层。小镇白盒记录为规划参考。检查覆盖 415 个组件实例、水下观赏职责、二楼水线、船岸交接和落装动画。[交付与验证](../../development/2026-11-24_tunnel_floor_01_independent.md)。
+
+| SEA-ASSET-R100 | v006 Godot 增量装配保留一楼原砖，补 23 块无碰撞外圈沉水地砖和 12 面无碰撞下层观赏墙。块体按多尺寸、轻微倾斜和略低标高排列，未覆盖 Blender 源。导入、实窗和水层专项退出 0。[交付与验证](../../development/2026-11-24_tunnel_floor_01_lower_repairs.md)。 |
+
+## 2026-11-24 隧道楼层区01下层修补
+
+SEA-ASSET-R100 复用 v006 的地砖、墙体视觉 GLB 和公共色板，在 Godot 独立场景增量装配 23 块一楼补洞与外圈沉水地砖、12 面下层墙体。补件保留视觉独立性和无碰撞职责。Blender MCP 直连未启用，本轮不覆盖 Blender 源，沿用已验 v006 组件包。[交付与验证](../../development/2026-11-24_tunnel_floor_01_lower_repairs.md)。
+
+## 2026-11-25 隧道楼层区01轨道返程小楼梯
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R101 | `SEA-SCENE-TFL1-RAIL-ACCESS-STAIR` v007 已完成独立 Blender 源重开、优化副本导出和 Godot 实窗检查。两个实例共用视觉资源，各自拥有角色实体和导航，随总装时间线落装。[交付与实测](../../development/2026-11-25_tunnel_rail_access_stair.md)。 |
+
+## 2026-11-26 海上建筑制作与组装动画规范
+
+SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组件制作规范。新增建筑组装动画附件，记录独立落装目标、完工局部变换、从上方错峰落位、显式播放与验收。隧道楼层区01的外观基准、沉水街层和轨道矮梯作为制作案例。[规范变更记录](../../development/2026-11-26_sea_building_authoring_skill.md)。
+
+## 2026-11-27 海上小镇隧道楼层区03
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R107 | `SEA-SCENE-TFL3-ASSEMBLY` v001 在 Blender MCP 完成。43 个组件源逐包重开并导出 43 个视觉 GLB。总装 496 个落装实例在 `construction` 第 217 帧归位，首层和二层可在独立剖视场景内查看。母版重开核对 18,209 项，0 项失败。正式 Godot 摆放、碰撞、通行及泊位待验。[交付与验证](../../development/2026-11-27_tunnel_floor_03.md)。 |
+
+
+## 2026-11-27 废墟楼栋底座模块 v001
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-ASSET-R04/R05/R06/R40 | Blender 源级制作完成；正式资产登记、Godot 接入与运行验收 pending | `art_source/scenes/ruined_floor_building/v001/ruined_floor_building_v001.blend`、`sea-work/ruined_floor_building_v001/component_plan.json`、`component_instances.json`、`docs/development/2026-11-27_ruined_floor_building.md`；参考尺寸约18×22×24m，建筑/设施/植物分集合，碰撞职责未接入 |
+
 ## 2026-11-28 小镇建筑05制作源登记
 
 | 条款 ID | 当前实施与证据 |
@@ -1034,8 +1095,130 @@ R74 v4 `spring_drop_v4`：355 件以画外加速落入、接触后两次衰减�
 | SEA-ASSET-R02 | 总成和两个组件各有唯一 AssetID，场景分账本记录源路径、原档版本、SHA-256 和双向的总成／组件关系。 |
 | SEA-ASSET-R03 | 三份 Blender 文件已重开核对网格、PaletteUV 和水线接口；合体母版保留 36 组水上落装，并以一组播放五层水下底座落装。项目公共色板转换、正式 Godot 接入和商业参考授权待验。[制作源与验收记录](../../development/2026-11-28_town_building_05.md)。 |
 
+## 2026-11-29 小镇建筑05 运行时接入
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R01 | 新增 `godot/assets/models/facilities/water_building_005/` 两件 GLB（水上 54.85 MB / 610,452 三角面，水下 0.24 MB / 4,122 三角面）与包装场景 `godot/scenes/facilities/water_building_005.tscn`，源仍在 `art_source/scenes/water_building_005/v001/`，三件以 AssetID 关联。 |
+| SEA-ASSET-R02 | 总成、水上、水下三条主记录改为 `runtime_integrated_user_art_review_pending`，各带 runtime_path、`runtime_sha256`、包围盒与实际网格数；两条组件记录保留 `parent_asset_id` 回指总成。 |
+| SEA-ASSET-R03 | 本次只声明「导入 + 预制体加载 + 实拍」通过。船体航线、用户美术验收、商业参考授权、性能实测仍列 pending，未随导入一并标为完成。[交付记录](../../development/2026-11-29_town_building_005_runtime.md)。 |
+| SEA-ASSET-R05 | 源内嵌的「海巷小镇 · 8×8 色板」另存为独立公共色板 `sea_town_waterbuilding_8x8_512.png`（512²、8×8、最近邻、不生成 MipMap），未并入既有 cozy/timber/muted 三块色板。导出时抽样 108,564 个 UV 环，0 个越出单格安全区；三个 GLB 均不含 images/textures。 |
+
+## 2026-11-29 巨手灯塔／海风公寓／潮痕旧楼 下线
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R01 | 移除三个场景套件的全部源与登记：`art_source/scenes/liberty_lighthouse/v001/`（66 文件 / 5.4 MB，`SEA-SCENE-LHL-*` 31 条）与 `art_source/scenes/building_workshop/v001/workshop_sample_001 / 002/`（各 5 文件，`SEA-SCENE-WORKSHOP-SAMPLE-001` / `-002` 2 条）。场景分账本 1285 → 1252 条，源索引 1329 → 1252 条，水上分类视图 824 → 792、水下 238 → 237。 |
+| SEA-ASSET-R03 | 三项均为源级，从未进过 `main.tscn`、无 GLB、无包装场景、无 `godot/src` 引用，游戏运行不含其任何网格；下线后不动房间、泊位、行走面与存档。 |
+| SEA-ASSET-R04 | 同步下线工坊样例夹具：删 `godot/data/workshop/samples/workshop_sample_001、002.recipe.json` 与 `godot/tools/export_workshop_samples.gd`（其 `SAMPLE_IDS` 只认这两个 ID 并断言 rectangle/L、3 层、damage 0/0.45，无样例则必然跑挂）。工坊默认配方 `workshop_default_*.recipe.json` 四份保留。 |
+| SEA-ASSET-R05 | 未触碰共享色板与共用材质：灯塔引用的 `SEA-PALETTE-COZY-64` 仍被多个套件使用，已核实保留在账本中，本次不删。 |
+| — | 用户确认以 git 作为回滚手段，不保留本地备份副本。既有基线未变：`check_placed_positions.py` 仍报 sea_supply、water_building_001 两项旧偏差，`check_feature_contracts.py` 仍 664 项基线问题。 |
+
+## 2026-11-29 三套花屋关系核查与主角家定位
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R02 | 核实 `solar_flower_house`（`SEA-SCENE-SOLAR-FLOWER-HOUSE`，v001–v004）、`tropical_flower_house`（`SEA-SCENE-TFH-ASSEMBLY`）、`pastel_flower_harbor`（`SEA-SCENE-PFH-ASSEMBLY`）三者是**同一太阳能水上小屋主题的三个独立套件**，各持独立 AssetID 族，互相无 `parent_asset_id`，不构成版本链。共用点仅为视觉语言与外链色板 `SEA-PALETTE-COZY-64`。 |
+| SEA-ASSET-R03 | 主角家定位为 `SEA-SCENE-SBR-ASSEMBLY`「太阳能木屋-海上区域」v008，经 `main.tscn → World/Zones/Zone1HomeHarbor → zone1_home_harbor.tscn → solar_cabin.tscn` 挂载，房间入口 `Facilities/RoomDoor` 通往 `World/Interior` 的 `scenes/rooms/bedroom.tscn`。实拍 `godot/outputs/home_zone1.png`。 |
+| — | 修正统计口径缺陷：旧清单只解析 `main.tscn` 直接引用，漏掉「区块内再挂设施」这一层，把已在场景的太阳能木屋误判为「已导入」。新增 `sea-work/tmp/reach_scenes.py` 递归解析，实测 565 个可达场景、0 缺失；已接入 16 → 18。同时把自拟名「晴天花憩居」改回账本正式名，组件级硬编码 1062 改实时统计（当前 1029）。[核查记录](../../development/2026-11-29_flower_house_variants_and_player_home.md)。 |
+| SEA-ASSET-R06 | 未做三套花屋与主角家的同机位像素级比对；「视觉同源」结论依据三张 `reference.png` 内容与制作记录措辞，不构成美术验收。 |
+
+## 2026-11-30 建筑单位命名与账本一一对应
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R02 | 48 个建筑单位全部绑定唯一主 AssetID，显示名取该条目账本 `name` 原文，不再另起别名。校验脚本 `sea-work/tmp/building_units.py` 在生成前逐条比对 `scenes.json`，ID 不存在或重复即报错退出（本次 48/48 通过）。[对照表](building_names.md) |
+| SEA-ASSET-R01 | 底座若账本没有独立总装条目（只有 part），显示名派生为「<水上母栋账本名> · <水下部分>」，并在对照表标「派生」+ 给出代表件原名与真实 part 件数。当前 7 条属于此类：屋顶牧场·水下七层、礼品商亭·水下基座、隧道楼层区01·沉水一楼、旧海上驿站·水下侧、太阳能花屋参考装配·水下侧、清新错层花屋码头·水下侧、饱满卡通热带花屋·水下侧。 |
+| SEA-ASSET-R03 | 依账本修正清单里三处与账本不符的版本：隧道楼层区01 由 `v007` 改为账本整栋版本 `v006`（v007 只增补「轨道返程小楼梯」）；沉没之都整座由 `v008` 改为主装配 `v005`（v008 是 20 栋封闭大尺寸变体，另记）；太阳能木屋海下基座由 `v003` 改为 `v002`。 |
+| — | 缩略图索引由「按名字」改为「按 AssetID」，改名不再掉图；页面 48 卡片 / 48 图 / 48 ID 全部齐备，0 缺图。不计入正式建筑的 6 类改为按 ID 前缀实时统计（99 / 33 / 46 / 13 / 1 / 1），不再硬编码。 |
+
+## 2026-11-30 命名格式统一与资产主页
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R02 | 账本 `name` 做格式统一，**只改符号与空格、不改语义**：分隔符统一为 ` · `（前后各一空格），下划线与中文间连字符不再作分隔（`太阳能木屋-海上区域`→`太阳能木屋 · 海上区域`、`沉没旧城_统一限高浅水版`→`沉没旧城 · 统一限高浅水版`），中文与数字之间加空格（`小镇建筑05`→`小镇建筑 05`）。共 26 条，逐条对照见 [building_names.md](building_names.md)。 |
+| SEA-ASSET-R03 | 改名前已确认 `name` 不是任何程序的主键（资产解析、位置台账、契约检查全部走 `asset_id`），改名不影响运行与校验。 |
+| — | 展示主页收敛为单一文件 `outputs/building_assets.html`（含搜索、状态筛选、区块跳转、点图放大、命名对照折叠表）；两份日期后缀旧页移入 `outputs/_archive_building_pages/` 保留不删。旧生成脚本 `make_units_page.py`、`copy_thumbnails.py` 由 `make_assets_page.py` 取代并删除，避免两套按名字索引的映射再次分叉。 |
+| SEA-ASSET-R06 | 6 张 Blender 源级缩略图（640×480）居中裁为 640×400，与场景实拍图统一 8:5；卡片备注限制两行，网格高度对齐。 |
+
+## 2026-11-30 水上普通建筑 002 下线
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R01 | 移除 `SEA-SCENE-WATER-BUILDING-002` 及 28 条组件（共 29 条）：源 `art_source/scenes/water_building_002/`（164 文件 / 10 MB）、运行件 `godot/assets/models/facilities/water_building_002/`、包装场景 `godot/scenes/facilities/water_building_002.tscn`、29 个组件场景 `godot/scenes/components/facilities/water_building_002/`、船壳碰撞 `water_building_002_hull_collision.scn`、实例数据 `assets/data/water_building_002_instances.json`。场景分账本 1252 → 1223 条，源索引同步，水上分类视图 792 → 769。 |
+| SEA-ASSET-R03 | 这是一栋**已接入**建筑，与 11-29 下线的三项（源级）不同，必须同步处理运行时依赖：主场景 `World/SeaStructures/water_building_002` 实例与 `ext_resource` 已移除；`placed_positions.md` 对应行删除（45 → 44 个结构）；专用测试 `test_water_building_002.gd` 与其截图工具 `capture_water_building_002.gd` 一并删除；`scripts/run_verification.py` 去掉 `water-building-002` 与 `visual-water-building-002` 两个注册项。 |
+| SEA-ASSET-R04 | 测试引用清理：`test_formal_facility_berths.gd` 的泊位扫掠列表去掉 002（该断言原本验证"船壳在 002 处被挡住"，建筑已不存在即无意义）；`test_town_tunnel_03.gd` 去掉"隐藏前景 landmark"的截图前处理（原节点已不存在，保留会 get_node 报错）。未放宽任何断言判定条件，只删已无对象的检查。 |
+| — | 校验：主场景 headless 加载无缺失引用；实拍 `godot/outputs/after002.png` 确认原位置已成空水面，相邻 001 与 005 完好；`check_placed_positions.py` 45→44 结构，仍只有 sea_supply、water_building_001 两项既有偏差，0 新增。[交付记录](../../development/2026-11-30_remove_water_building_002.md)。 |
+
+## 2026-11-30 三套花屋现状核查
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R03 | 核查 `SEA-SCENE-SOLAR-FLOWER-HOUSE`(v004/72 条)、`SEA-SCENE-TFH-ASSEMBLY`(v001/39 条)、`SEA-SCENE-PFH-ASSEMBLY`(v001/31 条)：三套 stage 均为 `source_verified_runtime_pending`，`runtime_path` 与 `prefab` 皆为空，源哈希与账本一致，组件包完整（48/38/30 个，均含 blend），源级验证 `passed: true`。 |
+| SEA-ASSET-R04 | 四步缺口一致：①`tools/blender/<suite>/` 只有 build/verify/finalize/register，**无任何 `export_scene.gltf` 调用**；②`godot/assets/materials/` 下无对应目录；③无 PackedScene；④`license` 均为 `pending_user_reference_rights_review`。`SEA-PALETTE-COZY-64` 已在运行时存在且被 `building_kit`/`submerged_neighborhood`/`reference_skiff` 引用，材质可复用。 |
+| SEA-ASSET-R05 | 记录三处数据不一致：太阳能花屋 v004 的 `asset_manifest.json` 缺 `metrics`（面数仅在 2026-10-24 验证记录）；`pastel_flower_harbor/v002` 仅剩 `component_plan.json` 草稿无 blend；`SEA-PALETTE-COZY-64` 账本 stage 仍是 `source_verified_runtime_pending` 但运行时文件与引用已存在，状态字段滞后。[核查记录](../../development/2026-11-30_three_flower_house_status.md)。 |
+| — | 三套均未排入接入计划（`GDD_V1.0.md` / `开发计划_V1.0.md` 无引用，功能 spec 只有制作条款 R08–R12）。接入成本由高到低：清新错层花屋码头 269,760 三角面 > 太阳能花屋（未测） > 饱满卡通热带花屋 108,572 三角面。 |
+
+## 2026-11-30 三套花屋按太阳房基准统一窗与栏杆
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R05 | 以 `sunny_bloom_retreat/v008` 实测反推窗与栏杆基准（标准文档只覆盖层高/板厚/柱粗/倒角，未覆盖这两类）：玻璃 0.035 / 框料 0.08×0.14 / 窗棂 0.010 / 独立窗台板 0.20 厚出挑 0.03 / 栏杆柱 0.14×0.14×0.90 带柱帽 0.18×0.18×0.06 / 梁厚小于柱宽 / 下坎距地 0.12。判据来自 `probe_window_rail.py`、`probe_wall_rail.py`、`probe_loose.py` 的松散块拆解。[规格检查与执行记录](../../development/2026-11-30_flower_house_spec_audit.md)。 |
+| SEA-ASSET-R06 | 修正精确落在 6 个组件：`SOLAR-WINDOW-CROSS`、`SOLAR-WINDOW-LOUVER`、`SOLAR-RAILING-OPEN`、`TFH-WINDOW`、`PFH-WINDOW`、`PFH-RAIL`。其余 110 个组件的 `geometry_fingerprint` 逐一重算后与改动前完全一致，未借机改动其它几何。 |
+| SEA-ASSET-R03 | 三套 `verify_source.py` 均 `passed: true, errors: 0`；组件包重导 48/38/30 全部完成；manifest、catalog、场景分账本三处 `source_sha256` 与 `geometry_fingerprint` 已同步。`check_feature_contracts.py` 664 项，与改动前同数。 |
+| — | 面数增量：太阳能 +1,498 多边形；热带 108,572 → 111,948 展开三角面；清新码头 269,760 → 274,840。增量来自窗由「整片背板」改为「四边框＋玻璃＋窗棂＋窗台板」、栏杆由 4 块增为 6 块，非倒角段数变化。 |
+| — | 三套仍为 `source_verified_runtime_pending`：无 GLB、无包装场景、无运行时材质、授权 pending。本轮只做规格统一，未推进接入。圆窗 `SOLAR-PORTHOLE`、`SOLAR-PARAPET`、`SOLAR-PARAPET-POST`、`SOLAR-HANDRAIL-WIRE` 不在本次范围（非标准矩形窗/立柱栏杆，需单独定基准）。 |
+
+## 2026-11-30 三套花屋导入游戏
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R03 | `SEA-SCENE-SOLAR-FLOWER-HOUSE`(v004)、`SEA-SCENE-TFH-ASSEMBLY`(v001)、`SEA-SCENE-PFH-ASSEMBLY`(v001) 由 `source_verified_runtime_pending` 推进到 `runtime_verified`：`runtime_path` 指向 `godot/assets/models/facilities/<key>/<key>.glb`，`prefab` 指向 `godot/scenes/facilities/<key>.tscn`，三处（manifest / 账本 / catalog）哈希同步。[交付记录](../../development/2026-11-30_flower_houses_import.md)。 |
+| SEA-ASSET-R04 | 导出取「参考装配」场景而非「组件母版」：三套的零件原点都叠在原点，成品由集合实例摆位组成，必须递归展开实例并把世界矩阵烘进网格。三角面 221,932 / 111,948 / 274,840，后两者与源级验证记录逐位吻合。UV 抽检 39,165 / 19,758 / 48,504 个 loop 全部落在 PaletteUV 格内。 |
+| SEA-ASSET-R05 | 材质不另造色板：三套源内嵌 `SEA_公共色板_8x8` 与运行时 `sea_cozy_8x8_512.png` 逐字节相同（SHA-256 `6906f728…`），直接引用 `SEA-PALETTE-COZY-64` 运行副本；按 glTF 材质名映射 matte/gloss/metal/emission 四角色，覆盖写在真正的 MeshInstance3D（`Visual/<key>/body`）上。 |
+| SEA-ASSET-R01 | 契约检查处理：`zones.json` 追加三个区块身份行后需同步 `content_index.json` 的 `ids`（`--sync` 只在零 issue 时才写，必须手动改）；`main.tscn` 与 `zones.json` 两处有意修改的哈希按约定移入 `previous_sha256` 并写 `audit_note`；新增 17 条运行时资源登记。另修掉两处既有不一致：`current_source_index.json` 仍含前几轮删除的 62 条（LHL 31 + 工坊样例 2 + 002 29），且顺序与校验器遍历序分叉 → 用校验器自身构建结果重写；`--sync` 在非零 issue 时不写 `docs/generated/feature_index.json`，按其计算结果直接落盘。最终 **662 项**（改动前 664，差值来自上述两处修正，非新增失败）。 |
+| SEA-ASSET-R06 | 三套 `license` 仍为 `pending_user_reference_rights_review`，本轮未改变。船体碰撞为按甲板足迹 0.95 倍估算，未做开船实测；未接行走面、泊位与交互。 |
+| — | 摆位为带入口参考位，登记在 `docs/features/world/placed_positions.md` 与 `godot/assets/data/zones.json`，以用户主场景手摆为唯一真值。水面阻挡 23 / 18 / 9 个矩形，三套之间与 005 之间均无重叠。 |
+
+## 2026-11-30 三套花屋放大 3 倍
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R03 | 三套实例三轴等比改为 **3.0**（1.0 → 3.0），GLB 与材质**未重新导出**：缩放是节点变换，不改源资产。因此 `runtime_path` / `glb_sha256` / `triangles` 全部不变，只有摆位变了。[交付记录](../../development/2026-11-30_flower_houses_scale3.md)。 |
+| SEA-ASSET-R04 | 缩放绕节点原点，源甲板面 z 同步被乘 3，故 Y 偏移必须重算：太阳能 0.656×3 → Y=−0.728；热带 0.685×3 → Y=−0.815；清新 1.365×3 → Y=−2.855。三栋 Y 值不同属正常（源基准不同），但甲板落到世界坐标后统一在 **1.240**（高出水面 0.12）。 |
+| SEA-ASSET-R05 | 放大后相互间距与既有建筑间距：三对中心距 41.8/55.6/47.5 vs 半径和 35.3/38.6/31.3，最小余量 6.5 m；与小镇建筑 05 最近 59.1 m（余量 28.6）。原手摆位中心距只有 11.6–25.4 m，装不下放大后的半径和，故沿原排布方向往东南等比拉开。 |
+| SEA-ASSET-R06 | 水面阻挡按世界坐标栅格（cell 0.4），缩放后实测 35/21/39 个矩形（1 倍时 23/18/9），未触发单面 4000 格跳过阈值。船壳碰撞盒本地 size 不变但 `CollisionShape3D` 继承 3.0 世界缩放，竖直射线实测边界与理论值误差 ≤0.3 m；**未做开船撞击实测**。 |
+| — | 位置台账、`zones.json` origin 同步；`main.tscn` 与 `zones.json` 两处有意修改的哈希移入 `previous_sha256` 并写 `audit_note`。位置台账 47 结构仍只剩 sea_supply、water_building_001 两条既有偏差；契约 662 项，与放大前同数。 |
+
 ## 2026-11-30 小镇建筑05工整建模与外凸单段
 
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-ASSET-R06 | 小镇建筑05制作源 v002。建筑主体工整对齐，取消收分要求，外露卡通边以单段几何向外过渡。197 块铺面砖保留平直拼边，名义砖缝 1 厘米；平台外圈有连续斜边。已核铺面、门洞、五层底座、水线对接与 216 帧落装。[制作源与验收记录](../../development/2026-11-30_town_building_05_edges.md)。 |
+
+## 2026-11-30 小镇建筑05 v002 重导与远程合并
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R01 | 从远程 `621f3075` 快进合并 19 个文件，含用户修正后的 v002 源（3 个 blend，2.29 MB / 0.16 MB / 2.39 MB）与建模规则改动。本地 600+ 未提交改动按性质分流：3 个行尾幻影还原、`scenes.json` 与 `current_source_index.json` 只采纳远程 3 条 005 记录、`asset/ledger.md` 三方合并（本地各节在前、远程 v002 一节在后）。三个新 blend 用 `git hash-object` 逐个校验与提交 SHA 一致。 |
+| SEA-ASSET-R06 | v002 落实新规则「外露凸棱向外凸出的单段实体倒角」：`component_plan.json` 里 `platform_outer_rim` 与 `stair_tread_outer_edges` 为 `outward/1 段`，`deck_tile_joints` 与 `underwater_window_reveals` 为 `square/0 段`。197 块铺面砖、名义砖缝 1 cm，主体上下壳宽 10.24 m 无收分。 |
+| SEA-ASSET-R04 | 导出改取「场景 01 的全部网格」并按落装帧定帧（水上 216 / 水下 38）—— v002 取消了大集合改按 01–37 分组，且零件带落装动画，不定帧量到的包围盒与姿态都不对。水上 195,376 三角面、水下 4,122，与源 manifest 逐位一致；GLB 52 MB → 14.56 MB。 |
+| SEA-ASSET-R03 | 预制体材质覆盖改为从 Godot 实际导入节点树读取。v002 有 25 件对象的重名后缀由 `_001` 变为 `.001`，且 `木制陈列柜 2.001/2.002` 两件材质槽顺序互换 —— 按名字或按顺序推断都会错。实测 116 个表面**全部**覆盖 ShaderMaterial，无白模。`water_building_005_import.py` 改为从 export_manifest 读版本与包围盒，碰撞盒按 18.416×2.0×12.946 推导。[交付记录](../../development/2026-11-30_town_building_05_v002_import.md)。 |
+| SEA-ASSET-R06 | 位置台账按「main.tscn 为唯一真值」同步用户手摆：005 → `(147.08, −1.373, 111.39)`、缩放 1.555；另同步 tunnel_floor_03 / floating_shop / rooftop_arcade / 两套花屋的实测位，参考位不动。**已知问题**：005 新位海床仅 −21.06 m，水下基座 47.24×1.555=73.5 m 会插进海床约 52 m；水下件无碰撞不可见，未擅自改标高。 |
+| — | `World/SeaStructures/solar_flower_house` 节点在 main.tscn 中已不存在，来源待用户确认（非本次拉取所删）。校验：46 结构、2 项位置失败（water_building_001 既有偏差 + 上述缺失）；契约 **660** 项（拉取前 662，差值来自修掉两处既有不一致，无新增）；架构 PASS。 |
+
+## 2026-11-30 工坊香樟场景引用
+
+承接 SEA-ASSET-R02/R03。正式 Main 只引用五份现有 `workshop_plants/camphor-01` 至 `camphor-05` 的 `revision_0001/plant.tscn`，不改原配方、材质及贴图。五份已进入实际运行的 PackedScene 与 Main 的哈希定点登记到运行清单；来源授权、跨场景正式资产化仍待核验，不发行 AssetID，不改写工坊 manifest。摆位与实测见 [SEA-WORLD](../world/ledger.md#2026-11-30-五棵香樟装配进正式-main)。
+
+## 2026-11-30 工坊香樟动态风版
+
+承接上条与 SEA-ASSET-R02/R03。Main 改用五份 `revision_0002/plant_wind.tscn`，同目录 `plant.recipe.json`、`plant.manifest.json` 一并登记运行清单。动态版由树木工坊 `Store.save_animated()` 从同一配方导出，`recipe/geometry/uv/material` 四项指纹与 `revision_0001` 完全一致，只增加 `src/plant_authoring/wind_runtime.gd` 运行风绑定（0.35 幅度、1.0 速度、世界风强 1.1）与顶点权重。静态 revision 不覆盖；授权、跨场景正式资产化仍待核验，不发 AssetID。
+
+## 2026-12-03 隧道楼层区01局部资产修订
+
+承接 SEA-ASSET-R01/R03/R05。两份 v008 防闪铺面变体保留旧版源与运行资源，从独立优化副本重新导出，继续绑定共用色板；修改仅用于已确认重叠的五个铺面实例。正式预制体删除圈出的栏杆、补棚下局部实体和六个夜灯，不覆盖 v006 总装母版。Godot 导入退出 0，设施专项 77/0、游戏实窗 83/0。[交付与实测](../../development/2026-12-03_tunnel_floor_01_polish.md)。
+
+## 2026-12-03 海底纪念品 v001
+
+承接 SEA-ASSET-R01/R02/R03/R05/R23。首批 20 件各独立 Blender 源、GLB 和包装，合计 34,108 三角面；公共 PaletteUV，成色只由 ItemDB 表达。资产在 [items 分账本](../../../assets/registry/ledgers/items.json) 各一条，不把可拾取刚体归作水下观赏建筑。独立 Godot 组件 323/0，正式画面和运行见 [SEA-KEEPSAKE](../keepsakes/ledger.md) 与[交付记录](../../development/2026-12-03_seabed_keepsakes.md)。

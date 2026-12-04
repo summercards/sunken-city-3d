@@ -67,7 +67,7 @@ void fragment() {
 	vec3 point = origin + ray * path_m;
 	vec3 composite = hdr;
 	if (!sky_depth) {
-		vec3 water_hdr = uw_display_to_hdr(region_water_display(SCREEN_UV));
+		vec3 water_hdr = uw_display_to_hdr(uw_fog_display_at_distance(SCREEN_UV, region_active_depth(), path_m));
 		float optical = region_optical_depth(path_m);
 		vec3 transmittance = exp(-vec3(1.43, 0.95, 0.80) * optical);
 		// The existing surface keeps its wave colour nearby. Only geometric hits

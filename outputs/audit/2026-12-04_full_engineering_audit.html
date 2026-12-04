@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sea · 全工程检查报告 · 2026-12-04</title>
+<style>
+:root{
+  --bg:#0b1015; --bg2:#0f161d; --panel:#131c24; --panel2:#182430;
+  --line:#22303c; --line2:#2c3f4f;
+  --tx:#e8eff4; --tx2:#a9bac7; --tx3:#7d8f9e;
+  --ok:#3fd08a; --warn:#f2b544; --bad:#f2685f; --info:#5cb3f0; --accent:#4fd8c8;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.86em;background:#0a1a22;border:1px solid #1d2f3c;border-radius:4px;padding:1px 5px;color:#b9e6e0;overflow-wrap:anywhere;word-break:break-word}
+.wrap{display:flex;align-items:flex-start;max-width:1560px;margin:0 auto;min-width:0}
+/* nav */
+nav{
+  position:sticky;top:0;height:100vh;width:250px;flex:0 0 250px;overflow-y:auto;
+  padding:28px 18px 40px;border-right:1px solid var(--line);background:var(--bg2);
+}
+nav .brand{font-size:13px;letter-spacing:.12em;color:var(--tx3);text-transform:uppercase;margin-bottom:4px}
+nav .title{font-size:16px;font-weight:600;color:var(--tx);margin-bottom:22px;line-height:1.4}
+nav a{display:block;color:var(--tx2);font-size:13.5px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent}
+nav a:hover{background:#16222c;color:var(--tx);text-decoration:none}
+nav a.sub{padding-left:22px;font-size:12.5px;color:var(--tx3)}
+nav .sep{height:1px;background:var(--line);margin:14px 6px}
+main{flex:1;min-width:0;padding:0 46px 120px;max-width:1220px;overflow-x:hidden}
+/* hero */
+.hero{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+h1{font-size:38px;line-height:1.25;margin:12px 0 14px;letter-spacing:-.5px;font-weight:700}
+.lede{color:var(--tx2);font-size:15.5px;max-width:900px}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-family:var(--mono);font-size:11.5px;color:var(--tx2);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+/* sections */
+section{padding:52px 0 8px;scroll-margin-top:20px}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.2px}
+h2 .num{font-family:var(--mono);color:var(--tx3);font-size:15px;margin-right:10px;font-weight:400}
+h3{font-size:17px;margin:34px 0 10px;color:var(--tx)}
+h4{font-size:14px;margin:22px 0 8px;color:var(--tx2);letter-spacing:.02em}
+p{color:var(--tx2);margin:10px 0}
+p strong,li strong{color:var(--tx);font-weight:600}
+ul,ol{color:var(--tx2);padding-left:22px;margin:10px 0}
+li{margin:5px 0}
+.sec-note{color:var(--tx3);font-size:12.5px;font-family:var(--mono);margin-bottom:18px}
+/* cards */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0 8px}
+.kpi{background:linear-gradient(160deg,#141e27,#111820);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .v{font-size:27px;font-weight:700;letter-spacing:-.6px;line-height:1.2}
+.kpi .l{font-size:12px;color:var(--tx3);margin-top:4px}
+.kpi .s{font-family:var(--mono);font-size:11px;margin-top:8px;color:var(--tx3)}
+.v.bad{color:var(--bad)} .v.warn{color:var(--warn)} .v.ok{color:var(--ok)} .v.info{color:var(--info)}
+/* verdict list */
+.verdicts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:22px 0;min-width:0}
+.vd{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0;overflow:hidden;
+  background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:10px;padding:16px 18px}
+.vd>div{min-width:0;max-width:100%}
+.vd .d,.vd .t{overflow-wrap:anywhere;word-break:break-word}
+.vd.b{border-left-color:var(--bad)} .vd.w{border-left-color:var(--warn)} .vd.g{border-left-color:var(--ok)} .vd.i{border-left-color:var(--info)}
+.vd .n{font-family:var(--mono);font-size:12px;color:var(--tx3);padding-top:3px;min-width:22px}
+.vd .t{font-weight:600;color:var(--tx);margin-bottom:4px;font-size:15px}
+.vd .d{color:var(--tx2);font-size:14px}
+/* tables */
+.tbl-wrap{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{position:sticky;top:0;background:#16212b;text-align:left;font-weight:600;color:var(--tx2);font-size:12px;letter-spacing:.04em;padding:11px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;z-index:2}
+td{padding:10px 12px;border-bottom:1px solid #1b2833;color:var(--tx2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#16222c}
+td.n,th.n{text-align:right;font-family:var(--mono);font-size:12.5px}
+.mono{font-family:var(--mono);font-size:12.5px}
+/* badges（限定 span，避免与卡片 .vd.b 类名冲突） */
+span.b{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.7}
+span.b.ok{color:var(--ok);border-color:#1f5c43;background:#0e2a1f}
+span.b.warn{color:var(--warn);border-color:#5c4520;background:#2a2110}
+span.b.bad{color:var(--bad);border-color:#5e2b28;background:#2a1413}
+span.b.info{color:var(--info);border-color:#254a63;background:#0f2230}
+span.b.gray{color:var(--tx3);border-color:#2b3b47;background:#141d25}
+/* bars */
+.dist{display:flex;height:26px;border-radius:7px;overflow:hidden;border:1px solid var(--line);margin:14px 0 8px}
+.dist div{display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--mono);color:#06131a}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--tx3);margin-bottom:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+/* filter */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.toolbar input{background:#0c1620;border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px 12px;font-size:13px;min-width:220px;font-family:inherit}
+.toolbar input:focus{outline:none;border-color:var(--accent)}
+.chip{background:#101b24;border:1px solid var(--line2);color:var(--tx2);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.chip.on{background:#12303a;border-color:var(--accent);color:#bdf3ec}
+.count{font-family:var(--mono);font-size:12px;color:var(--tx3);margin-left:auto}
+/* details */
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+details summary{cursor:pointer;color:var(--tx);font-size:13.5px;font-weight:600}
+details pre{background:#080f14;border:1px solid #172634;border-radius:8px;padding:12px;overflow:auto;font-family:var(--mono);font-size:11.5px;line-height:1.65;color:#9fc0c4;max-height:340px;margin:12px 0 0}
+/* matrix cells */
+.cov{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:4px}
+.cov.full{background:#0e2a1f;color:#6fe3a9}
+.cov.part{background:#2a2110;color:#f3c063}
+.cov.thin{background:#2a1a12;color:#f0975f}
+.cov.none{background:#2a1413;color:#f68b84}
+/* plan */
+.plan{display:grid;gap:14px;margin:18px 0}
+.p0,.p1,.p2{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 20px}
+.p0{border-top:3px solid var(--bad)} .p1{border-top:3px solid var(--warn)} .p2{border-top:3px solid var(--info)}
+.p0 h4,.p1 h4,.p2 h4{margin-top:0;font-size:12px;letter-spacing:.12em;font-family:var(--mono);text-transform:uppercase}
+.p0 h4{color:var(--bad)} .p1 h4{color:var(--warn)} .p2 h4{color:var(--info)}
+.item{padding:9px 0;border-top:1px solid #1b2833}
+.item:first-of-type{border-top:none}
+.item b{color:var(--tx);font-weight:600;display:block;font-size:14px;margin-bottom:3px}
+.item span{color:var(--tx3);font-size:13px}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--tx3);font-size:12.5px;font-family:var(--mono)}
+@media (max-width:1080px){
+  nav{display:none} main{padding:0 22px 80px} h1{font-size:29px}
+}
+@media print{
+  nav{display:none} body{background:#fff;color:#111} main{max-width:none;padding:0}
+  .kpi,.vd,.tbl-wrap,details,.p0,.p1,.p2{background:#fff;border-color:#ccc}
+  th{background:#eee;color:#222} td{color:#222} .lede,p,li{color:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">sea · audit</div>
+  <div class="title">全工程检查报告<br>2026-12-04</div>
+  <div class="sep"></div>
+  <a href="#summary">一、结论摘要</a>
+  <a href="#gate">二、门禁实测结果</a>
+  <a href="#layer">三、框架 / 文档 / 数据 / 资产账</a>
+  <a href="#layer-defects" class="sub">缺陷清单</a>
+  <a href="#layer-assets" class="sub">资产账 9 域</a>
+  <a href="#features">四、47 项功能与独立性</a>
+  <a href="#feat-table" class="sub">功能明细表</a>
+  <a href="#decouple" class="sub">解耦评估</a>
+  <a href="#workflow">五、工作流与 Skill 矩阵</a>
+  <a href="#wf-gap" class="sub">缺口清单</a>
+  <a href="#plan">六、修复路线</a>
+  <a href="#appendix">附录 · 命令与证据</a>
+  <div class="sep"></div>
+  <a href="#summary" style="color:var(--tx3);font-size:12px">共 4 项门禁 · 383 个验证套件 · 47 项功能</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Full engineering audit</div>
+  <h1>sea 全工程检查报告</h1>
+  <p class="lede">
+    对《淹没之城：晴空水巷》正式 Godot 工程做一次端到端体检：功能契约与账本、架构与数据层、资产登记与授权、
+    47 项功能的独立性与可维护性、以及「角色 / NPC / 道具 / 场景 / 植物 / 音频」等生产域的流程与 Skill 规范覆盖。
+    本报告只陈述实测结果，不修改工程内容。
+  </p>
+  <div class="meta">
+    <span>时间 2026-12-04 17:30 CST</span>
+    <span>工作树 codex/feature-controlled-structure @ 621f3075</span>
+    <span>Godot 4.7.2.stable</span>
+    <span>契约 47 功能 / 1287 资产 / 2917 运行资源</span>
+    <span>未提交改动 880 项</span>
+  </div>
+</header>
+
+<section id="summary">
+  <h2><span class="num">01</span>结论摘要</h2>
+  <div class="sec-note">结构是健康的；失真的全部集中在「账本与实盘不同步」这一层。</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v ok">47 / 47</div><div class="l">功能拥有独立 spec + ledger</div><div class="s">0 孤儿 · 0 缺文档</div></div>
+    <div class="kpi"><div class="v ok">25 / 0</div><div class="l">独立规则服务 / 架构越界</div><div class="s">check_architecture PASS</div></div>
+    <div class="kpi"><div class="v bad">665</div><div class="l">契约检查失败项</div><div class="s">其中 611 条为哈希漂移</div></div>
+    <div class="kpi"><div class="v warn">11</div><div class="l">摆放台账与 main.tscn 不符</div><div class="s">50 个结构被检查</div></div>
+    <div class="kpi"><div class="v bad">0</div><div class="l">达到 verified 状态的功能</div><div class="s">14 implemented / 30 partial / 3 planned</div></div>
+    <div class="kpi"><div class="v info">1010 / 1287</div><div class="l">资产授权或来源仍 pending</div><div class="s">占 78.5%</div></div>
+  </div>
+
+  <div class="verdicts">
+    <div class="vd g"><div class="n">01</div><div><div class="t">文档骨架完整，功能拆分彻底</div>
+      <div class="d">47 项功能在主文档登记，47 个目录各自有 <code>spec.md</code>（稳定条款 ID，共 1109 条）与 <code>ledger.md</code>（JSON 登记头 + 实施证据），424 份 <code>docs/development</code> 交付记录支撑。没有缺文档、没有孤儿文件、没有共用同一份账本的功能。</div></div></div>
+
+    <div class="vd g"><div class="n">02</div><div><div class="t">代码层边界是真的守住了</div>
+      <div class="d">25 个规则/存储服务全部提供 <code>to_dict/from_dict</code>，<code>godot/src</code> 里没有 <code>Economy./GameState./Zones.</code> 单例直取、没有 <code>/root/</code> 全局查找、没有生产代码引用 <code>res://tests</code>。40 个 src 模块全部被至少一项功能登记，无游离模块。</div></div></div>
+
+    <div class="vd b"><div class="n">03</div><div><div class="t">资产账的哈希已经整体失真</div>
+      <div class="d">597 条运行资源哈希 + 14 条源文件哈希与登记值不符（<code>.import</code>、材质、NPC JSON、<code>.gd</code> 装饰脚本、<code>.blend</code>）。Git 提交里有「同步 Godot 4 导入器字段」这类批量改动，但资产账本没有随之重登记。按 AGENTS 第 9 条这属于「未知变更」，追溯链当前是断的。</div></div></div>
+
+    <div class="vd b"><div class="n">04</div><div><div class="t">摆放台账滞后于用户手摆，并已拖垮运行验证</div>
+      <div class="d">11 处不符：<code>rooftop_arcade</code>、<code>tunnel_floor_03</code>、<code>water_building_001/005</code>、<code>tropical_flower_house</code> 的台账坐标与 main.tscn 差出 50–244 m；<code>pastel_flower_harbor</code> 节点已不存在；Camphor03/04 缺台账行。抽样运行中 <code>town-tunnel-03</code>、<code>water-building-005-access</code> 等 5 个套件正是因为按旧坐标断言而失败——<b>不是代码坏了，是台账没跟</b>。</div></div></div>
+
+    <div class="vd w"><div class="n">05</div><div><div class="t">证据目录被清空，46 处账本断链</div>
+      <div class="d"><code>sea-work/verification/</code> 现已为空（本次新跑才重新生成一个目录），账本与主文档里 46+5 条证据链接全部 404。链接路径本身是对的，缺的是文件；这意味着历史「已验证」无法回查。</div></div></div>
+
+    <div class="vd w"><div class="n">06</div><div><div class="t">工作流覆盖严重不均</div>
+      <div class="d">建筑/场景、水下、植被三条线有「规范文档 + 专用 Skill + 生产工具 + 验收套件」的完整闭环；角色是「契约齐全但只有通用 Skill（参考项目为 ShellStorm2）」；NPC、道具、室内、UI 只有规范或只有工具；<b>音频（SFX/Music）与 VFX 是彻底空白</b>：账本 0 条资产、无规范、无 Skill、无工具。</div></div></div>
+
+    <div class="vd w"><div class="n">07</div><div><div class="t">技能存在三个副本，且已漂移</div>
+      <div class="d">真源 <code>.agents/skills</code>（9 个）→ 镜像 <code>.workbuddy/skills</code>（10 个）→ 个人级 <code>~/.workbuddy/skills</code>。<code>sync_project_skills.py --check</code> 报 2 处差异：<code>sea-scene-component-authoring</code> 镜像缺 8 个文件（含 <code>building-scale.md</code>、<code>stylized-form-grammar.md</code>）却多 3 个调色板；<code>sea-blender-scene-standard</code> 根本不在真源里。</div></div></div>
+  </div>
+</section>
+
+<section id="gate">
+  <h2><span class="num">02</span>门禁实测结果</h2>
+  <p>四项本地门禁与三项运行验证的当次结果。所有命令都在隔离用户数据下执行，未触碰玩家存档。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:26%">门禁</th><th style="width:12%">结果</th><th style="width:14%">规模</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><b>check_feature_contracts.py</b><div class="mono" style="color:var(--tx3);font-size:11.5px">主文档 ↔ spec ↔ ledger ↔ 代码/资产</div></td>
+        <td><span class="b bad">FAIL</span></td><td class="n">665 issues</td>
+        <td>597 运行哈希漂移 · 14 源哈希漂移 · 46 账本断链 · 5 主文档断链 · 2 条款行不一致 · 1 缺失资源引用</td></tr>
+      <tr><td><b>check_architecture.py</b><div class="mono" style="color:var(--tx3);font-size:11.5px">规则层是否绕过查询/命令边界</div></td>
+        <td><span class="b ok">PASS</span></td><td class="n">25 服务 / 0 违规</td>
+        <td>单例直取、全局节点查找、测试反向依赖、NPC↔Shop 实现互引、规则读场景树——全部未触发</td></tr>
+      <tr><td><b>check_placed_positions.py</b><div class="mono" style="color:var(--tx3);font-size:11.5px">台账 vs main.tscn 手摆真值</div></td>
+        <td><span class="b bad">FAIL</span></td><td class="n">50 checked / 11 issues</td>
+        <td>5 个结构坐标不符 · 1 个节点已删 · 5 棵香樟偏差或缺行</td></tr>
+      <tr><td><b>sync_project_skills.py --check</b><div class="mono" style="color:var(--tx3);font-size:11.5px">技能真源 ↔ 项目镜像</div></td>
+        <td><span class="b bad">FAIL</span></td><td class="n">9 技能 / 2 差异</td>
+        <td>sea-scene-component-authoring 缺 8 多 3；sea-blender-scene-standard 为镜像多出的孤技能</td></tr>
+      <tr><td><b>run_verification.py modules</b><div class="mono" style="color:var(--tx3);font-size:11.5px">无主场景的规则专项</div></td>
+        <td><span class="b ok">PASS</span></td><td class="n">exit=0</td>
+        <td>证据 <code>sea-work/verification/20261204-172502-audit-1204-modules-e1630e</code></td></tr>
+      <tr><td><b>run_verification.py core（抽样）</b><div class="mono" style="color:var(--tx3);font-size:11.5px">全量 383 套件</div></td>
+        <td><span class="b warn">部分</span></td><td class="n">12 套件 / 5 失败</td>
+        <td>全量跑预计 &gt; 1 小时，报告生成时执行到第 12 个套件后中断；失败集中在位置/靠泊类</td></tr>
+      <tr><td><b>数据层 JSON 解析</b><div class="mono" style="color:var(--tx3);font-size:11.5px">assets/data · data · registry · generated</div></td>
+        <td><span class="b ok">PASS</span></td><td class="n">153 文件 / 0 坏</td>
+        <td>无语法损坏；但也没有 schema 校验（见 3.4）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>运行验证失败明细（core 抽样）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:32%">套件</th><th style="width:9%">结果</th><th>断言失败要点</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">town-tunnel-03</td><td><span class="b bad">FAIL</span></td><td>03 位于 01 以东 / 03 为 1:1 尺度 / 03 原点跟随玩法水线 / 与渲染水线对齐 / 场地包围盒东西分离 / 码头高出水面 0.30 m / 落点·船位·检测区随码头移动 / 船体可转靠 03 栈桥</td></tr>
+      <tr><td class="mono">visual-town-tunnel-03</td><td><span class="b bad">FAIL</span></td><td>同一位置的视觉帧断言</td></tr>
+      <tr><td class="mono">formal-facility-berths</td><td><span class="b bad">FAIL</span></td><td>正式设施泊位（含 neon_garden_quarter / rooftop_arcade 主场景引用）</td></tr>
+      <tr><td class="mono">water-building-005-access</td><td><span class="b bad">FAIL</span></td><td>005 的靠泊、实心/真实几何、船舶转移等 8 条断言</td></tr>
+      <tr><td class="mono">visual-water-building-005-access</td><td><span class="b bad">FAIL</span></td><td>同一结构的视觉帧断言</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>归因：</strong>这 5 个套件的失败项与被移动的结构一一对应。<code>main.tscn</code> 是位置唯一真值（AGENTS 第 12 条），用户手摆后台账未同步，而套件仍按台账/参考位断言。修复顺序应是<b>先同步台账与断言口径</b>，再判断是否还有真实玩法缺陷——否则会把「照旧坐标校验」误判成回归。</p>
+</section>
+
+<section id="layer">
+  <h2><span class="num">03</span>框架 / 文档 / 数据层 / 资产账</h2>
+
+  <h3>3.1 分层事实</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:15%">层</th><th style="width:26%">唯一真源</th><th style="width:14%">规模</th><th>实测状态</th></tr></thead>
+    <tbody>
+      <tr><td><b>产品 / 全局规则</b></td><td><code>GDD_V1.0.md</code>（含 FEATURE_CONTROL 块）</td><td class="n">254 KB · 47 行</td><td><span class="b ok">结构完好</span> 功能表可机器解析，依赖图无环、无未知依赖</td></tr>
+      <tr><td><b>功能细则</b></td><td><code>docs/features/&lt;f&gt;/spec.md</code></td><td class="n">47 份 · 1109 条款</td><td><span class="b ok">齐全</span> 全部带 <code>GDD_V1.0.md#sea-xxx</code> 回链；2 份存在条款行错位</td></tr>
+      <tr><td><b>实施状态 / 证据</b></td><td><code>docs/features/&lt;f&gt;/ledger.md</code></td><td class="n">47 份 · 约 1.0 MB</td><td><span class="b warn">可用但有断链</span> JSON 登记头全部合法；46 处证据链接失效</td></tr>
+      <tr><td><b>交付记录</b></td><td><code>docs/development/</code></td><td class="n">424 份</td><td><span class="b ok">密度高</span> 11-01 至 12-04 连续覆盖</td></tr>
+      <tr><td><b>工程规范</b></td><td><code>docs/standards/</code></td><td class="n">5 份</td><td><span class="b warn">口径过期</span> 工程管理规范仍写「登记 31 项功能」，实为 47</td></tr>
+      <tr><td><b>数据层</b></td><td><code>godot/assets/data</code>（22）+ <code>godot/data</code>（3 目录）</td><td class="n">153 JSON · 2.3 MB</td><td><span class="b warn">可解析、无 schema</span> 运行配置与工坊数据分两处，无统一校验</td></tr>
+      <tr><td><b>资产登记</b></td><td><code>assets/registry/ledger_index.json</code> + 9 个分账本</td><td class="n">1287 资产 · 2917 运行资源</td><td><span class="b bad">哈希失真</span> 611 条漂移；1010 条授权 pending</td></tr>
+      <tr><td><b>代码</b></td><td><code>godot/src/&lt;职责&gt;/</code></td><td class="n">40 模块 · 360 .gd</td><td><span class="b ok">边界干净</span> 见第二节架构 PASS</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="layer-defects">3.2 缺陷清单（按类型）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:20%">类型</th><th style="width:8%" class="n">数量</th><th style="width:30%">样例</th><th>根因与处理口径</th></tr></thead>
+    <tbody>
+      <tr><td><b>运行资源哈希漂移</b></td><td class="n">597</td>
+        <td><code>models/facilities/tunnel_floor_03/v001/*.glb.import</code>（232）<br><code>scenes/components/facilities</code>（113）<br><code>scenes/components/scenery</code>（70）</td>
+        <td>登记头记 <code>578dd2…</code>，实际 <code>1d11d8…</code>；文件内容在提交 <code>210be828</code>（同步 Godot 4 导入器字段）后变化，账本未重登记。<b>禁止批量刷哈希</b>，须逐条确认来源后重登记。</td></tr>
+      <tr><td><b>源文件哈希漂移</b></td><td class="n">14</td>
+        <td><code>SEA-DECO-ANIMAL-WHALE</code>（<code>decorative_whale.gd</code>）<br><code>SEA-SCENE-B1109A-ASSEMBLY</code>（<code>.blend</code>）<br><code>UI-HUD-CORNERS-001</code>、<code>SEA-CHAR-SHAPE-001</code></td>
+        <td>代码/美术改了但资产行没更新。属真实变更，需按「改动→重登记→签证据」的流程补。</td></tr>
+      <tr><td><b>账本证据断链</b></td><td class="n">46</td>
+        <td><code>docs/features/time/ledger.md → ../../../../sea-work/verification/20261107-212152-…/report.json</code></td>
+        <td><code>sea-work/verification/</code> 被清空，历史 report.json / *.log 不在了。路径结构正确（指向 <code>~/work/sea-work</code>），缺的是保留策略。</td></tr>
+      <tr><td><b>主文档证据断链</b></td><td class="n">5</td>
+        <td><code>GDD_V1.0.md → ../sea-work/verification/20261107-213213-…</code></td>
+        <td>同上。主文档正文引用历史性能与交付证据，现已不可回查。</td></tr>
+      <tr><td><b>条款行不一致</b></td><td class="n">2</td>
+        <td><code>SEA-ASSET</code> 账本多 R67、R95–R101、R107（9 行）<br><code>SEA-RESIDENT</code> 账本多 R26、R27（2 行）</td>
+        <td>spec 里没有对应条款行，ledger 却已实施。要么补条款，要么删行——账本不能先于契约。</td></tr>
+      <tr><td><b>缺失资源引用</b></td><td class="n">1</td>
+        <td><code>godot/src/building_attachments/store.gd:8</code> → <code>res://scenes/workshop_attachments</code></td>
+        <td>该目录不存在（实际候选在 <code>scenes/workshop_buildings</code>）。属运行期硬引用，需建目录或改常量。</td></tr>
+      <tr><td><b>摆放台账不符</b></td><td class="n">11</td>
+        <td><code>rooftop_arcade</code> 台账 (181.99, −6.84, 199.23) vs 场景 (54.94, −10.40, 50.51)</td>
+        <td>用户手摆是真值，台账是缓存。需按当前 TSCN 回填，并同步依赖坐标的验证断言。</td></tr>
+      <tr><td><b>工作树未收敛</b></td><td class="n">336 删 / 174 新增</td>
+        <td><code>art_source/scenes</code> 240 项删除（含 <code>liberty_lighthouse</code> 全部组件包）<br>未跟踪：<code>tunnel_floor_01/03</code>、<code>ruined_floor_*</code>、<code>art_source/items</code></td>
+        <td>当前 HEAD 无法复现磁盘上的美术源。需确认哪些是废弃、哪些是待提交，再二选一落地。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <details>
+    <summary>原始失败输出（节选 · check_feature_contracts.py）</summary>
+    <pre>FAIL: runtime hash drift: godot/assets/models/facilities/tunnel_floor_03/v001/chair.glb.import
+FAIL: runtime hash drift: godot/assets/models/facilities/tunnel_floor_03/v001/column.glb.import
+…
+FAIL: docs/features/time/ledger.md: broken link ../../../../sea-work/verification/20261107-212152-npc-clock-once-cc6ca7/report.json
+FAIL: SEA-RESIDENT: missing or extra requirement ledger rows
+FAIL: SEA-ASSET: missing or extra requirement ledger rows
+FAIL: godot/src/building_attachments/store.gd: missing resource scenes/workshop_attachments
+FAIL: SEA-DECO-ANIMAL-WHALE: source hash drift
+FAIL: 47 features, 1287 source assets, 2917 runtime resource hashes; 665 issues</pre>
+  </details>
+
+  <h3 id="layer-assets">3.3 资产账 9 域</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:14%">域</th><th class="n" style="width:9%">资产数</th><th class="n" style="width:13%">授权/来源 pending</th><th>阶段分布要点</th></tr></thead>
+    <tbody>
+      <tr><td><b>scenes</b> 场景/建筑</td><td class="n">1223</td><td class="n">1002</td><td>runtime_integrated_verified 287 · source_verified_runtime_pending 324 · source_registered_runtime_pending 43 · 其他 569；水上/水下两类视图与主账本已一致</td></tr>
+      <tr><td><b>ui</b></td><td class="n">11</td><td class="n">4</td><td>字体 SIL-OFL-1.1 已注明；手绘图标 2 项 provider terms 待审</td></tr>
+      <tr><td><b>characters</b></td><td class="n">17</td><td class="n">0</td><td>全部注明 project_authored 程序化几何/骨骼/贴图</td></tr>
+      <tr><td><b>items</b></td><td class="n">20</td><td class="n">0</td><td>海底纪念品 v001 逐件登记，共享项目色板</td></tr>
+      <tr><td><b>vegetation</b></td><td class="n">9</td><td class="n">4</td><td>3 项生成图条款未审 · 3 项上游 MIT 模型贴图条款待确认</td></tr>
+      <tr><td><b>crops</b></td><td class="n">6</td><td class="n">0</td><td>生菜/番茄/南瓜四阶段模型</td></tr>
+      <tr><td><b>vfx</b></td><td class="n">1</td><td class="n">0</td><td>仅 1 条水面交叉涟漪</td></tr>
+      <tr><td><b>sfx</b></td><td class="n">0</td><td class="n">—</td><td><span class="b bad">空账本</span> SEA-SFX 状态 planned</td></tr>
+      <tr><td><b>music</b></td><td class="n">0</td><td class="n">—</td><td><span class="b bad">空账本</span> SEA-MUSIC 状态 planned</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>结论：</strong>资产账的<b>结构</b>是对的（域路由 → 唯一 AssetID → 源/运行双哈希 → 视图投影），但<b>数据新鲜度</b>已经落后于实现。授权 pending 集中在 scenes 域（大量用户参考图与商业参考），属于必须由用户逐份确认的项，不能用脚本代签。</p>
+
+  <h3>3.4 数据层</h3>
+  <p>运行配置分两处：<code>godot/assets/data</code>（22 个内容表：items / crops / zones / npc / shop / orders / plots / gather_spots / weather / world_time …）与 <code>godot/data</code>（工坊与植被的 2.0 MB 生成数据）。本次 153 个 JSON 全部可解析，无语法损坏。</p>
+  <ul>
+    <li><strong>优点：</strong>数值只有一处所有者（物品/作物/订单各自运行配置），<code>content_index.json</code> 只记 ID 集合与所有者，不复制数值——避免了双主表。</li>
+    <li><strong>风险：</strong>没有 schema 校验。字段拼错、ID 悬空、阶段模型缺失都只能在运行期炸。建议给 <code>items/crops/npc/orders</code> 加一份最小 JSON Schema，纳入 <code>check_feature_contracts</code>。</li>
+    <li><strong>风险：</strong>同一类内容分散（例：<code>npc/</code> 下 5 个文件、<code>plants_zone1..5</code> 5 个文件），新增内容需人工记住落点，缺少「内容表注册表」。</li>
+  </ul>
+</section>
+
+<section id="features">
+  <h2><span class="num">04</span>47 项功能罗列与独立性</h2>
+
+  <div class="legend">
+    <span><i style="background:#3fd08a"></i>部分实现 30</span>
+    <span><i style="background:#5cb3f0"></i>已实现待完整验收 14</span>
+    <span><i style="background:#7d8f9e"></i>规划中 3</span>
+    <span><i style="background:#f2685f"></i>已验收 0</span>
+  </div>
+  <div class="dist">
+    <div style="width:63.8%;background:#3fd08a">30</div>
+    <div style="width:29.8%;background:#5cb3f0">14</div>
+    <div style="width:6.4%;background:#7d8f9e">3</div>
+  </div>
+  <p><strong>状态口径要看清：</strong><code>partial</code> 不代表失败，<code>planned</code> 不代表没有文档；但 <b>0 项 verified</b> 说明「目标条款 + 最新完整证据」这一档从未被勾上。14 项 implemented 里已经包含逐条运行验证的功能（如 SEA-ROOM 56 个测试文件、SEA-SAVE 49 个），差的不是实现，是「最后签一次字」。</p>
+
+  <h3 id="feat-table">4.1 功能明细表</h3>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索 FeatureID / 名称 / 模块…">
+    <button class="chip on" data-f="all">全部 47</button>
+    <button class="chip" data-f="partial">部分实现 30</button>
+    <button class="chip" data-f="implemented">待验收 14</button>
+    <button class="chip" data-f="planned">规划 3</button>
+    <button class="chip" data-f="multi">多模块 12</button>
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="tbl-wrap" style="max-height:none">
+  <table id="ft">
+    <thead><tr>
+      <th style="width:16%">FeatureID</th><th style="width:24%">功能</th><th style="width:8%">分组</th>
+      <th style="width:9%">状态</th><th class="n" style="width:6%">条款</th><th class="n" style="width:7%">spec KB</th>
+      <th class="n" style="width:6%">代码路径</th><th>代码模块</th><th class="n" style="width:6%">测试</th><th class="n" style="width:6%">验证套件</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="sec-note">测试 = <code>godot/tests</code> 中引用该功能代码路径的 .gd 文件数；验证套件 = ledger 登记头里 <code>verification</code> 的条目数（必须是 run_verification 里真实存在的检查名）。</p>
+
+  <h3 id="decouple">4.2 隔离性与可维护性</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:26%">维度</th><th style="width:12%">结论</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>规则层边界</td><td><span class="b ok">守住了</span></td><td>25 个服务都不是 <code>Node</code> 也不是场景树读取者；跨功能只走命令/查询/事件</td></tr>
+      <tr><td>功能 ↔ 文档 1:1</td><td><span class="b ok">完整</span></td><td>47/47，主文档状态摘要与账本经 <code>--sync</code> 投影，不允许手改摘要</td></tr>
+      <tr><td>功能 ↔ 模块 1:1</td><td><span class="b warn">非强制</span></td><td>12 项功能跨 6 个及以上代码路径（SEA-WORKSHOP 43、SEA-PLANT-EDITOR 26、SEA-ROOM 23）。工程管理规范允许，但要求账本写明共享服务与未拆部分</td></tr>
+      <tr><td>共享模块（跨功能复用）</td><td><span class="b warn">6 处热点</span></td><td><code>ui</code> 被 8 项功能登记、<code>bootstrap</code> 5 项、<code>navigation</code> 5 项、<code>player</code>/<code>time</code> 各 3 项</td></tr>
+      <tr><td>表现层反向依赖</td><td><span class="b warn">存在</span></td><td>31 条 <code>src → ui/</code> 引用。多数是共享工具箱（<code>cozy_ui</code>、<code>ui_font</code>），但 <code>shop → ui/pocket_service</code>、<code>npc → ui/character_dialogue</code> 属业务直接依赖表现</td></tr>
+      <tr><td>单元测试覆盖</td><td><span class="b warn">8 项为空</span></td><td>SEA-GATHER、SEA-ONBOARDING 有实现无引用测试；SEA-MUSIC/SFX/QUEST 为 planned；SEA-QUALITY/RELEASE/TOOL 的路径是 scripts 与测试目录，按口径不计</td></tr>
+      <tr><td>删除一个功能的影响面</td><td><span class="b ok">可控</span></td><td>规则服务无场景树依赖，测试按功能分文件；风险集中在 <code>ui</code> 与 <code>bootstrap</code> 的装配代码</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>可维护性判断：</strong>这套工程可以「按功能拆开工单」，因为契约、账本、测试、验证套件四件套都在同一 FeatureID 下。<b>但它不是完全解耦</b>——<code>ui</code>、<code>bootstrap</code>、<code>navigation</code> 是三条真实的总线。建议把 <code>ui/cozy_ui.gd</code>、<code>ui_font.gd</code>、<code>illustrated_icons.gd</code> 显式降为 <code>ui/toolkit</code>（只被允许反向引用），并在架构门禁里区分「工具箱」与「业务面板」，否则 ui 会继续充当事实上的公共层。</p>
+</section>
+
+<section id="workflow">
+  <h2><span class="num">05</span>工作流与 Skill 矩阵</h2>
+  <p>把生产域拆成 12 条线，逐条核对四件事是否齐全：<b>规范文档</b>（写清尺度/配色/验收）、<b>Skill</b>（可被 Agent 直接执行的工序）、<b>生产工具</b>（生成/登记/导入脚本）、<b>验收门禁</b>（套件或机检）。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr>
+      <th style="width:11%">生产域</th><th style="width:16%">规范文档</th><th style="width:17%">Skill</th>
+      <th style="width:18%">生产 / 登记工具</th><th style="width:14%">验收</th><th style="width:8%">覆盖</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><b>场景 / 建筑</b><div class="mono" style="font-size:11px;color:var(--tx3)">1223 资产</div></td>
+        <td>sea-blender-scene-standard（米制/板厚/倒角/色板）· sea-scene-component-authoring/above-water · 海上建筑与设施交互规范 · 阳光房尺寸与倒角基准 · 资产与命名规范</td>
+        <td><b>sea-blender-scene-standard</b><br><b>sea-scene-component-authoring</b><br><b>godot-model-asset-import-standard</b></td>
+        <td>build_zones.py · build_zone_scenes.gd · build_models.py · export_from_web.cjs · register_building_kit/5m.py</td>
+        <td>check_pack_assets · capture_asset · visual-* 套件</td>
+        <td><span class="cov full">完整</span></td></tr>
+      <tr><td><b>水下 / 海床</b><div class="mono" style="font-size:11px;color:var(--tx3)">观景建筑 + 基座</div></td>
+        <td>水层分类与空间职责（两类建筑硬规则）· sea-scene-component-authoring/underwater-scenery</td>
+        <td>同上（分类分支）</td>
+        <td>build_underwater.py · build_sunken_seabed.gd · author_seabed_terrain.gd · apply_water_layer(_scenes).py</td>
+        <td>dive-* / underwater-* / visual-sunroom-underwater</td>
+        <td><span class="cov full">完整</span></td></tr>
+      <tr><td><b>植被 / 花草</b><div class="mono" style="font-size:11px;color:var(--tx3)">9 资产 · 276 实例</div></td>
+        <td>植被视效制作规范（含「一件新植物的标准流程」）· ambient/vegetation_authoring / meadow / soft_cards / visual_plan</td>
+        <td>sea-scene-component-authoring（花草分支）；<b>植物工坊本身无 skill</b></td>
+        <td>build_plants.py · addons/plant_editor · src/plant_authoring/*</td>
+        <td>plant 4 套件 · 性能基准 · canopy 验收</td>
+        <td><span class="cov full">完整</span></td></tr>
+      <tr><td><b>作物</b><div class="mono" style="font-size:11px;color:var(--tx3)">6 资产 / 四阶段</div></td>
+        <td>SEA-CROP spec（阶段形态与命名）</td>
+        <td>—</td>
+        <td>crops.json 手维护 · scenes/crops</td>
+        <td>crops 套件（2）</td>
+        <td><span class="cov part">部分</span></td></tr>
+      <tr><td><b>角色 / 玩家</b><div class="mono" style="font-size:11px;color:var(--tx3)">17 资产</div></td>
+        <td>docs/character-visuals.md（表现契约）· SEA-AVATAR spec · v002/v003/v005/v006 rig/shape/shoulder 契约</td>
+        <td><b>game-character-model-pipeline</b><br><span style="color:var(--tx3)">通用，参考项目为 ShellStorm2，未接 sea 口径</span></td>
+        <td>author_avatar_*（6）· register_avatar_*（6）· prepare_avatar_*</td>
+        <td>avatar / avatar-* 套件（7 文件 + 14 测试）</td>
+        <td><span class="cov part">部分</span></td></tr>
+      <tr><td><b>NPC / 居民</b><div class="mono" style="font-size:11px;color:var(--tx3)">7 人 + 关系网</div></td>
+        <td>SEA-RESIDENT characters.md（人物设定/九条关系边/对白用法）· spec</td>
+        <td><span style="color:var(--bad)">无</span><span style="color:var(--tx3)">（模型侧勉强借用通用角色 skill）</span></td>
+        <td>register_npc_assets.py · reconcile_npc_round_hashes.py · npcs/dialogues/events/requests.json</td>
+        <td>npc-* 套件（15 测试文件）</td>
+        <td><span class="cov thin">薄</span></td></tr>
+      <tr><td><b>道具 / 纪念品</b><div class="mono" style="font-size:11px;color:var(--tx3)">20 资产</div></td>
+        <td>SEA-INVENTORY / SEA-KEEPSAKE spec；<b>无道具生产规范</b></td>
+        <td>game-prop-model-pipeline（通用，非 sea 口径）</td>
+        <td>items.json 手维护 · scenes/components/items</td>
+        <td>keepsakes 3 套件</td>
+        <td><span class="cov thin">薄</span></td></tr>
+      <tr><td><b>室内房间</b><div class="mono" style="font-size:11px;color:var(--tx3)">bedroom / 陈设</div></td>
+        <td>SEA-ROOM spec · SEA-KEEPSAKE 摆件条款</td>
+        <td>沿用场景 skill（无室内分支）</td>
+        <td>art_source/rooms · room_decoration_*</td>
+        <td>room-decoration / room-decoration-restart</td>
+        <td><span class="cov part">部分</span></td></tr>
+      <tr><td><b>UI</b><div class="mono" style="font-size:11px;color:var(--tx3)">11 资产</div></td>
+        <td>godot/COZY_UI_DESIGN.md（体量/布局/动效/范围）· SEA-UI spec</td>
+        <td><span style="color:var(--bad)">无</span><span style="color:var(--tx3)">（仅 sea-godot-traps 记 CozyUI 坑）</span></td>
+        <td>prepare_handdrawn_ui.py · src/ui/*（35 文件）</td>
+        <td>ui-refresh-performance · 手工视觉验收</td>
+        <td><span class="cov part">部分</span></td></tr>
+      <tr><td><b>VFX</b><div class="mono" style="font-size:11px;color:var(--tx3)">1 资产</div></td>
+        <td><span style="color:var(--bad)">无</span></td>
+        <td><span style="color:var(--bad)">无</span></td>
+        <td>无独立管线</td>
+        <td>1 条（水面交叉涟漪）</td>
+        <td><span class="cov none">空白</span></td></tr>
+      <tr><td><b>音频 SFX / Music</b><div class="mono" style="font-size:11px;color:var(--tx3)">0 资产</div></td>
+        <td><span style="color:var(--bad)">无</span></td>
+        <td><span style="color:var(--bad)">无</span></td>
+        <td><span style="color:var(--bad)">无</span></td>
+        <td><span style="color:var(--bad)">0</span></td>
+        <td><span class="cov none">空白</span></td></tr>
+      <tr><td><b>数据 / 内容表</b><div class="mono" style="font-size:11px;color:var(--tx3)">153 JSON</div></td>
+        <td>资产与命名规范 §3.6 · 工程管理规范「数值所有者」</td>
+        <td><span style="color:var(--bad)">无</span></td>
+        <td>无 schema 生成/校验工具</td>
+        <td>仅「可解析」（本次 153/153）</td>
+        <td><span class="cov part">部分</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>工程治理类 Skill（覆盖良好）</h4>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:24%">Skill</th><th style="width:24%">管什么</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td><b>sea-contract-ledgers</b></td><td>新增/改条款、排查契约失败、哈希漂移与位置台账</td><td><span class="b ok">在用</span> 直接对应本次 665 条失败的处理流程</td></tr>
+      <tr><td><b>sea-verification</b></td><td>隔离用户数据跑 run_verification，记录真实渲染/预期故障/退出码</td><td><span class="b ok">在用</span> 本次抽样即走此链路</td></tr>
+      <tr><td><b>sea-godot-traps</b></td><td>@tool 改写场景、材质丢失、CozyUI 覆盖、导入噪音</td><td><span class="b ok">在用</span> 解释了 main.tscn 体积异常等已知坑</td></tr>
+      <tr><td><b>sea-repo-sync</b></td><td>GitHub 被墙时的拉取/推送通道</td><td><span class="b ok">在用</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="wf-gap">5.1 缺口清单（按影响排序）</h3>
+  <ol>
+    <li><strong>音频域 0 覆盖</strong>：SEA-SFX / SEA-MUSIC 是 planned，<code>sfx.json</code>/<code>music.json</code> 空账本，没有规范、Skill、工具。现在开工将完全靠临时约定，且无法登记授权（音频授权是最容易踩坑的一类）。</li>
+    <li><strong>NPC 生产链只有「人设」没有「工序」</strong>：characters.md 写的是性格/关系/对白用法，不是「怎么做一个 NPC 的模型、挂点、日程 Marker、对话注入」。当前只能靠通用角色 skill 硬套。</li>
+    <li><strong>道具域缺少 sea 口径</strong>：<code>game-prop-model-pipeline</code> 是通用规范，没有继承 sea 的米制/色板/厚体量风格；<code>items.json</code> 靠手维护，无登记脚本（场景、角色都有 <code>register_*</code>）。</li>
+    <li><strong>UI 无 Skill</strong>：COZY_UI_DESIGN 是文档不是可执行工序，CozyUI 的覆盖样式坑只写在 trap 里。新建面板仍需人工读源码。</li>
+    <li><strong>VFX 与数据表无规范</strong>：VFX 只有 1 条资产；内容表没有 schema，字段错误只能在运行期暴露。</li>
+    <li><strong>植物工坊无 Skill</strong>：<code>addons/plant_editor</code> 是 12 个脚本的编辑器，但「怎么用、怎么导出、怎么接入 Main」只散在 SEA-PLANT-EDITOR 账本里。</li>
+  </ol>
+
+  <h3>5.2 技能副本漂移</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:26%">位置</th><th style="width:12%" class="n">技能数</th><th>角色与问题</th></tr></thead>
+    <tbody>
+      <tr><td><code>.agents/skills/</code></td><td class="n">9</td><td><b>唯一真源</b>（入库）。改技能只应改这里，再跑同步脚本</td></tr>
+      <tr><td><code>.workbuddy/skills/</code></td><td class="n">10</td><td><span class="b bad">已漂移</span> sea-scene-component-authoring 缺 8 个文件（building-scale.md、stylized-form-grammar.md、construction-animation.md 等），却多 3 个 palettes；另有真源里不存在的 sea-blender-scene-standard</td></tr>
+      <tr><td><code>~/.workbuddy/skills/</code></td><td class="n">14（含通用）</td><td>个人级副本，与真源内容一致，但它是第三份拷贝，升级时容易忘记同步</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>处理：</strong>跑 <code>python3 scripts/sync_project_skills.py</code> 收敛镜像；再决定 <code>sea-blender-scene-standard</code> 是否升级为真源技能（它目前只在镜像与个人级存在，属于「有用但未入库」）。个人级副本建议只保留与本机无关的通用技能，项目技能一律走真源 → 镜像。</p>
+</section>
+
+<section id="plan">
+  <h2><span class="num">06</span>修复路线</h2>
+  <p>顺序原则：先让「账本可信」，再让「验证可信」，最后补「生产工序」。反过来做会把新缺陷混进不可信的基线里。</p>
+
+  <div class="plan">
+    <div class="p0">
+      <h4>P0 · 先修可信度（1–2 天，阻断后续验收）</h4>
+      <div class="item"><b>1. 修 store.gd 的硬引用</b><span><code>godot/src/building_attachments/store.gd:8</code> 指向不存在的 <code>res://scenes/workshop_attachments</code>，与 <code>scenes/workshop_buildings</code> 不一致。建目录或改常量，二者只能留一个。</span></div>
+      <div class="item"><b>2. 同步摆放台账</b><span>按当前 main.tscn 回填 5 个结构的实测位、删掉 <code>pastel_flower_harbor</code> 行、补 Camphor03/04 两行。随后把 <code>town-tunnel-03</code>、<code>water-building-005-access</code> 等套件里依赖旧坐标的断言改为「与 TSCN 一致」，而不是钉死绝对值（AGENTS 第 12 条同一口径）。</span></div>
+      <div class="item"><b>3. 收敛工作树</b><span>逐条确认 <code>art_source/scenes</code> 的 240 项删除是废弃还是搬迁，确认 <code>tunnel_floor_01/03</code>、<code>ruined_floor_*</code>、<code>art_source/items</code> 待提交；否则 HEAD 不可复现。</span></div>
+      <div class="item"><b>4. 重建哈希基线</b><span>597 运行 + 14 源。按 <code>sea-contract-ledgers</code> 的流程逐条核来源后重登记，禁止批量刷新。可分域推进：scenes/facilities 先做（占 232），npc/data 与 materials 随后。</span></div>
+    </div>
+
+    <div class="p1">
+      <h4>P1 · 再修账本完整性（3–5 天）</h4>
+      <div class="item"><b>5. 证据保留策略</b><span>46+5 处断链的根因是 <code>sea-work/verification</code> 被清空。建议把每次 <code>report.json</code> 的关键结论（套件名、退出码、时间、commit）抽成单行写进账本，原始文件只留最近 N 轮；或把证据目录纳入 <code>sea-work/backup</code> 轮转。</span></div>
+      <div class="item"><b>6. 补条款或删行</b><span>SEA-ASSET 多 9 行（R67、R95–R101、R107）、SEA-RESIDENT 多 2 行（R26/R27）。按「先改 spec 再改 ledger」的顺序补。</span></div>
+      <div class="item"><b>7. 收敛技能副本</b><span>跑 sync 脚本；决定 <code>sea-blender-scene-standard</code> 是否入库真源；把个人级项目技能清掉。</span></div>
+      <div class="item"><b>8. 给 implemented 功能签一次 verified</b><span>从闭环最小、证据最全的开始：SEA-TIME（9 套件）、SEA-WEATHER（4）、SEA-ENERGY（4）、SEA-SLEEP（4）。先把「已验收」这一档跑通，否则状态体系的最高档永远空着。</span></div>
+      <div class="item"><b>9. 修过期口径</b><span>工程管理规范「31 项功能」→ 47；<code>placed_positions.md</code> 末尾「6 个结构 0 失败」→ 当前 50 项；README 里 <code>selftest</code> 已不是合法检查名（现为 <code>framework-modules</code>/<code>modules</code>）。</span></div>
+    </div>
+
+    <div class="p2">
+      <h4>P2 · 补生产工序（1–2 周，可与内容制作并行）</h4>
+      <div class="item"><b>10. 新建 3 个 Skill</b><span>① <code>sea-audio-pipeline</code>（音频来源授权 → 命名 → 混音 → 触发点 → sfx/music 账本登记）② <code>sea-npc-authoring</code>（人设 → 模型/挂点 → 日程 Marker → 对话/事件 JSON → 关系边验收）③ <code>sea-ui-kit</code>（CozyUI 组件用法、覆盖样式坑、性能门禁）。</span></div>
+      <div class="item"><b>11. 给道具域补 sea 口径</b><span>在现有通用 skill 之上加一份 <code>sea-item-standard</code>（米制、色板 PaletteUV、拾取/手持挂点、<code>items.json</code> 登记脚本），把「手维护 JSON」换成 <code>register_items.py</code>。</span></div>
+      <div class="item"><b>12. 数据 schema</b><span>给 items / crops / npc / orders 四张表加最小 JSON Schema，纳入契约检查；同时补一份「内容表注册表」解决 plants_zone1..5 这类分散。</span></div>
+      <div class="item"><b>13. 显式化 UI 工具箱层</b><span>把 <code>cozy_ui.gd</code>、<code>ui_font.gd</code>、<code>illustrated_icons.gd</code> 归入 <code>ui/toolkit</code>，架构门禁允许「业务 → toolkit」，禁止「业务 → 业务面板」；把 <code>shop → ui/pocket_service</code> 改走端口。</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="appendix">
+  <h2><span class="num">07</span>附录 · 检查命令与证据</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:44%">命令</th><th style="width:12%">退出码</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">python3 scripts/check_feature_contracts.py</td><td class="n">0（脚本不返回非零，但打印 FAIL）</td><td>665 issues。脚本以打印为准，CI 需自行判断输出</td></tr>
+      <tr><td class="mono">python3 scripts/check_architecture.py</td><td class="n">0</td><td>PASS，25 服务 / 0 issues</td></tr>
+      <tr><td class="mono">python3 scripts/check_placed_positions.py</td><td class="n">1</td><td>50 checked / 11 issues</td></tr>
+      <tr><td class="mono">python3 scripts/sync_project_skills.py --check</td><td class="n">1</td><td>9 技能 / 2 处差异</td></tr>
+      <tr><td class="mono">GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verification.py modules</td><td class="n">0</td><td>PASS，evidence <code>20261204-172502-audit-1204-modules-e1630e</code></td></tr>
+      <tr><td class="mono">… run_verification.py core --label audit-1204-core</td><td class="n">中断</td><td>12 个套件后停止（全量 383 个，预计 &gt; 1h）；5 失败全部为位置/靠泊类</td></tr>
+      <tr><td class="mono">python3 -c "json.load(...)" × 153</td><td class="n">0</td><td>数据层 JSON 全部可解析</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>本次未执行 / 未覆盖</h4>
+  <ul>
+    <li><b>未跑完整 383 套件</b>：core 全量耗时过长，只抽样 12 个。已跑部分与历史基线一致（位置类套件失败可归因到第 4 条）。</li>
+    <li><b>未跑真实渲染（--visual）</b>：本次以结构与文档为主，视觉证据需在修完台账后重跑，否则会用旧坐标污染画面基准。</li>
+    <li><b>未核授权</b>：1010 条 pending 需用户逐份确认来源，本报告不做代签。</li>
+    <li><b>未评估性能</b>：surface/draw call/FPS 需单独基准，不能从面数反推。</li>
+  </ul>
+
+  <h4>判定口径</h4>
+  <p><code>partial</code> ≠ 失败：表示目标、实现、独立性、验证尚未全部闭环。<code>planned</code> ≠ 无文档：本工程 3 个 planned 功能均有 spec + ledger。<code>verified</code> 要求「条款有最新完整证据」，整体状态不会因一次测试自动升级。</p>
+</section>
+
+<footer>
+  sea · 全工程检查报告 · 生成于 2026-12-04 17:30 CST · 工作树 621f3075（含 880 项未提交改动）<br>
+  本报告为只读审计结果，未修改工程内任何文件。
+</footer>
+</main>
+</div>
+
+<script>
+const FEATURES = [{"id": "SEA-BOOT", "name": "启动与会话装配", "group": "基础", "deps": [], "status": "partial", "zh": "部分实现", "dir": "boot", "spec": 7.3, "ledger": 13.9, "owner": "Main 装配 / ActorController 模式 / GameState 投影", "clauses": 11, "paths": ["godot/src/bootstrap", "godot/project.godot", "godot/scenes/main.tscn"], "modules": ["bootstrap"], "ver": 6, "tests": 3}, {"id": "SEA-AVATAR", "name": "角色档案与外观定制", "group": "角色", "deps": ["SEA-MOVE", "SEA-SAVE", "SEA-UI"], "status": "implemented", "zh": "已实现待完整验收", "dir": "avatar", "spec": 18.3, "ledger": 16.0, "owner": "AvatarProfile / AvatarCatalog / AvatarSession", "clauses": 30, "paths": ["godot/src/avatar", "godot/assets/data/avatar_catalog.json", "godot/assets/textures/avatar", "godot/shaders/avatar_limb.gdshader", "art_source/characters/avatar/v002/rig_contract.json", "art_source/characters/avatar/v003/customization_contract.json", "art_source/characters/avatar/v005/shape_contract.json", "art_source/characters/avatar/v006/shoulder_contract.json", "godot/shaders/avatar_eye.gdshader", "godot/shaders/avatar_mouth.gdshader"], "modules": ["avatar"], "ver": 15, "tests": 14}, {"id": "SEA-ONBOARDING", "name": "新旅程码头开场", "group": "生活", "deps": ["SEA-AVATAR", "SEA-CAMERA"], "status": "implemented", "zh": "已实现待完整验收", "dir": "onboarding", "spec": 4.2, "ledger": 6.2, "owner": "ArrivalFlow / 注入场景端口", "clauses": 11, "paths": ["godot/src/onboarding"], "modules": ["onboarding"], "ver": 2, "tests": 0}, {"id": "SEA-WORLD", "name": "区块与世界装配（含编辑器候选库与单实例回编）", "group": "世界/内容装配", "deps": ["SEA-BOOT"], "status": "partial", "zh": "部分实现", "dir": "world", "spec": 66.1, "ledger": 101.7, "owner": "Zones / ZoneScene", "clauses": 88, "paths": ["godot/src/world", "godot/src/navigation/ground_space.gd", "godot/src/navigation/actor_collision_body.gd", "godot/scenes/zones", "godot/scenes/world", "godot/assets/data/zones.json", "godot/addons/scene_assembly", "godot/tests/test_scene_assembly_editor.gd", "godot/tests/test_building_attachments_editor.gd"], "modules": ["navigation", "world"], "ver": 30, "tests": 19}, {"id": "SEA-SUNROOM", "name": "阳光房分阶段修缮、攀爬与季节表现", "group": "世界/经营/3C/表现", "deps": ["SEA-WORLD", "SEA-INVENTORY", "SEA-MOVE", "SEA-SAVE", "SEA-AMBIENT"], "status": "partial", "zh": "部分实现", "dir": "sunroom", "spec": 13.2, "ledger": 14.2, "owner": "SunroomService / ActorController / SunroomView", "clauses": 24, "paths": ["godot/src/facilities/sunroom_service.gd", "godot/src/facilities/sunroom_view.gd", "godot/src/facilities/sunroom_repair_interactable.gd", "godot/src/facilities/sunroom_upper_interactable.gd", "godot/src/facilities/sunroom_ladder_interactable.gd", "godot/src/player/actions/climb_ladder_action.gd", "godot/src/player/states/climbing.gd", "godot/scenes/facilities/solar_cabin_surface.tscn", "godot/scenes/zones/zone1_home_harbor.tscn"], "modules": ["facilities", "player"], "ver": 5, "tests": 1}, {"id": "SEA-MOVE", "name": "角色移动与上下船", "group": "3C", "deps": ["SEA-WORLD"], "status": "partial", "zh": "部分实现", "dir": "move", "spec": 36.7, "ledger": 35.3, "owner": "ActorController / Character 表现", "clauses": 48, "paths": ["godot/src/player", "godot/src/navigation/walk_area.gd", "godot/src/navigation/ground_path.gd", "godot/src/navigation/landing_point.gd"], "modules": ["navigation", "player"], "ver": 30, "tests": 28}, {"id": "SEA-NAV", "name": "航行与靠泊", "group": "3C", "deps": ["SEA-WORLD", "SEA-MOVE"], "status": "partial", "zh": "部分实现", "dir": "nav", "spec": 27.9, "ledger": 32.5, "owner": "WaterNavigation / Boat", "clauses": 40, "paths": ["godot/src/navigation/water_navigation.gd", "godot/src/navigation/boat.gd", "godot/src/navigation/formal_hull_motion.gd", "godot/src/navigation/minimal_skiff.gd"], "modules": ["navigation"], "ver": 24, "tests": 7}, {"id": "SEA-CAMERA", "name": "相机跟随与手动控制", "group": "3C", "deps": ["SEA-MOVE"], "status": "partial", "zh": "部分实现", "dir": "camera", "spec": 20.7, "ledger": 20.9, "owner": "OrbitCam / follow、manual 状态", "clauses": 24, "paths": ["godot/src/camera"], "modules": ["camera"], "ver": 14, "tests": 1}, {"id": "SEA-INTERACT", "name": "点击与长按交互", "group": "交互", "deps": ["SEA-MOVE"], "status": "partial", "zh": "部分实现", "dir": "interact", "spec": 28.7, "ledger": 30.8, "owner": "Interactor / Interactable / ActorController", "clauses": 34, "paths": ["godot/src/interaction"], "modules": ["interaction"], "ver": 20, "tests": 6}, {"id": "SEA-GATHER", "name": "岸边采集", "group": "资源", "deps": ["SEA-INTERACT", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "gather", "spec": 5.1, "ledger": 6.0, "owner": "GatherField / GatherSpot", "clauses": 8, "paths": ["godot/src/gathering", "godot/assets/data/gather_spots.json"], "modules": ["gathering"], "ver": 3, "tests": 0}, {"id": "SEA-INVENTORY", "name": "资源与背包", "group": "经营", "deps": [], "status": "partial", "zh": "部分实现", "dir": "inventory", "spec": 11.4, "ledger": 13.6, "owner": "Inventory / ItemDB", "clauses": 12, "paths": ["godot/src/inventory", "godot/assets/data/items.json"], "modules": ["inventory"], "ver": 11, "tests": 19}, {"id": "SEA-WAREHOUSE", "name": "材料仓储", "group": "经营", "deps": ["SEA-INVENTORY", "SEA-FACILITY"], "status": "partial", "zh": "部分实现", "dir": "warehouse", "spec": 3.9, "ledger": 5.8, "owner": "WarehouseService / 独立 Inventory", "clauses": 5, "paths": ["godot/src/warehouse/warehouse_service.gd"], "modules": ["warehouse"], "ver": 4, "tests": 1}, {"id": "SEA-BUILD", "name": "建筑修缮与升级", "group": "经营", "deps": ["SEA-INVENTORY", "SEA-INTERACT"], "status": "partial", "zh": "部分实现", "dir": "build", "spec": 4.7, "ledger": 5.2, "owner": "ConstructionService / BuildSite", "clauses": 4, "paths": ["godot/src/construction"], "modules": ["construction"], "ver": 2, "tests": 3}, {"id": "SEA-BUILDING", "name": "家园拼接建造", "group": "经营", "deps": ["SEA-INVENTORY", "SEA-INTERACT", "SEA-WORLD"], "status": "implemented", "zh": "已实现待完整验收", "dir": "building", "spec": 29.6, "ledger": 34.9, "owner": "BuildingService / BuildingWorld / BuildingController", "clauses": 39, "paths": ["godot/src/building", "godot/src/building/ui", "godot/src/navigation/ground_space.gd", "godot/assets/data/building_kit.json", "godot/assets/data/building_kit_5m.json", "godot/scenes/buildables/kit", "godot/assets/models/building_kit", "godot/assets/materials/building_kit"], "modules": ["building", "navigation"], "ver": 41, "tests": 41}, {"id": "SEA-FACILITY", "name": "设施解锁与生产", "group": "经营", "deps": ["SEA-BUILD", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "facility", "spec": 3.8, "ledger": 5.9, "owner": "FacilityService", "clauses": 5, "paths": ["godot/src/facilities/facility_service.gd"], "modules": ["facilities"], "ver": 2, "tests": 2}, {"id": "SEA-SHIP", "name": "船只升级与区域解锁", "group": "成长", "deps": ["SEA-INVENTORY", "SEA-BUILD"], "status": "partial", "zh": "部分实现", "dir": "ship", "spec": 4.2, "ledger": 4.7, "owner": "ShipService / 航速与区域资格适配", "clauses": 4, "paths": ["godot/src/ship/ship_service.gd", "godot/src/navigation/boat.gd"], "modules": ["navigation", "ship"], "ver": 3, "tests": 4}, {"id": "SEA-CROP", "name": "作物品种与四阶段形态", "group": "经营", "deps": ["SEA-ASSET"], "status": "implemented", "zh": "已实现待完整验收", "dir": "crop", "spec": 12.4, "ledger": 14.3, "owner": "CropCatalog / CropView", "clauses": 15, "paths": ["godot/src/crops", "godot/assets/data/crops.json", "godot/scenes/crops", "godot/assets/models/crops", "art_source/crops", "assets/registry/ledgers/crops.json"], "modules": ["crops"], "ver": 8, "tests": 4}, {"id": "SEA-FARM", "name": "种植与日常照料", "group": "经营", "deps": ["SEA-INVENTORY", "SEA-FACILITY", "SEA-WORLD", "SEA-CROP"], "status": "partial", "zh": "部分实现", "dir": "farm", "spec": 16.6, "ledger": 15.6, "owner": "Farm / FarmField 场景适配", "clauses": 19, "paths": ["godot/src/farming", "godot/assets/data/crops.json", "godot/scenes/props/farm_plot.tscn", "godot/scenes/props/farm_cell.tscn"], "modules": ["farming"], "ver": 16, "tests": 3}, {"id": "SEA-SALVAGE", "name": "绞盘打捞", "group": "探索", "deps": ["SEA-INTERACT", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "salvage", "spec": 4.2, "ledger": 4.8, "owner": "SalvageModel / SalvageRewards", "clauses": 4, "paths": ["godot/src/salvage"], "modules": ["salvage"], "ver": 3, "tests": 3}, {"id": "SEA-DIVE", "name": "按海域切换独立地图的潜水探索与宝箱", "group": "探索", "deps": ["SEA-WORLD", "SEA-INVENTORY", "SEA-SAVE", "SEA-BOOT"], "status": "partial", "zh": "部分实现", "dir": "dive", "spec": 62.6, "ledger": 67.4, "owner": "DiveSession / DiveAir / Shared DiveRuntimeController / Map适配器", "clauses": 88, "paths": ["godot/src/diving", "godot/scenes/underwater"], "modules": ["diving"], "ver": 13, "tests": 10}, {"id": "SEA-KEEPSAKE", "name": "海底纪念品：发现、带回与陈设", "group": "探索/生活", "deps": ["SEA-DIVE", "SEA-INVENTORY", "SEA-ROOM", "SEA-ASSET"], "status": "implemented", "zh": "已实现待完整验收", "dir": "keepsakes", "spec": 8.2, "ledger": 6.3, "owner": "Keepsakes / Main 与 DiveSession 装配 / Inventory 结算", "clauses": 13, "paths": ["godot/src/keepsakes", "godot/src/inventory/item_db.gd", "godot/assets/data/items.json", "godot/scenes/components/items/keepsakes/v001", "godot/tests/test_keepsakes.gd", "godot/scenes/underwater/sunroom_region.tscn", "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn", "godot/tests/test_home_seabed_keepsakes.gd"], "modules": ["inventory", "keepsakes"], "ver": 4, "tests": 14}, {"id": "SEA-PICKUP", "name": "海面漂流物与鱼群收取", "group": "探索", "deps": ["SEA-NAV", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "pickup", "spec": 18.1, "ledger": 17.8, "owner": "SeaProps / 独立目标快照", "clauses": 23, "paths": ["godot/src/pickups"], "modules": ["pickups"], "ver": 10, "tests": 5}, {"id": "SEA-ORDER", "name": "交易与订单", "group": "经营", "deps": ["SEA-INVENTORY", "SEA-BUILD", "SEA-SHIP"], "status": "partial", "zh": "部分实现", "dir": "order", "spec": 6.2, "ledger": 8.2, "owner": "OrderBoard / 注入式交易展示", "clauses": 12, "paths": ["godot/src/orders", "godot/assets/data/orders.json", "godot/assets/data/trade_board.json"], "modules": ["orders"], "ver": 8, "tests": 2}, {"id": "SEA-SHOP", "name": "花店与综合商店", "group": "经营", "deps": ["SEA-INVENTORY", "SEA-CROP", "SEA-INTERACT"], "status": "implemented", "zh": "已实现待完整验收", "dir": "shop", "spec": 17.6, "ledger": 23.1, "owner": "ShopService / ShopCatalog / ShopPanel", "clauses": 12, "paths": ["godot/src/shop/shop_catalog.gd", "godot/src/shop/shop_service.gd", "godot/src/shop/shop_panel.gd", "godot/assets/data/shop/shops.json"], "modules": ["shop"], "ver": 10, "tests": 3}, {"id": "SEA-GOAL", "name": "小目标追踪与引导", "group": "成长", "deps": ["SEA-BUILD", "SEA-SHIP"], "status": "partial", "zh": "部分实现", "dir": "goal", "spec": 3.0, "ledger": 3.6, "owner": "GoalService / HUD 展示", "clauses": 4, "paths": ["godot/src/goals/goal_service.gd", "godot/src/ui/hud.gd"], "modules": ["goals", "ui"], "ver": 2, "tests": 5}, {"id": "SEA-RESIDENCE", "name": "七人住所社区与生活锚点", "group": "世界/生活", "deps": ["SEA-WORLD", "SEA-ASSET", "SEA-INTERACT"], "status": "partial", "zh": "部分实现", "dir": "residence", "spec": 9.8, "ledger": 7.6, "owner": "ResidentHarbor / 静态TSCN / GroundSpace派生空间", "clauses": 7, "paths": ["godot/src/residence/resident_harbor.gd", "godot/scenes/residence", "godot/assets/data/npc/residences.json"], "modules": ["residence"], "ver": 0, "tests": 2}, {"id": "SEA-RESIDENT", "name": "NPC 居民、对话与关系网", "group": "生活", "deps": ["SEA-WORLD", "SEA-BUILD", "SEA-MOVE", "SEA-TIME", "SEA-WEATHER", "SEA-INTERACT", "SEA-INVENTORY", "SEA-AVATAR"], "status": "implemented", "zh": "已实现待完整验收", "dir": "resident", "spec": 47.1, "ledger": 38.5, "owner": "NpcService / NpcWorldPresenter / AvatarVisual", "clauses": 26, "paths": ["godot/src/npc", "godot/assets/data/npc/npcs.json", "godot/assets/data/npc/residences.json", "godot/assets/data/npc/dialogues.json", "godot/assets/data/npc/events.json", "godot/assets/data/npc/requests.json"], "modules": ["npc"], "ver": 18, "tests": 15}, {"id": "SEA-TIME", "name": "世界时间", "group": "生活", "deps": ["SEA-WORLD"], "status": "implemented", "zh": "已实现待完整验收", "dir": "time", "spec": 6.5, "ledger": 7.8, "owner": "WorldClock", "clauses": 12, "paths": ["godot/src/time/world_clock.gd", "godot/assets/data/world_time.json"], "modules": ["time"], "ver": 9, "tests": 2}, {"id": "SEA-SLEEP", "name": "睡觉与次日醒来", "group": "生活", "deps": ["SEA-TIME", "SEA-MOVE", "SEA-INTERACT"], "status": "implemented", "zh": "已实现待完整验收", "dir": "sleep", "spec": 5.2, "ledger": 5.4, "owner": "SleepCycle / RoomBed", "clauses": 6, "paths": ["godot/src/time/sleep_cycle.gd", "godot/src/room/room_bed.gd", "godot/src/room/room_controller.gd", "godot/src/player/states/sleeping.gd", "godot/src/ui/sleep_curtain.gd", "godot/shaders/sleep_iris.gdshader"], "modules": ["player", "room", "time", "ui"], "ver": 4, "tests": 1}, {"id": "SEA-ROOM", "name": "室内房间（卧室与前厅）", "group": "生活", "deps": ["SEA-WORLD", "SEA-SLEEP", "SEA-MOVE", "SEA-SAVE"], "status": "implemented", "zh": "已实现待完整验收", "dir": "room", "spec": 15.7, "ledger": 18.1, "owner": "RoomService", "clauses": 21, "paths": ["godot/src/room/room_service.gd", "godot/src/room/room_scene.gd", "godot/src/room/room_controller.gd", "godot/src/room/room_bed.gd", "godot/src/room/room_door.gd", "godot/src/room/room_exit_point.gd", "godot/src/room/room_cutaway.gd", "godot/src/room/room_cutaway.gd", "godot/scenes/rooms/bedroom.tscn", "godot/scenes/components/room/bed.tscn", "godot/scenes/main.tscn", "godot/scenes/zones/zone1_home_harbor.tscn", "godot/src/ui/hud.gd", "godot/src/ui/sleep_curtain.gd", "godot/src/camera/orbit_camera.gd", "godot/src/save/save_schema.gd", "godot/src/save/save_game.gd", "godot/src/bootstrap/main.gd", "godot/src/core/play_scope.gd", "godot/src/room/room_decoration_controller.gd", "godot/src/room/room_decoration_placement.gd", "godot/src/ui/room_decoration_panel.gd", "godot/tests/test_room_decoration.gd"], "modules": ["bootstrap", "camera", "core", "room", "save", "ui"], "ver": 14, "tests": 56}, {"id": "SEA-ENERGY", "name": "体力与疲劳", "group": "生活", "deps": ["SEA-SLEEP"], "status": "implemented", "zh": "已实现待完整验收", "dir": "energy", "spec": 4.9, "ledger": 3.9, "owner": "EnergyModel", "clauses": 8, "paths": ["godot/src/energy/energy_service.gd", "godot/src/ui/stamina_bar.gd", "godot/src/ui/corner_hud.gd", "godot/src/economy/economy.gd", "godot/src/time/sleep_cycle.gd"], "modules": ["economy", "energy", "time", "ui"], "ver": 4, "tests": 2}, {"id": "SEA-WEATHER", "name": "天气", "group": "生活", "deps": ["SEA-TIME", "SEA-WORLD"], "status": "implemented", "zh": "已实现待完整验收", "dir": "weather", "spec": 5.1, "ledger": 5.8, "owner": "WeatherService / WeatherPresenter", "clauses": 8, "paths": ["godot/src/weather", "godot/assets/data/weather.json"], "modules": ["weather"], "ver": 4, "tests": 3}, {"id": "SEA-AQUA", "name": "浅水养殖", "group": "经营", "deps": ["SEA-WORLD", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "aqua", "spec": 9.0, "ledger": 9.8, "owner": "FisheryModel / FisheryVisual / FisheryHarvest / FisheryMarker；第五区特殊养殖仍规划", "clauses": 12, "paths": ["godot/src/aqua/fishery_service.gd", "godot/src/aqua/fishery_visual.gd", "godot/src/aqua/fishery_harvest.gd", "godot/src/ui/fishery_marker.gd", "godot/src/ui/fishery_panel.gd"], "modules": ["aqua", "ui"], "ver": 6, "tests": 1}, {"id": "SEA-QUEST", "name": "任务成就与区域复兴", "group": "成长", "deps": ["SEA-GOAL", "SEA-WORLD"], "status": "planned", "zh": "规划中", "dir": "quest", "spec": 2.5, "ledger": 2.3, "owner": "规划：QuestService", "clauses": 3, "paths": [], "modules": [], "ver": 0, "tests": 0}, {"id": "SEA-UI", "name": "HUD 与菜单反馈", "group": "表现", "deps": ["SEA-INTERACT", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "ui", "spec": 36.7, "ledger": 41.8, "owner": "HUD / UI presenters", "clauses": 61, "paths": ["godot/src/ui", "godot/src/building/ui"], "modules": ["building", "ui"], "ver": 32, "tests": 13}, {"id": "SEA-OCEAN", "name": "水面与光照渲染", "group": "表现", "deps": ["SEA-WORLD"], "status": "partial", "zh": "部分实现", "dir": "ocean", "spec": 31.9, "ledger": 46.3, "owner": "WaterSurface / ShaderMaterial", "clauses": 53, "paths": ["godot/src/rendering", "godot/shaders", "godot/assets/materials"], "modules": ["rendering"], "ver": 13, "tests": 18}, {"id": "SEA-AMBIENT", "name": "环境植物与生活表现", "group": "表现", "deps": ["SEA-WORLD"], "status": "partial", "zh": "部分实现", "dir": "ambient", "spec": 27.8, "ledger": 37.5, "owner": "PlantField / Birds / VegetationWindController / VegetationPatch / ProtonScatter authoring", "clauses": 36, "paths": ["godot/src/ambient", "godot/scenes/plants", "godot/addons/proton_scatter", "godot/scenes/vegetation_authoring"], "modules": ["ambient"], "ver": 18, "tests": 7}, {"id": "SEA-SAVE", "name": "存档与恢复", "group": "基础", "deps": ["SEA-BOOT", "SEA-INVENTORY"], "status": "partial", "zh": "部分实现", "dir": "save", "spec": 23.1, "ledger": 26.5, "owner": "SaveGame / SnapshotRegistry / 各模块快照", "clauses": 29, "paths": ["godot/src/save"], "modules": ["save"], "ver": 15, "tests": 49}, {"id": "SEA-SFX", "name": "环境与交互音效", "group": "表现", "deps": ["SEA-INTERACT"], "status": "planned", "zh": "规划中", "dir": "sfx", "spec": 2.5, "ledger": 2.2, "owner": "规划：SfxService", "clauses": 3, "paths": [], "modules": [], "ver": 0, "tests": 0}, {"id": "SEA-MUSIC", "name": "场景音乐", "group": "表现", "deps": ["SEA-BOOT", "SEA-WORLD"], "status": "planned", "zh": "规划中", "dir": "music", "spec": 2.4, "ledger": 2.2, "owner": "规划：MusicService", "clauses": 3, "paths": [], "modules": [], "ver": 0, "tests": 0}, {"id": "SEA-ASSET", "name": "美术组件生产与登记", "group": "生产", "deps": [], "status": "partial", "zh": "部分实现", "dir": "asset", "spec": 93.2, "ledger": 159.5, "owner": "制作源负责人 / 各域资产账本", "clauses": 93, "paths": ["art_source", "assets/registry", "tools/blender", "godot/src/building_attachments", "godot/data/building_attachments/catalog_v1.json", "godot/scenes/components/facilities/building_attachments/v002", "godot/tools/build_attachment_library.gd", "godot/tests/test_building_attachments.gd", "godot/tests/test_building_attachments_library.gd", "godot/tests/test_building_attachments_visual.gd", "tools/apply_water_layer.py"], "modules": ["building_attachments"], "ver": 28, "tests": 6}, {"id": "SEA-QUALITY", "name": "验证与性能治理", "group": "工程", "deps": ["SEA-BOOT"], "status": "partial", "zh": "部分实现", "dir": "quality", "spec": 3.6, "ledger": 26.0, "owner": "隔离验证 runner / 静态架构门禁", "clauses": 5, "paths": ["scripts", "godot/tests", "tests"], "modules": [], "ver": 5, "tests": 0}, {"id": "SEA-TOOL", "name": "测试工具（P 面板测试页）", "group": "工程", "deps": ["SEA-INVENTORY", "SEA-TIME", "SEA-WEATHER", "SEA-ENERGY"], "status": "implemented", "zh": "已实现待完整验收", "dir": "tool", "spec": 5.4, "ledger": 3.6, "owner": "ColorGradePanel（入口）/ TestToolsPage（页面）；状态仍归 SEA-INVENTORY、SEA-TIME、SEA-WEATHER、SEA-ENERGY", "clauses": 7, "paths": ["godot/src/debug/test_tools_page.gd", "godot/src/rendering/color_grade_panel.gd", "godot/src/bootstrap/main.gd", "godot/tests/test_test_tools.gd"], "modules": ["bootstrap", "debug", "rendering"], "ver": 1, "tests": 0}, {"id": "SEA-WORKSHOP", "name": "编辑器楼房工坊与独立制作资产（运行版保留）", "group": "工程/内容生产", "deps": ["SEA-ASSET", "SEA-WORLD", "SEA-AMBIENT"], "status": "partial", "zh": "部分实现", "dir": "workshop", "spec": 87.5, "ledger": 124.6, "owner": "WorkshopSession / WorkshopStore；正式资产登记归SEA-ASSET，正式摆位归SEA-WORLD", "clauses": 96, "paths": ["godot/src/workshop/recipe.gd", "godot/src/workshop/catalog.gd", "godot/src/workshop/generator.gd", "godot/src/workshop/mesh_builder.gd", "godot/src/workshop/session.gd", "godot/src/workshop/store.gd", "godot/src/workshop/preview.gd", "godot/src/workshop/panel.gd", "godot/src/workshop/host.gd", "godot/src/bootstrap/main.gd", "godot/src/ui/island_menu.gd", "godot/data/workshop/standards_v1.json", "godot/data/workshop/catalog_v1.json", "godot/data/workshop/palette_cells_v1.json", "godot/scenes/tools/building_workshop.tscn", "godot/addons/building_workshop/plugin.cfg", "godot/addons/building_workshop/plugin.gd", "godot/addons/building_workshop/editor_screen.gd", "godot/addons/building_workshop/editor_preview.gd", "godot/addons/building_workshop/editor_store.gd", "godot/addons/building_workshop/catalog_adapter.gd", "godot/addons/building_workshop/editor_verification.gd", "godot/src/workshop/shell_geometry.gd", "godot/src/workshop/shell_generator.gd", "godot/src/workshop/architecture_config.gd", "godot/src/workshop/shell_window_geometry.gd", "godot/src/workshop/roof_edge_geometry.gd", "godot/src/workshop/shell_union_geometry.gd", "godot/addons/building_workshop/upgrade_verification.gd", "godot/tests/test_workshop_union.gd", "godot/src/workshop/random_recipe.gd", "godot/tests/test_workshop_random.gd", "godot/src/workshop/structural_damage.gd", "godot/tests/test_workshop_damage.gd", "godot/src/workshop/generation_adjustment.gd", "godot/tests/test_workshop_adjustment.gd", "godot/tests/test_workshop_shell.gd", "godot/addons/building_workshop/attachment_editor.gd", "godot/addons/building_workshop/attachment_history.gd", "godot/addons/building_workshop/attachment_preview_input.gd", "godot/addons/building_workshop/attachment_work_data.gd", "godot/addons/building_workshop/attachment_verification.gd", "godot/tests/test_workshop_attachments.gd"], "modules": ["bootstrap", "ui", "workshop"], "ver": 17, "tests": 12}, {"id": "SEA-PLANT-EDITOR", "name": "独立植物工坊、真实树种树干枝叶与附生植物制作", "group": "工程/内容生产", "deps": ["SEA-ASSET", "SEA-AMBIENT"], "status": "implemented", "zh": "已实现待完整验收", "dir": "plant_editor", "spec": 26.3, "ledger": 43.3, "owner": "PlantAuthoringSession拥有树制作配方；EditorPlugin拥有本地预览；运行风/草仍归SEA-AMBIENT，正式资产归SEA-ASSET", "clauses": 30, "paths": ["godot/src/plant_authoring/recipe.gd", "godot/src/plant_authoring/species.gd", "godot/src/plant_authoring/geometry.gd", "godot/src/plant_authoring/generator.gd", "godot/src/plant_authoring/session.gd", "godot/src/plant_authoring/store.gd", "godot/src/plant_authoring/leaf.gdshader", "godot/addons/plant_editor/plugin.gd", "godot/addons/plant_editor/editor_screen.gd", "godot/addons/plant_editor/preview.gd", "godot/addons/plant_editor/editor_verification.gd", "godot/addons/plant_editor/switch_verification.gd", "godot/tests/test_plant_authoring.gd", "godot/src/plant_authoring/trunk_path.gd", "godot/src/plant_authoring/game_wind.gdshaderinc", "godot/src/plant_authoring/wind_runtime.gd", "godot/src/plant_authoring/host_attachment.gd", "godot/src/plant_authoring/host_scene_guard.gd", "godot/tests/test_plant_integration.gd", "godot/tests/test_host_scene_guard.gd", "godot/tests/test_plant_performance.gd", "godot/src/plant_authoring/lightweight_foliage.gd", "godot/src/plant_authoring/foliage_batch.gd", "godot/src/plant_authoring/leaf_card.gdshader", "godot/src/plant_authoring/leaf_volume.gdshader", "godot/tests/test_plant_canopy.gd"], "modules": ["plant_authoring"], "ver": 9, "tests": 7}, {"id": "SEA-QUICKTOOLS", "name": "Alt 快捷工具环", "group": "交互/表现", "deps": ["SEA-UI", "SEA-MOVE", "SEA-BUILDING", "SEA-PICKUP", "SEA-DIVE"], "status": "partial", "zh": "部分实现", "dir": "quick_tools", "spec": 5.9, "ledger": 7.2, "owner": "QuickTools / Main薄适配", "clauses": 10, "paths": ["godot/src/quick_tools/quick_tools.gd", "godot/src/ui/quick_tool_glyph.gd", "godot/src/ui/world_action_bubbles.gd", "godot/src/bootstrap/main.gd"], "modules": ["bootstrap", "quick_tools", "ui"], "ver": 2, "tests": 1}, {"id": "SEA-RELEASE", "name": "导出与发行", "group": "工程", "deps": ["SEA-QUALITY"], "status": "partial", "zh": "部分实现", "dir": "release", "spec": 2.7, "ledger": 3.0, "owner": "导出配置 / 发布工具", "clauses": 3, "paths": ["godot/export_presets.cfg", "godot/tools/make_web_dist.py"], "modules": [], "ver": 1, "tests": 0}];
+const STLABEL = {partial:['部分实现','warn'],implemented:['待验收','info'],planned:['规划中','gray'],verified:['已验收','ok'],blocked:['受阻','bad']};
+const tb = document.querySelector('#ft tbody');
+const cnt = document.getElementById('cnt');
+let filter='all', q='';
+
+function render(){
+  const rows = FEATURES.filter(f=>{
+    const s = f.id+' '+f.name+' '+f.group+' '+f.dir+' '+f.modules.join(' ');
+    const okQ = !q || s.toLowerCase().includes(q.toLowerCase());
+    let okF = true;
+    if(filter==='multi') okF = f.paths.length>=6;
+    else if(filter!=='all') okF = f.status===filter;
+    return okQ && okF;
+  });
+  tb.innerHTML = rows.map(f=>{
+    const st = STLABEL[f.status]||[f.status,'gray'];
+    const multi = f.paths.length>6 ? ' background:#101b24' : '';
+    return `<tr style="${multi}">
+      <td class="mono" style="color:#c9e9e3">${f.id}</td>
+      <td>${f.name}</td>
+      <td style="font-size:12.5px;color:var(--tx3)">${f.group}</td>
+      <td><span class="b ${st[1]}">${f.zh}</span></td>
+      <td class="n">${f.clauses||'—'}</td>
+      <td class="n">${f.spec}</td>
+      <td class="n">${f.paths.length}</td>
+      <td class="mono" style="font-size:11.5px;color:var(--tx3)">${f.modules.join(' · ')||'—'}</td>
+      <td class="n">${f.tests||'<span style="color:#f2685f">0</span>'}</td>
+      <td class="n">${f.ver||'<span style="color:#f2685f">0</span>'}</td>
+    </tr>`;
+  }).join('');
+  cnt.textContent = rows.length + ' / 47 项';
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); filter=b.dataset.f; render();
+}));
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render();});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "key": "kitchen",
+  "name": "厨房橱柜与餐桌",
+  "asset_id": "SEA-SCENE-TFL1-KITCHEN",
+  "family": "living",
+  "role": "object",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 18000,
+  "collection": "母版 | kitchen | 厨房橱柜与餐桌",
+  "bounds_m": [
+    3.3399999141693115,
+    2.384999990463257,
+    2.7180001735687256
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.16750001907348633,
+    0.0
+  ],
+  "instances": 2,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/kitchen/kitchen.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/kitchen/asset_manifest.json",
+  "source_sha256": "207d2e911edfe8ebcde78f45beb7fa68db5790bd208e2f0e817faeb0c192d007",
+  "source_faces": 266,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 39,
+  "triangles": 7332,
+  "glb_sha256": "c110ae82e09d2c4b06e9b7494bb87bf1ba1d607496efafb0a0c6d422558c9d12",
+  "glb_filename": "kitchen.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-KITCHEN"
+}

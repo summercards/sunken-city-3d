@@ -13,6 +13,8 @@ var owned_modal_query: Callable
 var owned_modal_close: Callable
 var owned_modal_input: Callable
 var owned_modal_camera_query: Callable
+var keepsake_options: Callable
+var keepsake_command: Callable
 var corner: Control
 var notebook: Control
 const EconomyDependency = preload("res://src/economy/economy.gd")
@@ -60,8 +62,10 @@ var _build_rows := {}
 var _plant_rows := {}
 var command_buttons := {}
 var _diving := false
-## SEA-ROOM：进屋后右下角多一枚「出门」圆钮，同时收起室外的工具栏与视角锁定钮。
+## SEA-ROOM: room actions share the HUD's regular modal visibility rules.
 var _room_exit: Button
+var _room_decorate: Button
+var _room_decoration_view: Control
 var _room_mode := false
 var _dive_zone := ""
 var _depth := -1.0
@@ -191,12 +195,23 @@ func _ready() -> void:
 		if menu: menu.back()
 		else: back())
 	command_buttons.close = close;_hints.add_child(close);_hints.hide()
+	_room_decorate = _command_button("装饰", "room_decorate", true)
+	_room_decorate.name = "RoomDecorate"
+	_room_decorate.tooltip_text = "装饰卧室 · I"
+	_room_decorate.custom_minimum_size = Vector2(118, 52)
+	_room_decorate.add_theme_font_override("font", Cozy.ui_font())
+	_room_decorate.add_theme_font_size_override("font_size", 26)
+	_room_decorate.add_theme_stylebox_override("normal", Cozy.surface(Cozy.MINT, 21))
+	_root.add_child(_room_decorate)
+	_room_decorate.hide()
 	_room_exit = preload("res://src/ui/launcher_icon.gd").new()
+	_room_exit.name = "RoomExit"
 	_room_exit.kind = "exit"
 	_room_exit.tooltip_text = "离开房间 · X"
 	_root.add_child(_room_exit)
 	_room_exit.hide()
 	_room_exit.pressed.connect(func(): command_requested.emit("room_exit"))
+	command_buttons.room_exit = _room_exit
 	_toast_box = PanelContainer.new();_toast_box.add_theme_stylebox_override("panel",_pill(true));_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_toast_box);_toast_box.hide();_toast = _label("",22,Cozy.CREAM);_toast_box.add_child(_toast)
 	_toast.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_toast.custom_minimum_size.x=440
@@ -270,10 +285,13 @@ func _layout() -> void:
 	_hints.position=Vector2(_root.size.x-CloseButton.DIAMETER-34,_root.size.y-CloseButton.DIAMETER-30)
 	_panel_feedback.size.x=minf(800,_root.size.x-240)
 	_panel_feedback.position=Vector2(32,_root.size.y-90)
-	# 房间里的「出门」钮：和右下角圆钮同一行，贴在它左边 12px。
+	# Retain the established exit anchor; put the labelled room tool beside it.
 	if _room_exit != null:
 		_room_exit.scale = corner.actions.scale
 		_room_exit.position = corner.actions.position - Vector2(72.0 * corner.actions.scale.x + 12.0, 0.0)
+		var button_scale := maxf(0.76, corner.actions.scale.x)
+		_room_decorate.scale = Vector2.ONE * button_scale
+		_room_decorate.position = _room_exit.position + Vector2(-118.0 * button_scale - 12.0, 36.0 * corner.actions.scale.y - 26.0 * button_scale)
 	# 潜水状态在潜水按钮排（y=88，高 52）下面一行。
 	var dive_h: float = _dive_status.get_theme_font_size("font_size")*1.35
 	_dive_status.position=Vector2(34,140+maxf(12,dive_h*0.2))
@@ -294,22 +312,29 @@ func _attach_presenters() -> void:
 func bind_presenters(views: Dictionary) -> void:
 	menu.bind(self,views)
 
-## 进屋/出门的界面切换（SEA-ROOM）。
-##
-## 屋里只留「出门」这一枚按钮：室外的建造、航海图、视角锁定在房间里没有意义，
-## 而且它们都按世界坐标（海面甲板）工作，不该在 120 米高的小房间里被点到。
-## Esc 的暂停菜单与存档不受影响。
+## Indoor actions replace outdoor launchers. Pausing or opening another card must not leak either set.
 func set_room_mode(on: bool) -> void:
 	if _room_mode == on: return
 	_room_mode = on
-	if _room_exit != null:
-		_room_exit.visible = on
-	corner.toolbar.visible = not on
-	corner.actions.visible = not on
 	corner.stamina.visible = true
 	if on:
 		corner.set_expanded(false)
 		close_card()
+	refresh_corner_visibility()
+
+func refresh_corner_visibility() -> void:
+	var unobscured: bool = not _panel_open and not _external_modal and (menu == null or not menu.active)
+	_launch.visible = unobscured and not _room_mode
+	_world_actions.visible = _launch.visible
+	if _room_exit != null: _room_exit.visible = unobscured and _room_mode
+	if _room_decorate != null: _room_decorate.visible = unobscured and _room_mode
+	var editor_has_close := is_instance_valid(_room_decoration_view) and _room_decoration_view.visible
+	_hints.visible = (_panel_open or _external_modal) and not editor_has_close and (menu == null or not menu.active)
+
+func mount_room_decoration_panel(view: Control) -> void:
+	_root.add_child(view)
+	_room_decoration_view = view
+	view.visibility_changed.connect(refresh_corner_visibility)
 
 func is_room_mode() -> bool:
 	return _room_mode
@@ -326,9 +351,7 @@ func set_external_modal(on: bool, dim := true) -> void:
 	if on: corner.set_expanded(false)
 	_external_dim=dim
 	_sync_backdrop()
-	_hints.visible=on or _panel_open
-	_launch.visible=not on and not _panel_open
-	_world_actions.visible=not on and not _panel_open
+	refresh_corner_visibility()
 
 
 ## 遮罩的唯一开关点。`_toggle_panel` 也要走这里，否则两条路径各自改一次
@@ -388,9 +411,7 @@ func _toggle_panel() -> void:
 	services.hide()
 	notebook.hide()
 	_sync_backdrop()
-	_hints.visible = _panel_open or _external_modal
-	_launch.visible=not _panel_open and not _external_modal
-	_world_actions.visible=_launch.visible
+	refresh_corner_visibility()
 	if not _panel_open:
 		_history.clear()
 		return
@@ -467,7 +488,9 @@ func _refresh_panel() -> void:
 			var art := _item_tile(_tab,economy.count(_tab));art.mouse_filter=Control.MOUSE_FILTER_IGNORE;art.size_flags_horizontal=Control.SIZE_SHRINK_CENTER;_tab_body.add_child(art)
 			var info := _label(str(ItemDBLib.get_item(_tab).get("desc","")),16)
 			info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART;info.custom_minimum_size.x = 560;_tab_body.add_child(info)
-			_tab_body.add_child(_label("持有 ×%d · 单价 %d 瓶盖" % [economy.count(_tab),ItemDBLib.sell_price(_tab)],15))
+			var owned_text := "持有 ×%d" % economy.count(_tab)
+			if not ItemDBLib.is_keepsake(_tab): owned_text += " · 单价 %d 瓶盖" % ItemDBLib.sell_price(_tab)
+			_tab_body.add_child(_label(owned_text,15))
 			if Scope.minimal():
 				var store := _plain_button("存入保管仓库")
 				store.disabled = economy.count(_tab) == 0 or ItemDBLib.is_currency(_tab)
@@ -1032,13 +1055,20 @@ func open_aqua_upgrade(command: Callable) -> void:
 	open_tab("fishery_options")
 
 func _pocket_options(id: String) -> Array:
-	var options: Array=[]
+	var options: Array = keepsake_options.call(id) if keepsake_options.is_valid() else []
 	if str(ItemDBLib.get_item(id).get("category",""))=="seed": options.append({"id":"plant","label":"去种植"})
 	if economy.daily.accepts(id): options.append({"id":"ship","label":"放入出货箱"})
 	options.append({"id":"store","label":"存入保管仓库"})
 	return options
 
 func _pocket_command(id: String, action: String) -> void:
+	if action.begins_with("keepsake_") and keepsake_command.is_valid():
+		var result: Dictionary = keepsake_command.call(id, action)
+		if result.get("ok", false):
+			close_card()
+			toast(str(result.get("message", "")))
+		else: toast(str(result.get("reason", "暂时无法操作")))
+		return
 	match action:
 		"plant": command_requested.emit("plant")
 		"ship": _farm_action(func() -> Dictionary: return economy.daily.deposit(id,1))

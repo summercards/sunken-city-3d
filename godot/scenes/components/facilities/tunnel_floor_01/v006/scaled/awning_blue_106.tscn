@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_01/v006/awning_blue.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="PostShape"]
+size = Vector3(0.207, 2.377, 0.22)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL1-AWNING-BLUE"
+metadata/building_class = "above_water"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+scale = Vector3(0.94, 1, 1)
+
+[node name="PostCollision" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="LeftPost" type="CollisionShape3D" parent="PostCollision"]
+position = Vector3(-2.463, 1.1885, 1.231)
+shape = SubResource("PostShape")
+
+[node name="RightPost" type="CollisionShape3D" parent="PostCollision"]
+position = Vector3(2.463, 1.1885, 1.231)
+shape = SubResource("PostShape")

@@ -1,0 +1,37 @@
+{
+  "key": "sign_blade",
+  "name": "狭长陶色街牌",
+  "asset_id": "SEA-SCENE-TFL1-SIGN-BLADE",
+  "family": "sign",
+  "role": "visual",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 6000,
+  "collection": "母版 | sign_blade | 狭长陶色街牌",
+  "bounds_m": [
+    0.8584415912628174,
+    0.21400000154972076,
+    2.1094472408294678
+  ],
+  "datum_to_pivot": [
+    -0.019770607352256775,
+    -0.01900000125169754,
+    0.1584445685148239
+  ],
+  "instances": 5,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/sign_blade/sign_blade.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/sign_blade/asset_manifest.json",
+  "source_sha256": "7090da0579e61e8ca6f8484a755c97f35fd5a9660d1e81bbc2a9c42dfd7444d9",
+  "source_faces": 48,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 8,
+  "triangles": 1504,
+  "glb_sha256": "3844b832bb449093c59ed99cab0169d1d502b6c9fcb14a71acc5c3da6dd028d6",
+  "glb_filename": "sign_blade.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-SIGN-BLADE"
+}

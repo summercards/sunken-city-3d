@@ -64,6 +64,18 @@ static func run(host: Node, check: Callable) -> void:
 			farm.erase("grow_day")
 			var migrated := Save.decode(JSON.stringify(old))
 			check.call(migrated.ok and migrated.snapshot.time.day == 7, "旧农田历史日次保留 v%d" % version)
+	# v4 之前没有建造模块：动态种植格随空建造快照一起迁移掉，静态格必须保留。
+	# 否则 schema 会按「孤儿作物」拒绝整份旧档（2026-12-04 修复）。
+	var v3_dynamic := good.duplicate(true)
+	v3_dynamic.version = 3
+	var probe_plot := {"crop":"lettuce","remaining":10.0,"total":20.0,"water":0.0,"harvests":0}
+	v3_dynamic.economy.farm.plots["dynamic/999"] = probe_plot
+	v3_dynamic.economy.farm.plots["probe_static"] = probe_plot.duplicate(true)
+	var migrated_v3 := Save.decode(JSON.stringify(v3_dynamic))
+	check.call(migrated_v3.ok, "v3 含动态种植格可迁移")
+	if migrated_v3.ok:
+		check.call(not migrated_v3.snapshot.economy.farm.plots.has("dynamic/999"), "v3 丢弃失去宿主的动态种植格")
+		check.call(migrated_v3.snapshot.economy.farm.plots.has("probe_static"), "v3 保留普通种植格")
 	for version in [1, 2]:
 		var weather := good.duplicate(true)
 		weather.weather.version = version
@@ -115,6 +127,30 @@ static func run(host: Node, check: Callable) -> void:
 	put(semantic_path,JSON.stringify(bad))
 	put(semantic_path+".bak",JSON.stringify(bad))
 	check.call(not Save.read_recoverable(semantic_path,host.save_registry).ok and not Save.write(semantic_path,host).ok, "主备均语义坏时安全拒绝")
+	# 设施被手工搬走：站位落到已经不存在的地面上，属于可迁移的姿态失效。
+	# 修复只允许同区现存泊位；其他语义错误不得借修复放行。
+	check.call(not Save.read(semantic_path,host.save_registry,Callable(host,"_repair_world_pose")).ok, "非姿态语义坏档不借修复放行")
+	var pose_path := "user://b1-pose-repair.json"
+	var pose_bad := good.duplicate(true)
+	pose_bad.game.mode = 0
+	pose_bad.game.landing = "main"
+	pose_bad.game.player = [0.0, 400.0, 0.0]
+	put(pose_path,JSON.stringify(pose_bad))
+	check.call(not Save.read(pose_path,host.save_registry).ok, "越界站位无修复时拒绝")
+	var pose_fixed := Save.read(pose_path,host.save_registry,Callable(host,"_repair_world_pose"))
+	check.call(pose_fixed.ok and pose_fixed.get("repaired",false) and pose_fixed.get("repair_note","") != "", "越界站位按同区泊位修复并报告")
+	if pose_fixed.ok:
+		var stand: Array = pose_fixed.snapshot.game.player
+		check.call(host._berth_transfer.safe_feet(host.player,Vector3(stand[0],stand[1],stand[2]),0.45,0.45).is_finite(), "修复后的站位有实体支撑")
+		var dock = host._zone_nodes[str(pose_fixed.snapshot.game.zone)].landing_point(str(pose_fixed.snapshot.game.landing))
+		check.call(dock != null, "修复后落在同区现存泊位")
+		if dock != null:
+			var park: Array = dock.data().boatPark
+			var boat: Array = pose_fixed.snapshot.game.boat
+			check.call(boat.size() == 4 and Vector2(float(boat[0])-float(park[0]),float(boat[2])-float(park[2])).length() < 0.01, "修复后船停在同一泊位")
+	check.call(not Save.write(pose_path,host).ok, "未修复口径不能覆盖姿态坏档")
+	check.call(Save.write(pose_path,host,Callable(host,"_repair_world_pose")).ok, "修复口径允许覆盖姿态坏档")
+	check.call(Save.read(pose_path,host.save_registry).ok, "修复写回后主档恢复可读")
 	var archive_path := "user://b1-archive.json"
 	put(archive_path,JSON.stringify(good))
 	put(archive_path+".bak",JSON.stringify(good))

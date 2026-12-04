@@ -8,6 +8,7 @@ extends "res://src/world/zone_scene.gd"
 ##
 ## 这里只管房间自己的几何关系：地板高度、入口/醒来站位、剖切、床铺布局落地。
 ## 过场与显隐归 `room_controller`；床的摆放真值归 `room_service`。
+## 装饰只公布正式地板与指定柜面的形状/范围，不保存或者生成库存物件。
 
 const CUTAWAY = preload("res://src/room/room_cutaway.gd")
 
@@ -162,6 +163,34 @@ func set_actor_query(query: Callable) -> void:
 	if _cutaway != null:
 		_cutaway.actor_query = query
 		_cutaway.refresh()
+
+
+func set_decoration_view(on: bool) -> void:
+	if is_instance_valid(_cutaway):
+		_cutaway.decoration_view = on
+		_cutaway.refresh()
+
+
+func decoration_surfaces() -> Dictionary:
+	var walk := get_node("WalkAreas/Walk_room_floor")
+	var floor_rect: Rect2 = walk.rects.front()
+	var shelf := get_node("Furnishings/Shelf/DecorationSurface") as Marker3D
+	var center := to_local(shelf.global_position)
+	var half: Vector2 = shelf.get_meta("half_extents")
+	return {"floor": {"body": get_node("Shell/Floor/RoomFloorCollision"), "area": floor_rect, "y": 0.0,
+		"label": "卧室地面", "coverings": _rug_coverings()},
+		"shelf": {"body": get_node("Furnishings/ShelfBlock"), "area": Rect2(Vector2(center.x, center.z) - half, half * 2.0),
+			"y": center.y, "label": "矮柜台面"}, "walls": get_node("Shell/WallCollision")}
+
+
+## Rug layers are presentation over the same physical floor. Read their actual tops so small items
+## sit on the textile instead of partly disappearing into it, without adding a step to walk across.
+func _rug_coverings() -> Array[AABB]:
+	var result: Array[AABB] = []
+	var inverse := global_transform.affine_inverse()
+	for mesh: MeshInstance3D in get_node("Furnishings/Rug").find_children("*", "MeshInstance3D", true, false):
+		if mesh.mesh != null: result.append((inverse * mesh.global_transform) * mesh.get_aabb())
+	return result
 
 
 func is_active() -> bool:

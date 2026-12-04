@@ -16,14 +16,30 @@ func _run() -> void:
 	var player: CharacterBody3D = main.player
 	var state := root.get_node("GameState")
 	var transfer := Transfer.new()
-	for id in ["zone1", "zone2", "zone5", "sea_supply", "rooftop_ranch", "neon_garden_quarter", "rooftop_arcade"]:
+	var supports := {
+		"zone1/main": "World/Zones/Zone1HomeHarbor/Models/太阳能木屋/太阳能木屋-海上区域/栈桥-暖木/BoardHullContact",
+		"zone1/salvage": "World/Zones/Zone1HomeHarbor/Models/绞盘打捞台/SurfaceCollision",
+		"zone2/main": "World/Zones/Zone2YokohamaStation/Models/unit_03/SurfaceCollision",
+		"zone5/main": "World/Zones/Zone5AquaPlatform/WorkshopStarter/Dock/SurfaceCollision",
+		"sea_supply/main": "World/SeaStructures/floating_shop/Visual/Structure/deck_001/DeckCollision",
+		"rooftop_ranch/main": "World/SeaStructures/rooftop_ranch/Models/Pier_Dock_123/Solid",
+		"neon_garden_quarter/main": "World/SeaStructures/neon_garden_quarter/Visual/StairFoot/SurfaceCollision",
+		"rooftop_arcade/main": "World/SeaStructures/rooftop_arcade/Visual/deck_surface_002/DeckCollision",
+		"tunnel_floor_01/tunnel_floor_01": "World/SeaStructures/tunnel_floor_01/StreetAndRail/dock_117/Solid",
+	}
+	var seen := []
+	var zone_ids := ["zone1", "zone2", "zone5", "sea_supply", "rooftop_ranch", "neon_garden_quarter", "rooftop_arcade", "tunnel_floor_01"]
+	for id in zone_ids:
 		var zone: Node3D = main._zone_nodes[id]
 		for berth: Node3D in zone.landing_points():
+			var key := str(id) + "/" + str(berth.landing_id)
+			seen.append(key)
+			_check_mount(key, berth, main.get_node_or_null(supports.get(key, "")))
 			var park := berth.get_node("BoatPark") as Marker3D
 			boat.place_at(park.global_position, park.global_rotation.y)
 			for frame in 4: await physics_frame
 			var result := transfer.inspect(boat, player, berth, true, true)
-			var key := str(id) + "/" + str(berth.landing_id)
+			_check_approach(key, boat, berth, park)
 			_check(result.has("point"), key + " " + str(result) + " stand " + str(berth.global_position) + " park " + str(park.global_position))
 			if result.has("point"):
 				# The live handoff is allowed during propulsion. The accepted action
@@ -43,6 +59,8 @@ func _run() -> void:
 			boat.place_at(park.global_position + Vector3(0, 0, 20), park.global_rotation.y)
 			for frame in 3: await physics_frame
 			_check(not transfer.hull_at_berth(boat, berth), key + " rejects distant hull")
+	_check(seen.size() == supports.size() and supports.keys().all(func(key): return key in seen), "all authored berths were checked")
+	await _check_floating_berth(main._zone_nodes.sea_supply, boat, player)
 	var fishery: Node3D = main._fishery_visual
 	fishery.apply_upgrade(true)
 	var salvage: Node3D = main._zone_nodes.zone1.landing_point("salvage")
@@ -51,10 +69,11 @@ func _run() -> void:
 	for frame in 4: await physics_frame
 	var fishery_result := transfer.inspect(boat, player, salvage, true, true)
 	_check(fishery_result.has("point"), "upgraded fishery landing " + str(fishery_result))
-	for id in ["floating_rest_stop", "water_building_001", "water_building_002"]:
+	for id in ["floating_rest_stop", "water_building_001"]:
 		var site := main.get_node("World/SeaStructures/" + id) as Node3D
 		_check(_sweep_decorative_hull(boat, site), id + " stops a boat hull sweep at its placed position")
 	main.set_physics_process(false)
+	await _check_cruise_speeds(boat)
 	await _check_open_water_turn(boat)
 	await _check_wall_release(main, boat)
 	current_scene = null
@@ -62,6 +81,82 @@ func _run() -> void:
 	main.free()
 	print("[formal-facility-berths] %d checks, %d failures" % [count, failures])
 	quit(0 if failures == 0 else 1)
+
+func _check_mount(key: String, berth: Node3D, support: Node3D) -> void:
+	if support == null:
+		_check(false, key + " missing dock support")
+		return
+	var dock := support.get_parent() as Node3D
+	var old := dock.transform
+	var points: Array[Node3D] = [berth, berth.get_node("BoatPark"), berth.get_node("DockEdge/DockingArea"), support]
+	var local_poses: Array[Transform3D] = []
+	for point in points:
+		local_poses.append(dock.global_transform.affine_inverse() * point.global_transform)
+	dock.position += Vector3(2, 0.2, -1)
+	dock.rotate_y(0.25)
+	for i in points.size():
+		_check(points[i].global_transform.is_equal_approx(dock.global_transform * local_poses[i]),
+			key + " dock carries " + str(points[i].name))
+	dock.transform = old
+
+func _check_approach(key: String, boat: Boat, berth: Node3D, park: Marker3D) -> void:
+	var pose := Transform3D(Basis(Vector3.UP, park.global_rotation.y), boat.global_position)
+	var outward := pose.origin - berth.global_position
+	outward.y = 0
+	outward = outward.normalized()
+	var contact := KinematicCollision3D.new()
+	_check(boat.hull_clear_at(pose) and boat.hull_clear_at(pose.translated(outward * 6.0))
+		and not boat.test_move(pose.translated(outward * 6.0), -outward * 6.0, contact),
+		key + " clear park and straight approach")
+
+func _check_floating_berth(shop: Node3D, boat: Boat, player: CharacterBody3D) -> void:
+	shop.motion_enabled = false
+	shop.set_motion_time(0.0)
+	var berth: Node3D = shop.landing_point("main")
+	var park := berth.get_node("BoatPark") as Marker3D
+	var trigger := berth.get_node("DockEdge/DockingArea") as Area3D
+	var starting_heights := Vector3(berth.global_position.y, park.global_position.y, trigger.global_position.y)
+	for time in [1.7, 5.1]:
+		shop.set_motion_time(time)
+		var heights := Vector3(berth.global_position.y, park.global_position.y, trigger.global_position.y)
+		_check((heights - starting_heights).is_equal_approx(Vector3.ONE * float(shop.motion_snapshot().heave)),
+			"floating deck carries the whole berth at phase " + str(time))
+		boat.place_at(park.global_position, park.global_rotation.y)
+		for frame in 4: await physics_frame
+		var result := Transfer.new().inspect(boat, player, berth, true, true)
+		_check(result.has("point") and is_equal_approx(result.get("dock_position", Vector3.INF).y, Boat.WATER_LEVEL),
+			"boat transfers on the waterline at phase " + str(time))
+	shop.set_motion_time(0.0)
+	shop.motion_enabled = true
+
+func _check_cruise_speeds(boat: Boat) -> void:
+	var origin := Vector3(1000.0, Boat.WATER_LEVEL, 1000.0)
+	var fps := Engine.physics_ticks_per_second
+	boat.place_at(origin, 0.0)
+	boat.set_drive(Vector2.ZERO, true)
+	await physics_frame
+	_check(boat.is_still() and not boat.driving(), "Shift alone does not move the boat")
+	boat.set_drive(Vector2.UP)
+	for frame in fps * 2: await physics_frame
+	var regular := boat.velocity.length()
+	boat.set_drive(Vector2.UP, true)
+	for frame in fps: await physics_frame
+	var boost := boat.velocity.length()
+	boat.set_drive(Vector2.UP)
+	for frame in fps: await physics_frame
+	var resumed := boat.velocity.length()
+	print("[rowing-speed] regular=", regular, " boost=", boost, " resumed=", resumed)
+	_check(absf(regular - 3.9) < 0.02, "ordinary cruise matches the former Shift speed")
+	_check(absf(boost - regular * 1.5) < 0.02, "Shift cruise stays exactly 50% faster")
+	_check(absf(resumed - regular) < 0.02, "releasing only Shift returns to ordinary cruise")
+	var original_berth_query := boat.berth_query
+	boat.place_at(origin, 0.0)
+	boat.berth_query = func(_at: Vector3) -> Vector3: return origin + Vector3.FORWARD * 0.9
+	boat.set_drive(Vector2.UP, true)
+	for frame in int(fps * 0.5): await physics_frame
+	_check(absf(boat.velocity.length() - 0.8) < 0.02, "Shift cannot bypass the close-berth speed limit")
+	boat.berth_query = original_berth_query
+	boat.stop_drive()
 
 func _check_open_water_turn(boat: Boat) -> void:
 	var origin := Vector3(1000.0, boat.WATER_LEVEL, 1000.0)

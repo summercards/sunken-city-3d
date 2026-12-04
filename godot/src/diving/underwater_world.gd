@@ -106,6 +106,9 @@ func underwater_surface_debug_materials() -> Array:
 		out.append_array(deco.underwater_surface_debug_materials())
 	return out
 
+func underwater_far_fog_materials() -> Array[ShaderMaterial]:
+	return [_fog_material, _sky_material]
+
 func underwater_surface_debug_runtime() -> Dictionary:
 	return {"map": map_label if not map_label.is_empty() else map_id,
 		"water_level": WATER_LEVEL, "view_depth": maxf(0.0, WATER_LEVEL - diver_pos.y),
@@ -195,6 +198,36 @@ func dive(_boat_pos: Vector3, zone_label := "") -> void:
 		return
 	dive_controller.begin({"zone": zone_label})
 
+
+## Production entry keeps both the requested point and any safety adjustment in this chart cell.
+func begin_mapped_dive(point: Vector2, bounds: Rect2, zone_label: String) -> bool:
+	if active or dive_controller == null or not bounds.has_point(point): return false
+	var best := Vector2.INF
+	var distance := INF
+	if _mapped_column_clear(point):
+		best = point
+	else:
+		# Sample the interior at bounded intervals; leave the cell instead of
+		# spawning in a different one only by returning to the surface.
+		var columns := maxi(1, ceili(bounds.size.x / 1.5))
+		var rows := maxi(1, ceili(bounds.size.y / 1.5))
+		for row in rows:
+			for column in columns:
+				var candidate := bounds.position + Vector2((column + 0.5) / columns, (row + 0.5) / rows) * bounds.size
+				var d := point.distance_squared_to(candidate)
+				if d < distance and _mapped_column_clear(candidate):
+					distance = d
+					best = candidate
+	if not best.is_finite(): return false
+	return dive_controller.begin({"zone": zone_label, "entry_xz": best})
+
+func _mapped_column_clear(point: Vector2) -> bool:
+	if absf(point.x) > 50.0 or point.y < -170.5 or point.y > 48.0: return false
+	var steps := ceili((WATER_LEVEL - ENTER_DEPTH) / 0.12)
+	for i in range(steps + 1):
+		var y := lerpf(WATER_LEVEL, ENTER_DEPTH, float(i) / steps)
+		if blocked(Vector3(point.x, y, point.y)): return false
+	return true
 
 func surface() -> void:
 	if active and dive_controller != null:
@@ -523,7 +556,8 @@ func dive_begin(payload: Dictionary) -> void:
 	chests_root.visible = true
 	if _marker_layer != null:
 		_marker_layer.visible = true
-	diver_pos = spawn_point
+	var entry_xz: Vector2 = payload.get("entry_xz", Vector2(spawn_point.x, spawn_point.z))
+	diver_pos = Vector3(entry_xz.x, spawn_point.y, entry_xz.y)
 	_route.clear()
 	_route_target_chest = {}
 	_search = {}

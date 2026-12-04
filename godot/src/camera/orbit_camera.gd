@@ -7,6 +7,8 @@ const BodyScale = preload("res://src/avatar/avatar_dimensions.gd")
 const SurfaceProfile = preload("res://src/camera/surface_camera_profile.gd")
 
 @export var surface_profile: SurfaceProfile
+## Start at the existing outdoor zoom limit; does not change either limit.
+@export var start_at_farthest := false
 var _authored_zoom_max: float
 
 @export var target := Vector3(0.45, 1.75, -0.65)
@@ -166,6 +168,8 @@ func _ready() -> void:
 	if surface_profile != null:
 		distance = surface_profile.start_distance
 		zoom_max = surface_profile.far_zoom
+	if start_at_farthest:
+		distance = zoom_max
 	_cur_target = target
 	refresh()
 

@@ -1,0 +1,6900 @@
+{
+	"actual_total_variant_count": 98,
+	"actual_type_count": 32,
+	"actual_variant_count": 96,
+	"checks": 11122,
+	"custom_variants": [
+		{
+			"sha256": "bf58ad7dab8cf957191f1eb1cfdbaa2078012df9db0aae0bac5e08dd3294c27b",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6959998607635498,
+						0.0,
+						-0.1267000436782837
+					],
+					"size": [
+						3.3919997215270996,
+						0.9099999666213989,
+						0.2534000873565674
+					]
+				},
+				"budget": 3500,
+				"collision_proxy_count": 12,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "bf58ad7dab8cf957191f1eb1cfdbaa2078012df9db0aae0bac5e08dd3294c27b",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "de5e1840853a5d63be4ca32d41b59e638de9a9ee526c4f39ecbf309e1ffdf239",
+					"occupancy_16_sha256": "a271bfd6dbe32c9fc6cd5a84e7151f024a3f85e5b9b9468f0496d7ef14458d86",
+					"occupied_cells": 236,
+					"triangle_count": 756
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 47,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							},
+							{
+								"character": " ",
+								"input_index": 3,
+								"triangles": 0
+							},
+							{
+								"character": "M",
+								"input_index": 4,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 5,
+								"triangles": 48
+							},
+							{
+								"character": "R",
+								"input_index": 6,
+								"triangles": 60
+							},
+							{
+								"character": "K",
+								"input_index": 7,
+								"triangles": 36
+							},
+							{
+								"character": "E",
+								"input_index": 8,
+								"triangles": 48
+							},
+							{
+								"character": "T",
+								"input_index": 9,
+								"triangles": 24
+							}
+						],
+						"input": "SEA MARKET",
+						"preserved": true,
+						"uniform_scale": 0.32842104393139226
+					}
+				],
+				"triangles": 756,
+				"vertices": 2268
+			},
+			"text": "SEA MARKET",
+			"type_id": "sign_fascia"
+		},
+		{
+			"sha256": "3786fce18b8535b17db810d850e71793a71b17642834065af80e339fdffb3e46",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6959998607635498,
+						0.0,
+						-0.1267000436782837
+					],
+					"size": [
+						3.3919997215270996,
+						0.9099999666213989,
+						0.2534000873565674
+					]
+				},
+				"budget": 3500,
+				"collision_proxy_count": 12,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "3786fce18b8535b17db810d850e71793a71b17642834065af80e339fdffb3e46",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "32e2f9c8e66bfdfcdac704525ea964eac47b081aa03237a09737c53e6444caec",
+					"occupancy_16_sha256": "543649e70e1a95e1267c672908c279475f9afe9d801cf723656247971c055587",
+					"occupied_cells": 222,
+					"triangle_count": 768
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 48,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "O",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "L",
+								"input_index": 1,
+								"triangles": 24
+							},
+							{
+								"character": "D",
+								"input_index": 2,
+								"triangles": 48
+							},
+							{
+								"character": " ",
+								"input_index": 3,
+								"triangles": 0
+							},
+							{
+								"character": "H",
+								"input_index": 4,
+								"triangles": 36
+							},
+							{
+								"character": "A",
+								"input_index": 5,
+								"triangles": 48
+							},
+							{
+								"character": "R",
+								"input_index": 6,
+								"triangles": 60
+							},
+							{
+								"character": "B",
+								"input_index": 7,
+								"triangles": 60
+							},
+							{
+								"character": "O",
+								"input_index": 8,
+								"triangles": 48
+							},
+							{
+								"character": "R",
+								"input_index": 9,
+								"triangles": 60
+							}
+						],
+						"input": "OLD HARBOR",
+						"preserved": true,
+						"uniform_scale": 0.32842104393139226
+					}
+				],
+				"triangles": 768,
+				"vertices": 2304
+			},
+			"text": "OLD HARBOR",
+			"type_id": "sign_fascia"
+		}
+	],
+	"exit_code": 0,
+	"expected_failures": [],
+	"failures": [],
+	"passed": true,
+	"physics": [
+		{
+			"character_capsule": {
+				"actual": "(0.0, 1.14, -1.0505)",
+				"from": "(0.0, 1.14, -9.33175)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(0.0, 1.14, 10.66825)"
+			},
+			"condition": "fresh",
+			"gap_capsule": {},
+			"ray_hits": 22,
+			"shell_capsule": {
+				"actual": "(0.0, 1.14, -0.816125)",
+				"from": "(0.0, 1.14, -9.33175)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(0.0, 1.14, 10.66825)"
+			},
+			"surviving_parts": 22,
+			"type_id": "tank_rect"
+		},
+		{
+			"character_capsule": {
+				"actual": "(0.02, 1.14, -1.0505)",
+				"from": "(0.02, 1.14, -9.33175)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(0.02, 1.14, 10.66825)"
+			},
+			"condition": "damaged",
+			"gap_capsule": {},
+			"ray_hits": 20,
+			"shell_capsule": {
+				"actual": "(0.02, 1.14, -0.816125)",
+				"from": "(0.02, 1.14, -9.33175)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(0.02, 1.14, 10.66825)"
+			},
+			"surviving_parts": 20,
+			"type_id": "tank_rect"
+		},
+		{
+			"character_capsule": {
+				"actual": "(0.06, 1.14, -1.0505)",
+				"from": "(0.06, 1.14, -9.33175)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(0.06, 1.14, 10.66825)"
+			},
+			"condition": "ruined",
+			"gap_capsule": {},
+			"ray_hits": 15,
+			"shell_capsule": {
+				"actual": "(0.06, 1.14, -0.738)",
+				"from": "(0.06, 1.14, -9.33175)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(0.06, 1.14, 10.66825)"
+			},
+			"surviving_parts": 15,
+			"type_id": "tank_rect"
+		},
+		{
+			"character_capsule": {
+				"actual": "(0.0, 1.976, -1.09375)",
+				"from": "(0.0, 1.976, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(0.0, 1.976, 10.0)"
+			},
+			"condition": "fresh",
+			"gap_capsule": {
+				"actual": "(0.0, 0.7524, 1.668534)",
+				"character_capsule": {
+					"actual": "(0.0, 0.7524, 1.668534)",
+					"from": "(0.0, 0.7524, -1.668534)",
+					"height": 1.2999999523162842,
+					"hit": false,
+					"radius": 0.22,
+					"to": "(0.0, 0.7524, 1.668534)"
+				},
+				"from": "(0.0, 0.7524, -1.668534)",
+				"height": 0.15000000596046448,
+				"hit": false,
+				"radius": 0.05,
+				"to": "(0.0, 0.7524, 1.668534)"
+			},
+			"ray_hits": 14,
+			"shell_capsule": {
+				"actual": "(0.0, 1.976, -0.9375)",
+				"from": "(0.0, 1.976, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(0.0, 1.976, 10.0)"
+			},
+			"surviving_parts": 14,
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"character_capsule": {
+				"actual": "(0.0, 1.976, -1.09375)",
+				"from": "(0.0, 1.976, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(0.0, 1.976, 10.0)"
+			},
+			"condition": "damaged",
+			"gap_capsule": {
+				"actual": "(0.0, 0.7524, 1.668534)",
+				"character_capsule": {
+					"actual": "(0.0, 0.7524, 1.668534)",
+					"from": "(0.0, 0.7524, -1.668534)",
+					"height": 1.2999999523162842,
+					"hit": false,
+					"radius": 0.22,
+					"to": "(0.0, 0.7524, 1.668534)"
+				},
+				"from": "(0.0, 0.7524, -1.668534)",
+				"height": 0.15000000596046448,
+				"hit": false,
+				"radius": 0.05,
+				"to": "(0.0, 0.7524, 1.668534)"
+			},
+			"ray_hits": 14,
+			"shell_capsule": {
+				"actual": "(0.0, 1.976, -0.9375)",
+				"from": "(0.0, 1.976, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(0.0, 1.976, 10.0)"
+			},
+			"surviving_parts": 14,
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"character_capsule": {
+				"actual": "(0.0, 1.976, -1.09375)",
+				"from": "(0.0, 1.976, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(0.0, 1.976, 10.0)"
+			},
+			"condition": "ruined",
+			"gap_capsule": {
+				"actual": "(0.0, 0.7524, 1.668534)",
+				"character_capsule": {
+					"actual": "(0.0, 0.7524, 1.668534)",
+					"from": "(0.0, 0.7524, -1.668534)",
+					"height": 1.2999999523162842,
+					"hit": false,
+					"radius": 0.22,
+					"to": "(0.0, 0.7524, 1.668534)"
+				},
+				"from": "(0.0, 0.7524, -1.668534)",
+				"height": 0.15000000596046448,
+				"hit": false,
+				"radius": 0.05,
+				"to": "(0.0, 0.7524, 1.668534)"
+			},
+			"ray_hits": 12,
+			"shell_capsule": {
+				"actual": "(0.0, 1.976, -0.9375)",
+				"from": "(0.0, 1.976, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(0.0, 1.976, 10.0)"
+			},
+			"surviving_parts": 12,
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"character_capsule": {
+				"actual": "(-0.5175, 0.4325, -1.25)",
+				"from": "(-0.5175, 0.4325, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(-0.5175, 0.4325, 10.0)"
+			},
+			"condition": "fresh",
+			"gap_capsule": {
+				"actual": "(0.0, 0.4325, 1.991)",
+				"from": "(0.0, 0.4325, -1.991)",
+				"height": 0.15569999814033508,
+				"hit": false,
+				"radius": 0.05190000057220459,
+				"to": "(0.0, 0.4325, 1.991)"
+			},
+			"ray_hits": 16,
+			"shell_capsule": {
+				"actual": "(-0.5175, 0.4325, -1.09375)",
+				"from": "(-0.5175, 0.4325, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(-0.5175, 0.4325, 10.0)"
+			},
+			"surviving_parts": 16,
+			"type_id": "duct_straight"
+		},
+		{
+			"character_capsule": {
+				"actual": "(-0.5175, 0.4325, -1.015625)",
+				"from": "(-0.5175, 0.4325, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(-0.5175, 0.4325, 10.0)"
+			},
+			"condition": "damaged",
+			"gap_capsule": {
+				"actual": "(0.0, 0.4325, 1.551)",
+				"from": "(0.0, 0.4325, -1.551)",
+				"height": 0.15569999814033508,
+				"hit": false,
+				"radius": 0.05190000057220459,
+				"to": "(0.0, 0.4325, 1.551)"
+			},
+			"ray_hits": 14,
+			"shell_capsule": {
+				"actual": "(-0.5175, 0.4325, -0.859375)",
+				"from": "(-0.5175, 0.4325, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(-0.5175, 0.4325, 10.0)"
+			},
+			"surviving_parts": 14,
+			"type_id": "duct_straight"
+		},
+		{
+			"character_capsule": {
+				"actual": "(-0.5175, 0.4325, -0.78125)",
+				"from": "(-0.5175, 0.4325, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(-0.5175, 0.4325, 10.0)"
+			},
+			"condition": "ruined",
+			"gap_capsule": {
+				"actual": "(0.0, 0.4325, 1.111)",
+				"from": "(0.0, 0.4325, -1.111)",
+				"height": 0.15569999814033508,
+				"hit": false,
+				"radius": 0.05190000057220459,
+				"to": "(0.0, 0.4325, 1.111)"
+			},
+			"ray_hits": 11,
+			"shell_capsule": {
+				"actual": "(-0.5175, 0.4325, -0.625)",
+				"from": "(-0.5175, 0.4325, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(-0.5175, 0.4325, 10.0)"
+			},
+			"surviving_parts": 11,
+			"type_id": "duct_straight"
+		},
+		{
+			"character_capsule": {
+				"actual": "(-0.32775, 0.1935, -0.390625)",
+				"from": "(-0.32775, 0.1935, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(-0.32775, 0.1935, 10.0)"
+			},
+			"condition": "fresh",
+			"gap_capsule": {
+				"actual": "(-0.1644, 0.1935, 0.0)",
+				"from": "(-0.4911, 0.1935, 0.0)",
+				"height": 0.06479999423027039,
+				"hit": false,
+				"radius": 0.021599998474121095,
+				"to": "(-0.1644, 0.1935, 0.0)"
+			},
+			"ray_hits": 6,
+			"shell_capsule": {
+				"actual": "(-0.32775, 0.1935, -0.234375)",
+				"from": "(-0.32775, 0.1935, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(-0.32775, 0.1935, 10.0)"
+			},
+			"surviving_parts": 6,
+			"type_id": "pipe_elbow"
+		},
+		{
+			"character_capsule": {
+				"actual": "(-0.32775, 0.1935, -0.390625)",
+				"from": "(-0.32775, 0.1935, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(-0.32775, 0.1935, 10.0)"
+			},
+			"condition": "damaged",
+			"gap_capsule": {
+				"actual": "(-0.1644, 0.1935, 0.0)",
+				"from": "(-0.4911, 0.1935, 0.0)",
+				"height": 0.06479999423027039,
+				"hit": false,
+				"radius": 0.021599998474121095,
+				"to": "(-0.1644, 0.1935, 0.0)"
+			},
+			"ray_hits": 5,
+			"shell_capsule": {
+				"actual": "(-0.32775, 0.1935, -0.234375)",
+				"from": "(-0.32775, 0.1935, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(-0.32775, 0.1935, 10.0)"
+			},
+			"surviving_parts": 5,
+			"type_id": "pipe_elbow"
+		},
+		{
+			"character_capsule": {
+				"actual": "(-0.32775, 0.1935, -0.390625)",
+				"from": "(-0.32775, 0.1935, -10.0)",
+				"height": 1.2999999523162842,
+				"hit": true,
+				"radius": 0.22,
+				"to": "(-0.32775, 0.1935, 10.0)"
+			},
+			"condition": "ruined",
+			"gap_capsule": {
+				"actual": "(-0.1644, 0.1935, 0.0)",
+				"from": "(-0.4911, 0.1935, 0.0)",
+				"height": 0.06479999423027039,
+				"hit": false,
+				"radius": 0.021599998474121095,
+				"to": "(-0.1644, 0.1935, 0.0)"
+			},
+			"ray_hits": 4,
+			"shell_capsule": {
+				"actual": "(-0.32775, 0.1935, -0.234375)",
+				"from": "(-0.32775, 0.1935, -10.0)",
+				"height": 0.15000000596046448,
+				"hit": true,
+				"radius": 0.05,
+				"to": "(-0.32775, 0.1935, 10.0)"
+			},
+			"surviving_parts": 4,
+			"type_id": "pipe_elbow"
+		}
+	],
+	"real_rendering": "未执行；本项仅逻辑和真实物理",
+	"suite": "building-attachments",
+	"variants": [
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.45499998331069946,
+					0.1267000436782837
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "90fe3e9f7a306c687104d34b18b7861bf00d986d6dea7c5094341a591eb9969a",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6959998607635498,
+						0.0,
+						-0.1267000436782837
+					],
+					"size": [
+						3.3919997215270996,
+						0.9099999666213989,
+						0.2534000873565674
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 12,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "90fe3e9f7a306c687104d34b18b7861bf00d986d6dea7c5094341a591eb9969a",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "eec99b4684af82725a64c83083c6dca290fbdb1f7ba6b20d4f7bf1150bca0e6d",
+					"occupancy_16_sha256": "8d41e01e88a0aff69efe04eaaf6f97d7ede10e4c920b6c5a9b5fd1b2a6de4845",
+					"occupied_cells": 164,
+					"triangle_count": 492
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 25,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.63
+					}
+				],
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "sign_fascia"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.43766337633132935,
+					0.1267000436782837
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "724494df1fbda220fe5cec803c894e127e9e96b7a69faf6e92c1bbc97353288c",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6959998607635498,
+						0.0,
+						-0.1267000436782837
+					],
+					"size": [
+						3.3919997215270996,
+						0.8753267526626587,
+						0.2534000873565674
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 12,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "724494df1fbda220fe5cec803c894e127e9e96b7a69faf6e92c1bbc97353288c",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "3aa0f398ad186e23e741edb2da0949a37f2d2d5ca32fc7f256e68d6e68dc2b13",
+					"occupancy_16_sha256": "2be2c3f5a1fab7decaa03d4c40061761402de21b67e26e42749acfe7be3facb5",
+					"occupied_cells": 156,
+					"triangle_count": 492
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 25,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.63
+					}
+				],
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "sign_fascia"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.4349999725818634,
+					0.1267000138759613
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "8a216d75438ab27cf85339b8a79d33d48c55b23fb345365cb4e6514c9bd4cc77",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6061599254608154,
+						0.0,
+						-0.1267000138759613
+					],
+					"size": [
+						3.212319850921631,
+						0.8699999451637268,
+						0.2534000277519226
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "8a216d75438ab27cf85339b8a79d33d48c55b23fb345365cb4e6514c9bd4cc77",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "fb8a656b00ef08ba40800a3751668498c940de8ea9be9da8bdf64b4e2e02aac3",
+					"occupancy_16_sha256": "f31e64471f2cef33c6cf32c0c794587db048cd1b6503576064518652a1996cb8",
+					"occupied_cells": 149,
+					"triangle_count": 408
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.63
+					}
+				],
+				"triangles": 408,
+				"vertices": 1224
+			},
+			"type_id": "sign_fascia"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.5199999809265137,
+					0.15119999647140503
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "e4c9e243476799012151b9b2d9b358d4caf074f1cdbe393b6087e7e4e3f35fc7",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.393926739692688,
+						0.0,
+						-0.15119999647140503
+					],
+					"size": [
+						0.787853479385376,
+						3.0399999618530273,
+						0.30239999294281006
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 10,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "e4c9e243476799012151b9b2d9b358d4caf074f1cdbe393b6087e7e4e3f35fc7",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "34bab9339ed604d1325847ca60d4475cb5a8c3de528d45b5f6241aba8ab3e137",
+					"occupancy_16_sha256": "7839320f031677d7d447f2261a70eed8a6daac42d9b0a7e29729a147f8b0b032",
+					"occupied_cells": 182,
+					"triangle_count": 436
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 23,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.7319444649749333
+					}
+				],
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "sign_vertical"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.5199999809265137,
+					0.15119999647140503
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "155400051eda2fe05cce6ccfd3dda67de74b1e95840b6ec0b933bd0ab4d2acc9",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.39392364025115967,
+						0.0,
+						-0.15119999647140503
+					],
+					"size": [
+						0.7878472805023193,
+						3.0399999618530273,
+						0.30239999294281006
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 10,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "155400051eda2fe05cce6ccfd3dda67de74b1e95840b6ec0b933bd0ab4d2acc9",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "0ddcdcaad738ab0a37eb41839b7aae6d744362d5f7a7a2f93d3af8a6190bba94",
+					"occupancy_16_sha256": "cdbfdf8282b82422c84716391299c2c6d9921439b15c0933b3e8c35a056bf023",
+					"occupied_cells": 182,
+					"triangle_count": 436
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 23,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.7319444649749333
+					}
+				],
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "sign_vertical"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.431999921798706,
+					0.15119999647140503
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "d65281e93087b547a20f2af2db3aba2e7d27a81d9fac936b7c6df4d793334199",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.3939244747161865,
+						0.0,
+						-0.15119999647140503
+					],
+					"size": [
+						0.787848949432373,
+						2.863999843597412,
+						0.30239999294281006
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "d65281e93087b547a20f2af2db3aba2e7d27a81d9fac936b7c6df4d793334199",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "80e1be32693bd7acc75bdbcfe09f35753c259471c9b35e6d8507f0b67ec22b92",
+					"occupancy_16_sha256": "ded6a58ddf2df9c6394a18e9d2eab9496f30a7cfb62db71548f4aebfaf145dcd",
+					"occupied_cells": 148,
+					"triangle_count": 408
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.7319444649749333
+					}
+				],
+				"triangles": 408,
+				"vertices": 1224
+			},
+			"type_id": "sign_vertical"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.7129999995231628,
+					0.8570000529289246
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "3caa2a032fc2146bee3e3e01f8842f5624f55f7c6afe09feec8c660ce35e9851",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.19050000607967377,
+						0.0,
+						-0.8570000529289246
+					],
+					"size": [
+						0.38100001215934753,
+						1.4259999990463257,
+						1.7140001058578491
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "3caa2a032fc2146bee3e3e01f8842f5624f55f7c6afe09feec8c660ce35e9851",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "0621d460dbd45541125e98253a1e3c7dd6089bfb6c95d410dc6eb8a6741859a3",
+					"occupancy_16_sha256": "57d6f5a7d87e2e42e7b81650a8d786b4e532ae01dd3c6fb0923d019e0bf188d9",
+					"occupied_cells": 242,
+					"triangle_count": 564
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 35,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.4215447272711653
+					},
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.4215447272711653
+					}
+				],
+				"triangles": 564,
+				"vertices": 1692
+			},
+			"type_id": "sign_projecting"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.7129999995231628,
+					0.8570000529289246
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "cd969157af9824a5dc69959a4d08f937b3a48bd3aecb506def66f8b024abff13",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.19050000607967377,
+						0.0,
+						-0.8570000529289246
+					],
+					"size": [
+						0.38100001215934753,
+						1.4259999990463257,
+						1.7140001058578491
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "cd969157af9824a5dc69959a4d08f937b3a48bd3aecb506def66f8b024abff13",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "9973afce18437b9424352438ab286871d375b86dd34b38c8a1fd75748afed812",
+					"occupancy_16_sha256": "296dab814bf123254708b51bb76f6bb70c48aff5b7fe96dfc88a7da95257b792",
+					"occupied_cells": 242,
+					"triangle_count": 564
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 35,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.4215447272711653
+					},
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.4215447272711653
+					}
+				],
+				"triangles": 564,
+				"vertices": 1692
+			},
+			"type_id": "sign_projecting"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.6742500066757202,
+					0.8570000529289246
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "dc55e00044280c28f4c980cc61ea98f77c9e8949ce8b8a4ace8dab406eb69867",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.19050000607967377,
+						0.0,
+						-0.8570000529289246
+					],
+					"size": [
+						0.38100001215934753,
+						1.3485000133514404,
+						1.7140001058578491
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "dc55e00044280c28f4c980cc61ea98f77c9e8949ce8b8a4ace8dab406eb69867",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "7b831f226031da22b00a80f99caafda8d7803dc0cc1daa5aebeef0f372e32a00",
+					"occupancy_16_sha256": "b4b31b79e2f610b294529bcd6d2f357272789e9fe829d1549bba50bf4713338a",
+					"occupied_cells": 198,
+					"triangle_count": 564
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 35,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.4215447272711653
+					},
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.4215447272711653
+					}
+				],
+				"triangles": 564,
+				"vertices": 1692
+			},
+			"type_id": "sign_projecting"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "bf6d7d4173194f174b797fa5a10258dfde306df46267485291a4a6aa87ea28d4",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.9037500619888306,
+						0.0,
+						-0.46447816491127014
+					],
+					"size": [
+						3.807500123977661,
+						2.34375,
+						0.9289563298225403
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 15,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "bf6d7d4173194f174b797fa5a10258dfde306df46267485291a4a6aa87ea28d4",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "6c8f7e9291a3237decb4dc5b31de088ea03525ac251e9a144d08ea7f7f1a2050",
+					"occupancy_16_sha256": "e62d45378dba9c66b1ce7ea41e0eea83aa0ff3d75a7c0c9bc28b6e7eb8699773",
+					"occupied_cells": 146,
+					"triangle_count": 576
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 28,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.9750000000000001
+					}
+				],
+				"triangles": 576,
+				"vertices": 1728
+			},
+			"type_id": "sign_rooftop"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "656ba6ef556a615b668dd3aaeffdb10fdc49d83e2459d911671eff37a636216f",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.9037500619888306,
+						0.0,
+						-0.4641083776950836
+					],
+					"size": [
+						3.807500123977661,
+						2.3190059661865234,
+						0.9282167553901672
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 15,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "656ba6ef556a615b668dd3aaeffdb10fdc49d83e2459d911671eff37a636216f",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "540ec8e6c14c0c499f8923fd7e369c0f8b46b4082a6278acf59db02569d2a3f1",
+					"occupancy_16_sha256": "188bbab8ffb0a2a693cab4636577feb6efd909809298b41ed1d73d602426f044",
+					"occupied_cells": 153,
+					"triangle_count": 576
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 28,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.9750000000000001
+					}
+				],
+				"triangles": 576,
+				"vertices": 1728
+			},
+			"type_id": "sign_rooftop"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "0ca528da26eba556c63daed9583e57f416e40a223b344d3b158dc0560d68421c",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.7942750453948975,
+						0.0,
+						-0.4637500047683716
+					],
+					"size": [
+						3.588550090789795,
+						2.299999952316284,
+						0.9275000095367432
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 12,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "0ca528da26eba556c63daed9583e57f416e40a223b344d3b158dc0560d68421c",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "b21e3ff99a339cebb83db203e7d02f691b891e76a6a7b2d158ca26d492e51d10",
+					"occupancy_16_sha256": "29aeabe6c6a4aa00f485c4eef9641d8387f7fca42080da4344f3fb7f3c7cb789",
+					"occupied_cells": 133,
+					"triangle_count": 492
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 25,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.9750000000000001
+					}
+				],
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "sign_rooftop"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5628217458724976,
+					0.08738766610622406
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "53597d6f2136f213b0f20fd71ba0705345f1d1b3a00f2605466d2e9be8c75897",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6588799953460693,
+						0.0,
+						-0.08738766610622406
+					],
+					"size": [
+						3.3177599906921387,
+						1.1256434917449951,
+						0.17477533221244812
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 10,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "53597d6f2136f213b0f20fd71ba0705345f1d1b3a00f2605466d2e9be8c75897",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "6d9abe512180c855e8aef60a6f44ebaca2b6b179a3bb72873ef40844bec7a123",
+					"occupancy_16_sha256": "44531eafb17688543fa79aa85fd32792c93e05ddbf8c98b7de723938c73c5c08",
+					"occupied_cells": 156,
+					"triangle_count": 436
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 23,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.9460000205039978
+					}
+				],
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "sign_letters"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5628623962402344,
+					0.08738668262958527
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "4c37db7effd59a5032d54dc3d1c9b5eb023edb95348b505e7603449a579474d8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6588799953460693,
+						0.0,
+						-0.08738668262958527
+					],
+					"size": [
+						3.3177599906921387,
+						1.1257247924804688,
+						0.17477336525917053
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "4c37db7effd59a5032d54dc3d1c9b5eb023edb95348b505e7603449a579474d8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "87e5979d477200f83cc770c19f2b951dc8e87fdab97e087eb7487f909c9dc6ba",
+					"occupancy_16_sha256": "aa3c8935e8d9b5a3c5ab519c4c4df9dde94b9520c1d2fbaaca589dc9fb5abf80",
+					"occupied_cells": 146,
+					"triangle_count": 408
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.9460000205039978
+					}
+				],
+				"triangles": 408,
+				"vertices": 1224
+			},
+			"type_id": "sign_letters"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5629280209541321,
+					0.08738457411527634
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "b3b07cd49dd40e7ddaf26f534df4307da9a15ad73e1c195acdc648814d807d86",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.6588799953460693,
+						0.0,
+						-0.08738457411527634
+					],
+					"size": [
+						3.3177599906921387,
+						1.1258560419082642,
+						0.17476914823055267
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 8,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "b3b07cd49dd40e7ddaf26f534df4307da9a15ad73e1c195acdc648814d807d86",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "8829ada0f69e41713fa8e396f4986732ae3c991ef4533ce8509a4ba59ac3aa7e",
+					"occupancy_16_sha256": "742d03296861199035c5a55e452849cab29af8fbd4de8027b1959bfe30e072a9",
+					"occupied_cells": 142,
+					"triangle_count": 380
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 21,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "S",
+								"input_index": 0,
+								"triangles": 60
+							},
+							{
+								"character": "E",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "A",
+								"input_index": 2,
+								"triangles": 48
+							}
+						],
+						"input": "SEA",
+						"preserved": true,
+						"uniform_scale": 0.9460000205039978
+					}
+				],
+				"triangles": 380,
+				"vertices": 1140
+			},
+			"type_id": "sign_letters"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5979999303817749,
+					0.27637502551078796
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "5e9a724e495830c81c2aeb673dedfa3cac3050e49841793a6a65de8099df5623",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.2349998950958252,
+						0.0,
+						-0.27637502551078796
+					],
+					"size": [
+						2.4699997901916504,
+						1.1959998607635498,
+						0.5527500510215759
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 13,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "5e9a724e495830c81c2aeb673dedfa3cac3050e49841793a6a65de8099df5623",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "811274cfc6db09d5f15a6172e2ab01b523a2908e840d8512ab0eb8fc89479a4a",
+					"occupancy_16_sha256": "d30bacf4ad8d39e1e89516d5efdf9d3ec324ccaedae10e94eca2f0ca6c1d6204",
+					"occupied_cells": 162,
+					"triangle_count": 544
+				},
+				"mesh_nodes": 4,
+				"physics_bodies": 0,
+				"source_part_count": 28,
+				"surfaces": 4,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "O",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "P",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "E",
+								"input_index": 2,
+								"triangles": 48
+							},
+							{
+								"character": "N",
+								"input_index": 3,
+								"triangles": 36
+							}
+						],
+						"input": "OPEN",
+						"preserved": true,
+						"uniform_scale": 0.5933933716278534
+					}
+				],
+				"triangles": 544,
+				"vertices": 1632
+			},
+			"type_id": "sign_lightbox"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5707218647003174,
+					0.27637502551078796
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "d6d5b1eaa5dad6e96cdcfd19bf6df3d101e508b8029528a1b8d3cbf3052d24b6",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.2349998950958252,
+						0.0,
+						-0.27637502551078796
+					],
+					"size": [
+						2.4699997901916504,
+						1.1414437294006348,
+						0.5527500510215759
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 12,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "d6d5b1eaa5dad6e96cdcfd19bf6df3d101e508b8029528a1b8d3cbf3052d24b6",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "44d83617f4d9a860872c8c43455256c5eb85ce0442504f28365dbabc8666290d",
+					"occupancy_16_sha256": "0e492c3faf10890fef95e606eb8222657be102f946783aa49a8b69550f2542c6",
+					"occupied_cells": 157,
+					"triangle_count": 516
+				},
+				"mesh_nodes": 4,
+				"physics_bodies": 0,
+				"source_part_count": 27,
+				"surfaces": 4,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "O",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "P",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "E",
+								"input_index": 2,
+								"triangles": 48
+							},
+							{
+								"character": "N",
+								"input_index": 3,
+								"triangles": 36
+							}
+						],
+						"input": "OPEN",
+						"preserved": true,
+						"uniform_scale": 0.5933933716278534
+					}
+				],
+				"triangles": 516,
+				"vertices": 1548
+			},
+			"type_id": "sign_lightbox"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.565500020980835,
+					0.27637502551078796
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "dfdce34198be98d41f6682a7f278bb3dcea3e59a813c5673671c171d892a9a26",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.1510199308395386,
+						0.0,
+						-0.27637502551078796
+					],
+					"size": [
+						2.302039861679077,
+						1.13100004196167,
+						0.5527500510215759
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 8,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "dfdce34198be98d41f6682a7f278bb3dcea3e59a813c5673671c171d892a9a26",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "fb21880e955ec83686a5f24f65fa5955442e251d04fa0a16d3841f6ccc053eac",
+					"occupancy_16_sha256": "ada362e64cd77ec06fee2835627a6d6e863e667e92c99e1ffb08a610a0bb4e15",
+					"occupied_cells": 139,
+					"triangle_count": 404
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 23,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "O",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "P",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "E",
+								"input_index": 2,
+								"triangles": 48
+							},
+							{
+								"character": "N",
+								"input_index": 3,
+								"triangles": 36
+							}
+						],
+						"input": "OPEN",
+						"preserved": true,
+						"uniform_scale": 0.5933933716278534
+					}
+				],
+				"triangles": 404,
+				"vertices": 1212
+			},
+			"type_id": "sign_lightbox"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5375000238418579,
+					0.12154999375343323
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "02e2f932823caa5fa214d17539e75b7bda38012db57b62fea3957ff190436c28",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.343999981880188,
+						0.0,
+						-0.12154999375343323
+					],
+					"size": [
+						2.687999963760376,
+						1.0750000476837158,
+						0.24309998750686646
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 10,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "02e2f932823caa5fa214d17539e75b7bda38012db57b62fea3957ff190436c28",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "48669ffdaa08512912b5a44973d7d5c7db365d1608b62f14a6786134652b2520",
+					"occupancy_16_sha256": "7964f5e739d07a985e5f53551deefacdcafee65e5dc0a0248c43718071e71500",
+					"occupied_cells": 79,
+					"triangle_count": 260
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 14,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "G",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "O",
+								"input_index": 1,
+								"triangles": 48
+							}
+						],
+						"input": "GO",
+						"preserved": true,
+						"uniform_scale": 0.48750000000000004
+					}
+				],
+				"triangles": 260,
+				"vertices": 780
+			},
+			"type_id": "sign_arrow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5375000238418579,
+					0.12154999375343323
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "dcd0d3422d3be9495a6b831b6d24484579fc8ebe57dc0b42e97b4db58cfdeb93",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.224440097808838,
+						0.0,
+						-0.12154999375343323
+					],
+					"size": [
+						2.448880195617676,
+						1.0750000476837158,
+						0.24309998750686646
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 10,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "dcd0d3422d3be9495a6b831b6d24484579fc8ebe57dc0b42e97b4db58cfdeb93",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "8a40692633874bed2a413af70677b19c4b1f4a9d4df9c9a95a18a04c6fca282d",
+					"occupancy_16_sha256": "73b42c77f748c336613131a82ae0f55324aa445f37bd86b045aab0b72a3052e2",
+					"occupied_cells": 76,
+					"triangle_count": 260
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 14,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "G",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "O",
+								"input_index": 1,
+								"triangles": 48
+							}
+						],
+						"input": "GO",
+						"preserved": true,
+						"uniform_scale": 0.48750000000000004
+					}
+				],
+				"triangles": 260,
+				"vertices": 780
+			},
+			"type_id": "sign_arrow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5375000238418579,
+					0.12154999375343323
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "7494bc5da8b0548eda67ccde1677185e52e3837bb071d2b7361158bc7c91aa83",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.224440097808838,
+						0.0,
+						-0.12154999375343323
+					],
+					"size": [
+						2.448880195617676,
+						1.0750000476837158,
+						0.24309998750686646
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 10,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "7494bc5da8b0548eda67ccde1677185e52e3837bb071d2b7361158bc7c91aa83",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "c2900687e85f49b5bb7d384b0261e39266ada5f79ab9028e6f84de93e8f09254",
+					"occupancy_16_sha256": "6062579e9b026961dfed72409195a5aaaba605381e8f59f2c61e4b2008debfa0",
+					"occupied_cells": 73,
+					"triangle_count": 260
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 14,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "G",
+								"input_index": 0,
+								"triangles": 48
+							},
+							{
+								"character": "O",
+								"input_index": 1,
+								"triangles": 48
+							}
+						],
+						"input": "GO",
+						"preserved": true,
+						"uniform_scale": 0.48750000000000004
+					}
+				],
+				"triangles": 260,
+				"vertices": 780
+			},
+			"type_id": "sign_arrow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.9029499888420105,
+					0.178600013256073
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "c633ef38cb0c1aa6fd593a64a2478fd36e84c4d563ceaecb4859f6485150a44b",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.055999994277954,
+						0.0,
+						-0.178600013256073
+					],
+					"size": [
+						2.111999988555908,
+						1.805899977684021,
+						0.357200026512146
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 14,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "c633ef38cb0c1aa6fd593a64a2478fd36e84c4d563ceaecb4859f6485150a44b",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "420656287d4c708bbf35aa7dfc69f64badedbcf7919e0d9e6b5eed1184ab361c",
+					"occupancy_16_sha256": "fe72d4f1b8a31fcbd11797f37bc071aa44ac84977da99cf12c9086b455f784d1",
+					"occupied_cells": 118,
+					"triangle_count": 396
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "C",
+								"input_index": 0,
+								"triangles": 36
+							},
+							{
+								"character": "A",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "F",
+								"input_index": 2,
+								"triangles": 36
+							},
+							{
+								"character": "E",
+								"input_index": 3,
+								"triangles": 48
+							}
+						],
+						"input": "CAFE",
+						"preserved": true,
+						"uniform_scale": 0.46906907923586727
+					}
+				],
+				"triangles": 396,
+				"vertices": 1188
+			},
+			"type_id": "sign_hanging"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.9029499888420105,
+					0.178600013256073
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "5983cb255551a42455976fb24b75f6e6aed1ce5101ad3ad55e3da9b55eb5b328",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.055999994277954,
+						0.0,
+						-0.178600013256073
+					],
+					"size": [
+						2.111999988555908,
+						1.805899977684021,
+						0.357200026512146
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 14,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "5983cb255551a42455976fb24b75f6e6aed1ce5101ad3ad55e3da9b55eb5b328",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "a8237668461ccbf4b86b06ea44bbcf3c665f83a5c5a06922b07be5c58e73f9c3",
+					"occupancy_16_sha256": "79545a3e98e7c8ba670cd4a395e0686efeab8197063c4181339181f37797899c",
+					"occupied_cells": 117,
+					"triangle_count": 396
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "C",
+								"input_index": 0,
+								"triangles": 36
+							},
+							{
+								"character": "A",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "F",
+								"input_index": 2,
+								"triangles": 36
+							},
+							{
+								"character": "E",
+								"input_index": 3,
+								"triangles": 48
+							}
+						],
+						"input": "CAFE",
+						"preserved": true,
+						"uniform_scale": 0.46906907923586727
+					}
+				],
+				"triangles": 396,
+				"vertices": 1188
+			},
+			"type_id": "sign_hanging"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.9029499888420105,
+					0.178600013256073
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "0085026cf95caac4954eeea13e2cfe4456d9b4557887f9044fc8352ce35bed12",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.055999994277954,
+						0.0,
+						-0.178600013256073
+					],
+					"size": [
+						2.111999988555908,
+						1.805899977684021,
+						0.357200026512146
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 14,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "0085026cf95caac4954eeea13e2cfe4456d9b4557887f9044fc8352ce35bed12",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "7b92725f03ea322796abdce293708b2afb8f8df7813c5bc57d2149442188fab1",
+					"occupancy_16_sha256": "99030a023fdc5cdb686f8e367420fa46baa55329390f508b5348b8f635b414da",
+					"occupied_cells": 121,
+					"triangle_count": 396
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 3,
+				"text": [
+					{
+						"glyph_table_version": "sea_original_strokes_v1",
+						"glyphs": [
+							{
+								"character": "C",
+								"input_index": 0,
+								"triangles": 36
+							},
+							{
+								"character": "A",
+								"input_index": 1,
+								"triangles": 48
+							},
+							{
+								"character": "F",
+								"input_index": 2,
+								"triangles": 36
+							},
+							{
+								"character": "E",
+								"input_index": 3,
+								"triangles": 48
+							}
+						],
+						"input": "CAFE",
+						"preserved": true,
+						"uniform_scale": 0.46906907923586727
+					}
+				],
+				"triangles": 396,
+				"vertices": 1188
+			},
+			"type_id": "sign_hanging"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.41850000619888306,
+					0.25992995500564575
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "9f18ed6c672738fe6b50eabcb593ebe4fcc0ebd70181a4a2b7c0b243a814f398",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5879999995231628,
+						0.0,
+						-0.25992995500564575
+					],
+					"size": [
+						1.1759999990463257,
+						0.8370000123977661,
+						0.5198599100112915
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 44,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "9f18ed6c672738fe6b50eabcb593ebe4fcc0ebd70181a4a2b7c0b243a814f398",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "b1b76c48d375fcb90bbbae34937890f080c87ce21e9c022b19b3b6888d440051",
+					"occupancy_16_sha256": "c2d9f24021a2185beaec2339f4418899c2ff9791427a0366bdb618c7c67f726a",
+					"occupied_cells": 185,
+					"triangle_count": 848
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 26,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 848,
+				"vertices": 2544
+			},
+			"type_id": "ac_wall_single"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.41850000619888306,
+					0.25992995500564575
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "14709de0aedc33e84d89886317bfe76f78b0a4a04420a75af22f4fffd60d8a0d",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5730000138282776,
+						0.0,
+						-0.25992995500564575
+					],
+					"size": [
+						1.1460000276565552,
+						0.8370000123977661,
+						0.5198599100112915
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 38,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "14709de0aedc33e84d89886317bfe76f78b0a4a04420a75af22f4fffd60d8a0d",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "5817e71413e90d443800b6f4298a8df20ac9a2f994ba7398c0669b044fd4e3e8",
+					"occupancy_16_sha256": "fa08c5b44db4347c664eafaf9fcd3ae26a56552cd1916b820c9f455a93999e47",
+					"occupied_cells": 175,
+					"triangle_count": 724
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 22,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 724,
+				"vertices": 2172
+			},
+			"type_id": "ac_wall_single"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.3960000276565552,
+					0.25992995500564575
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "2033747a20b74ccca7ec48213168930685ac119718404a10e56da394662e2ab8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5730000138282776,
+						0.0,
+						-0.25992995500564575
+					],
+					"size": [
+						1.1460000276565552,
+						0.7920000553131104,
+						0.5198599100112915
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 32,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "2033747a20b74ccca7ec48213168930685ac119718404a10e56da394662e2ab8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "60580f399c0521db57821a95d885ade153ff30a4a254aaab45ba45d062c848d7",
+					"occupancy_16_sha256": "04081ceeb21d16cfcbac6527e787c79d845b614d4c15dcb236065495e0975e6c",
+					"occupied_cells": 152,
+					"triangle_count": 596
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 18,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 596,
+				"vertices": 1788
+			},
+			"type_id": "ac_wall_single"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.4650000035762787,
+					0.3071900010108948
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "272e715f7cee287d0f20218daebd1d2457e6b0ec79d628468eb0aa580ca3b29e",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.9309999942779541,
+						0.0,
+						-0.3071900010108948
+					],
+					"size": [
+						1.8619999885559082,
+						0.9300000071525574,
+						0.6143800020217896
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 58,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "272e715f7cee287d0f20218daebd1d2457e6b0ec79d628468eb0aa580ca3b29e",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "1715030d36748faa3dcd679a7cdef0610ce48cff3f222325424195e47b2b18f0",
+					"occupancy_16_sha256": "51c9f5fa737f347b03569caab52335a5c3e59b47b559dc3f92ac5371c3056219",
+					"occupied_cells": 222,
+					"triangle_count": 1040
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 31,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 1040,
+				"vertices": 3120
+			},
+			"type_id": "ac_wall_twin"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.4650000035762787,
+					0.3071899712085724
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "45d1f9c48e0b92713646659f903aaec10a57fbb86ec11287449ce046c96ff06f",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.9072499871253967,
+						0.0,
+						-0.3071899712085724
+					],
+					"size": [
+						1.8144999742507935,
+						0.9300000071525574,
+						0.6143799424171448
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 49,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "45d1f9c48e0b92713646659f903aaec10a57fbb86ec11287449ce046c96ff06f",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "d40e155948cd05ce7f707415932f6e770910e62b366ef3e04878392b00cabbd6",
+					"occupancy_16_sha256": "d3498aac41979e0d8cbc97343c679842ecdb7bfa856cfeac3d139b5aa2ed158b",
+					"occupied_cells": 193,
+					"triangle_count": 876
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 26,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 876,
+				"vertices": 2628
+			},
+			"type_id": "ac_wall_twin"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.4399999976158142,
+					0.3071899712085724
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "9c2521b8f9cf0ac0d826cb7f6e70f6746628137492e0f2cf10d5e5ff63fbbf01",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.9072499871253967,
+						0.0,
+						-0.3071899712085724
+					],
+					"size": [
+						1.8144999742507935,
+						0.8799999952316284,
+						0.6143799424171448
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 31,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "9c2521b8f9cf0ac0d826cb7f6e70f6746628137492e0f2cf10d5e5ff63fbbf01",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "2433b9873aa97a3fcd5a2ea5ea047b3685d64b70616c3e44b631c4c4e74f5c2f",
+					"occupancy_16_sha256": "df5aea2960f84e8fd1c2cb0fb807e01643f9a6b4c5ebe07c7040a0c3cb0499a9",
+					"occupied_cells": 123,
+					"triangle_count": 560
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 17,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 560,
+				"vertices": 1680
+			},
+			"type_id": "ac_wall_twin"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "2f0040143c2e3428690e9076d75c05efcfbbe59c4385b219dce0d9ef77bd7c0b",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8190000057220459,
+						0.0,
+						-0.6524999737739563
+					],
+					"size": [
+						1.6380000114440918,
+						1.556362509727478,
+						1.3049999475479126
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 37,
+				"collision_shapes": 37,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "2f0040143c2e3428690e9076d75c05efcfbbe59c4385b219dce0d9ef77bd7c0b",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "19c8063db2bcf675a992f30650056f35d3861d4fe21d947fcb2f1b66b5b9890c",
+					"occupancy_16_sha256": "ad476149786bdfc3ee44bf761858616fba65ac4861113d3deafec9779865dcee",
+					"occupied_cells": 211,
+					"triangle_count": 852
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 28,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 852,
+				"vertices": 2556
+			},
+			"type_id": "ac_roof_upflow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "74690b3d2a8c94b15a4fea5c4b2b5261c1601f2b58238ba1228e41639dcd27c4",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8190000057220459,
+						0.0,
+						-0.6524999737739563
+					],
+					"size": [
+						1.6380000114440918,
+						1.556362509727478,
+						1.3049999475479126
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 32,
+				"collision_shapes": 32,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "74690b3d2a8c94b15a4fea5c4b2b5261c1601f2b58238ba1228e41639dcd27c4",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "ac49722f72ff2fb2faf741a9a01ab4f59c655f4d5b19007c9594635670086bd8",
+					"occupancy_16_sha256": "a3c1ecea762d3161b8c435ccd77f6bdcd601f05b25d05a90c6961bcfb873695c",
+					"occupied_cells": 195,
+					"triangle_count": 756
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 25,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 756,
+				"vertices": 2268
+			},
+			"type_id": "ac_roof_upflow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "c03f509f53ff98cf3f5f1dbb17e0529ff202703d89ec3280eac33c6f82b6701a",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8190000057220459,
+						0.0,
+						-0.6524999737739563
+					],
+					"size": [
+						1.6380000114440918,
+						1.556362509727478,
+						1.3049999475479126
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 25,
+				"collision_shapes": 25,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "c03f509f53ff98cf3f5f1dbb17e0529ff202703d89ec3280eac33c6f82b6701a",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "fe645b74a807f92f54dadeb52c391a0cbfe66f9314d9624488e435b617568c08",
+					"occupancy_16_sha256": "d8423facb97fe5cb2f172c629e4b0d60d553a35c5b4a562fa8871d31cb720d4f",
+					"occupied_cells": 168,
+					"triangle_count": 600
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 20,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 600,
+				"vertices": 1800
+			},
+			"type_id": "ac_roof_upflow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.528999924659729,
+					0.16899996995925903
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "fd72a95cc598d442e872629d250644a6f226ed16f645f3847ce8fbabe00262a0",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5347499847412109,
+						0.0,
+						-0.16899996995925903
+					],
+					"size": [
+						1.0694999694824219,
+						1.057999849319458,
+						0.33799993991851807
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 24,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "fd72a95cc598d442e872629d250644a6f226ed16f645f3847ce8fbabe00262a0",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "5276f839e94df51c50c1bf85e22dc9a941acaf5b59508f8b262f9a41ff500a2f",
+					"occupancy_16_sha256": "b7336d90cd48480ab493ae744b3713331ed483a93f6139f72f01f80f222a0072",
+					"occupied_cells": 145,
+					"triangle_count": 480
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 15,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 480,
+				"vertices": 1440
+			},
+			"type_id": "fan_wall"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5126352310180664,
+					0.16899996995925903
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "484752f08474ab16b47bf00176359149be31d85466798a7f60deced5d00af317",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5347499847412109,
+						0.0,
+						-0.16899996995925903
+					],
+					"size": [
+						1.0694999694824219,
+						1.0252704620361328,
+						0.33799993991851807
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 20,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "484752f08474ab16b47bf00176359149be31d85466798a7f60deced5d00af317",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "8f6a930abd97efe52f522c34b10d3d0a2c400b2f25aa4ae805dfb05edab5b45f",
+					"occupancy_16_sha256": "4bdc87f8b3f21148326a342c86b25e26aba32067f31c5751a6559fe2076eef0b",
+					"occupied_cells": 129,
+					"triangle_count": 412
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 13,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 412,
+				"vertices": 1236
+			},
+			"type_id": "fan_wall"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5088749527931213,
+					0.16899996995925903
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "e49894f31511d40f9bb3dc6edd12b5966ab265f9b58a20a96fabea2f7499b104",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5203750133514404,
+						0.0,
+						-0.16899996995925903
+					],
+					"size": [
+						1.0407500267028809,
+						1.0177499055862427,
+						0.33799993991851807
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 14,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "e49894f31511d40f9bb3dc6edd12b5966ab265f9b58a20a96fabea2f7499b104",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "a841d6fd8425ee3f44d1fa58194ed5c9343cb27cf39e440119d3e3e8f2197786",
+					"occupancy_16_sha256": "09f45ed560522cf9adbcb97477c2d11746ef0d610186267afb330aa0717f1933",
+					"occupied_cells": 97,
+					"triangle_count": 284
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 9,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 284,
+				"vertices": 852
+			},
+			"type_id": "fan_wall"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5165715217590332,
+					0.13175344467163086
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "f2e2fec494bbb648d58990ff717f535310e8ec34740b9db67d7c097079c6249f",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.335999995470047,
+						0.0,
+						-0.13175344467163086
+					],
+					"size": [
+						0.671999990940094,
+						1.0331430435180664,
+						0.2635068893432617
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 39,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "f2e2fec494bbb648d58990ff717f535310e8ec34740b9db67d7c097079c6249f",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "00c17f19f34fa2b3abd85dde24908a73b46337aee18335ddd2c83fa1a60f87be",
+					"occupancy_16_sha256": "74f9bd9ac623c0a1ceda0f81624caff3f0eec7d807f11a334cfdcd12d8210ddd",
+					"occupied_cells": 117,
+					"triangle_count": 492
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 12,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "utility_junction"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5165715217590332,
+					0.13175344467163086
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "1eb555656cb0b889b3f1229c91510a6ca4f68dec4a9980ba0f7eb85f6baf56c8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.335999995470047,
+						0.0,
+						-0.13175344467163086
+					],
+					"size": [
+						0.671999990940094,
+						1.0331430435180664,
+						0.2635068893432617
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 39,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "1eb555656cb0b889b3f1229c91510a6ca4f68dec4a9980ba0f7eb85f6baf56c8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "fa616bb32654d738e0c8731dc87dc81a81a24294b31416bb8b10657dbb3a0f91",
+					"occupancy_16_sha256": "02a706aea125f59dc783c71b23f625a7f666f5d2f5d2f4ee68be20c553283520",
+					"occupied_cells": 120,
+					"triangle_count": 492
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 12,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "utility_junction"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5165715217590332,
+					0.12850689888000488
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "253db7106ac2eb0c320c697646307d00d51bfa77d7e3f94a63ef8cb8b293c8f0",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.335999995470047,
+						0.0,
+						-0.12850689888000488
+					],
+					"size": [
+						0.671999990940094,
+						1.0331430435180664,
+						0.25701379776000977
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 37,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "253db7106ac2eb0c320c697646307d00d51bfa77d7e3f94a63ef8cb8b293c8f0",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "d9e1e24b20faaa9757f9ed42179f3dda418573519c002a2c92b5f7717a9c8cec",
+					"occupancy_16_sha256": "322f3da871c09150e5fc1b3dd90242652994670b0fa8e7de2a2bfc5884618a80",
+					"occupied_cells": 108,
+					"triangle_count": 436
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 10,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "utility_junction"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.534000039100647,
+					0.14043749868869781
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "339e98c82675a4bc0621c025485daeb659df396024fc7d086536dc88f5ccac4e",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.4749999940395355,
+						0.0,
+						-0.14043749868869781
+					],
+					"size": [
+						0.949999988079071,
+						1.068000078201294,
+						0.28087499737739563
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 44,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "339e98c82675a4bc0621c025485daeb659df396024fc7d086536dc88f5ccac4e",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "511cc0fc2af2650ad235e9c4a3dbf4c828263872603935be66acc4da54ce04d6",
+					"occupancy_16_sha256": "d120bb38860ba2ce3b6ab951249ffe223c43e97eea3c507a559291f3c4798a88",
+					"occupied_cells": 150,
+					"triangle_count": 504
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 10,
+				"surfaces": 3,
+				"text": [],
+				"triangles": 504,
+				"vertices": 1512
+			},
+			"type_id": "utility_meter_pair"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.534000039100647,
+					0.14043749868869781
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "ff5b33e4528db18c6efe57769a962b5ecccde41d87617c06a939ef18349d76b5",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.4749999940395355,
+						0.0,
+						-0.14043749868869781
+					],
+					"size": [
+						0.949999988079071,
+						1.068000078201294,
+						0.28087499737739563
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 42,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "ff5b33e4528db18c6efe57769a962b5ecccde41d87617c06a939ef18349d76b5",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "455526b7d67de327d0275470a8df74aa8a2b889bc1b6e070608bacf3479cbc9c",
+					"occupancy_16_sha256": "a94fff0e8aa3ca13342742251a4719c0d8a99a3a3cb6926a00555482ba13119c",
+					"occupied_cells": 147,
+					"triangle_count": 492
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 10,
+				"surfaces": 3,
+				"text": [],
+				"triangles": 492,
+				"vertices": 1476
+			},
+			"type_id": "utility_meter_pair"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.534000039100647,
+					0.14043749868869781
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "d292706c4c58f960c680aced46fd483fe07d327ff88c9fc5c8f09e4acc98ec2b",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.4749999940395355,
+						0.0,
+						-0.14043749868869781
+					],
+					"size": [
+						0.949999988079071,
+						1.068000078201294,
+						0.28087499737739563
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 39,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "d292706c4c58f960c680aced46fd483fe07d327ff88c9fc5c8f09e4acc98ec2b",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "8ed93d8fdf6f54e97255fe5797002e36e00bacd6dc1624de1f5e4c9765175c98",
+					"occupancy_16_sha256": "327d7cf2e9957773139f421762c37e3251932559124c2fe6115d8b45593a195c",
+					"occupied_cells": 123,
+					"triangle_count": 412
+				},
+				"mesh_nodes": 3,
+				"physics_bodies": 0,
+				"source_part_count": 8,
+				"surfaces": 3,
+				"text": [],
+				"triangles": 412,
+				"vertices": 1236
+			},
+			"type_id": "utility_meter_pair"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "5348e3aa35fb265cb55abb7909593321ad85283d50b5749368233a246dc83349",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.6345000267028809,
+						0.0,
+						-0.4547500014305115
+					],
+					"size": [
+						1.2690000534057617,
+						1.6630949974060059,
+						0.909500002861023
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 31,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "5348e3aa35fb265cb55abb7909593321ad85283d50b5749368233a246dc83349",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "a7559d696f2a3dc17f7735444cd6bfb37653b7cab85de8c80282195079e07e26",
+					"occupancy_16_sha256": "9da8d7df885565acbf29df7a43b04c91a06949dd94cc1f066db1e1347a129f62",
+					"occupied_cells": 106,
+					"triangle_count": 436
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 12,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 436,
+				"vertices": 1308
+			},
+			"type_id": "satellite_dish"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "878a6444a15fcc2fcc53c717da1f0370ce8a4eb2bddd5a61b24a4f32e8614fe8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.6345000267028809,
+						0.0,
+						-0.3997500240802765
+					],
+					"size": [
+						1.2690000534057617,
+						1.6630949974060059,
+						0.799500048160553
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 27,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "878a6444a15fcc2fcc53c717da1f0370ce8a4eb2bddd5a61b24a4f32e8614fe8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "27fbc46f54a30156669780ae96ea09f394553c01f0c76f15ec05556f83038329",
+					"occupancy_16_sha256": "3acb2f1fa99e1bd4024857006c64b9d54f59701ee8554f7b31cf25b71f680f9f",
+					"occupied_cells": 110,
+					"triangle_count": 420
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 12,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "satellite_dish"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "fcd4ae53eaf8c7c3e833db182fda0cbf93898b10a029eb1c59cd5257868ec50a",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.6345000267028809,
+						0.0,
+						-0.32956308126449585
+					],
+					"size": [
+						1.2690000534057617,
+						1.6630949974060059,
+						0.6591261625289917
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 20,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "fcd4ae53eaf8c7c3e833db182fda0cbf93898b10a029eb1c59cd5257868ec50a",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "a03006b6568613b4acb00513453f7573c9e7f9c094cd4ace2169a2ca21b9da6a",
+					"occupancy_16_sha256": "661366cc6f9c8b2f47d6c644c21d764979b539326c3dde893595f9f391b9c2a0",
+					"occupied_cells": 87,
+					"triangle_count": 304
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 9,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 304,
+				"vertices": 912
+			},
+			"type_id": "satellite_dish"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "e31947d2f50ff72f25cbb7461cab7e69b6ce4d9e3e8281fcc661fdfedc5bb018",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8600000143051147,
+						0.0,
+						-0.6510000228881836
+					],
+					"size": [
+						1.7200000286102295,
+						2.2800002098083496,
+						1.3020000457763672
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 27,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "e31947d2f50ff72f25cbb7461cab7e69b6ce4d9e3e8281fcc661fdfedc5bb018",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "ab8dd1206aef4c66504c2f5477595c4bf9288d3cd95cd4158da76f25364831a4",
+					"occupancy_16_sha256": "099e72af532512df380b06bb69a77d73847c0c075dab998ea0a29dd13dc92327",
+					"occupied_cells": 115,
+					"triangle_count": 556
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 18,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 556,
+				"vertices": 1668
+			},
+			"type_id": "tv_antenna"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "e430c91eb5035a2085755449a29d0445857d34d2af1f5da422f8edd44357ee98",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8600000143051147,
+						0.0,
+						-0.5553799867630005
+					],
+					"size": [
+						1.7200000286102295,
+						2.022566318511963,
+						1.110759973526001
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 26,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "e430c91eb5035a2085755449a29d0445857d34d2af1f5da422f8edd44357ee98",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "da76439b1308dceb966cf5df77cb34f4fc4da447c5405500aa54f236f7ecf606",
+					"occupancy_16_sha256": "39d36934054fd808e8d02e1f39f4948b8983fc0c884baefb94946e4d99e51da8",
+					"occupied_cells": 100,
+					"triangle_count": 528
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 17,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 528,
+				"vertices": 1584
+			},
+			"type_id": "tv_antenna"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "16290df5b87a7a1f5904f5e40ef20bb100ae7a8a57074e2b337fa5608fb6eaf8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8600000143051147,
+						0.0,
+						-0.5172826051712036
+					],
+					"size": [
+						1.7200000286102295,
+						2.0221450328826904,
+						1.0345652103424072
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 24,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "16290df5b87a7a1f5904f5e40ef20bb100ae7a8a57074e2b337fa5608fb6eaf8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "bbc750150212bcbfbb111fc79fae22823ab7a775f3717e023c6fefde281391b6",
+					"occupancy_16_sha256": "953b201938bc8956e7e01c485544c1cddb828f12b4499c9fb8271857c6b57042",
+					"occupied_cells": 92,
+					"triangle_count": 472
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 15,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 472,
+				"vertices": 1416
+			},
+			"type_id": "tv_antenna"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "74c2dd6400e82a5e4ee7aeb4ada7839136304b95042d8af4459bb2da46731ca9",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8318699598312378,
+						0.0,
+						-0.7434788942337036
+					],
+					"size": [
+						1.6637399196624756,
+						1.6417499780654907,
+						1.4869577884674072
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 22,
+				"collision_shapes": 22,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "74c2dd6400e82a5e4ee7aeb4ada7839136304b95042d8af4459bb2da46731ca9",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "992c20698e6bdc459a1a64e34e8adf06965ece4263ba5a6cdb2fa56261e01d42",
+					"occupancy_16_sha256": "c3dca3276a294021ea8a34df79478c71eedc570ed228c6c54849cd6a8d5e8d8b",
+					"occupied_cells": 122,
+					"triangle_count": 448
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 13,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 448,
+				"vertices": 1344
+			},
+			"type_id": "tank_round_short"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "3ec3d127452a4fa761a6d88552ec2094d183d93b34e69f6deddb7c1ba8a22fb8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8318699598312378,
+						0.0,
+						-0.7434788942337036
+					],
+					"size": [
+						1.6637399196624756,
+						1.6417499780654907,
+						1.4869577884674072
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 36,
+				"collision_shapes": 36,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "3ec3d127452a4fa761a6d88552ec2094d183d93b34e69f6deddb7c1ba8a22fb8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "694f5fa328ba585ecbcc07c07eefd933ecc32c0473278acfcfc3cca183192473",
+					"occupancy_16_sha256": "75b595ccb52c52d647963385f60044840865004ce1c3519497e1ac79ec11f1e3",
+					"occupied_cells": 132,
+					"triangle_count": 512
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 13,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 512,
+				"vertices": 1536
+			},
+			"type_id": "tank_round_short"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "7bddeb5e0268983bfe3be362b9073e5552f1931de4dd44d58c709815493a3555",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8318699598312378,
+						0.0,
+						-0.7434788942337036
+					],
+					"size": [
+						1.6637399196624756,
+						1.5056250095367432,
+						1.4869577884674072
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 31,
+				"collision_shapes": 31,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "7bddeb5e0268983bfe3be362b9073e5552f1931de4dd44d58c709815493a3555",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "5c6fd436a305c1b504b5380a3c92656f7eae3ae62c6a3fb5dec99c38ba1a8b75",
+					"occupancy_16_sha256": "7f5923c39b5213dfe56934d1dd16d4cae2757064da39ba3c53700fd15d539c8a",
+					"occupied_cells": 104,
+					"triangle_count": 444
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 12,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 444,
+				"vertices": 1332
+			},
+			"type_id": "tank_round_short"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "e70183afcabc874264338ce2c74bcf291cf561f06ac6d861dc02dc9cc96d23d0",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8772000074386597,
+						0.0,
+						-0.8342667818069458
+					],
+					"size": [
+						1.7544000148773193,
+						3.7619998455047607,
+						1.6685335636138916
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 32,
+				"collision_shapes": 32,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "e70183afcabc874264338ce2c74bcf291cf561f06ac6d861dc02dc9cc96d23d0",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "9f53fcaebc316873fb049a1b3a5e38f213f1cde0f84a54784c63959de4cc7a0d",
+					"occupancy_16_sha256": "e1330bea73218ae10abbaf00307252c7e7a5820e2258ec7a98cb1ad966c2707f",
+					"occupied_cells": 96,
+					"triangle_count": 472
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 14,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 472,
+				"vertices": 1416
+			},
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "276d995067904e94678671e08d643ec5f3de4d24d0d2f9ee572e34ade55084f8",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8772000074386597,
+						0.0,
+						-0.8342667818069458
+					],
+					"size": [
+						1.7544000148773193,
+						3.7619998455047607,
+						1.6685335636138916
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 37,
+				"collision_shapes": 37,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "276d995067904e94678671e08d643ec5f3de4d24d0d2f9ee572e34ade55084f8",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "58705c233c52592b84e00c9690af7252d03ca24632714b196d1f2f29ac18c301",
+					"occupancy_16_sha256": "8c61a908315ea720a6d099b1bc6cecc9720de7b8af92ee578d9fe235b62cfacb",
+					"occupied_cells": 98,
+					"triangle_count": 500
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 14,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 500,
+				"vertices": 1500
+			},
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "22d95e2bb434ea172b2bda55d0e61637f20454e06d0ab2f531637db516e7e949",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8772000074386597,
+						0.0,
+						-0.8342667818069458
+					],
+					"size": [
+						1.7544000148773193,
+						3.7619998455047607,
+						1.6685335636138916
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 31,
+				"collision_shapes": 31,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "22d95e2bb434ea172b2bda55d0e61637f20454e06d0ab2f531637db516e7e949",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "79749ece3106256f9c59bf5084dfd2fc7b8ccb35f8242bc107c36a5ca8d52f95",
+					"occupancy_16_sha256": "7204f6616ea1c3211133976ec75038c9d9ee335a904b44145b1b361345362a0d",
+					"occupied_cells": 82,
+					"triangle_count": 420
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 12,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "tank_tower_cone"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "93480582afbf7a68f995b0097f9b36722c1d294aaf687dfcbb5e4c987f1cb9e7",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.3446992635726929,
+						0.0,
+						-0.49264729022979736
+					],
+					"size": [
+						2.6893985271453857,
+						1.4140000343322754,
+						0.9852945804595947
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 34,
+				"collision_shapes": 34,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "93480582afbf7a68f995b0097f9b36722c1d294aaf687dfcbb5e4c987f1cb9e7",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "0c11e79bdf8a235c255f1ff41005a8df7ba2e8365a8c31b02cd45d1baac49619",
+					"occupancy_16_sha256": "3aafe93c26a09b34b8469e53c2730d2f5f55f18b77fc6065aa4eb2862b1b95ec",
+					"occupied_cells": 130,
+					"triangle_count": 368
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 7,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 368,
+				"vertices": 1104
+			},
+			"type_id": "tank_horizontal"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "24839e2272d632eb6b5fdaa4f41eaf1c3dc9f123b6859b9da583d3958c019e82",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.2396994829177856,
+						0.0,
+						-0.49264729022979736
+					],
+					"size": [
+						2.4793989658355713,
+						1.4140000343322754,
+						0.9852945804595947
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 37,
+				"collision_shapes": 37,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "24839e2272d632eb6b5fdaa4f41eaf1c3dc9f123b6859b9da583d3958c019e82",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "d6dd7c2ce49b98b3602a68c75447b8d26faf016022561a19d15a3e93cb6554a9",
+					"occupancy_16_sha256": "d5495542fd796cc5fc55c0c27ae9140ab4aa6caf42417ae142b882b1e32f3e34",
+					"occupied_cells": 130,
+					"triangle_count": 376
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 7,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 376,
+				"vertices": 1128
+			},
+			"type_id": "tank_horizontal"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "6a56effa949e1bfa0c4453e168efe5b2b2d0f19f898d7d62dcc0e98f51a8088f",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.2396992444992065,
+						0.0,
+						-0.47582364082336426
+					],
+					"size": [
+						2.479398488998413,
+						1.343999981880188,
+						0.9516472816467285
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 30,
+				"collision_shapes": 30,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "6a56effa949e1bfa0c4453e168efe5b2b2d0f19f898d7d62dcc0e98f51a8088f",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "2c0b1c818b0fdf126f861681008eca99f02a1b13ef607fdbfd8fa77fa3aeb382",
+					"occupancy_16_sha256": "9561307a354808c09ea831733dac441e9e1bfb6bb04ec15fe9e49e23d097cd44",
+					"occupied_cells": 102,
+					"triangle_count": 292
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 6,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 292,
+				"vertices": 876
+			},
+			"type_id": "tank_horizontal"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "508455bb230bcb88b69c49cf9be4ca6c249b1ac6de6a0331be4f97dc2e8b9363",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.949999988079071,
+						0.0,
+						-0.7589999437332153
+					],
+					"size": [
+						1.899999976158142,
+						2.0310001373291016,
+						1.5179998874664307
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 22,
+				"collision_shapes": 22,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "508455bb230bcb88b69c49cf9be4ca6c249b1ac6de6a0331be4f97dc2e8b9363",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "68e8ede25333b387700b11778ea79983a7d6503561054bbb869d7066702f5c07",
+					"occupancy_16_sha256": "446678e8ae29484df71c89f3ddee568c5f29a0994358ba2cce87384a35c20cf7",
+					"occupied_cells": 126,
+					"triangle_count": 624
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 22,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 624,
+				"vertices": 1872
+			},
+			"type_id": "tank_rect"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "15b52b32dae3d62aa828b63ebefbee1169ab8e11db16a5882d12502005e71670",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.9599999785423279,
+						0.0,
+						-0.7590000629425049
+					],
+					"size": [
+						1.9199999570846558,
+						2.0310001373291016,
+						1.5180001258850098
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 20,
+				"collision_shapes": 20,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "15b52b32dae3d62aa828b63ebefbee1169ab8e11db16a5882d12502005e71670",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "60d0d0fca77a394cb097f14edc0edf86d8f22fdcd957dc1011b364bd2b22b761",
+					"occupancy_16_sha256": "4bc400a00b06bfba5a303e9df8279afd06ac573e014f4969becb964f25a896a8",
+					"occupied_cells": 132,
+					"triangle_count": 568
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 20,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 568,
+				"vertices": 1704
+			},
+			"type_id": "tank_rect"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "e0c2b3d9a469c1c2823865c3101a68b1acf1479bad717fee8b5355f87ba77661",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.9599999785423279,
+						0.0,
+						-0.7590000629425049
+					],
+					"size": [
+						1.9199999570846558,
+						1.8700000047683716,
+						1.5180001258850098
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 15,
+				"collision_shapes": 15,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "e0c2b3d9a469c1c2823865c3101a68b1acf1479bad717fee8b5355f87ba77661",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "4dfc95ebe37a0564042cab5155a8c8658f78ed92b5d9bd49eb7484a06c65e229",
+					"occupancy_16_sha256": "6aaa381d9352e56dc147c8b1d0ea7491e306145cf5f031c9b36c45cb08d39fe9",
+					"occupied_cells": 94,
+					"triangle_count": 420
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 1,
+				"source_part_count": 15,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "tank_rect"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.471228837966919,
+					0.2699700593948364
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "4aad7b040330342e19a42f4f19db03a89e25483e5b99326d3b306f4643b68f02",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.18435868620872498,
+						0.0,
+						-0.2699700593948364
+					],
+					"size": [
+						0.36871737241744995,
+						2.942457675933838,
+						0.5399401187896729
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 52,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "4aad7b040330342e19a42f4f19db03a89e25483e5b99326d3b306f4643b68f02",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "6af3130dd82cfa11f8432e76b26802965249f436a870a5f8c461ff7f6a4d88f0",
+					"occupancy_16_sha256": "e10d996398b896c6e58fe347598df76b44b7d712bc5b516ea56546bd73dce7d5",
+					"occupied_cells": 147,
+					"triangle_count": 456
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 7,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 456,
+				"vertices": 1368
+			},
+			"type_id": "pipe_downspout"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.471228837966919,
+					0.2699700593948364
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "bebc347429b48b229bafdfcd6de8427be2b9e0acee1f6ffd31aeee9cdcd9674d",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.18435868620872498,
+						0.0,
+						-0.2699700593948364
+					],
+					"size": [
+						0.36871737241744995,
+						2.942457675933838,
+						0.5399401187896729
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 60,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "bebc347429b48b229bafdfcd6de8427be2b9e0acee1f6ffd31aeee9cdcd9674d",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "1ec8e980ef0190bb8ea67278d0e717aa83456935d1f98e16d9c17db3b339d1e4",
+					"occupancy_16_sha256": "b79facb2de6c1311a48cabc8d1240cc8d64fb78909636406dd5da2e152499216",
+					"occupied_cells": 184,
+					"triangle_count": 528
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 8,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 528,
+				"vertices": 1584
+			},
+			"type_id": "pipe_downspout"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.1212499141693115,
+					0.17614133656024933
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "86a367e9f8dba6e298fec8d9a1d1e0c831b3e51f2708f20b083aa62083cd3747",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.1101749986410141,
+						0.0,
+						-0.17614133656024933
+					],
+					"size": [
+						0.2203499972820282,
+						2.242499828338623,
+						0.35228267312049866
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 38,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "86a367e9f8dba6e298fec8d9a1d1e0c831b3e51f2708f20b083aa62083cd3747",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "ec8094c42739a9732ac97908b10ea6dac24c9f4ade3bc80997d9059caa63a96e",
+					"occupancy_16_sha256": "39d54f8fc4c89d9351530bc9a45455496f236ef86ec7ab93b35698a3e3dbab68",
+					"occupied_cells": 104,
+					"triangle_count": 352
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 6,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 352,
+				"vertices": 1056
+			},
+			"type_id": "pipe_downspout"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.53125,
+					0.1840294450521469
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "286fe9b17695b03740a774ca1f41333f8c3d3383bf1f76099dde47dc0cd51c35",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5202499628067017,
+						0.0,
+						-0.1840294450521469
+					],
+					"size": [
+						1.0404999256134033,
+						1.0625,
+						0.3680588901042938
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 60,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "286fe9b17695b03740a774ca1f41333f8c3d3383bf1f76099dde47dc0cd51c35",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "d9a4730c61e6e1a707f57f2fd4dd212ea4b8c1125240c32accc1cb08f5032c92",
+					"occupancy_16_sha256": "2da25ed019a1b1069109416b0fb836f8aa17a9a1a9546b41de3feb015f24e8f3",
+					"occupied_cells": 156,
+					"triangle_count": 480
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 6,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 480,
+				"vertices": 1440
+			},
+			"type_id": "pipe_elbow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.53125,
+					0.1840294450521469
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "205ae4ce53bf515a6ae86684cdb35a379ab505448676fe8e6204240b1522053b",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5202499628067017,
+						0.0,
+						-0.1840294450521469
+					],
+					"size": [
+						1.0404999256134033,
+						1.0625,
+						0.3680588901042938
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 48,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "205ae4ce53bf515a6ae86684cdb35a379ab505448676fe8e6204240b1522053b",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "94dbd0f73de55b18eae492da7e8815e31024338c5ea1b995f56627c136b85af6",
+					"occupancy_16_sha256": "a38087d6838183e9a907f80659f7ff60b7fe8604c4fda03535350fab79185051",
+					"occupied_cells": 134,
+					"triangle_count": 392
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 5,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 392,
+				"vertices": 1176
+			},
+			"type_id": "pipe_elbow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.53125,
+					0.1840294450521469
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "a2f4dde9f5fabfc081ba849f6015079d18887b5abab63fbe0c11771ae24d17ce",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5202499628067017,
+						0.0,
+						-0.1840294450521469
+					],
+					"size": [
+						1.0404999256134033,
+						1.0625,
+						0.3680588901042938
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 38,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "a2f4dde9f5fabfc081ba849f6015079d18887b5abab63fbe0c11771ae24d17ce",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "db783355b36897a9b528fe7bc603f13ac136f1432ff213829325942c0838d46a",
+					"occupancy_16_sha256": "1ff7a69f2276d50ece3b89f2e430e1e3827b3992df2d8c7dc51ad4be59f924c5",
+					"occupied_cells": 106,
+					"triangle_count": 308
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 4,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "pipe_elbow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.4436250329017639,
+					0.23966625332832336
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "8b39f5a9979189ce33e1c5ac3dd26cd7af18840ed0086b08a8d28d366b7dc390",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.7360000014305115,
+						0.0,
+						-0.23966625332832336
+					],
+					"size": [
+						1.472000002861023,
+						0.8872500658035278,
+						0.47933250665664673
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 45,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "8b39f5a9979189ce33e1c5ac3dd26cd7af18840ed0086b08a8d28d366b7dc390",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "115eac8f2f4a28169137e2b0b24e835c861488215a4a436e44b3ae238d16c94d",
+					"occupancy_16_sha256": "7ca72a0ed16e2994947791710c439ec6137fee11c523d778d37658744b847a6b",
+					"occupied_cells": 173,
+					"triangle_count": 476
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 9,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 476,
+				"vertices": 1428
+			},
+			"type_id": "pipe_t_valve"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.4111250042915344,
+					0.23966625332832336
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "a1f66aca6d706dcdc478a70e1ea500aff144ea52c3ba770886bc729ea77f23c9",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.6399999856948853,
+						0.0,
+						-0.23966625332832336
+					],
+					"size": [
+						1.2799999713897705,
+						0.8222500085830688,
+						0.47933250665664673
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 41,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "a1f66aca6d706dcdc478a70e1ea500aff144ea52c3ba770886bc729ea77f23c9",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "2f5162703f4d2407922c9aa97b2c0d936a89bded10443d379f73d829f3c6e4c1",
+					"occupancy_16_sha256": "ac4ed48b792889bdc3388e58d11c6bfdad066fd41ff2d3ffbb6596eb5159b6bc",
+					"occupied_cells": 168,
+					"triangle_count": 432
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 8,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 432,
+				"vertices": 1296
+			},
+			"type_id": "pipe_t_valve"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.37862497568130493,
+					0.19686871767044067
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "bf5f465580f89fa46b8103ad749fa22353384be7c915170332fe7791333a5858",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5440000295639038,
+						0.0,
+						-0.19686871767044067
+					],
+					"size": [
+						1.0880000591278076,
+						0.7572499513626099,
+						0.39373743534088135
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 37,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "bf5f465580f89fa46b8103ad749fa22353384be7c915170332fe7791333a5858",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "f743fb3cfad85afd8458458a7e80d668304ead1d89263fd8ed513bac737f00bb",
+					"occupancy_16_sha256": "c8346058c991e8290ea73b16dff28ed17dd4bdffc43c58b2add00e61a549ade2",
+					"occupied_cells": 160,
+					"triangle_count": 380
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 7,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 380,
+				"vertices": 1140
+			},
+			"type_id": "pipe_t_valve"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.2351207733154297,
+					0.21318578720092773
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "755a040b5cc0b2ca76337802a5260ce394cc2ead83cc0b65404b40ac9d851787",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5025359392166138,
+						0.0,
+						-0.21318578720092773
+					],
+					"size": [
+						1.0050718784332275,
+						2.4702415466308594,
+						0.42637157440185547
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 68,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "755a040b5cc0b2ca76337802a5260ce394cc2ead83cc0b65404b40ac9d851787",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "b6c443ea0d2875f3b860b173280d1a3e0daba997c495e70718a0e687f0a6fa91",
+					"occupancy_16_sha256": "53bd87acc6286ca32ddf054acee999a00d530beed657ab4eb6477f800e42953c",
+					"occupied_cells": 132,
+					"triangle_count": 704
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 14,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 704,
+				"vertices": 2112
+			},
+			"type_id": "pipe_bundle"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					1.2351207733154297,
+					0.21318578720092773
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "4446d3b2cba0fe868c6f923d1ae33387ae4349067a8e8520b3b7a437a619dce5",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5025359392166138,
+						0.0,
+						-0.21318578720092773
+					],
+					"size": [
+						1.0050718784332275,
+						2.4702415466308594,
+						0.42637157440185547
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 77,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "4446d3b2cba0fe868c6f923d1ae33387ae4349067a8e8520b3b7a437a619dce5",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "b39002d82e24bb6371c3209525bc3458ea9370831e2bcc38ce6cb4a6b7c500ea",
+					"occupancy_16_sha256": "6f7510deff9444d3acb5b3e17efb23388ff2331537e8b2345eb4d39a385551af",
+					"occupied_cells": 156,
+					"triangle_count": 780
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 15,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 780,
+				"vertices": 2340
+			},
+			"type_id": "pipe_bundle"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.8943125009536743,
+					0.1448582410812378
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "7d75ba5b6ecb0ab3a3ccaa1a01f295c8557663ab82cdc1779f33ff5c3e82774c",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.46287500858306885,
+						0.0,
+						-0.1448582410812378
+					],
+					"size": [
+						0.9257500171661377,
+						1.7886250019073486,
+						0.2897164821624756
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 35,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "7d75ba5b6ecb0ab3a3ccaa1a01f295c8557663ab82cdc1779f33ff5c3e82774c",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "35fe0a61474a6307e901cbbf427f836cc8241021315ee237f96a5c93792008ef",
+					"occupancy_16_sha256": "cdbb3716780e22336edcdbc27c2f964cac1afe3b0b477e9478d6e4cc943f8e72",
+					"occupied_cells": 96,
+					"triangle_count": 452
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 11,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 452,
+				"vertices": 1356
+			},
+			"type_id": "pipe_bundle"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "acb60e623f3fc9dbf6f09ff53865510ac69f3c35ff08c8a7b19872747842eeba",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5575000047683716,
+						0.0,
+						-0.9955000281333923
+					],
+					"size": [
+						1.1150000095367432,
+						0.8650000095367432,
+						1.9910000562667847
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 16,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "acb60e623f3fc9dbf6f09ff53865510ac69f3c35ff08c8a7b19872747842eeba",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "f71ca3a2857c4f8a28e8121aaffe4a6e9457456b5c2364cad1189da99aeffa63",
+					"occupancy_16_sha256": "5bd8f56e3a8b37affe37a17cf5b8659e9f1c92bd0ebbf8e022960511106e5bb3",
+					"occupied_cells": 52,
+					"triangle_count": 448
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 16,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 448,
+				"vertices": 1344
+			},
+			"type_id": "duct_straight"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "cef630ee5cf23a63affb89322ec4b5b58576d34f3f7a094eb3c8e76c9767e1d1",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5575000047683716,
+						0.0,
+						-0.7755000591278076
+					],
+					"size": [
+						1.1150000095367432,
+						0.8650000095367432,
+						1.5510001182556152
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 14,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "cef630ee5cf23a63affb89322ec4b5b58576d34f3f7a094eb3c8e76c9767e1d1",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "c75f8c56ad2e4eafd8a859084be867c8a306ca91247b9d54fa69d418403c5cf9",
+					"occupancy_16_sha256": "6e0cd461452738e700404e15f71889cda3476f15e974c4b2a497381f4015cba8",
+					"occupied_cells": 49,
+					"triangle_count": 392
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 14,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 392,
+				"vertices": 1176
+			},
+			"type_id": "duct_straight"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "86f50a132b8364a26fc9cd73768f0dfb10de60235d32f0d799f8e859d395da97",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5575000047683716,
+						0.0,
+						-0.5555000305175781
+					],
+					"size": [
+						1.1150000095367432,
+						0.8650000095367432,
+						1.1110000610351563
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 11,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "86f50a132b8364a26fc9cd73768f0dfb10de60235d32f0d799f8e859d395da97",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "be565b6fbf2dbfb83067c1607912670872a8ee00e871bc4a87a1e7937cb1dcd4",
+					"occupancy_16_sha256": "379e08482851e845da49556e3f1d2ba6b3c5f21d4f770654481664680488fa1f",
+					"occupied_cells": 55,
+					"triangle_count": 308
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 11,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "duct_straight"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "ec747798b6449a31cfd0eafe7dbd988042f4a99bd130ee65722b75d4ec8e839c",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.893750011920929,
+						0.0,
+						-0.9062374830245972
+					],
+					"size": [
+						1.787500023841858,
+						0.9724999666213989,
+						1.8124749660491943
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 21,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "ec747798b6449a31cfd0eafe7dbd988042f4a99bd130ee65722b75d4ec8e839c",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "7c3a3df22c108f453570551837365c578234cca9110d414b96575ac786a4aa8c",
+					"occupancy_16_sha256": "e7b5cd42f057bf906f2739e40f1bc56e493bd42193af33fa6ed6c8bcc404c848",
+					"occupied_cells": 68,
+					"triangle_count": 588
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 21,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 588,
+				"vertices": 1764
+			},
+			"type_id": "duct_elbow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "5d37ea5f2b8a6fb6c5a817a629dad05af17d1b515ed0bf626b60abf9f66275c0",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8510000705718994,
+						0.0,
+						-0.9100765585899353
+					],
+					"size": [
+						1.7020001411437988,
+						0.9756738543510437,
+						1.8201531171798706
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 17,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "5d37ea5f2b8a6fb6c5a817a629dad05af17d1b515ed0bf626b60abf9f66275c0",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "72be150dcb87b74ec27e2899f516b03f24917f9b2c9b8d24e9f10da4f4ccbda8",
+					"occupancy_16_sha256": "9a0b84dbf2a2d7d0b2d92d44f79091dc09ea8023f2be1e1e22546af1a4b82284",
+					"occupied_cells": 63,
+					"triangle_count": 476
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 17,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 476,
+				"vertices": 1428
+			},
+			"type_id": "duct_elbow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "ef411ac16a488744e557986ac99fdf1ba090b9b99ce365102774bb07e4f66d5e",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.8082500100135803,
+						0.0,
+						-0.9102092981338501
+					],
+					"size": [
+						1.6165000200271606,
+						0.9701147079467773,
+						1.8204185962677002
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 13,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "ef411ac16a488744e557986ac99fdf1ba090b9b99ce365102774bb07e4f66d5e",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "55f2d59d230c9273e5915d15456e6d501455b000af52ea9558e6ab7a1de144be",
+					"occupancy_16_sha256": "23fd3aa27509f665b4644c7edab41707ab0d18e66d14801d94a4f18669855907",
+					"occupied_cells": 47,
+					"triangle_count": 364
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 13,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 364,
+				"vertices": 1092
+			},
+			"type_id": "duct_elbow"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5519999265670776,
+					0.12771689891815186
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "ed8d03a0363359c41f4738da398221f2a947d795e1fb445db544c480ce7b5dea",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.7267500162124634,
+						0.0,
+						-0.12771689891815186
+					],
+					"size": [
+						1.4535000324249268,
+						1.1039998531341553,
+						0.2554337978363037
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 11,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "ed8d03a0363359c41f4738da398221f2a947d795e1fb445db544c480ce7b5dea",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "e05c216815ccc6a30547f9cee30badb1e0d41b785005af3dc490b9c284ec7c2f",
+					"occupancy_16_sha256": "5d75c6637d5753a8b7c566c4d9c060b9bf6d18dd92612ebdcd4f4fa6d7915b2d",
+					"occupied_cells": 104,
+					"triangle_count": 308
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 11,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "vent_louver"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5291497111320496,
+					0.12669959664344788
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "ebc69746b17d1df852b6968e2b02a3c8b9ac10e2cb5c756c094aef7e95dd35b6",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.7267500162124634,
+						0.0,
+						-0.12669959664344788
+					],
+					"size": [
+						1.4535000324249268,
+						1.0582994222640991,
+						0.25339919328689575
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "ebc69746b17d1df852b6968e2b02a3c8b9ac10e2cb5c756c094aef7e95dd35b6",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "75e86178838cb8ea3efe651b2b2c810a630990050d05702a81a4a56dd492f8c9",
+					"occupancy_16_sha256": "7226b5b2431da528a518c6ec4981d458046ef38a1eadd43805868bd7fd94196a",
+					"occupied_cells": 80,
+					"triangle_count": 252
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 9,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 252,
+				"vertices": 756
+			},
+			"type_id": "vent_louver"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5261249542236328,
+					0.12499910593032837
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "5f0dd1c844b85d8adf4d309f3ad661b9a6606a6fb0e1a2ec12da49cd08bf63d7",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.6633750200271606,
+						0.0,
+						-0.12499910593032837
+					],
+					"size": [
+						1.3267500400543213,
+						1.0522499084472656,
+						0.24999821186065674
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 5,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "5f0dd1c844b85d8adf4d309f3ad661b9a6606a6fb0e1a2ec12da49cd08bf63d7",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "6431ff09be5457376c0451150f0b47c8498a754c86ca2ecb230ac64ab77a57ac",
+					"occupancy_16_sha256": "0b680d00602e3bc42b4e27106aa5d46eb734722c8ed6269162f32376e6aaea0e",
+					"occupied_cells": 45,
+					"triangle_count": 140
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 5,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 140,
+				"vertices": 420
+			},
+			"type_id": "vent_louver"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "b9a33d8fad833e56533055a16b01c274963e3705aae4dcf07df57894a36ee048",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5519999861717224,
+						0.0,
+						-0.5249831676483154
+					],
+					"size": [
+						1.1039999723434448,
+						1.3095000982284546,
+						1.0499663352966309
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 25,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "b9a33d8fad833e56533055a16b01c274963e3705aae4dcf07df57894a36ee048",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "852e10f90ef73a14668b9cfcea3557e75afe887684c314c2d5df99a6d4f98fea",
+					"occupancy_16_sha256": "5507857874e86c1e6a0dd1a4a7ad1c8e0d0465c86ef400f24e284b40fa52fedf",
+					"occupied_cells": 100,
+					"triangle_count": 268
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 7,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 268,
+				"vertices": 804
+			},
+			"type_id": "vent_mushroom"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "1ff596dcd5feca22ae3aa9c22feb168860bb7ffa45d234aa521997a9e5be22af",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5519999265670776,
+						0.0,
+						-0.5249831676483154
+					],
+					"size": [
+						1.1039998531341553,
+						1.1744999885559082,
+						1.0499663352966309
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 21,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "1ff596dcd5feca22ae3aa9c22feb168860bb7ffa45d234aa521997a9e5be22af",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "053168c3daa3f916dbe419d8428d76b06f7264e18acb8268610397f62c8d5d81",
+					"occupancy_16_sha256": "580ebbf60e18d1b7d06fffa0bc481ed3f442bc2f0e55459f631237031df6f799",
+					"occupied_cells": 84,
+					"triangle_count": 232
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 6,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 232,
+				"vertices": 696
+			},
+			"type_id": "vent_mushroom"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "218ce6e1c6e9c2a5702783d5a312344a7fd77230ab72f1ece9fcdecc65de951e",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5519999265670776,
+						0.0,
+						-0.4374859929084778
+					],
+					"size": [
+						1.1039998531341553,
+						1.0394999980926514,
+						0.8749719858169556
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 17,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "218ce6e1c6e9c2a5702783d5a312344a7fd77230ab72f1ece9fcdecc65de951e",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "56d433d38d44444ef8013d431276a8a4b373c9e3587d3f9c25bf7eb2b410f14f",
+					"occupancy_16_sha256": "ff2b5bf8a8144bd815f39f417f559752fb29d329070c829ab0de73edb8bfaa15",
+					"occupied_cells": 75,
+					"triangle_count": 188
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 5,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 188,
+				"vertices": 564
+			},
+			"type_id": "vent_mushroom"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "305ebe588bc334004f89869ead31669d5370d39dc59bd76234ca470b7ee2dbfa",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5390000343322754,
+						0.0,
+						-0.48500001430511475
+					],
+					"size": [
+						1.0780000686645508,
+						2.183500051498413,
+						0.9700000286102295
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "305ebe588bc334004f89869ead31669d5370d39dc59bd76234ca470b7ee2dbfa",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "47025c79674d13298fd32a4e1a6fb9b282eee81e837613d243d76b95a5ea303e",
+					"occupancy_16_sha256": "00d04da1c03f4fb0f8e42bd212940ad0be12392893c7bf4cee862b1456604d91",
+					"occupied_cells": 72,
+					"triangle_count": 252
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 9,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 252,
+				"vertices": 756
+			},
+			"type_id": "chimney"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "14f4ae1570c29e7a3c495710c2b96c88a54042f4d7fd9ea71c89f1969d1e107c",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5390000343322754,
+						0.0,
+						-0.48500001430511475
+					],
+					"size": [
+						1.0780000686645508,
+						1.743499994277954,
+						0.9700000286102295
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 9,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "14f4ae1570c29e7a3c495710c2b96c88a54042f4d7fd9ea71c89f1969d1e107c",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "931468979d094d008cc30f1bc2def1236ecae9dd595d290a5fb2a2b6ea89b34e",
+					"occupancy_16_sha256": "71adcbe6b1b4e7cf70278764cab17707252021f5baf5f3ac033f53704ebecc34",
+					"occupied_cells": 88,
+					"triangle_count": 252
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 9,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 252,
+				"vertices": 756
+			},
+			"type_id": "chimney"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "75799ed3675d4235c110ee31ff4b2d4a3e181d2f35f85a3792cfc5fe4884f026",
+			"stats": {
+				"bounds": {
+					"position": [
+						-0.5390000343322754,
+						0.0,
+						-0.48500001430511475
+					],
+					"size": [
+						1.0780000686645508,
+						1.3034999370574951,
+						0.9700000286102295
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 7,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "75799ed3675d4235c110ee31ff4b2d4a3e181d2f35f85a3792cfc5fe4884f026",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "7b18590b1545cf33c375392294bd2852cc5da37e674ecdd8e3bc4f0764779fdc",
+					"occupancy_16_sha256": "49b07c1140f09290a22fa886bed77199e08d989d08066df538444c9d871d2061",
+					"occupied_cells": 69,
+					"triangle_count": 196
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 7,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 196,
+				"vertices": 588
+			},
+			"type_id": "chimney"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5715000629425049,
+					0.9089999198913574
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "c27a57af636b1e1c846957aa8e0ab155e1f7666095c658024e2b26f9ff8d4f2a",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.4879999160766602,
+						0.0,
+						-0.9089999198913574
+					],
+					"size": [
+						2.9759998321533203,
+						1.1430001258850098,
+						1.8179998397827148
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 15,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "c27a57af636b1e1c846957aa8e0ab155e1f7666095c658024e2b26f9ff8d4f2a",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "a27f7727138a681f15665763faddb3cd60b67fcadf492fd6e166812ca536481f",
+					"occupancy_16_sha256": "ed47a9c12530ea2fa17a8896b60a70642b1ffd2acab3d6e442ab37de2d85cd85",
+					"occupied_cells": 89,
+					"triangle_count": 420
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 15,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "awning_slope"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5715000629425049,
+					0.9089999198913574
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "70a5aec022edc77e472f694fd10a285019da6a99f15e00f06363d9b419a99bee",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.4879999160766602,
+						0.0,
+						-0.9089999198913574
+					],
+					"size": [
+						2.9759998321533203,
+						1.1430001258850098,
+						1.8179998397827148
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 13,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "70a5aec022edc77e472f694fd10a285019da6a99f15e00f06363d9b419a99bee",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "e8e3a051d8422a188facff7b3a9c665c0218b0508cf11ebc0f55db26eea4d36f",
+					"occupancy_16_sha256": "062758f4458ceb62428783ec0207a3686ee049e5072de8727626f1534a02164e",
+					"occupied_cells": 89,
+					"triangle_count": 364
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 13,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 364,
+				"vertices": 1092
+			},
+			"type_id": "awning_slope"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5715000629425049,
+					0.9089999198913574
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "7f13b75f158e84a5bfe0708d1a440ae5043554f06f7b55a84c13c18894391146",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.4879999160766602,
+						0.0,
+						-0.9089999198913574
+					],
+					"size": [
+						2.9759998321533203,
+						1.1430001258850098,
+						1.8179998397827148
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 11,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "7f13b75f158e84a5bfe0708d1a440ae5043554f06f7b55a84c13c18894391146",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "6a3c5bb6852f09854b84713ce64854502da8e9cccd13ded7934aa8043ce0ae61",
+					"occupancy_16_sha256": "bf59b7232defa6f681f507da7386022f7696dde5472fc2ea5f251715d4616ccc",
+					"occupied_cells": 74,
+					"triangle_count": 308
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 11,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 308,
+				"vertices": 924
+			},
+			"type_id": "awning_slope"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5819275975227356,
+					0.8922290802001953
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "1aaa5e1b2c23347f0e577d1069000de4400913f8550fb0730b32ddbb8f0b9f87",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.5225000381469727,
+						0.0,
+						-0.8922290802001953
+					],
+					"size": [
+						3.0450000762939453,
+						1.1638551950454712,
+						1.7844581604003906
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 43,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "1aaa5e1b2c23347f0e577d1069000de4400913f8550fb0730b32ddbb8f0b9f87",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "dbe831ef90ffd7b4c4fd68fea3b7f346b3403a5c6b2960ebe89f2800fa4ae53e",
+					"occupancy_16_sha256": "70cadcb585ec605cad765f5035a74f43efc2da707aa74e45847d2ea22e3bb0db",
+					"occupied_cells": 118,
+					"triangle_count": 1204
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 43,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 1204,
+				"vertices": 3612
+			},
+			"type_id": "awning_barrel"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5819275975227356,
+					0.8922290802001953
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "39fe09f05e1a6b4a35dc207c36739c154f18dca8d1055cf8c6d3908650336534",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.5225000381469727,
+						0.0,
+						-0.8922290802001953
+					],
+					"size": [
+						3.0450000762939453,
+						1.1638551950454712,
+						1.7844581604003906
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 40,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "39fe09f05e1a6b4a35dc207c36739c154f18dca8d1055cf8c6d3908650336534",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "9ef3a360f73e57f444f1e4959e630b60240a34ae7565492ea1fc96f7bf78baf5",
+					"occupancy_16_sha256": "1626ca5583e715649f8b2319a8cf7391393ec4dc2c65fa5a6c99282f26c6164a",
+					"occupied_cells": 116,
+					"triangle_count": 1120
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 40,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 1120,
+				"vertices": 3360
+			},
+			"type_id": "awning_barrel"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_back",
+				"position": [
+					0.0,
+					0.5819275975227356,
+					0.8922290802001953
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "c3c116aaa68fb589ae466d88067c1893379a903665a0e39118a41baa6bfa17e5",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.5225000381469727,
+						0.0,
+						-0.8922290802001953
+					],
+					"size": [
+						3.0450000762939453,
+						1.1638551950454712,
+						1.7844581604003906
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 23,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "c3c116aaa68fb589ae466d88067c1893379a903665a0e39118a41baa6bfa17e5",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "d662996bd1f0308e48512707dc561114492a085c2453e7a9fdd3fb5514a82f97",
+					"occupancy_16_sha256": "6eae7ceb4f5572c03f9d7381a993ef1d44de416cdf9389f489667e6e470b87a6",
+					"occupied_cells": 70,
+					"triangle_count": 644
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 23,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 644,
+				"vertices": 1932
+			},
+			"type_id": "awning_barrel"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "fresh",
+			"independent_geometry_sha256": "2ec40f78e0fd97c76fd3e9c58bf4f346fd29d289aa82b4bff960943275192eb9",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.5290873050689697,
+						0.0,
+						-1.0780000686645508
+					],
+					"size": [
+						3.0581746101379395,
+						3.1559998989105225,
+						2.1560001373291016
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 16,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "2ec40f78e0fd97c76fd3e9c58bf4f346fd29d289aa82b4bff960943275192eb9",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "43871d7b2c9cd1640dc0760f0be2d09583419324548f9d44b4967c948b5ab05d",
+					"occupancy_16_sha256": "5f3d4f4b6a9acca453b5a69f189d230b39bb1a3f7bc554f465f596faa881b0ed",
+					"occupied_cells": 66,
+					"triangle_count": 448
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 16,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 448,
+				"vertices": 1344
+			},
+			"type_id": "canopy_entry"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "damaged",
+			"independent_geometry_sha256": "7099e87311300eccb9e5cb283e339af2ea6a2c0b5880fcc0b976e4261f032378",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.5290873050689697,
+						0.0,
+						-1.0826913118362427
+					],
+					"size": [
+						3.0581746101379395,
+						3.1519179344177246,
+						2.1653826236724854
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 15,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "7099e87311300eccb9e5cb283e339af2ea6a2c0b5880fcc0b976e4261f032378",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "f45c9362094634e58ac6e1c66eebb441ddecc685302a32dd55e77b38efd5454a",
+					"occupancy_16_sha256": "0f85eeda852071f60b22fbc822e491400d0bc35d82c3b1722049f15c987a98b6",
+					"occupied_cells": 63,
+					"triangle_count": 420
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 15,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 420,
+				"vertices": 1260
+			},
+			"type_id": "canopy_entry"
+		},
+		{
+			"anchor": {
+				"basis": [
+					1,
+					0,
+					0,
+					0,
+					1,
+					0,
+					0,
+					0,
+					1
+				],
+				"front_axis": "-Z",
+				"name": "mount_roof",
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"up_axis": "+Y"
+			},
+			"condition": "ruined",
+			"independent_geometry_sha256": "046780b3ffa7689dedab8c523a72989bb91b6f4ecc043b6f4529fce098ec2e82",
+			"stats": {
+				"bounds": {
+					"position": [
+						-1.5245436429977417,
+						0.0,
+						-1.0893081426620483
+					],
+					"size": [
+						3.0490872859954834,
+						3.148700714111328,
+						2.1786162853240967
+					]
+				},
+				"budget": 1800,
+				"collision_proxy_count": 13,
+				"collision_shapes": 0,
+				"fingerprint": {
+					"algorithm": "quantized_sorted_triangles_v1",
+					"geometry_sha256": "046780b3ffa7689dedab8c523a72989bb91b6f4ecc043b6f4529fce098ec2e82",
+					"normalization": "AABB_unit_scale_translation_invariant_no_type_id_salt",
+					"normalized_sha256": "f3ecd9b1ba77ff0a7383a8698dfb7bbb8b42f1e6f58b660ccac4be589d9ec64e",
+					"occupancy_16_sha256": "46d4309b03e9d1888caaf4f77043e2a9af2d3b7717ca2d9362c43d7430036738",
+					"occupied_cells": 60,
+					"triangle_count": 364
+				},
+				"mesh_nodes": 2,
+				"physics_bodies": 0,
+				"source_part_count": 13,
+				"surfaces": 2,
+				"text": [],
+				"triangles": 364,
+				"vertices": 1092
+			},
+			"type_id": "canopy_entry"
+		}
+	],
+	"world_installation": "未执行"
+}

@@ -1,0 +1,46 @@
+{
+  "key": "west_roof",
+  "name": "左前翼楼屋顶平台",
+  "asset_id": "SEA-SCENE-TFL1-WEST-ROOF",
+  "family": "west_wing",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 12000,
+  "collection": "母版 | west_roof | 左前翼楼屋顶平台 v002",
+  "bounds_m": [
+    5.860001564025879,
+    7.720000267028809,
+    0.38999998569488525
+  ],
+  "datum_to_pivot": [
+    -14.440000534057617,
+    -1.0399999618530273,
+    0.0
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v002/component_packages/west_roof/west_roof.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v002/component_packages/west_roof/asset_manifest.json",
+  "source_version": "v002",
+  "instances": 1,
+  "source_sha256": "f6be7864e69084fb2b7ac3a352242e96e58059c38740be41736554267792840b",
+  "source_faces": 234,
+  "collision_mesh_candidates": [
+    "west_roof.concrete_0",
+    "west_roof.concrete_1",
+    "west_roof.concrete_2",
+    "west_roof.concrete_3",
+    "west_roof.coping_-17.37_-4.9",
+    "west_roof.coping_-17.37_-4.640000000000001",
+    "west_roof.coping_-17.14_2.6199999999999997"
+  ],
+  "mesh_objects": 39,
+  "triangles": 7332,
+  "glb_sha256": "b75c344d280dd800ebdc8d83e4af0521cc4a635d86735f30e445fe57dd72a4de",
+  "glb_filename": "west_roof.glb",
+  "version": "v002",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-WEST-ROOF"
+}

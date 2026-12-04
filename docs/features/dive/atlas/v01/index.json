@@ -1,0 +1,1004 @@
+{
+	"capture_date": "2026-12-03",
+	"dive_grid": {
+		"cell_m": 50,
+		"origin": [
+			-150.0,
+			-150.0
+		],
+		"regions": [
+			{
+				"columns": 2,
+				"first": "A1",
+				"last": "B7",
+				"rows": 7,
+				"source": "rooftop_ranch",
+				"surface": [
+					-150.0,
+					-150.0,
+					100.0,
+					350.0
+				],
+				"target": [
+					-18.0,
+					-24.0,
+					36.0,
+					48.0
+				]
+			},
+			{
+				"columns": 2,
+				"first": "C1",
+				"last": "D3",
+				"rows": 3,
+				"source": "zone2",
+				"surface": [
+					-50.0,
+					-150.0,
+					100.0,
+					150.0
+				],
+				"target": [
+					-18.0,
+					-24.0,
+					36.0,
+					48.0
+				]
+			},
+			{
+				"columns": 2,
+				"first": "C4",
+				"last": "D5",
+				"rows": 2,
+				"source": "home_seabed",
+				"surface": [
+					-50.0,
+					0.0,
+					100.0,
+					100.0
+				],
+				"target": [
+					-50.0,
+					0.0,
+					100.0,
+					100.0
+				]
+			},
+			{
+				"columns": 2,
+				"first": "C6",
+				"last": "D7",
+				"rows": 2,
+				"source": "zone1",
+				"surface": [
+					-50.0,
+					100.0,
+					100.0,
+					100.0
+				],
+				"target": [
+					-18.0,
+					-24.0,
+					36.0,
+					48.0
+				]
+			},
+			{
+				"columns": 4,
+				"first": "E1",
+				"last": "H3",
+				"rows": 3,
+				"source": "zone5",
+				"surface": [
+					50.0,
+					-150.0,
+					200.0,
+					150.0
+				],
+				"target": [
+					-18.0,
+					-24.0,
+					36.0,
+					48.0
+				]
+			},
+			{
+				"columns": 4,
+				"first": "E4",
+				"last": "H4",
+				"rows": 1,
+				"source": "neon_garden_quarter",
+				"surface": [
+					50.0,
+					0.0,
+					200.0,
+					50.0
+				],
+				"target": [
+					-18.0,
+					-24.0,
+					36.0,
+					48.0
+				]
+			},
+			{
+				"columns": 4,
+				"first": "E5",
+				"last": "H7",
+				"rows": 3,
+				"source": "sea_supply",
+				"surface": [
+					50.0,
+					50.0,
+					200.0,
+					150.0
+				],
+				"target": [
+					-18.0,
+					-24.0,
+					36.0,
+					48.0
+				]
+			}
+		]
+	},
+	"maps": [
+		{
+			"bounds_xz_m": [
+				-150,
+				-150,
+				150,
+				150
+			],
+			"design_depth_m": 120.0,
+			"grid_m": 50,
+			"id": "home_seabed",
+			"label": "家园海底",
+			"landmarks": [
+				{
+					"cell": "W01·S00",
+					"id": "house_base",
+					"name": "阳光房水下基座",
+					"reason": "设施模型原点，不是固定入水点",
+					"status": "scenery",
+					"x": -1.97972059249878,
+					"y": 44.1239471435547,
+					"z": 1.89116954803467
+				},
+				{
+					"cell": "W03·S00",
+					"id": "tram_wreck_instance_001",
+					"name": "沉没电车",
+					"reason": "取场景实例原点，仅用于定位",
+					"status": "scenery",
+					"x": -105.91625213623,
+					"y": -7.26255798339844,
+					"z": 48.0
+				},
+				{
+					"cell": "W03·S02",
+					"id": "tall_outer_00_slender_tower",
+					"name": "外圈高楼 · 北侧",
+					"reason": "取场景实例原点，仅用于定位",
+					"status": "scenery",
+					"x": -112.0,
+					"y": -18.4125595092773,
+					"z": 112.0
+				},
+				{
+					"cell": "E01·N03",
+					"id": "tall_outer_12_balcony_tenement",
+					"name": "外圈高楼 · 南段",
+					"reason": "取场景实例原点，仅用于定位",
+					"status": "scenery",
+					"x": 74.6666717529297,
+					"y": -18.4125595092773,
+					"z": -112.0
+				}
+			],
+			"map_id": "dive_home_seabed",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"沉没旧城",
+				"旧城外围海床",
+				"阳光房水下基座"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/sunroom_region.tscn",
+			"source_label": "家园海域 · C4–D5",
+			"water_y": 101.587442,
+			"world_aligned": true
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "zone1",
+			"label": "家园礁盘",
+			"landmarks": [
+				{
+					"cell": "E00·S00",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 0.0,
+					"y": 1.12000000476837,
+					"z": 12.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·N01",
+					"id": "neighborhood",
+					"name": "沉没街区",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -50.3470001220703,
+					"z": -12.2729997634888
+				},
+				{
+					"cell": "E00·S00",
+					"id": "reef",
+					"name": "珊瑚礁与海草",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0610000006854534,
+					"y": -43.6570014953613,
+					"z": 4.80800008773804
+				},
+				{
+					"cell": "W01·N03",
+					"id": "trench",
+					"name": "北境海沟",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": -0.00300000002607703,
+					"y": -208.388000488281,
+					"z": -130.634002685547
+				},
+				{
+					"cell": "W01·S00",
+					"id": "chest_0",
+					"name": "珊瑚花园宝箱",
+					"reason": "设计标记 · 水深约 18.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -6.0,
+					"y": -17.5499992370605,
+					"z": 2.0
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_1",
+					"name": "蓝礁遗藏",
+					"reason": "设计标记 · 水深约 31.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -30.5499992370605,
+					"z": -7.0
+				},
+				{
+					"cell": "W01·N01",
+					"id": "chest_2",
+					"name": "旧城工具箱",
+					"reason": "设计标记 · 水深约 46.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -5.5,
+					"y": -45.5499992370605,
+					"z": -20.0
+				},
+				{
+					"cell": "E00·S00",
+					"id": "chest_3",
+					"name": "紫珊瑚珍藏",
+					"reason": "设计标记 · 水深约 59.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -58.5499992370605,
+					"z": 12.0
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_4",
+					"name": "深谷补给箱",
+					"reason": "设计标记 · 水深约 74.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 0.0,
+					"y": -73.5500030517578,
+					"z": -27.0
+				}
+			],
+			"map_id": "dive_zone1",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"沉没街区",
+				"珊瑚礁与海草",
+				"北境海沟"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/maps/zone1.tscn",
+			"source_label": "家园港 · C6–D7",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "zone2",
+			"label": "浅湾珊瑚园",
+			"landmarks": [
+				{
+					"cell": "W01·S00",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": -6.0,
+					"y": 1.12000000476837,
+					"z": 10.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·S00",
+					"id": "reef",
+					"name": "珊瑚礁与海草",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0610000006854534,
+					"y": -43.6570014953613,
+					"z": 4.80800008773804
+				},
+				{
+					"cell": "W01·S00",
+					"id": "chest_100",
+					"name": "珊瑚花园宝箱",
+					"reason": "设计标记 · 水深约 18.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -6.0,
+					"y": -17.5499992370605,
+					"z": 2.0
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_101",
+					"name": "蓝礁遗藏",
+					"reason": "设计标记 · 水深约 31.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -30.5499992370605,
+					"z": -7.0
+				}
+			],
+			"map_id": "dive_zone2",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"珊瑚礁与海草"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/maps/zone2.tscn",
+			"source_label": "横滨铁道 · C1–D3",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "zone3",
+			"label": "环礁深庭",
+			"landmarks": [
+				{
+					"cell": "E00·S00",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 6.0,
+					"y": 1.12000000476837,
+					"z": 4.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·S00",
+					"id": "reef",
+					"name": "珊瑚礁与海草",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0610000006854534,
+					"y": -43.6570014953613,
+					"z": 4.80800008773804
+				},
+				{
+					"cell": "W01·N03",
+					"id": "trench",
+					"name": "北境海沟",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": -0.00300000002607703,
+					"y": -208.388000488281,
+					"z": -130.634002685547
+				},
+				{
+					"cell": "W01·S00",
+					"id": "chest_200",
+					"name": "珊瑚花园宝箱",
+					"reason": "设计标记 · 水深约 18.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -6.0,
+					"y": -17.5499992370605,
+					"z": 2.0
+				},
+				{
+					"cell": "E00·S00",
+					"id": "chest_203",
+					"name": "紫珊瑚珍藏",
+					"reason": "设计标记 · 水深约 59.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -58.5499992370605,
+					"z": 12.0
+				}
+			],
+			"map_id": "dive_zone3",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"珊瑚礁与海草",
+				"北境海沟"
+			],
+			"scope": "catalog_only",
+			"source": "res://scenes/underwater/maps/zone3.tscn",
+			"source_label": "圆弧农场",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "zone4",
+			"label": "远海断街",
+			"landmarks": [
+				{
+					"cell": "E00·N01",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 0.0,
+					"y": 1.12000000476837,
+					"z": -24.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·N01",
+					"id": "neighborhood",
+					"name": "沉没街区",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -50.3470001220703,
+					"z": -12.2729997634888
+				},
+				{
+					"cell": "W01·N03",
+					"id": "trench",
+					"name": "北境海沟",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": -0.00300000002607703,
+					"y": -208.388000488281,
+					"z": -130.634002685547
+				},
+				{
+					"cell": "W01·N01",
+					"id": "chest_302",
+					"name": "旧城工具箱",
+					"reason": "设计标记 · 水深约 46.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -5.5,
+					"y": -45.5499992370605,
+					"z": -20.0
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_304",
+					"name": "深谷补给箱",
+					"reason": "设计标记 · 水深约 74.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 0.0,
+					"y": -73.5500030517578,
+					"z": -27.0
+				}
+			],
+			"map_id": "dive_zone4",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"沉没街区",
+				"北境海沟"
+			],
+			"scope": "catalog_only",
+			"source": "res://scenes/underwater/maps/zone4.tscn",
+			"source_label": "远海街町",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "zone5",
+			"label": "北境裂谷",
+			"landmarks": [
+				{
+					"cell": "E00·N01",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 0.0,
+					"y": 1.12000000476837,
+					"z": -12.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "W01·N03",
+					"id": "trench",
+					"name": "北境海沟",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": -0.00300000002607703,
+					"y": -208.388000488281,
+					"z": -130.634002685547
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_404",
+					"name": "深谷补给箱",
+					"reason": "设计标记 · 水深约 74.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 0.0,
+					"y": -73.5500030517578,
+					"z": -27.0
+				}
+			],
+			"map_id": "dive_zone5",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"北境海沟"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/maps/zone5.tscn",
+			"source_label": "制造区 · E1–H3",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "sea_supply",
+			"label": "补给站沉箱水域",
+			"landmarks": [
+				{
+					"cell": "W01·S00",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": -4.0,
+					"y": 1.12000000476837,
+					"z": 18.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·N01",
+					"id": "neighborhood",
+					"name": "沉没街区",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -50.3470001220703,
+					"z": -12.2729997634888
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_501",
+					"name": "蓝礁遗藏",
+					"reason": "设计标记 · 水深约 31.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -30.5499992370605,
+					"z": -7.0
+				},
+				{
+					"cell": "W01·N01",
+					"id": "chest_502",
+					"name": "旧城工具箱",
+					"reason": "设计标记 · 水深约 46.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -5.5,
+					"y": -45.5499992370605,
+					"z": -20.0
+				}
+			],
+			"map_id": "dive_sea_supply",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"沉没街区"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/maps/sea_supply.tscn",
+			"source_label": "海上补给站 · E5–H7",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "rooftop_ranch",
+			"label": "牧场岩阶",
+			"landmarks": [
+				{
+					"cell": "E00·S00",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 0.0,
+					"y": 1.12000000476837,
+					"z": 6.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "W01·S00",
+					"id": "chest_600",
+					"name": "珊瑚花园宝箱",
+					"reason": "设计标记 · 水深约 18.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -6.0,
+					"y": -17.5499992370605,
+					"z": 2.0
+				},
+				{
+					"cell": "W01·N01",
+					"id": "chest_602",
+					"name": "旧城工具箱",
+					"reason": "设计标记 · 水深约 46.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -5.5,
+					"y": -45.5499992370605,
+					"z": -20.0
+				},
+				{
+					"cell": "E00·S00",
+					"id": "chest_603",
+					"name": "紫珊瑚珍藏",
+					"reason": "设计标记 · 水深约 59.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -58.5499992370605,
+					"z": 12.0
+				}
+			],
+			"map_id": "dive_rooftop_ranch",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/maps/rooftop_ranch.tscn",
+			"source_label": "顶层牧场 · A1–B7",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "neon_garden_quarter",
+			"label": "霓虹沉街花园",
+			"landmarks": [
+				{
+					"cell": "E00·N01",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 4.0,
+					"y": 1.12000000476837,
+					"z": -18.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·N01",
+					"id": "neighborhood",
+					"name": "沉没街区",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -50.3470001220703,
+					"z": -12.2729997634888
+				},
+				{
+					"cell": "E00·S00",
+					"id": "reef",
+					"name": "珊瑚礁与海草",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 1.70175409317017,
+					"y": -43.6570014953613,
+					"z": 4.49717903137207
+				},
+				{
+					"cell": "W01·N03",
+					"id": "trench",
+					"name": "北境海沟",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": -0.00300000002607703,
+					"y": -208.388000488281,
+					"z": -130.634002685547
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_701",
+					"name": "蓝礁遗藏",
+					"reason": "设计标记 · 水深约 31.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -30.5499992370605,
+					"z": -7.0
+				},
+				{
+					"cell": "W01·N01",
+					"id": "chest_702",
+					"name": "旧城工具箱",
+					"reason": "设计标记 · 水深约 46.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -5.5,
+					"y": -45.5499992370605,
+					"z": -20.0
+				},
+				{
+					"cell": "E00·S00",
+					"id": "chest_703",
+					"name": "紫珊瑚珍藏",
+					"reason": "设计标记 · 水深约 59.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -58.5499992370605,
+					"z": 12.0
+				}
+			],
+			"map_id": "dive_neon_garden_quarter",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"沉没街区",
+				"珊瑚礁与海草",
+				"北境海沟"
+			],
+			"scope": "default_source",
+			"source": "res://scenes/underwater/maps/neon_garden_quarter.tscn",
+			"source_label": "霓虹花园街区 · E4–H4",
+			"water_y": 1.12,
+			"world_aligned": false
+		},
+		{
+			"bounds_xz_m": [
+				-100,
+				-200,
+				100,
+				100
+			],
+			"design_depth_m": null,
+			"grid_m": 50,
+			"id": "resident_harbor",
+			"label": "居民港湾遗迹",
+			"landmarks": [
+				{
+					"cell": "E00·S00",
+					"id": "entry",
+					"name": "旧版预览入水点",
+					"reason": "仅预览／旧工具使用；正式下潜按海面格投影",
+					"status": "entry",
+					"x": 4.0,
+					"y": 1.12000000476837,
+					"z": 10.0
+				},
+				{
+					"cell": "E00·N02",
+					"id": "basin",
+					"name": "礁盆与台地",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -111.900001525879,
+					"z": -58.4000015258789
+				},
+				{
+					"cell": "E00·N01",
+					"id": "neighborhood",
+					"name": "沉没街区",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0,
+					"y": -50.3470001220703,
+					"z": -12.2729997634888
+				},
+				{
+					"cell": "E00·S00",
+					"id": "reef",
+					"name": "珊瑚礁与海草",
+					"reason": "场景区域定位点，不代表整格都可通行",
+					"status": "scenery",
+					"x": 0.0610000006854534,
+					"y": -43.6570014953613,
+					"z": 4.80800008773804
+				},
+				{
+					"cell": "W01·S00",
+					"id": "chest_800",
+					"name": "珊瑚花园宝箱",
+					"reason": "设计标记 · 水深约 18.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -6.0,
+					"y": -17.5499992370605,
+					"z": 2.0
+				},
+				{
+					"cell": "E00·N01",
+					"id": "chest_801",
+					"name": "蓝礁遗藏",
+					"reason": "设计标记 · 水深约 31.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": 6.5,
+					"y": -30.5499992370605,
+					"z": -7.0
+				},
+				{
+					"cell": "W01·N01",
+					"id": "chest_802",
+					"name": "旧城工具箱",
+					"reason": "设计标记 · 水深约 46.7 米 · 不代表本存档已发现",
+					"status": "chest",
+					"x": -5.5,
+					"y": -45.5499992370605,
+					"z": -20.0
+				}
+			],
+			"map_id": "dive_resident_harbor",
+			"projection": "orthographic_down_negative_y",
+			"regions": [
+				"礁盆与台地",
+				"沉没街区",
+				"珊瑚礁与海草"
+			],
+			"scope": "catalog_only",
+			"source": "res://scenes/underwater/maps/resident_harbor.tscn",
+			"source_label": "居民港湾",
+			"water_y": 1.12,
+			"world_aligned": false
+		}
+	]
+}

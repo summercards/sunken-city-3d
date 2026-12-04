@@ -1,0 +1,471 @@
+{
+  "title": "楼房工坊 · 新默认与冲突确认 · 最终交付",
+  "generated_at": "2026-11-15T18:13:41.974473+00:00",
+  "source_count": 19,
+  "copied_source_count": 20,
+  "source_count_definition": "去重后的原始来源路径数量；同批UI和assembly外层复制为两份但只计一个来源",
+  "png_count": 7,
+  "copied_original_report_count": 11,
+  "copied_original_log_count": 2,
+  "ui": {
+    "passed_checks": 1453,
+    "failed_checks": 0,
+    "runner_passed": true,
+    "runner_exit_code": 0,
+    "head": "ae1d431bdd64efd2d06593d0aedb674c97fb3cbf",
+    "input_method": "真实HSlider值/drag与Button pressed，经Timer提交；另经SubViewport.push_input派发Control键盘GUI事件并计数；非人工鼠标操作",
+    "actual_window": "(1920, 965)",
+    "layout_metrics": [
+      {
+        "left_width": 320.0,
+        "module_strip": "[P: (323.0, 91.0), S: (957.0, 42.0)]",
+        "preview": "[P: (323.0, 181.0), S: (957.0, 568.0)]",
+        "preview_height_ratio": 0.71,
+        "screen": "(1280.0, 800.0)",
+        "status_height": 47.0,
+        "target": "(1280, 800)",
+        "workspace": "[P: (0.0, 91.0), S: (1280.0, 658.0)]"
+      },
+      {
+        "left_width": 285.0,
+        "module_strip": "[P: (288.0, 91.0), S: (712.0, 42.0)]",
+        "preview": "[P: (288.0, 180.0), S: (712.0, 469.0)]",
+        "preview_height_ratio": 0.67,
+        "screen": "(1000.0, 700.0)",
+        "status_height": 47.0,
+        "target": "(1000, 700)",
+        "workspace": "[P: (0.0, 91.0), S: (1000.0, 558.0)]"
+      },
+      {
+        "left_width": 285.0,
+        "module_strip": "[P: (288.0, 91.0), S: (572.0, 42.0)]",
+        "preview": "[P: (288.0, 180.0), S: (572.0, 369.0)]",
+        "preview_height_ratio": 0.615,
+        "screen": "(860.0, 600.0)",
+        "status_height": 47.0,
+        "target": "(860, 600)",
+        "workspace": "[P: (0.0, 91.0), S: (860.0, 458.0)]"
+      }
+    ],
+    "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20"
+  },
+  "final_delivery": {
+    "all_three_passed": true,
+    "same_batch": true,
+    "ui": {
+      "passed_checks": 1453,
+      "failed_checks": 0,
+      "runner": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_errors": [],
+        "unexpected_errors": [],
+        "completion_marker": true,
+        "failure_labels": [],
+        "removed_nodes": [],
+        "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-workshop-upgrade.log",
+        "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-workshop-upgrade",
+        "renderer": "real",
+        "command": [
+          "/Applications/Godot.app/Contents/MacOS/Godot",
+          "--path",
+          "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project",
+          "--resolution",
+          "1280x800",
+          "--fixed-fps",
+          "60",
+          "--editor",
+          "--",
+          "--workshop-upgrade-verify",
+          "--skip-title"
+        ]
+      }
+    },
+    "assembly": {
+      "passed_checks": 78,
+      "failed_checks": 0,
+      "runner": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_errors": [],
+        "unexpected_errors": [],
+        "completion_marker": true,
+        "failure_labels": [],
+        "removed_nodes": [],
+        "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-scene-assembly.log",
+        "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-scene-assembly",
+        "renderer": "real",
+        "command": [
+          "/Applications/Godot.app/Contents/MacOS/Godot",
+          "--path",
+          "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project",
+          "--resolution",
+          "1280x800",
+          "--fixed-fps",
+          "60",
+          "--editor",
+          "--",
+          "--scene-assembly-verify",
+          "--skip-title"
+        ]
+      },
+      "automation_boundary": "自动GUI覆盖建筑和动态树真实拖放；补充静态树/同源实例由API建立；工坊保存、undo/redo及真实Editor保存重开自动断言。未替代人工OS窗口激活、物理鼠标和gizmo手感验收。"
+    },
+    "adjustment": {
+      "passed_checks": 357,
+      "failed_checks": 0,
+      "runner": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_errors": [],
+        "unexpected_errors": [],
+        "completion_marker": true,
+        "failure_labels": [],
+        "removed_nodes": [],
+        "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/workshop-adjustment.log",
+        "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/workshop-adjustment",
+        "renderer": "headless",
+        "command": [
+          "/Applications/Godot.app/Contents/MacOS/Godot",
+          "--path",
+          "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project",
+          "--headless",
+          "--script",
+          "res://tests/test_workshop_adjustment.gd",
+          "--",
+          "--skip-title"
+        ]
+      }
+    },
+    "asset_import_exit_zero_unexpected_empty": true,
+    "assembly_source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/report.json"
+  },
+  "historical_integration": {
+    "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/report.json",
+    "classification": "historical mixed fullscan / not current",
+    "sha256": "6e22d99cdb597776fb0dab1e89e18f4105548493f97e2cdc57fb2d0ea35a92a9",
+    "bytes": 59729,
+    "label": "workshop-humanized-integration",
+    "head": "ae1d431bdd64efd2d06593d0aedb674c97fb3cbf",
+    "state": "历史第八项fullsrc + 无Autoload失败未修；不替换为最终minimal fixture结果",
+    "results": {
+      "workshop-adjustment": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "workshop-union": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "workshop-shell": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "workshop-random": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "workshop-damage": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "workshop-rules": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "workshop-deep": {
+        "passed": true,
+        "exit_code": 0,
+        "renderer": "headless",
+        "completion_marker": true,
+        "unexpected_error_count": 0,
+        "error_excerpt": []
+      },
+      "editor-scene-assembly": {
+        "passed": false,
+        "exit_code": 1,
+        "renderer": "real",
+        "completion_marker": false,
+        "unexpected_error_count": 529,
+        "error_excerpt": [
+          "SCRIPT ERROR: Parse Error: Identifier \"Zones\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"Zones\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"GameState\" not declared in the current scope."
+        ]
+      }
+    },
+    "headless_counts": {
+      "workshop-adjustment": {
+        "passed_checks": 357,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_adjustment_report.json"
+      },
+      "workshop-union": {
+        "passed_checks": 24533,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_union_report.json",
+        "case_count": 64
+      },
+      "workshop-shell": {
+        "passed_checks": 18077,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_shell_report.json"
+      },
+      "workshop-random": {
+        "passed_checks": 17831,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_random_report.json"
+      },
+      "workshop-damage": {
+        "passed_checks": 1582,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_damage_report.json"
+      },
+      "workshop-rules": {
+        "passed_checks": 879,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/workshop-rules.log"
+      },
+      "workshop-deep": {
+        "passed_checks": 41,
+        "failed_checks": 0,
+        "count_source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/workshop-deep.log"
+      }
+    }
+  },
+  "global_gate_note_from_main_thread": "最终全库同步488项、正式检查489项问题，均退出1；46功能、1073源资产、1563运行资源。本轮9项目标源码快照一致、无工坊条款或入口错误；其他资源漂移、历史断链、资产账本集合及候选根扫描问题保留，不批量重签。专项通过不代表全工程通过。",
+  "boundaries": [
+    "GUI输入自动化，非人工鼠标操作",
+    "--fixed-fps 60不是性能测量",
+    "未运行Main验收",
+    "用户美术终审尚未进行/待用户确认",
+    "未宣称全库门禁通过",
+    "仅静态链接与哈希校验，未实测浏览器交互",
+    "历史mixed fullscan失败未修，最终minimal正确fixture串行验证通过另列"
+  ],
+  "files": [
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/upgrade_default_solar_ref.png",
+      "file": "upgrade_default_solar_ref.png",
+      "label": "实际新默认模型",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 57583,
+      "sha256": "ad40abb0a4348bdfbc81c010f514b71dd64c271518492b1471da0265fd3fc5b3",
+      "width": 1400,
+      "height": 1100
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/upgrade_repair_dialog.png",
+      "file": "upgrade_repair_dialog.png",
+      "label": "层高冲突确认",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 61464,
+      "sha256": "dc4abb8decba611cbce0397828ea4984a2a89bfef9529580ac31df014807de0d",
+      "width": 660,
+      "height": 420
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/upgrade_repair_review_dialog.png",
+      "file": "upgrade_repair_review_dialog.png",
+      "label": "白名单输入确认",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 68602,
+      "sha256": "916a82099ea3e4f74539bfbcb2499e765944827e0422fd4c88033122721ae215",
+      "width": 660,
+      "height": 420
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/upgrade_palette_button_rows_1280x800.png",
+      "file": "upgrade_palette_button_rows_1280x800.png",
+      "label": "配色目标 · 1280×800",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 131305,
+      "sha256": "0d99a168e38be01085f3990e8252862cc57921281c48bbcf498328ff07bc2566",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/upgrade_palette_button_rows_1000x700.png",
+      "file": "upgrade_palette_button_rows_1000x700.png",
+      "label": "配色目标 · 1000×700",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 109315,
+      "sha256": "a72c3c31b2dbfee4ab2cf06c9c1ec500142acc1a59eca0cbc851f8ec2bebef3b",
+      "width": 1000,
+      "height": 700
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/upgrade_palette_button_rows_860x600.png",
+      "file": "upgrade_palette_button_rows_860x600.png",
+      "label": "配色目标 · 860×600",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 101355,
+      "sha256": "9b3f3563a51068ac65828e97f8e0d57bf1d625c9002e1532d7e2fc3cd32ab53f",
+      "width": 860,
+      "height": 600
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/compact_layout_860x600.png",
+      "file": "compact_layout_860x600.png",
+      "label": "非配色页 · 860×600",
+      "scope": "final",
+      "kind": "PNG原图",
+      "bytes": 97560,
+      "sha256": "92d4c03adc743105edbd21e7138c60d6c505fc68d421091fd24e1553aecaf766",
+      "width": 860,
+      "height": 600
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/report.json",
+      "file": "ui_runner_report.json",
+      "label": "最终 UI 外层原报告",
+      "scope": "final",
+      "kind": "JSON原报告",
+      "bytes": 4099,
+      "sha256": "953c23738af5cd376de13a2368d43a8cf878e6e3fd498eed57d86fa0e336bf88"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/workshop_upgrade_report.json",
+      "file": "workshop_upgrade_report.json",
+      "label": "最终 UI 内层原报告",
+      "scope": "final",
+      "kind": "JSON原报告",
+      "bytes": 288261,
+      "sha256": "8a304ac4b046485cc7509a835b6e9ab084a5b35dcb1e993769604e7b8896cc82"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/report.json",
+      "file": "assembly_runner_report.json",
+      "label": "最终 assembly 外层原报告（与UI同源时为相同字节）",
+      "scope": "final",
+      "kind": "JSON原报告",
+      "bytes": 4099,
+      "sha256": "953c23738af5cd376de13a2368d43a8cf878e6e3fd498eed57d86fa0e336bf88"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/scene_assembly_report.json",
+      "file": "scene_assembly_report.json",
+      "label": "最终 assembly 内层原报告",
+      "scope": "final",
+      "kind": "JSON原报告",
+      "bytes": 14035,
+      "sha256": "cda31b0e73d7d233842f9b0dad9e3d71906c0586ffaafccc9c0451e7d4128d3d"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project/outputs/workshop_adjustment_report.json",
+      "file": "workshop_adjustment_report.json",
+      "label": "最终 adjustment 内层原报告",
+      "scope": "final",
+      "kind": "JSON原报告",
+      "bytes": 9301,
+      "sha256": "224593dfd393683e73540e9d2b1175c21b849efeea6f00b0405bf6273babad1a"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/report.json",
+      "file": "historical_mixed_runner_report.json",
+      "label": "历史 mixed fullscan 原报告 · historical not current",
+      "scope": "historical",
+      "kind": "JSON原报告",
+      "bytes": 59729,
+      "sha256": "6e22d99cdb597776fb0dab1e89e18f4105548493f97e2cdc57fb2d0ea35a92a9"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_adjustment_report.json",
+      "file": "geometry_adjustment_report.json",
+      "label": "005853 headless · adjustment 内层原报告",
+      "scope": "historical_headless",
+      "kind": "JSON原报告",
+      "bytes": 9301,
+      "sha256": "224593dfd393683e73540e9d2b1175c21b849efeea6f00b0405bf6273babad1a"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_union_report.json",
+      "file": "geometry_union_report.json",
+      "label": "005853 headless · union 内层原报告",
+      "scope": "historical_headless",
+      "kind": "JSON原报告",
+      "bytes": 221573,
+      "sha256": "e51f6598aa2d0791eda887c57d2d0f900487bb2324e7232133d122525b9c760c"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_shell_report.json",
+      "file": "geometry_shell_report.json",
+      "label": "005853 headless · shell 内层原报告",
+      "scope": "historical_headless",
+      "kind": "JSON原报告",
+      "bytes": 5989465,
+      "sha256": "6fff23246dda2f852ddfcd32d249b4b43a9b6dca23dbbc49ee9cf2dd29351839"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_random_report.json",
+      "file": "geometry_random_report.json",
+      "label": "005853 headless · random 内层原报告",
+      "scope": "historical_headless",
+      "kind": "JSON原报告",
+      "bytes": 458961,
+      "sha256": "1acc24ab05abb8ee4fa2dad22cb8762f5252bd30dab5e22dc3f85ddffe1c49b7"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/project/outputs/workshop_damage_report.json",
+      "file": "geometry_damage_report.json",
+      "label": "005853 headless · damage 内层原报告",
+      "scope": "historical_headless",
+      "kind": "JSON原报告",
+      "bytes": 102,
+      "sha256": "4c51921cb3442d0d8ed3667d56443d5191580fe69b8992232292cf19ec3df81e"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/workshop-rules.log",
+      "file": "geometry_rules.log",
+      "label": "005853 headless · rules 原日志（无内层JSON）",
+      "scope": "historical_headless",
+      "kind": "原日志",
+      "bytes": 270,
+      "sha256": "e62aa1f7c325c4fea5fb65369882b481a44b736610af8d3b6533bfa0c802f969"
+    },
+    {
+      "source": "/Users/zyq/work/sea-work/verification/20261116-005853-workshop-humanized-integration-f2532e/workshop-deep.log",
+      "file": "geometry_deep.log",
+      "label": "005853 headless · deep 原日志（无内层JSON）",
+      "scope": "historical_headless",
+      "kind": "原日志",
+      "bytes": 111,
+      "sha256": "1f1fb9f4ab977401b9b0274140f515ffabb18afeca59b7af2768f32affda60dc"
+    }
+  ],
+  "validation": {
+    "original_bytes_sha256": true,
+    "local_static_links": true,
+    "browser_executed": false
+  }
+}

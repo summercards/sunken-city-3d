@@ -1,0 +1,22 @@
+{
+  "schema": "sea.building_attachments.verification_matrix",
+  "generator_version": "sea_attachments_native_v2_support",
+  "passed": true,
+  "scope": "当前UI完整Editor与旧装配真实回归；core为r9e当前Store证据且产品core/data哈希与最终Editor一致；不冒充单批次重跑build/visual",
+  "results": {
+    "building-attachments": {"checks": 11122, "failures": 0, "exit_code": 0, "passed": true, "unexpected_errors": [], "source_consistent": true, "report": "/Users/zyq/work/sea-work/verification/20261116-055034-attachments-core-current-r9e-d881c7/report.json", "core_product_hashes_match_final_editor": true},
+    "editor-building-attachments": {"checks": 328, "failures": 0, "exit_code": 0, "passed": true, "unexpected_errors": [], "warnings": [], "completion_marker": true, "source_consistent": true, "report": "/Users/zyq/work/sea-work/verification/20261116-060800-attachments-full-editor-r9j-834039/report.json"},
+    "editor-scene-assembly": {"checks": 78, "failures": 0, "exit_code": 0, "passed": true, "unexpected_errors": [], "warnings": [], "completion_marker": true, "source_consistent": true, "report": "/Users/zyq/work/sea-work/verification/20261116-060845-assembly-current-r9j-616a92/report.json"}
+  },
+  "all_mounts": {"types": 32, "conditions": 3, "default_cases": 96, "any_additional_cases": 21, "actual_cases": 117, "passed_cases": 117, "failed_cases": 0, "operations": "实际profile/validate_installation/insert/delete/undo/redo，未类型过滤", "rows": "/Users/zyq/work/sea-work/verification/20261116-060800-attachments-full-editor-r9j-834039/project/outputs/building_attachments_all_mounts.json"},
+  "gui": {"attachment_drag": "真实Gallery按住/越阈值motion/绿色ghost/can_drop/drop/新增damaged节点，offset0.03 angle7同步；正例宿主为相机前20m实体竖墙，非API插入", "house_surface_click": "原房屋墙牌与roof tank两类型真实surface click保留", "old_scene_drag": "building与plant真实GUI拖放，can_drop_seen/drop_seen均true"},
+  "negative_gates": ["材质back/front/disabled独立数学期望", "12支点屋顶、边缘、窄梁、脚洞、邻墙穿透", "text/condition/size/collider/mode真实input取消arm保输入", "any墙转roof apply拒绝及显式重贴", "旧Asset free后宿主刷新", "badtext原子失败", "symlink base/id/revision/file及旧候选hash保护"],
+  "store_sha256": "45b5ad000e236da369ea995ccbe789afc05b94206f3c4ae7bc503a25c710afda",
+  "ui_sha256": {"surface": "62f02783faa380fb9f8bd538a4e5aae14d1fe9373348aba5e7f1cfc48f4e9b4d", "plugin": "7c9147355416cd016720dc88645f76049548f6cb7c81c4c2c644ea8994e3d538", "controller": "5d8475917e0ecaa87711371bfec0a71064a80e689c8e6918528eff1b7d81d4fa"},
+  "geometry_reference_only": {"report": "/Users/zyq/work/sea-work/verification/20261116-052700-attachments-v2-support-r9c-a4e161/report.json", "build_variants": 96, "visual_checks": 507, "png_count": 131, "library_manifest": "/Users/zyq/Library/Application Support/sea-verification/20261116-052700-attachments-v2-support-r9c-a4e161/build-attachment-library/building_attachments/library/v002/library_manifest.json", "note": "旧Store源码manifest保留；仅未变几何来源，不签当前Store/UI"},
+  "engine_finished_at": "2026-11-16T06:09:34+08:00",
+  "production_copy": false,
+  "registry_modified": false,
+  "not_tested": ["四视口", "原生gizmo轴拖动", "人工手感", "生产Main", "游戏导航与船只阻挡"],
+  "known_warnings": ["core r9e NaN负例JSON序列化警告；两个最终Editor无warning"]
+}

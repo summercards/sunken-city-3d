@@ -493,3 +493,16 @@ B3本批只确认上述接口边界与治理检查；全局资产登记、产品
 
 - `Main` 把镜头相对意图交给 `Boat`。正式 `Boat` 的物理步骤委托 `FormalHullMotion`，同一 CharacterBody3D 处理旋转净空、平移扫掠与步进。划桨与浪只改变表现；白盒和无正式凸壳的旧测试夹具有各自路径。正式上下船由 `BerthTransfer` 查询、`ActorController` 执行；成功事件单次交接镜头，保留 ActorController.vessel、Explorer 与 DiveSession 的对象身份。
 - `BoardHullContact` 是家园栈桥随模型的实体；GroundSpace、SurfaceCollision 继续负责人物而非船。WaterNavigation / BlockerSet 保留水域、建设、存档与岸线查询，未迁移岸只保留无缓冲中心禁入，不把 Rect2 冒充船壳实体。旧自动航路玩家入口暂停，旧工具/查询不删。
+
+## 2026-12-04 卧室装饰
+
+- HUD 转发「装饰」给 Main，通过既有 `owned_modal_query/close/input/camera_query` 仲裁。`RoomDecorationController` 只拥有临时会话、指针和预览，接收注入的物品目录、确认与生命周期端口；不访问全局库存、不注册存档模块。
+- `RoomScene.decoration_surfaces()` 暴露正式承托范围与实体，`RoomDecorationPlacement.at` 用同一局部坐标和包络验证预览与结算。`RoomService` 仍唯一拥有床与屋内状态，并提供原有门口净空定义；剖切只动视觉。
+- `KeepsakeService.place_room_decoration` 重验房间、库存和承托，在同一个忙碌窗口用既有落物与 `Inventory.exchange` 创建一件陈设；失败撤销实体和 UID。已摆房间物不再自动挂普通 `PickupTrigger`，`reclaim_room_decoration` 只接受装饰会话明确选中的实体并通过同一背包事务收回；`KeepsakeRoomUse` 只为数据声明 `room_function` 的物品挂使用入口，具体功能由 Main 注入。`SnapshotRegistry` 仍保存 `room` 与可选 `keepsakes`；未确认的预览不进入快照，成功恢复后关闭。
+- `RoomDecorationPanel` 的目录是三列方形 `AcIcon` 物品格，数量通过角标显示，不重复绘制物品文字；关闭装饰后普通摆件只有视觉和碰撞，不占用 E 拾取交互。
+
+## 2026-12-04 家园海底定点纪念品
+
+- `KeepsakeLayout` 仅声明点位和物品品相；只由 `DiveSession` 装配的 `DiveKeepsakes` 在正式家园海底消费。真实街面、净空、光学与航向仍由潜水场景提供，不增加角色碰撞、AOI 或地图入口。
+- `dive_taken`／`collect_dive` 继续区分日槽、玩家落物和家园定点物；只有定点项需要稳定基础 ID。`KeepsakeService` 在成功保留背包容量后提交 `home_taken` 并发出库存通知；原 `SnapshotRegistry` 在海面写回 v4。定点物与 `taken` 日位掩码、`submerged` 暂存落物互不转换。
+- 家园定点物和自然日槽的水下尺寸只由 `DiveKeepsakes` 选择。`KeepsakeBody` 在创建时等比放大该实例的 `Visual`，复制并调节自身的物理形状资源，根保持单位缩放。承托、净空和对焦使用该实例的模型及碰撞尺寸；共享模板、手持挂点、玩家落物与快照不携带潜水展示倍率。

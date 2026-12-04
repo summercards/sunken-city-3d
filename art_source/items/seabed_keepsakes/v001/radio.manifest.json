@@ -1,0 +1,82 @@
+{
+  "asset_id": "SEA-ITEM-KEEPSAKE-RADIO",
+  "name": "老式收音机",
+  "asset_key": "radio",
+  "domain": "items",
+  "category": "keepsake",
+  "category_label": "纪念品",
+  "stage": "runtime_asset_verified",
+  "version": "v001",
+  "source": "art_source/items/seabed_keepsakes/v001/radio.blend",
+  "source_sha256": "33fe93bf17a6bc4f7336bd12abe708fce956f5ef6e36ad2242d1ad49f5ffee5b",
+  "manifest": "art_source/items/seabed_keepsakes/v001/radio.manifest.json",
+  "runtime_path": "godot/assets/models/items/keepsakes/v001/radio.glb",
+  "runtime_sha256": "fcb1c2ac5a8e1bb9fdfa9b8c175e2893667fa9d20ea05bed4887273447a9c52e",
+  "prefab": "godot/scenes/components/items/keepsakes/v001/radio.tscn",
+  "prefab_sha256": "29a2870fe7208205e6ae348f241820470a94bc46d78c2160c3172408fb2b5b54",
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "包装提供形状模板；运行服务将其转挂刚体",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-KEEPSAKE"
+  ],
+  "gameplay_integration": "main_and_dive_v001",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-KEEPSAKE-RADIO",
+  "master": "art_source/items/seabed_keepsakes/v001/seabed_keepsakes.blend",
+  "plan": "art_source/items/seabed_keepsakes/v001/component_plan.json",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://scenes/components/items/keepsakes/v001/radio.tscn",
+  "hold_position_m": [
+    -0.02,
+    0.284,
+    0
+  ],
+  "collision": {
+    "type": "BoxShape3D",
+    "position_m": [
+      0,
+      0.119677,
+      0
+    ],
+    "size_m": [
+      0.385208,
+      0.239354,
+      0.181741
+    ]
+  },
+  "parts": 25,
+  "polygons": 994,
+  "triangles": 1964,
+  "blender_bounds": [
+    [
+      -0.19856086373329163,
+      -0.0987725481390953,
+      0.0
+    ],
+    [
+      0.19856086373329163,
+      0.0987725481390953,
+      0.3029792904853821
+    ]
+  ],
+  "godot_bounds": [
+    [
+      -0.19856086373329163,
+      0.0,
+      -0.0987725481390953
+    ],
+    [
+      0.19856086373329163,
+      0.3029792904853821,
+      0.0987725481390953
+    ]
+  ],
+  "roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "geometry_sha256": "ff8e917bafc1bfc90910c2233bc930bb12f4c04f26c0470575090c1178eb8e27"
+}

@@ -1,0 +1,55 @@
+{
+  "key": "ground_square",
+  "name": "一楼人行铺面",
+  "asset_id": "SEA-SCENE-TFL1-GROUND-SQUARE",
+  "role": "walk",
+  "building_class": "above_water",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v005",
+  "collection": "母版 | ground_square | v005",
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bounds_m": [
+    6.0,
+    6.0,
+    0.21400000154972076
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v005/component_packages/ground_square/ground_square.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v005/component_packages/ground_square/asset_manifest.json",
+  "instances": 11,
+  "source_sha256": "1e818346da92e8fa39afce68719c131449ca14c8b6237a59901a4062a42b3d67",
+  "source_faces": 150,
+  "collision_mesh_candidates": [
+    "ground_square.paved_ground"
+  ],
+  "mesh_objects": 25,
+  "local_solids": [
+    {
+      "part": "paved_ground",
+      "low": [
+        -3.0,
+        -3.0,
+        0.0
+      ],
+      "high": [
+        3.0,
+        3.0,
+        0.20000000298023224
+      ]
+    }
+  ],
+  "triangles": 4700,
+  "glb_sha256": "60fa5f74d8933b288dcb7265fddb4282d99784ef132a5f96ae86af0475b376a7",
+  "glb_filename": "ground_square.glb",
+  "version": "v005",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-GROUND-SQUARE"
+}

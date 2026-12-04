@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海面场景图 · SEA–01</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1b25;--panel:#142631;--line:#2a4450;--ink:#f0f8fa;--muted:#acc4cb;--mint:#87e7bf;--amber:#ffd089;--blue:#c4d9ff;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1a3340;border-radius:9px;padding:6px 11px}button:hover{background:#264756}button:focus-visible,input:focus-visible,#map:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-pressed=true]{border-color:#71bbab;background:#22493f}kbd{font-family:inherit}h1,h2,p{margin:0}
+.app{min-height:100dvh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 21px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:750;color:var(--mint);margin-bottom:2px}h1{font-size:clamp(21px,3vw,28px);line-height:1.25;letter-spacing:.04em}.subtitle{font-size:13px;color:var(--muted);text-align:right}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,330px);min-height:0}.layout:has(aside[hidden]){grid-template-columns:minmax(0,1fr)}
+.map-panel{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.tools,.readout{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--panel);padding:8px 12px}.tools{border-bottom:1px solid var(--line)}.readout{border-top:1px solid var(--line);justify-content:space-between;gap:4px 12px;color:var(--muted);font-size:12px}.sep{width:1px;height:20px;background:var(--line);margin:0 3px}.glyph{min-width:36px;font-weight:700;font-size:16px;padding-block:4px}#zoomState{font-variant-numeric:tabular-nums;text-align:center;min-width:47px;font-size:13px;color:var(--muted)}
+#map{background:#102c3b;position:relative;overflow:hidden;cursor:grab;touch-action:none;isolation:isolate;min-height:240px;outline-offset:-3px}#map.dragging{cursor:grabbing}#photo,#grid{position:absolute;top:0;left:0;pointer-events:none;user-select:none;max-width:none}#photo{filter:saturate(1.08) contrast(1.06)}#grid path{vector-effect:non-scaling-stroke}#grid text{paint-order:stroke;stroke:#183b4b;stroke-width:3;stroke-linejoin:round}.badge{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:30px;min-height:30px;padding:0 5px;border:2px solid var(--tone);border-radius:50%;color:var(--tone);background:#112733;box-shadow:0 2px 8px #08151bb0;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.badge[hidden]{display:none}.badge:hover,.badge.selected{background:var(--tone);color:#102632;z-index:2}.badge.selected{outline:3px solid #f3fcff;outline-offset:2px}.map-label{position:absolute;z-index:3;max-width:min(270px,80vw);transform:translate(-50%,0);padding:4px 8px;border-radius:6px;background:#10222fe8;color:var(--ink);white-space:nowrap;pointer-events:none;font-size:13px;line-height:1.45;overflow:hidden;text-overflow:ellipsis}.compass,.scaleBox{position:absolute;z-index:4;color:#effbfd;background:#102632e0;border:1px solid #70929b70;border-radius:8px;pointer-events:none;box-shadow:0 2px 14px #08182060}.compass{top:12px;right:12px;font-size:12px;font-weight:700;padding:7px 9px}.scaleBox{left:12px;bottom:12px;padding:7px 10px;font-size:11px;text-align:center}.scaleBox i{display:block;border:1px solid white;border-top:0;height:6px;margin-bottom:2px}
+#side{min-width:0;min-height:0;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}#side[hidden],#detail[hidden],#marks[hidden],.map-label[hidden],#grid[hidden]{display:none}.side-top{padding:15px 14px 10px;border-bottom:1px solid var(--line)}h2{font-size:17px}.side-top p{margin:0 0 9px;color:var(--muted);font-size:12px}.search{width:100%;padding:9px 10px;border:1px solid #4b6671;border-radius:8px;background:#0c1e29}.search::placeholder{color:#a4bec8}.filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.filters button{font-size:12px;padding:4px 7px;white-space:nowrap}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tone);margin-right:5px}.tone-open{--tone:var(--mint)}.tone-blocked{--tone:var(--amber)}.tone-scenery{--tone:var(--blue)}.tone-none{--tone:var(--muted)}
+#detail{padding:11px 13px;background:#0e202b;border-bottom:1px solid var(--line);border-left:3px solid var(--tone,var(--mint))}.detail-head{display:flex;justify-content:space-between;align-items:start;gap:8px}.detail-head button{padding:1px 6px;font-size:12px}#detail h3{font-size:15px;margin:0 0 3px}#detail p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}#detail .status{color:var(--tone,var(--mint));margin:4px 0}.list-head{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 14px 4px;color:var(--muted);font-size:12px}.list-head button{padding:1px 7px;font-size:12px}#places{overflow:auto;min-height:70px;flex:1;padding:4px 10px 12px;scrollbar-color:#486871 transparent}.place{display:grid;grid-template-columns:29px minmax(0,1fr);column-gap:9px;align-items:start;text-align:left;width:100%;background:transparent;border-color:transparent;padding:7px 6px;margin:1px 0}.place:hover,.place[aria-current=true]{background:#203945;border-color:#42606c}.index{min-width:26px;padding:2px;text-align:center;background:#0d202a;border:1px solid var(--tone);color:var(--tone);border-radius:6px;font-size:11px;font-weight:750}.name{font-weight:650;word-break:break-word}.meta{display:block;color:var(--muted);font-size:12px}.empty{padding:12px 5px;color:var(--muted)}.foot{color:var(--muted);font-size:11px;padding:9px 13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.app{height:auto}.layout{grid-template-columns:1fr;grid-template-rows:auto auto}.map-panel{height:clamp(460px,68dvh,650px)}#side{border-left:0;border-top:1px solid var(--line);min-height:320px;max-height:540px}.subtitle{max-width:40%;font-size:11px}header{padding:11px 13px}.tools,.readout{padding-inline:8px}.tools button{font-size:13px}}@media(max-height:575px) and (min-width:761px){.app{height:auto}.layout{min-height:450px}#side{max-height:540px}}
+.atlas-tabs{display:flex;gap:6px;padding:3px;border:1px solid var(--line);border-radius:11px}.atlas-tabs button{border-color:transparent;white-space:nowrap}.atlas-tabs button[aria-pressed=true]{border-color:#71bbab;background:#22493f;color:var(--mint)}.sheet-tools{padding:8px 12px;background:#0f2632;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sheet-tools[hidden]{display:none}.sheet-tools select{font:inherit;background:#1a3340;color:var(--ink);border:1px solid #53737b;border-radius:8px;padding:5px 7px;max-width:100%}#sheetInfo{color:var(--muted);font-size:12px;flex:1;min-width:190px}#sheetInfo strong{color:var(--mint)}.map-panel{grid-template-rows:auto auto minmax(0,1fr) auto}.map-panel>.tools{grid-row:1}.map-panel>.sheet-tools{grid-row:2}.map-panel>#map{grid-row:3}.map-panel>.readout{grid-row:4}.tone-entry{--tone:var(--mint)}.tone-chest{--tone:var(--amber)}
+@media(max-width:760px){header{flex-wrap:wrap}.atlas-tabs{order:3;width:100%}.atlas-tabs button{flex:1}.sheet-tools{gap:6px;padding:5px 9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><p class="eyebrow">SEA · 世界图册</p><h1 id="atlasTitle">海面场景图</h1></div><nav class="atlas-tabs" aria-label="图册切换"><button id="surfaceTab" aria-pressed="true">海面</button><button id="diveTab" aria-pressed="false" hidden>潜水海底</button></nav><p class="subtitle" id="atlasSubtitle">垂直正交俯视 · 每格 50 米</p></header>
+<main class="layout">
+<section class="map-panel" aria-label="海面地图">
+<div class="tools" role="group" aria-label="地图工具">
+<button id="minus" class="glyph" title="缩小（−）" aria-label="缩小">−</button><output id="zoomState" aria-label="当前缩放">100%</output><button id="plus" class="glyph" title="放大（+）" aria-label="放大">+</button><button id="fit" title="全图（0）">全图</button><span class="sep" aria-hidden="true"></span><button id="gridToggle" aria-pressed="true">网格</button><button id="markToggle" aria-pressed="true">地标</button><button id="sideToggle" aria-expanded="true" aria-controls="side">收起地标栏</button>
+</div>
+<div id="sheetTools" class="sheet-tools" hidden><label for="sheetSelect">潜水海域</label><select id="sheetSelect"></select><span id="sheetInfo"></span></div>
+<div id="map" tabindex="0" aria-label="交互地图。滚轮缩放，拖动平移，点击网格查看区域，方向键移动" aria-describedby="help">
+<img id="photo" alt="正式主场景的正交俯视实拍" draggable="false"><svg id="grid" aria-hidden="true"></svg><div id="marks"></div><div id="caption" class="map-label" hidden></div><div class="compass" aria-hidden="true">↑ 北 −Z　→ 东 +X</div><div class="scaleBox" aria-hidden="true"><i id="bar"></i><span id="meters"></span></div>
+</div>
+<div class="readout"><span id="coordinates">世界 X / Z（米）</span><span id="help">滚轮缩放 · 拖动平移 · 点击格子或地标</span></div>
+</section>
+<aside id="side" aria-label="地标与泊位">
+<div class="side-top"><h2 id="legendTitle">地标与泊位</h2><p>点击条目，在图上放大定位</p><input id="query" class="search" type="search" aria-label="搜索地标或区块编号" placeholder="搜索地标或区块，如 E03·S01" autocomplete="off"><div class="filters" id="filters" role="group" aria-label="按泊位状态筛选"></div></div>
+<section id="detail" aria-live="polite" hidden><div class="detail-head"><h3 id="detailName"></h3><button id="clearDetail" aria-label="关闭地标或区块详情">关闭</button></div><p id="detailStatus" class="status"></p><p id="detailLocation"></p><p id="detailReason"></p><button id="sameCell" hidden>看水下同格</button></section>
+<div class="list-head"><span id="resultCount" aria-live="polite"></span><button id="clearCell" hidden>显示全区</button></div><div id="places" aria-label="地标列表"></div><p class="foot" id="footnote">世界 X/Z 米制坐标。网格不是航行边界；绿色仅代表近泊检查通过。</p>
+</aside>
+</main>
+</div>
+<script id="snapshot" type="application/json">__SEA_SNAPSHOT__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), map = $('map'), photo = $('photo'), grid = $('grid'), marks = $('marks'), side = $('side');
+const snapshot = JSON.parse($('snapshot').textContent);
+const dive = snapshot.dive || [];
+const surface = snapshot.surface || snapshot;
+const routeGrid = surface.meta.dive_grid;
+const routes = routeGrid?.regions || [];
+const sourceNames = new Map(dive.map(item=>[item.meta.id,item.meta.label]));
+function regionCells(region, underwater){
+  const [x,z,w,h]=underwater?region.target:region.surface;
+  const [sx,sz]=region.surface, span=routeGrid.cell_m;
+  return Array.from({length:region.columns*region.rows},(_,i)=>{
+    const col=i%region.columns,row=Math.floor(i/region.columns),u=w/region.columns,v=h/region.rows;
+    return {name:chartLabel(sx+col*span,sz+row*span), x:x+col*u,z:z+row*v,w:u,h:v,source:region.source};
+  });
+}
+function chartLabel(x,z){
+  let col=Math.round((x-routeGrid.origin[0])/routeGrid.cell_m)+1, letters='';
+  while(col>0){col--;letters=String.fromCharCode(65+col%26)+letters;col=Math.floor(col/26);}
+  return letters+(Math.round((z-routeGrid.origin[1])/routeGrid.cell_m)+1);
+}
+let chartCells=[];
+const chartAt=(x,z)=>chartCells.find(c=>x>=c.x&&x<c.x+c.w&&z>=c.z&&z<c.z+c.h);
+const surfaceTitles = {all:'全部',open:'可上岸',blocked:'泊位未通过',scenery:'无固定泊位'};
+const diveTitles = {all:'全部',entry:'入水点',scenery:'区域地标',chest:'宝箱'};
+let xmin,zmin,xmax,zmax,size,width,depth,meta,titles,rows=[];
+let mode = 'surface', lastDive = 0;
+const state = {scale:0, fit:0, ox:0, oy:0, vw:0, vh:0, filter:'all', cell:null, active:null, grid:true, markers:true};
+const ns = 'http://www.w3.org/2000/svg', clamp = (v,a,b) => Math.min(b,Math.max(a,v)), fixed = v => (Math.abs(v)<0.05?0:v).toFixed(1);
+const axis = (n,p,m) => (n>=0?p:m)+String(Math.abs(n)).padStart(2,'0');
+const cellKey = (x,z) => axis(Math.floor(x/size),'E','W')+'·'+axis(Math.floor(z/size),'S','N');
+const normalize = s => s.toUpperCase().replace(/[\s·.。_\-—/]/g,'');
+const cells = new Map(), buttons = new Map(), filters = new Map(), gridLabels = [];
+let frame = 0, drag = null;
+// Same grid controls apply to both modes; each scene has its own view bounds.
+function svg(tag, attrs={}) { const node = document.createElementNS(ns,tag); for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val); return node; }
+function el(tag, cls, text) {const node=document.createElement(tag); if(cls)node.className=cls; if(text!=null)node.textContent=text; return node;}
+function buildGrid(){
+  grid.setAttribute('viewBox',`0 0 ${width} ${depth}`);
+  function line(d, axis){
+    grid.append(svg('path',{d,stroke:axis?'#152838b5':'#15283870','stroke-width':axis?3.1:2.1}),svg('path',{d,stroke:axis?'#e5faffd0':'#e5faff85','stroke-width':axis?1.6:.8}));
+  }
+  for(let x=xmin;x<=xmax;x+=size){const u=x-xmin;line(`M${u},0 V${depth}`,x===0);}
+  for(let z=zmin;z<=zmax;z+=size){const v=z-zmin;line(`M0,${v} H${width}`,z===0);}
+  if(!routeGrid&&meta.entry_area?.radius){const a=meta.entry_area;grid.append(svg('circle',{cx:a.x-xmin,cy:a.z-zmin,r:a.radius,fill:'#81e6bf12',stroke:'#a1f6d7','stroke-width':1.7,'stroke-dasharray':'6 4','vector-effect':'non-scaling-stroke'}));}
+  for(const region of routes){
+    if(mode==='dive'&&meta.id!==region.source)continue;
+    const [x,z,w,h]=mode==='dive'?region.target:region.surface;
+    grid.append(svg('rect',{x:x-xmin,y:z-zmin,width:w,height:h,fill:'#92f0c71e',stroke:'#a1f6d7','stroke-width':1.7,'stroke-dasharray':'6 4','vector-effect':'non-scaling-stroke'}));
+  }
+  if(mode==='dive'&&routeGrid){for(const c of chartCells){
+    const x=c.x-xmin,z=c.z-zmin,f=Math.min(3,c.w/2.8,c.h/2.2);
+    grid.append(svg('rect',{x,y:z,width:c.w,height:c.h,fill:'none',stroke:'#a1f6d7','stroke-width':0.9,'vector-effect':'non-scaling-stroke'}));
+    const tag=svg('text',{x:x+c.w/2,y:z+c.h/2+f/3,'text-anchor':'middle',fill:'#e7fff5','font-size':f,'font-weight':750});
+    tag.style.strokeWidth=String(f*.20);tag.textContent=c.name;grid.append(tag);
+  }}
+  state.highlight=svg('rect',{width:size,height:size,fill:'#a3ffe329',stroke:'#aff9dd','stroke-width':0.65,visibility:'hidden'});grid.append(state.highlight);
+  for(let x=xmin;x<xmax;x+=size)for(let z=zmin;z<zmax;z+=size){
+    const id=cellKey(x,z), chart=mode==='surface'?chartAt(x,z):null, cell={id,x,z,chart};cells.set(normalize(id),cell);
+    if(chart)cells.set(chart.name,cell);
+    const label=svg('text',{x:x-xmin+2.2,y:z-zmin+5.5,fill:'#f3fcff','font-size':4.2,'stroke-width':.55,'font-weight':650});label.textContent=chart?.name||id;grid.append(label);gridLabels.push({label,z});
+  }
+}
+function queue(){if(!frame)frame=requestAnimationFrame(draw);}
+function capPan(){const cap=(p,viewport,span)=>clamp(p,Math.min((viewport-span)/2,viewport*.78-span),Math.max((viewport-span)/2,viewport*.22));state.ox=cap(state.ox,state.vw,width*state.scale);state.oy=cap(state.oy,state.vh,depth*state.scale);}
+function fit(){state.scale=state.fit;state.ox=(state.vw-width*state.scale)/2;state.oy=(state.vh-depth*state.scale)/2;queue();}
+function measure(){const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const ratio=state.fit?state.scale/state.fit:1;const wx=state.scale?(state.vw/2-state.ox)/state.scale:width/2,wz=state.scale?(state.vh/2-state.oy)/state.scale:depth/2;state.vw=w;state.vh=h;state.fit=Math.min((w-18)/width,(h-18)/depth);state.scale=state.fit*ratio;state.ox=w/2-wx*state.scale;state.oy=h/2-wz*state.scale;capPan();queue();}
+function zoom(factor, x=state.vw/2, y=state.vh/2, targetX=x,targetY=y){const amount=clamp(state.scale*factor,state.fit*.72,state.fit*10), r=amount/state.scale;state.ox=targetX-(x-state.ox)*r;state.oy=targetY-(y-state.oy)*r;state.scale=amount;capPan();queue();}
+function center(x,z,level=2.1){state.scale=Math.max(state.scale,state.fit*level);state.ox=state.vw/2-(x-xmin)*state.scale;state.oy=state.vh/2-(z-zmin)*state.scale;capPan();queue();}
+function draw(){
+  frame=0; const {scale:s,ox,oy}=state;
+  for(const node of [photo,grid]){node.style.width=width*s+'px';node.style.height=depth*s+'px';node.style.transform=`translate(${ox}px,${oy}px)`;}
+  grid.toggleAttribute('hidden',!state.grid); marks.hidden=!state.markers;
+  $('zoomState').textContent=Math.round(s/state.fit*100)+'%';
+  const meters=[200,100,50,25,10,5,2,1].find(m=>m*s<=135)||1;$('bar').style.width=meters*s+'px';$('meters').textContent=meters+' m';
+  for(const r of rows){const b=buttons.get(r.id);b.style.left=ox+(r.x-xmin)*s+'px';b.style.top=oy+(r.z-zmin)*s+'px';}
+  const font=clamp(13/s,2.2,6.8);for(const {label,z} of gridLabels){label.setAttribute('font-size',font);label.setAttribute('y',z-zmin+font+2);label.style.strokeWidth=1.8/s;}
+  state.highlight.setAttribute('visibility',state.cell?'visible':'hidden');
+  if(state.cell){state.highlight.setAttribute('x',state.cell.x-xmin);state.highlight.setAttribute('y',state.cell.z-zmin);state.highlight.setAttribute('width',state.cell.w||size);state.highlight.setAttribute('height',state.cell.h||size);}
+  const label=$('caption'),r=state.active;
+  if(!r||!state.markers){label.hidden=true;return;}
+  const x=ox+(r.x-xmin)*s,y=oy+(r.z-zmin)*s;label.hidden=x<0||x>state.vw||y<0||y>state.vh;
+  label.textContent=r.name;label.style.left=clamp(x,90,state.vw-90)+'px';label.style.top=(y>state.vh-52?y-46:y+21)+'px';
+}
+function presentSide(show){side.hidden=!show;$('sideToggle').setAttribute('aria-expanded',String(show));$('sideToggle').textContent=show?'收起地标栏':'展开地标栏';}
+function update(){
+  const term=normalize($('query').value), found=rows.filter(r=>{
+    const selected=state.cell, route=chartAt(r.x,r.z);
+    const inCell=!selected||(selected.chart?route?.name===selected.chart.name:r.cell===selected.id);
+    return inCell&&(state.filter==='all'||r.status===state.filter)&&(!term||[r.name,r.cell,r.id,r.num,route?.name||''].some(v=>normalize(v).includes(term)));
+  });
+  const ids=new Set(found.map(r=>r.id)),active=state.active;
+  for(const r of rows){const b=buttons.get(r.id);b.hidden=!ids.has(r.id)&&active!==r;b.classList.toggle('selected',active===r);b.setAttribute('aria-pressed',String(active===r));}
+  for(const [key,b] of filters)b.setAttribute('aria-pressed',String(state.filter===key));
+  $('resultCount').textContent=(state.cell?state.cell.id+' · ':'')+found.length+' / '+rows.length+' 处地标';$('clearCell').hidden=!state.cell;
+  const list=$('places');list.replaceChildren();
+  for(const r of found){const b=el('button','place tone-'+r.status);b.type='button';if(active===r)b.setAttribute('aria-current','true');const label=el('span','name',r.name);label.append(el('span','meta',r.cell+' · '+titles[r.status]));b.append(el('span','index',r.num),label);b.addEventListener('click',()=>{select(r);list.querySelector('[aria-current=true]')?.focus({preventScroll:true});});list.append(b);}
+  if(!found.length)list.append(el('p','empty',state.cell?'这一格没有符合条件的地标。':'没有匹配的地标，试试区块号或建筑名。'));
+  const detail=$('detail');detail.hidden=!active&&!state.cell;
+  $('sameCell').hidden=!state.cell?.chart||!!active;
+  $('sameCell').textContent=mode==='surface'?'看水下同格':'看海面同格';
+  if(active){detail.className='tone-'+active.status;$('detailName').textContent=active.num+' · '+active.name;$('detailStatus').textContent=titles[active.status];$('detailLocation').textContent=`${active.cell}　X ${fixed(active.x)} m · Z ${fixed(active.z)} m`;$('detailReason').textContent=active.reason;}
+  else if(state.cell){const {id,x,z,chart,w=size,h=size}=state.cell;detail.className='tone-none';$('detailName').textContent='区块 '+(chart?.name||id);$('detailStatus').textContent=chart?'对应潜水：'+sourceNames.get(chart.source):'50 × 50 米';$('detailLocation').textContent=`X ${fixed(x)} 至 ${fixed(x+w)} m · Z ${fixed(z)} 至 ${fixed(z+h)} m`;$('detailReason').textContent=chart?(mode==='dive'?'对应海面同名格；只在本格内选安全入水点。':'从船或角色所在格选潜水图。'):'格线归入从该坐标开始的一格。';}
+  queue();
+}
+function select(row){state.active=row;presentSide(true);if(!state.markers){state.markers=true;$('markToggle').setAttribute('aria-pressed','true');}center(row.x,row.z);update();}
+function selectCell(cell,locate=false){if(!cell)return;state.active=null;state.cell=cell;$('query').value='';presentSide(true);if(locate)center(cell.x+(cell.w||size)/2,cell.z+(cell.h||size)/2,cell.w&&cell.w<20?5:2);update();}
+function clearCell(){state.cell=null;state.active=null;update();}
+function fromPixels(x,y){return [xmin+(x-state.ox)/state.scale,zmin+(y-state.oy)/state.scale];}
+function point(e){const box=map.getBoundingClientRect();return [e.clientX-box.left,e.clientY-box.top];}
+function readCoords(p){const [x,z]=fromPixels(...p), chart=chartAt(x,z);$('coordinates').textContent=x>=xmin&&x<xmax&&z>=zmin&&z<zmax?`${chart?.name||cellKey(x,z)}　X ${fixed(x)} m · Z ${fixed(z)} m`:'X / Z（米）';}
+function loadSheet(record, newMode){
+  mode=newMode;meta=record.meta;
+  [xmin,zmin,xmax,zmax]=meta.bounds_xz_m;size=meta.grid_m;width=xmax-xmin;depth=zmax-zmin;
+  const underwater=mode==='dive';titles=underwater?diveTitles:surfaceTitles;
+  chartCells=routes.filter(r=>!underwater||r.source===meta.id).flatMap(r=>regionCells(r,underwater));
+  rows=meta.landmarks.map((r,i)=>({...r,num:String(i+1).padStart(2,'0')}));
+  photo.src=record.image;photo.alt=underwater?meta.label+'的垂直正交俯视底图':'正式主场景的正交俯视实拍';
+  $('surfaceTab').setAttribute('aria-pressed',String(!underwater));$('diveTab').setAttribute('aria-pressed',String(underwater));
+  $('atlasTitle').textContent=underwater?'潜水海底 · '+meta.label:'海面场景图';
+  $('atlasSubtitle').textContent='垂直正交俯视 · 每格 50 米'+(meta.capture_date?' · '+meta.capture_date:'');
+  $('sheetTools').hidden=!underwater;$('legendTitle').textContent=underwater?'区域地标与宝箱':'地标与泊位';
+  $('footnote').textContent=underwater?'导览图关闭水面和屏幕水雾以看清布局。俯视轮廓不是潜水通路。':'世界 X/Z 米制坐标。网格不是航行边界；绿色仅代表近泊检查通过。';
+  if(underwater){
+    const flag=el('strong','',meta.scope==='catalog_only'?'仅目录 · 默认无入口':'默认潜水来源');
+    $('sheetInfo').replaceChildren(flag,document.createTextNode('　'+meta.source_label+'　｜　'+(meta.world_aligned?'X / Z 与海面一致':'本图局部 X / Z，不与海面相叠')+(meta.design_depth_m?'　｜　设计深度 '+meta.design_depth_m+' m':'')));
+  }
+  cells.clear();buttons.clear();filters.clear();gridLabels.length=0;grid.replaceChildren();marks.replaceChildren();$('filters').replaceChildren();
+  state.cell=null;state.active=null;state.filter='all';state.fit=0;state.scale=0;
+  $('query').value='';$('query').placeholder=routeGrid?'搜索地标或格号，如 F4':'搜索地标或区块，如 E03·S01';$('coordinates').textContent='X / Z（米）';buildGrid();
+  if(underwater)for(const chart of chartCells)cells.set(chart.name,{id:chart.name,x:chart.x,z:chart.z,w:chart.w,h:chart.h,chart});
+  for(const r of rows){const b=el('button','badge tone-'+r.status,r.num);b.type='button';b.title=r.name+' · '+titles[r.status];b.setAttribute('aria-label',b.title);b.addEventListener('click',()=>select(r));marks.append(b);buttons.set(r.id,b);}
+  for(const key of Object.keys(titles)){const count=key==='all'?rows.length:rows.filter(r=>r.status===key).length;if(!count&&key!=='all')continue;const b=el('button','tone-'+key);b.type='button';if(key!=='all')b.append(el('i','legend-dot'));b.append(document.createTextNode(titles[key]+' '+count));b.addEventListener('click',()=>{state.filter=key;state.active=null;update();});$('filters').append(b);filters.set(key,b);}
+  measure();update();
+}
+function chooseDive(index){if(!dive[index])return;lastDive=index;$('sheetSelect').value=String(index);loadSheet(dive[index],'dive');}
+$('diveTab').hidden=!dive.length;
+if(dive.length){
+  for(const [caption,scope] of [['默认潜水来源','default_source'],['仅目录 · 默认没有入口','catalog_only']]){
+    const group=el('optgroup');group.label=caption;
+    dive.forEach((item,i)=>{if(item.meta.scope!==scope)return;const option=el('option','',item.meta.label+(!item.meta.world_aligned?' · '+item.meta.source_label:''));option.value=String(i);group.append(option);});
+    if(group.children.length)$('sheetSelect').append(group);
+  }
+}
+$('surfaceTab').onclick=()=>{if(mode!=='surface')loadSheet(surface,'surface');};
+$('diveTab').onclick=()=>{if(mode!=='dive')chooseDive(lastDive);};
+$('sheetSelect').onchange=e=>chooseDive(Number(e.target.value));
+$('sameCell').onclick=()=>{
+  const cell=state.cell?.chart;if(!cell)return;
+  if(mode==='surface'){const index=dive.findIndex(item=>item.meta.id===cell.source);if(index<0)return;chooseDive(index);}
+  else loadSheet(surface,'surface');
+  selectCell(cells.get(cell.name),true);
+};
+$('query').addEventListener('input',()=>{state.active=null;state.cell=null;update();});$('query').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const cell=cells.get(normalize(e.target.value));if(cell){selectCell(cell,true);return;}$('places').querySelector('button')?.click();});
+$('plus').onclick=()=>zoom(1.35);$('minus').onclick=()=>zoom(1/1.35);$('fit').onclick=fit;
+$('gridToggle').onclick=()=>{state.grid=!state.grid;$('gridToggle').setAttribute('aria-pressed',String(state.grid));queue();};
+$('markToggle').onclick=()=>{state.markers=!state.markers;$('markToggle').setAttribute('aria-pressed',String(state.markers));queue();};
+$('sideToggle').onclick=()=>presentSide(side.hidden);$('clearCell').onclick=clearCell;$('clearDetail').onclick=()=>{if(state.active){state.active=null;update();}else clearCell();};
+map.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-220,220)*.0025),...point(e));readCoords(point(e));},{passive:false});
+const pointers=new Map();
+function pinch(){const [[x,y],[a,b]]=[...pointers.values()];return {x:(x+a)/2,y:(y+b)/2,d:Math.max(4,Math.hypot(x-a,y-b))};}
+map.addEventListener('pointerdown',e=>{if((e.pointerType==='mouse'&&e.button!==0)||e.target.closest('button')||pointers.size>=2)return;const p=point(e);pointers.set(e.pointerId,p);map.setPointerCapture(e.pointerId);if(pointers.size===1)drag={start:p,moved:false};else drag.moved=true;});
+map.addEventListener('pointermove',e=>{const p=point(e);readCoords(p);if(!pointers.has(e.pointerId))return;const prev=pointers.get(e.pointerId);if(pointers.size===2){const a=pinch();pointers.set(e.pointerId,p);const b=pinch();zoom(b.d/a.d,a.x,a.y,b.x,b.y);return;}if(Math.hypot(p[0]-drag.start[0],p[1]-drag.start[1])>4)drag.moved=true;if(drag.moved){state.ox+=p[0]-prev[0];state.oy+=p[1]-prev[1];capPan();map.classList.add('dragging');queue();}pointers.set(e.pointerId,p);});
+function pointerEnd(e){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(pointers.size)return;if(drag&&!drag.moved&&e.type==='pointerup'&&state.grid){const [x,z]=fromPixels(...point(e));selectCell(cells.get(chartAt(x,z)?.name||normalize(cellKey(x,z))));}drag=null;map.classList.remove('dragging');}
+map.addEventListener('pointerup',pointerEnd);map.addEventListener('pointercancel',pointerEnd);map.addEventListener('lostpointercapture',pointerEnd);
+map.addEventListener('keydown',e=>{if(e.target!==map)return;const n=e.shiftKey?95:36;if(e.key==='0')fit();else if(e.key==='+'||e.key==='=')zoom(1.35);else if(e.key==='-')zoom(1/1.35);else if(e.key==='ArrowLeft')state.ox+=n;else if(e.key==='ArrowRight')state.ox-=n;else if(e.key==='ArrowUp')state.oy+=n;else if(e.key==='ArrowDown')state.oy-=n;else return;e.preventDefault();capPan();queue();});
+new ResizeObserver(measure).observe(map);
+if(location.hash==='#dive'&&dive.length)chooseDive(0);else loadSheet(surface,'surface');
+</script>
+</body>
+</html>

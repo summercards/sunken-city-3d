@@ -9,8 +9,11 @@ class_name ItemDB
 
 const TABLE := "res://assets/data/items.json"
 
+const CONDITION_TEXT := {"intact": "完好", "worn": "老旧", "broken": "破损"}
+const CONDITION_PRICE := {"intact": 1.0, "worn": 0.62, "broken": 0.28}
 static var _items: Dictionary = {}
 static var _order: Array = []
+static var _keepsake_bases: Array[String] = []
 static var _capacity: int = 24
 static var _loaded := false
 
@@ -34,8 +37,46 @@ static func ensure_loaded() -> void:
 		var id := str(row.get("id", ""))
 		if id == "":
 			continue
-		_items[id] = row
-		_order.append(id)
+		if str(row.get("category", "")) == "keepsake":
+			_register_keepsake(id, row)
+		else:
+			_items[id] = row
+			_order.append(id)
+
+
+static func _register_keepsake(base: String, row: Dictionary) -> void:
+	_keepsake_bases.append(base)
+	for condition: String in CONDITION_TEXT:
+		var key := _condition_key(base, condition)
+		var variant := row.duplicate(true)
+		variant.id = key
+		variant.base_id = base
+		variant.condition = condition
+		variant.electronic = bool(row.get("electronic", false))
+		variant.label = "%s · %s" % [row.label, CONDITION_TEXT[condition]]
+		variant.sell = maxi(1, roundi(float(row.sell) * float(CONDITION_PRICE[condition])))
+		_items[key] = variant
+		_order.append(key)
+
+
+static func _condition_key(base: String, condition: String) -> String:
+	return base if condition == "intact" else base + "_" + condition
+
+
+static func keepsake_id(base: String, condition: String) -> String:
+	ensure_loaded()
+	if not _keepsake_bases.has(base) or not CONDITION_TEXT.has(condition): return ""
+	return _condition_key(base, condition)
+
+
+static func keepsake_ids() -> Array[String]:
+	ensure_loaded()
+	return _keepsake_bases.duplicate()
+
+
+static func is_keepsake(id: String) -> bool:
+	ensure_loaded()
+	return str(_items.get(id, {}).get("category", "")) == "keepsake"
 
 
 static func capacity() -> int:

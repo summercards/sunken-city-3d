@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_03/v001/vanity.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(1.2029999, 0.0859449, 0.6535814)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(1.14, 0.8002272, 0.5794404)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL3-VANITY"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "part"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.89, -0.03375)
+shape = SubResource("Shape0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.4539, -0.03375)
+shape = SubResource("Shape1")

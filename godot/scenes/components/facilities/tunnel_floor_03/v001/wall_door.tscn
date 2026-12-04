@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_03/v001/wall_door.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(1.6428288, 1.7910001, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(0.6623272, 4.8909998, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(1.46, 0.1059585, 0.1699334)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(0.6623272, 4.8909998, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(0.1049799, 3.0910001, 0.1699673)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(0.1049799, 3.0910001, 0.1699673)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL3-WALL-DOOR"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "part"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 3.9955002, -0.048)
+shape = SubResource("Shape0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-1.16125, 2.4454999, -0.048)
+shape = SubResource("Shape1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 3.043, 0.113)
+shape = SubResource("Shape2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.16125, 2.4454999, -0.048)
+shape = SubResource("Shape3")
+
+[node name="Shape4" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0.783, 1.55, 0.113)
+shape = SubResource("Shape4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.783, 1.55, 0.113)
+shape = SubResource("Shape5")

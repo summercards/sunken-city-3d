@@ -1,0 +1,26 @@
+{
+  "schema": "sea.building_attachments.verification_matrix",
+  "generator_version": "sea_attachments_native_v2_support",
+  "passed": false,
+  "note": "测试代理汇总真实runner报告；各子批次源内一致，不冒充单次同工程全通过。",
+  "results": {
+    "building-attachments": {"checks": 11122, "failures": 0, "exit_code": 0, "passed": true, "unexpected_errors": [], "source_consistent": true},
+    "build-attachment-library": {"variants": 96, "exit_code": 0, "passed": true, "unexpected_errors": [], "source_consistent": true},
+    "visual-building-attachments": {"checks": 507, "failures": 0, "exit_code": 0, "passed": true, "unexpected_errors": [], "source_consistent": true, "png_count": 131},
+    "editor-building-attachments": {"checks": 186, "failures": 5, "exit_code": 1, "passed": false, "source_consistent": true, "warnings": [], "unexpected_errors": ["any墙面挂载正例：没有可识别的真实底面/背挂支点，保守拒绝安装", "真实Gallery mouse motion启动拖放未触发", "prepare_drag condition/offset/angle同步未验证成功", "真实Gallery释放未经过surface drop", "真实候选保存按钮：场景保存失败：15"]},
+    "editor-scene-assembly": {"executed": false, "reason": "新版editor失败，按约定停止后续引擎；旧r8不签当前v2"}
+  },
+  "runner_reports": {
+    "core_build_visual": "/Users/zyq/work/sea-work/verification/20261116-052700-attachments-v2-support-r9c-a4e161/report.json",
+    "editor_latest": "/Users/zyq/work/sea-work/verification/20261116-053030-attachments-v2-editor-r9d-2d0703/report.json"
+  },
+  "library_manifest": "/Users/zyq/Library/Application Support/sea-verification/20261116-052700-attachments-v2-support-r9c-a4e161/build-attachment-library/building_attachments/library/v002/library_manifest.json",
+  "library_totals": {"variants": 96, "triangles": 45376, "vertices": 136128, "surfaces": 221, "mesh_nodes": 221, "collision_shapes": 441},
+  "core_inner_report": "/Users/zyq/work/sea-work/verification/20261116-052700-attachments-v2-support-r9c-a4e161/project/outputs/building_attachments_report.json",
+  "visual_inner_report": "/Users/zyq/work/sea-work/verification/20261116-052700-attachments-v2-support-r9c-a4e161/project/outputs/building_attachments_visual/visual_report.json",
+  "editor_inner_report": "/Users/zyq/work/sea-work/verification/20261116-053030-attachments-v2-editor-r9d-2d0703/project/outputs/building_attachments_editor_report.json",
+  "not_completed": ["真实Gallery拖放成功链", "any墙转屋顶拒绝及重贴后续断言（墙面正例先失败）", "旧editor-scene-assembly当前源码回归"],
+  "known_warnings": ["core NaN负例JSON序列化警告", "visual旧房屋fixture纹理UID失效后按路径回退"],
+  "product_edits_by_test_agent": false,
+  "old_r7_v001_preserved": true
+}

@@ -21,6 +21,8 @@ var _lamp_label: Label
 var _motion_label: Label
 var _camera_label: Label
 var _notice: Label
+var _keepsake_panel: PanelContainer
+var _keepsake_hint: Label
 var _notice_left := 0.0
 var _oxygen := -1.0
 var _depth := 0.0
@@ -131,6 +133,20 @@ func _build_hud() -> void:
 	hints.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_body.add_child(hints)
 
+	_keepsake_panel = _panel(PANEL, Vector2(324, 44))
+	_keepsake_panel.name = "KeepsakePickupCue"
+	_keepsake_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_keepsake_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_keepsake_panel.offset_left = -162.0
+	_keepsake_panel.offset_right = 162.0
+	_keepsake_panel.offset_top = -74.0
+	_keepsake_panel.offset_bottom = -26.0
+	root.add_child(_keepsake_panel)
+	_keepsake_hint = _label("", 19, CREAM)
+	_keepsake_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_keepsake_panel.add_child(_keepsake_hint)
+	_keepsake_panel.hide()
+
 	_menu = _panel(Color(0.035, 0.14, 0.18, 0.96), Vector2(292, 188))
 	_menu.name = "PauseMenu"
 	_menu.set_anchors_preset(Control.PRESET_CENTER)
@@ -215,6 +231,7 @@ func _process(delta: float) -> void:
 	for button in command_buttons.values(): button.disabled = frozen
 	for button in menu_buttons.values(): button.disabled = frozen
 	if frozen and _menu.visible: _resume()
+	_update_keepsake_hint(frozen or get_tree().paused)
 	if not is_instance_valid(session.runtime):
 		return
 	if not get_tree().paused:
@@ -224,6 +241,14 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(map) or not map.has_method("get"):
 		return
 	_update_state(map)
+
+func _update_keepsake_hint(blocked: bool) -> void:
+	var text := ""
+	if not blocked and session.has_method("keepsake_runtime"):
+		var keepsakes: Node = session.keepsake_runtime()
+		if is_instance_valid(keepsakes): text = keepsakes.pickup_hint()
+	if _keepsake_hint.text != text: _keepsake_hint.text = text
+	_keepsake_panel.visible = not text.is_empty()
 
 func _update_state(map: Node) -> void:
 	var air: Variant = map.get("air")

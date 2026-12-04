@@ -45,6 +45,8 @@ var camera: Camera3D
 ## 前墙按「朝向镜头」被收起，可他眼前本来是一堵真实的墙。
 ## 拿不到角色（编辑器、或还没接线）时退回纯相机判据。
 var actor_query: Callable
+## In decoration the actor cannot walk; give the editor an unobstructed room view from the porch too.
+var decoration_view := false
 var walls: Array = []
 ## 顶面：天花 + 玻璃前厅的斜顶。相机高于墙顶时一律收起 ——
 ## 这两块都在「镜头与房间之间」，留着就只剩一片顶板，屋里什么都看不见。
@@ -84,7 +86,7 @@ func refresh() -> void:
 		var actor: Variant = actor_query.call()
 		if is_instance_valid(actor) and actor is Node3D:
 			actor_local = to_local((actor as Node3D).global_position)
-	var actor_known := actor_local.is_finite() and _actor_near_room(actor_local)
+	var actor_known := not decoration_view and actor_local.is_finite() and _actor_near_room(actor_local)
 	var actor_flat := Vector3(actor_local.x, 0.0, actor_local.z)
 	for entry in walls:
 		var node: Node3D = entry.get("node")

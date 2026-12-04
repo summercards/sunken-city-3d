@@ -1,0 +1,39 @@
+{
+  "key": "roof_service",
+  "name": "楼顶检修舱与天线",
+  "asset_id": "SEA-SCENE-TFL1-ROOF-SERVICE",
+  "family": "roof_service",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 12000,
+  "collection": "母版 | roof_service | 楼顶检修舱与天线",
+  "bounds_m": [
+    3.374999761581421,
+    1.7360000610351562,
+    3.3499999046325684
+  ],
+  "datum_to_pivot": [
+    0.34249985218048096,
+    -0.01299998164176941,
+    0.0
+  ],
+  "instances": 2,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/roof_service/roof_service.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/roof_service/asset_manifest.json",
+  "source_sha256": "896bf2b6fa7a347503935b698f2ad2c95098c19b80aa1ac677ed480339b474d0",
+  "source_faces": 92,
+  "collision_mesh_candidates": [
+    "roof_service.service_steel_body"
+  ],
+  "mesh_objects": 14,
+  "triangles": 2696,
+  "glb_sha256": "7df750c9304310b3955d06042d46cb6ee66f2f146621d3c5716a876f833e7a58",
+  "glb_filename": "roof_service.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-ROOF-SERVICE"
+}

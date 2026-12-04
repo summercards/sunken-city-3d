@@ -1,0 +1,91 @@
+{
+  "label": "scene-assembly-delivery",
+  "run_dir": "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2",
+  "user_data_name": "sea-verification/20261115-142031-scene-assembly-delivery-74cfc2",
+  "head": "b63c45938092713c2595aef8ffcc5e7fd2746e95",
+  "working_tree": " M godot/addons/building_workshop/editor_screen.gd\n M godot/addons/building_workshop/plugin.gd\n M godot/addons/plant_editor/editor_screen.gd\n M godot/addons/plant_editor/plugin.gd\n M godot/project.godot\n M scripts/run_verification.py\n?? godot/addons/scene_assembly/\n?? godot/tests/test_scene_assembly_editor.gd\n?? outputs/house_tree_review_20261115.zip\n?? outputs/house_tree_review_20261115/\n?? outputs/plant_canopy_review_20261115.zip\n?? outputs/plant_canopy_review_20261115/\n",
+  "renderer": "per check; visual-* always use real renderer",
+  "results": {
+    "editor-scene-assembly": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/editor-scene-assembly.log",
+      "user_data_name": "sea-verification/20261115-142031-scene-assembly-delivery-74cfc2/editor-scene-assembly",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--editor",
+        "--",
+        "--scene-assembly-verify",
+        "--skip-title"
+      ]
+    },
+    "editor-plant": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/editor-plant.log",
+      "user_data_name": "sea-verification/20261115-142031-scene-assembly-delivery-74cfc2/editor-plant",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--editor",
+        "--",
+        "--plant-editor-verify",
+        "--skip-title"
+      ]
+    },
+    "editor-workshop-upgrade": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/editor-workshop-upgrade.log",
+      "user_data_name": "sea-verification/20261115-142031-scene-assembly-delivery-74cfc2/editor-workshop-upgrade",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--editor",
+        "--",
+        "--workshop-upgrade-verify",
+        "--skip-title"
+      ]
+    }
+  },
+  "source_overlay": null,
+  "asset_import": {
+    "exit_code": 0,
+    "log": "/Users/zyq/work/sea-work/verification/20261115-142031-scene-assembly-delivery-74cfc2/asset-import.log",
+    "unexpected_errors": []
+  }
+}

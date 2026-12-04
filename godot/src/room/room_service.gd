@@ -24,12 +24,15 @@ const VERSION := 1
 const DEFAULT_BED := Vector3(-1.86, 0.0, -1.425)
 const DEFAULT_YAW := 0.0
 
+const DOOR_CLEARANCE_CENTER := Vector2(0.0, 2.15)
+const DOOR_CLEARANCE_HALF := Vector2(0.85, 0.55)
+
 ## 房间里的固定陈设，床不能压上去（房间局部 AABB：中心 + 半尺寸）。
 const FIXED_FOOTPRINTS := [
 	{"name": "床头柜", "center": Vector2(-0.95, -2.29), "half": Vector2(0.285, 0.27)},
 	{"name": "靠墙矮柜", "center": Vector2(2.24, -0.15), "half": Vector2(0.283, 0.80)},
 	# 门口这段留给进出，床压上去就把自己关在屋里了。
-	{"name": "门口通道", "center": Vector2(0.0, 2.15), "half": Vector2(0.85, 0.55)},
+	{"name": "门口通道", "center": DOOR_CLEARANCE_CENTER, "half": DOOR_CLEARANCE_HALF},
 ]
 
 ## G07：起床点必须让正式 CharacterMotor 胶囊停在床 OBB、固定家具和墙边之外。
@@ -49,6 +52,10 @@ var inside := false
 ## 合法网格矩阵，方便纯状态测试覆盖边界与四朝向。
 var route_query: Callable
 var room_scale := ROOM_SCALE
+
+static func door_clearance() -> Rect2:
+	return Rect2(DOOR_CLEARANCE_CENTER - DOOR_CLEARANCE_HALF, DOOR_CLEARANCE_HALF * 2.0)
+
 
 func body_radius_local() -> float:
 	return BodyScale.BODY_RADIUS / room_scale

@@ -1,5 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 [ext_resource type="Script" path="res://src/world/sunny_bloom_visual.gd" id="1"]
+[ext_resource type="Script" path="res://src/navigation/landing_point.gd" id="landing"]
+
+[sub_resource type="BoxShape3D" id="HomeDockingShape"]
+size = Vector3(1.5, 1.4, 2.2)
 [sub_resource type="BoxShape3D" id="BridgeBoards"]
 size = Vector3(5.54, 0.22, 6.34)
 
@@ -38,3 +42,29 @@ shape = SubResource("RopeGuard")
 [node name="End" type="CollisionShape3D" parent="ActorGuards"]
 position = Vector3(3.0666, 2.69, 17.84)
 shape = SubResource("EndGuard")
+
+[node name="Landing_main" type="Marker3D" parent="."]
+position = Vector3(3.066625, 2.15, 16.8845)
+script = ExtResource("landing")
+landing_label = "sea"
+walk_area_path = NodePath("../../../WalkAreas/Walk_zone1_home_dock")
+
+[node name="Arrival" type="Marker3D" parent="Landing_main"]
+position = Vector3(0.083375, 0, -5.6845)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="BoatPark" type="Marker3D" parent="Landing_main"]
+position = Vector3(0, -0.26, 3.65225)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="DockEdge" type="Marker3D" parent="Landing_main"]
+position = Vector3(0, 0, 1.05225)
+
+[node name="DockingArea" type="Area3D" parent="Landing_main/DockEdge"]
+position = Vector3(0, 0, 1.15)
+collision_layer = 0
+collision_mask = 2048
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Landing_main/DockEdge/DockingArea"]
+shape = SubResource("HomeDockingShape")

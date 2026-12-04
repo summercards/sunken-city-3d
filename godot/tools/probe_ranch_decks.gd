@@ -74,7 +74,7 @@ func run() -> void:
 		print("DECK ", name, " top=", info["top"], " bands=", JSON.stringify(info["bands"]))
 	# landing marker + walk area info as authored
 	var area: Node3D = ranch.get_node("WalkAreas/Walk_rooftop_ranch_access")
-	var landing: Node3D = ranch.get_node("WalkAreas/Walk_rooftop_ranch_access/Landing_main")
+	var landing: Node3D = ranch.landing_point("main")
 	print("AREA surface_y=", area.surface_y, " span=", area.span_min, "..", area.span_max, " tris=", area.surface_triangles.size() / 3)
 	print("LANDING local=", landing.position, " stand=", landing.global_position)
 	print("BOATPARK local=", landing.get_node("BoatPark").position, " world=", landing.get_node("BoatPark").global_position)

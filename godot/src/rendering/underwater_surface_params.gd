@@ -64,7 +64,7 @@ const GROUPS := [
 		"label": "太阳高光",
 		"note": "太阳方向和强度仍来自主场景 Sun；这里调的是水面高光形状。",
 		"rows": [
-			{"key":"underside_sun_light","label":"太阳光强度","kind":"float","min":0.0,"max":2.0,"step":0.01,"default":0.80},
+			{"key":"underside_sun_light","label":"太阳光强度","kind":"float","min":0.0,"max":2.0,"step":0.01,"default":1.05},
 			{"key":"underside_sun_ior","label":"水面 IOR","kind":"float","min":1.0,"max":1.5,"step":0.001,"fmt":"%.3f","default":1.333},
 			{"key":"underside_sun_sharpness","label":"高光锐度","kind":"float","min":1.0,"max":2000.0,"step":1.0,"fmt":"%.0f","default":360.0},
 			{"key":"underside_sun_variance_divisor","label":"高光抗闪除数","kind":"float","min":1.0,"max":100.0,"step":0.5,"default":24.0},

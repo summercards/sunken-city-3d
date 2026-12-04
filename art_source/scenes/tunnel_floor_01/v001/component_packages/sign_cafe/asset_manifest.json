@@ -1,0 +1,37 @@
+{
+  "key": "sign_cafe",
+  "name": "蓝色侧悬站牌",
+  "asset_id": "SEA-SCENE-TFL1-SIGN-CAFE",
+  "family": "sign",
+  "role": "visual",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 7000,
+  "collection": "母版 | sign_cafe | 蓝色侧悬站牌",
+  "bounds_m": [
+    1.7591190338134766,
+    0.3009999990463257,
+    5.1464762687683105
+  ],
+  "datum_to_pivot": [
+    0.18032267689704895,
+    -0.0625,
+    0.14093823730945587
+  ],
+  "instances": 1,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/sign_cafe/sign_cafe.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/sign_cafe/asset_manifest.json",
+  "source_sha256": "2cd135a8bd13d7dc9333adf53ce40806f1e51d7b3021165bc9b6f5ddce62cd91",
+  "source_faces": 70,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 11,
+  "triangles": 2260,
+  "glb_sha256": "e7e4ae6eefae4fd2c822c1d745f0458b7f85fcd5d695e460aedf649c87340781",
+  "glb_filename": "sign_cafe.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-SIGN-CAFE"
+}

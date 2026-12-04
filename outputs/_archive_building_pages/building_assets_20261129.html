@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sea 建筑资产总览 · 2026-11-29</title>
+<style>
+  :root{
+    --bg:#0f1319; --panel:#161c24; --panel2:#1c242e; --line:#232c38;
+    --text:#e8eef7; --dim:#93a3b8; --faint:#61748a;
+    --s-src:#7c8a9c; --s-imp:#e0b356; --s-live:#4ec9a6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:34px 28px 70px;background:var(--bg);color:var(--text);
+       font:15px/1.7 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:.4px}
+  .subtitle{color:var(--dim);font-size:13px;margin-bottom:26px}
+  .subtitle code{background:var(--panel2);padding:1px 6px;border-radius:4px;color:#8fc0ea;font-size:12px}
+
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:30px}
+  .kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .kpi b{display:block;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.5px}
+  .kpi span{color:var(--dim);font-size:12px}
+
+  h2{font-size:18px;margin:40px 0 6px;padding-bottom:9px;border-bottom:1px solid var(--line);
+      display:flex;align-items:baseline;gap:9px}
+  h2 .en{font-size:10.5px;color:var(--faint);letter-spacing:1.6px;font-weight:400}
+  h2 .tag{margin-left:auto;font-size:11.5px;color:var(--dim);border:1px solid var(--line);
+           padding:2px 9px;border-radius:20px;font-weight:400}
+  .lead{color:var(--dim);font-size:13px;margin:0 0 14px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--faint);font-weight:500;font-size:11px;letter-spacing:.5px;
+      padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 9px;border-bottom:1px solid rgba(35,44,56,.6);vertical-align:middle}
+  tr:hover td{background:rgba(106,169,224,.045)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+  .tot{font-weight:600}
+  .pct{color:var(--faint);font-size:12px}
+  .nm{font-weight:600;white-space:nowrap}
+  .nm .sub{display:block;font-weight:400;color:var(--faint);font-size:11.5px;white-space:normal}
+  .zone{white-space:nowrap}
+  .zone b{font-size:15px}
+  .zone .sub{display:block;color:var(--faint);font-size:10px;letter-spacing:1.2px}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+  .vs{color:var(--faint);white-space:nowrap}
+  .s-src-t{color:var(--s-src)} .s-imp-t{color:var(--s-imp)} .s-live-t{color:var(--s-live)}
+
+  .matrix td, .matrix th{padding:12px 11px}
+  .matrix tbody tr{border-bottom:1px solid var(--line)}
+
+  .mini{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--panel2);gap:1px}
+  .mini span{display:block;height:100%}
+
+  .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 0}
+  @media(max-width:760px){.legend{grid-template-columns:1fr}}
+  .legend div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+  .legend h4{margin:0 0 5px;font-size:13px;display:flex;align-items:center;gap:7px}
+  .legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .legend p{margin:0;color:var(--dim);font-size:12px;line-height:1.55}
+
+  .note{background:var(--panel2);border-left:3px solid #6aa9e0;padding:12px 15px;
+         border-radius:0 8px 8px 0;color:var(--dim);font-size:13px;margin-top:18px}
+  .note b{color:var(--text)}
+  footer{margin-top:46px;padding-top:15px;border-top:1px solid var(--line);
+          color:var(--faint);font-size:12px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>sea · 建筑资产总览</h1>
+  <div class="subtitle">
+    2026-11-29 · 统计口径 <code>assets/registry/ledgers/scenes.json</code> 里
+    <code>building_class</code> 为水上/水下的全部条目（1062 条）；「已接入」按
+    <code>godot/scenes/main.tscn</code> 引用链实测，不采信账本自报
+  </div>
+
+  <div class="kpi">
+    <div><b>1062</b><span>建筑资产条目</span></div>
+    <div><b style="color:#cfe3f7">824</b><span>水上 · 78%</span></div>
+    <div><b style="color:#9fd0c4">65</b><span>底座 · 6%</span></div>
+    <div><b style="color:#a8b9cc">173</b><span>海底 · 16%</span></div>
+    <div><b style="color:var(--s-live)">382</b><span>已在游戏中</span></div>
+  </div>
+
+  <h2>三段进度 × 三个大区 <span class="en">MATRIX</span></h2>
+  <table class="matrix">
+    <thead><tr>
+      <th>大区</th>
+      <th class="num" style="color:var(--s-src)">源级</th>
+      <th class="num" style="color:var(--s-imp)">已导入</th>
+      <th class="num" style="color:var(--s-live)">已接入</th>
+      <th class="num">合计</th><th class="num">占比</th><th>构成</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="zone"><b>水上</b><span class="sub">ABOVE WATER</span></td>
+        <td class="num s-src-t">360</td>
+        <td class="num s-imp-t">158</td>
+        <td class="num s-live-t">306</td>
+        <td class="num tot">824</td>
+        <td class="num pct">78%</td>
+        <td><div class="mini" style="width:150px"><span style="width:43.69%;background:var(--s-src)" title="源级 360"></span><span style="width:19.17%;background:var(--s-imp)" title="已导入 158"></span><span style="width:37.14%;background:var(--s-live)" title="已接入 306"></span></div></td>
+      </tr>
+      <tr>
+        <td class="zone"><b>底座</b><span class="sub">SUBMERGED BASE</span></td>
+        <td class="num s-src-t">11</td>
+        <td class="num s-imp-t">29</td>
+        <td class="num s-live-t">25</td>
+        <td class="num tot">65</td>
+        <td class="num pct">6%</td>
+        <td><div class="mini" style="width:150px"><span style="width:16.92%;background:var(--s-src)" title="源级 11"></span><span style="width:44.62%;background:var(--s-imp)" title="已导入 29"></span><span style="width:38.46%;background:var(--s-live)" title="已接入 25"></span></div></td>
+      </tr>
+      <tr>
+        <td class="zone"><b>海底</b><span class="sub">SEABED</span></td>
+        <td class="num s-src-t">3</td>
+        <td class="num s-imp-t">119</td>
+        <td class="num s-live-t">51</td>
+        <td class="num tot">173</td>
+        <td class="num pct">16%</td>
+        <td><div class="mini" style="width:150px"><span style="width:1.73%;background:var(--s-src)" title="源级 3"></span><span style="width:68.79%;background:var(--s-imp)" title="已导入 119"></span><span style="width:29.48%;background:var(--s-live)" title="已接入 51"></span></div></td>
+      </tr>
+      <tr style="border-top:2px solid var(--line)">
+        <td class="zone"><b>合计</b></td>
+        <td class="num s-src-t tot">374</td>
+        <td class="num s-imp-t tot">306</td>
+        <td class="num s-live-t tot">382</td>
+        <td class="num tot">1062</td>
+        <td class="num pct">100%</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="legend">
+    <div>
+      <h4><i style="background:var(--s-src)"></i>源级</h4>
+      <p>Blender 制作源已完成并通过源级验收，尚未导出 GLB。<b>374</b> 件卡在这一步。</p>
+    </div>
+    <div>
+      <h4><i style="background:var(--s-imp)"></i>已导入</h4>
+      <p>GLB 已导出并被 Godot 导入，但主场景里还没实例。<b>306</b> 件已导出、待摆位。</p>
+    </div>
+    <div>
+      <h4><i style="background:var(--s-live)"></i>已接入</h4>
+      <p>main.tscn 引用链可达，已经在游戏里能看见。<b>382</b> 件已在场景里。</p>
+    </div>
+  </div>
+
+  <h2>水上 <span class="en">ABOVE WATER</span>
+    <span class="tag">824 件 · 接入 306</span></h2>
+  <p class="lead">露出水面、可看可走的楼体与设施</p>
+  <table class="grid">
+    <thead><tr>
+      <th>房子 / 套件</th><th>版本</th><th class="num">源级</th><th class="num">已导入</th>
+      <th class="num">已接入</th><th class="num">合计</th><th>进度</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="nm">隧道楼层区01<span class="sub">错层三塔＋券砖隧道＋轨道电车</span></td>
+        <td class="mono vs">v001/v004/v006…</td>
+        <td class="num">3</td>
+        <td class="num">·</td>
+        <td class="num">56</td>
+        <td class="num tot">59</td>
+        <td><div class="mini" style="width:126px"><span style="width:5.08%;background:var(--s-src)" title="源级 3"></span><span style="width:94.92%;background:var(--s-live)" title="已接入 56"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">屋顶牧场<span class="sub">v014 破损/修复双层态，含七层水下</span></td>
+        <td class="mono vs">v001/v003/v010…</td>
+        <td class="num">94</td>
+        <td class="num">·</td>
+        <td class="num">49</td>
+        <td class="num tot">143</td>
+        <td><div class="mini" style="width:126px"><span style="width:65.73%;background:var(--s-src)" title="源级 94"></span><span style="width:34.27%;background:var(--s-live)" title="已接入 49"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">霓虹花园区<span class="sub">霓虹街区＋彩色招牌</span></td>
+        <td class="mono vs">v001/v003</td>
+        <td class="num">3</td>
+        <td class="num">1</td>
+        <td class="num">42</td>
+        <td class="num tot">46</td>
+        <td><div class="mini" style="width:126px"><span style="width:6.52%;background:var(--s-src)" title="源级 3"></span><span style="width:2.17%;background:var(--s-imp)" title="已导入 1"></span><span style="width:91.30%;background:var(--s-live)" title="已接入 42"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">屋顶街机维修铺<span class="sub">礼品商亭旁的地标</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">42</td>
+        <td class="num tot">42</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 42"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">隧道楼层区03<span class="sub">临水商铺住宅，木码头＋屋顶露台</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">42</td>
+        <td class="num tot">42</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 42"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">水上普通建筑002<span class="sub">错层水上楼，带树冠</span></td>
+        <td class="mono vs">v003</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">23</td>
+        <td class="num tot">23</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 23"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">起始卧室<span class="sub">13 件独立构件</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">13</td>
+        <td class="num tot">13</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 13"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">野外渔场<span class="sub">渔场设施</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">1</td>
+        <td class="num">12</td>
+        <td class="num tot">13</td>
+        <td><div class="mini" style="width:126px"><span style="width:7.69%;background:var(--s-imp)" title="已导入 1"></span><span style="width:92.31%;background:var(--s-live)" title="已接入 12"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">礼品商亭<span class="sub">商亭主体</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">9</td>
+        <td class="num tot">9</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 9"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">现网建筑参照库<span class="sub">旧网资产转存参照</span></td>
+        <td class="mono vs">0.2/0.3</td>
+        <td class="num">1</td>
+        <td class="num">16</td>
+        <td class="num">5</td>
+        <td class="num tot">22</td>
+        <td><div class="mini" style="width:126px"><span style="width:4.55%;background:var(--s-src)" title="源级 1"></span><span style="width:72.73%;background:var(--s-imp)" title="已导入 16"></span><span style="width:22.73%;background:var(--s-live)" title="已接入 5"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">礼品商亭·室内<span class="sub">室内陈设与柜台</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">4</td>
+        <td class="num tot">4</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 4"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">晴天花憩居<span class="sub">厚白错层房体＋屋顶布棚＋双列栈桥</span></td>
+        <td class="mono vs">v003/v004/v007…</td>
+        <td class="num">1</td>
+        <td class="num">58</td>
+        <td class="num">3</td>
+        <td class="num tot">62</td>
+        <td><div class="mini" style="width:126px"><span style="width:1.61%;background:var(--s-src)" title="源级 1"></span><span style="width:93.55%;background:var(--s-imp)" title="已导入 58"></span><span style="width:4.84%;background:var(--s-live)" title="已接入 3"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">海上建筑套件<span class="sub">5 米通用组装件</span></td>
+        <td class="mono vs">v001/v003/v004</td>
+        <td class="num">·</td>
+        <td class="num">21</td>
+        <td class="num">2</td>
+        <td class="num tot">23</td>
+        <td><div class="mini" style="width:126px"><span style="width:91.30%;background:var(--s-imp)" title="已导入 21"></span><span style="width:8.70%;background:var(--s-live)" title="已接入 2"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">小镇建筑05<span class="sub">水上商住楼 + 五层水下观赏基座</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">2</td>
+        <td class="num tot">2</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 2"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">低模水上楼 A<span class="sub">v001 拆件库 + v004 整栋</span></td>
+        <td class="mono vs">v001/v004_lowpoly</td>
+        <td class="num">46</td>
+        <td class="num">·</td>
+        <td class="num">1</td>
+        <td class="num tot">47</td>
+        <td><div class="mini" style="width:126px"><span style="width:97.87%;background:var(--s-src)" title="源级 46"></span><span style="width:2.13%;background:var(--s-live)" title="已接入 1"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">水上补给商店<span class="sub">商店＋甲板＋泊位</span></td>
+        <td class="mono vs">v002/v003</td>
+        <td class="num">·</td>
+        <td class="num">46</td>
+        <td class="num">1</td>
+        <td class="num tot">47</td>
+        <td><div class="mini" style="width:126px"><span style="width:97.87%;background:var(--s-imp)" title="已导入 46"></span><span style="width:2.13%;background:var(--s-live)" title="已接入 1"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">太阳能花屋<span class="sub">双层白墙＋单坡太阳能门廊＋栈桥</span></td>
+        <td class="mono vs">v003/v004</td>
+        <td class="num">67</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">67</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 67"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">围挡白盒<span class="sub">船阻挡按几何派生</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">46</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">46</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 46"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">热带花屋<span class="sub">厚曲面倒角＋饱满花叶</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">37</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">37</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 37"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">巨手灯塔<span class="sub">巨手环握柱身＋观景平台</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">30</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">30</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 30"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">清新错层花屋码头<span class="sub">错层奶油花屋＋双列码头</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">29</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">29</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 29"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">七灯住所港<span class="sub">NPC 住所群</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">9</td>
+        <td class="num">·</td>
+        <td class="num tot">9</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 9"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">建造套件<span class="sub">家园拼接木板等</span></td>
+        <td class="mono vs">v001/v003</td>
+        <td class="num">·</td>
+        <td class="num">3</td>
+        <td class="num">·</td>
+        <td class="num tot">3</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 3"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">共享构件<span class="sub">通用组件</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">3</td>
+        <td class="num">·</td>
+        <td class="num tot">3</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 3"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">建筑工坊样例<span class="sub">工坊导出的两栋候选</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">2</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">2</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 2"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">海上小镇总成<span class="sub">布局参考，不实例化</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">1</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">1</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 1"></span></div></td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>底座 <span class="en">SUBMERGED BASE</span>
+    <span class="tag">65 件 · 接入 25</span></h2>
+  <p class="lead">同一栋楼扎进水下、只供观赏的基座</p>
+  <table class="grid">
+    <thead><tr>
+      <th>房子 / 套件</th><th>版本</th><th class="num">源级</th><th class="num">已导入</th>
+      <th class="num">已接入</th><th class="num">合计</th><th>进度</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="nm">屋顶牧场<span class="sub">v014 破损/修复双层态，含七层水下</span></td>
+        <td class="mono vs">v001/v003/v010…</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">9</td>
+        <td class="num tot">9</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 9"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">隧道楼层区01<span class="sub">错层三塔＋券砖隧道＋轨道电车</span></td>
+        <td class="mono vs">v001/v004/v006…</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">8</td>
+        <td class="num tot">8</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 8"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">礼品商亭<span class="sub">商亭主体</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">6</td>
+        <td class="num tot">6</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 6"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">花憩居·下半楼<span class="sub">七层错落厚白窗湾</span></td>
+        <td class="mono vs">v002</td>
+        <td class="num">1</td>
+        <td class="num">22</td>
+        <td class="num">1</td>
+        <td class="num tot">24</td>
+        <td><div class="mini" style="width:126px"><span style="width:4.17%;background:var(--s-src)" title="源级 1"></span><span style="width:91.67%;background:var(--s-imp)" title="已导入 22"></span><span style="width:4.17%;background:var(--s-live)" title="已接入 1"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">小镇建筑05<span class="sub">水上商住楼 + 五层水下观赏基座</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num">1</td>
+        <td class="num tot">1</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-live)" title="已接入 1"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">水上补给商店<span class="sub">商店＋甲板＋泊位</span></td>
+        <td class="mono vs">v002/v003</td>
+        <td class="num">·</td>
+        <td class="num">5</td>
+        <td class="num">·</td>
+        <td class="num tot">5</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 5"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">太阳能花屋<span class="sub">双层白墙＋单坡太阳能门廊＋栈桥</span></td>
+        <td class="mono vs">v003/v004</td>
+        <td class="num">5</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">5</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 5"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">清新错层花屋码头<span class="sub">错层奶油花屋＋双列码头</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">2</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">2</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 2"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">晴天花憩居<span class="sub">厚白错层房体＋屋顶布棚＋双列栈桥</span></td>
+        <td class="mono vs">v003/v004/v007…</td>
+        <td class="num">·</td>
+        <td class="num">2</td>
+        <td class="num">·</td>
+        <td class="num tot">2</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 2"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">热带花屋<span class="sub">厚曲面倒角＋饱满花叶</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">2</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">2</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 2"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">巨手灯塔<span class="sub">巨手环握柱身＋观景平台</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">1</td>
+        <td class="num">·</td>
+        <td class="num">·</td>
+        <td class="num tot">1</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-src)" title="源级 1"></span></div></td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>海底 <span class="en">SEABED</span>
+    <span class="tag">173 件 · 接入 51</span></h2>
+  <p class="lead">独立的水下建筑、沉水街景与远景背景</p>
+  <table class="grid">
+    <thead><tr>
+      <th>房子 / 套件</th><th>版本</th><th class="num">源级</th><th class="num">已导入</th>
+      <th class="num">已接入</th><th class="num">合计</th><th>进度</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="nm">沉没之都<span class="sub">水下观赏城，随海床</span></td>
+        <td class="mono vs">v002/v005/v006…</td>
+        <td class="num">2</td>
+        <td class="num">20</td>
+        <td class="num">51</td>
+        <td class="num tot">73</td>
+        <td><div class="mini" style="width:126px"><span style="width:2.74%;background:var(--s-src)" title="源级 2"></span><span style="width:27.40%;background:var(--s-imp)" title="已导入 20"></span><span style="width:69.86%;background:var(--s-live)" title="已接入 51"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">现网建筑参照库<span class="sub">旧网资产转存参照</span></td>
+        <td class="mono vs">0.2/0.3</td>
+        <td class="num">·</td>
+        <td class="num">81</td>
+        <td class="num">·</td>
+        <td class="num tot">81</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 81"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">沉水街<span class="sub">十栋沉水楼</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">1</td>
+        <td class="num">10</td>
+        <td class="num">·</td>
+        <td class="num tot">11</td>
+        <td><div class="mini" style="width:126px"><span style="width:9.09%;background:var(--s-src)" title="源级 1"></span><span style="width:90.91%;background:var(--s-imp)" title="已导入 10"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">沉水街区<span class="sub">七件水下观赏</span></td>
+        <td class="mono vs">v001</td>
+        <td class="num">·</td>
+        <td class="num">7</td>
+        <td class="num">·</td>
+        <td class="num tot">7</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 7"></span></div></td>
+      </tr>
+      <tr>
+        <td class="nm">海床地形<span class="sub">Terrain3D 体块</span></td>
+        <td class="mono vs">v005</td>
+        <td class="num">·</td>
+        <td class="num">1</td>
+        <td class="num">·</td>
+        <td class="num tot">1</td>
+        <td><div class="mini" style="width:126px"><span style="width:100.00%;background:var(--s-imp)" title="已导入 1"></span></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>怎么读「件」：</b>一个套件（比如屋顶牧场）同时包含建筑主体、墙体、门窗、陈设、花草这些独立构件，
+    每条都算一件，都有独立 AssetID 与自己的进度。所以「屋顶牧场 143 件」不等于 143 栋房子，
+    而是这一套里登记在案的 143 个可回溯资产。整体规模看「合计」，要看「还差多少」看源级与已导入两列。
+  </div>
+
+  <div class="note" style="border-left-color:#e0b356">
+    <b>为什么「已导入」会这么多：</b>导出 GLB 是流水线的中间态，只要跑过导出脚本就会有 GLB，
+    但把它摆进 main.tscn、接上碰撞/泊位/行走面才算「接入」。目前
+    306 件停在这一步，主要来自晴天花憩居（58 件水上 + 2 件底座）、
+    水上补给商店（46 件）、现网建筑参照库（81 件远景）、沉水街与沉水街区（17 件）。
+  </div>
+
+  <footer>
+    校验：<code>check_placed_positions.py</code> 45 个海上结构 0 新增失败 ·
+    <code>check_feature_contracts.py</code> 664 项失败全为既有基线，本轮无新增 ·
+    分类脚本 <code>sea-work/tmp/asset_matrix.py</code>（可重跑复核）
+  </footer>
+
+</div>
+</body>
+</html>

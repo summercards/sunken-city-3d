@@ -187,6 +187,14 @@ func _draw_symbol(id: String, p: Vector2) -> void:
 	if art:
 		draw_texture_rect(art,Rect2(p-Vector2(36,36),Vector2(72,72)),false)
 		return
+	if ItemDB.is_keepsake(id):
+		var tint := ItemDB.color(id)
+		_box(Rect2(p - Vector2(25, 25), Vector2(50, 50)), tint, 13)
+		if font != null:
+			var symbol := ItemDB.icon(id)
+			var width := font.get_string_size(symbol, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
+			draw_string(font, p + Vector2(-width * 0.5, 9), symbol, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, INK)
+		return
 	var cream := Cozy.CREAM
 	match id:
 		"wood":

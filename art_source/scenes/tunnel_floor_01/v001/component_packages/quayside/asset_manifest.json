@@ -1,0 +1,39 @@
+{
+  "key": "quayside",
+  "name": "临水砖基与下层平台",
+  "asset_id": "SEA-SCENE-TFL1-QUAYSIDE",
+  "family": "marine_framing",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 20000,
+  "collection": "母版 | quayside | 临水砖基与下层平台",
+  "bounds_m": [
+    8.390000343322754,
+    4.980000019073486,
+    0.43400001525878906
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 6,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/quayside/quayside.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/quayside/asset_manifest.json",
+  "source_sha256": "e123c062a083d698d35ff0de6da3d192bfbd94328176bee7e649935d84a1cc04",
+  "source_faces": 150,
+  "collision_mesh_candidates": [
+    "quayside.paved_quay"
+  ],
+  "mesh_objects": 25,
+  "triangles": 4700,
+  "glb_sha256": "953154ebcc73e924a03d95fa33ecd621043aecd69c10209f965e8abdda668196",
+  "glb_filename": "quayside.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-QUAYSIDE"
+}

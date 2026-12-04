@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sea · 建筑资产总览</title>
+<style>
+:root{
+  --bg:#0f1319; --panel:#161c24; --panel2:#1b232d; --line:#242d39;
+  --text:#e8eef7; --dim:#93a3b8; --faint:#61748a;
+  --live:#4ec9a6; --imp:#e0b356; --src:#7c8a9c; --blue:#6aa9e0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+     font:15px/1.7 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:32px 26px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.4px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 20px}
+.sub code{background:var(--panel2);padding:1px 6px;border-radius:4px;color:#8fc0ea;font-size:12px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-bottom:18px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:29px;font-weight:600;line-height:1.15;letter-spacing:-1px}
+.kpi span{color:var(--dim);font-size:11.5px}
+
+/* sticky 工具栏 */
+.bar{position:sticky;top:0;z-index:40;margin:0 -26px 18px;padding:11px 26px;
+     background:rgba(15,19,25,.93);backdrop-filter:blur(9px);
+     border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar input{flex:1 1 220px;min-width:170px;background:var(--panel);border:1px solid var(--line);
+           border-radius:8px;padding:7px 12px;color:var(--text);font-size:13px;outline:none}
+.bar input:focus{border-color:#3f5b78}
+.bar input::placeholder{color:var(--faint)}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);
+     border-radius:9px;padding:3px}
+.seg button{background:none;border:0;color:var(--dim);font-size:12.5px;padding:5px 11px;
+            border-radius:6px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px #33414f}
+.seg button b{font-weight:600;margin-left:3px}
+.jump{margin-left:auto;display:flex;gap:6px}
+.jump a{color:var(--dim);text-decoration:none;font-size:12.5px;padding:5px 10px;
+        border:1px solid var(--line);border-radius:7px}
+.jump a:hover{color:var(--text);border-color:#3a4a5e}
+
+section{scroll-margin-top:78px}
+h2{font-size:18px;margin:38px 0 6px;padding-bottom:9px;border-bottom:1px solid var(--line);
+   display:flex;align-items:baseline;gap:9px}
+h2 .en{font-size:10px;color:var(--faint);letter-spacing:1.7px;font-weight:400}
+h2 .tag{margin-left:auto;font-size:11.5px;color:var(--dim);border:1px solid var(--line);
+        padding:2px 10px;border-radius:20px;font-weight:400}
+h2 .tag b{color:var(--text);font-weight:600}
+.lead{color:var(--dim);font-size:13px;margin:0 0 14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px}
+.card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+      overflow:hidden;display:flex;flex-direction:column;transition:.16s}
+.card:hover{border-color:#3a4a5e;transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.card .thumb{position:relative;background:#0e141b;aspect-ratio:8/5;overflow:hidden;cursor:zoom-in}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;
+                 transition:transform .3s ease}
+.card:hover .thumb img{transform:scale(1.035)}
+.card .zoom{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:#dbe7f5;
+            background:rgba(10,16,22,.72);border:1px solid rgba(255,255,255,.14);
+            padding:2px 8px;border-radius:20px;opacity:0;transition:opacity .18s}
+.card:hover .zoom{opacity:1}
+.card .noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+             color:var(--faint);font-size:12px}
+.card figcaption{padding:11px 13px 13px;display:flex;flex-direction:column;gap:4px;
+                 border-top:1px solid var(--line)}
+.card figcaption b{font-size:14.5px;font-weight:600;line-height:1.4}
+.aid{display:block;font-size:10.5px;letter-spacing:.2px;color:var(--faint);word-break:break-all}
+.card .meta{display:flex;align-items:center;gap:8px;margin-top:2px}
+.card .meta em{font-style:normal;font-family:ui-monospace,Menlo,monospace;
+               font-size:11px;color:var(--faint)}
+.card .meta .parts{margin-left:auto}
+.card .note{color:var(--dim);font-size:12px;line-height:1.55;
+            display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+            overflow:hidden}
+.od{color:#7d8fa6;font-size:11px;border-top:1px dashed var(--line);padding-top:4px;margin-top:2px}
+.c-live{border-color:rgba(78,201,166,.22)}
+.c-imp{border-color:rgba(224,179,86,.18)}
+
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:11px;
+      white-space:nowrap;border:1px solid transparent;font-style:normal}
+.p-live{background:rgba(78,201,166,.14);color:var(--live);border-color:rgba(78,201,166,.3)}
+.p-imp{background:rgba(224,179,86,.13);color:var(--imp);border-color:rgba(224,179,86,.3)}
+.p-src{background:rgba(124,138,156,.13);color:var(--src);border-color:rgba(124,138,156,.3)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--faint);font-weight:500;font-size:11px;letter-spacing:.5px;
+   padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid rgba(36,45,57,.75);vertical-align:middle}
+tr:hover td{background:rgba(106,169,224,.045)}
+.nm{font-weight:600;white-space:nowrap}
+.nm a{color:inherit;text-decoration:none}
+.c{font-family:ui-monospace,Menlo,monospace;text-align:right;padding-right:18px}
+.c2{font-family:ui-monospace,Menlo,monospace;color:var(--faint);text-align:right;padding-right:14px}
+.note{color:var(--dim);font-size:12.5px}
+.num{text-align:right;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.big{font-weight:600;font-size:15px}
+.stack{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--panel2);
+       gap:1px;min-width:130px}
+.stack span{display:block;height:100%}
+
+details{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;padding:12px 15px;font-size:13.5px;color:var(--text);font-weight:600;
+        list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";color:var(--faint);transition:transform .18s;display:inline-block}
+details[open] summary:before{transform:rotate(90deg)}
+details .inner{padding:0 15px 15px;overflow-x:auto}
+
+.note-box{background:var(--panel2);border-left:3px solid var(--blue);padding:12px 15px;
+          border-radius:0 8px 8px 0;color:var(--dim);font-size:13px;margin-top:14px}
+.note-box b{color:var(--text)}
+footer{margin-top:44px;padding-top:15px;border-top:1px solid var(--line);
+       color:var(--faint);font-size:12px;line-height:1.95}
+footer code{color:#7d97b3}
+
+/* 灯箱 */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,9,13,.93);display:none;
+    align-items:center;justify-content:center;padding:34px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1180px,94vw);max-height:80vh;border-radius:10px;
+        border:1px solid #2b3746;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lb .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--text);
+         font-size:14px}
+.lb .cap small{display:block;color:var(--faint);font-family:ui-monospace,Menlo,monospace;
+               font-size:11px;margin-top:3px}
+.empty{display:none;color:var(--dim);font-size:13.5px;padding:26px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>sea · 建筑资产总览</h1>
+  <p class="sub">
+    2026-11-30 · <b>一栋建筑 = 一条</b>，不拆内部墙体门窗 ·
+    名字与 <code>scenes.json</code> 逐条对账（显示名 = 账本 <code>name</code> 原文）·
+    接入状态按 <code>main.tscn</code> 递归解析场景引用实测
+  </p>
+
+  <div class="kpi">
+    <div><b>47</b><span>建筑单位</span></div>
+    <div><b style="color:#cfe3f7">21</b><span>水上</span></div>
+    <div><b style="color:#9fd0c4">9</b><span>底座</span></div>
+    <div><b style="color:#a8b9cc">17</b><span>海底</span></div>
+    <div><b style="color:var(--live)">23</b><span>已进游戏</span></div>
+    <div><b style="color:var(--imp)">24</b><span>待摆位</span></div>
+    <div><b style="color:var(--src)">0</b><span>仅有源</span></div>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th>大区</th>
+      <th class="num" style="color:var(--live)">已接入</th>
+      <th class="num" style="color:var(--imp)">已导入</th>
+      <th class="num" style="color:var(--src)">源级</th>
+      <th class="num">栋数</th><th>构成</th>
+    </tr></thead>
+    <tbody>
+<tr>
+  <td class="nm"><a href="#z-水上">水上</a></td>
+  <td class="num" style="color:var(--live)">14</td>
+  <td class="num" style="color:var(--imp)">7</td>
+  <td class="num" style="color:var(--src)">0</td>
+  <td class="num big">21</td>
+  <td><div class="stack">
+    <span style="width:67%;background:var(--live)"></span>
+    <span style="width:33%;background:var(--imp)"></span>
+    <span style="width:0%;background:var(--src)"></span>
+  </div></td></tr>
+<tr>
+  <td class="nm"><a href="#z-底座">底座</a></td>
+  <td class="num" style="color:var(--live)">8</td>
+  <td class="num" style="color:var(--imp)">1</td>
+  <td class="num" style="color:var(--src)">0</td>
+  <td class="num big">9</td>
+  <td><div class="stack">
+    <span style="width:89%;background:var(--live)"></span>
+    <span style="width:11%;background:var(--imp)"></span>
+    <span style="width:0%;background:var(--src)"></span>
+  </div></td></tr>
+<tr>
+  <td class="nm"><a href="#z-海底">海底</a></td>
+  <td class="num" style="color:var(--live)">1</td>
+  <td class="num" style="color:var(--imp)">16</td>
+  <td class="num" style="color:var(--src)">0</td>
+  <td class="num big">17</td>
+  <td><div class="stack">
+    <span style="width:6%;background:var(--live)"></span>
+    <span style="width:94%;background:var(--imp)"></span>
+    <span style="width:0%;background:var(--src)"></span>
+  </div></td></tr>
+      <tr style="border-top:2px solid var(--line)">
+        <td class="nm">合计</td>
+        <td class="num big" style="color:var(--live)">23</td>
+        <td class="num big" style="color:var(--imp)">24</td>
+        <td class="num big" style="color:var(--src)">0</td>
+        <td class="num big">47</td><td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="搜索名字 / AssetID / 备注…">
+    <div class="seg">
+      <button data-f="all" class="on">全部 <b>47</b></button>
+      <button data-f="已接入">已接入 <b>23</b></button>
+      <button data-f="已导入">已导入 <b>24</b></button>
+      <button data-f="源级">源级 <b>0</b></button>
+    </div>
+    <nav class="jump">
+      <a href="#z-水上">水上 21</a>
+      <a href="#z-底座">底座 9</a>
+      <a href="#z-海底">海底 17</a>
+    </nav>
+  </div>
+
+  <p class="empty" id="empty">没有匹配的建筑，换个关键词或切回「全部」。</p>
+
+<section id="z-水上" data-zone="水上">
+  <h2>水上<span class="en">SURFACE</span><span class="tag"><b class="vis">21</b> 栋</span></h2>
+  <p class="lead">露出水面、看得见走得上的楼和设施。</p>
+  <div class="grid">
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="太阳能木屋 · 海上区域 sea-scene-sbr-assembly 主角家；挂在 zone1homeharbor 区块内 太阳能木屋 · 海上区域" data-key="sunny_bloom_retreat">
+      <div class="thumb"><img src="building_units_assets/sunny_bloom_retreat.png" alt="太阳能木屋 · 海上区域" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>太阳能木屋 · 海上区域</b>
+        <code class="aid">SEA-SCENE-SBR-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v008</em>
+          <em class="parts">49 组件</em></span>
+        <span class="note">主角家；挂在 Zone1HomeHarbor 区块内</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="太阳能花屋参考装配 sea-scene-solar-flower-house 双层白墙＋单坡太阳能门廊＋栈桥；主场景东南侧新区 (246, 0.584, 204) 太阳能花屋参考装配" data-key="solar_flower_house">
+      <div class="thumb"><img src="building_units_assets/solar_flower_house.png" alt="太阳能花屋参考装配" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>太阳能花屋参考装配</b>
+        <code class="aid">SEA-SCENE-SOLAR-FLOWER-HOUSE</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v004</em>
+          <em class="parts">67 组件</em></span>
+        <span class="note">双层白墙＋单坡太阳能门廊＋栈桥；主场景东南侧新区 (246, 0.584, 204)</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="小镇建筑 05 sea-scene-water-building-005 本轮新带入，主场景 (210, 1.12, 178) 小镇建筑 05" data-key="water_building_005">
+      <div class="thumb"><img src="building_units_assets/water_building_005.png" alt="小镇建筑 05" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>小镇建筑 05</b>
+        <code class="aid">SEA-SCENE-WATER-BUILDING-005</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">5 组件</em></span>
+        <span class="note">本轮新带入，主场景 (210, 1.12, 178)</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="旧海上驿站（原浮店模型） sea-scene-fsh-assembly 账本名为「旧海上驿站（原浮店模型）」；水面上的补给商店 旧海上驿站（原浮店模型）" data-key="floating_shop">
+      <div class="thumb"><img src="building_units_assets/floating_shop.png" alt="旧海上驿站（原浮店模型）" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>旧海上驿站（原浮店模型）</b>
+        <code class="aid">SEA-SCENE-FSH-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v003</em>
+          <em class="parts">52 组件</em></span>
+        <span class="note">账本名为「旧海上驿站（原浮店模型）」；水面上的补给商店</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="水上普通建筑 001 sea-scene-water-building-001 低模版整栋；由 bld_20261109_a 拆件库替换 水上普通建筑 001" data-key="water_building_001">
+      <div class="thumb"><img src="building_units_assets/water_building_001.png" alt="水上普通建筑 001" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水上普通建筑 001</b>
+        <code class="aid">SEA-SCENE-WATER-BUILDING-001</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v004_lowpoly</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">低模版整栋；由 bld_20261109_a 拆件库替换</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="海上屋顶牧场 · 破损与重建 sea-scene-orf7-assembly 破损/修复双层态，下接七层水下 海上屋顶牧场 · 破损与重建" data-key="rooftop_ranch">
+      <div class="thumb"><img src="building_units_assets/rooftop_ranch.png" alt="海上屋顶牧场 · 破损与重建" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>海上屋顶牧场 · 破损与重建</b>
+        <code class="aid">SEA-SCENE-ORF7-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v014</em>
+          <em class="parts">143 组件</em></span>
+        <span class="note">破损/修复双层态，下接七层水下</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="海上屋顶街机维修铺 sea-scene-rac 礼品商亭旁的地标 海上屋顶街机维修铺" data-key="rooftop_arcade">
+      <div class="thumb"><img src="building_units_assets/rooftop_arcade.png" alt="海上屋顶街机维修铺" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>海上屋顶街机维修铺</b>
+        <code class="aid">SEA-SCENE-RAC</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">42 组件</em></span>
+        <span class="note">礼品商亭旁的地标</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="海上礼品商亭 sea-scene-gks-assembly 商亭主体，室内陈设另见 sea-scene-gki-assembly 海上礼品商亭" data-key="gift_kiosk">
+      <div class="thumb"><img src="building_units_assets/gift_kiosk.png" alt="海上礼品商亭" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>海上礼品商亭</b>
+        <code class="aid">SEA-SCENE-GKS-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">48 组件</em></span>
+        <span class="note">商亭主体，室内陈设另见 SEA-SCENE-GKI-ASSEMBLY</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="清新错层花屋码头 sea-scene-pfh-assembly 错层奶油花屋＋双列码头；主场景东南侧新区 (243, -0.125, 233) 清新错层花屋码头" data-key="pastel_flower_harbor">
+      <div class="thumb"><img src="building_units_assets/pastel_flower_harbor.png" alt="清新错层花屋码头" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>清新错层花屋码头</b>
+        <code class="aid">SEA-SCENE-PFH-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">30 组件</em></span>
+        <span class="note">错层奶油花屋＋双列码头；主场景东南侧新区 (243, -0.125, 233)</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="野外渔场升级装配 sea-fishery-assembly 岸坪＋晾架＋鱼篓＋浮漂 野外渔场升级装配" data-key="wild_fishery">
+      <div class="thumb"><img src="building_units_assets/wild_fishery.png" alt="野外渔场升级装配" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>野外渔场升级装配</b>
+        <code class="aid">SEA-FISHERY-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">13 组件</em></span>
+        <span class="note">岸坪＋晾架＋鱼篓＋浮漂</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="隧道楼层区 01 sea-scene-tfl1-assembly 错层三塔＋券砖隧道＋轨道电车；整栋为 v006，v007 只增补轨道小楼梯 隧道楼层区 01" data-key="tunnel_floor_01">
+      <div class="thumb"><img src="building_units_assets/tunnel_floor_01.png" alt="隧道楼层区 01" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>隧道楼层区 01</b>
+        <code class="aid">SEA-SCENE-TFL1-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v006</em>
+          <em class="parts">59 组件</em></span>
+        <span class="note">错层三塔＋券砖隧道＋轨道电车；整栋为 v006，v007 只增补轨道小楼梯</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="隧道楼层区 03 sea-scene-tfl3-assembly 临水商铺住宅＋木码头＋屋顶露台 隧道楼层区 03" data-key="tunnel_floor_03">
+      <div class="thumb"><img src="building_units_assets/tunnel_floor_03.png" alt="隧道楼层区 03" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>隧道楼层区 03</b>
+        <code class="aid">SEA-SCENE-TFL3-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">42 组件</em></span>
+        <span class="note">临水商铺住宅＋木码头＋屋顶露台</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="霓虹花园街区 · 水上建筑群结构修订 sea-scene-ngq-assembly 霓虹街区＋彩色招牌 霓虹花园街区 · 水上建筑群结构修订" data-key="neon_garden_quarter">
+      <div class="thumb"><img src="building_units_assets/neon_garden_quarter.png" alt="霓虹花园街区 · 水上建筑群结构修订" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>霓虹花园街区 · 水上建筑群结构修订</b>
+        <code class="aid">SEA-SCENE-NGQ-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v003</em>
+          <em class="parts">46 组件</em></span>
+        <span class="note">霓虹街区＋彩色招牌</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="水上"
+      data-q="饱满卡通热带花屋 sea-scene-tfh-assembly 厚曲面倒角＋饱满花叶；主场景东南侧新区 (268, 0.555, 222) 饱满卡通热带花屋" data-key="tropical_flower_house">
+      <div class="thumb"><img src="building_units_assets/tropical_flower_house.png" alt="饱满卡通热带花屋" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>饱满卡通热带花屋</b>
+        <code class="aid">SEA-SCENE-TFH-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">38 组件</em></span>
+        <span class="note">厚曲面倒角＋饱满花叶；主场景东南侧新区 (268, 0.555, 222)</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="叶脉的晒种房 sea-scene-residence-sunroom-greenhouse 住所港第 2 栋 叶脉的晒种房" data-key="residence_sunroom_greenhouse">
+      <div class="thumb"><img src="building_units_assets/residence_sunroom_greenhouse.png" alt="叶脉的晒种房" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>叶脉的晒种房</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-SUNROOM-GREENHOUSE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">住所港第 2 栋</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="回声的打捞舱 sea-scene-residence-salvage-cabin 住所港第 3 栋 回声的打捞舱" data-key="residence_salvage_cabin">
+      <div class="thumb"><img src="building_units_assets/residence_salvage_cabin.png" alt="回声的打捞舱" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>回声的打捞舱</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-SALVAGE-CABIN</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">住所港第 3 栋</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="榫口的木作阁 sea-scene-residence-builder-loft 住所港第 4 栋 榫口的木作阁" data-key="residence_builder_loft">
+      <div class="thumb"><img src="building_units_assets/residence_builder_loft.png" alt="榫口的木作阁" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>榫口的木作阁</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-BUILDER-LOFT</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">住所港第 4 栋</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="灯芯的灯档 sea-scene-residence-lantern-archive 住所港第 5 栋 灯芯的灯档" data-key="residence_lantern_archive">
+      <div class="thumb"><img src="building_units_assets/residence_lantern_archive.png" alt="灯芯的灯档" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>灯芯的灯档</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-LANTERN-ARCHIVE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">住所港第 5 栋</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="牵线的修船间 sea-scene-residence-dock-workshop 七灯住所港第 1 栋，程序化生成预制体 牵线的修船间" data-key="residence_dock_workshop">
+      <div class="thumb"><img src="building_units_assets/residence_dock_workshop.png" alt="牵线的修船间" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>牵线的修船间</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-DOCK-WORKSHOP</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">七灯住所港第 1 栋，程序化生成预制体</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="花序花店 sea-scene-residence-flower-shop 住所港第 6 栋 花序花店" data-key="residence_flower_shop">
+      <div class="thumb"><img src="building_units_assets/residence_flower_shop.png" alt="花序花店" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>花序花店</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-FLOWER-SHOP</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">住所港第 6 栋</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="水上"
+      data-q="货架综合商店 sea-scene-residence-general-store 住所港第 7 栋 货架综合商店" data-key="residence_general_store">
+      <div class="thumb"><img src="building_units_assets/residence_general_store.png" alt="货架综合商店" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>货架综合商店</b>
+        <code class="aid">SEA-SCENE-RESIDENCE-GENERAL-STORE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">住所港第 7 栋</span>
+        
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section id="z-底座" data-zone="底座">
+  <h2>底座<span class="en">SUBMERGED BASE</span><span class="tag"><b class="vis">9</b> 栋</span></h2>
+  <p class="lead">扎进水下的观赏基座，与水上那栋配对。</p>
+  <div class="grid">
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="太阳能木屋 · 海下基座 sea-scene-blb-assembly 太阳能木屋水下石平台与栈桥基座 太阳能木屋 · 海下基座" data-key="bloom_lower_building">
+      <div class="thumb"><img src="building_units_assets/bloom_lower_building.png" alt="太阳能木屋 · 海下基座" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>太阳能木屋 · 海下基座</b>
+        <code class="aid">SEA-SCENE-BLB-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v002</em>
+          <em class="parts">24 组件</em></span>
+        <span class="note">太阳能木屋水下石平台与栈桥基座</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="太阳能花屋参考装配 · 水下侧 sea-scene-solar-base-slab 无独立总装条目；代表件为房屋基座平台，实际 5 件 part；太阳能花屋水下侧；5 件 part（墩柱/基础框/基座平台/桩柱/门廊台基），随主机导入 房屋基座平台" data-key="solar_flower_house_base">
+      <div class="thumb"><img src="building_units_assets/solar_flower_house_base.png" alt="太阳能花屋参考装配 · 水下侧" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>太阳能花屋参考装配 · 水下侧</b>
+        <code class="aid">SEA-SCENE-SOLAR-BASE-SLAB</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v004</em>
+          <em class="parts">5 组件</em></span>
+        <span class="note">无独立总装条目；代表件为房屋基座平台，实际 5 件 part；太阳能花屋水下侧；5 件 part（墩柱/基础框/基座平台/桩柱/门廊台基），随主机导入</span>
+        <span class="od">派生名 · 账本零件名「房屋基座平台」</span>
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="小镇建筑 05 · 水下底座 sea-scene-water-building-005-underwater 五层各 9.30 m，连续墙柱楼板 小镇建筑 05 · 水下底座" data-key="water_building_005_base">
+      <div class="thumb"><img src="building_units_assets/water_building_005_base.png" alt="小镇建筑 05 · 水下底座" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>小镇建筑 05 · 水下底座</b>
+        <code class="aid">SEA-SCENE-WATER-BUILDING-005-UNDERWATER</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">五层各 9.30 m，连续墙柱楼板</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="海上屋顶牧场 · 水下七层 sea-scene-orf7-deep-beam 无独立总装条目；代表件为水下横梁，实际 9 件 part；主机水下七层；无独立总装条目，9 件 part 代表主件 水下横梁" data-key="rooftop_ranch_base">
+      <div class="thumb"><img src="building_units_assets/rooftop_ranch_base.png" alt="海上屋顶牧场 · 水下七层" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>海上屋顶牧场 · 水下七层</b>
+        <code class="aid">SEA-SCENE-ORF7-DEEP-BEAM</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v014</em>
+          <em class="parts">9 组件</em></span>
+        <span class="note">无独立总装条目；代表件为水下横梁，实际 9 件 part；主机水下七层；无独立总装条目，9 件 part 代表主件</span>
+        <span class="od">派生名 · 账本零件名「水下横梁」</span>
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="海上礼品商亭 · 水下基座 sea-scene-gks-hull 无独立总装条目；代表件为护舷底盘，实际 6 件 part；商亭水下基座；6 件 part（护舷底盘/管梁/浮筒/推进器/灯芯/检修板） 灰色圆角护舷底盘" data-key="gift_kiosk_base">
+      <div class="thumb"><img src="building_units_assets/gift_kiosk_base.png" alt="海上礼品商亭 · 水下基座" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>海上礼品商亭 · 水下基座</b>
+        <code class="aid">SEA-SCENE-GKS-HULL</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">6 组件</em></span>
+        <span class="note">无独立总装条目；代表件为护舷底盘，实际 6 件 part；商亭水下基座；6 件 part（护舷底盘/管梁/浮筒/推进器/灯芯/检修板）</span>
+        <span class="od">派生名 · 账本零件名「灰色圆角护舷底盘」</span>
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="清新错层花屋码头 · 水下侧 sea-scene-pfh-base 无独立总装条目；代表件为奶油平台底框，实际 2 件 part；清新花屋码头水下侧；2 件 part（木墩/奶油底框），随主机导入 奶油平台底框" data-key="pastel_flower_harbor_base">
+      <div class="thumb"><img src="building_units_assets/pastel_flower_harbor_base.png" alt="清新错层花屋码头 · 水下侧" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>清新错层花屋码头 · 水下侧</b>
+        <code class="aid">SEA-SCENE-PFH-BASE</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">2 组件</em></span>
+        <span class="note">无独立总装条目；代表件为奶油平台底框，实际 2 件 part；清新花屋码头水下侧；2 件 part（木墩/奶油底框），随主机导入</span>
+        <span class="od">派生名 · 账本零件名「奶油平台底框」</span>
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="隧道楼层区 01 · 沉水一楼 sea-scene-tfl1-deep-street 无独立总装条目；代表件为沉没石板街段，实际 8 件 part；主机沉水一楼街景；无独立总装条目，8 件 part 代表主件 沉没石板街段" data-key="tunnel_floor_01_base">
+      <div class="thumb"><img src="building_units_assets/tunnel_floor_01_base.png" alt="隧道楼层区 01 · 沉水一楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>隧道楼层区 01 · 沉水一楼</b>
+        <code class="aid">SEA-SCENE-TFL1-DEEP-STREET</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v006</em>
+          <em class="parts">8 组件</em></span>
+        <span class="note">无独立总装条目；代表件为沉没石板街段，实际 8 件 part；主机沉水一楼街景；无独立总装条目，8 件 part 代表主件</span>
+        <span class="od">派生名 · 账本零件名「沉没石板街段」</span>
+      </figcaption>
+    </figure>
+<figure class="card c-live" data-stage="已接入" data-zone="底座"
+      data-q="饱满卡通热带花屋 · 水下侧 sea-scene-tfh-base 无独立总装条目；代表件为平台灰色基座，实际 2 件 part；热带花屋水下侧；2 件 part（平台基座/栈桥基座），随主机导入 平台灰色基座" data-key="tropical_flower_house_base">
+      <div class="thumb"><img src="building_units_assets/tropical_flower_house_base.png" alt="饱满卡通热带花屋 · 水下侧" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>饱满卡通热带花屋 · 水下侧</b>
+        <code class="aid">SEA-SCENE-TFH-BASE</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v001</em>
+          <em class="parts">2 组件</em></span>
+        <span class="note">无独立总装条目；代表件为平台灰色基座，实际 2 件 part；热带花屋水下侧；2 件 part（平台基座/栈桥基座），随主机导入</span>
+        <span class="od">派生名 · 账本零件名「平台灰色基座」</span>
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="底座"
+      data-q="旧海上驿站 · 水下侧 sea-scene-fsh-engine 无独立总装条目；代表件为主推进舱，实际 5 件 part；补给商店水下侧；5 件 part（主推进舱/浮舱/辅助喷口等） 中央悬浮主推进舱" data-key="floating_shop_base">
+      <div class="thumb"><img src="building_units_assets/floating_shop_base.png" alt="旧海上驿站 · 水下侧" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>旧海上驿站 · 水下侧</b>
+        <code class="aid">SEA-SCENE-FSH-ENGINE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v003</em>
+          <em class="parts">5 组件</em></span>
+        <span class="note">无独立总装条目；代表件为主推进舱，实际 5 件 part；补给商店水下侧；5 件 part（主推进舱/浮舱/辅助喷口等）</span>
+        <span class="od">派生名 · 账本零件名「中央悬浮主推进舱」</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section id="z-海底" data-zone="海底">
+  <h2>海底<span class="en">SEABED</span><span class="tag"><b class="vis">17</b> 栋</span></h2>
+  <p class="lead">独立的水下建筑群：整座沉没旧城、沉水街、沉水街区。</p>
+  <div class="grid">
+<figure class="card c-live" data-stage="已接入" data-zone="海底"
+      data-q="沉没旧城 · 统一限高浅水版 sea-scene-scity-assembly 整座沉没旧城，随海床挂载；主装配为 v005，v008 另有 20 栋封闭大尺寸变体 沉没旧城 · 统一限高浅水版" data-key="sunken_city">
+      <div class="thumb"><img src="building_units_assets/sunken_city.png" alt="沉没旧城 · 统一限高浅水版" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>沉没旧城 · 统一限高浅水版</b>
+        <code class="aid">SEA-SCENE-SCITY-ASSEMBLY</code>
+        <span class="meta"><i class="pill p-live">已接入</i><em>v005</em>
+          <em class="parts">73 组件</em></span>
+        <span class="note">整座沉没旧城，随海床挂载；主装配为 v005，v008 另有 20 栋封闭大尺寸变体</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · l形矮楼 sea-scene-submerged-stepped-lowrise 沉水街区 6 栋之一 水下景观 · l形矮楼" data-key="neighborhood_stepped">
+      <div class="thumb"><img src="building_units_assets/neighborhood_stepped.png" alt="水下景观 · L形矮楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · L形矮楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STEPPED-LOWRISE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街区 6 栋之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 后排板楼 sea-scene-submerged-rear-slab 沉水街区 6 栋之一 水下景观 · 后排板楼" data-key="neighborhood_rear_slab">
+      <div class="thumb"><img src="building_units_assets/neighborhood_rear_slab.png" alt="水下景观 · 后排板楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 后排板楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-REAR-SLAB</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街区 6 栋之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 弧角窗廊楼 sea-scene-submerged-rounded-tower 沉水街区 6 栋之一 水下景观 · 弧角窗廊楼" data-key="neighborhood_rounded">
+      <div class="thumb"><img src="building_units_assets/neighborhood_rounded.png" alt="水下景观 · 弧角窗廊楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 弧角窗廊楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-ROUNDED-TOWER</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街区 6 栋之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 快餐车 sea-scene-submerged-street-food-truck 沉水街 10 座之一 水下景观 · 快餐车" data-key="street_food_truck">
+      <div class="thumb"><img src="building_units_assets/street_food_truck.png" alt="水下景观 · 快餐车" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 快餐车</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-FOOD-TRUCK</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 快餐连锁餐厅 sea-scene-submerged-street-quick-serve 沉水街 10 座之一 水下景观 · 快餐连锁餐厅" data-key="street_mcdonalds">
+      <div class="thumb"><img src="building_units_assets/street_mcdonalds.png" alt="水下景观 · 快餐连锁餐厅" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 快餐连锁餐厅</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-QUICK-SERVE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 断掉的高架桥 sea-scene-submerged-street-viaduct 沉水街 10 座之一 水下景观 · 断掉的高架桥" data-key="street_broken_viaduct">
+      <div class="thumb"><img src="building_units_assets/street_broken_viaduct.png" alt="水下景观 · 断掉的高架桥" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 断掉的高架桥</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-VIADUCT</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 施工中的大楼 sea-scene-submerged-street-construction 沉水街 10 座之一 水下景观 · 施工中的大楼" data-key="street_construction">
+      <div class="thumb"><img src="building_units_assets/street_construction.png" alt="水下景观 · 施工中的大楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 施工中的大楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-CONSTRUCTION</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 普通公寓楼 sea-scene-submerged-street-walkup 沉水街 10 座之一 水下景观 · 普通公寓楼" data-key="street_walkup">
+      <div class="thumb"><img src="building_units_assets/street_walkup.png" alt="水下景观 · 普通公寓楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 普通公寓楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-WALKUP</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 电线杆和电线 sea-scene-submerged-street-utility-poles 街景小件，账本按十栋之一登记 水下景观 · 电线杆和电线" data-key="street_utility_poles">
+      <div class="thumb"><img src="building_units_assets/street_utility_poles.png" alt="水下景观 · 电线杆和电线" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 电线杆和电线</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-UTILITY-POLES</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">街景小件，账本按十栋之一登记</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 破旧公寓楼（l 形＋消防梯） sea-scene-submerged-street-l-apartment 沉水街 10 座之一 水下景观 · 破旧公寓楼（l 形＋消防梯）" data-key="street_l_apartment">
+      <div class="thumb"><img src="building_units_assets/street_l_apartment.png" alt="水下景观 · 破旧公寓楼（L 形＋消防梯）" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 破旧公寓楼（L 形＋消防梯）</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-L-APARTMENT</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 窄身竖窗楼 sea-scene-submerged-slender-tower 沉水街区 6 栋之一 水下景观 · 窄身竖窗楼" data-key="neighborhood_slender">
+      <div class="thumb"><img src="building_units_assets/neighborhood_slender.png" alt="水下景观 · 窄身竖窗楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 窄身竖窗楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-SLENDER-TOWER</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街区 6 栋之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 窄顶附楼 sea-scene-submerged-flat-annex 沉水街区 6 栋之一 水下景观 · 窄顶附楼" data-key="neighborhood_flat_annex">
+      <div class="thumb"><img src="building_units_assets/neighborhood_flat_annex.png" alt="水下景观 · 窄顶附楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 窄顶附楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-FLAT-ANNEX</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街区 6 栋之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 红绿灯 sea-scene-submerged-street-traffic-light 街景小件，账本按十栋之一登记 水下景观 · 红绿灯" data-key="street_traffic_light">
+      <div class="thumb"><img src="building_units_assets/street_traffic_light.png" alt="水下景观 · 红绿灯" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 红绿灯</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-TRAFFIC-LIGHT</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">街景小件，账本按十栋之一登记</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 错层檐线楼 sea-scene-submerged-terraced-tower 沉水街区 6 栋之一 水下景观 · 错层檐线楼" data-key="neighborhood_terraced">
+      <div class="thumb"><img src="building_units_assets/neighborhood_terraced.png" alt="水下景观 · 错层檐线楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 错层檐线楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-TERRACED-TOWER</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街区 6 栋之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 高层公寓楼 sea-scene-submerged-street-highrise 沉水街 10 座之一 水下景观 · 高层公寓楼" data-key="street_highrise">
+      <div class="thumb"><img src="building_units_assets/street_highrise.png" alt="水下景观 · 高层公寓楼" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 高层公寓楼</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-HIGHRISE</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">沉水街 10 座之一</span>
+        
+      </figcaption>
+    </figure>
+<figure class="card c-imp" data-stage="已导入" data-zone="海底"
+      data-q="水下景观 · 高速公路路牌 sea-scene-submerged-street-highway-sign 街景小件，账本按十栋之一登记 水下景观 · 高速公路路牌" data-key="street_highway_sign">
+      <div class="thumb"><img src="building_units_assets/street_highway_sign.png" alt="水下景观 · 高速公路路牌" loading="lazy"><span class="zoom">查看大图</span></div>
+      <figcaption>
+        <b>水下景观 · 高速公路路牌</b>
+        <code class="aid">SEA-SCENE-SUBMERGED-STREET-HIGHWAY-SIGN</code>
+        <span class="meta"><i class="pill p-imp">已导入</i><em>v001</em>
+          <em class="parts">1 组件</em></span>
+        <span class="note">街景小件，账本按十栋之一登记</span>
+        
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+  <h2>不计入正式建筑<span class="en">REFERENCE &amp; TOOLING</span></h2>
+  <p class="lead">有资产编号但不是一个「房子」，单列，不混进上面的 47。</p>
+  <table>
+    <thead><tr><th>类别</th><th class="c">数量</th><th>状态</th><th>为什么不计数</th><th>代表 AssetID</th></tr></thead>
+    <tbody>
+<tr><td class="nm">旧网参照库（远景楼与部件）</td><td class="c">99</td><td><span class="pill p-imp">已导入</span></td><td class="note">旧网资产转存，只作背景参照，不算正式建筑</td><td class="mono">SEA-REF-01-ZONE1-HOME-…</td></tr>
+<tr><td class="nm">海上建筑套件（通用组装件）</td><td class="c">33</td><td><span class="pill p-imp">已导入</span></td><td class="note">5 米通用件：码头/浮台/墙体，不是整栋</td><td class="mono">SEA-KIT-WORKSHOP-DOCK…</td></tr>
+<tr><td class="nm">围挡白盒</td><td class="c">46</td><td><span class="pill p-src">源级</span></td><td class="note">船阻挡用的白盒件，无楼体</td><td class="mono">SEA-SCENE-SBW-001…</td></tr>
+<tr><td class="nm">起始卧室（室内房间）</td><td class="c">13</td><td><span class="pill p-live">已接入</span></td><td class="note">室内房间组件，不是独立建筑</td><td class="mono">SEA-SCENE-BDR-001…</td></tr>
+<tr><td class="nm">SunkenSeabed Terrain3D 海床</td><td class="c">1</td><td><span class="pill p-imp">已导入</span></td><td class="note">Terrain3D 体块，不是建筑</td><td class="mono">SEA-SCENE-SCITY-SEABED</td></tr>
+<tr><td class="nm">海上小镇总成</td><td class="c">1</td><td><span class="pill p-src">源级</span></td><td class="note">布局参考，账本标 reference_only_not_instanced</td><td class="mono">SEA-SCENE-TOWN-HARBOR</td></tr>
+    </tbody>
+  </table>
+
+  <details>
+    <summary>命名规范与 48 条对照（点击展开）</summary>
+    <div class="inner">
+      <div class="note-box" style="margin-top:0">
+        <b>四条规则：</b>① 显示名 = 账本 <code>name</code> 原文，不改写语义；
+        ② 一条建筑 = 一个主 <code>AssetID</code>，楼内组件不单列；
+        ③ 底座若账本只有零件条目，显示名派生为「母栋名 · 水下部位」，标「派生」并给出零件原名；
+        ④ 缩略图按 <code>AssetID</code> 索引，改名不掉图。
+        <br>格式统一口径：分隔符一律 <code>·</code>（前后各一个空格），不用下划线/连字符做分隔，中文与数字之间加空格。
+      </div>
+      <table>
+        <thead><tr><th class="c2">#</th><th>显示名</th><th>AssetID</th><th>大区</th>
+          <th>版本</th><th>状态</th><th class="c2">命名来源</th></tr></thead>
+        <tbody>
+<tr><td class="c2">1</td><td class="nm">叶脉的晒种房</td><td class="mono">SEA-SCENE-RESIDENCE-SUNROOM-GREENHOUSE</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">2</td><td class="nm">回声的打捞舱</td><td class="mono">SEA-SCENE-RESIDENCE-SALVAGE-CABIN</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">3</td><td class="nm">太阳能木屋 · 海上区域</td><td class="mono">SEA-SCENE-SBR-ASSEMBLY</td><td>水上</td><td class="mono">v008</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">4</td><td class="nm">太阳能花屋参考装配</td><td class="mono">SEA-SCENE-SOLAR-FLOWER-HOUSE</td><td>水上</td><td class="mono">v004</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">5</td><td class="nm">小镇建筑 05</td><td class="mono">SEA-SCENE-WATER-BUILDING-005</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">6</td><td class="nm">旧海上驿站（原浮店模型）</td><td class="mono">SEA-SCENE-FSH-ASSEMBLY</td><td>水上</td><td class="mono">v003</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">7</td><td class="nm">榫口的木作阁</td><td class="mono">SEA-SCENE-RESIDENCE-BUILDER-LOFT</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">8</td><td class="nm">水上普通建筑 001</td><td class="mono">SEA-SCENE-WATER-BUILDING-001</td><td>水上</td><td class="mono">v004_lowpoly</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">9</td><td class="nm">海上屋顶牧场 · 破损与重建</td><td class="mono">SEA-SCENE-ORF7-ASSEMBLY</td><td>水上</td><td class="mono">v014</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">10</td><td class="nm">海上屋顶街机维修铺</td><td class="mono">SEA-SCENE-RAC</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">11</td><td class="nm">海上礼品商亭</td><td class="mono">SEA-SCENE-GKS-ASSEMBLY</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">12</td><td class="nm">清新错层花屋码头</td><td class="mono">SEA-SCENE-PFH-ASSEMBLY</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">13</td><td class="nm">灯芯的灯档</td><td class="mono">SEA-SCENE-RESIDENCE-LANTERN-ARCHIVE</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">14</td><td class="nm">牵线的修船间</td><td class="mono">SEA-SCENE-RESIDENCE-DOCK-WORKSHOP</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">15</td><td class="nm">花序花店</td><td class="mono">SEA-SCENE-RESIDENCE-FLOWER-SHOP</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">16</td><td class="nm">货架综合商店</td><td class="mono">SEA-SCENE-RESIDENCE-GENERAL-STORE</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">17</td><td class="nm">野外渔场升级装配</td><td class="mono">SEA-FISHERY-ASSEMBLY</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">18</td><td class="nm">隧道楼层区 01</td><td class="mono">SEA-SCENE-TFL1-ASSEMBLY</td><td>水上</td><td class="mono">v006</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">19</td><td class="nm">隧道楼层区 03</td><td class="mono">SEA-SCENE-TFL3-ASSEMBLY</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">20</td><td class="nm">霓虹花园街区 · 水上建筑群结构修订</td><td class="mono">SEA-SCENE-NGQ-ASSEMBLY</td><td>水上</td><td class="mono">v003</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">21</td><td class="nm">饱满卡通热带花屋</td><td class="mono">SEA-SCENE-TFH-ASSEMBLY</td><td>水上</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">22</td><td class="nm">太阳能木屋 · 海下基座</td><td class="mono">SEA-SCENE-BLB-ASSEMBLY</td><td>底座</td><td class="mono">v002</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">23</td><td class="nm">太阳能花屋参考装配 · 水下侧</td><td class="mono">SEA-SCENE-SOLAR-BASE-SLAB</td><td>底座</td><td class="mono">v004</td><td><span class="pill p-live">已接入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">24</td><td class="nm">小镇建筑 05 · 水下底座</td><td class="mono">SEA-SCENE-WATER-BUILDING-005-UNDERWATER</td><td>底座</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">25</td><td class="nm">旧海上驿站 · 水下侧</td><td class="mono">SEA-SCENE-FSH-ENGINE</td><td>底座</td><td class="mono">v003</td><td><span class="pill p-imp">已导入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">26</td><td class="nm">海上屋顶牧场 · 水下七层</td><td class="mono">SEA-SCENE-ORF7-DEEP-BEAM</td><td>底座</td><td class="mono">v014</td><td><span class="pill p-live">已接入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">27</td><td class="nm">海上礼品商亭 · 水下基座</td><td class="mono">SEA-SCENE-GKS-HULL</td><td>底座</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">28</td><td class="nm">清新错层花屋码头 · 水下侧</td><td class="mono">SEA-SCENE-PFH-BASE</td><td>底座</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">29</td><td class="nm">隧道楼层区 01 · 沉水一楼</td><td class="mono">SEA-SCENE-TFL1-DEEP-STREET</td><td>底座</td><td class="mono">v006</td><td><span class="pill p-live">已接入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">30</td><td class="nm">饱满卡通热带花屋 · 水下侧</td><td class="mono">SEA-SCENE-TFH-BASE</td><td>底座</td><td class="mono">v001</td><td><span class="pill p-live">已接入</span></td><td class="c2">派生</td></tr>
+<tr><td class="c2">31</td><td class="nm">水下景观 · L形矮楼</td><td class="mono">SEA-SCENE-SUBMERGED-STEPPED-LOWRISE</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">32</td><td class="nm">水下景观 · 后排板楼</td><td class="mono">SEA-SCENE-SUBMERGED-REAR-SLAB</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">33</td><td class="nm">水下景观 · 弧角窗廊楼</td><td class="mono">SEA-SCENE-SUBMERGED-ROUNDED-TOWER</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">34</td><td class="nm">水下景观 · 快餐车</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-FOOD-TRUCK</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">35</td><td class="nm">水下景观 · 快餐连锁餐厅</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-QUICK-SERVE</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">36</td><td class="nm">水下景观 · 断掉的高架桥</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-VIADUCT</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">37</td><td class="nm">水下景观 · 施工中的大楼</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-CONSTRUCTION</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">38</td><td class="nm">水下景观 · 普通公寓楼</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-WALKUP</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">39</td><td class="nm">水下景观 · 电线杆和电线</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-UTILITY-POLES</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">40</td><td class="nm">水下景观 · 破旧公寓楼（L 形＋消防梯）</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-L-APARTMENT</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">41</td><td class="nm">水下景观 · 窄身竖窗楼</td><td class="mono">SEA-SCENE-SUBMERGED-SLENDER-TOWER</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">42</td><td class="nm">水下景观 · 窄顶附楼</td><td class="mono">SEA-SCENE-SUBMERGED-FLAT-ANNEX</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">43</td><td class="nm">水下景观 · 红绿灯</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-TRAFFIC-LIGHT</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">44</td><td class="nm">水下景观 · 错层檐线楼</td><td class="mono">SEA-SCENE-SUBMERGED-TERRACED-TOWER</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">45</td><td class="nm">水下景观 · 高层公寓楼</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-HIGHRISE</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">46</td><td class="nm">水下景观 · 高速公路路牌</td><td class="mono">SEA-SCENE-SUBMERGED-STREET-HIGHWAY-SIGN</td><td>海底</td><td class="mono">v001</td><td><span class="pill p-imp">已导入</span></td><td class="c2">账本原名</td></tr>
+<tr><td class="c2">47</td><td class="nm">沉没旧城 · 统一限高浅水版</td><td class="mono">SEA-SCENE-SCITY-ASSEMBLY</td><td>海底</td><td class="mono">v005</td><td><span class="pill p-live">已接入</span></td><td class="c2">账本原名</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="note-box">
+    <b>和「组件级 1006 件」的关系：</b>那份是逐条资产编号（同一栋楼的墙体、门窗、菜箱、花盆各有编号）；
+    这份折叠到建筑单位。看总量用 1006，看「还差几栋房子」用 47。
+  </div>
+
+  <div class="note-box" style="border-left-color:var(--ok)">
+    <b>三套花屋已进游戏（2026-11-30）：</b>
+    太阳能花屋参考装配、饱满卡通热带花屋、清新错层花屋码头，连同各自的水下侧共 6 条，
+    从「源级」推进到「已接入」。做法：把「参考装配」场景的集合实例烘成单一网格 GLB，
+    材质按 4 角色覆盖为 <code>sunny_palette</code> 系列（共用 <code>SEA-PALETTE-COZY-64</code>），
+    包装场景带水面阻挡与船壳碰撞，摆在东南侧新区、紧邻小镇建筑 05，坐标在
+    <code>placed_positions.md</code> 里已登记，可直接在编辑器里拖动。
+  </div>
+
+  <div class="note-box" style="border-left-color:var(--src)">
+    <b>主角家在哪儿：</b><code>World/Zones/Zone1HomeHarbor → zone1_home_harbor.tscn → solar_cabin.tscn</code>，
+    账本名「太阳能木屋 · 海上区域」(<code>SEA-SCENE-SBR-ASSEMBLY</code> v008)。
+    它挂在起始区块内，只扫 main.tscn 直接引用会误判成未接入；本页状态改为递归解析（565 个可达场景）。
+  </div>
+
+  <footer>
+    当前命中 <b id="hit">47</b> 条 · 点缩略图看大图，Esc 关闭 ·
+    缩略图口径 <code>godot/tools/capture_thumbs.gd</code>（场景实拍）+ <code>sea-work/tmp/render_sources.py</code>（源级套件 Blender 渲染）·
+    生成 <code>sea-work/tmp/building_units.py</code> → <code>sea-work/tmp/make_assets_page.py</code>（可重跑复核）·
+    本页为唯一当前版本，日期后缀旧页已移入 <code>outputs/_archive_building_pages/</code> 仅作历史留存
+  </footer>
+
+</div>
+
+<div class="lb" id="lb">
+  <img id="lbimg" alt="">
+  <div class="cap" id="lbcap"></div>
+</div>
+<script>
+const cards = [...document.querySelectorAll('.card')];
+const secs = [...document.querySelectorAll('section[data-zone]')];
+const q = document.getElementById('q');
+const segs = [...document.querySelectorAll('.seg button')];
+let stage = 'all';
+
+function apply(){
+  const kw = q.value.trim().toLowerCase();
+  let total = 0;
+  cards.forEach(c=>{
+    const okStage = stage === 'all' || c.dataset.stage === stage;
+    const okKw = !kw || c.dataset.q.includes(kw);
+    const show = okStage && okKw;
+    c.style.display = show ? '' : 'none';
+    if (show) total++;
+  });
+  secs.forEach(s=>{
+    const vis = [...s.querySelectorAll('.card')].filter(c=>c.style.display !== 'none').length;
+    s.style.display = vis ? '' : 'none';
+    const b = s.querySelector('.tag .vis');
+    if (b) b.textContent = vis;
+  });
+  document.getElementById('empty').style.display = total ? 'none' : 'block';
+  document.getElementById('hit').textContent = total;
+}
+q.addEventListener('input', apply);
+segs.forEach(b=>b.addEventListener('click', ()=>{
+  segs.forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  stage = b.dataset.f;
+  apply();
+}));
+
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lbimg');
+const lbCap = document.getElementById('lbcap');
+document.querySelectorAll('.card .thumb').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const card = t.closest('.card');
+    const img = t.querySelector('img');
+    if (!img) return;
+    lbImg.src = img.src;
+    lbCap.innerHTML = card.querySelector('b').textContent +
+      '<small>' + card.querySelector('.aid').textContent + '</small>';
+    lb.classList.add('on');
+  });
+});
+lb.addEventListener('click', ()=>lb.classList.remove('on'));
+document.addEventListener('keydown', e=>{ if (e.key === 'Escape') lb.classList.remove('on'); });
+apply();
+</script>
+</body>
+</html>

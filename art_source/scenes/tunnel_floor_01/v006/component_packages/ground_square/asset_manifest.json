@@ -1,0 +1,39 @@
+{
+  "key": "ground_square",
+  "name": "一楼人行铺面",
+  "asset_id": "SEA-SCENE-TFL1-GROUND-SQUARE",
+  "role": "visual",
+  "building_class": "underwater",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v006",
+  "collection": "母版 | ground_square | v005",
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bounds_m": [
+    6.0,
+    6.0,
+    0.21400000154972076
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v006/component_packages/ground_square/ground_square.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v006/component_packages/ground_square/asset_manifest.json",
+  "instances": 11,
+  "source_sha256": "569cbd065ca9b900eca0c59d161a86fad452676ce513a7e537aa42bfcbc5ed7c",
+  "source_faces": 150,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 25,
+  "local_solids": [],
+  "triangles": 4700,
+  "glb_sha256": "60fa5f74d8933b288dcb7265fddb4282d99784ef132a5f96ae86af0475b376a7",
+  "glb_filename": "ground_square.glb",
+  "version": "v006",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-GROUND-SQUARE"
+}

@@ -1,0 +1,37 @@
+{
+  "key": "shelf",
+  "name": "开放储物架与周转箱",
+  "asset_id": "SEA-SCENE-TFL1-SHELF",
+  "family": "retail",
+  "role": "object",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 16000,
+  "collection": "母版 | shelf | 开放储物架与周转箱",
+  "bounds_m": [
+    2.6616501808166504,
+    1.399999976158142,
+    2.6031999588012695
+  ],
+  "datum_to_pivot": [
+    0.0058249831199646,
+    -0.17500001192092896,
+    -0.023200005292892456
+  ],
+  "instances": 4,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/shelf/shelf.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/shelf/asset_manifest.json",
+  "source_sha256": "1a7d9d7f9c54f522ff2cc7277c610e8464cc55b4f237e2af6e1f1acd9275ad1d",
+  "source_faces": 192,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 32,
+  "triangles": 6016,
+  "glb_sha256": "954f01dfaacbaaddc023cb211c42a6b3d076223beea144b4ec837be55e2c4032",
+  "glb_filename": "shelf.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-SHELF"
+}

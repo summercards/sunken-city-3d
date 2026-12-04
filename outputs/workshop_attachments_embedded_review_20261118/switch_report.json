@@ -1,0 +1,2203 @@
+{
+	"artifacts": [
+		"res://outputs/workshop_switch/roundtrip_house_preview.png",
+		"res://outputs/workshop_switch/roundtrip_house_editor.png",
+		"res://outputs/workshop_switch/roundtrip_plant_preview.png",
+		"res://outputs/workshop_switch/roundtrip_plant_editor.png",
+		"res://outputs/workshop_switch/simulated_legacy_migration_preview.png",
+		"res://outputs/workshop_switch/simulated_legacy_migration_editor.png",
+		"res://outputs/workshop_switch/active_rebuild_preview.png",
+		"res://outputs/workshop_switch/active_rebuild_editor.png"
+	],
+	"checks": 336,
+	"elapsed_ms": 17889,
+	"failure_labels": [],
+	"failures": 0,
+	"migration_kind": "旧结构模拟，非真实热重载",
+	"not_tested": [
+		"真实产品脚本热重载未测：仅模拟旧 shape 实例后调用迁移入口，不执行 reload。",
+		"树草稿 timer 仅显式 emit 真实 timeout 信号并检查原连接；未等待真实 4 秒自然到期，未执行插件退出。草稿保护预期拒绝仅产生 Warning，不计作 unexpected error。",
+		"不统计底层 Generator 调用次数；一次返回提交以 Session changed、历史、模型替换计数和队列诊断交叉验证，失败不重试以 timer/attempted_input/failed 队列和状态保持核验。",
+		"滑块事务通过 drag_started/value_changed/drag_ended 信号建立并用真实主屏标签点击中断；未签物理按住左键跨标签的 GUI 捕获行为。",
+		"人工物理鼠标、真实跨进程恢复、性能和艺术终验未测。"
+	],
+	"passed": true,
+	"results": [
+		{
+			"detail": "",
+			"label": "真实 editor 双 flag 且非 script",
+			"ok": true
+		},
+		{
+			"detail": "/Users/zyq/work/sea-work/verification/20261118-025131-workshop-embedded-attachments-reviewed-switch-af2d96/project",
+			"label": "拒绝 production：仅接受 runner 隔离副本与令牌",
+			"ok": true
+		},
+		{
+			"detail": "/Users/zyq/Library/Application Support/sea-verification/20261118-025131-workshop-embedded-attachments-reviewed-switch-af2d96/editor-workshop-switch",
+			"label": "user 路径与 runner 独立槽一致",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "minimal 双插件无 Main 无 autoload",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "资源扫描在限时内完成",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "双产品插件真实主屏已就绪",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "启动未打开编辑场景",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "初次房屋 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "初次房屋 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "初次房屋 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "初次房屋 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "初次树木 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "初次树木 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "初次树木 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "初次树木 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "两个预览使用互不相同的 World3D",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 0/false 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "往返 0/false 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 0/false 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 0/false 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返保留配方历史模型镜头 0/false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "roundtrip_house 嵌入 viewport 图像可读",
+			"ok": true
+		},
+		{
+			"detail": "11131",
+			"label": "roundtrip_house 嵌入预览真实前景像素",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "roundtrip_house 预览 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "roundtrip_house 整屏 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 0/true 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "往返 0/true 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 0/true 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 0/true 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返保留配方历史模型镜头 0/true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "roundtrip_plant 嵌入 viewport 图像可读",
+			"ok": true
+		},
+		{
+			"detail": "4772",
+			"label": "roundtrip_plant 嵌入预览真实前景像素",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "roundtrip_plant 预览 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "roundtrip_plant 整屏 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 1/false 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "往返 1/false 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 1/false 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 1/false 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返保留配方历史模型镜头 1/false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 1/true 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "往返 1/true 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 1/true 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 1/true 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返保留配方历史模型镜头 1/true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 2/false 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "往返 2/false 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 2/false 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 2/false 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返保留配方历史模型镜头 2/false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 2/true 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "往返 2/true 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 2/true 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返 2/true 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "往返保留配方历史模型镜头 2/true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树可见风 clock 推进",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "风隐藏 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "风隐藏 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "风隐藏 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "风隐藏 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏风测试有实际材质而非空循环",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质关闭本地风",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏风 clock 与材质采样停",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 0",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 1",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 2",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 3",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 4",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 5",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏材质时钟未推进 6",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "风返回恢复 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "风返回恢复 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "风返回恢复 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "风返回恢复 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "返回风 clock 从保留时刻继续",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树参数排队前 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "树参数排队前 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树参数排队前 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树参数排队前 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树参数真实 value_changed 已排队",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "6",
+			"label": "树排队在160ms前发出切换且实际隐藏",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树 pending 隐藏不提交不换模型",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树 pending 返回 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "树 pending 返回 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树 pending 返回 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树 pending 返回 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树返回恰好一提交一模型一历史",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树 pending 保镜头且不串房屋",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树提交后切走 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "树提交后切走 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树提交后切走 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树提交后切走 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树提交后再返 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "树提交后再返 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树提交后再返 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树提交后再返 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树再返不重复提交",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋参数排队前 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋参数排队前 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋参数排队前 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋参数排队前 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋真实 value_changed 已排队",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "4",
+			"label": "房屋排队在160ms前发出切换且实际隐藏",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋 pending 隐藏不提交不换模型",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋 pending 返回 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋 pending 返回 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋 pending 返回 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋 pending 返回 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋返回恰好一提交一模型一历史",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋 pending 保镜头且不串树",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋提交后切走 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "房屋提交后切走 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋提交后切走 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋提交后切走 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋提交后再返 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋提交后再返 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋提交后再返 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋提交后再返 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋再返不重复提交",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败输入前 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "树失败输入前 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败输入前 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败输入前 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败被实际尝试且保输入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败离开 0 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "树失败离开 0 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败离开 0 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败离开 0 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败返回 0 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "树失败返回 0 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败返回 0 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败返回 0 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败切屏不重试保状态 0",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败离开 1 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "树失败离开 1 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败离开 1 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败离开 1 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败返回 1 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "树失败返回 1 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败返回 1 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败返回 1 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树失败切屏不重试保状态 1",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败输入前 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋失败输入前 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败输入前 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败输入前 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "{ \"active\": true, \"timer_running\": false, \"pending\": {  }, \"failed\": { \"architecture_window_height\": 4.75 }, \"target\": { \"scope\": \"global\", \"floor\": \"0\", \"facade\": \"front\", \"single\": \"opening_back_0_0\" }, \"drag_key\": \"\", \"history_key\": \"\", \"result\": { \"ok\": false, \"reason\": \"楼层与立面组合覆盖后的窗洞越界\", \"fields\": [\"architecture_window_height\"] } }",
+			"label": "房屋失败被实际尝试且保输入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败离开 0 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "房屋失败离开 0 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败离开 0 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败离开 0 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败返回 0 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋失败返回 0 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败返回 0 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败返回 0 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败切屏不重试保状态 0",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败离开 1 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "房屋失败离开 1 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败离开 1 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败离开 1 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败返回 1 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋失败返回 1 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败返回 1 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败返回 1 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋失败切屏不重试保状态 1",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务准备 true 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "滑块事务准备 true 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务准备 true 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务准备 true 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "真实滑块有可点击区域 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块信号建立拖动事务 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切屏终止滑块拖动合并 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏拖动事务不继续构建 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务返回 true 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "滑块事务返回 true 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务返回 true 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务返回 true 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "整次滑块事务只有一条历史 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务准备 false 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "滑块事务准备 false 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务准备 false 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务准备 false 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "真实滑块有可点击区域 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块信号建立拖动事务 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切屏终止滑块拖动合并 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隐藏拖动事务不继续构建 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务返回 false 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "滑块事务返回 false 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务返回 false 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "滑块事务返回 false 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "整次滑块事务只有一条历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "旧 shape 模拟迁移 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "旧 shape 模拟迁移 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "旧 shape 模拟迁移 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "旧 shape 模拟迁移 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "模拟迁移保留旧 model/world/viewport/镜头/历史",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "模拟迁移不重复导航层与 toolbar",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "模拟迁移拆旧 surface 连接且新路由仅一份",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 true",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "simulated_legacy_migration 嵌入 viewport 图像可读",
+			"ok": true
+		},
+		{
+			"detail": "17785",
+			"label": "simulated_legacy_migration 嵌入预览真实前景像素",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "simulated_legacy_migration 预览 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "simulated_legacy_migration 整屏 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋旧焦点模拟迁移 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "房屋旧焦点模拟迁移 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋旧焦点模拟迁移 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋旧焦点模拟迁移 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋模拟迁移只补一次焦点且保 world/model/镜头",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active rebuild 前 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "active rebuild 前 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active rebuild 前 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active rebuild 前 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋 rebuild 专用端口保 active 不补 visible",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active rebuild 后 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "active rebuild 后 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active rebuild 后 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active rebuild 后 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实滚轮生效 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "切回真实拖动生效且不写状态历史 false",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active_rebuild 嵌入 viewport 图像可读",
+			"ok": true
+		},
+		{
+			"detail": "11131",
+			"label": "active_rebuild 嵌入预览真实前景像素",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active_rebuild 预览 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "active_rebuild 整屏 PNG 写入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 树木工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "rebuild 后真实切树 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (595.0, 127.0), S: (1038.0, 748.0)], (1038, 665)]",
+			"label": "rebuild 后真实切树 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "rebuild 后真实切树 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "rebuild 后真实切树 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "找到真实主屏标签 老王场景工坊",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "rebuild 后真实返回房屋 唯一实际可见主屏",
+			"ok": true
+		},
+		{
+			"detail": "[[P: (610.0, 263.0), S: (1023.0, 605.0)], (1023, 605)]",
+			"label": "rebuild 后真实返回房屋 非零预览面积与真实渲染尺寸",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "rebuild 后真实返回房屋 可见更新隐藏停绘",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "rebuild 后真实返回房屋 有效模型与当前相机",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋生产保存路径未被 verification 禁写",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋真实写入正对照 corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隔离 fixture 可写 user://building_workshop_editor/recovery.json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品 read/restore/save 草稿保护 corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "房屋真实写入正对照 invalid_recovery",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隔离 fixture 可写 user://building_workshop_editor/recovery.json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品 read/restore/save 草稿保护 invalid_recovery",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "草稿负例保成功模型状态历史",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实插件 verification 保持开启且隔离草稿 IO 放行",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实草稿 timer 保持产品保存连接",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树隔离草稿初始无文件，不覆盖遗留 fixture",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树草稿测试期间隐藏且参数 timer 停止",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树草稿测试具有真实待应用输入",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树无文件恢复放行并启动真实 timer corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实 _save_draft 新建文件正对照 corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隔离 fixture 可写 user://plant_authoring_draft.json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树负例确实替换正对照内容 corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "原草稿已保留，自动及退出草稿写入已禁用：JSON 损坏或根对象不是字典。请另存配方；修复或备份原草稿后重新加载插件。",
+			"label": "树真实 restore 拒绝并锁写停 timer corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实 _save_external_data 不覆盖原 hash corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实 timer timeout 显式 emit 不覆盖原 hash（非自然4秒） corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树草稿负例保 session/model/pending/history corrupt_json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树首个负例 fixture 保持原 hash",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树隔离 fixture 清理以独立开始下一例",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树无文件恢复放行并启动真实 timer invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实 _save_draft 新建文件正对照 invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "隔离 fixture 可写 user://plant_authoring_draft.json",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树负例确实替换正对照内容 invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树非法 session recipe fixture 是有效 JSON",
+			"ok": true
+		},
+		{
+			"detail": "原草稿已保留，自动及退出草稿写入已禁用：height 超出范围 [3.0, 30.0]。请另存配方；修复或备份原草稿后重新加载插件。",
+			"label": "树真实 restore 拒绝并锁写停 timer invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实 _save_external_data 不覆盖原 hash invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树真实 timer timeout 显式 emit 不覆盖原 hash（非自然4秒） invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树草稿负例保 session/model/pending/history invalid_session_recipe",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "树草稿专项结束恢复原 pending 且保 session/model/history",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "专项结束未打开或替换编辑场景",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品源码未改 res://addons/building_workshop/plugin.gd",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品源码未改 res://addons/building_workshop/editor_screen.gd",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品源码未改 res://addons/building_workshop/editor_preview.gd",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品源码未改 res://addons/plant_editor/plugin.gd",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品源码未改 res://addons/plant_editor/editor_screen.gd",
+			"ok": true
+		},
+		{
+			"detail": "",
+			"label": "产品源码未改 res://addons/plant_editor/preview.gd",
+			"ok": true
+		}
+	],
+	"samples": [
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.796084, 0.0, -0.605186), Y: (-0.246771, 0.913089, 0.324612), Z: (0.552589, 0.407761, -0.726895), O: (34.61497, 33.5942, -45.91493)]"
+			},
+			"label": "初次房屋",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 17.350515365600586,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (6.988014, 6.733985, 9.925215)]"
+			},
+			"label": "初次树木",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.796084, 0.0, -0.605186), Y: (-0.246771, 0.913089, 0.324612), Z: (0.552589, 0.407761, -0.726895), O: (34.61497, 33.5942, -45.91493)]"
+			},
+			"label": "往返 0/false",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 17.350515365600586,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (6.988014, 6.733985, 9.925215)]"
+			},
+			"label": "往返 0/true",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.910626, 0.0, -0.413232), Y: (-0.206759, 0.865825, 0.455629), Z: (0.357786, 0.500347, -0.788442), O: (20.17102, 36.25974, -44.83142)]"
+			},
+			"label": "往返 1/false",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 15.268453598022461,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (5.506227, 6.789632, 9.140355)]"
+			},
+			"label": "往返 1/true",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.979667, 0.0, -0.200629), Y: (-0.117875, 0.809204, 0.575581), Z: (0.16235, 0.587528, -0.792751), O: (8.237562, 37.86239, -40.605)]"
+			},
+			"label": "往返 2/false",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 13.436239242553711,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (4.202255, 6.838601, 8.449677)]"
+			},
+			"label": "往返 2/true",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "风隐藏",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "风返回恢复",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "树参数排队前",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "树 pending 返回",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.2,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "树提交后切走",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "树提交后再返",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "房屋参数排队前",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "房屋 pending 返回",
+			"plant": false,
+			"state": "0a20f6e8d0d8da04532f25de50e652184e8fa70b843b70f27c8278d4d1f90b7d",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "房屋提交后切走",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "房屋提交后再返",
+			"plant": false,
+			"state": "200e15360046235c6a053c3a586382a892d1dc66a5128e3d82681844276dfc56",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "树失败输入前",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "树失败离开 0",
+			"plant": false,
+			"state": "200e15360046235c6a053c3a586382a892d1dc66a5128e3d82681844276dfc56",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "树失败返回 0",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "树失败离开 1",
+			"plant": false,
+			"state": "200e15360046235c6a053c3a586382a892d1dc66a5128e3d82681844276dfc56",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "树失败返回 1",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "房屋失败输入前",
+			"plant": false,
+			"state": "200e15360046235c6a053c3a586382a892d1dc66a5128e3d82681844276dfc56",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "房屋失败离开 0",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "房屋失败返回 0",
+			"plant": false,
+			"state": "200e15360046235c6a053c3a586382a892d1dc66a5128e3d82681844276dfc56",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "房屋失败离开 1",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "房屋失败返回 1",
+			"plant": false,
+			"state": "200e15360046235c6a053c3a586382a892d1dc66a5128e3d82681844276dfc56",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "滑块事务准备 true",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 11.823890686035156,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (3.05476, 6.881693, 7.841882)]"
+			},
+			"label": "滑块事务返回 true",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.3,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "滑块事务准备 false",
+			"plant": false,
+			"state": "de43b40fef63172edda811468d9714c29b040a337d8007fc8f41130d10fd38da",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.999758, 0.0, 0.021998), Y: (0.014703, 0.743839, 0.668197), Z: (-0.016363, 0.668359, -0.743659), O: (-0.747233, 38.57251, -34.34081)]"
+			},
+			"label": "滑块事务返回 false",
+			"plant": false,
+			"state": "de43b40fef63172edda811468d9714c29b040a337d8007fc8f41130d10fd38da",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 10.405023574829102,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (2.044964, 6.919615, 7.307022)]"
+			},
+			"label": "旧 shape 模拟迁移",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.4,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.969894, 0.0, 0.243526), Y: (0.180689, 0.670436, 0.71963), Z: (-0.163269, 0.741967, -0.650252), O: (-6.710195, 38.54565, -27.10591)]"
+			},
+			"label": "房屋旧焦点模拟迁移",
+			"plant": false,
+			"state": "db59f2b8e979d1d35cf33a2108c06dbd307714402d22ff7f3dd790bc0acba6c4",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.891568, 0.0, 0.452886), Y: (0.365732, 0.589788, 0.719993), Z: (-0.267107, 0.807558, -0.525836), O: (-9.880055, 37.92239, -19.8314)]"
+			},
+			"label": "active rebuild 前",
+			"plant": false,
+			"state": "db59f2b8e979d1d35cf33a2108c06dbd307714402d22ff7f3dd790bc0acba6c4",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.796084, 0.0, -0.605186), Y: (-0.246771, 0.913089, 0.324612), Z: (0.552589, 0.407761, -0.726895), O: (34.61497, 33.5942, -45.91493)]"
+			},
+			"label": "active rebuild 后",
+			"plant": false,
+			"state": "db59f2b8e979d1d35cf33a2108c06dbd307714402d22ff7f3dd790bc0acba6c4",
+			"viewport": "(1023, 605)"
+		},
+		{
+			"area": "[P: (595.0, 127.0), S: (1038.0, 748.0)]",
+			"camera": {
+				"fov": 75.0,
+				"projection": 0,
+				"size": 9.156420707702637,
+				"transform": "[X: (0.796084, 0.0, -0.605186), Y: (-0.108346, 0.983844, -0.142523), Z: (0.595409, 0.17903, 0.783222), O: (1.156343, 6.952986, 6.836345)]"
+			},
+			"label": "rebuild 后真实切树",
+			"plant": true,
+			"state": "{\"authoring_context\":{\"host_binding\":{}},\"recipe\":{\"bark_cell\":12,\"bark_detail\":0,\"branch_count\":10,\"branch_droop\":0.12,\"branch_overrides\":{},\"branch_rise\":0.38,\"branch_spread\":1,\"branch_start\":2.4,\"cluster_jitter\":0.24,\"cluster_size\":0.92,\"color_mode\":\"auto\",\"color_variation\":0.16,\"crown_radius\":2.9,\"foliage_mode\":\"volumes\",\"grass_asset\":\"grass_soft\",\"grass_count\":12,\"grass_enabled\":true,\"height\":7.4,\"leaf_cell\":28,\"leaf_density\":1,\"leaf_geometry\":\"balanced\",\"leaf_size\":0.36,\"leaves_visible\":true,\"moss_amount\":0.24,\"moss_bias\":0,\"moss_cell\":34,\"moss_color_variation\":0.16,\"moss_enabled\":true,\"moss_height\":0.78,\"moss_scale\":0.175,\"name\":\"\",\"normal_blend\":0.68,\"random_enabled\":true,\"seed\":24117,\"species\":\"camphor\",\"subtwig_count\":5,\"trunk_cell\":13,\"trunk_curve\":0.22,\"trunk_path\":[],\"trunk_radius\":0.27,\"trunk_visible\":true,\"variation\":1,\"vine_cell\":29,\"vine_count\":2,\"vine_enabled\":true,\"vine_length\":2.2,\"volume_leaf_cards\":12,\"wind_speed\":1,\"wind_strength\":0.35}}",
+			"viewport": "(1038, 665)"
+		},
+		{
+			"area": "[P: (610.0, 263.0), S: (1023.0, 605.0)]",
+			"camera": {
+				"fov": 38.0,
+				"projection": 0,
+				"size": 40.53593444824219,
+				"transform": "[X: (-0.910626, 0.0, -0.413232), Y: (-0.206759, 0.865825, 0.455629), Z: (0.357786, 0.500347, -0.788442), O: (20.17102, 36.25974, -44.83142)]"
+			},
+			"label": "rebuild 后真实返回房屋",
+			"plant": false,
+			"state": "db59f2b8e979d1d35cf33a2108c06dbd307714402d22ff7f3dd790bc0acba6c4",
+			"viewport": "(1023, 605)"
+		}
+	]
+}

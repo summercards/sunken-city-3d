@@ -10,6 +10,10 @@ const Params = preload("res://src/rendering/underwater_surface_params.gd")
 const UiFontLib = preload("res://src/ui/ui_font.gd")
 const CFG_PATH := "user://underwater_surface.cfg"
 const CFG_SECTION := "underwater_surface"
+const FAR_FOG_PALETTE := {
+	"underside_body_top": &"uw_fog_palette_top",
+	"underside_body_bottom": &"uw_fog_palette_bottom",
+}
 const PANEL_WIDTH := 430.0
 const PANEL_TOP := 74.0
 const ROW_NAME_W := 128.0
@@ -280,6 +284,16 @@ func _apply_key(key: String) -> void:
 	for material in materials:
 		if material is ShaderMaterial:
 			(material as ShaderMaterial).set_shader_parameter(key, _values[key])
+	if FAR_FOG_PALETTE.has(key):
+		var colour: Color = _values[key]
+		var factory: Color = _spec[key].default
+		var palette := Vector3(colour.r, colour.g, colour.b) if not colour.is_equal_approx(factory) else -Vector3.ONE
+		var targets := materials.duplicate()
+		if _runtime.has_method("underwater_far_fog_materials"):
+			targets.append_array(_runtime.call("underwater_far_fog_materials"))
+		for material in targets:
+			if material is ShaderMaterial:
+				(material as ShaderMaterial).set_shader_parameter(FAR_FOG_PALETTE[key], palette)
 
 func _apply_all() -> void:
 	if _runtime == null or not is_instance_valid(_runtime):

@@ -279,3 +279,17 @@ Godot4.7.2、Apple M6、Metal Forward+、1280×800、4×MSAA、无阴影、VSync
 内核中间批194002的575/0重复调用新增测试导致第二组fixture未清理、exit0但退出泄漏ERROR，runner判FAIL，不签通过；已删除重复调用。更早183249/184616/185501/185618专项失败均留原证据。最终内核与完整editor签署、源码一致性及contracts见[深检记录](../../development/2026-11-17_workshop_switch_deep_check.md)。真实热重载仅旧结构模拟，不签实际reload；物理按住跨标签、原用户跨进程草稿、性能/艺术/Main未测。
 
 最终内核 `20261117-194137-workshop-switch-kernel-release-41a4f7`：plant-authoring **440/0**、plant-integration **540/0**、host-scene-guard **155/0**，各exit0、unexpected=[]。完整真实editor `20261117-200321-workshop-switch-tree-accepted-412775`：**2289/0**、import/editor/runner exit0、completion=true、unexpected=[]；329 artifacts，最终主屏图已目检，非全部逐图审阅。此前195329长批2289/1为静态门禁将目录安全检查误判为加载Main，已区分只读exists与load/preload，不放宽无Autoload/运行树无Main隔离。最终房屋1499/0及装配159/0同批source_consistent=true；产品/测试与当前快照无差异，未修改生产Main/草稿。最终全库sync540/check541 issues、均exit1，14个明确目标无漂移，其他资产/断链/候选输出根扫描保留；详见深检记录及工程外contracts_results.json。
+
+## 2026-11-30 树木工坊：同一树种的五种树形
+
+沿用 SEA-PLANT-EDITOR-R02/R03/R06/R12/R29/R30 和现有香樟树种。使用 `Session.apply_patch` 与 `Store.save` 制作幼树圆冠、低枝伞冠、偏干斜冠、高干窄冠、粗干宽冠，根变换恒等，分别保存于 `godot/scenes/workshop_plants/camphor-01` 至 `camphor-05` 的 `revision_0001`。每份有独立配方、静态场景、manifest。共用既有香樟色板及叶簇，无新增纹理；未发正式 AssetID，未加入 Main，未导出动态风版。
+
+真实 Godot 4.7.2 Metal Forward+ 专项 79/0，资源导入、专项及 runner 退出码均 0，无登记的预期故障；两张统一比例的正面／斜侧面实拍均目检。隔离副本验证了配方和场景重载、树种/色格一致、五份不同几何及装配库枚举，随后逐件核对复制与共享源哈希。未执行编辑器鼠标拖放、正式场景和性能验证。[尺寸与证据](../../development/2026-11-14_random_house_independent_tree_workshop.md#2026-11-30-同一树种的五种香樟树形)。
+
+全库 `--sync` 和正式检查均 exit 1、664 issues；制作前 663 项。逐项对比移除 1 条工坊候选根缺失，新增的 2 条为本轮未改动的城镇色板 JSON 与 `water_building_005` GLB 哈希漂移。未重签其他资产，也不把工坊专项通过当作全库通过。
+
+后续用户明确要求摆进场景，五份静态 revision 已由 [SEA-WORLD](../world/ledger.md#2026-11-30-五棵香樟装配进正式-main) 在 Main 小镇手动装配；上文「未加入 Main」仅描述制作阶段，工坊仍不自动植入或修改世界。
+
+随后用户手调大小与位置并要求动态版，按工坊既有 `Store.save_animated()` 原样重导出 `revision_0002/plant_wind.tscn`：不新建配方、不改参数，`recipe/geometry/uv/material` 指纹与静态版逐项相同，仅补运行风绑定。导出脚本先 `load_recipe` 复核树种为 `camphor`，再断言四项指纹；失败不覆盖静态版本。Main 的替换与 54/0 实测见 [SEA-WORLD](../world/ledger.md#2026-11-30-五棵香樟换动态风版)。
+
+2026-12-01 用户反馈运行时看不见叶动。工坊导出的风幅度是配方 `wind_strength`（0.35）乘着色器常数 0.055，实际只有约 2.6 cm，属于微幅呼吸而非可见摆动；编辑器视口也不推进风。为不破坏配方与既有植被，只在 `wind_runtime.gd` 增加逐实例 `wind_gain`（默认 1.0），由 Main 的五个 Asset 设 10；叶片材质按倍率放大，树干为 0 不受影响。工坊导出物本身未改，重新导出仍回到 1.0，需要时可在装配处再调。实测与风相位核见 [SEA-WORLD](../world/ledger.md#2026-12-01-香樟风幅加强)。

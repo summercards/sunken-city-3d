@@ -176,10 +176,12 @@ func emit_ripple(p: Vector2, strength := 1.0) -> void:
 
 func _make_grid() -> ArrayMesh:
 	var axis := PackedFloat32Array()
-	# 257 x 257 vertices, no overlapping LOD rings or cracks.
+	# 257 x 257 vertices, no overlapping LOD rings or cracks. The outer
+	# samples deliberately reach roughly 4096 m across so the moving ocean
+	# does not expose a horizon edge in the playable camera range.
 	for i in range(-128, 129):
 		var a := float(absi(i))
-		var distance := a * 0.5 if a <= 96 else 48.0 + pow((a - 96.0) / 32.0, 2.0) * 592.0
+		var distance := a * 0.5 if a <= 96 else 48.0 + pow((a - 96.0) / 32.0, 2.0) * 2000.0
 		axis.append(signf(float(i)) * distance)
 	var n := axis.size()
 	var verts := PackedVector3Array()

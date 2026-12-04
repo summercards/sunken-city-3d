@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/facilities/tunnel_floor_03/v001/dock.glb" id="model"]
+[ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk"]
+[ext_resource type="Script" path="res://src/navigation/landing_point.gd" id="landing"]
+
+[sub_resource type="BoxShape3D" id="BerthArea"]
+size = Vector3(4, 1.2, 3.2)
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(3.9734013, 0.2, 2.512)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(0.3210145, 0.42, 0.3210144)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(0.3210144, 0.42, 0.3210144)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(0.3210144, 0.42, 0.3210144)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(0.2290494, 0.33, 0.2290494)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(0.2290494, 0.33, 0.2290494)
+
+[node name="Piece" type="Node3D"]
+metadata/asset_id = "SEA-SCENE-TFL3-DOCK"
+metadata/building_class = "above_water"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "part"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 12288
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.22, -0.1955)
+shape = SubResource("Shape0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.21, 1.2845)
+shape = SubResource("Shape1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.3200001, 0.21, 1.2845)
+shape = SubResource("Shape2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-1.3200001, 0.21, 1.2845)
+shape = SubResource("Shape3")
+
+[node name="Shape4" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.64, 0.485, 0.8045)
+shape = SubResource("Shape4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-1.64, 0.485, 0.8045)
+shape = SubResource("Shape5")
+
+[node name="WalkArea" type="Node3D" parent="."]
+script = ExtResource("walk")
+area_id = "tunnel_floor_03_walkarea"
+zone_id = "tunnel_floor_03"
+surface_y = 0.32
+local_surface_height = true
+span_min = 0.12
+span_max = 0.64
+scene_collision = true
+rects = [Rect2(-1.9867007, -1.4515, 3.9734013, 2.512)]
+
+[node name="Landing_main" type="Marker3D" parent="WalkArea"]
+script = ExtResource("landing")
+position = Vector3(0, 0.32, 0.4905)
+landing_id = "tunnel_floor_03"
+landing_label = "隧道楼层区03码头"
+metadata/check_park_clearance = true
+metadata/require_standing_on_dock = true
+
+[node name="BoatPark" type="Marker3D" parent="WalkArea/Landing_main"]
+position = Vector3(0, -0.3, 2.8239999)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="DockEdge" type="Marker3D" parent="WalkArea/Landing_main"]
+position = Vector3(0, -0.3, 2.2239995)
+
+[node name="DockingArea" type="Area3D" parent="WalkArea/Landing_main/DockEdge"]
+collision_layer = 0
+collision_mask = 2048
+monitoring = true
+
+[node name="Shape" type="CollisionShape3D" parent="WalkArea/Landing_main/DockEdge/DockingArea"]
+shape = SubResource("BerthArea")

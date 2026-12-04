@@ -1,0 +1,1692 @@
+[
+  {
+    "type_id": "sign_fascia",
+    "name": "横招",
+    "category": "signage",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 3.6,
+      "height": 1.0,
+      "depth": 0.28
+    },
+    "text": "SEA",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "完整厚边横板与后托",
+      "damaged": "右角缺板、边框折段",
+      "ruined": "残留左板与断边框"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 492,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_fascia_fresh.png",
+        "damage": "完整厚边横板与后托",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_fascia/fresh.tscn",
+        "close_image": "images/close_sign_fascia_fresh.png"
+      },
+      "damaged": {
+        "triangles": 492,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_fascia_damaged.png",
+        "damage": "右角缺板、边框折段",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_fascia/damaged.tscn",
+        "close_image": "images/close_sign_fascia_damaged.png"
+      },
+      "ruined": {
+        "triangles": 408,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_fascia_ruined.png",
+        "damage": "残留左板与断边框",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_fascia/ruined.tscn",
+        "close_image": "images/close_sign_fascia_ruined.png"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_fascia.blend"
+  },
+  {
+    "type_id": "sign_vertical",
+    "name": "竖招",
+    "category": "signage",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 0.85,
+      "height": 3.2,
+      "depth": 0.32
+    },
+    "text": "SEA",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "竖向字列与两侧包边",
+      "damaged": "侧边缺段",
+      "ruined": "下段板缺失、双竖残架"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 436,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_vertical_fresh.png",
+        "damage": "竖向字列与两侧包边",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_vertical/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 436,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_vertical_damaged.png",
+        "damage": "侧边缺段",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_vertical/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 408,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_vertical_ruined.png",
+        "damage": "下段板缺失、双竖残架",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_vertical/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_vertical.blend"
+  },
+  {
+    "type_id": "sign_projecting",
+    "name": "双面悬挑招牌",
+    "category": "signage",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 0.65,
+      "height": 1.55,
+      "depth": 1.7
+    },
+    "text": "SEA",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "双面纵深牌与双悬臂",
+      "damaged": "牌面缺角、下悬臂弯折",
+      "ruined": "半牌残框和断悬臂"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 564,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_projecting_fresh.png",
+        "damage": "双面纵深牌与双悬臂",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_projecting/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 564,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_projecting_damaged.png",
+        "damage": "牌面缺角、下悬臂弯折",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_projecting/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 564,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_projecting_ruined.png",
+        "damage": "半牌残框和断悬臂",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_projecting/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_projecting.blend"
+  },
+  {
+    "type_id": "sign_rooftop",
+    "name": "屋顶架招牌",
+    "category": "signage",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 4.0,
+      "height": 2.5,
+      "depth": 1.0
+    },
+    "text": "SEA",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "三角后撑与高架牌",
+      "damaged": "缺顶框、后撑折弯",
+      "ruined": "半幅牌、保留独立脚架"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 576,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_rooftop_fresh.png",
+        "damage": "三角后撑与高架牌",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_rooftop/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 576,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_rooftop_damaged.png",
+        "damage": "缺顶框、后撑折弯",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_rooftop/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 492,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_rooftop_ruined.png",
+        "damage": "半幅牌、保留独立脚架",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_rooftop/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_rooftop.blend"
+  },
+  {
+    "type_id": "sign_letters",
+    "name": "独立粗字",
+    "category": "signage",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 3.2,
+      "height": 1.1,
+      "depth": 0.3
+    },
+    "text": "SEA",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "无背板粗字与连接轨",
+      "damaged": "连接轨断段、挂钉弯折",
+      "ruined": "断轨和残存竖向支脚，文本不删字"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 436,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_letters_fresh.png",
+        "damage": "无背板粗字与连接轨",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_letters/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 408,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_letters_damaged.png",
+        "damage": "连接轨断段、挂钉弯折",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_letters/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 380,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_letters_ruined.png",
+        "damage": "断轨和残存竖向支脚，文本不删字",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_letters/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_letters.blend"
+  },
+  {
+    "type_id": "sign_lightbox",
+    "name": "灯箱",
+    "category": "signage",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 2.6,
+      "height": 1.3,
+      "depth": 0.55
+    },
+    "text": "OPEN",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "有深度的灯箱边壳与发光条",
+      "damaged": "右侧盖缺口、灯条缺段",
+      "ruined": "打开的残壳与熄灭条架"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 544,
+        "surfaces": 4,
+        "viewport_draw_calls": 4,
+        "mesh_nodes": 4,
+        "image": "images/sign_lightbox_fresh.png",
+        "damage": "有深度的灯箱边壳与发光条",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_lightbox/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 516,
+        "surfaces": 4,
+        "viewport_draw_calls": 4,
+        "mesh_nodes": 4,
+        "image": "images/sign_lightbox_damaged.png",
+        "damage": "右侧盖缺口、灯条缺段",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_lightbox/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 404,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_lightbox_ruined.png",
+        "damage": "打开的残壳与熄灭条架",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_lightbox/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_lightbox.blend"
+  },
+  {
+    "type_id": "sign_arrow",
+    "name": "箭头招牌",
+    "category": "signage",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 2.8,
+      "height": 1.25,
+      "depth": 0.26
+    },
+    "text": "GO",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "独立箭头轮廓与厚边",
+      "damaged": "箭尾缺角",
+      "ruined": "半箭尾与断下框"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 260,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_arrow_fresh.png",
+        "damage": "独立箭头轮廓与厚边",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_arrow/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 260,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_arrow_damaged.png",
+        "damage": "箭尾缺角",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_arrow/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 260,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_arrow_ruined.png",
+        "damage": "半箭尾与断下框",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_arrow/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_arrow.blend"
+  },
+  {
+    "type_id": "sign_hanging",
+    "name": "拱顶吊牌",
+    "category": "signage",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 2.2,
+      "height": 2.1,
+      "depth": 0.38
+    },
+    "text": "CAFE",
+    "collision_default": false,
+    "budget": 1800,
+    "long_text_budget": 3500,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "拱顶牌、双吊杆与墙梁",
+      "damaged": "拱侧破口、吊杆折弯",
+      "ruined": "缺半拱与低垂残牌"
+    },
+    "category_label": "招牌广告",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 396,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_hanging_fresh.png",
+        "damage": "拱顶牌、双吊杆与墙梁",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_hanging/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 396,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_hanging_damaged.png",
+        "damage": "拱侧破口、吊杆折弯",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_hanging/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 396,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/sign_hanging_ruined.png",
+        "damage": "缺半拱与低垂残牌",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/sign_hanging/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/sign_hanging.blend"
+  },
+  {
+    "type_id": "ac_wall_single",
+    "name": "单风扇壁挂机",
+    "category": "hvac",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 1.2,
+      "height": 0.9,
+      "depth": 0.55
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "单圆风扇、左压缩机与壁托",
+      "damaged": "缺栅片、外盖开口",
+      "ruined": "半壳、残扇与断托"
+    },
+    "category_label": "机电通信",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 848,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_wall_single_fresh.png",
+        "damage": "单圆风扇、左压缩机与壁托",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_wall_single/fresh.tscn",
+        "close_image": "images/close_ac_wall_single_fresh.png"
+      },
+      "damaged": {
+        "triangles": 724,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_wall_single_damaged.png",
+        "damage": "缺栅片、外盖开口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_wall_single/damaged.tscn",
+        "close_image": "images/close_ac_wall_single_damaged.png"
+      },
+      "ruined": {
+        "triangles": 596,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_wall_single_ruined.png",
+        "damage": "半壳、残扇与断托",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_wall_single/ruined.tscn",
+        "close_image": "images/close_ac_wall_single_ruined.png"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/ac_wall_single.blend"
+  },
+  {
+    "type_id": "ac_wall_twin",
+    "name": "双风扇壁挂机",
+    "category": "hvac",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 1.9,
+      "height": 1.0,
+      "depth": 0.65
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "左右双风扇与中隔板",
+      "damaged": "右扇缺叶、上壳缺段",
+      "ruined": "右机位开空与残框"
+    },
+    "category_label": "机电通信",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 1040,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_wall_twin_fresh.png",
+        "damage": "左右双风扇与中隔板",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_wall_twin/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 876,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_wall_twin_damaged.png",
+        "damage": "右扇缺叶、上壳缺段",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_wall_twin/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 560,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_wall_twin_ruined.png",
+        "damage": "右机位开空与残框",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_wall_twin/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/ac_wall_twin.blend"
+  },
+  {
+    "type_id": "ac_roof_upflow",
+    "name": "屋顶上排风机",
+    "category": "hvac",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 1.8,
+      "height": 1.65,
+      "depth": 1.5
+    },
+    "text": "",
+    "collision_default": true,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "上排风圆口、横向换热片、四脚",
+      "damaged": "顶圈缺段、侧栅缺板",
+      "ruined": "开放机架、断叶与压缩机"
+    },
+    "category_label": "机电通信",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 852,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_roof_upflow_fresh.png",
+        "damage": "上排风圆口、横向换热片、四脚",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_roof_upflow/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 756,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_roof_upflow_damaged.png",
+        "damage": "顶圈缺段、侧栅缺板",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_roof_upflow/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 600,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/ac_roof_upflow_ruined.png",
+        "damage": "开放机架、断叶与压缩机",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/ac_roof_upflow/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/ac_roof_upflow.blend"
+  },
+  {
+    "type_id": "fan_wall",
+    "name": "墙面轴流风机",
+    "category": "hvac",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 1.15,
+      "height": 1.15,
+      "depth": 0.4
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "独立圆环与四叶扇",
+      "damaged": "环缺口和一片断叶",
+      "ruined": "半环、两叶及中心轴"
+    },
+    "category_label": "机电通信",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 480,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/fan_wall_fresh.png",
+        "damage": "独立圆环与四叶扇",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/fan_wall/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 412,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/fan_wall_damaged.png",
+        "damage": "环缺口和一片断叶",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/fan_wall/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 284,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/fan_wall_ruined.png",
+        "damage": "半环、两叶及中心轴",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/fan_wall/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/fan_wall.blend"
+  },
+  {
+    "type_id": "utility_junction",
+    "name": "接线箱",
+    "category": "hvac",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 0.7,
+      "height": 1.05,
+      "depth": 0.3
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "斜顶箱、门缝和下接线弯管",
+      "damaged": "门盖缩短露出线槽",
+      "ruined": "门盖缺失、残壁与接线排"
+    },
+    "category_label": "机电通信",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 492,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/utility_junction_fresh.png",
+        "damage": "斜顶箱、门缝和下接线弯管",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/utility_junction/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 492,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/utility_junction_damaged.png",
+        "damage": "门盖缩短露出线槽",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/utility_junction/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 436,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/utility_junction_ruined.png",
+        "damage": "门盖缺失、残壁与接线排",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/utility_junction/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/utility_junction.blend"
+  },
+  {
+    "type_id": "utility_meter_pair",
+    "name": "双计量表",
+    "category": "hvac",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 1.0,
+      "height": 1.2,
+      "depth": 0.35
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "两只圆表与双下引线",
+      "damaged": "右表圈缺口",
+      "ruined": "右表盘缺失、残接线"
+    },
+    "category_label": "机电通信",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 504,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/utility_meter_pair_fresh.png",
+        "damage": "两只圆表与双下引线",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/utility_meter_pair/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 492,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/utility_meter_pair_damaged.png",
+        "damage": "右表圈缺口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/utility_meter_pair/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 412,
+        "surfaces": 3,
+        "viewport_draw_calls": 3,
+        "mesh_nodes": 3,
+        "image": "images/utility_meter_pair_ruined.png",
+        "damage": "右表盘缺失、残接线",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/utility_meter_pair/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/utility_meter_pair.blend"
+  },
+  {
+    "type_id": "satellite_dish",
+    "name": "卫星碟",
+    "category": "hvac",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 1.35,
+      "height": 1.8,
+      "depth": 1.1
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "凹碟、偏置馈源和三脚架",
+      "damaged": "碟缘缺扇区、馈杆弯折",
+      "ruined": "半碟与断馈杆"
+    },
+    "category_label": "机电通信",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 436,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/satellite_dish_fresh.png",
+        "damage": "凹碟、偏置馈源和三脚架",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/satellite_dish/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 420,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/satellite_dish_damaged.png",
+        "damage": "碟缘缺扇区、馈杆弯折",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/satellite_dish/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 304,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/satellite_dish_ruined.png",
+        "damage": "半碟与断馈杆",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/satellite_dish/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/satellite_dish.blend"
+  },
+  {
+    "type_id": "tv_antenna",
+    "name": "电视天线",
+    "category": "hvac",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 2.0,
+      "height": 2.4,
+      "depth": 1.4
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "立杆、长脊及六横振子",
+      "damaged": "两横杆折短",
+      "ruined": "短脊、三横杆与弯端"
+    },
+    "category_label": "机电通信",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 556,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tv_antenna_fresh.png",
+        "damage": "立杆、长脊及六横振子",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tv_antenna/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 528,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tv_antenna_damaged.png",
+        "damage": "两横杆折短",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tv_antenna/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 472,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tv_antenna_ruined.png",
+        "damage": "短脊、三横杆与弯端",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tv_antenna/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/tv_antenna.blend"
+  },
+  {
+    "type_id": "tank_round_short",
+    "name": "矮圆水箱",
+    "category": "water",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 1.8,
+      "height": 1.65,
+      "depth": 1.8
+    },
+    "text": "",
+    "collision_default": true,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "鼓腹罐、顶盖与底排水",
+      "damaged": "罐口缺扇区",
+      "ruined": "半壁开放罐与残底"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 448,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_round_short_fresh.png",
+        "damage": "鼓腹罐、顶盖与底排水",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_round_short/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 512,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_round_short_damaged.png",
+        "damage": "罐口缺扇区",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_round_short/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 444,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_round_short_ruined.png",
+        "damage": "半壁开放罐与残底",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_round_short/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/tank_round_short.blend"
+  },
+  {
+    "type_id": "tank_tower_cone",
+    "name": "锥顶高脚水塔",
+    "category": "water",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 2.0,
+      "height": 3.8,
+      "depth": 2.0
+    },
+    "text": "",
+    "collision_default": true,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "锥顶罐、四腿与斜撑",
+      "damaged": "锥顶缺角、罐侧开口",
+      "ruined": "半罐、三腿与断锥顶"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 472,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_tower_cone_fresh.png",
+        "damage": "锥顶罐、四腿与斜撑",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_tower_cone/fresh.tscn",
+        "close_image": "images/close_tank_tower_cone_fresh.png"
+      },
+      "damaged": {
+        "triangles": 500,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_tower_cone_damaged.png",
+        "damage": "锥顶缺角、罐侧开口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_tower_cone/damaged.tscn",
+        "close_image": "images/close_tank_tower_cone_damaged.png"
+      },
+      "ruined": {
+        "triangles": 420,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_tower_cone_ruined.png",
+        "damage": "半罐、三腿与断锥顶",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_tower_cone/ruined.tscn",
+        "close_image": "images/close_tank_tower_cone_ruined.png"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/tank_tower_cone.blend"
+  },
+  {
+    "type_id": "tank_horizontal",
+    "name": "卧式水箱",
+    "category": "water",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 2.8,
+      "height": 1.4,
+      "depth": 1.35
+    },
+    "text": "",
+    "collision_default": true,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "卧罐、双鞍座与顶口",
+      "damaged": "右端盖开口",
+      "ruined": "短残罐、开口断端与双鞍座"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 368,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_horizontal_fresh.png",
+        "damage": "卧罐、双鞍座与顶口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_horizontal/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 376,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_horizontal_damaged.png",
+        "damage": "右端盖开口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_horizontal/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 292,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_horizontal_ruined.png",
+        "damage": "短残罐、开口断端与双鞍座",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_horizontal/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/tank_horizontal.blend"
+  },
+  {
+    "type_id": "tank_rect",
+    "name": "拼板矩形水箱",
+    "category": "water",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 2.0,
+      "height": 2.0,
+      "depth": 1.65
+    },
+    "text": "",
+    "collision_default": true,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "拼板水箱、顶口与腰箍",
+      "damaged": "前右板缺失",
+      "ruined": "半底板、两残壁和断箍"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 624,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_rect_fresh.png",
+        "damage": "拼板水箱、顶口与腰箍",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_rect/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 568,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_rect_damaged.png",
+        "damage": "前右板缺失",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_rect/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 420,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/tank_rect_ruined.png",
+        "damage": "半底板、两残壁和断箍",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/tank_rect/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/tank_rect.blend"
+  },
+  {
+    "type_id": "pipe_downspout",
+    "name": "落水管",
+    "category": "water",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 0.65,
+      "height": 3.0,
+      "depth": 0.55
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "漏斗口、竖管与外折出口",
+      "damaged": "中段短缺口",
+      "ruined": "上段与开放断管、残抱箍"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 456,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_downspout_fresh.png",
+        "damage": "漏斗口、竖管与外折出口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_downspout/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 528,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_downspout_damaged.png",
+        "damage": "中段短缺口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_downspout/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 352,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_downspout_ruined.png",
+        "damage": "上段与开放断管、残抱箍",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_downspout/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/pipe_downspout.blend"
+  },
+  {
+    "type_id": "pipe_elbow",
+    "name": "独立弯管",
+    "category": "water",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 1.1,
+      "height": 1.1,
+      "depth": 0.45
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "连续四折弯头及双法兰",
+      "damaged": "外弯段缺口",
+      "ruined": "两截开放断端"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 480,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_elbow_fresh.png",
+        "damage": "连续四折弯头及双法兰",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_elbow/fresh.tscn",
+        "close_image": "images/close_pipe_elbow_fresh.png"
+      },
+      "damaged": {
+        "triangles": 392,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_elbow_damaged.png",
+        "damage": "外弯段缺口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_elbow/damaged.tscn",
+        "close_image": "images/close_pipe_elbow_damaged.png"
+      },
+      "ruined": {
+        "triangles": 308,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_elbow_ruined.png",
+        "damage": "两截开放断端",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_elbow/ruined.tscn",
+        "close_image": "images/close_pipe_elbow_ruined.png"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/pipe_elbow.blend"
+  },
+  {
+    "type_id": "pipe_t_valve",
+    "name": "三通阀管",
+    "category": "water",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 1.6,
+      "height": 1.3,
+      "depth": 0.6
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "三通主管、立阀及手轮",
+      "damaged": "手轮缺角、右口断短",
+      "ruined": "断主管与半轮阀座"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 476,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_t_valve_fresh.png",
+        "damage": "三通主管、立阀及手轮",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_t_valve/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 432,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_t_valve_damaged.png",
+        "damage": "手轮缺角、右口断短",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_t_valve/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 380,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_t_valve_ruined.png",
+        "damage": "断主管与半轮阀座",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_t_valve/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/pipe_t_valve.blend"
+  },
+  {
+    "type_id": "pipe_bundle",
+    "name": "成束管线",
+    "category": "water",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 1.15,
+      "height": 2.6,
+      "depth": 0.55
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "三根不同弯折管与双抱梁",
+      "damaged": "中管断口",
+      "ruined": "三根不同高度残管与断梁"
+    },
+    "category_label": "水箱管线",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 704,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_bundle_fresh.png",
+        "damage": "三根不同弯折管与双抱梁",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_bundle/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 780,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_bundle_damaged.png",
+        "damage": "中管断口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_bundle/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 452,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/pipe_bundle_ruined.png",
+        "damage": "三根不同高度残管与断梁",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/pipe_bundle/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/pipe_bundle.blend"
+  },
+  {
+    "type_id": "duct_straight",
+    "name": "直风管",
+    "category": "shelter",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 1.25,
+      "height": 1.0,
+      "depth": 2.2
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "八角中空管与双口框",
+      "damaged": "侧壁开大口",
+      "ruined": "短残管与独立端框"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 448,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/duct_straight_fresh.png",
+        "damage": "八角中空管与双口框",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/duct_straight/fresh.tscn",
+        "close_image": "images/close_duct_straight_fresh.png"
+      },
+      "damaged": {
+        "triangles": 392,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/duct_straight_damaged.png",
+        "damage": "侧壁开大口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/duct_straight/damaged.tscn",
+        "close_image": "images/close_duct_straight_damaged.png"
+      },
+      "ruined": {
+        "triangles": 308,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/duct_straight_ruined.png",
+        "damage": "短残管与独立端框",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/duct_straight/ruined.tscn",
+        "close_image": "images/close_duct_straight_ruined.png"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/duct_straight.blend"
+  },
+  {
+    "type_id": "duct_elbow",
+    "name": "转角风管",
+    "category": "shelter",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 1.9,
+      "height": 1.0,
+      "depth": 1.9
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "转角大方管与分段咬口",
+      "damaged": "外角缺板",
+      "ruined": "两端残壁和开放转角"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 588,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/duct_elbow_fresh.png",
+        "damage": "转角大方管与分段咬口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/duct_elbow/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 476,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/duct_elbow_damaged.png",
+        "damage": "外角缺板",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/duct_elbow/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 364,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/duct_elbow_ruined.png",
+        "damage": "两端残壁和开放转角",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/duct_elbow/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/duct_elbow.blend"
+  },
+  {
+    "type_id": "vent_louver",
+    "name": "百叶风口",
+    "category": "shelter",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 1.5,
+      "height": 1.15,
+      "depth": 0.32
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "框内六片倾斜百叶",
+      "damaged": "缺两片百叶",
+      "ruined": "仅两片百叶和半框"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 308,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/vent_louver_fresh.png",
+        "damage": "框内六片倾斜百叶",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/vent_louver/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 252,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/vent_louver_damaged.png",
+        "damage": "缺两片百叶",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/vent_louver/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 140,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/vent_louver_ruined.png",
+        "damage": "仅两片百叶和半框",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/vent_louver/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/vent_louver.blend"
+  },
+  {
+    "type_id": "vent_mushroom",
+    "name": "蘑菇通气帽",
+    "category": "shelter",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 1.15,
+      "height": 1.35,
+      "depth": 1.15
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "锥帽、细颈和四支撑",
+      "damaged": "帽缘缺扇区",
+      "ruined": "半帽和断颈开口"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 268,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/vent_mushroom_fresh.png",
+        "damage": "锥帽、细颈和四支撑",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/vent_mushroom/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 232,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/vent_mushroom_damaged.png",
+        "damage": "帽缘缺扇区",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/vent_mushroom/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 188,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/vent_mushroom_ruined.png",
+        "damage": "半帽和断颈开口",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/vent_mushroom/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/vent_mushroom.blend"
+  },
+  {
+    "type_id": "chimney",
+    "name": "烟囱",
+    "category": "shelter",
+    "mount_mode": "roof",
+    "dimensions": {
+      "width": 1.1,
+      "height": 2.2,
+      "depth": 1.0
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "收分烟道、开口顶框和底座",
+      "damaged": "顶框缺角",
+      "ruined": "低残筒、断顶与可见烟道"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 252,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/chimney_fresh.png",
+        "damage": "收分烟道、开口顶框和底座",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/chimney/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 252,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/chimney_damaged.png",
+        "damage": "顶框缺角",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/chimney/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 196,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/chimney_ruined.png",
+        "damage": "低残筒、断顶与可见烟道",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/chimney/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/chimney.blend"
+  },
+  {
+    "type_id": "awning_slope",
+    "name": "单坡雨篷",
+    "category": "shelter",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 3.0,
+      "height": 1.2,
+      "depth": 1.8
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "厚实斜篷条与双三角支架",
+      "damaged": "缺两条篷板",
+      "ruined": "三条残板与断下梁"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 420,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/awning_slope_fresh.png",
+        "damage": "厚实斜篷条与双三角支架",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/awning_slope/fresh.tscn",
+        "close_image": "images/close_awning_slope_fresh.png"
+      },
+      "damaged": {
+        "triangles": 364,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/awning_slope_damaged.png",
+        "damage": "缺两条篷板",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/awning_slope/damaged.tscn",
+        "close_image": "images/close_awning_slope_damaged.png"
+      },
+      "ruined": {
+        "triangles": 308,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/awning_slope_ruined.png",
+        "damage": "三条残板与断下梁",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/awning_slope/ruined.tscn",
+        "close_image": "images/close_awning_slope_ruined.png"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/awning_slope.blend"
+  },
+  {
+    "type_id": "awning_barrel",
+    "name": "圆拱雨篷",
+    "category": "shelter",
+    "mount_mode": "wall",
+    "dimensions": {
+      "width": 3.0,
+      "height": 1.6,
+      "depth": 1.8
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_back",
+    "damage": {
+      "fresh": "五片拱壳与双拱肋",
+      "damaged": "拱中缺板",
+      "ruined": "两侧残拱与短中肋"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "墙面",
+    "states": {
+      "fresh": {
+        "triangles": 1204,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/awning_barrel_fresh.png",
+        "damage": "五片拱壳与双拱肋",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/awning_barrel/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 1120,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/awning_barrel_damaged.png",
+        "damage": "拱中缺板",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/awning_barrel/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 644,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/awning_barrel_ruined.png",
+        "damage": "两侧残拱与短中肋",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/awning_barrel/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/awning_barrel.blend"
+  },
+  {
+    "type_id": "canopy_entry",
+    "name": "入口柱式棚",
+    "category": "shelter",
+    "mount_mode": "any",
+    "dimensions": {
+      "width": 3.2,
+      "height": 3.1,
+      "depth": 2.2
+    },
+    "text": "",
+    "collision_default": false,
+    "budget": 1800,
+    "anchor": "mount_roof",
+    "damage": {
+      "fresh": "双柱、尖脊顶和外挑檐",
+      "damaged": "右顶板缺失",
+      "ruined": "左半屋顶、双柱及断脊"
+    },
+    "category_label": "风管棚盖",
+    "mount_label": "墙面 / 屋顶",
+    "states": {
+      "fresh": {
+        "triangles": 448,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/canopy_entry_fresh.png",
+        "damage": "双柱、尖脊顶和外挑檐",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/canopy_entry/fresh.tscn"
+      },
+      "damaged": {
+        "triangles": 420,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/canopy_entry_damaged.png",
+        "damage": "右顶板缺失",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/canopy_entry/damaged.tscn"
+      },
+      "ruined": {
+        "triangles": 364,
+        "surfaces": 2,
+        "viewport_draw_calls": 2,
+        "mesh_nodes": 2,
+        "image": "images/canopy_entry_ruined.png",
+        "damage": "左半屋顶、双柱及断脊",
+        "runtime": "res://scenes/components/facilities/building_attachments/v002/canopy_entry/ruined.tscn"
+      }
+    },
+    "source_blend": "art_source/scenes/building_attachments/v002/components/canopy_entry.blend"
+  }
+]

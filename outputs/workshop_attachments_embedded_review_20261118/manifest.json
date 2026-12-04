@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-18",
+  "scope": "只组装本轮建筑工坊内嵌外挂审阅交付；不修改代码/文档/registry/memory/Main，不重拷不变96资产",
+  "current_report": {
+    "outer": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/report.json",
+    "inner_gui": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_editor_report.json",
+    "inner_logic": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_logic_report.json",
+    "switch_outer": "/Users/zyq/work/sea-work/verification/20261118-025131-workshop-embedded-attachments-reviewed-switch-af2d96/report.json",
+    "switch_inner": "/Users/zyq/work/sea-work/verification/20261118-025131-workshop-embedded-attachments-reviewed-switch-af2d96/project/outputs/workshop_switch/report.json",
+    "head_as_reported": "ab659e6ff49282a4166c80bc1bdc8209a8576459",
+    "copied_reports_unchanged": true
+  },
+  "gate_note": "本轮内嵌323/0、作品逻辑129/0、房屋1506/0、场景装配159/0、原外挂328/0、独立切换336/0，导入与各进程exit0、unexpected=[]。15个明确目标快照一致；全库同步539项、正式检查540项问题，均exit1（46功能、1105源、1883运行）。既有候选输出根扫描及其他漂移/断链保留，不造空目录、不批量重签，不表示全工程或生产Main通过。",
+  "report_summary": [
+    {
+      "key": "editor-workshop-attachments",
+      "label": "内嵌外挂 GUI",
+      "checks": 323,
+      "failures": 0,
+      "exit_code": 0,
+      "unexpected_errors": [],
+      "source_consistent": true,
+      "warnings": [
+        "WARNING: 老王场景工坊草稿保护：恢复失败：外挂anchor.mode只允许wall/roof；原 recovery.json 保留，本插件实例的保存回调与退出均不会覆盖。请先备份并检查原文件。"
+      ]
+    },
+    {
+      "key": "workshop-attachments",
+      "label": "外挂逻辑",
+      "checks": 129,
+      "failures": 0,
+      "exit_code": 0,
+      "unexpected_errors": [],
+      "source_consistent": true,
+      "warnings": []
+    },
+    {
+      "key": "editor-workshop-upgrade",
+      "label": "建筑工坊回归",
+      "checks": 1506,
+      "failures": 0,
+      "exit_code": 0,
+      "unexpected_errors": [],
+      "source_consistent": true,
+      "warnings": []
+    },
+    {
+      "key": "editor-scene-assembly",
+      "label": "场景装配回归",
+      "checks": 159,
+      "failures": 0,
+      "exit_code": 0,
+      "unexpected_errors": [],
+      "source_consistent": true,
+      "warnings": []
+    },
+    {
+      "key": "editor-building-attachments",
+      "label": "原外挂回归",
+      "checks": 328,
+      "failures": 0,
+      "exit_code": 0,
+      "unexpected_errors": [],
+      "source_consistent": true,
+      "warnings": []
+    }
+  ],
+  "asset_import_as_reported": {
+    "exit_code": 0,
+    "unexpected_errors": []
+  },
+  "switch_as_reported": {
+    "checks": 336,
+    "failures": 0,
+    "exit_code": 0,
+    "unexpected_errors": [],
+    "warnings": [
+      "WARNING: 老王场景工坊草稿保护：草稿 JSON 损坏，第0行：Expected key；原 recovery.json 保留，本插件实例的保存回调与退出均不会覆盖。请先备份并检查原文件。",
+      "WARNING: 老王场景工坊草稿保护：恢复失败：恢复草稿失败：floor_height必须为正数；原 recovery.json 保留，本插件实例的保存回调与退出均不会覆盖。请先备份并检查原文件。",
+      "WARNING: 老王场景工坊草稿保护：恢复失败：恢复草稿失败：floor_height必须为正数；原 recovery.json 保留，本插件实例的保存回调与退出均不会覆盖。请先备份并检查原文件。",
+      "WARNING: 树木工坊：原草稿已保留，自动及退出草稿写入已禁用：JSON 损坏或根对象不是字典。请另存配方；修复或备份原草稿后重新加载插件。",
+      "WARNING: 树木工坊：原草稿已保留，自动及退出草稿写入已禁用：height 超出范围 [3.0, 30.0]。请另存配方；修复或备份原草稿后重新加载插件。"
+    ],
+    "inner_checks": 336
+  },
+  "layouts_as_reported": [
+    {
+      "height_ratio": 0.71125,
+      "preview": "[P: (323.0, 180.0), S: (957.0, 569.0)]",
+      "screen": "(1280.0, 800.0)",
+      "target": "(1280, 800)",
+      "width_ratio": 0.74765625
+    },
+    {
+      "height_ratio": 0.67,
+      "preview": "[P: (288.0, 180.0), S: (712.0, 469.0)]",
+      "screen": "(1000.0, 700.0)",
+      "target": "(1000, 700)",
+      "width_ratio": 0.712
+    },
+    {
+      "height_ratio": 0.615,
+      "preview": "[P: (288.0, 180.0), S: (572.0, 369.0)]",
+      "screen": "(860.0, 600.0)",
+      "target": "(860, 600)",
+      "width_ratio": 0.665116279069767
+    }
+  ],
+  "layout_gate": {
+    "minimum_width_ratio": 0.52,
+    "minimum_height_ratio": 0.6,
+    "all_three_satisfy_thresholds": true
+  },
+  "cold_editor_as_reported": {
+    "screen_rect": "[P: (287.0, 83.0), S: (1346.0, 836.0)]",
+    "parent_rect": "[P: (287.0, 83.0), S: (1346.0, 836.0)]",
+    "rects_equal": true
+  },
+  "gui_scope_as_reported": "真实老王场景工坊内嵌外挂页；自动GUI单路Window.push_input窗口局部坐标并Window.warp_mouse同步引擎drag查询位置，不使用Input.parse_input_event，不签人工物理鼠标/OS焦点或美术终验；直接调用分列",
+  "logic_scope_as_reported": "Data及EditorStore逻辑；仅sign_fascia/tank_tower_cone，不重跑96素材",
+  "screenshots": [
+    {
+      "mode": "gallery",
+      "size": "1280x800",
+      "src": "workshop_attachments_gallery_1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "caption": "图库 · 1280×800；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。"
+    },
+    {
+      "mode": "gallery",
+      "size": "1000x700",
+      "src": "workshop_attachments_gallery_1000x700.png",
+      "width": 1000,
+      "height": 700,
+      "caption": "图库 · 1000×700；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。"
+    },
+    {
+      "mode": "gallery",
+      "size": "860x600",
+      "src": "workshop_attachments_gallery_860x600.png",
+      "width": 860,
+      "height": 600,
+      "caption": "图库 · 860×600；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。"
+    },
+    {
+      "mode": "layout",
+      "size": "1280x800",
+      "src": "workshop_attachments_layout_1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "caption": "编辑 · 1280×800；真实内嵌编辑页，左栏可滚动查看参数与操作。"
+    },
+    {
+      "mode": "layout",
+      "size": "1000x700",
+      "src": "workshop_attachments_layout_1000x700.png",
+      "width": 1000,
+      "height": 700,
+      "caption": "编辑 · 1000×700；真实内嵌编辑页，左栏可滚动查看参数与操作。"
+    },
+    {
+      "mode": "layout",
+      "size": "860x600",
+      "src": "workshop_attachments_layout_860x600.png",
+      "width": 860,
+      "height": 600,
+      "caption": "编辑 · 860×600；真实内嵌编辑页，左栏可滚动查看参数与操作。"
+    },
+    {
+      "mode": "live",
+      "size": "1023x605",
+      "src": "workshop_attachments_embedded_live.png",
+      "width": 1023,
+      "height": 605,
+      "caption": "嵌入实景 · 原始截图实际为1023×605，不冒称1280×800。"
+    }
+  ],
+  "static_validation": {
+    "html_sections": 3,
+    "local_references": [
+      "manifest.json",
+      "review_report.json",
+      "switch_outer_report.json",
+      "switch_report.json",
+      "workshop_attachments_editor_report.json",
+      "workshop_attachments_embedded_live.png",
+      "workshop_attachments_gallery_1000x700.png",
+      "workshop_attachments_gallery_1280x800.png",
+      "workshop_attachments_gallery_860x600.png",
+      "workshop_attachments_layout_1000x700.png",
+      "workshop_attachments_layout_1280x800.png",
+      "workshop_attachments_layout_860x600.png",
+      "workshop_attachments_logic_report.json"
+    ],
+    "dynamic_image_paths_checked": 7,
+    "browser_interaction_executed": false,
+    "method": "HTMLParser检查href/src、JSON映射检查动态图片、首图/按钮/三section静态断言；不是浏览器执行",
+    "zip_testzip_crc": true,
+    "zip_content_matches_files": true,
+    "copy_sha256_all_equal": true,
+    "png_dimensions_checked": 7
+  },
+  "unexecuted": [
+    "本次未启动Godot或任何引擎验证",
+    "未执行全库sync/check，gate_note仅由主线程提供",
+    "没有浏览器工具，未执行真实浏览器交互验收",
+    "未做人工OS鼠标与焦点验收",
+    "未签production Main、性能或用户美术终审",
+    "未重验全部32类96状态美术",
+    "原Input.parse_input_event焦点failed报告未改写、未混入ZIP"
+  ],
+  "preserved_inventory_audit": {
+    "path": "/Users/zyq/work/sea-work/workshop_attachments_embedded_20261118/inventory_audit.json",
+    "sha256_before": "c74b9dee6c101857c2ae56ce7b5a641a504475937cb44aa635c6647e0c5205e2",
+    "sha256_after": "c74b9dee6c101857c2ae56ce7b5a641a504475937cb44aa635c6647e0c5205e2"
+  },
+  "builder": {
+    "path": "/Users/zyq/work/sea-work/workshop_attachments_embedded_20261118/build_review.py",
+    "sha256": "f368d4a71b4dc7405b304156732bc65a9e396ea9753b5739c4a78310e3b3145f",
+    "engine_executed": false
+  },
+  "hash_policy": "files覆盖全部13个载荷，含原图/原报告/HTML；manifest不自哈希，ZIP不纳入自身，以免循环。统计含manifest，不含目录项及ZIP。",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 16483,
+      "sha256": "3051bdd82fad06e2a086954ee6dd402e096cc8889a00d4d2d3709718f3b2436f",
+      "generated": "本脚本HTML模板，仅截图查看器，无Godot操作模拟"
+    },
+    {
+      "path": "review_report.json",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/report.json",
+      "bytes": 960912,
+      "sha256": "9d8dfa8f10731e77a855610df0bfdaf3350ab9b114950de1bfa1d74184673b7d",
+      "source_sha256": "9d8dfa8f10731e77a855610df0bfdaf3350ab9b114950de1bfa1d74184673b7d",
+      "copied_byte_for_byte": true
+    },
+    {
+      "path": "switch_outer_report.json",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-025131-workshop-embedded-attachments-reviewed-switch-af2d96/report.json",
+      "bytes": 18834,
+      "sha256": "3b0009141170145405e2541819ae58a50b93a370863e5724fc9c5c965f93c073",
+      "source_sha256": "3b0009141170145405e2541819ae58a50b93a370863e5724fc9c5c965f93c073",
+      "copied_byte_for_byte": true
+    },
+    {
+      "path": "switch_report.json",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-025131-workshop-embedded-attachments-reviewed-switch-af2d96/project/outputs/workshop_switch/report.json",
+      "bytes": 75099,
+      "sha256": "c14bc60ca0cb374dc69e1581ef3e10deb7ec676fa63eb138a129e63144a0b1ab",
+      "source_sha256": "c14bc60ca0cb374dc69e1581ef3e10deb7ec676fa63eb138a129e63144a0b1ab",
+      "copied_byte_for_byte": true
+    },
+    {
+      "path": "workshop_attachments_editor_report.json",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_editor_report.json",
+      "bytes": 471226,
+      "sha256": "b305713d4213ab00cc64c9715beb10414d5a96b45a17faf421c0441860f352a2",
+      "source_sha256": "b305713d4213ab00cc64c9715beb10414d5a96b45a17faf421c0441860f352a2",
+      "copied_byte_for_byte": true
+    },
+    {
+      "path": "workshop_attachments_embedded_live.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_embedded_live.png",
+      "bytes": 9562,
+      "sha256": "ba0f02301ced2f0a18f6139d46f784e5493c9a8b5c5650afa48cde23c9f113b4",
+      "source_sha256": "ba0f02301ced2f0a18f6139d46f784e5493c9a8b5c5650afa48cde23c9f113b4",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        1023,
+        605
+      ]
+    },
+    {
+      "path": "workshop_attachments_gallery_1000x700.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_gallery_1000x700.png",
+      "bytes": 116746,
+      "sha256": "b111bbcc9933cea12cdab5a516cd4872169d11a0c8c0dc2af9429767b97cd53d",
+      "source_sha256": "b111bbcc9933cea12cdab5a516cd4872169d11a0c8c0dc2af9429767b97cd53d",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        1000,
+        700
+      ]
+    },
+    {
+      "path": "workshop_attachments_gallery_1280x800.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_gallery_1280x800.png",
+      "bytes": 129855,
+      "sha256": "4795901d4916cd09fde7fb17016d2a47d4706f23d34f42a7b842eb40705e6b42",
+      "source_sha256": "4795901d4916cd09fde7fb17016d2a47d4706f23d34f42a7b842eb40705e6b42",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        1280,
+        800
+      ]
+    },
+    {
+      "path": "workshop_attachments_gallery_860x600.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_gallery_860x600.png",
+      "bytes": 101906,
+      "sha256": "b3c5f2a731fd2951cb80ccf1644e73f328e72caf6434782c68a992ff9ff41115",
+      "source_sha256": "b3c5f2a731fd2951cb80ccf1644e73f328e72caf6434782c68a992ff9ff41115",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        860,
+        600
+      ]
+    },
+    {
+      "path": "workshop_attachments_layout_1000x700.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_layout_1000x700.png",
+      "bytes": 124992,
+      "sha256": "928f8ee0c37d816a7ca5a6ef768da87a50b6659da6b10a614d7819befeb8cf45",
+      "source_sha256": "928f8ee0c37d816a7ca5a6ef768da87a50b6659da6b10a614d7819befeb8cf45",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        1000,
+        700
+      ]
+    },
+    {
+      "path": "workshop_attachments_layout_1280x800.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_layout_1280x800.png",
+      "bytes": 145957,
+      "sha256": "d00a380f0369e65a46a34b715200758d6021f181c1dffd2050ebb2792bf9d42f",
+      "source_sha256": "d00a380f0369e65a46a34b715200758d6021f181c1dffd2050ebb2792bf9d42f",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        1280,
+        800
+      ]
+    },
+    {
+      "path": "workshop_attachments_layout_860x600.png",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_layout_860x600.png",
+      "bytes": 108936,
+      "sha256": "2b1c2d8c1159b159b6e57973151273c4da16fa308781ae0596e34d9d64098953",
+      "source_sha256": "2b1c2d8c1159b159b6e57973151273c4da16fa308781ae0596e34d9d64098953",
+      "copied_byte_for_byte": true,
+      "png_dimensions": [
+        860,
+        600
+      ]
+    },
+    {
+      "path": "workshop_attachments_logic_report.json",
+      "source": "/Users/zyq/work/sea-work/verification/20261118-024220-workshop-embedded-attachments-reviewed-b8df68/project/outputs/workshop_attachments_logic_report.json",
+      "bytes": 15238,
+      "sha256": "bb0c3a7f0d310182b5d7dbbdc1f9d77e1380d122f6298174096efad7cc201d2b",
+      "source_sha256": "bb0c3a7f0d310182b5d7dbbdc1f9d77e1380d122f6298174096efad7cc201d2b",
+      "copied_byte_for_byte": true
+    }
+  ],
+  "statistics": {
+    "file_count_including_manifest": 14,
+    "bytes_including_manifest": 2311928,
+    "hashed_payload_file_count": 13,
+    "hashed_payload_bytes": 2295746
+  }
+}

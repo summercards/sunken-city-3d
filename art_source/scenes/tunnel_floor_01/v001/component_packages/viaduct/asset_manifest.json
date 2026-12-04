@@ -1,0 +1,41 @@
+{
+  "key": "viaduct",
+  "name": "有枕木和外沿步道的高架",
+  "asset_id": "SEA-SCENE-TFL1-VIADUCT",
+  "family": "viaduct",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 20000,
+  "collection": "母版 | viaduct | 有枕木和外沿步道的高架",
+  "bounds_m": [
+    6.590000152587891,
+    5.989999771118164,
+    0.5584999918937683
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 7,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/viaduct/viaduct.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/viaduct/asset_manifest.json",
+  "source_sha256": "acf22ae5c96fac7937b30119d4ae368002935f93267599367ef5a0f63d1a95af",
+  "source_faces": 102,
+  "collision_mesh_candidates": [
+    "viaduct.concrete_underdeck",
+    "viaduct.walkway_-1",
+    "viaduct.walkway_1"
+  ],
+  "mesh_objects": 17,
+  "triangles": 3196,
+  "glb_sha256": "0d18265af5470457cd8e7caedf17cf8787ffa8f9907d064467aee54960190ed3",
+  "glb_filename": "viaduct.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-VIADUCT"
+}

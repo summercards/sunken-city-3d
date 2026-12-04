@@ -1,0 +1,141 @@
+{
+  "label": "workshop-tree-kernel-delivery",
+  "run_dir": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88",
+  "user_data_name": "sea-verification/20261115-012739-workshop-tree-kernel-delivery-d20b88",
+  "head": "f277a0095a8e8c82fc67c74b894d90bd96ac0647",
+  "working_tree": " M GDD_V1.0.md\n M assets/registry/runtime_resource_inventory.json\n M docs/features/camera/ledger.md\n M docs/features/camera/spec.md\n M docs/features/dive/ledger.md\n M docs/features/dive/spec.md\n M docs/features/move/ledger.md\n M docs/features/move/spec.md\n M docs/features/plant_editor/ledger.md\n M docs/features/plant_editor/spec.md\n M docs/features/save/ledger.md\n M docs/features/save/spec.md\n M docs/features/workshop/ledger.md\n M docs/features/workshop/spec.md\n M godot/addons/building_workshop/editor_screen.gd\n M godot/addons/building_workshop/upgrade_verification.gd\n M godot/addons/plant_editor/editor_screen.gd\n M godot/addons/plant_editor/editor_verification.gd\n M godot/addons/plant_editor/preview.gd\n M godot/src/bootstrap/main.gd\n M godot/src/diving/dive_air.gd\n M godot/src/diving/dive_runtime_controller.gd\n M godot/src/diving/dive_session.gd\n M godot/src/diving/sunroom_region.gd\n M godot/src/diving/underwater_world.gd\n M godot/src/inventory/inventory.gd\n M godot/src/plant_authoring/generator.gd\n M godot/src/plant_authoring/geometry.gd\n M godot/src/plant_authoring/leaf.gdshader\n M godot/src/plant_authoring/recipe.gd\n M godot/src/plant_authoring/session.gd\n M godot/src/plant_authoring/store.gd\n M godot/src/save/save_schema.gd\n M godot/src/workshop/random_recipe.gd\n M godot/src/workshop/recipe.gd\n M godot/src/workshop/shell_generator.gd\n M godot/src/workshop/shell_geometry.gd\n M godot/src/workshop/shell_union_geometry.gd\n M godot/tests/integration/selftest.gd\n M godot/tests/test_dive_control.gd\n M godot/tests/test_dive_maps.gd\n M godot/tests/test_dive_transition.gd\n M godot/tests/test_plant_authoring.gd\n M godot/tests/test_underwater_experience.gd\n M godot/tests/test_workshop_random.gd\n M scripts/run_verification.py\n?? docs/development/2026-11-14_underwater_experience_plan.md\n?? docs/features/dive/underwater_experience_plan.md\n?? godot/src/plant_authoring/game_wind.gdshaderinc\n?? godot/src/plant_authoring/host_attachment.gd\n?? godot/src/plant_authoring/host_scene_guard.gd\n?? godot/src/plant_authoring/trunk_path.gd\n?? godot/src/plant_authoring/wind_runtime.gd\n?? godot/src/workshop/structural_damage.gd\n?? godot/tests/test_host_scene_guard.gd\n?? godot/tests/test_plant_integration.gd\n?? godot/tests/test_plant_performance.gd\n?? godot/tests/test_workshop_damage.gd\n",
+  "renderer": "per check; visual-* always use real renderer",
+  "results": {
+    "plant-authoring": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/plant-authoring.log",
+      "user_data_name": "sea-verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/plant-authoring",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/test_plant_authoring.gd",
+        "--",
+        "--skip-title"
+      ]
+    },
+    "plant-integration": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/plant-integration.log",
+      "user_data_name": "sea-verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/plant-integration",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/test_plant_integration.gd",
+        "--",
+        "--skip-title"
+      ]
+    },
+    "host-scene-guard": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/host-scene-guard.log",
+      "user_data_name": "sea-verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/host-scene-guard",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/test_host_scene_guard.gd",
+        "--",
+        "--skip-title"
+      ]
+    },
+    "workshop-random": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/workshop-random.log",
+      "user_data_name": "sea-verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/workshop-random",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/test_workshop_random.gd",
+        "--",
+        "--skip-title"
+      ]
+    },
+    "workshop-damage": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/workshop-damage.log",
+      "user_data_name": "sea-verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/workshop-damage",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/test_workshop_damage.gd",
+        "--",
+        "--skip-title"
+      ]
+    }
+  },
+  "source_overlay": null,
+  "asset_import": {
+    "exit_code": 0,
+    "log": "/Users/zyq/work/sea-work/verification/20261115-012739-workshop-tree-kernel-delivery-d20b88/asset-import.log",
+    "unexpected_errors": []
+  }
+}

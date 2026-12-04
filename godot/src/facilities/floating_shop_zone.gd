@@ -11,12 +11,10 @@ signal support_moved
 @export var deck_top_local := 0.3
 var _motion_time := 0.0
 var _heave := 0.0
-var _water_line := 1.12
 
 func _ready() -> void:
 	process_physics_priority = -100
 	super._ready()
-	_pin_boat_park()
 	set_physics_process(not Engine.is_editor_hint())
 
 func _register() -> void:
@@ -52,19 +50,7 @@ func set_motion_time(seconds: float) -> void:
 		area.span_max = height + 0.35
 	if is_instance_valid(ground_space):
 		ground_space.translate_projection(Vector3(0, height - previous_height, 0))
-	_pin_boat_park()
 	support_moved.emit()
-
-func _pin_boat_park() -> void:
-	for landing in landing_points():
-		var park := landing.get_node_or_null("BoatPark") as Node3D
-		if park != null:
-			park.global_position.y = _water_line
-
-func rebuild_blockers(water_y: float, height := 1.6) -> void:
-	_water_line = water_y
-	_pin_boat_park()
-	super.rebuild_blockers(water_y, height)
 
 func motion_snapshot() -> Dictionary:
 	return {"time": _motion_time, "heave": _heave, "surface_y": walk_areas[0].surface_y if not walk_areas.is_empty() else 0.0}

@@ -332,3 +332,45 @@ shared .tres/shader/PNG、Main/project无diff。R89–R91当前范围内已验�
 ## 2026-11-19 模拟建造式改装
 
 参考《模拟人生 4》建造模式的直接选取与工具上下文，不接入外部能力，也不改变功能或配方。`editor_screen.gd` 把常用改装动作集中在视口原第二行，原相机动作进视角菜单；`editor_preview.gd` 的真实射线命中只请求选择，在主屏确认后才换高亮和目标；`surface_paint_input.gd` 保护绘画手势归属和暂停笔划。直达窗、部件和选择配色目标不另增历史，不能跨目标吞掉未通过输入；主场景与原保存出口不改。三档真实布局、断言通过与没有完成的真实外挂/笔划闭环见[工坊账本](../features/workshop/ledger.md#2026-11-19-模拟建造式改装操作)。
+
+## 2026-11-30 同一树种的五种香樟树形
+
+五棵均为香樟（`camphor`），共用香樟叶簇贴图、叶色 28 和树干色 13。分别改变高度、干粗、分枝起点、伸展和局部枝长，偏干与粗干另设米制主干控制点。五份根变换均为恒等；没有用同一网格等比放大。均使用工坊的轻量混合树冠，不附带铺地草、藤或苔藓。
+
+| 工坊目录 | 树形 | 模型高度 / 冠宽（m） | 三角面 |
+|---|---|---:|---:|
+| `camphor-01` | 幼树圆冠 | 4.1 / 4.2 | 4,957 |
+| `camphor-02` | 低枝伞冠 | 5.9 / 9.5 | 8,402 |
+| `camphor-03` | 偏干斜冠 | 7.4 / 7.9 | 8,370 |
+| `camphor-04` | 高干窄冠 | 9.8 / 6.0 | 7,784 |
+| `camphor-05` | 粗干宽冠 | 12.5 / 12.5 | 11,174 |
+
+尺寸以保存的可视网格包围盒计：高度从原点地平面到包围盒顶端；冠宽取 X/Z 水平包围尺寸的较大者。各目录均在 `godot/scenes/workshop_plants/` 下，含 `revision_0001/{plant.recipe.json,plant.tscn,plant.manifest.json}`。在树木工坊打开配方可继续编辑；场景装配库可枚举五个静态候选。无运行风旁车、无自动 Main 放置、无正式资产注册。
+
+最终隔离运行 `20261130-170042-camphor-variants-delivery-9bbfff`（位于工程外 `sea-work/verification/`），资源导入 exit 0、真实 Metal Forward+ 专项 79/0、exit 0，runner exit 0。检查覆盖工坊生成保存、最终 revision 重开、几何指纹与摘要、树种/配色、根近地、装配列表。无预期故障。正式编辑器鼠标拖放、游戏场景和性能未执行。统一比例正面及斜侧面均已目检，交付图与尺寸 JSON 位于工程外 `sea-work/camphor_variants_20261130/`。早期批验证发现手写控制点格式及伞冠下缘过低，调整配方后重新生成，未放宽根近地判定。全库契约同步及检查均 exit 1（各 664 项，制作前 663 项）；旧的树工坊候选目录缺失已消失，其余新增项仅涉及未改动的城镇色板 JSON 及 `water_building_005` GLB。完整日志与交付图同目录。
+
+## 2026-11-30 小镇主场景摆放
+
+依后续「摆到场景内」要求，只向 `godot/scenes/main.tscn` 添加五个独立 Placement 及各自的 Asset 引用。区01甲板放低枝伞冠、偏干斜冠，左屋顶放高干窄冠；区03临水铺面放幼树圆冠，屋顶放粗干宽冠。树随宿主建筑移动，当前以局部等比补偿保持原世界尺寸。均为轻量、静态、纯观赏节点；既有楼板、泊位、航路、碰撞及主场景原有摆位没有改动。摆位以 [Main 位置台账](../features/world/placed_positions.md#2026-11-30-小镇香樟初次摆放) 为准，不新增区块。
+
+工程外 `sea-work/verification/20261130-171626-town-camphor-delivery-8e7dab/report.json`：Godot 4.7.2 / Metal Forward+，真实场景专项 45/0、Godot exit 0、runner exit 0；无预期专项故障，有既有导航精度警告。实际载入五个工坊场景、原世界尺寸、可视 mesh、无碰撞，且每棵九个树脚采样均落在该宿主的真实楼板或铺板。三张主场景实拍位于同批 `project/outputs/town_camphor/`。未做整镇人工航行、全场景性能或最终美术验收。全局摆位 51 个条目、与制作前同样 7 条既有失败，exit 1，未修改其原始变换及参考位。全库契约同步与正式检查各 660 issues，均 exit 1；未报告本次五棵树或 Main 的引用、哈希问题。
+
+## 2026-11-30 小镇香樟换动态风版
+
+用户调完大小和位置后要求改成会动的版本。按树木工坊既有动态导出走：`Store.load_recipe()` 读回 `revision_0001` 配方并复核树种 `camphor`，`Store.save_animated()` 写 `revision_0002`，再断言 `recipe/geometry/uv/material` 四项指纹与静态版相同——因此树的叶型、冠形、配色、贴图和尺寸都没有变化，只多出 `wind_runtime.gd` 的运行风绑定。首次导出曾误用 `recipe_sha256` 作相等判据，因 JSON 键序不同而失败；改为指纹比对后通过，未放宽容差。
+
+Main 只替换五条 `ext_resource` 路径和实例元数据，未动任何 transform 行；`main_before_wind.tscn` 与换版后的文件对比可证。运行清单补登五份 `plant_wind.tscn` 并把 Main 的哈希更新为 `ac5402f3…`（3,877,920 字节）。
+
+工程外 `sea-work/verification/20261130-174310-town-camphor-wind-verify-f3d7cd`：隔离主场景专项 54/0、Godot 与 runner exit 0。五棵树各取两帧比对，叶部差异像素 1046／198／435／208／436，树干和宿主不动；同时校验节点变换等于用户存档值、风由场景风控制器驱动。另用 `20261130-174655-camphor-wind-shots-59962d` 补拍主场景机位：01 临水小树与 05 屋顶宽冠可用，并由 01 的四帧（0.15／0.85／1.55／2.25 s）合成循环预览；02、03、04 的候选机位分别被外墙、窗框和室内空间挡住，未用于交付，也不据此评价外观。全局契约同步与检查各 661 issues、exit 1，比换版前多一条未触碰的 `sea_town_waterbuilding_8x8_512.png.import` 漂移（Godot 重写的未跟踪生成文件），无本次 Main 或树木条目。未执行人工长时间观风、全场景性能与最终美术验收。
+
+## 2026-12-01 香樟风幅加强
+
+用户仍看不到叶动。检查不是没接风：编辑器视口按 `wind_runtime.gd` 的约定不准备网格、不推进时钟，必须运行游戏；而运行时位移只有 `0.055 × wind_strength(0.35) × world(1.1) ≈ 2.6 cm`，在整镇尺度等于静止。方案定为逐实例倍率，不动配方也不动其他植被：
+
+- `wind_runtime.gd` 增加 `@export_range(0, 16) wind_gain := 1.0`；`_ready` 与首次 `sample_at` 准备材质后各应用一次，只乘 `wind_weight > 0` 的叶片材质，配方原值写进材质 meta，避免重复采样时叠乘。
+- Main 五个 `Asset` 实例加 `wind_gain = 10.0`，叶冠最大位移约 0.26 m；树干权重仍为 0。
+- 导出物 `plant_wind.tscn` 与 `plant.manifest.json` 未改，重新从工坊导出仍是 1.0，倍率留在装配处。
+
+期间用户又移动、旋转、放大了 01–04（01 局部 1.931、02 1.613、03 1.288、04 1.773，05 未动，01 的 Asset 还下沉 0.719 m）。按当前 `main.tscn` 重建 `placement_baseline.json`，测试改为比对 Placement 与 Asset 两段变换，台账五条同步为实测值，未回写参考位。
+
+工程外 `sea-work/verification/20261201-115331-town-camphor-wind-gain2-f3966c`：专项 59/0、Godot 与 runner exit 0；叶部两帧差异 5666／4134／4499／243／3756（1600×1000），新增 5 条 `wind_gain = 10` 断言与叶片 `wind_strength > 1.0` 断言。04 的低值按世界坐标手算阵风相位，两个采样时刻 gust 为 0.03 与 0.14，属采样相位低谷，不是绑定缺失。主场景当前机位下 04 被楼体挡住，补拍看不到，需在游戏里换角度确认。本次只重签 `main.tscn` 与 `wind_runtime.gd`；契约 667 项里另含同工作区未收尾的相机／宽屏改动（SEA-BOOT／SEA-CAMERA 行、`orbit_camera.gd`、`run_verification.py`），未代改。未做长时间人工观风与性能验收。

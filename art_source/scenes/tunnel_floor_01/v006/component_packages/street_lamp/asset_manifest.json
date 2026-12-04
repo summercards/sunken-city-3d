@@ -1,0 +1,39 @@
+{
+  "key": "street_lamp",
+  "name": "一楼街灯",
+  "asset_id": "SEA-SCENE-TFL1-STREET-LAMP",
+  "role": "visual",
+  "building_class": "underwater",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v006",
+  "collection": "母版 | street_lamp | v005",
+  "datum_to_pivot": [
+    0.2524999976158142,
+    0.0,
+    0.0
+  ],
+  "bounds_m": [
+    0.934999942779541,
+    0.4399999976158142,
+    3.125
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v006/component_packages/street_lamp/street_lamp.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v006/component_packages/street_lamp/asset_manifest.json",
+  "instances": 9,
+  "source_sha256": "b61f611fc436f5ce0666f3af83c19e4db17fee5d4d446aa32b8ae1655c721d68",
+  "source_faces": 30,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 5,
+  "local_solids": [],
+  "triangles": 940,
+  "glb_sha256": "b6da87120c5af1f4c2c5126f154e52285b0cb345d4c07c94a34a397f011e5713",
+  "glb_filename": "street_lamp.glb",
+  "version": "v006",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-STREET-LAMP"
+}

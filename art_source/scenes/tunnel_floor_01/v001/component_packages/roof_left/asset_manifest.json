@@ -1,0 +1,44 @@
+{
+  "key": "roof_left",
+  "name": "左塔露台与梯口",
+  "asset_id": "SEA-SCENE-TFL1-ROOF-LEFT",
+  "family": "roof",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 18000,
+  "collection": "母版 | roof_left | 左塔露台与梯口",
+  "bounds_m": [
+    8.640000343322754,
+    8.760000228881836,
+    0.4300000071525574
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 1,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/roof_left/roof_left.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/roof_left/asset_manifest.json",
+  "source_sha256": "30d3d06c2e83b4d98a1569c3ab0069bb5f29ed545838c3ea1b539a83487be4d6",
+  "source_faces": 546,
+  "collision_mesh_candidates": [
+    "roof_left.concrete_0",
+    "roof_left.concrete_1",
+    "roof_left.concrete_2",
+    "roof_left.concrete_3",
+    "roof_left.coping_-4.1",
+    "roof_left.coping_4.1"
+  ],
+  "mesh_objects": 91,
+  "triangles": 17108,
+  "glb_sha256": "44f87a1f60eb3090a7abfb55c4cf98380d41f0fd38e3c29a6a463b7f7b8edd9f",
+  "glb_filename": "roof_left.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-ROOF-LEFT"
+}

@@ -15,6 +15,8 @@ const FIRST_PREPARE_GEOMETRY_TOLERANCE := {
 const PREPARED_GEOMETRY_META := "plant_wind_geometry_snapshot"
 var _materials: Array[ShaderMaterial] = []
 var _elapsed := 0.0
+## 逐实例风幅倍率。默认 1.0 保持配方原幅度；只有显式调高的实例才放大叶冠位移。
+@export_range(0.0, 16.0, 0.1) var wind_gain := 1.0
 
 func _ready() -> void:
 	# 编辑器只允许调用者显式采样；打开或加入场景不能准备网格、改材质或推进时钟。
@@ -22,6 +24,7 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_materials = prepare(self)
+	_apply_gain()
 	# 在 owner 之后采样，避免同一帧落后一拍。
 	process_priority = 100
 	_update_wind(0.0)
@@ -49,8 +52,20 @@ func sample_at(seconds: float, strength: float = 1.1, direction: Vector2 = Vecto
 		return
 	if _materials.is_empty():
 		_materials = prepare(self)
+		_apply_gain()
 	_elapsed = seconds
 	apply_sample(_materials, seconds, strength, direction)
+
+## 材质是逐实例副本，倍率只改本实例的 wind_strength，并把配方原值留在 meta 供重复采样。
+func _apply_gain() -> void:
+	if is_equal_approx(wind_gain, 1.0):
+		return
+	for material in _materials:
+		if float(material.get_shader_parameter("wind_weight")) <= 0.0:
+			continue
+		if not material.has_meta("plant_wind_base_strength"):
+			material.set_meta("plant_wind_base_strength", float(material.get_shader_parameter("wind_strength")))
+		material.set_shader_parameter("wind_strength", float(material.get_meta("plant_wind_base_strength")) * wind_gain)
 
 static func apply_sample(materials: Array[ShaderMaterial], seconds: float, strength: float = 1.1, direction: Vector2 = Vector2(0.86, 0.5), enabled: bool = true) -> void:
 	var heading := direction.normalized()

@@ -1,0 +1,658 @@
+{
+	"automatic_gui": [],
+	"checks": 129,
+	"direct_call": [
+		{
+			"label": "空外挂快照合法",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "可信原生生成：sign_fascia",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "可信原生生成：tank_tower_cone",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "两类型可信安装快照合法",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "快照重新原生生成",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "变换及英文原文无损roundtrip",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "原生静态节点无脚本且owner完整",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：future",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：future",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：duplicate",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：duplicate",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：nonfinite",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：nonfinite",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：malformed_anchor",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：malformed_anchor",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：false_metadata",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：false_metadata",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：script_reference",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：script_reference",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "拒绝非法快照：bad_scene",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "非法快照不构造节点：bad_scene",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品八件原子保存：",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "revision恰好固定八件",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "完整作品重新打开：",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "JSON姿态与文本严格往返一致",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "外挂不进入房屋Recipe",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "wrapper只用同目录相对引用",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "最终目录wrapper真实重载",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "wrapper原生双层",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "静态场景姿态和英文一致",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "保存作品保留真实碰撞",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "重开作品全树无重建脚本",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.recipe.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.recipe.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.recipe.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.recipe.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.recipe.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.recipe.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：catalog_snapshot.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：catalog_snapshot.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：catalog_snapshot.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：catalog_snapshot.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：catalog_snapshot.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：catalog_snapshot.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.attachments.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.attachments.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.attachments.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.attachments.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.attachments.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.attachments.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：candidate_manifest.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：candidate_manifest.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：candidate_manifest.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：candidate_manifest.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：candidate_manifest.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：candidate_manifest.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：ledger.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：ledger.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：ledger.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：ledger.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：ledger.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：ledger.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：building.attachments.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：building.attachments.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：building.attachments.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：building.attachments.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：building.work.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：building.work.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：candidate_manifest.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：candidate_manifest.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "未来manifest不降级",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "legacy五件仍可导出",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "legacy仅五件合法为空外挂",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "legacy未声明旁车拒绝",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "所有负例恢复后旧版八件字节不变",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品八件原子保存：",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "revision恰好固定八件",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "完整作品重新打开：",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "JSON姿态与文本严格往返一致",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "外挂不进入房屋Recipe",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "wrapper只用同目录相对引用",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "最终目录wrapper真实重载",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "wrapper原生双层",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "静态场景姿态和英文一致",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "保存作品保留真实碰撞",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "重开作品全树无重建脚本",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.recipe.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.recipe.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.recipe.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.recipe.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.recipe.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.recipe.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：catalog_snapshot.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：catalog_snapshot.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：catalog_snapshot.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：catalog_snapshot.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：catalog_snapshot.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：catalog_snapshot.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.attachments.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.attachments.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.attachments.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：building.attachments.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：building.attachments.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：building.attachments.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：candidate_manifest.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：candidate_manifest.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：candidate_manifest.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：candidate_manifest.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：candidate_manifest.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：candidate_manifest.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：ledger.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：ledger.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：ledger.json/false",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "注入写失败拒绝：ledger.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败清理八件且不留最新半revision：ledger.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "失败不覆盖旧版：ledger.json/true",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：building.attachments.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：building.attachments.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：building.attachments.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：building.attachments.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：building.work.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：building.work.tscn",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品缺文件必须拒绝：candidate_manifest.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "新作品损坏文件必须拒绝：candidate_manifest.json",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "未来manifest不降级",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "legacy五件仍可导出",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "legacy仅五件合法为空外挂",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "legacy未声明旁车拒绝",
+			"mode": "direct_call",
+			"passed": true
+		},
+		{
+			"label": "所有负例恢复后旧版八件字节不变",
+			"mode": "direct_call",
+			"passed": true
+		}
+	],
+	"exit_code": 0,
+	"expected_failures": [],
+	"failures": [],
+	"passed": true,
+	"real_rendering": "未执行",
+	"scope": "Data及EditorStore逻辑；仅sign_fascia/tank_tower_cone，不重跑96素材",
+	"suite": "workshop-attachments"
+}

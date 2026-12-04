@@ -350,11 +350,19 @@ func request_entry(id: String, production := false) -> bool:
 		check(main._dive_source_at(point) == id, id + "：生产入口使用真实位置解析来源")
 		main._on_dive()
 		accepted = session.switching
+	elif id == "neon_garden_quarter":
+		# A real production request within F4, independent of the saved boat fixture.
+		var grid = preload("res://src/diving/dive_grid.gd")
+		var sea := grid.world_rect(Rect2i(5, 3, 1, 1))
+		var center := sea.get_center()
+		point = Vector3(center.x, 0.0, center.y)
+		sample["mapped_entry"] = grid.resolve(point)
+		accepted = session.request_dive(point)
 	else:
-		accepted = session.request_dive(point, id)
+		accepted = session.request_map_preview(point, id)
 	check(accepted and session.switching and session.runtime == null and main.is_inside_tree(),
 		id + "：接受即 switching，runtime 仍 null，Main 仍在树中")
-	check(not session.request_dive(point, id), id + "：双击立即拒绝")
+	check(not session.request_map_preview(point, id), id + "：双击立即拒绝")
 	check_blocked(id + " 请求刚接受")
 	if not accepted: return false
 	if not await wait_until(func(): return curtain.phase == "closing" and curtain.openness < 0.8, "收幕中间节点"):
@@ -484,6 +492,11 @@ func entry_motion_check(id: String) -> void:
 	check(initial_state.has("entry_progress") and initial_state.has("entry_released")
 		and initial_state.has("entry_effect"), id + "：snapshot 暴露 entry_progress/entry_released/entry_effect")
 	var before: Vector3 = sample.entering_phase.position
+	if sample.has("mapped_entry"):
+		var target: Rect2 = sample.mapped_entry.bounds
+		var desired: Vector2 = sample.mapped_entry.point
+		check(target.has_point(Vector2(before.x, before.z)), id + "：在海面同名格对应的水下子格开幕")
+		check(Vector2(before.x, before.z).is_equal_approx(desired), id + "：无碰撞时保留格内相对位置")
 	check(bool(initial_state.get("entry_released", false)), id + "：生产 Session 已自行 release_entry，测试不替它启动动画")
 	var effect_before: Dictionary = initial_state.get("entry_effect", {}).duplicate(true)
 	var point_before: Vector3 = runtime.dive_position()
@@ -872,13 +885,13 @@ func run() -> void:
 	check(main.is_processing(), "clock 冻结验收不禁用 Main process")
 	check(session.curtain == curtain and curtain.phase == "idle", "Main 正常注入真实 SleepCurtain")
 	begin_case("unknown")
-	check(not session.request_dive(main.boat.position, "unknown") and not session.switching
+	check(not session.request_map_preview(main.boat.position, "unknown") and not session.switching
 		and session.runtime == null and main.is_inside_tree() and session.trace.events.is_empty(),
 		"未知入口：拒绝且无收幕/切图副作用")
 	archive_case()
 	await round_trip("home_seabed", true)
 	if failures: finish(); return
-	await round_trip("zone1")
+	await round_trip("neon_garden_quarter")
 	if failures: finish(); return
 	# Real renderer validates both production map paths and rollback pixels.
 	# Race/oxygen permutations are covered by the headless suite, avoiding repeated

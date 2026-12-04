@@ -1,6 +1,8 @@
 extends SceneTree
 var failures := 0
+var checks := 0
 func check(ok: bool, label: String) -> void:
+	checks += 1
 	if not ok:
 		failures += 1
 		printerr("FAIL ",label)
@@ -11,11 +13,13 @@ func run() -> void:
 	main._autosave_on = false
 	main.process_mode = Node.PROCESS_MODE_DISABLED
 	var cam: Node = main.cam
-	# Outdoor bounds change; the reference scale and base optics do not.
+	# Only the opening pose changes; the playable range and reference scale do not.
 	check(absf(cam.zoom_max-29.0)<.001,"outdoor zoom maximum")
 	check(absf(cam.zoom_min-13.82)<.001,"outdoor zoom minimum")
-	check(absf(cam.distance-16.8)<.001,"outdoor starting distance")
-	check(absf(cam.zoom_ratio()-(16.8-9.0)/(77.8-9.0))<.001,"unchanged reference scale")
+	check(is_equal_approx(cam.distance,cam.zoom_max) and is_equal_approx(cam._cur_distance,cam.zoom_max),"outdoor starts at existing farthest distance without interpolation")
+	check(absf(rad_to_deg(asin(cam.dir.y))-38.0)<.05 and is_equal_approx(cam.dir.x,-cam.dir.z),"outdoor opening pitch with unchanged heading")
+	check(is_equal_approx(cam.pitch_min_deg,22.0) and is_equal_approx(cam.pitch_max_deg,78.0),"outdoor pitch limits unchanged")
+	check(absf(cam.zoom_ratio()-(29.0-9.0)/(77.8-9.0))<.001,"unchanged reference scale")
 	check(cam.projection == Camera3D.PROJECTION_PERSPECTIVE and cam.keep_aspect == Camera3D.KEEP_HEIGHT and is_equal_approx(cam.fov, 46.0) and is_equal_approx(cam.near, 0.5), "outdoor perspective and vertical FOV")
 	var base := OrbitCam.new()
 	root.add_child(base)
@@ -78,7 +82,7 @@ func run() -> void:
 		cam._process(0.1)
 	check(absf(cam.distance-cam.zoom_min)<.001,"内侧停在下限 实际=%.2f"%cam.distance)
 	check(absf(cam.zoom_ratio()-0.07)<.01,"最近读作 7%% 实际=%.3f"%cam.zoom_ratio())
-	print("[camera-follow] 19 checks, failures=",failures)
+	print("[camera-follow] ",checks," checks, failures=",failures)
 	main.queue_free()
 	await process_frame
 	quit(0 if failures==0 else 1)

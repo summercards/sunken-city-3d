@@ -1,0 +1,30 @@
+{
+  "asset_id": "SEA-SCENE-TOWN-HARBOR",
+  "asset_key": "town_harbor",
+  "domain": "scenes",
+  "name": "海上小镇总成",
+  "category": "building",
+  "category_label": "建筑与区块",
+  "stage": "reference_only_not_instanced",
+  "version": "v001",
+  "source": "godot/scenes/town/town_harbor.tscn",
+  "source_sha256": "6096387da2ed42a5036a9e0c50c17fdac721d46d61710cad16d3cc0f9a2ad86f",
+  "manifest": "godot/scenes/town/asset_manifest.json",
+  "building_class": "above_water",
+  "water_layer": "amphibious",
+  "water_layer_role": "entity",
+  "front_axis": "+Z",
+  "license": "project_authored_whitebox; house_and_vegetation_assets_reused",
+  "consumer_features": [
+    "SEA-WORLD",
+    "SEA-ASSET",
+    "SEA-NAV"
+  ],
+  "verification": "docs/development/2026-11-24_tunnel_floor_01_independent.md",
+  "origin": "scene_root",
+  "collision_responsibility": "WalkArea_and_scene_components",
+  "notes": "旧小镇浮岛白盒，保留为海面规划参考。",
+  "runtime_status": "reference_only_not_instanced",
+  "runtime_active": false,
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TOWN-HARBOR"
+}

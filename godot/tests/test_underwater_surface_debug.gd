@@ -10,6 +10,10 @@ var failures := 0
 
 class FakeRuntime extends Node:
 	var material := ShaderMaterial.new()
+	var fog := ShaderMaterial.new()
+	var sky := ShaderMaterial.new()
+	func underwater_far_fog_materials() -> Array[ShaderMaterial]:
+		return [fog, sky]
 	var map_name := "debug-fake-map"
 	var water_level := 101.587442
 	var depth := 55.0
@@ -64,6 +68,14 @@ func run() -> void:
 	check(panel.visible, "打开后面板可见")
 	panel._set_value("underside_wave_light", 1.37, false)
 	panel._set_value("underside_surface_edge_far", 205.0, false)
+	var top := Color("#15d4ff")
+	var bottom := Color("#0ac9e1")
+	panel._set_value("underside_body_top", top, false)
+	panel._set_value("underside_body_bottom", bottom, false)
+	for material in [fake.material, fake.fog, fake.sky]:
+		check(material.get_shader_parameter("uw_fog_palette_top") == Vector3(top.r, top.g, top.b)
+			and material.get_shader_parameter("uw_fog_palette_bottom") == Vector3(bottom.r, bottom.g, bottom.b), "水面、背景与屏幕远雾接同一色卡")
+	check(fake.fog.get_shader_parameter("underside_surface_edge_far") == null, "远雾不接管水面淡出距离")
 	check(is_equal_approx(float(fake.material.get_shader_parameter("underside_wave_light")), 1.37), "波光滑杆即时写入活动材质")
 	check(is_equal_approx(float(fake.material.get_shader_parameter("underside_surface_edge_far")), 205.0), "边界滑杆即时写入活动材质")
 	panel._save_values()
@@ -76,7 +88,10 @@ func run() -> void:
 	panel2.bind_runtime(fake)
 	check(is_equal_approx(float(panel2._values["underside_wave_light"]), 1.37), "新面板实例加载已保存波光值")
 	check(is_equal_approx(float(panel2._values["underside_surface_edge_far"]), 205.0), "新面板实例加载已保存边界值")
+	check(fake.fog.get_shader_parameter("uw_fog_palette_top") == Vector3(top.r, top.g, top.b), "绑定时恢复持久化色卡并同步远雾")
 	panel2._on_reset()
+	check(fake.fog.get_shader_parameter("uw_fog_palette_top") == -Vector3.ONE
+		and fake.sky.get_shader_parameter("uw_fog_palette_bottom") == -Vector3.ONE, "恢复默认同时撤销远雾色卡")
 	check(is_equal_approx(float(panel2._values["underside_wave_light"]), float(flat["underside_wave_light"].default)), "恢复默认回到参数清单值")
 	check(is_equal_approx(float(fake.material.get_shader_parameter("underside_wave_light")), float(flat["underside_wave_light"].default)), "恢复默认写回活动材质")
 	panel2.set_open(false)

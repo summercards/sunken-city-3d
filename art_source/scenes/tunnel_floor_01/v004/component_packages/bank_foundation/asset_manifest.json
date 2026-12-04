@@ -1,0 +1,41 @@
+{
+  "key": "bank_foundation",
+  "name": "临水砌石地基",
+  "asset_id": "SEA-SCENE-TFL1-BANK-FOUNDATION",
+  "family": "flooded_street",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 35000,
+  "collection": "母版 | bank_foundation | 二楼水线 v004",
+  "bounds_m": [
+    6.074679851531982,
+    6.074679851531982,
+    5.690000057220459
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_version": "v004",
+  "source": "art_source/scenes/tunnel_floor_01/v004/component_packages/bank_foundation/bank_foundation.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v004/component_packages/bank_foundation/asset_manifest.json",
+  "instances": 11,
+  "source_sha256": "226b706051f7286e3ab3d6c6090c22ce36869fb11dee9e3f77233ac2acfefb44",
+  "source_faces": 876,
+  "collision_mesh_candidates": [
+    "bank_foundation.foundation_core",
+    "bank_foundation.waterline_course"
+  ],
+  "mesh_objects": 146,
+  "triangles": 27448,
+  "glb_sha256": "6c0da6fb0eacfdb732dc3011b0ae220f5409868baf8149c7af9cc0682c9f7be2",
+  "glb_filename": "bank_foundation.glb",
+  "version": "v004",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-BANK-FOUNDATION"
+}

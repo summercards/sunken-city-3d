@@ -1,5 +1,6 @@
 extends RefCounted
 ## Wire contract validates types before any module sees untrusted data.
+const KeepsakeSnapshot = preload("res://src/keepsakes/keepsake_snapshot.gd")
 static func number(low := 0.0, high := 1.0e9) -> Dictionary:
 	return {"type":"number","min":low,"max":high}
 static func integer(low := 0, high := 1000000000) -> Dictionary:
@@ -30,6 +31,7 @@ static func schemas() -> Dictionary:
 	boat.sizes = [0,4]
 	return {
 		"profile":object({"version":integer(1,1)}),
+		"keepsakes": KeepsakeSnapshot.schema(),
 		# No gameplay instance limit. The storage layer's byte budget and the
 		# building admission policy protect actual serialized capacity together.
 		"building":object({"version":integer(1,1),"next_id":{"type":"integer","min":1},"starter_planters":boolean,
@@ -112,7 +114,7 @@ static func validate(data: Dictionary) -> String:
 	for id in rules:
 		if id == "profile" and not data.has(id): continue # explicit legacy policy at restore/decode
 		# 房间是后加的模块：decode 会给旧档补默认值，这里再放一次，避免外部快照被误判为损坏。
-		if id in ["room", "npc"] and not data.has(id): continue
+		if id in ["room", "npc", "keepsakes"] and not data.has(id): continue
 		if not data.has(id): return "Missing module: " + id
 		var error: String = preload("res://src/core/record_contract.gd").check(data[id],rules[id],id)
 		if error != "": return error
@@ -129,6 +131,9 @@ static func validate(data: Dictionary) -> String:
 			if event.day > data.time.day: return "Future NPC event date"
 		for request in data.npc.request_states.values():
 			if request.opened_day > data.time.day or request.get("completed_day", -1) > data.time.day: return "Future NPC request date"
+	if data.has("keepsakes"):
+		var keepsake_error := KeepsakeSnapshot.validate(data.keepsakes, int(data.time.day))
+		if not keepsake_error.is_empty(): return keepsake_error
 	var fishery_error: String = preload("res://src/aqua/fishery_service.gd").validate_snapshot(data.economy.get("fishery",{}),(int(data.time.day)-1)*24.0+float(data.time.seconds)/3600.0)
 	if fishery_error != "": return fishery_error
 	# Schema 只守字段类型；阶段与兼容旗标的一致性由阳光房状态所有者再守一遍。

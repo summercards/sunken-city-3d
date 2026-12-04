@@ -1,6 +1,8 @@
 extends Node3D
 ## Stable save owner and transactional surface <-> independent dive-map router.
 const Catalog = preload("res://src/diving/dive_map_catalog.gd")
+const Grid = preload("res://src/diving/dive_grid.gd")
+const DiveKeepsakes = preload("res://src/keepsakes/dive_keepsakes.gd")
 const Air = preload("res://src/diving/dive_air.gd")
 const Schedule = preload("res://src/time/day_schedule.gd")
 const UnderwaterSurfaceDebugScript = preload("res://src/rendering/underwater_surface_debug.gd")
@@ -19,6 +21,15 @@ signal transition_completed(phase: String)
 signal transition_failed(reason: String)
 var give_resource: Callable
 var give_rewards: Callable
+## 三个刷取端口一起装配；丢出端口可选，不接管背包或存档。
+var keepsake_taken: Callable
+var keepsake_collect: Callable
+var keepsake_day: Callable
+var keepsake_held: Callable
+var keepsake_release: Callable
+var keepsake_drops_query: Callable
+var keepsake_drops_commit: Callable
+var _dive_keepsakes: DiveKeepsakes
 ## P1 content settlement uses a silent Inventory reservation followed by a
 ## single publish/rollback boundary; legacy chest rewards keep give_rewards.
 var reward_prepare: Callable
@@ -79,6 +90,7 @@ func configure(host: Node3D) -> void:
 	_host = host
 	_sync_expedition_epoch()
 	assert(Catalog.validate() == "", Catalog.validate())
+	assert(Grid.validate() == "", Grid.validate())
 	underwater_surface_debug = UnderwaterSurfaceDebugScript.new()
 	underwater_surface_debug.name = "UnderwaterSurfaceDebug"
 	add_child(underwater_surface_debug)
@@ -112,15 +124,20 @@ func dive(surface_point: Vector3, source := "") -> bool:
 	return enter_map(resolved)
 
 ## 生产入口：只表示请求已接受；真正的切图在 deferred 协程中执行。
-func request_dive(surface_point: Vector3, source := "") -> bool:
+func request_dive(surface_point: Vector3) -> bool:
+	var route := Grid.resolve(surface_point)
+	return _request_entry(surface_point, str(route.get("source", "")), route)
+
+## Explicit map-ID adapter for transition fixtures, never used by Main.
+func request_map_preview(surface_point: Vector3, source: String) -> bool:
+	return _request_entry(surface_point, source, {})
+
+func _request_entry(surface_point: Vector3, resolved: String, route: Dictionary) -> bool:
 	if _closing or active or switching or not is_instance_valid(_host) or not _host.is_inside_tree(): return false
 	if not air.can_dive():
 		message.emit("刚上浮，先喘口气（%.0f 秒）" % ceil(air.recover))
 		return false
 	if is_instance_valid(curtain) and curtain.phase != "idle": return false
-	var resolved := source
-	if resolved.is_empty() and source_query.is_valid():
-		resolved = str(source_query.call(surface_point))
 	if Catalog.get_map(resolved).is_empty():
 		message.emit("此海域尚未配置海底地图")
 		return false
@@ -128,22 +145,22 @@ func request_dive(surface_point: Vector3, source := "") -> bool:
 	switching = true
 	_return_requested = false
 	if not is_instance_valid(curtain):
-		_begin_legacy_request.call_deferred(resolved)
+		_begin_legacy_request.call_deferred(resolved, route)
 	else:
 		_transition_pending = true
 		_air_before_entry = _air_snapshot()
-		_begin_production_dive.call_deferred(resolved)
+		_begin_production_dive.call_deferred(resolved, route)
 	return true
 
-func _begin_legacy_request(id: String) -> void:
+func _begin_legacy_request(id: String, route: Dictionary) -> void:
 	if _closing: return
-	if not _enter_legacy_map(id): switching = false
+	if not _enter_legacy_map(id, route): switching = false
 
 func enter_map(id: String) -> bool:
 	if _closing or active or switching or not is_instance_valid(_host) or not _host.is_inside_tree(): return false
 	return _enter_legacy_map(id)
 
-func _enter_legacy_map(id: String) -> bool:
+func _enter_legacy_map(id: String, route: Dictionary = {}) -> bool:
 	if not air.can_dive():
 		message.emit("刚上浮，先喘口气（%.0f 秒）" % ceil(air.recover))
 		return false
@@ -157,7 +174,7 @@ func _enter_legacy_map(id: String) -> bool:
 	if not _validate_candidate(candidate,entry):
 		if is_instance_valid(candidate): candidate.free()
 		return false
-	return _enter_map_core(id,entry,candidate,false)
+	return _enter_map_core(id,entry,candidate,false,route)
 
 func _validate_candidate(candidate: Node3D, entry: Dictionary) -> bool:
 	if candidate == null:
@@ -181,7 +198,7 @@ func _validate_candidate(candidate: Node3D, entry: Dictionary) -> bool:
 			return false
 	return true
 
-func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, production: bool) -> bool:
+func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, production: bool, route: Dictionary) -> bool:
 	switching = true
 	_session_generation += 1
 	_invalidate_content()
@@ -235,24 +252,50 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 	runtime.message.connect(func(text: String): message.emit(text))
 	runtime.exited.connect(_request_return)
 	var overlay := preload("res://src/diving/dive_map_hud.gd").new()
+	overlay.name = "DiveMapHUD"
 	overlay.session = self
 	runtime.add_child(overlay)
 	runtime.tree_exited.connect(_runtime_tree_exited,CONNECT_ONE_SHOT)
 	active = true
 	if production: _set_runtime_transition_frozen(true)
+	var accepted := true
 	if aligned:
-		if not runtime.begin_dive(_entry_point):
-			if not production: _commit_return(true,false)
-			message.emit("这段水下没有可入水的空间，已返回海面")
-			return false
+		accepted = runtime.begin_dive(_entry_point, route.get("bounds", Rect2()))
+	elif not route.is_empty():
+		accepted = runtime.begin_mapped_dive(route.point, route.bounds, str(entry.label))
 	else:
 		runtime.dive(Vector3.ZERO,str(entry.label))
+	if not accepted:
+		if not production: _commit_return(true,false)
+		message.emit("这段水下没有可入水的空间，已返回海面")
+		return false
 	if underwater_surface_debug != null:
 		underwater_surface_debug.bind_runtime(runtime)
+	_install_dive_keepsakes(aligned)
+	# Preserve the established local HUD order as additional map owners mount.
+	if is_instance_valid(_dive_keepsakes): runtime.move_child(_dive_keepsakes, overlay.get_index())
 	if not production: switching = false
 	return true
 
-func _begin_production_dive(id: String) -> void:
+func _install_dive_keepsakes(aligned: bool) -> void:
+	if not (keepsake_taken.is_valid() and keepsake_collect.is_valid() and keepsake_day.is_valid()): return
+	_dive_keepsakes = DiveKeepsakes.new()
+	_dive_keepsakes.name = "DiveKeepsakes"
+	var drops: Array[Dictionary] = []
+	if keepsake_drops_query.is_valid(): drops = keepsake_drops_query.call(map_id)
+	_dive_keepsakes.configure(runtime, map_id, aligned, {"taken": keepsake_taken, "collect": keepsake_collect,
+		"day": keepsake_day, "held": keepsake_held, "release": keepsake_release,
+		"enabled": _keepsake_interactive, "notify": func(text: String) -> void: message.emit(text)}, drops)
+	runtime.add_child(_dive_keepsakes)
+
+func _keepsake_interactive() -> bool:
+	return active and not switching and not _closing and not _content_busy and not _return_requested
+
+## 隔离夹具可访问当前地图的状态与同输入链命令，不强制刷取或绕过拾取验证。
+func keepsake_runtime() -> DiveKeepsakes:
+	return _dive_keepsakes if is_instance_valid(_dive_keepsakes) else null
+
+func _begin_production_dive(id: String, route: Dictionary) -> void:
 	if _closing: return
 	_curtain_session = true
 	_borrow_curtain()
@@ -286,8 +329,8 @@ func _begin_production_dive(id: String) -> void:
 		if is_instance_valid(candidate): candidate.free()
 		await _fail_transition("海底地图校验未通过，已返回海面")
 		return
-	if not _enter_map_core(id,entry,candidate,true):
-		await _fail_transition("海底地图校验未通过，已返回海面")
+	if not _enter_map_core(id,entry,candidate,true,route):
+		await _fail_transition("海底地图或本格入水通道不可用，已返回海面")
 		return
 	_transition_phase("preparing")
 	var ready := await _await_runtime_ready()
@@ -561,6 +604,7 @@ func _request_return() -> void:
 	_invalidate_content()
 	_return_requested = true
 	switching = true
+	if is_instance_valid(_dive_keepsakes): _dive_keepsakes.suspend_interaction()
 	if not _curtain_session:
 		_commit_return.call_deferred()
 	else:
@@ -611,6 +655,9 @@ func _commit_return(finish := true, merge := true) -> void:
 		underwater_surface_debug.clear_runtime()
 	if _curtain_session: _trace("commit_return")
 	if merge: _merge_progress(runtime.to_dict())
+	if merge and is_instance_valid(_dive_keepsakes) and keepsake_drops_commit.is_valid():
+		keepsake_drops_commit.call(map_id, _dive_keepsakes.dropped_items())
+	_dive_keepsakes = null
 	var tree := get_tree()
 	var previous := runtime
 	runtime = null
@@ -1043,6 +1090,7 @@ func dispose() -> void:
 	switching = true
 	if is_instance_valid(runtime) and runtime.is_inside_tree(): runtime.queue_free()
 	runtime = null
+	_dive_keepsakes = null
 	_restore_curtain()
 	_thaw_surface()
 	if is_inside_tree() and is_instance_valid(curtain) and curtain.get_parent() == get_tree().root:

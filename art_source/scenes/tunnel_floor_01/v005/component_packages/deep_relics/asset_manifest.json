@@ -1,0 +1,39 @@
+{
+  "key": "deep_relics",
+  "name": "沉没站牌与散落陈设",
+  "asset_id": "SEA-SCENE-TFL1-DEEP-RELICS",
+  "role": "visual",
+  "building_class": "underwater",
+  "family": "submerged_streetscape",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v005",
+  "collection": "母版 | deep_relics | v005",
+  "datum_to_pivot": [
+    0.13499999046325684,
+    -0.06499999761581421,
+    -0.02000001072883606
+  ],
+  "bounds_m": [
+    3.7300000190734863,
+    2.091599941253662,
+    2.180000066757202
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v005/component_packages/deep_relics/deep_relics.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v005/component_packages/deep_relics/asset_manifest.json",
+  "instances": 12,
+  "source_sha256": "ddd34462ee52d89aef6c63644bbb437194faab0f28afc4233fb31be2f1b56207",
+  "source_faces": 72,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 12,
+  "local_solids": [],
+  "triangles": 2256,
+  "glb_sha256": "2906714518cb9e84268eafc458e4701c864589d911d44eefa155d7bb4b4cdeca",
+  "glb_filename": "deep_relics.glb",
+  "version": "v005",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-DEEP-RELICS"
+}

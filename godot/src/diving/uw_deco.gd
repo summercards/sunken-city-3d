@@ -259,6 +259,8 @@ func update(dt: float, t: float, diver: Vector3, cam: Camera3D) -> void:
 			particles.material_override.set_shader_parameter("region_view_depth", maxf(0.0, WATER_LEVEL-diver.y))
 	if _ceiling != null:
 		_ceiling.material_override.set_shader_parameter("elapsed",t)
+		# 与旧海域天空/屏幕雾共用潜水员深度；几何消光仍使用镜头到水面的距离。
+		_ceiling.material_override.set_shader_parameter("dive_depth", maxf(0.0, WATER_LEVEL - diver.y))
 		# 水膜跟着人走，潜到海沟深处也能看到头顶的水面。
 		_ceiling.global_position = Vector3(diver.x, WATER_LEVEL, diver.z)
 

@@ -23,7 +23,7 @@ static func configure_underside(mat: ShaderMaterial, profile: Dictionary = {}) -
 	water.free()
 	mat.set_shader_parameter("large_wave_normals", profile.get("large_wave_normals", preload("res://assets/textures/water/large_waves.png")))
 	if mat.get_shader_parameter("underside_wave_light") == null: mat.set_shader_parameter("underside_wave_light", 0.85)
-	if mat.get_shader_parameter("underside_sun_light") == null: mat.set_shader_parameter("underside_sun_light", 0.80)
+	if mat.get_shader_parameter("underside_sun_light") == null: mat.set_shader_parameter("underside_sun_light", 1.05)
 
 static var _cache: Dictionary = {}
 static var _depth := 10.0

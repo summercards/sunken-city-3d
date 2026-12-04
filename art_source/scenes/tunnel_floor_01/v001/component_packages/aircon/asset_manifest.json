@@ -1,0 +1,37 @@
+{
+  "key": "aircon",
+  "name": "空调外机与壁挂托架",
+  "asset_id": "SEA-SCENE-TFL1-AIRCON",
+  "family": "roof_service",
+  "role": "visual",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 7500,
+  "collection": "母版 | aircon | 空调外机与壁挂托架",
+  "bounds_m": [
+    1.0299999713897705,
+    0.6037026643753052,
+    0.9003893136978149
+  ],
+  "datum_to_pivot": [
+    0.0,
+    -0.051148638129234314,
+    -0.30538925528526306
+  ],
+  "instances": 9,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/aircon/aircon.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/aircon/asset_manifest.json",
+  "source_sha256": "651ea0deda90965fb1197044f1e64456d0461dcc5b0ebc1e11439c7e38d09676",
+  "source_faces": 94,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 13,
+  "triangles": 2444,
+  "glb_sha256": "fdb48841e909bbfebf3a5c1adb13e5a80f38be7b7b7ba42b5ee7f88390716413",
+  "glb_filename": "aircon.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-AIRCON"
+}

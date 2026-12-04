@@ -1,0 +1,425 @@
+{
+	"checks": 357,
+	"expected_failures": "无；负例为预期拒绝断言",
+	"failures": [],
+	"geometry_cases": [
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 95.314692056159,
+				"triangles": 2218,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 4436,
+				"valid": true
+			},
+			"name": "原始默认_1层_form_false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 90.6008702705263,
+				"triangles": 2892,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 5784,
+				"valid": true
+			},
+			"name": "原始默认_1层_form_true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 169.795499259778,
+				"triangles": 4470,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 8940,
+				"valid": true
+			},
+			"name": "原始默认_2层_form_false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 161.398448968579,
+				"triangles": 5490,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 10980,
+				"valid": true
+			},
+			"name": "原始默认_2层_form_true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 244.276485531701,
+				"triangles": 6822,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 13644,
+				"valid": true
+			},
+			"name": "原始默认_3层_form_false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 232.205777120213,
+				"triangles": 8268,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 16536,
+				"valid": true
+			},
+			"name": "原始默认_3层_form_true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 154.395458291605,
+				"triangles": 2032,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 4064,
+				"valid": true
+			},
+			"name": "两层palette植被窗沿关闭_柱false_腰线false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 168.355875609414,
+				"triangles": 1550,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 3100,
+				"valid": true
+			},
+			"name": "两层6.8大窗_柱false_腰线false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 155.757893363832,
+				"triangles": 2208,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 4416,
+				"valid": true
+			},
+			"name": "两层palette植被窗沿关闭_柱false_腰线true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 169.912485966139,
+				"triangles": 1702,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 3404,
+				"valid": true
+			},
+			"name": "两层6.8大窗_柱false_腰线true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 168.718750941196,
+				"triangles": 3798,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 7596,
+				"valid": true
+			},
+			"name": "两层palette植被窗沿关闭_柱true_腰线false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 180.271395068017,
+				"triangles": 2320,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 4640,
+				"valid": true
+			},
+			"name": "两层6.8大窗_柱true_腰线false",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 169.795499259778,
+				"triangles": 4470,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 8940,
+				"valid": true
+			},
+			"name": "两层palette植被窗沿关闭_柱true_腰线true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 181.638215776807,
+				"triangles": 2720,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 5440,
+				"valid": true
+			},
+			"name": "两层6.8大窗_柱true_腰线true",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 425.125547778038,
+				"triangles": 14270,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 28540,
+				"valid": true
+			},
+			"name": "L形五层原shell真实回归",
+			"ok": true,
+			"reason": ""
+		},
+		{
+			"audit": {
+				"boundary_edges": 0,
+				"closed": true,
+				"components": 1,
+				"degenerate_triangles": 0,
+				"duplicate_triangles": 0,
+				"nonfinite_vertices": 0,
+				"nonmanifold_edges": 0,
+				"orientation_errors": 0,
+				"oriented": true,
+				"signed_volume": 169.795499259778,
+				"triangles": 4470,
+				"valid": true
+			},
+			"boundary_audit": {
+				"errors": 0,
+				"examples": [],
+				"probe_distance_m": 0.0001,
+				"samples": 8940,
+				"valid": true
+			},
+			"name": "新scale两层空palette角色继承植被窗沿关闭",
+			"ok": true,
+			"reason": ""
+		}
+	],
+	"legacy_fingerprint": "9a8ec9180485004da0a6b9767a787cb326c11233c2992ad24cc848227259d6cb",
+	"visual": "未执行，仅实际几何与静态保存重载"
+}

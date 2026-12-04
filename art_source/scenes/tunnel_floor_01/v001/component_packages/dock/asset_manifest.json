@@ -1,0 +1,50 @@
+{
+  "key": "dock",
+  "name": "木泊位及护舷",
+  "asset_id": "SEA-SCENE-TFL1-DOCK",
+  "family": "marine_framing",
+  "role": "berth",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 10000,
+  "collection": "母版 | dock | 木泊位及护舷",
+  "bounds_m": [
+    6.349999904632568,
+    5.973999977111816,
+    1.0429999828338623
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.010999917984008789,
+    0.0
+  ],
+  "instances": 1,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/dock/dock.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/dock/asset_manifest.json",
+  "source_sha256": "dcdec64ef443cfde3b3e002c0f44ad0d2d4a759956c072f2eac52b985badc2bc",
+  "source_faces": 96,
+  "collision_mesh_candidates": [
+    "dock.long_plank_0",
+    "dock.long_plank_1",
+    "dock.long_plank_2",
+    "dock.long_plank_3",
+    "dock.long_plank_4",
+    "dock.long_plank_5",
+    "dock.long_plank_6",
+    "dock.long_plank_7",
+    "dock.mooring_bollard_-2.89_-2.59",
+    "dock.mooring_bollard_-2.89_1.96",
+    "dock.mooring_bollard_2.89_-2.59",
+    "dock.mooring_bollard_2.89_1.96"
+  ],
+  "mesh_objects": 16,
+  "triangles": 3008,
+  "glb_sha256": "7afcb752b5fa6438f945629e393fa8c6d7f22159f0a6dbf4972f71f27245c5b8",
+  "glb_filename": "dock.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-DOCK"
+}

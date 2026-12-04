@@ -1,5 +1,61 @@
 [
   {
+    "id": "tunnel_floor_01",
+    "name": "隧道楼层区01",
+    "role": "facility",
+    "purpose": "小镇规划范围内的独立建筑，设二楼铁路、步道和木码头。",
+    "unlock": null,
+    "origin": [
+      77.0,
+      1.12,
+      148.0
+    ],
+    "camera": [
+      77,
+      8,
+      148
+    ],
+    "hover": [
+      77,
+      8,
+      148
+    ],
+    "site": null,
+    "landings": [],
+    "walk": [],
+    "harbor": [],
+    "scene_binding": "World/SeaStructures/tunnel_floor_01",
+    "note": "步道与泊位由建筑场景在运行时绑定。origin 为首次摆放参考。"
+  },
+  {
+    "id": "tunnel_floor_03",
+    "name": "隧道楼层区03",
+    "role": "facility",
+    "purpose": "小镇临水商铺与住宅，设木码头、居住层及屋顶露台。",
+    "unlock": null,
+    "origin": [
+      175.0,
+      1.12,
+      139.92566
+    ],
+    "camera": [
+      175,
+      7.5,
+      139.92566
+    ],
+    "hover": [
+      175,
+      7.5,
+      139.92566
+    ],
+    "site": null,
+    "landings": [],
+    "walk": [],
+    "harbor": [],
+    "scene_binding": "World/SeaStructures/tunnel_floor_03",
+    "note": "通行与泊位由建筑场景登记。origin 为初放参考位。"
+  },
+  {
     "id": "zone1",
     "name": "sea",
     "role": "home",
@@ -490,7 +546,12 @@
             18.425,
             28.425
           ],
-          [20.225, 25.225, 28.425, 30.925]
+          [
+            20.225,
+            25.225,
+            28.425,
+            30.925
+          ]
         ]
       }
     ],
@@ -503,19 +564,19 @@
     "purpose": "参考图圆角方形海上礼品商亭；初次参考位为阳光房当前主体中心东南200米，可走环廊/入口、单一泊位、补给入口及承载角色的竖向浮动。",
     "unlock": null,
     "origin": [
-      147.571356,
+      48,
       1.12,
-      143.891356
+      88
     ],
     "camera": [
-      147.571356,
+      48,
       1.42,
-      143.891356
+      88
     ],
     "hover": [
-      147.571356,
+      48,
       4.5,
-      143.891356
+      88
     ],
     "site": null,
     "landings": [],
@@ -530,9 +591,21 @@
     "role": "landmark",
     "purpose": "礼品商亭附近的海上地标，可停船上西侧甲板；室内与阁楼仅作展示。",
     "unlock": null,
-    "origin": [148, 1, 163],
-    "camera": [148, 2.5, 163],
-    "hover": [148, 5, 163],
+    "origin": [
+      148.0,
+      1.0,
+      163.0
+    ],
+    "camera": [
+      148,
+      2.5,
+      163
+    ],
+    "hover": [
+      148,
+      5,
+      163
+    ],
     "site": null,
     "landings": [],
     "walk": [],
@@ -546,9 +619,9 @@
     "purpose": "从海上码头沿折返梯登顶，修复地块与小屋，清理倒塌设施后搭建温室、水塔和屋顶陈设",
     "unlock": null,
     "origin": [
-      46,
+      46.0,
       -55.92,
-      -52
+      -52.0
     ],
     "camera": [
       46,
@@ -573,13 +646,86 @@
     "role": "facility",
     "purpose": "太阳房正东150米的双坡菜园桥与海上街巷，街口可泊船上岸。",
     "unlock": null,
-    "origin": [156.149682, 1.12, 2.473711],
-    "camera": [156.149682, 12.0, 2.473711],
-    "hover": [156.149682, 17.0, 2.473711],
+    "origin": [
+      156.149682,
+      1.12,
+      2.473711
+    ],
+    "camera": [
+      156.149682,
+      12.0,
+      2.473711
+    ],
+    "hover": [
+      156.149682,
+      17.0,
+      2.473711
+    ],
     "site": null,
     "landings": [],
     "walk": [],
     "harbor": [],
     "scene_binding": "World/SeaStructures/neon_garden_quarter"
+  },
+  {
+    "id": "water_building_005",
+    "name": "小镇建筑005",
+    "role": "facility",
+    "purpose": "临水建筑005：可停船交接、首层门洞与室内拼木通行。",
+    "unlock": null,
+    "origin": [
+      210.0,
+      1.12,
+      178.0
+    ],
+    "camera": [
+      147.07874,
+      4.0,
+      119.716354
+    ],
+    "hover": [
+      147.07874,
+      8.0,
+      114.716354
+    ],
+    "site": null,
+    "landings": [],
+    "walk": [],
+    "harbor": [],
+    "scene_binding": "World/SeaStructures/water_building_005",
+    "note": "泊位与行走空间由建筑场景绑定；首层门洞保留为可走入口。"
+  },
+  {
+    "id": "solar_flower_house",
+    "name": "太阳能花屋参考装配",
+    "origin": [
+      210.0,
+      -0.728,
+      230.0
+    ],
+    "asset_id": "SEA-SCENE-SOLAR-FLOWER-HOUSE",
+    "note": "水上花屋，非区块结构；不占行走地面、无泊位，仅视觉与水面阻挡。"
+  },
+  {
+    "id": "tropical_flower_house",
+    "name": "饱满卡通热带花屋",
+    "origin": [
+      255.0,
+      -0.815,
+      250.0
+    ],
+    "asset_id": "SEA-SCENE-TFH-ASSEMBLY",
+    "note": "水上花屋，非区块结构；不占行走地面、无泊位，仅视觉与水面阻挡。"
+  },
+  {
+    "id": "pastel_flower_harbor",
+    "name": "清新错层花屋码头",
+    "origin": [
+      225.0,
+      -2.855,
+      285.0
+    ],
+    "asset_id": "SEA-SCENE-PFH-ASSEMBLY",
+    "note": "水上花屋，非区块结构；不占行走地面、无泊位，仅视觉与水面阻挡。"
   }
 ]

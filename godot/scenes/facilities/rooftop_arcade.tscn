@@ -47,6 +47,7 @@
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/rooftop_arcade/vent_fan.tscn" id="vent_fan"]
 
 [ext_resource type="PackedScene" path="res://scenes/components/surface_collision/arcade_deck_collision.scn" id="arcade_deck_collision"]
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/arcade_west_deck_collision.scn" id="arcade_west_deck_collision"]
 [ext_resource type="PackedScene" path="res://scenes/components/surface_collision/arcade_hull_collision.scn" id="arcade_hull_collision"]
 [ext_resource type="PackedScene" path="res://scenes/components/docking_area.tscn" id="dock_area"]
 
@@ -939,6 +940,34 @@ transform = Transform3D(0.993956089, 0, 0.1097783, 0, 1, -0, -0.1097783, -0, 0.9
 [node name="deck_surface_002" parent="Visual" instance=ExtResource("deck_surface")]
 transform = Transform3D(1, 0, -0, 0, 1, -0, -0, -0, 1, 0, 0.333999991, -0)
 
+[node name="WalkWestDeck" type="Node3D" parent="Visual/deck_surface_002"]
+script = ExtResource("walk")
+area_id = "rooftop_arcade_west_deck"
+scene_collision = true
+local_surface_height = true
+surface_y = 0.086
+span_min = -0.264
+span_max = 0.436
+zone_id = "rooftop_arcade"
+body_radius = 0.0
+rects = [Rect2(-1.90, -1.28, 1.40, 1.28)]
+
+[node name="Landing_main" type="Marker3D" parent="Visual/deck_surface_002/WalkWestDeck"]
+position = Vector3(-1.4, 0.086, -0.8)
+script = ExtResource("landing")
+landing_label = "屋顶街机维修铺"
+
+[node name="BoatPark" type="Marker3D" parent="Visual/deck_surface_002/WalkWestDeck/Landing_main"]
+position = Vector3(-4.80, -0.30, 0.04)
+
+[node name="DockEdge" type="Marker3D" parent="Visual/deck_surface_002/WalkWestDeck/Landing_main"]
+position = Vector3(-0.89, 0, 0.04)
+
+[node name="DockingArea" parent="Visual/deck_surface_002/WalkWestDeck/Landing_main/DockEdge" instance=ExtResource("dock_area")]
+position = Vector3(-0.95, -0.3, 0)
+
+[node name="DeckCollision" parent="Visual/deck_surface_002" instance=ExtResource("arcade_west_deck_collision")]
+
 [node name="drainage_324" parent="Visual" instance=ExtResource("drainage")]
 transform = Transform3D(1, 0, -0, 0, 1, -0, -0, -0, 1, 0, 0.440214962, -0)
 
@@ -1133,32 +1162,6 @@ script = ExtResource("blocker")
 target_path = NodePath("../Visual/float_base_001")
 cell = 0.2
 
-[node name="WalkAreas" type="Node3D" parent="."]
-
-[node name="WalkWestDeck" type="Node3D" parent="WalkAreas"]
-script = ExtResource("walk")
-area_id = "rooftop_arcade_west_deck"
-scene_collision = true
-zone_id = "rooftop_arcade"
-body_radius = 0.0
-rects = [Rect2(-1.90, -1.21, 0.21, 1.21)]
-
-[node name="Landing_main" type="Marker3D" parent="WalkAreas/WalkWestDeck"]
-position = Vector3(-0.75, 0.42, -1.11)
-script = ExtResource("landing")
-landing_label = "屋顶街机维修铺"
-
-[node name="BoatPark" type="Marker3D" parent="WalkAreas/WalkWestDeck/Landing_main"]
-position = Vector3(-5.45, -0.30, 0.35)
-rotation = Vector3(0, 0, 0)
-
-[node name="DockEdge" type="Marker3D" parent="WalkAreas/WalkWestDeck/Landing_main"]
-position = Vector3(-1.54, 0, 0.35)
-
 [node name="DeckCollision" parent="." instance=ExtResource("arcade_deck_collision")]
 
 [node name="HullContact" parent="." instance=ExtResource("arcade_hull_collision")]
-
-[node name="DockingArea" parent="WalkAreas/WalkWestDeck/Landing_main/DockEdge" instance=ExtResource("dock_area")]
-position = Vector3(-0.95, -0.3, 0)
-rotation = Vector3(0, 0, 0)

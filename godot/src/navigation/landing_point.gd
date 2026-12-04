@@ -1,11 +1,12 @@
 @tool
 extends Marker3D
-## 泊位不拥有另一块地面；父节点就是所属 WalkArea，本节点就是上岸点。
+## 泊位随码头移动，也可引用覆盖更大范围的 WalkArea。
 @export var landing_id := "main"
 @export var landing_label := "泊位"
+@export var walk_area_path: NodePath
 
 func ground() -> Node3D:
-	return get_parent() as Node3D
+	return (get_parent() if walk_area_path.is_empty() else get_node_or_null(walk_area_path)) as Node3D
 
 func stand_position() -> Vector3:
 	return global_position

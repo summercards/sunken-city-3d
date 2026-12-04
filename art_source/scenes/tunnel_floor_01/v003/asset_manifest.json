@@ -1,0 +1,156 @@
+{
+  "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
+  "name": "隧道楼层区01",
+  "version": "v003",
+  "stage": "source_verified_exported",
+  "source": "art_source/scenes/tunnel_floor_01/v003/tunnel_floor_01_v003.blend",
+  "source_sha256": "7aeae65962cdd6cd9e9eef3dc9969dab774b2ff65fd2506f574112f5cb628c69",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-ASSEMBLY",
+  "building_class": "above_water",
+  "front_axis": "-Y",
+  "origin": "local_waterline_datum",
+  "waterline_z_m": 0,
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "reference_sources": [
+    {
+      "filename": "codex-clipboard-80f9ea92-b1d8-4a94-a9e7-295e96d681bd.png",
+      "sha256": "1f47d30141fa0369026090250bfa9b8996cf280828b2475882066ec6dbb9ea33",
+      "purpose": "外部主视参考"
+    },
+    {
+      "filename": "codex-clipboard-5d07f023-08c9-4cf7-81b6-7d0c379b1e01.png",
+      "sha256": "82fd42992d5765f0a479f187c24f216c739d4a8122c0c29d51f56f94ddf7e961",
+      "purpose": "室内结构和陈设辅助参考"
+    },
+    {
+      "filename": "codex-clipboard-0ec53700-f2bd-4154-b3dd-9f6f9f5206a4.png",
+      "sha256": "8c73075852085e2e5f5b1ac6e6eddcc0c28956144b321d86d650cb2aca575390"
+    }
+  ],
+  "reference_license": "user_reference; commercial clearance pending",
+  "component_count": 56,
+  "instance_count": 316,
+  "evaluated_triangles_at_completion": 1074888,
+  "component_plan": "component_plan.json",
+  "component_instances": "component_instances.json",
+  "runtime_status": "pending_godot_assembly",
+  "verification": "docs/development/2026-11-24_tunnel_floor_01_trackside.md",
+  "optimized_sha256": "5ec3fa5596d507a600ac38e2bc164d562ad04e3b514047e257640541d21341b4",
+  "construction_animation": {
+    "clip": "construction",
+    "frames": [
+      1,
+      205
+    ],
+    "fps": 24,
+    "duration_seconds": 8.5,
+    "trigger": "Blender timeline",
+    "default_frame": 205
+  },
+  "section_scene": "02 隧道楼层区01 · 室内剖面",
+  "berth": {
+    "owner": "dock",
+    "landing_deck_m": 0.3,
+    "waterline_m": 0,
+    "approach_axis": "-Y",
+    "docking_area_candidate_size_m": [
+      6.7,
+      3.2,
+      1.2
+    ],
+    "scope": "source interface"
+  },
+  "runtime_scope": {
+    "town_placement": "pending",
+    "repairs": "unspecified",
+    "train_behavior": "static_display"
+  },
+  "revision": {
+    "parent_sha256": "2d245363fba8f4b0f4e9d997b9384a83feffc3eccc95a697497fb25d3b1b0262",
+    "translated_instances": [
+      "174 | 蓝色侧悬站牌",
+      "267 | 左前翼楼临水砖基",
+      "268 | 左前翼楼楼板",
+      "269 | 左前翼楼临街露台",
+      "270 | 左前翼楼灰绿商铺层",
+      "271 | 左前翼楼楼板",
+      "272 | 左前翼楼奶油住宅层",
+      "273 | 左前翼楼屋顶平台",
+      "274 | 临水砖基与下层平台",
+      "275 | 室内双跑折返梯",
+      "276 | 室内双跑折返梯",
+      "277 | 室内双跑折返梯",
+      "278 | 方截面铁栏杆",
+      "279 | 方截面铁栏杆",
+      "280 | 方截面铁栏杆",
+      "281 | 方截面铁栏杆",
+      "282 | 方截面铁栏杆",
+      "283 | 方截面铁栏杆",
+      "284 | 方截面铁栏杆",
+      "285 | 蓝白布篷露台",
+      "286 | 咖啡柜台和面包陈列",
+      "287 | 手作工作台与工具架",
+      "288 | 开放储物架与周转箱",
+      "289 | 起居沙发茶几与书柜",
+      "290 | 床与床头柜",
+      "291 | 方形水箱及维护架",
+      "292 | 楼顶检修舱与天线",
+      "293 | 空调外机与壁挂托架",
+      "294 | 空调外机与壁挂托架",
+      "295 | 空调外机与壁挂托架",
+      "296 | 独立陶盆与窗槽",
+      "297 | 窗箱团簇花叶",
+      "298 | 独立陶盆与窗槽",
+      "299 | 窗箱团簇花叶",
+      "300 | 独立陶盆与窗槽",
+      "301 | 窗箱团簇花叶",
+      "302 | 独立陶盆与窗槽",
+      "303 | 窗箱团簇花叶",
+      "304 | 独立陶盆与窗槽",
+      "305 | 窗箱团簇花叶",
+      "306 | 独立陶盆与窗槽",
+      "307 | 窗箱团簇花叶",
+      "308 | 沿檐攀藤装饰",
+      "309 | 沿檐攀藤装饰",
+      "310 | 沿檐攀藤装饰",
+      "311 | 沿檐攀藤装饰",
+      "312 | 沿檐攀藤装饰",
+      "313 | 沿檐攀藤装饰",
+      "314 | 沿檐攀藤装饰",
+      "315 | 沿檐攀藤装饰"
+    ],
+    "apron_interfaces": [
+      "118 | 临水砖基与下层平台",
+      "126 | 方截面铁栏杆",
+      "127 | 方截面铁栏杆"
+    ],
+    "revised_parts": [
+      "west_plinth",
+      "west_shop",
+      "west_upper"
+    ],
+    "horizontal_translation_m": [
+      8.0600004196167,
+      -12.100000381469727,
+      0.0
+    ],
+    "new_landing": "临轨翼楼入口承台"
+  },
+  "sign_art": "hand-authored raised typography and pictograms in PaletteUV",
+  "trackside_layout": {
+    "orientation": "railway -Y, west side of rail",
+    "placement": "ahead of the original blue street canopy",
+    "scene_local_only": true,
+    "rear_door": "faces the retained blue canopy terrace",
+    "revised_parts": [
+      "west_plinth",
+      "west_shop",
+      "west_upper"
+    ],
+    "apron_interfaces": [
+      "118 | 临水砖基与下层平台",
+      "126 | 方截面铁栏杆",
+      "127 | 方截面铁栏杆"
+    ]
+  }
+}

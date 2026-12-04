@@ -13,6 +13,6 @@ void sky() {
 			uw_srgb_to_linear(vec3(0.733333, 1.0, 0.937255)), EYEDIR.y * 0.5 + 0.5)
 			* uw_irradiance_gain(active_depth());
 	} else {
-		COLOR = uw_gradient(SCREEN_UV, active_depth());
+		COLOR = uw_display_to_hdr(uw_far_fog_display(SCREEN_UV, active_depth()));
 	}
 }

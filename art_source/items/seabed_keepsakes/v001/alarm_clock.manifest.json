@@ -1,0 +1,82 @@
+{
+  "asset_id": "SEA-ITEM-KEEPSAKE-ALARM-CLOCK",
+  "name": "指针闹钟",
+  "asset_key": "alarm_clock",
+  "domain": "items",
+  "category": "keepsake",
+  "category_label": "纪念品",
+  "stage": "runtime_asset_verified",
+  "version": "v001",
+  "source": "art_source/items/seabed_keepsakes/v001/alarm_clock.blend",
+  "source_sha256": "7472e9e2d7543861859097a84c15bd8b2813f334d340a232b713b77d4af29ca1",
+  "manifest": "art_source/items/seabed_keepsakes/v001/alarm_clock.manifest.json",
+  "runtime_path": "godot/assets/models/items/keepsakes/v001/alarm_clock.glb",
+  "runtime_sha256": "f1a831e40542ec6a481a62bacf83d1c658982fa8a41dabb6340a1ad3071481e6",
+  "prefab": "godot/scenes/components/items/keepsakes/v001/alarm_clock.tscn",
+  "prefab_sha256": "2787d1a0c91afbfc75c4640ef18da5f4797d16ba97291387f7ed616ba8100c0b",
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "包装提供形状模板；运行服务将其转挂刚体",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-KEEPSAKE"
+  ],
+  "gameplay_integration": "main_and_dive_v001",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-KEEPSAKE-ALARM-CLOCK",
+  "master": "art_source/items/seabed_keepsakes/v001/seabed_keepsakes.blend",
+  "plan": "art_source/items/seabed_keepsakes/v001/component_plan.json",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://scenes/components/items/keepsakes/v001/alarm_clock.tscn",
+  "hold_position_m": [
+    -0.069,
+    0.117,
+    0.022
+  ],
+  "collision": {
+    "type": "BoxShape3D",
+    "position_m": [
+      0,
+      0.116087,
+      0
+    ],
+    "size_m": [
+      0.200903,
+      0.232174,
+      0.112575
+    ]
+  },
+  "parts": 27,
+  "polygons": 1261,
+  "triangles": 2788,
+  "blender_bounds": [
+    [
+      -0.1128668338060379,
+      -0.059250012040138245,
+      0.0
+    ],
+    [
+      0.1128668338060379,
+      0.059250012040138245,
+      0.28313928842544556
+    ]
+  ],
+  "godot_bounds": [
+    [
+      -0.1128668338060379,
+      0.0,
+      -0.059250012040138245
+    ],
+    [
+      0.1128668338060379,
+      0.28313928842544556,
+      0.059250012040138245
+    ]
+  ],
+  "roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "geometry_sha256": "809436fbb31bca235f50fbdff0edee17ebc79658d5b3119e6a1c672976668c0d"
+}

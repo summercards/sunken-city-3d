@@ -1,0 +1,463 @@
+{
+	"automation_boundary": "自动GUI覆盖建筑和动态树真实拖放；补充静态树/同源实例由API建立；工坊保存、undo/redo及真实Editor保存重开自动断言。未替代人工OS窗口激活、物理鼠标和gizmo手感验收。",
+	"can_drop_seen": true,
+	"check_results": [
+		{
+			"label": "真实Editor运行",
+			"passed": true
+		},
+		{
+			"label": "未运行游戏",
+			"passed": true
+		},
+		{
+			"label": "隔离库初始为空，未注入生产样例",
+			"passed": true
+		},
+		{
+			"label": "真实建筑Store保存候选：",
+			"passed": true
+		},
+		{
+			"label": "真实树Store保存动态旁车",
+			"passed": true
+		},
+		{
+			"label": "生产目录枚举建筑",
+			"passed": true
+		},
+		{
+			"label": "候选库页签真实可见",
+			"passed": true
+		},
+		{
+			"label": "按下前真实悬停候选库：building",
+			"passed": true
+		},
+		{
+			"label": "真实鼠标按下和移动启动库拖放",
+			"passed": true
+		},
+		{
+			"label": "释放前真实移动已触发can_drop：building",
+			"passed": true
+		},
+		{
+			"label": "真实鼠标释放结束拖放",
+			"passed": true
+		},
+		{
+			"label": "拖动结束接收层关闭，不拦原生编辑",
+			"passed": true
+		},
+		{
+			"label": "本次真实移动经过接收层can_drop：building",
+			"passed": true
+		},
+		{
+			"label": "本次真实释放经过接收层drop：building",
+			"passed": true
+		},
+		{
+			"label": "真实3D视口drop插入建筑",
+			"passed": true
+		},
+		{
+			"label": "插入选中本地父节点",
+			"passed": true
+		},
+		{
+			"label": "父坐标变换后仍落世界Y平面",
+			"passed": true
+		},
+		{
+			"label": "无脚本Placement和外链Asset",
+			"passed": true
+		},
+		{
+			"label": "插入undo真实移除",
+			"passed": true
+		},
+		{
+			"label": "插入redo恢复owner",
+			"passed": true
+		},
+		{
+			"label": "候选库页签真实可见",
+			"passed": true
+		},
+		{
+			"label": "按下前真实悬停候选库：plant",
+			"passed": true
+		},
+		{
+			"label": "真实鼠标按下和移动启动库拖放",
+			"passed": true
+		},
+		{
+			"label": "释放前真实移动已触发can_drop：plant",
+			"passed": true
+		},
+		{
+			"label": "真实鼠标释放结束拖放",
+			"passed": true
+		},
+		{
+			"label": "拖动结束接收层关闭，不拦原生编辑",
+			"passed": true
+		},
+		{
+			"label": "本次真实移动经过接收层can_drop：plant",
+			"passed": true
+		},
+		{
+			"label": "本次真实释放经过接收层drop：plant",
+			"passed": true
+		},
+		{
+			"label": "真实视口drop插入树",
+			"passed": true
+		},
+		{
+			"label": "动态树选择动态旁车",
+			"passed": true
+		},
+		{
+			"label": "补充静态树插入",
+			"passed": true
+		},
+		{
+			"label": "mesh选择路由Placement，不强制切工坊",
+			"passed": true
+		},
+		{
+			"label": "仅选择不切工坊",
+			"passed": true
+		},
+		{
+			"label": "打开成功才建立token绑定",
+			"passed": true
+		},
+		{
+			"label": "工坊真实保存新revision",
+			"passed": true
+		},
+		{
+			"label": "只更新绑定建筑",
+			"passed": true
+		},
+		{
+			"label": "保存使用当前Placement变换",
+			"passed": true
+		},
+		{
+			"label": "同源另一建筑实例路径和变换均不更新",
+			"passed": true
+		},
+		{
+			"label": "非目标变换保持",
+			"passed": true
+		},
+		{
+			"label": "编辑中另选不改绑定并保留选择",
+			"passed": true
+		},
+		{
+			"label": "旧版本磁盘保持",
+			"passed": true
+		},
+		{
+			"label": "换版undo保留摆放",
+			"passed": true
+		},
+		{
+			"label": "换版redo恢复外链",
+			"passed": true
+		},
+		{
+			"label": "脏确认阶段不提前绑定",
+			"passed": true
+		},
+		{
+			"label": "取消保留原绑定",
+			"passed": true
+		},
+		{
+			"label": "打开失败不替换原绑定",
+			"passed": true
+		},
+		{
+			"label": "保存错误返回失败",
+			"passed": true
+		},
+		{
+			"label": "失败不发成功换版",
+			"passed": true
+		},
+		{
+			"label": "树安全打开绑定",
+			"passed": true
+		},
+		{
+			"label": "静态保存不把动态实例降级",
+			"passed": true
+		},
+		{
+			"label": "静动态不匹配明确反馈",
+			"passed": true
+		},
+		{
+			"label": "动态保存仅替换动态旁车",
+			"passed": true
+		},
+		{
+			"label": "动态风脚本保持",
+			"passed": true
+		},
+		{
+			"label": "树脏确认不提前改绑定",
+			"passed": true
+		},
+		{
+			"label": "树取消保留原目标",
+			"passed": true
+		},
+		{
+			"label": "外部换版情况下仍保存新revision",
+			"passed": true
+		},
+		{
+			"label": "外部换版拒绝陈旧绑定",
+			"passed": true
+		},
+		{
+			"label": "静态兄弟实例不受影响",
+			"passed": true
+		},
+		{
+			"label": "已保存候选有真实静态缩略图缓存",
+			"passed": true
+		},
+		{
+			"label": "真实编辑器截图：assembled",
+			"passed": true
+		},
+		{
+			"label": "真实Editor保存隔离场景",
+			"passed": true
+		},
+		{
+			"label": "场景序列化外链与绑定metadata",
+			"passed": true
+		},
+		{
+			"label": "目标删除后新revision不回滚磁盘",
+			"passed": true
+		},
+		{
+			"label": "目标删除明确未更新",
+			"passed": true
+		},
+		{
+			"label": "Editor重开恢复四个Placement",
+			"passed": true
+		},
+		{
+			"label": "重开owner与无运行脚本包装",
+			"passed": true
+		},
+		{
+			"label": "重开metadata路径与外链一致",
+			"passed": true
+		},
+		{
+			"label": "重开owner与无运行脚本包装",
+			"passed": true
+		},
+		{
+			"label": "重开metadata路径与外链一致",
+			"passed": true
+		},
+		{
+			"label": "重开owner与无运行脚本包装",
+			"passed": true
+		},
+		{
+			"label": "重开metadata路径与外链一致",
+			"passed": true
+		},
+		{
+			"label": "重开owner与无运行脚本包装",
+			"passed": true
+		},
+		{
+			"label": "重开metadata路径与外链一致",
+			"passed": true
+		},
+		{
+			"label": "真实编辑器截图：reopened",
+			"passed": true
+		},
+		{
+			"label": "旧场景重载失效后仍保留新revision",
+			"passed": true
+		},
+		{
+			"label": "场景关闭重载后陈旧实例不更新",
+			"passed": true
+		},
+		{
+			"label": "历史modular编辑禁用并说明",
+			"passed": true
+		},
+		{
+			"label": "候选路径越界拒绝",
+			"passed": true
+		}
+	],
+	"checks": 78,
+	"drag_start": "(1720.5, 281.0)",
+	"drags": [
+		{
+			"after_foreground": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "null",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"before_input": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "null",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"can_drop_seen": true,
+			"drag_started": {
+				"dragging": true,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/DockVSplitRightL/DockSlotRightUL/@EditorDock@21444/场景装配/@ItemList@21441",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"drop_seen": true,
+			"kind": "building",
+			"released": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/@Control@10243",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"source_hover": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/DockVSplitRightL/DockSlotRightUL/@EditorDock@21444/场景装配/@ItemList@21441",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"target_hover": {
+				"can_insert": true,
+				"dragging": true,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/SceneAssemblyDrop",
+				"mouse": "(1027.0, 555.0)",
+				"os_mouse": "(1027, 585)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_id": 0,
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			}
+		},
+		{
+			"after_foreground": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/@Control@10243",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"before_input": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/@Control@10243",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"can_drop_seen": true,
+			"drag_started": {
+				"dragging": true,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/DockVSplitRightL/DockSlotRightUL/@EditorDock@21444/场景装配/@ItemList@21441",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"drop_seen": true,
+			"kind": "plant",
+			"released": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/@Control@10243",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"source_hover": {
+				"dragging": false,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/DockVSplitRightL/DockSlotRightUL/@EditorDock@21444/场景装配/@ItemList@21441",
+				"mouse": "(1027.0, 555.0)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			},
+			"target_hover": {
+				"can_insert": true,
+				"dragging": true,
+				"focused": false,
+				"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/SceneAssemblyDrop",
+				"mouse": "(1027.0, 555.0)",
+				"os_mouse": "(1027, 585)",
+				"viewport_rect": "[P: (0.0, 0.0), S: (1920.0, 965.0)]",
+				"window_id": 0,
+				"window_position": "(0, 30)",
+				"window_size": "(1920, 965)"
+			}
+		}
+	],
+	"drop_seen": true,
+	"drop_surface": {
+		"class": "Node3DEditorViewport",
+		"position": "(287.0, 117.0)",
+		"size": "(1346.0, 798.0)"
+	},
+	"enginehint": true,
+	"failures": [],
+	"hovered": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/SceneAssemblyDrop",
+	"input_chain": "Viewport.warp_mouse + Input.parse_input_event → ItemList._get_drag_data → Control._can_drop_data/_drop_data → EditorUndoRedoManager",
+	"main_protection": {
+		"isolated_user_dir": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-scene-assembly",
+		"main_absent": true
+	},
+	"passed": true,
+	"surface_path": "/root/@EditorNode@19523/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@Node3DEditor@10909/@HSplitContainer@10229/@HSplitContainer@10231/@VSplitContainer@10233/@Node3DEditorViewportContainer@10240/@SplitContainer@10239/@SplitContainer@10237/@Node3DEditorViewport@10309/SceneAssemblyDrop",
+	"surface_visible": true
+}

@@ -1,0 +1,179 @@
+{
+  "target_count": 13,
+  "targets": [
+    {
+      "path": "godot/addons/building_workshop/editor_screen.gd",
+      "sha256": "4a0fa2148fdb6accdcac0bc588c17134510986b966c2a0f061c99076c923de76",
+      "bytes": 156002,
+      "owner": "SEA-WORKSHOP",
+      "existing": [
+        {
+          "path": "godot/addons/building_workshop/editor_screen.gd",
+          "asset_id": null,
+          "sha256": "ace10608bbab0bc91d9064afbd6aa1ba4a126977570fcfaa0c13ade7080d2c61",
+          "bytes": 154824,
+          "status": "runtime_hash_recorded_20261115",
+          "owner": "SEA-WORKSHOP",
+          "audit_note": "仅登记本轮字节快照，未运行引擎，不沿用上一轮验证结论。"
+        }
+      ],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/building_workshop/plugin.gd",
+      "sha256": "5a5dcdd09a4dfd0b96b55f6b6729e348a21cad6f17734efd2e08b09fe9e1baf3",
+      "bytes": 6184,
+      "owner": "SEA-WORKSHOP",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/plant_editor/editor_screen.gd",
+      "sha256": "06b83100742ee08a314182bca149403fce3c26a4f33c50812163d6d6b32104f3",
+      "bytes": 56745,
+      "owner": "SEA-PLANT-EDITOR",
+      "existing": [
+        {
+          "path": "godot/addons/plant_editor/editor_screen.gd",
+          "asset_id": null,
+          "sha256": "261edb67cc5d66a1b19c6aa1910a0a3bbd70a6791c28ff31582c79b27af74258",
+          "bytes": 55570,
+          "status": "runtime_hash_recorded_20261115",
+          "owner": "SEA-PLANT-EDITOR",
+          "audit_note": "本轮仅登记当前字节快照；作者工具相关，非正式世界交付；艺术与性能待当前验收。"
+        }
+      ],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/plant_editor/plugin.gd",
+      "sha256": "8552373b30216bafdac7e4253eec82b173fdf4c6e30234486c1d9fd9ddc56202",
+      "bytes": 3231,
+      "owner": "SEA-PLANT-EDITOR",
+      "existing": [
+        {
+          "path": "godot/addons/plant_editor/plugin.gd",
+          "asset_id": null,
+          "sha256": "b77fdffc30458ebede9427af2505bc9bffc39608f3da79d1b20cc586e3e7c67c",
+          "bytes": 3117,
+          "status": "authoring_verified_20261114",
+          "owner": "SEA-PLANT-EDITOR"
+        }
+      ],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/scene_assembly/drop_surface.gd",
+      "sha256": "a8473a896a632f033539cee4913a43fe6a27e2e14da53ee2a1478bd5a1b8529e",
+      "bytes": 1022,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/scene_assembly/library.gd",
+      "sha256": "1edf8287dbdae6ed5955aa13fe68fd0d69e49aa1ba26293cb4e328079645881f",
+      "bytes": 2441,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/scene_assembly/library_list.gd",
+      "sha256": "325e9c4d4c48901756bc6024ad4c04ba1e9886ddd41df3ce46df64d47d91b4e6",
+      "bytes": 424,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/scene_assembly/plugin.cfg",
+      "sha256": "794d363941351d06ff4a6093e86601a11a05a852b9aaffc03b261245e54c6c7a",
+      "bytes": 192,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/scene_assembly/plugin.gd",
+      "sha256": "47a4a13e5ba3ce677bb245587f41a1d594511bcd851bf9f1640fda512c75abf6",
+      "bytes": 14057,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/addons/scene_assembly/thumbnail.gd",
+      "sha256": "928c0385e05899f0f7eca99cda1fe0f7f134507247199514465085184e52da4c",
+      "bytes": 1809,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/project.godot",
+      "sha256": "674e5cba356e621d8136faea393cfd3059f317b48d3fd91b84649225237e6878",
+      "bytes": 1570,
+      "owner": "SEA-BOOT",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "godot/tests/test_scene_assembly_editor.gd",
+      "sha256": "f318fedf0a164ec7e4155efd0d0deba51330823121d061dce455db2e2980e07c",
+      "bytes": 18655,
+      "owner": "SEA-WORLD",
+      "existing": [],
+      "asset_ledger_matches": []
+    },
+    {
+      "path": "scripts/run_verification.py",
+      "sha256": "26eb7226337a45929049f1c4dfbb1374650b05051153cdb5716f0b83bea2da1b",
+      "bytes": 74709,
+      "owner": "SEA-QUALITY",
+      "existing": [
+        {
+          "path": "scripts/run_verification.py",
+          "asset_id": null,
+          "sha256": "2e4c4e69f30835ad025a3ff04080a8266ec4041eeb4852e691d0d750f505ad1d",
+          "bytes": 73649,
+          "status": "runtime_hash_recorded_20261115",
+          "owner": "SEA-QUALITY",
+          "audit_note": "本轮仅登记当前字节快照；作者工具相关，非正式世界交付；艺术与性能待当前验收。"
+        }
+      ],
+      "asset_ledger_matches": []
+    }
+  ],
+  "non_target_inventory_digest_before": "832f02771eb8995efae22d0a6d2c94af9ce99bde87d3a9ab05332879819d4392",
+  "inventory_metadata_digest_before": "816b7aa40ea8711bea484addb1211b0a198fefac45905e9e1a73134ad4cd1df5",
+  "main_sha256_before": "f246ee6aa3bd474ec20979783e0f0c9e606f99de1dcfe899400ccb686e8b1291",
+  "head_before": "b63c45938092713c2595aef8ffcc5e7fd2746e95",
+  "final_audit": {
+    "target_count": 13,
+    "updated_inventory_records": 4,
+    "added_inventory_records": 9,
+    "target_hash_bytes_match": true,
+    "all_target_asset_ids_null": true,
+    "non_target_inventory_unchanged": true,
+    "inventory_top_level_metadata_unchanged": true,
+    "production_code_unchanged_during_closeout": true,
+    "isolated_plugin_and_test_files_compared": 11,
+    "isolated_plugin_and_test_files_match": true,
+    "main_sha256_after": "f246ee6aa3bd474ec20979783e0f0c9e606f99de1dcfe899400ccb686e8b1291",
+    "head_unchanged": true,
+    "spec_history_prefixes_preserved": true,
+    "copied_screenshots": 2,
+    "copied_original_json_reports": 4,
+    "evidence_copies_byte_identical": true,
+    "html_local_links_valid": true,
+    "browser_layout_test": "未执行",
+    "git_diff_check_exit_code": 0,
+    "contracts_sync_exit_code": 1,
+    "contracts_sync_issues": 488,
+    "contracts_check_exit_code": 1,
+    "contracts_check_issues": 489,
+    "contracts_details": "contracts_results.json",
+    "scope": "本次只收尾文档、运行清单、本地记忆和交付预览；未重跑Godot、未提交或push、未调用present_files。"
+  }
+}

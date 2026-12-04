@@ -1,0 +1,757 @@
+{
+  "schema": "sea.scene.export_manifest",
+  "asset_id": "SEA-SCENE-WATER-BUILDING-005",
+  "version": "v002",
+  "date": "2026-11-30",
+  "tool": "Blender glTF 2.0 (GLB, Y-up, 不内嵌贴图)",
+  "coordinate_system": {
+    "blender_up": "Z",
+    "blender_front": "-Y",
+    "unit": "m",
+    "godot_up": "Y",
+    "godot_front": "-Z"
+  },
+  "interface_z_m": 0.0,
+  "water_y_m": 1.12,
+  "palette": {
+    "png": "art_source/shared/palettes/sea_town_waterbuilding_8x8_512.png",
+    "png_sha256": "a5904b14febac959b58e01f441c6c8bddfb746c5a135971da89879a2c06e3fd1",
+    "cells": 64,
+    "size_px": [
+      512,
+      512
+    ]
+  },
+  "parts": {
+    "above_water": {
+      "asset_id": "SEA-SCENE-WATER-BUILDING-005-ABOVE",
+      "name": "小镇建筑05·水上建筑",
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "scene": "01 · 小镇建筑05｜水上独立源",
+      "settled_frame": 216,
+      "source": "art_source/scenes/water_building_005/v002/component_packages/above_water/water_building_005_above_water.blend",
+      "source_sha256": "dd6c27c7873b243f4259f2892e4d4d430dbe67b8630f5421f57e36d319f1d521",
+      "derived": "art_source/scenes/water_building_005/v002/export/v002/water_building_005_above_water_optimized_v002.blend",
+      "derived_sha256": "8d27613cef165f986b5034e85c1e73a3128328e9919f3692231a2de4c9c02ae0",
+      "glb": "godot/assets/models/facilities/water_building_005/water_building_005_above_water.glb",
+      "glb_sha256": "72b9cb2ba3dd328437a805b610818307d53b809ad02bcb80a19fb94dd7a7300b",
+      "glb_bytes": 14557628,
+      "meshes": 82,
+      "triangles": 195376,
+      "world_bounds_m": [
+        [
+          -9.658000946044922,
+          -6.728000164031982,
+          0.0
+        ],
+        [
+          8.757999420166016,
+          6.2179999351501465,
+          15.758500099182129
+        ]
+      ],
+      "uv_checked_loops": 34581,
+      "uv_outside_cells": 0,
+      "material_slots": [
+        {
+          "object": "二层 · 住宅拼木地面及过梁",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "二层 · 六扇外挑廊窗与红瓦短檐",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "二层 · 双人床、矮床柜、书柜和储衣柜",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "二层 · 后壁和东墙内侧",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "二层 · 暖灰边梁和承重楼板",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "二层 · 木厨房、洗涤槽与小茶桌",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "二层 · 正面大墙、左墙和错缝薄砖",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "二层 · 绿色百叶窗和入户框",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "二层 · 绿色百叶窗和入户框 · 灯芯",
+          "slots": [
+            "emission"
+          ]
+        },
+        {
+          "object": "二层 · 编织地毯、挂灯与织物",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "二层 · 编织地毯、挂灯与织物 · 内壁发光体",
+          "slots": [
+            "emission"
+          ]
+        },
+        {
+          "object": "住宅 · 靠墙木梯与屋顶逃口",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "外墙 · 雨水管、铁卡箍与双拼空调",
+          "slots": [
+            "metal"
+          ]
+        },
+        {
+          "object": "外楼梯 · 双侧方柱栏杆与入户雨篷",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "外楼梯 · 青绿开口踏步与入户转台",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "屋顶 · 弧面布篷、系结与方木柱",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "屋顶 · 晾衣绳、三幅织物与木夹",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "屋顶 · 梯间砖墙、舷窗与瓦板",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "屋顶 · 水平露台、空口楼板与方砖",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "屋顶 · 砖砌矮墙、木格栏板与护栏",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "屋顶 · 茶桌、三把椅子和木储箱",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "木制陈列柜",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "木制陈列柜 2",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "木制陈列柜 2.001",
+          "slots": [
+            "matte",
+            "metal"
+          ]
+        },
+        {
+          "object": "木制陈列柜 2.002",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "木制陈列柜.001",
+          "slots": [
+            "matte",
+            "metal"
+          ]
+        },
+        {
+          "object": "木制陈列柜.002",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "木制陈列柜.003",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "木床与软装",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 2",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 2.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 2.002",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 2.003",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 3",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 3.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 3.002",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 3.003",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 4",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 5",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 6",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳 7",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳.002",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "木椅或凳.003",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "桌子",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "桌子 2",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "桌子.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "桌子.002",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "桌子.003",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "桌子.004",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "水上 · 加宽不规则大砖铺面",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "水上 · 水线接口与整圈临水承台",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "水上 · 泊位系缆桩与护木",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "水塔 · 回水弯管、栓阀和金属梯",
+          "slots": [
+            "metal"
+          ]
+        },
+        {
+          "object": "水塔 · 方木四柱、交叉撑与检修台",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "水塔 · 银灰锥身、环箍与圆顶",
+          "slots": [
+            "metal"
+          ]
+        },
+        {
+          "object": "浴厕隔间",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "码头 · 圆形遮阳伞、露天茶座与木箱",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "装货木箱",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 2",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 2.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 2.002",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 2.003",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 3",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 3.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱 4",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱.001",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱.002",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "装货木箱.003",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "首层 · 临街暖石灰墙与局部砖层",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "首层 · 厚楼板与浅色拼木",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "首层 · 吊灯发光体",
+          "slots": [
+            "emission"
+          ]
+        },
+        {
+          "object": "首层 · 后墙靠柜、厨房搁架和木箱",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "首层 · 后壁与东壁、方柱和窗",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "首层 · 壁灯、工作灯与吊灯",
+          "slots": [
+            "matte",
+            "metal"
+          ]
+        },
+        {
+          "object": "首层 · 壁灯、工作灯与吊灯 · 内壁发光体",
+          "slots": [
+            "emission"
+          ]
+        },
+        {
+          "object": "首层 · 方桌圆桌、椅凳和小宗杂货",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        },
+        {
+          "object": "首层 · 木门、橱窗与外摆货柜",
+          "slots": [
+            "matte",
+            "metal",
+            "gloss"
+          ]
+        },
+        {
+          "object": "首层 · 珊瑚奶油条纹篷",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "首层 · 珊瑚奶油条纹篷 · 灯芯",
+          "slots": [
+            "emission"
+          ]
+        },
+        {
+          "object": "首层 · 青色岛台、木服务柜和台面物件",
+          "slots": [
+            "matte",
+            "gloss"
+          ]
+        }
+      ],
+      "object_names": [
+        "二层 · 住宅拼木地面及过梁",
+        "二层 · 六扇外挑廊窗与红瓦短檐",
+        "二层 · 双人床、矮床柜、书柜和储衣柜",
+        "二层 · 后壁和东墙内侧",
+        "二层 · 暖灰边梁和承重楼板",
+        "二层 · 木厨房、洗涤槽与小茶桌",
+        "二层 · 正面大墙、左墙和错缝薄砖",
+        "二层 · 绿色百叶窗和入户框",
+        "二层 · 绿色百叶窗和入户框 · 灯芯",
+        "二层 · 编织地毯、挂灯与织物",
+        "二层 · 编织地毯、挂灯与织物 · 内壁发光体",
+        "住宅 · 靠墙木梯与屋顶逃口",
+        "外墙 · 雨水管、铁卡箍与双拼空调",
+        "外楼梯 · 双侧方柱栏杆与入户雨篷",
+        "外楼梯 · 青绿开口踏步与入户转台",
+        "屋顶 · 弧面布篷、系结与方木柱",
+        "屋顶 · 晾衣绳、三幅织物与木夹",
+        "屋顶 · 梯间砖墙、舷窗与瓦板",
+        "屋顶 · 水平露台、空口楼板与方砖",
+        "屋顶 · 砖砌矮墙、木格栏板与护栏",
+        "屋顶 · 茶桌、三把椅子和木储箱",
+        "木制陈列柜",
+        "木制陈列柜 2",
+        "木制陈列柜 2.001",
+        "木制陈列柜 2.002",
+        "木制陈列柜.001",
+        "木制陈列柜.002",
+        "木制陈列柜.003",
+        "木床与软装",
+        "木椅或凳",
+        "木椅或凳 2",
+        "木椅或凳 2.001",
+        "木椅或凳 2.002",
+        "木椅或凳 2.003",
+        "木椅或凳 3",
+        "木椅或凳 3.001",
+        "木椅或凳 3.002",
+        "木椅或凳 3.003",
+        "木椅或凳 4",
+        "木椅或凳 5",
+        "木椅或凳 6",
+        "木椅或凳 7",
+        "木椅或凳.001",
+        "木椅或凳.002",
+        "木椅或凳.003",
+        "桌子",
+        "桌子 2",
+        "桌子.001",
+        "桌子.002",
+        "桌子.003",
+        "桌子.004",
+        "水上 · 加宽不规则大砖铺面",
+        "水上 · 水线接口与整圈临水承台",
+        "水上 · 泊位系缆桩与护木",
+        "水塔 · 回水弯管、栓阀和金属梯",
+        "水塔 · 方木四柱、交叉撑与检修台",
+        "水塔 · 银灰锥身、环箍与圆顶",
+        "浴厕隔间",
+        "码头 · 圆形遮阳伞、露天茶座与木箱",
+        "装货木箱",
+        "装货木箱 2",
+        "装货木箱 2.001",
+        "装货木箱 2.002",
+        "装货木箱 2.003",
+        "装货木箱 3",
+        "装货木箱 3.001",
+        "装货木箱 4",
+        "装货木箱.001",
+        "装货木箱.002",
+        "装货木箱.003",
+        "首层 · 临街暖石灰墙与局部砖层",
+        "首层 · 厚楼板与浅色拼木",
+        "首层 · 吊灯发光体",
+        "首层 · 后墙靠柜、厨房搁架和木箱",
+        "首层 · 后壁与东壁、方柱和窗",
+        "首层 · 壁灯、工作灯与吊灯",
+        "首层 · 壁灯、工作灯与吊灯 · 内壁发光体",
+        "首层 · 方桌圆桌、椅凳和小宗杂货",
+        "首层 · 木门、橱窗与外摆货柜",
+        "首层 · 珊瑚奶油条纹篷",
+        "首层 · 珊瑚奶油条纹篷 · 灯芯",
+        "首层 · 青色岛台、木服务柜和台面物件"
+      ]
+    },
+    "underwater": {
+      "asset_id": "SEA-SCENE-WATER-BUILDING-005-UNDERWATER",
+      "name": "小镇建筑05·水下底座",
+      "building_class": "underwater",
+      "water_layer": "submerged",
+      "scene": "01 · 五层水下底座｜连续结构",
+      "settled_frame": 38,
+      "source": "art_source/scenes/water_building_005/v002/component_packages/underwater/water_building_005_underwater.blend",
+      "source_sha256": "06b34ef19d32d2146c434bff151eff5f88d759309a4d94d5cc5443b02c389780",
+      "derived": "art_source/scenes/water_building_005/v002/export/v002/water_building_005_underwater_optimized_v002.blend",
+      "derived_sha256": "d4d4a9817c3d4657322421629cdcde0108c55ec4fa87d2b67bf67f8b298a1396",
+      "glb": "godot/assets/models/facilities/water_building_005/water_building_005_underwater.glb",
+      "glb_sha256": "20de71f348fe48c727f6f58a183f3e0d9aa60b8de1445a58eb44ba8966b14564",
+      "glb_bytes": 244380,
+      "meshes": 2,
+      "triangles": 4122,
+      "world_bounds_m": [
+        [
+          -9.279999732971191,
+          -8.03499984741211,
+          -47.2400016784668
+        ],
+        [
+          8.960000038146973,
+          5.190000057220459,
+          0.0
+        ]
+      ],
+      "uv_checked_loops": 729,
+      "uv_outside_cells": 0,
+      "material_slots": [
+        {
+          "object": "水下旧楼 · 连续现浇混凝土结构",
+          "slots": [
+            "matte"
+          ]
+        },
+        {
+          "object": "部分保留的嵌入式窗框",
+          "slots": [
+            "metal"
+          ]
+        }
+      ],
+      "object_names": [
+        "水下旧楼 · 连续现浇混凝土结构",
+        "部分保留的嵌入式窗框"
+      ]
+    }
+  },
+  "expected": {
+    "above_water": {
+      "world_bounds_min": [
+        -9.658,
+        -6.728,
+        0.0
+      ],
+      "world_bounds_max": [
+        8.758,
+        6.218,
+        15.7585
+      ],
+      "floor_pitch_m": 5.1,
+      "ground_deck_z_m": 2.008,
+      "second_floor_z_m": 7.1,
+      "roof_z_m": 11.315,
+      "top_z_m": 15.7585,
+      "meshes": 82
+    },
+    "underwater": {
+      "world_bounds_min": [
+        -9.28,
+        -8.035,
+        -47.24
+      ],
+      "world_bounds_max": [
+        8.96,
+        5.19,
+        0.0
+      ],
+      "storey_heights_m": [
+        9.3,
+        9.3,
+        9.3,
+        9.3,
+        9.3
+      ],
+      "meshes": 2
+    }
+  }
+}

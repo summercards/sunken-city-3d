@@ -1,0 +1,81 @@
+{
+  "asset_id": "SEA-ITEM-KEEPSAKE-TEA-KETTLE",
+  "name": "搪瓷茶壶",
+  "asset_key": "tea_kettle",
+  "domain": "items",
+  "category": "keepsake",
+  "category_label": "纪念品",
+  "stage": "runtime_asset_verified",
+  "version": "v001",
+  "source": "art_source/items/seabed_keepsakes/v001/tea_kettle.blend",
+  "source_sha256": "b8f782323aa6b97325a59c6da0f57e2925e85b190820272c28e4d7f7ff5ed193",
+  "manifest": "art_source/items/seabed_keepsakes/v001/tea_kettle.manifest.json",
+  "runtime_path": "godot/assets/models/items/keepsakes/v001/tea_kettle.glb",
+  "runtime_sha256": "7e7cdc118e8a52e187608b9234d932a63fea9c57855872a72591a41330e2317d",
+  "prefab": "godot/scenes/components/items/keepsakes/v001/tea_kettle.tscn",
+  "prefab_sha256": "fbdf462148659a0ed844d958cecc298a520ea3a57e2d66ae2fecdff295aba669",
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "包装提供形状模板；运行服务将其转挂刚体",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-KEEPSAKE"
+  ],
+  "gameplay_integration": "main_and_dive_v001",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-KEEPSAKE-TEA-KETTLE",
+  "master": "art_source/items/seabed_keepsakes/v001/seabed_keepsakes.blend",
+  "plan": "art_source/items/seabed_keepsakes/v001/component_plan.json",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://scenes/components/items/keepsakes/v001/tea_kettle.tscn",
+  "hold_position_m": [
+    -0.088,
+    0.316,
+    0
+  ],
+  "collision": {
+    "type": "BoxShape3D",
+    "position_m": [
+      -0.048,
+      0.1028215,
+      0
+    ],
+    "size_m": [
+      0.2834,
+      0.205643,
+      0.260406
+    ]
+  },
+  "parts": 10,
+  "polygons": 906,
+  "triangles": 1868,
+  "blender_bounds": [
+    [
+      -0.20242872834205627,
+      -0.132860004901886,
+      0.0
+    ],
+    [
+      0.20242872834205627,
+      0.132860004901886,
+      0.3371189832687378
+    ]
+  ],
+  "godot_bounds": [
+    [
+      -0.20242872834205627,
+      0.0,
+      -0.132860004901886
+    ],
+    [
+      0.20242872834205627,
+      0.3371189832687378,
+      0.132860004901886
+    ]
+  ],
+  "roles": [
+    "SEA_Matte"
+  ],
+  "geometry_sha256": "71cb3f632912b301bc882c938bf140f387371315c0d3efbfe187202bcb16c0ee"
+}

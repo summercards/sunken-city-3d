@@ -50,8 +50,9 @@ var _wave_roll := 0.0
 const WATER_LEVEL := 1.12
 const VISUAL_SCENE = preload("res://scenes/props/reference_skiff.tscn")
 const RowingRig = preload("res://src/player/animation/rowing_rig.gd")
-## 巡航速度。网页版 `sailDuration = 曲线长度 / 3.6`，这里取同一量级。
-const SPEED := 2.6
+## 正式小船的普通巡航速度（上一版的 Shift 巡航速度）。
+const SPEED := 3.9
+const EXTRA_OAR_SWEEP := 0.03
 
 var model: Node3D
 const ACCEL := 2.2
@@ -212,7 +213,7 @@ func _animate_oars(delta: float) -> void:
 	var turn := clampf(_turn_rate / TURN_RATE, -1.0, 1.0)
 	var power_target := effort if _power_requested and _manual_hull != null and _manual_hull.power_rowing else 0.0
 	_power_blend = lerpf(_power_blend, power_target, 1.0 - exp(-6.0 * delta))
-	var state := RowingRig.sample_oars(_oar_l, _oar_r, Vector2(_stroke, _row_blend), effort, turn, delta, _power_blend)
+	var state := RowingRig.sample_oars(_oar_l, _oar_r, Vector2(_stroke, _row_blend), effort, turn, delta, _power_blend, EXTRA_OAR_SWEEP)
 	_stroke = state.x
 	_row_blend = state.y
 
@@ -234,6 +235,7 @@ func boarding_position() -> Vector3:
 func rowing_pose() -> Dictionary:
 	var pose := RowingRig.contacts(model.get_node("RowingSeat"), _oar_l, _oar_r)
 	pose["power"] = _power_blend
+	pose["extra_sweep"] = EXTRA_OAR_SWEEP
 	return pose
 
 

@@ -1,0 +1,51 @@
+{
+  "key": "guard",
+  "name": "方截面铁栏杆",
+  "asset_id": "SEA-SCENE-TFL1-GUARD",
+  "family": "guard",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 9000,
+  "collection": "母版 | guard | 方截面铁栏杆",
+  "bounds_m": [
+    4.28000020980835,
+    0.16599999368190765,
+    1.2235000133514404
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 29,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/guard/guard.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/guard/asset_manifest.json",
+  "source_sha256": "16009325c1f981d9278df1f3f48aac5198c15102baedaa0587bd994eda455768",
+  "source_faces": 78,
+  "collision_mesh_candidates": [
+    "guard.rail_upright_0",
+    "guard.rail_upright_1",
+    "guard.rail_upright_2",
+    "guard.rail_upright_3",
+    "guard.rail_upright_4",
+    "guard.rail_upright_5",
+    "guard.rail_upright_6",
+    "guard.rail_upright_7",
+    "guard.rail_upright_8",
+    "guard.rail_upright_9",
+    "guard.rail_upright_10",
+    "guard.rail_cap_0",
+    "guard.rail_cap_1"
+  ],
+  "mesh_objects": 13,
+  "triangles": 2444,
+  "glb_sha256": "0e8b367cf0e1b05b1a61b9b857f72ee70a1b65f3037314ae5517883de88058b9",
+  "glb_filename": "guard.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-GUARD"
+}

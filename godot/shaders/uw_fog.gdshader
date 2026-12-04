@@ -49,7 +49,7 @@ void fragment() {
 	float surface_fog = mix(max(ray_direction.y, 0.0) * surface_fog_gain,
 		1.0, smoothstep(140.0, 190.0, distance_m));
 	float fog = mix(normal_fog, surface_fog, surface_weight);
-	vec3 display_color = mix(uw_hdr_to_display(hdr), uw_gradient_display(SCREEN_UV, active_depth()), fog);
+	vec3 display_color = mix(uw_hdr_to_display(hdr), uw_fog_display_at_distance(SCREEN_UV, active_depth(), distance_m), fog);
 	ALBEDO = uw_display_to_hdr(display_color);
 	ALPHA = 1.0;
 }

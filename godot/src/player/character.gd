@@ -21,6 +21,9 @@ var body_pivot: Node3D
 var head_pivot: Node3D
 var left_arm: Node3D
 var right_arm: Node3D
+var item_socket: Marker3D
+var _carrying_keepsake := false
+var _keepsake_throw_left := 0.0
 var left_leg: Node3D
 var right_leg: Node3D
 var left_elbow: Node3D
@@ -210,6 +213,15 @@ func build() -> void:
 	limb_skinning=preload("res://src/avatar/avatar_limb_skinning.gd").new()
 	body_pivot.add_child(limb_skinning)
 	limb_skinning.configure(self)
+	var hand_bone := BoneAttachment3D.new()
+	hand_bone.name = "RightHandAttachment"
+	limb_skinning.add_child(hand_bone)
+	hand_bone.bone_name = "arm.R.tip"
+	item_socket = Marker3D.new()
+	item_socket.name = "ItemSocket"
+	item_socket.position = Vector3(0.0, -0.016, 0.034)
+	item_socket.rotation.y = PI
+	hand_bone.add_child(item_socket)
 	_item_receive.build(self)
 
 	# 潜水装备（默认隐藏，和网页版一致）
@@ -534,6 +546,7 @@ func _process(delta: float) -> void:
 			rate *= lerpf(1.0, 0.72, swim_reverse) * lerpf(1.0, 1.12, swim_sprint_blend)
 			_swim_phase = fposmod(_swim_phase + delta * rate, TAU)
 	_actions[_action].sample(self,delta)
+	_apply_keepsake_pose(delta)
 	var visible_progress:=action_progress()
 	if not playback.is_empty(): visible_progress=clampf((float(playback.elapsed)+delta)/float(playback.duration),0.0,1.0)
 	_avatar_visual.expression.sample(_t,_action,visible_progress,delta)
@@ -545,5 +558,23 @@ func _process(delta: float) -> void:
 			_action_events.append({"kind":"finished","id":completed.id,"token":completed.token})
 			_flush_action_events()
 	sync_visual_pose()
+
+func set_carrying_keepsake(value: bool) -> void:
+	_carrying_keepsake = value
+
+func animate_keepsake_throw() -> void:
+	_keepsake_throw_left = 0.32
+
+func _apply_keepsake_pose(delta: float) -> void:
+	var remaining := _keepsake_throw_left
+	_keepsake_throw_left = maxf(0.0, remaining - delta)
+	if _action not in ["idle", "walking"]: return
+	if remaining > 0.0:
+		var swing := sin(PI * (remaining / 0.32))
+		right_arm.rotation.x = lerpf(right_arm.rotation.x, -1.30, swing)
+		right_elbow.rotation.x = lerpf(right_elbow.rotation.x, -0.20, swing)
+	elif _carrying_keepsake:
+		right_arm.rotation.x = -0.24 + 0.08 * sin(_walk_phase)
+		right_elbow.rotation.x = -0.59
 
 func animation_state() -> String: return _action

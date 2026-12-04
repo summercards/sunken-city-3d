@@ -1,0 +1,40 @@
+{
+  "key": "rail_foundation",
+  "name": "沉水铁路路基",
+  "asset_id": "SEA-SCENE-TFL1-RAIL-FOUNDATION",
+  "family": "flooded_street",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 33000,
+  "collection": "母版 | rail_foundation | 二楼水线 v004",
+  "bounds_m": [
+    6.074679851531982,
+    6.074679851531982,
+    5.059999942779541
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_version": "v004",
+  "source": "art_source/scenes/tunnel_floor_01/v004/component_packages/rail_foundation/rail_foundation.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v004/component_packages/rail_foundation/asset_manifest.json",
+  "instances": 7,
+  "source_sha256": "35b61c43aeae2c237a43982b97b312931d2400944cd48f0d976d8e0500db08a6",
+  "source_faces": 870,
+  "collision_mesh_candidates": [
+    "rail_foundation.foundation_core"
+  ],
+  "mesh_objects": 145,
+  "triangles": 27260,
+  "glb_sha256": "e1eeb13a20cfdf67ac2888ef67b85c1574a003e6de054b86ef5e82b16bc34054",
+  "glb_filename": "rail_foundation.glb",
+  "version": "v004",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-RAIL-FOUNDATION"
+}

@@ -63,11 +63,11 @@ func _run() -> void:
 		# 静态相机 A/B：冻结模型和焦散，暂时隐藏动态装饰及人物/HUD。
 		var deco: Node3D = uw.get("deco")
 		# 保留灯光：不能隐藏 Deco 根节点，灯也在其中。
+		# 递归隐藏：鱼的几何可能挂在 deco 的子层，只隐藏直接子级会留下会动的装饰。
 		var hidden: Array = []
-		for n in deco.get_children():
-			if n is GeometryInstance3D and n.visible:
-				n.hide()
-				hidden.append(n)
+		for n in _visible_geometry(deco):
+			n.hide()
+			hidden.append(n)
 		var diver: Node3D = uw.get("_diver")
 		diver.hide()
 		uw.get("_marker_layer").hide()
@@ -111,6 +111,14 @@ func _run() -> void:
 	for i in 3:
 		await process_frame
 	quit(0 if restored and failures == 0 else 1)
+
+func _visible_geometry(root: Node) -> Array:
+	var out: Array = []
+	for child in root.get_children():
+		if child is GeometryInstance3D and child.visible:
+			out.append(child)
+		out.append_array(_visible_geometry(child))
+	return out
 
 func _save(name: String) -> Image:
 	for i in 4:

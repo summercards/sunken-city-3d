@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/zone_scene.gd" id="1_zone"]
+[ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="2_walk"]
+[ext_resource type="Script" path="res://src/navigation/landing_point.gd" id="3_landing"]
+[ext_resource type="PackedScene" path="res://scenes/workshop_buildings/shell_rect_1794338160_71001671/revision_0001/building.tscn" id="4_house_a"]
+[ext_resource type="PackedScene" path="res://scenes/workshop_buildings/shell_l_1794338160_71001671/revision_0001/building.tscn" id="5_house_b"]
+[ext_resource type="PackedScene" path="res://scenes/workshop_buildings/workshop_001/revision_0001/building.tscn" id="6_house_c"]
+[ext_resource type="PackedScene" path="res://scenes/town/trees/town_tree_birch.tscn" id="7_tree_birch"]
+[ext_resource type="PackedScene" path="res://scenes/town/trees/town_tree_camphor.tscn" id="8_tree_camphor"]
+[ext_resource type="PackedScene" path="res://scenes/town/trees/town_tree_maple.tscn" id="9_tree_maple"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_matte"]
+resource_name = "SEA_Matte"
+albedo_color = Color(0.38, 0.52, 0.46, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+resource_name = "SEA_Metal"
+albedo_color = Color(0.22, 0.38, 0.4, 1)
+metallic = 0.48
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_gloss"]
+resource_name = "SEA_Gloss"
+albedo_color = Color(0.73, 0.78, 0.62, 1)
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="Mat_emission"]
+resource_name = "SEA_Emission"
+albedo_color = Color(0.95, 0.62, 0.28, 1)
+emission_enabled = true
+emission = Color(0.35, 0.12, 0.03, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="Mesh_deck"]
+size = Vector3(18, 0.2, 22)
+
+[sub_resource type="BoxMesh" id="Mesh_road"]
+size = Vector3(5.2, 0.16, 34)
+
+[sub_resource type="BoxMesh" id="Mesh_patch"]
+size = Vector3(12, 0.08, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_dock"]
+size = Vector3(8, 0.4, 3)
+
+[node name="TownHarbor" type="Node3D"]
+script = ExtResource("1_zone")
+zone_id = "town"
+zone_label = "海上小镇"
+water_layer = "amphibious"
+water_layer_role = "entity"
+metadata/asset_id = "SEA-SCENE-TOWN-HARBOR"
+metadata/building_class = "above_water"
+metadata/town_size = Vector2(200, 200)
+metadata/road_logic = "waterways_are_primary_routes"
+metadata/palette_roles = ["SEA_Matte", "SEA_Metal", "SEA_Gloss", "SEA_Emission"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="HarborIsland" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_deck")
+material_override = SubResource("Mat_matte")
+position = Vector3(72, 1.22, 96)
+
+[node name="MarketIsland" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_deck")
+material_override = SubResource("Mat_matte")
+position = Vector3(112, 1.22, 112)
+
+[node name="EastIsland" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_deck")
+material_override = SubResource("Mat_matte")
+position = Vector3(150, 1.22, 142)
+
+[node name="NorthSouthWaterway" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_road")
+material_override = SubResource("Mat_metal")
+position = Vector3(102, 0.86, 132)
+
+[node name="EastWestWaterway" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_road")
+material_override = SubResource("Mat_metal")
+position = Vector3(128, 0.86, 132)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="FootBridgeMain" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_road")
+material_override = SubResource("Mat_matte")
+position = Vector3(92, 1.46, 104)
+rotation = Vector3(0, 0.35, 0)
+scale = Vector3(0.62, 1, 0.68)
+
+[node name="FootBridgeEast" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_road")
+material_override = SubResource("Mat_matte")
+position = Vector3(132, 1.46, 137)
+rotation = Vector3(0, -0.7, 0)
+scale = Vector3(0.58, 1, 0.55)
+
+[node name="HarborGrass" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_patch")
+material_override = SubResource("Mat_gloss")
+position = Vector3(72, 1.37, 96)
+
+[node name="MarketGrass" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_patch")
+material_override = SubResource("Mat_gloss")
+position = Vector3(112, 1.37, 112)
+rotation = Vector3(0, 0.08, 0)
+
+[node name="EastGrass" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_patch")
+material_override = SubResource("Mat_gloss")
+position = Vector3(150, 1.37, 142)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="TownLightNorth" type="MeshInstance3D" parent="Models"]
+mesh = SubResource("Mesh_patch")
+material_override = SubResource("Mat_emission")
+position = Vector3(101.7, 1.46, 114)
+scale = Vector3(0.12, 0.3, 0.12)
+
+[node name="House_01" parent="Models" instance=ExtResource("4_house_a")]
+position = Vector3(66, 1.42, 93)
+rotation = Vector3(0, -0.18, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="House_02" parent="Models" instance=ExtResource("5_house_b")]
+position = Vector3(109, 1.42, 108)
+rotation = Vector3(0, 0.35, 0)
+scale = Vector3(0.66, 0.66, 0.66)
+
+[node name="House_03" parent="Models" instance=ExtResource("6_house_c")]
+position = Vector3(148, 1.42, 142)
+rotation = Vector3(0, -0.28, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="House_04" parent="Models" instance=ExtResource("4_house_a")]
+position = Vector3(118, 1.42, 158)
+rotation = Vector3(0, 0.55, 0)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Vegetation" type="Node3D" parent="."]
+metadata/visual_only = true
+
+[node name="Birch_01" parent="Vegetation" instance=ExtResource("7_tree_birch")]
+position = Vector3(61, 1.32, 103)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="Birch_02" parent="Vegetation" instance=ExtResource("7_tree_birch")]
+position = Vector3(84, 1.32, 88)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Camphor_01" parent="Vegetation" instance=ExtResource("8_tree_camphor")]
+position = Vector3(100, 1.32, 101)
+rotation = Vector3(0, -0.45, 0)
+scale = Vector3(0.48, 0.48, 0.48)
+
+[node name="Camphor_02" parent="Vegetation" instance=ExtResource("8_tree_camphor")]
+position = Vector3(132, 1.32, 125)
+rotation = Vector3(0, 0.62, 0)
+scale = Vector3(0.56, 0.56, 0.56)
+
+[node name="Maple_01" parent="Vegetation" instance=ExtResource("9_tree_maple")]
+position = Vector3(164, 1.32, 132)
+rotation = Vector3(0, 0.2, 0)
+scale = Vector3(0.52, 0.52, 0.52)
+
+[node name="Maple_02" parent="Vegetation" instance=ExtResource("9_tree_maple")]
+position = Vector3(136, 1.32, 166)
+rotation = Vector3(0, -0.7, 0)
+scale = Vector3(0.44, 0.44, 0.44)
+
+[node name="WalkAreas" type="Node3D" parent="."]
+
+[node name="TownWalk" type="Node3D" parent="WalkAreas"]
+script = ExtResource("2_walk")
+area_id = "town_walk"
+zone_id = "town"
+surface_y = 1.42
+span_min = 1.25
+span_max = 1.58
+scene_collision = true
+rects = [Rect2(63, 87, 18, 18), Rect2(103, 103, 18, 18), Rect2(141, 133, 18, 18), Rect2(76, 96, 25, 3.2), Rect2(119, 128, 25, 3.2), Rect2(55, 88, 14, 5.2)]
+
+[node name="Landing_main" type="Marker3D" parent="WalkAreas/TownWalk"]
+position = Vector3(60, 1.42, 90)
+script = ExtResource("3_landing")
+landing_label = "海上小镇西码头"
+
+[node name="BoatPark" type="Marker3D" parent="WalkAreas/TownWalk/Landing_main"]
+position = Vector3(-7, -0.3, 0)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="DockEdge" type="Marker3D" parent="WalkAreas/TownWalk/Landing_main"]
+position = Vector3(-3.4, 0, 0)
+
+[node name="DockingArea" type="Area3D" parent="WalkAreas/TownWalk/Landing_main/DockEdge"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WalkAreas/TownWalk/Landing_main/DockEdge/DockingArea"]
+shape = SubResource("Shape_dock")
+

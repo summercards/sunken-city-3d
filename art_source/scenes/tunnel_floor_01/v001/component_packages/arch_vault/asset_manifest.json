@@ -1,0 +1,43 @@
+{
+  "key": "arch_vault",
+  "name": "隧道中段拱顶",
+  "asset_id": "SEA-SCENE-TFL1-ARCH-VAULT",
+  "family": "tunnel",
+  "role": "solid",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 13000,
+  "collection": "母版 | arch_vault | 隧道中段拱顶",
+  "bounds_m": [
+    6.860000133514404,
+    2.5,
+    10.1899995803833
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 5,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/arch_vault/arch_vault.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/arch_vault/asset_manifest.json",
+  "source_sha256": "1ff67674d6b58245a30a6b2b03ea540c9a52a8f73de433f51e6500878cb0a36b",
+  "source_faces": 48,
+  "collision_mesh_candidates": [
+    "arch_vault.masonry_over_arch",
+    "arch_vault.arch_wall_top_-1",
+    "arch_vault.arch_long_jamb_-1",
+    "arch_vault.arch_wall_top_1",
+    "arch_vault.arch_long_jamb_1"
+  ],
+  "mesh_objects": 5,
+  "triangles": 1228,
+  "glb_sha256": "5c4b2832079dfa15121835100f5ce5ee6f95975bb786150fabf4c755672a2d96",
+  "glb_filename": "arch_vault.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-ARCH-VAULT"
+}

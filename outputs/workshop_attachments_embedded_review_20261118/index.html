@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>建筑工坊 · 内嵌外挂审阅｜2026.11.18</title>
+<style>
+:root{color-scheme:dark;--bg:#0d141c;--panel:#141f2a;--line:#314253;--text:#edf2f7;--muted:#b5c3d0;--accent:#f0c270;--mint:#9edbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.75}main{max-width:1440px;margin:auto;padding:30px 40px 70px}section+section{margin-top:70px;padding-top:38px;border-top:1px solid var(--line)}h1,h2,h3,p{margin:0 0 15px}h1{font-size:30px;line-height:1.45;font-weight:650}h2{font-size:26px}h3{font-size:20px}p:last-child{margin-bottom:0}.eyebrow{color:var(--accent);font-size:16px;letter-spacing:.12em;margin-bottom:8px}.lead{font-size:21px;color:var(--mint)}.muted,small,figcaption{color:var(--muted);font-size:16px}a{color:#abd4ff;text-underline-offset:4px}button{font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#1a2938;color:var(--text);padding:8px 17px}button:hover{border-color:var(--accent)}button[aria-pressed="true"]{background:#3d3525;border-color:var(--accent);color:#ffe2a9}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.divider{width:1px;height:25px;background:var(--line);margin:0 5px}figure{margin:0}#screenshot{display:block;width:100%;height:auto;background:#101923;border:1px solid var(--line);border-radius:10px}figcaption{padding-top:12px;display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}.chip{display:inline-block;font-size:16px;border:1px solid var(--line);border-radius:20px;padding:2px 12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.card{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.steps{list-style:none;counter-reset:step;margin:20px 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.steps li{counter-increment:step;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.steps li:before{content:"0" counter(step);display:block;color:var(--accent);font-size:16px;margin-bottom:8px}.steps b{display:block;margin-bottom:6px}.steps span{font-size:16px;color:var(--muted)}code{font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;color:#d4e2ee}.layers{display:grid;gap:10px}.layer{border:1px solid var(--line);border-radius:8px;padding:12px 16px}.layer strong{color:var(--mint)}.arrow{color:var(--muted);text-align:center;font-size:16px}.files{list-style:none;margin:10px 0;padding:0}.files li{margin:7px 0}.note{border-left:3px solid var(--accent);padding:6px 0 6px 18px;color:var(--muted);font-size:16px;margin:22px 0}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}.table-scroll{overflow-x:auto}.ok{color:var(--mint)}.report-links{display:flex;gap:14px 22px;flex-wrap:wrap;margin:20px 0;font-size:16px}details{margin-top:22px;padding:18px 22px;border:1px solid var(--line);border-radius:10px}summary{cursor:pointer;color:var(--text)}details p,details li{font-size:16px;color:var(--muted)}details ul{padding-left:24px}.gate{padding:18px 22px;background:#29251e;border:1px solid #665638;border-radius:10px;margin:28px 0 0;font-size:16px}footer{margin-top:32px;color:var(--muted);font-size:16px}@media(max-width:900px){main{padding:22px 20px 50px}.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}h1{font-size:26px}}@media(max-width:560px){.steps{grid-template-columns:1fr}.divider{display:none}h1{font-size:23px}.lead{font-size:19px}}
+</style>
+</head>
+<body><main>
+<section id="screens" aria-labelledby="title">
+<p class="eyebrow">SEA / 建筑工坊 / 2026.11.18</p>
+<h1 id="title">外挂回到建筑工坊，不另开独立 Dock</h1>
+<p class="lead">建筑工坊→外挂，就在当前房屋上挂放/点选/编辑/随作品保存</p>
+<div class="toolbar" aria-label="真实截图选择">
+<div class="group" role="group" aria-label="页面"><button type="button" data-mode="gallery" aria-pressed="true">图库</button><button type="button" data-mode="layout" aria-pressed="false">编辑</button><button type="button" data-mode="live" aria-pressed="false">嵌入实景</button></div>
+<span class="divider"></span>
+<div class="group" role="group" aria-label="截图尺寸"><span class="muted">尺寸</span><button type="button" data-size="1280x800" aria-pressed="true">1280×800</button><button type="button" data-size="1000x700" aria-pressed="false">1000×700</button><button type="button" data-size="860x600" aria-pressed="false">860×600</button></div>
+<span class="chip">只切换真实截图 · 非 Godot 交互模拟</span></div>
+<figure><img id="screenshot" src="workshop_attachments_gallery_1280x800.png" width="1280" height="800" alt="真实建筑工坊内嵌外挂图库，1280×800截图，左栏已滚动">
+<figcaption><span id="caption" aria-live="polite">图库 · 1280×800；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。</span><a id="original" href="workshop_attachments_gallery_1280x800.png" target="_blank" rel="noopener">查看原图</a></figcaption></figure>
+<p class="muted" style="margin-top:16px">32 类 / 96 个既有状态资产未改，仅复用；本轮不重拷素材，也不宣称对全部三态进行了新的美术验收。截图来自本轮最终隔离工程，不使用旧 r10b 页面来源。</p>
+</section>
+<section id="workflow" aria-labelledby="workflow-title">
+<p class="eyebrow">操作与作品结构</p><h2 id="workflow-title">当前房屋上完成，顶部保存成完整作品</h2>
+<ol class="steps">
+<li><b>进入「外挂」</b><span>在建筑工坊顶部模块导航中选择「外挂」，仍使用中央当前房屋预览。</span></li>
+<li><b>选择类别与三态</b><span>左栏选类别、全新 / 破损 / 残破；左栏可滚动，图库选择组件。</span></li>
+<li><b>拖放，或编辑后贴面</b><span>把图库项拖到中央真实墙面 / 屋顶；也可点「编辑组件」后用「贴到当前房屋」，再点击有效表面。</span></li>
+<li><b>点选实例再应用</b><span>点选已挂实例，修改文字、尺寸、style、condition，点「应用到选中外挂」。未应用输入不等于已保存实例。</span></li>
+<li><b>步移、复制与撤销</b><span>坐标轴按钮以 0.01–1 m 步距微调，继续遵守实际 surface 支撑；可复制、删除，并用撤销 / 重做回退。</span></li>
+<li><b>顶部「保存烘焙」</b><span>房屋与外挂一起保存为作品。回编正式场景后，Ctrl+S 是手动保存正式场景，不是工坊「保存烘焙」按钮。</span></li>
+</ol>
+<div class="grid">
+<article class="card"><h3>分层，而非重造房屋生成器</h3>
+<div class="layers" aria-label="作品分层示意"><div class="layer"><strong>building.work.tscn</strong> · 完整作品入口</div><div class="arrow">组合两个独立层 ↓</div><div class="layer">Asset → <code>building.tscn</code><br><small>纯房屋；壳体内核 <code>src/workshop</code> 完全无 diff</small></div><div class="layer">Attachments → <code>building.attachments.tscn</code><br><small>外挂实例；编辑层复用已有能力，不另抄新 generator</small></div></div>
+<p class="muted" style="margin-top:18px">配方元数据指纹与稳定实例 ID 随作品保留；ghost 不进入作品。失败保留输入与历史。删除后的孤立 dirty 缓存不再锁保存，仍可撤销恢复；手调回原值会新增历史，不冒充 undo。</p>
+</article>
+<article class="card"><h3>保存 8 文件 · 其中 3 个新增旁车</h3>
+<ul class="files"><li><code>building.recipe.json</code> · 房屋配方</li><li><code>catalog_snapshot.json</code> · 目录快照</li><li><code>candidate_manifest.json</code> · 候选清单</li><li><code>ledger.json</code> · 候选账目</li><li><code>building.tscn</code> · 纯房屋场景</li><li><code>building.attachments.json</code> · 新增：外挂数据</li><li><code>building.attachments.tscn</code> · 新增：外挂场景</li><li><code>building.work.tscn</code> · 新增：完整作品场景</li></ul>
+<p class="muted">完整作品可独立打开加载；旧 5 文件房屋仍兼容为无外挂作品。本审阅包只含图、报告与页面，不额外复制作品或 96 个既有资产。</p></article>
+</div>
+<p class="note">场景回编沿用已有 layer context：只有实际改动外挂才替换房屋 / 外挂双层，作为单次 undo；外挂快照相同则只替 Asset，保留原外挂层及所有子节点身份。场景外挂并发改动会拒绝替换，但保留磁盘新 revision；其他同款实例与 Main 摆位不动。</p>
+</section>
+<section id="evidence" aria-labelledby="evidence-title">
+<p class="eyebrow">真实证据与边界</p><h2 id="evidence-title">原报告照拷，验收范围分开列</h2>
+<div class="grid">
+<article class="card"><h3>本轮最终最小回归</h3><div class="table-scroll"><table><thead><tr><th>检查项</th><th>checks / failures</th><th>exit / unexpected</th></tr></thead><tbody><tr><td>内嵌外挂 GUI</td><td class="ok">323 / 0</td><td>0 / []</td></tr><tr><td>外挂逻辑</td><td class="ok">129 / 0</td><td>0 / []</td></tr><tr><td>建筑工坊回归</td><td class="ok">1506 / 0</td><td>0 / []</td></tr><tr><td>场景装配回归</td><td class="ok">159 / 0</td><td>0 / []</td></tr><tr><td>原外挂回归</td><td class="ok">328 / 0</td><td>0 / []</td></tr></tbody></table></div><p class="muted" style="margin-top:15px">五项均为 source_consistent=true；asset import exit=0、unexpected_errors=[]。独立 switch：336 / 0，exit=0、unexpected_errors=[]，导入 exit=0。不是全工程总签署。</p></article>
+<article class="card"><h3>三尺寸布局门禁</h3><p class="muted">取自 GUI 原报告 layouts：预览宽 ≥52%、高 ≥60%；这是面积比，不是跨应用 FPS。</p><div class="table-scroll"><table><thead><tr><th>目标尺寸</th><th>真实预览</th><th>宽 / 高占比</th><th>门禁</th></tr></thead><tbody><tr><td>1280×800</td><td>957×569</td><td>74.77% / 71.12%</td><td class="ok">满足</td></tr><tr><td>1000×700</td><td>712×469</td><td>71.20% / 67.00%</td><td class="ok">满足</td></tr><tr><td>860×600</td><td>572×369</td><td>66.51% / 61.50%</td><td class="ok">满足</td></tr></tbody></table></div><p class="muted" style="margin-top:15px">隐藏右 Dock 导致的祖先最小高度问题已修；当前静态源码的冷编辑器 screen / parent 实测同为 1346×836，作用域内矩形已核对。</p></article>
+</div>
+<div class="report-links"><a href="review_report.json">最终外层报告</a><a href="workshop_attachments_editor_report.json">内嵌 GUI 原报告</a><a href="workshop_attachments_logic_report.json">逻辑原报告</a><a href="switch_outer_report.json">独立 switch 外层</a><a href="switch_report.json">独立 switch 内层</a><a href="manifest.json">来源 / SHA256 / 静态检查清单</a></div>
+<details open><summary>自动 GUI、直接调用与未测范围</summary><ul>
+<li><strong>自动 GUI：</strong>Window.push_input + Window.warp_mouse 同步原生 drag 查询，覆盖 Control 命中 / viewport drop / ack 链；这是引擎窗口输入，不是人工 OS 鼠标，也不签 OS 焦点。</li>
+<li><strong>直接方法：</strong>scene context 双层保存、节点身份、单次 undo、并发拒绝、生产拾取射线遮挡端口等，与自动 GUI 分列。129 项为 Data / EditorStore 逻辑，不冒充真实渲染。</li>
+<li><strong>旧失败不洗白：</strong>原 Input.parse_input_event 焦点路径的 failed 报告保留在原验证目录，未改写为通过，也不混入本轮交付 ZIP。</li>
+<li><strong>预期警告：</strong>包含坏草稿拒绝的 WARNING；unexpected_errors=[] 不等于 0 warning。原始 warning 内容保留在报告内。</li>
+<li><strong>独立 switch 边界：</strong>旧结构迁移是模拟，不是真实热重载；timer 用真实 timeout 信号触发，不是等待自然到期；不签物理按住鼠标跨标签捕获。其余限制见独立原报告。</li>
+<li><strong>未执行 / 未签：</strong>本次组装不启动 Godot；不签 production Main、性能、人工鼠标或用户美术终审。本页面只做本地路径 / 数据 / SHA / PNG / ZIP 静态校验，没有真实浏览器交互验收。</li>
+</ul></details>
+<div class="gate"><strong>全库门禁说明</strong><br>本轮内嵌323/0、作品逻辑129/0、房屋1506/0、场景装配159/0、原外挂328/0、独立切换336/0，导入与各进程exit0、unexpected=[]。15个明确目标快照一致；全库同步539项、正式检查540项问题，均exit1（46功能、1105源、1883运行）。既有候选输出根扫描及其他漂移/断链保留，不造空目录、不批量重签，不表示全工程或生产Main通过。</div>
+<footer>7 张原始 PNG + 5 份原始 JSON + 本页 + manifest。无密钥、无旧日志、无外部字体或网络依赖。只交付可视证据，不伪造 Godot 操作。</footer>
+</section></main>
+<script id="screenshot-data" type="application/json">[{"mode": "gallery", "size": "1280x800", "src": "workshop_attachments_gallery_1280x800.png", "width": 1280, "height": 800, "caption": "图库 · 1280×800；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。"}, {"mode": "gallery", "size": "1000x700", "src": "workshop_attachments_gallery_1000x700.png", "width": 1000, "height": 700, "caption": "图库 · 1000×700；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。"}, {"mode": "gallery", "size": "860x600", "src": "workshop_attachments_gallery_860x600.png", "width": 860, "height": 600, "caption": "图库 · 860×600；左栏已滚动，最上方类别选择不在当前截图内，向上滚动可见。"}, {"mode": "layout", "size": "1280x800", "src": "workshop_attachments_layout_1280x800.png", "width": 1280, "height": 800, "caption": "编辑 · 1280×800；真实内嵌编辑页，左栏可滚动查看参数与操作。"}, {"mode": "layout", "size": "1000x700", "src": "workshop_attachments_layout_1000x700.png", "width": 1000, "height": 700, "caption": "编辑 · 1000×700；真实内嵌编辑页，左栏可滚动查看参数与操作。"}, {"mode": "layout", "size": "860x600", "src": "workshop_attachments_layout_860x600.png", "width": 860, "height": 600, "caption": "编辑 · 860×600；真实内嵌编辑页，左栏可滚动查看参数与操作。"}, {"mode": "live", "size": "1023x605", "src": "workshop_attachments_embedded_live.png", "width": 1023, "height": 605, "caption": "嵌入实景 · 原始截图实际为1023×605，不冒称1280×800。"}]</script>
+<script>
+'use strict';
+const shots = JSON.parse(document.getElementById('screenshot-data').textContent);
+let mode = 'gallery';
+let size = '1280x800';
+const image = document.getElementById('screenshot');
+const caption = document.getElementById('caption');
+const original = document.getElementById('original');
+function renderScreenshot() {
+  const shot = shots.find(item => item.mode === mode && (mode === 'live' || item.size === size));
+  if (!shot) return;
+  image.src = shot.src;
+  image.width = shot.width;
+  image.height = shot.height;
+  image.alt = shot.caption;
+  original.href = shot.src;
+  caption.textContent = shot.caption;
+  document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+  document.querySelectorAll('[data-size]').forEach(button => button.setAttribute('aria-pressed', String(mode !== 'live' && button.dataset.size === size)));
+}
+document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+  mode = button.dataset.mode;
+  renderScreenshot();
+}));
+document.querySelectorAll('[data-size]').forEach(button => button.addEventListener('click', () => {
+  size = button.dataset.size;
+  if (mode === 'live') mode = 'gallery';
+  renderScreenshot();
+}));
+</script></body></html>

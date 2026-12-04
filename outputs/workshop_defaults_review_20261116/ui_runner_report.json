@@ -1,0 +1,88 @@
+{
+  "label": "workshop-defaults-delivery",
+  "run_dir": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20",
+  "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20",
+  "head": "ae1d431bdd64efd2d06593d0aedb674c97fb3cbf",
+  "working_tree": " M GDD_V1.0.md\n M assets/registry/runtime_resource_inventory.json\n M docs/development/2026-11-14_random_house_independent_tree_workshop.md\n M docs/features/workshop/ledger.md\n M docs/features/workshop/spec.md\n M godot/addons/building_workshop/editor_screen.gd\n M godot/addons/building_workshop/upgrade_verification.gd\n M godot/src/workshop/recipe.gd\n M godot/src/workshop/shell_union_geometry.gd\n M godot/tests/test_scene_assembly_editor.gd\n M godot/tests/test_workshop_shell.gd\n M scripts/run_verification.py\n?? godot/src/workshop/generation_adjustment.gd\n?? godot/tests/test_workshop_adjustment.gd\n?? outputs/house_tree_review_20261115.zip\n?? outputs/house_tree_review_20261115/\n?? outputs/plant_canopy_review_20261115.zip\n?? outputs/plant_canopy_review_20261115/\n?? outputs/scene_assembly_review_20261115/\n?? outputs/workshop_defaults_review_20261116/\n",
+  "renderer": "per check; visual-* always use real renderer",
+  "results": {
+    "editor-workshop-upgrade": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-workshop-upgrade.log",
+      "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-workshop-upgrade",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--editor",
+        "--",
+        "--workshop-upgrade-verify",
+        "--skip-title"
+      ]
+    },
+    "editor-scene-assembly": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-scene-assembly.log",
+      "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/editor-scene-assembly",
+      "renderer": "real",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project",
+        "--resolution",
+        "1280x800",
+        "--fixed-fps",
+        "60",
+        "--editor",
+        "--",
+        "--scene-assembly-verify",
+        "--skip-title"
+      ]
+    },
+    "workshop-adjustment": {
+      "exit_code": 0,
+      "passed": true,
+      "expected_errors": [],
+      "unexpected_errors": [],
+      "completion_marker": true,
+      "failure_labels": [],
+      "removed_nodes": [],
+      "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/workshop-adjustment.log",
+      "user_data_name": "sea-verification/20261116-015632-workshop-defaults-delivery-90bc20/workshop-adjustment",
+      "renderer": "headless",
+      "command": [
+        "/Applications/Godot.app/Contents/MacOS/Godot",
+        "--path",
+        "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/project",
+        "--headless",
+        "--script",
+        "res://tests/test_workshop_adjustment.gd",
+        "--",
+        "--skip-title"
+      ]
+    }
+  },
+  "source_overlay": null,
+  "asset_import": {
+    "exit_code": 0,
+    "log": "/Users/zyq/work/sea-work/verification/20261116-015632-workshop-defaults-delivery-90bc20/asset-import.log",
+    "unexpected_errors": []
+  }
+}

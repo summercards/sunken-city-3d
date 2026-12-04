@@ -163,3 +163,15 @@ b2-session51/0、reset-atomic98/0、transactions103/0 PASS/exit0；集成B19入�
 ## 2026-11-20 正式世界总集成门禁
 
 R02/R04/R07：原完整入口及三 Autoload 隔离重启通过，zone1 往返恢复原 Main。R09 白盒入口现状不变；正式入口候选未落地。 部署状态不变，结果及未验边界见[开发与证据](../../development/2026-11-20_formal_world_integration.md)。
+
+## 2026-12-01 统一 21:9 游戏画幅（历史版本）
+
+| 对应设计条款 | 实施状态 | 证据 |
+|---|---|---|
+| SEA-BOOT-R11 | 曾设定 2100×900 逻辑视口、1400×600 默认桌面窗口。`canvas_items` 保持等比，非 21:9 宿主留边；该画幅由下方 16:9 修订取代。 | 历史实测记录见[本轮记录](../../development/2026-12-01_camera_start_widescreen.md)。 |
+
+## 2026-12-01 统一 16:9 游戏画幅（现行）
+
+| 对应设计条款 | 实施状态 | 证据 |
+|---|---|---|
+| SEA-BOOT-R11 | `project.godot` 现设定 1600×900 逻辑视口、1280×720 默认桌面窗口。`canvas_items` 保持等比，非 16:9 宿主留边；启动入口、相机参数和存档未改。 | `start-16x9-final`：camera、onboarding、visual-title-screen、visual-formal-default-launch、visual-formal-surface-handoff 均 exit 0；`16x9-room-rerun` room exit 0、`dive-control` exit 0。截图均为 1280×720。 |

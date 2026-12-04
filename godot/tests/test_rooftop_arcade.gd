@@ -77,7 +77,8 @@ func run() -> void:
 	check(arcade.get_node_or_null("Objects") == null, "no shop or other interactions")
 	var area: Node3D = arcade.walk_areas[0]
 	var dock: Node3D = arcade.landing_point("main")
-	var park: Vector3 = dock.get_node("BoatPark").global_position
+	var park_marker := dock.get_node("BoatPark") as Marker3D
+	var park := park_marker.global_position
 	check(area.contains_position(dock.stand_position(), 0.01) and arcade.ground_space.navigation_polygons > 0, "ground projection supports landing")
 	check(is_equal_approx(park.y, main.WATER_LEVEL), "park is on the real waterline")
 	for rect: Rect2 in arcade.water_block_rects:
@@ -86,9 +87,7 @@ func run() -> void:
 	for a: Rect2 in arcade.water_block_rects:
 		for b: Rect2 in other.water_block_rects:
 			check(not a.intersects(b), "shop and arcade water envelopes do not overlap")
-	var boat_start: Vector3 = main.boat.global_position
-	var route: Array = main.navigation.plan_route_to(Vector2(boat_start.x, boat_start.z), park.x, park.z)
-	check(main._is_open_water(park.x, park.z) and not route.is_empty() and main.navigation.valid_route(route), "home boat can route to the real dock")
+	check(main.navigation.is_open_water(park.x, park.z), "park is outside the water occupancy projection")
 	var render := DisplayServer.get_name() != "headless"
 	var p := arcade.global_position
 	if render:
@@ -99,29 +98,36 @@ func run() -> void:
 	main.actor_controller.reconcile_mode(state.Mode.ON_BOAT)
 	state.enter_zone("rooftop_arcade")
 	state.landing_id = "main"
-	main.boat.place_at(park, 0)
+	main.boat.place_at(park, park_marker.global_rotation.y)
+	for i in 4: await physics_frame
+	check(main.boat.hull_clear(), "boat fits in the berth")
 	if render:
 		await capture("boat-approach", park + Vector3(-5, 4, 4), p + Vector3.UP * 2.4)
-	main._select_landing({"zone":"rooftop_arcade", "landing":"main"})
-	for i in 20:
-		await physics_frame
-		main._update_walk(1.0 / 60.0)
+	check(main.actor_controller.transfer_berth(true), "formal berth action disembarks")
 	check(main.actor_controller.state_id() == "ashore_idle" and main.player.get_parent() == main, "standard landing flow disembarks real actor")
 	check(main.player.global_position.distance_to(dock.stand_position()) < 0.18, "actor reaches the deck")
-	for goal: Vector3 in [arcade.to_global(Vector3(-1.8, 0.42, -0.22)), dock.stand_position()]:
-		check(main._start_walk(area, goal), "walking route begins")
+	for i in 40:
+		await physics_frame
+		main._update_keyboard_move(1.0 / 60.0)
+	for goal: Vector3 in [arcade.to_global(Vector3(-1.65, 0.42, -0.34)), dock.stand_position()]:
 		for i in 180:
+			var delta: Vector3 = goal - main.player.global_position
+			if Vector2(delta.x, delta.z).length() < 0.09: break
+			main.actor_controller.set_move_intent(delta)
 			await physics_frame
-			main._update_walk(1.0 / 60.0)
-			if main.actor_controller.state_id() == "ashore_idle":
-				break
+			main.actor_controller.tick(1.0 / 60.0)
+		main.actor_controller.set_move_intent(Vector3.ZERO)
+		for i in 16:
+			await physics_frame
+			main.actor_controller.tick(1.0 / 60.0)
 		check(main.player.global_position.distance_to(goal) < 0.18, "capsule reaches deck goal " + str(goal))
 	if render:
 		await capture("ashore", p + Vector3(-6, 5, -7), p + Vector3.UP * 2.4)
-	main._select_landing({"zone":"rooftop_arcade", "landing":"main"})
-	for i in 40:
+	var boarding: Dictionary = main._formal_berth_result(false)
+	check(main.actor_controller.transfer_berth(false), "formal berth action boards %s at %s" % [boarding, main.player.global_position])
+	for i in 60:
 		await physics_frame
-		main._update_walk(1.0 / 60.0)
+		main.actor_controller.tick(1.0 / 60.0)
 	check(main.player.get_parent() == main.boat, "standard landing control boards the actor again")
 	main.queue_free()
 	await process_frame

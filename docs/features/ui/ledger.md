@@ -408,3 +408,9 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 - 主线程已提供 UI 19/0、`performance-equivalence` 19/0、interactor 15/0，以及 `click`、`keyboard-panels`、`pick-mesh`、facing 通过。本次仅回填已提供结果，未新增测试或本地复跑，不以逻辑通过代签最终视觉。
 
 [主记录](../../development/2026-11-11_performance_optimization.md)由主线程建立；最终视觉、存档及经营回归仍处理中，本节不预签完整验收。
+
+## 2026-12-03 设计坐标不进入玩家界面
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-UI-R61 | 按用户要求撤回海面、游戏内航海图和潜水 HUD 的坐标显示，保留原有的界面和位置查询。[撤回与验证记录](../../development/2026-12-03_sea_surface_coordinate_grid.md#仅供设计的坐标)。 |

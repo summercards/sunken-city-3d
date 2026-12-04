@@ -1,0 +1,42 @@
+{
+  "key": "deck_core_right",
+  "name": "右楼梯井楼板",
+  "asset_id": "SEA-SCENE-TFL1-DECK-CORE-RIGHT",
+  "family": "deck",
+  "role": "walk",
+  "building_class": "above_water",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 12000,
+  "collection": "母版 | deck_core_right | 右楼梯井楼板",
+  "bounds_m": [
+    8.399999618530273,
+    8.319999694824219,
+    0.20000000298023224
+  ],
+  "datum_to_pivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": 3,
+  "source": "art_source/scenes/tunnel_floor_01/v001/component_packages/deck_core_right/deck_core_right.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v001/component_packages/deck_core_right/asset_manifest.json",
+  "source_sha256": "295c731837c99c80f178f04e2045a016db73366bae20b8481919d45b6cf489f8",
+  "source_faces": 24,
+  "collision_mesh_candidates": [
+    "deck_core_right.concrete_0",
+    "deck_core_right.concrete_1",
+    "deck_core_right.concrete_2",
+    "deck_core_right.concrete_3"
+  ],
+  "mesh_objects": 4,
+  "triangles": 752,
+  "glb_sha256": "0f5f803649217848ca118006070826884800915d80294cdb8b139a6aaeda9929",
+  "glb_filename": "deck_core_right.glb",
+  "version": "v001",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-DECK-CORE-RIGHT"
+}

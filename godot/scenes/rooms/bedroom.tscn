@@ -26,7 +26,7 @@
 size = Vector3(0.53, 0.52, 0.5)
 
 [sub_resource type="BoxShape3D" id="Shape_shelf"]
-size = Vector3(0.53, 0.8, 1.56)
+size = Vector3(0.53, 0.78, 1.56)
 
 ; SEA-ROOM 房间：内部净空 5×5 米（本文件按 1:1 建模），木头地板、白墙、
 ; 后墙一面窗，前侧一个玻璃前厅。走的是与海上区块相同的接口
@@ -99,6 +99,11 @@ position = Vector3(0.45, 0, 0.35)
 [node name="Shelf" parent="Furnishings" instance=ExtResource("c_shelf")]
 position = Vector3(2.24, 0, -0.15)
 
+; 矮柜没有书的半边。柜面高度与 ShelfBlock 的真实支撑顶面一致。
+[node name="DecorationSurface" type="Marker3D" parent="Furnishings/Shelf"]
+position = Vector3(0, 0.78, -0.41)
+metadata/half_extents = Vector2(0.21, 0.33)
+
 ; 固定陈设的遮挡：床自带遮挡（跟着床走），这两件是死的。
 [node name="NightstandBlock" type="StaticBody3D" parent="Furnishings"]
 position = Vector3(-0.95, 0.26, -2.29)
@@ -108,7 +113,7 @@ script = ExtResource("block")
 shape = SubResource("Shape_nightstand")
 
 [node name="ShelfBlock" type="StaticBody3D" parent="Furnishings"]
-position = Vector3(2.24, 0.4, -0.15)
+position = Vector3(2.24, 0.39, -0.15)
 script = ExtResource("block")
 
 [node name="Shape" type="CollisionShape3D" parent="Furnishings/ShelfBlock"]

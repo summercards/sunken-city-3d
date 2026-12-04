@@ -4,7 +4,7 @@ extends Node3D
 ##
 ## 一个区块 = 一个 tscn，地面/泊位与独立物件均在场景里编辑：
 ##   Models       建筑几何（glb 实例节点，编辑器里可直接选中/移动/替换）
-##   WalkAreas    共用行走地面；Landing_* 是地面子节点，定义上岸点与停船锚点
+##   WalkAreas    共用行走地面；Landing_* 随码头组件保存
 ##   Plants       植物（通用 + 专用，按摆放表生成，随建造等级显隐）
 ##   Objects      独立玩法物件（菜箱场景实例等）
 ##
@@ -21,6 +21,7 @@ const GroundSpace = preload("res://src/navigation/ground_space.gd")
 @export_enum("surface", "amphibious", "submerged", "backdrop") var water_layer := ""
 @export var water_layer_role := "entity"
 var walk_areas: Array = []
+var _landings: Array[Node3D] = []
 var models: Node3D = null
 var plants: Node3D = null
 var water_block_rects: Array[Rect2] = []
@@ -89,6 +90,7 @@ func rebuild_blockers(water_y: float, height := 1.6) -> void:
 
 func _register() -> void:
 	walk_areas.clear()
+	_landings.clear()
 	models = null
 	plants = null
 	for child in get_children():
@@ -96,15 +98,16 @@ func _register() -> void:
 			models = child
 		elif child.get_script() == PlantField:
 			plants = child
-	_collect_walk_areas(self)
+	_collect_access_nodes(self)
 
 
-func _collect_walk_areas(root: Node) -> void:
+func _collect_access_nodes(root: Node) -> void:
 	for node in root.get_children():
 		if node.has_method("surface_faces") and node.has_method("outlines"):
-			if not walk_areas.has(node):
-				walk_areas.append(node)
-		_collect_walk_areas(node)
+			walk_areas.append(node)
+		if node.has_method("ground") and node.has_method("stand_position") and node.has_method("data"):
+			_landings.append(node)
+		_collect_access_nodes(node)
 
 
 ## 场景里的材质是共享 .tres（一个材质给多个单元用），收集一次即可。
@@ -174,12 +177,11 @@ func update_time(t: float) -> void:
 
 func landing_points() -> Array:
 	var result: Array = []
-	for area in walk_areas:
-		if not area.active:
-			continue
-		for child in area.get_children():
-			if child.has_method("stand_position") and child.has_method("data"):
-				result.append(child)
+	for point in _landings:
+		if is_instance_valid(point):
+			var area: Node3D = point.ground()
+			if area in walk_areas and area.active:
+				result.append(point)
 	return result
 
 func landing_point(id: String) -> Node3D:

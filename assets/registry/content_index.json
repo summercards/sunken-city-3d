@@ -29,9 +29,29 @@
         "flower_ribbon",
         "flower_blue",
         "flower_sun",
-        "flower_coral"
+        "flower_coral",
+        "keepsake_question_box",
+        "keepsake_globe",
+        "keepsake_vase",
+        "keepsake_piggy_bank",
+        "keepsake_mp3",
+        "keepsake_radio",
+        "keepsake_tea_kettle",
+        "keepsake_mug",
+        "keepsake_bottle",
+        "keepsake_compass",
+        "keepsake_toy_boat",
+        "keepsake_toy_duck",
+        "keepsake_camera",
+        "keepsake_alarm_clock",
+        "keepsake_lantern",
+        "keepsake_seashell_frame",
+        "keepsake_tin_box",
+        "keepsake_book",
+        "keepsake_spool",
+        "keepsake_watering_can"
       ],
-      "note": "定义/摆放来源定位，不复制数值；plots 仅历史初始化，正式地格来自场景。"
+      "note": "登记物品定义基 ID；纪念品的老旧与破损键由 ItemDB 从基定义派生，不另复制模型或定价。"
     },
     {
       "owner": "SEA-CROP",
@@ -123,14 +143,21 @@
       "path": "godot/assets/data/zones.json",
       "collection_key": null,
       "ids": [
+        "tunnel_floor_01",
+        "tunnel_floor_03",
         "zone1",
         "zone2",
         "zone3",
         "zone4",
         "zone5",
         "sea_supply",
+        "rooftop_arcade",
         "rooftop_ranch",
-        "neon_garden_quarter"
+        "neon_garden_quarter",
+        "water_building_005",
+        "solar_flower_house",
+        "tropical_flower_house",
+        "pastel_flower_harbor"
       ],
       "note": "定义/摆放来源定位，不复制数值；plots 仅历史初始化，正式地格来自场景。"
     },

@@ -1,0 +1,39 @@
+{
+  "key": "street_service",
+  "name": "街角信箱和服务柜",
+  "asset_id": "SEA-SCENE-TFL1-STREET-SERVICE",
+  "role": "object",
+  "building_class": "above_water",
+  "family": "open_ground_floor",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "triangle_budget": 22000,
+  "source_version": "v005",
+  "collection": "母版 | street_service | v005",
+  "datum_to_pivot": [
+    0.17499998211860657,
+    0.07325001060962677,
+    0.0
+  ],
+  "bounds_m": [
+    1.5999999046325684,
+    0.6634999513626099,
+    1.2999999523162842
+  ],
+  "source": "art_source/scenes/tunnel_floor_01/v005/component_packages/street_service/street_service.blend",
+  "manifest": "art_source/scenes/tunnel_floor_01/v005/component_packages/street_service/asset_manifest.json",
+  "instances": 4,
+  "source_sha256": "65cc6f1fc62fc75d1ff48967eb939130997ead127fce79c588f0f4a5950a29c4",
+  "source_faces": 36,
+  "collision_mesh_candidates": [],
+  "mesh_objects": 6,
+  "local_solids": [],
+  "triangles": 1128,
+  "glb_sha256": "5891353b2ada2510988fb992c62733ac5cd82d00ee00bc937a04aa6713aad592",
+  "glb_filename": "street_service.glb",
+  "version": "v005",
+  "stage": "source_verified_exported",
+  "runtime_status": "pending_godot_assembly",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-TFL1-STREET-SERVICE"
+}
