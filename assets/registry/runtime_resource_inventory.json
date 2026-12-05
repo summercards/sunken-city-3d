@@ -69,6 +69,121 @@
         "reported_only": true,
         "delivery_not_signed_green": true
       }
+    },
+    "runtime_verified_coffehouse_v002": {
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88",
+      "base_commit": "74db6a9f855d052885e8b7ead9b4e0e48c5d80dd",
+      "scope": "本次咖啡屋 v002 资产、共享运行接线和实际使用的验证文件，51 个 AssetID 保持；Main 场景原摆位及旧版文件不修改。非全工程验证或权属签署。",
+      "external_reports": [
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-172143-cfh-v002-release-24d920/report.json",
+          "sha256": "ae7621b5879bd3441812de10fd0eb4ec8ac47fd9a29c2891c7acb9c98344c315"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-172817-cfh-v002-main-final-4d5a9c/report.json",
+          "sha256": "c4f5e6d3d034e2ac5a8e3815044a41eb078f93e82825b5bee515b04377db291a"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-171119-cfh-v002-regression-eead5c/report.json",
+          "sha256": "7e4ae5ca57e94f271a05614d3c81c24e1451b9491a0c1207fe681570076b89c3"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-172521-cfh-v002-npc-save-baseline-d2fbb0/report.json",
+          "sha256": "ea6c12ba634ae7637a9f62a3ff2dd4832b69988983bf6b45bfc33042d6ddae42"
+        }
+      ],
+      "counts": {
+        "target_files": 179,
+        "new_runtime_inventory_rows": 173,
+        "updated_rows": 6,
+        "snapshot_matched_godot_files": 178
+      },
+      "accepted_results": {
+        "coffehouse-import": {
+          "checks": null,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless",
+          "components": 50,
+          "instances": 64,
+          "errors": 0
+        },
+        "coffehouse-scene": {
+          "checks": 137,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "coffehouse-blocking": {
+          "checks": 94,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "coffehouse-main": {
+          "checks": 33,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "coffehouse-gameplay": {
+          "checks": 115,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "visual-coffehouse": {
+          "checks": 25,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "real"
+        },
+        "parity": {
+          "checks": 422,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "formal-facility-berths": {
+          "checks": 106,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "character-space-save": {
+          "checks": 11,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "npc-rules": {
+          "checks": 655,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        }
+      },
+      "known_failure": {
+        "check": "npc-save",
+        "checks": 381,
+        "failures": 28,
+        "exit_code": 1,
+        "baseline_checks": 381,
+        "baseline_failures": 28,
+        "baseline_exit_code": 1,
+        "same_failure_labels": true,
+        "same_script_errors": true,
+        "note": "基线另有15条资源导入错误；当前未新增失败/错误标签。未修复旧天台站点及重复建平台前置。"
+      },
+      "main_fixture_note": "首次 Main 有退出资源占用错误；33/0 终验替代该项，不将原报告整批冒签为通过。",
+      "visual_evidence": {
+        "directory": "/Users/zyq/work/sea-work/verification/20261205-172143-cfh-v002-release-24d920/project/outputs/coffehouse",
+        "screenshots": 8,
+        "renderer": "Metal Forward+",
+        "resolution": "1280x720"
+      },
+      "development_record": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "snapshot_policy": "179 条依据该提交实际文件字节，其中178条 Godot 文件逐一与最后通过的对应验收快照相同；不批量刷新其他文件。"
     }
   },
   "resources": [
@@ -255,13 +370,24 @@
     {
       "path": "scripts/run_verification.py",
       "asset_id": null,
-      "sha256": "044a2e7d93dc794d3e7864a8035591d2a88fedc019b7b538be09afdcf3c9a156",
-      "bytes": 97900,
-      "status": "runtime_integrated_verified",
+      "sha256": "ad5b395efc5ba5087d1f8be3ef320c04c4ececc3db35461d79b5e707df4e4628",
+      "bytes": 100310,
+      "status": "runtime_verified_coffehouse_v002",
       "owner": "SEA-QUALITY",
-      "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。",
-      "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
-      "previous_sha256": "f57a5894923e847539f5da903a3d9a1c47c38dd3ac69105e3e6b937ad3c6b3c1"
+      "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "previous_sha256": "044a2e7d93dc794d3e7864a8035591d2a88fedc019b7b538be09afdcf3c9a156",
+      "hash_history": [
+        {
+          "sha256": "044a2e7d93dc794d3e7864a8035591d2a88fedc019b7b538be09afdcf3c9a156",
+          "previous_sha256": "f57a5894923e847539f5da903a3d9a1c47c38dd3ac69105e3e6b937ad3c6b3c1",
+          "status": "runtime_integrated_verified",
+          "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
+          "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。",
+          "review": "本次登记前的已提交基线 74db6a9f"
+        }
+      ],
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     },
     {
       "path": "godot/src/plant_authoring/trunk_path.gd",
@@ -1093,15 +1219,27 @@
     },
     {
       "path": "godot/assets/data/zones.json",
-      "bytes": 13338,
-      "sha256": "87b9551a6ec8d1733413c7cc9e0b540d2dcb762e0abb64a6c0e5f2ea7f5bac19",
+      "bytes": 13951,
+      "sha256": "9a38f2ed419f6875befe48e1629e1dd13e07933a1feab6c5ef5bda61c0dd05e6",
       "asset_id": null,
-      "status": "runtime_integrated_verified",
-      "previous_sha256": "92c0579ccd8eb57ba2f4737058f71db3384775c46e1f97be2bfe61290ceac114",
+      "status": "runtime_verified_coffehouse_v002",
+      "previous_sha256": "87b9551a6ec8d1733413c7cc9e0b540d2dcb762e0abb64a6c0e5f2ea7f5bac19",
       "note": "区块身份表追加已核对的 R17 顶层牧场及 R18 霓虹花园街区，行走面与泊位由场景回填。",
       "verification": "docs/development/2026-11-23_workshop_dock.md",
-      "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
-      "audit_note": "2026-12-02 登记05区块身份与场景绑定，保留初摆参考位。"
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-02 登记05区块身份与场景绑定，保留初摆参考位。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "hash_history": [
+        {
+          "sha256": "87b9551a6ec8d1733413c7cc9e0b540d2dcb762e0abb64a6c0e5f2ea7f5bac19",
+          "previous_sha256": "92c0579ccd8eb57ba2f4737058f71db3384775c46e1f97be2bfe61290ceac114",
+          "status": "runtime_integrated_verified",
+          "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
+          "audit_note": "2026-12-02 登记05区块身份与场景绑定，保留初摆参考位。",
+          "review": "本次登记前的已提交基线 74db6a9f"
+        }
+      ],
+      "owner": "SEA-WORLD",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     },
     {
       "path": "godot/assets/fonts/NotoSansSC-Regular.otf",
@@ -9895,10 +10033,10 @@
     {
       "path": "godot/src/bootstrap/main.gd",
       "asset_id": null,
-      "status": "runtime_verified_room_decoration_v002",
-      "bytes": 201396,
-      "sha256": "d2ab50930055dcbb87222a47e2591100530e457f75532d026833730491702a1b",
-      "previous_sha256": "b892b6b204f1376a883b8d770b684dbfe093526df5534094f23629b3cf13cdd8",
+      "status": "runtime_verified_coffehouse_v002",
+      "bytes": 206552,
+      "sha256": "ca347f40d85f322f1eb4e8cbb4b9d3ce8c3a00123aba623b3a84fb5d74a39739",
+      "previous_sha256": "d2ab50930055dcbb87222a47e2591100530e457f75532d026833730491702a1b",
       "note": "SEA-ROOM：正式装饰入口注入方形物品目录、装饰模式收回和关闭后功能物品端口。",
       "hash_history": [
         {
@@ -9936,11 +10074,21 @@
           "evidence": [
             "docs/development/2026-12-04_room_decoration.md"
           ]
+        },
+        {
+          "sha256": "d2ab50930055dcbb87222a47e2591100530e457f75532d026833730491702a1b",
+          "previous_sha256": "b892b6b204f1376a883b8d770b684dbfe093526df5534094f23629b3cf13cdd8",
+          "status": "runtime_verified_room_decoration_v002",
+          "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
+          "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。",
+          "review": "本次登记前的已提交基线 74db6a9f"
         }
       ],
-      "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。",
+      "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
       "verification": "docs/development/2026-11-23_workshop_dock.md",
-      "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md"
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "owner": "SEA-WORLD",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     },
     {
       "path": "godot/src/building/assembly_rules.gd",
@@ -10295,11 +10443,11 @@
     {
       "path": "godot/src/interaction/hover_card.gd",
       "asset_id": null,
-      "status": "runtime_resource_verified",
-      "bytes": 19691,
-      "sha256": "48d3b087b3ec738fbe66121ae4e5139b92c44958c9952d74ef74d503cb2d8e84",
+      "status": "runtime_verified_coffehouse_v002",
+      "bytes": 19894,
+      "sha256": "21864b77f1df6652620cdd0dd4d75c3f632d148702d2ec1f34cf03383fcdce69",
       "note": "；2026-11-02 SEA-AQUA-R10/R11、SEA-UI-R48：屏幕圆按钮与地点仅建造/收获，定点审阅与当前实测。",
-      "previous_sha256": "aa001bda7edc7a0849c5cd43ef02437c33d5548750d979e6101b4a2bfc100256",
+      "previous_sha256": "48d3b087b3ec738fbe66121ae4e5139b92c44958c9952d74ef74d503cb2d8e84",
       "verification": "docs/development/2026-11-06_keyboard_complete.md",
       "hash_history": [
         {
@@ -10311,8 +10459,18 @@
             "D:/projects/sea-work/verification/20261106-200446-keyboard-release-regression-eae88a/report.json",
             "D:/projects/sea-work/verification/20261106-203447-keyboard-final-contracts-ff6d9f/report.json"
           ]
+        },
+        {
+          "sha256": "48d3b087b3ec738fbe66121ae4e5139b92c44958c9952d74ef74d503cb2d8e84",
+          "previous_sha256": "aa001bda7edc7a0849c5cd43ef02437c33d5548750d979e6101b4a2bfc100256",
+          "status": "runtime_resource_verified",
+          "review": "本次登记前的已提交基线 74db6a9f"
         }
-      ]
+      ],
+      "owner": "SEA-INTERACT",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     },
     {
       "path": "godot/src/inventory/inventory.gd",
@@ -10606,9 +10764,21 @@
     {
       "path": "godot/src/player/actor_controller.gd",
       "asset_id": "SEA-SCENE-GKS-ASSEMBLY",
-      "sha256": "c6efcd22a8b1b48b419b03872650467237a7a601757fcb7a2b86bc969041b267",
-      "bytes": 9581,
-      "status": "reviewed_gift_kiosk_runtime_change"
+      "sha256": "43535f4cd1425b39d27a06d5f1f47ad4ec60f46ead4949b68ddb6365a6c9dad6",
+      "bytes": 13510,
+      "status": "runtime_verified_coffehouse_v002",
+      "hash_history": [
+        {
+          "sha256": "c6efcd22a8b1b48b419b03872650467237a7a601757fcb7a2b86bc969041b267",
+          "status": "reviewed_gift_kiosk_runtime_change",
+          "review": "本次登记前的已提交基线 74db6a9f"
+        }
+      ],
+      "previous_sha256": "c6efcd22a8b1b48b419b03872650467237a7a601757fcb7a2b86bc969041b267",
+      "owner": "SEA-MOVE",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     },
     {
       "path": "godot/src/player/actor_controller.gd.uid",
@@ -10637,12 +10807,12 @@
     },
     {
       "path": "godot/src/player/character.gd",
-      "bytes": 15631,
-      "sha256": "27abe8a1a6b76e46d96d669ac4401a715a5bc45398d9d31032c21125c076e10a",
+      "bytes": 24973,
+      "sha256": "271ba3ca648e4c13ad2250af3533ae68ff83b7f27b7ab5890933f07c39fb4708",
       "asset_id": "SEA-CHAR-RIG-001",
-      "status": "runtime_component_verified",
+      "status": "runtime_verified_coffehouse_v002",
       "note": "2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 2026-11-03 SEA-AVATAR-R25：最新低肩内收与上胸修顺，按已审阅前身定点登记。；2026-11-04新旅程美术/交互；2026-11-04 SEA-MOVE-R18 / SEA-NAV-R13：已核对隔离前身，座位与真实握点适配，证据见 docs/development/2026-11-04_rowing_seat_and_grips.md ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新",
-      "previous_sha256": "0e657e76044a358a9ff1f568bfa7965098ffd486b65a1d5c0fd00e1dfe5cd1d0",
+      "previous_sha256": "27abe8a1a6b76e46d96d669ac4401a715a5bc45398d9d31032c21125c076e10a",
       "hash_history": [
         {
           "sha256": "b3d69452c80ef713b5109030f2b75b7926090f124fa473964345f2460590f12e",
@@ -10653,8 +10823,18 @@
           "sha256": "3d95bc47335a7a794219146a7b27f267a4927ad63e2ccb1bfafb9ab58cc98cf9",
           "previous_sha256": "78d70b56fcf7a54452182d1d18500587b00086e250fcc22358ce0e1fd891daee",
           "review": "2026-11-05 walk phase coupling (walk_speed_ratio), reviewed in 2026-11-05_control_feel.md"
+        },
+        {
+          "sha256": "27abe8a1a6b76e46d96d669ac4401a715a5bc45398d9d31032c21125c076e10a",
+          "previous_sha256": "0e657e76044a358a9ff1f568bfa7965098ffd486b65a1d5c0fd00e1dfe5cd1d0",
+          "status": "runtime_component_verified",
+          "review": "本次登记前的已提交基线 74db6a9f"
         }
-      ]
+      ],
+      "owner": "SEA-MOVE",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     },
     {
       "path": "godot/src/player/character_motor.gd",
@@ -24439,6 +24619,1909 @@
       "status": "runtime_asset_verified",
       "sha256": "e51d0df186b4fff0cde9c8f5d5955b1ca2f26cc0d7d72b12883ad5ce9ea8bce1",
       "bytes": 1113
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/awning/v002/awning.glb",
+      "asset_id": "SEA-SCENE-CFH-AWNING",
+      "owner": "SEA-ASSET",
+      "sha256": "171ac1b40334384312a9da78431bbfd1a0e44c996a101f864b0275e5fe14fd82",
+      "bytes": 255528,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/awning/v002/awning.glb.import",
+      "asset_id": "SEA-SCENE-CFH-AWNING",
+      "owner": "SEA-ASSET",
+      "sha256": "e61dc9aba71b369cd0bc93db89fe7f828c49153df363f573185ea486caf64fa1",
+      "bytes": 1215,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/awning_pole/v002/awning_pole.glb",
+      "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+      "owner": "SEA-ASSET",
+      "sha256": "f721c2fd2e24db12a4cea0c4364780239549039ae73a1a8cdcf77835cf814b36",
+      "bytes": 47584,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/awning_pole/v002/awning_pole.glb.import",
+      "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+      "owner": "SEA-ASSET",
+      "sha256": "d2f12a3f7fe8a7f2707914e68d285e613c7d4c7b9da859c60e0ed9abe289cbb8",
+      "bytes": 1235,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/back_wall/v002/back_wall.glb",
+      "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+      "owner": "SEA-ASSET",
+      "sha256": "e073505f347ff70b357c334e288b4451caf9ebbce9114a84105d100b961177e1",
+      "bytes": 98552,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/back_wall/v002/back_wall.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+      "owner": "SEA-ASSET",
+      "sha256": "ff854e0d0cefdd8ab98c2bcd3d932c33a78dc549ceff50f890403a376a3aa9bd",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bar_counter/v002/bar_counter.glb",
+      "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+      "owner": "SEA-ASSET",
+      "sha256": "296bb4a3e6ce36af29c6df8912fc1c3489c0c3bafa86326f488145c2b0246915",
+      "bytes": 82304,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bar_counter/v002/bar_counter.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+      "owner": "SEA-ASSET",
+      "sha256": "251d62967c0785266f8c8e8efe24dc26f319cd4c0cc6e05e4e1235df7c0c2d4d",
+      "bytes": 1235,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bar_stool/v002/bar_stool.glb",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "owner": "SEA-ASSET",
+      "sha256": "712c8492b4c06ec87e7fe3cb90484ee320516a8fc073d051f87fd8d52e4e31c6",
+      "bytes": 72308,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bar_stool/v002/bar_stool.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "owner": "SEA-ASSET",
+      "sha256": "0a9a0549e3056210555bd24371c6671900daa673a3a28d18f6a11df61d52f42e",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bean_grinder/v002/bean_grinder.glb",
+      "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "owner": "SEA-ASSET",
+      "sha256": "bd76277c000aebd1985802304d55bba1b20209f9bc13549a380168d20c7a9df6",
+      "bytes": 63628,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bean_grinder/v002/bean_grinder.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "owner": "SEA-ASSET",
+      "sha256": "d910fcd973ac23e8033f57b096121e86cb3134152b48724bb56f66fffa9dd648",
+      "bytes": 1239,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bean_jar/v002/bean_jar.glb",
+      "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
+      "owner": "SEA-ASSET",
+      "sha256": "7ae966c8dac94ac5567948e72c67deffd99d0f05d3a38ddaaf658d7b3b0cf41e",
+      "bytes": 49880,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bean_jar/v002/bean_jar.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
+      "owner": "SEA-ASSET",
+      "sha256": "7d13b51580c239a2c0deea5664046e1622b8d9fa0db48c9891f96203069b0e2b",
+      "bytes": 1223,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bean_sack/v002/bean_sack.glb",
+      "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+      "owner": "SEA-ASSET",
+      "sha256": "50b9aa5e70f1f6d0548eab46e719907f63799205da2477551c07a606bf5b23e7",
+      "bytes": 46192,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bean_sack/v002/bean_sack.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+      "owner": "SEA-ASSET",
+      "sha256": "4491d058c40257e10d6785a7ae42056015cfae285d55e828fad5fd2f19a79350",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bed/v002/bed.glb",
+      "asset_id": "SEA-SCENE-CFH-BED",
+      "owner": "SEA-ASSET",
+      "sha256": "40aab05108b94a28e02592e21d1e41f373c4b569d518d55ae2e9b1a411eb0d25",
+      "bytes": 53260,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bed/v002/bed.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BED",
+      "owner": "SEA-ASSET",
+      "sha256": "c198c1e7c19b605c3ce40e8f79def440c23aefd94e07e9a560fc1dea8c58446b",
+      "bytes": 1202,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bedside_lamp/v002/bedside_lamp.glb",
+      "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "owner": "SEA-ASSET",
+      "sha256": "578ff09ae63cdec3d4499fa05db77c9851e2ddc51f6ade1055951e1eb191dc91",
+      "bytes": 27440,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bedside_lamp/v002/bedside_lamp.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "owner": "SEA-ASSET",
+      "sha256": "17f9eefaea1ea9638f24d422c46129c7a5e54c67045fe38b3a8bffa7d5f5ef5a",
+      "bytes": 1239,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/boarding_platform/v002/boarding_platform.glb",
+      "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "owner": "SEA-ASSET",
+      "sha256": "23d2a0a1a42499245bff6f8906af6ba99a6cfb556e7944659f04f69cda23f55f",
+      "bytes": 171528,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/boarding_platform/v002/boarding_platform.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "owner": "SEA-ASSET",
+      "sha256": "5d7ae84ba02615b531abb6a520a8cd3a718c651f6249900ba6630a2428f411e5",
+      "bytes": 1258,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bow_bench/v002/bow_bench.glb",
+      "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+      "owner": "SEA-ASSET",
+      "sha256": "73b591240fd3a2658b37406fb6efa31bf7f0382df9828c9da9799a3e5a684d6f",
+      "bytes": 23352,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bow_bench/v002/bow_bench.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+      "owner": "SEA-ASSET",
+      "sha256": "a2c6603ae021d9f14eec0479e1a2d253c6d247f51888723c3a3a76ae0083f1c2",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bow_rail/v002/bow_rail.glb",
+      "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+      "owner": "SEA-ASSET",
+      "sha256": "f253e12042914c75a087a31c4c5e98146d679a0526dc7acb1db9f8aeb2cce03f",
+      "bytes": 124304,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/bow_rail/v002/bow_rail.glb.import",
+      "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+      "owner": "SEA-ASSET",
+      "sha256": "06f1e71dc06da465f66dd96d119c2f1c35fe979c45c0b811bf93bd2f7bfc2a4c",
+      "bytes": 1223,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_door/v002/cabin_door.glb",
+      "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+      "owner": "SEA-ASSET",
+      "sha256": "4b95a24fc1fb5faabb00c449ad132c857ebac118009ebd292fe4809ae97536fd",
+      "bytes": 120376,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_door/v002/cabin_door.glb.import",
+      "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+      "owner": "SEA-ASSET",
+      "sha256": "47eeb5701cfa32a8899f50eec3f4d9f8ac897dcc84a707e673865ef3c5a6744b",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_front/v002/cabin_front.glb",
+      "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+      "owner": "SEA-ASSET",
+      "sha256": "2a3033e4a8077d9c67a24dbe788c4cf6abd3ebae062e23b07b2e37dcd7eb068e",
+      "bytes": 45952,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_front/v002/cabin_front.glb.import",
+      "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+      "owner": "SEA-ASSET",
+      "sha256": "da5a9650bde3704eda6d252000e7b084907f3b8aa3beead6f05cb5084358e6c2",
+      "bytes": 1235,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_shell/v002/cabin_shell.glb",
+      "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "90aeb608f823b3235136641e82a668dff3042e1c67b864cab3c9f89bc903f2ed",
+      "bytes": 72376,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_shell/v002/cabin_shell.glb.import",
+      "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "352a67f331f4461b91c24241ff516f6c35a5556e17dd98cc20feb63f54823fe7",
+      "bytes": 1234,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_window/v002/cabin_window.glb",
+      "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "owner": "SEA-ASSET",
+      "sha256": "e47c3df84f7caa1b63e6c9c170e3811c2b459cbb5ab8188e3a1586d9bd7e8add",
+      "bytes": 41912,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cabin_window/v002/cabin_window.glb.import",
+      "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "owner": "SEA-ASSET",
+      "sha256": "65870fcfa106e82a5d373c8ebd5adc72c57f8e27b47d6605577c7b348ab6a56f",
+      "bytes": 1239,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cake_stand/v002/cake_stand.glb",
+      "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+      "owner": "SEA-ASSET",
+      "sha256": "9a65074450b48a76ed6b909096a22e78340f0ea376cc7459cdbfde5e19c4f5c9",
+      "bytes": 165080,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/cake_stand/v002/cake_stand.glb.import",
+      "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+      "owner": "SEA-ASSET",
+      "sha256": "d17ff469a268c238e4db86f4eeaec70879ed4546e6170f31364cc603c705720d",
+      "bytes": 1230,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/coffee_bags/v002/coffee_bags.glb",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "owner": "SEA-ASSET",
+      "sha256": "2e31e9bce706687a8d615a6695a42a58bdb66d1ea7fbba8fdce1637dce97db86",
+      "bytes": 89436,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/coffee_bags/v002/coffee_bags.glb.import",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "owner": "SEA-ASSET",
+      "sha256": "3f279586998f7e60b387498780e0c90fe02f29ae5bae3d71de3847772b006063",
+      "bytes": 1235,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/coffee_bush/v002/coffee_bush.glb",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "owner": "SEA-ASSET",
+      "sha256": "b1e8520335f671bf709768eed70bf5055fc4610cb7a33a2d0bc3697446e45aae",
+      "bytes": 479160,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/coffee_bush/v002/coffee_bush.glb.import",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "owner": "SEA-ASSET",
+      "sha256": "855565c5210b7586cfd3f0d9465398d6032f7f52d7861c472064ec47249d2fce",
+      "bytes": 1235,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/counter_towel/v002/counter_towel.glb",
+      "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "owner": "SEA-ASSET",
+      "sha256": "637df76f3dbeb0c1ed644231c7e586f72a820b18a04af5513af07b28f12dae1c",
+      "bytes": 25552,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/counter_towel/v002/counter_towel.glb.import",
+      "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "owner": "SEA-ASSET",
+      "sha256": "5a511aae6e1f1164c5e146c832775577494e652a7eb827080a2149bdbd082521",
+      "bytes": 1243,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/deck_floor/v002/deck_floor.glb",
+      "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+      "owner": "SEA-ASSET",
+      "sha256": "562d1e06a83633d93322639e815ccbab36ac22053cf106c3c1f281be80406bfe",
+      "bytes": 108876,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/deck_floor/v002/deck_floor.glb.import",
+      "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+      "owner": "SEA-ASSET",
+      "sha256": "a5df1d829701ccfc57c06527e1d3eb47dd38ea7c9b88f26e1093a0b82e95a9ae",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/espresso_machine/v002/espresso_machine.glb",
+      "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "owner": "SEA-ASSET",
+      "sha256": "f58303a79cecc43772f68b3c8a9bb21b984f54a5e8fbc8d6ed06b2664e66bc95",
+      "bytes": 113248,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/espresso_machine/v002/espresso_machine.glb.import",
+      "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "owner": "SEA-ASSET",
+      "sha256": "dedc202946ccda668b0b2df6b834c95e5d10e062328883f4f3b01cc162421c8f",
+      "bytes": 1255,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/fender/v002/fender.glb",
+      "asset_id": "SEA-SCENE-CFH-FENDER",
+      "owner": "SEA-ASSET",
+      "sha256": "7608031e5c761120a61fc8f6af9f2730b914132819a69f5205eeb90f4f8f5e95",
+      "bytes": 239736,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/fender/v002/fender.glb.import",
+      "asset_id": "SEA-SCENE-CFH-FENDER",
+      "owner": "SEA-ASSET",
+      "sha256": "5ef1af7ff1147e2110e31c912742019d18b807ca9e736ac37028ba6ac8844753",
+      "bytes": 1214,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/flag/v002/flag.glb",
+      "asset_id": "SEA-SCENE-CFH-FLAG",
+      "owner": "SEA-ASSET",
+      "sha256": "4e4cfd8dfc8934505a15d93a1c0394ceba95fc1fc690d214f1504fb63a07d5c4",
+      "bytes": 71324,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/flag/v002/flag.glb.import",
+      "asset_id": "SEA-SCENE-CFH-FLAG",
+      "owner": "SEA-ASSET",
+      "sha256": "53c3ddd8495a84efcaedf77b02505340d8cfcb253f239046ad29a2e1ac15484c",
+      "bytes": 1207,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/hanging_cups/v002/hanging_cups.glb",
+      "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+      "owner": "SEA-ASSET",
+      "sha256": "859896a1c62f191f1852e5c88810e2bf6201737570b21b1337976a3de2f950f8",
+      "bytes": 26236,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/hanging_cups/v002/hanging_cups.glb.import",
+      "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+      "owner": "SEA-ASSET",
+      "sha256": "25418bbd7a00e722468daa437160d7d7911de84b3323bd3a666be956d7ed2722",
+      "bytes": 1238,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/hull_shell/v002/hull_shell.glb",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "c8cb32e487b7a03f865d05b3abd4047cb0826dba6f13240c90f46db8168b9512",
+      "bytes": 443808,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/hull_shell/v002/hull_shell.glb.import",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "5d4bbc8dac5daf8b2d792aee7a91dd5df7440d9c5506caed3bae74652b872552",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/keel/v002/keel.glb",
+      "asset_id": "SEA-SCENE-CFH-KEEL",
+      "owner": "SEA-ASSET",
+      "sha256": "0b3501f3e45a6f9ab17dc9f385e58f257d3e38cbd324349e93e72aa70f2b6408",
+      "bytes": 69332,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/keel/v002/keel.glb.import",
+      "asset_id": "SEA-SCENE-CFH-KEEL",
+      "owner": "SEA-ASSET",
+      "sha256": "54cdeb094b643d4badf2bed70d6ac1f31cc08d3001ce4bea6e85e0b992ec9d3f",
+      "bytes": 1207,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/lantern/v002/lantern.glb",
+      "asset_id": "SEA-SCENE-CFH-LANTERN",
+      "owner": "SEA-ASSET",
+      "sha256": "dc937adbf89592c050c0ac57a372377cb5c6cf243bb8d24bc4b727da576b1cff",
+      "bytes": 54352,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/lantern/v002/lantern.glb.import",
+      "asset_id": "SEA-SCENE-CFH-LANTERN",
+      "owner": "SEA-ASSET",
+      "sha256": "43a5b0524d8c124b499fb4d7c2cc3fecb047017f91f0255d4d01841238c4c006",
+      "bytes": 1219,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/life_ring/v002/life_ring.glb",
+      "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+      "owner": "SEA-ASSET",
+      "sha256": "9a2e5ba08cc26bbc341a342558ae10f244a8099d82ec73da2eaeac94013a9682",
+      "bytes": 55032,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/life_ring/v002/life_ring.glb.import",
+      "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+      "owner": "SEA-ASSET",
+      "sha256": "b9a457a9b07e4b25d761273e16cf81f73d50cdaac85ec1aac78bfb9a81ba8125",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/menu_board/v002/menu_board.glb",
+      "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+      "owner": "SEA-ASSET",
+      "sha256": "63b543b3a21df17727c289b27895ac8d55fc749f582bb0820fd1cafb9a465a64",
+      "bytes": 77648,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/menu_board/v002/menu_board.glb.import",
+      "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+      "owner": "SEA-ASSET",
+      "sha256": "edf646d5b572f5be7718e7862ae467c4fc3e734aea4fda158b0449c343882d79",
+      "bytes": 1230,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/net_bag/v002/net_bag.glb",
+      "asset_id": "SEA-SCENE-CFH-NET-BAG",
+      "owner": "SEA-ASSET",
+      "sha256": "60ad445e078b5b0b053f04ecc5480fcf1a0c39d88451fe4fe4644c556403f848",
+      "bytes": 61620,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/net_bag/v002/net_bag.glb.import",
+      "asset_id": "SEA-SCENE-CFH-NET-BAG",
+      "owner": "SEA-ASSET",
+      "sha256": "6f017ea44dfae86c80d313f61a85f62dfabe16f103a2580df264a32250d8bc76",
+      "bytes": 1219,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pendant_lamp/v002/pendant_lamp.glb",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "owner": "SEA-ASSET",
+      "sha256": "9beb57a88f6efb8f066ef76aa848aac3bb7e43252b86f189bd3d0142920c1103",
+      "bytes": 29704,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pendant_lamp/v002/pendant_lamp.glb.import",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "owner": "SEA-ASSET",
+      "sha256": "65d9b537a1192ebc1073fc1437018a70c72c7d5ca71930bf4a53f43b5d66580e",
+      "bytes": 1238,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pergola_canopy/v002/pergola_canopy.glb",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "owner": "SEA-ASSET",
+      "sha256": "e3b39610d131c74c30b5bb9e7a5fb9be8ed1c88f9879f3cbc4073595c67e5a52",
+      "bytes": 49800,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pergola_canopy/v002/pergola_canopy.glb.import",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "owner": "SEA-ASSET",
+      "sha256": "c6dd80ecf46989c4b07d0ae0681b66556e6129f5d35227737941c258e1fe1448",
+      "bytes": 1247,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pergola_frame/v002/pergola_frame.glb",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "owner": "SEA-ASSET",
+      "sha256": "8f8942d420143763ff6674ae5d66798ad1097081c510092618c0355702ea57ab",
+      "bytes": 51744,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pergola_frame/v002/pergola_frame.glb.import",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "owner": "SEA-ASSET",
+      "sha256": "2103d09f573703d306715d4bc9830c2cf373d809b496604bc98da103b3e25032",
+      "bytes": 1243,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/potted_plant/v002/potted_plant.glb",
+      "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+      "owner": "SEA-ASSET",
+      "sha256": "cf5f37f22b14d648b285905586d9ba2aa82892a5e8e92d799e2a84c5a7a14b90",
+      "bytes": 237468,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/potted_plant/v002/potted_plant.glb.import",
+      "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+      "owner": "SEA-ASSET",
+      "sha256": "f986154ad760ec3b297899527757f19c77b8fa219bc7aab8b6da38d93f1ab0b1",
+      "bytes": 1239,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pour_over/v002/pour_over.glb",
+      "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+      "owner": "SEA-ASSET",
+      "sha256": "5caa1d4fd3ed04b83e3bc1c1a8743f7e1cd5b511d16fce3e689d468ff94e9252",
+      "bytes": 57772,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/pour_over/v002/pour_over.glb.import",
+      "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+      "owner": "SEA-ASSET",
+      "sha256": "32e2ba22e656d6bea7ff874fcccf9abd0787f72024e1b0d78aa3a556cd3c9b59",
+      "bytes": 1226,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_crate/v002/roof_crate.glb",
+      "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+      "owner": "SEA-ASSET",
+      "sha256": "6b45e8c5a7fdcaea8ebb80473e6f670d966369b0a1cfc366f9ebbf3960ce38dd",
+      "bytes": 145676,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_crate/v002/roof_crate.glb.import",
+      "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+      "owner": "SEA-ASSET",
+      "sha256": "5c920ccfbda94b6ade6c417b52f28e5d2fc1036d9cfafa1902b5e06d1586f5e4",
+      "bytes": 1230,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_planter_box/v002/roof_planter_box.glb",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "owner": "SEA-ASSET",
+      "sha256": "4d57a50d02fc1d9901cfe4db593d4b2824c16910e9a6f369a794dec9305a08af",
+      "bytes": 164504,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_planter_box/v002/roof_planter_box.glb.import",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "owner": "SEA-ASSET",
+      "sha256": "bd154d248c8e2950254bfd288e2fb7c9067ff1f3ca9ff79c8f14791f50bd752c",
+      "bytes": 1255,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_rail/v002/roof_rail.glb",
+      "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
+      "owner": "SEA-ASSET",
+      "sha256": "067f028dc89bd82fd7a750c5994571e385203aab025b949527b7a08fdf9c4140",
+      "bytes": 172800,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_rail/v002/roof_rail.glb.import",
+      "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
+      "owner": "SEA-ASSET",
+      "sha256": "8fd6fe16a720a5ba7ac4d7527d74c71b94aa33fffde277601512fa3e477d4700",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_slab/v002/roof_slab.glb",
+      "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+      "owner": "SEA-ASSET",
+      "sha256": "0995084b410fbb0a153c40522d1bf4c4d46931c800128fb3629f520d208d97df",
+      "bytes": 135824,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/roof_slab/v002/roof_slab.glb.import",
+      "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+      "owner": "SEA-ASSET",
+      "sha256": "431306affeb79fa8a49dd92c7d657eb461036c17a4aa6bc0418e515e4a531e99",
+      "bytes": 1226,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/rope_ladder/v002/rope_ladder.glb",
+      "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+      "owner": "SEA-ASSET",
+      "sha256": "0a14a0c5651f9297e8391bbede8ed7f34c72c0f89fc85d9924e69d28cb05f1fc",
+      "bytes": 70060,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/rope_ladder/v002/rope_ladder.glb.import",
+      "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+      "owner": "SEA-ASSET",
+      "sha256": "a02e02b1710dc77703a300d747475ccb707555c9f40d8f21f48e5f781ad223bd",
+      "bytes": 1235,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/shelf_jars/v002/shelf_jars.glb",
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "owner": "SEA-ASSET",
+      "sha256": "aef9083df5af687045a466be42326e477709f31a0c3156d2bb2b9310bfeebc3d",
+      "bytes": 78364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/shelf_jars/v002/shelf_jars.glb.import",
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "owner": "SEA-ASSET",
+      "sha256": "e44c5526e5173fa162aea04d78536cbedf35dae6140632bbc6ecb4cbec37266f",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/side_table/v002/side_table.glb",
+      "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+      "owner": "SEA-ASSET",
+      "sha256": "81a02a01a4628e7073b0b7edae386e1372e595017372fa7e5215e24d88d9b27d",
+      "bytes": 117192,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/side_table/v002/side_table.glb.import",
+      "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+      "owner": "SEA-ASSET",
+      "sha256": "58ef0271a863316f90cac8b24ff36455ad166a0ba611551bff798cb7e4835336",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/straw_cup/v002/straw_cup.glb",
+      "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+      "owner": "SEA-ASSET",
+      "sha256": "2d821aca9ec699f354cfb138fc55a4b493932bd470c919b4862ca169e7305b5e",
+      "bytes": 17268,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/straw_cup/v002/straw_cup.glb.import",
+      "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+      "owner": "SEA-ASSET",
+      "sha256": "2b3d14d5565a0e352ec48b7ce4c4d99c5985e768902d2fbd23c30eee49d6ea07",
+      "bytes": 1227,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/vine_plant/v002/vine_plant.glb",
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "owner": "SEA-ASSET",
+      "sha256": "2c4bca4e650a62eb3587e637aab352b3903b2f5caf73f2dcb2d69c447387cd48",
+      "bytes": 557988,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/vine_plant/v002/vine_plant.glb.import",
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "owner": "SEA-ASSET",
+      "sha256": "28ca68e698901e87558346bbf6b35f1e97d09ee867834c4503a56d3add4590c8",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/wall_frame/v002/wall_frame.glb",
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "owner": "SEA-ASSET",
+      "sha256": "7ea9701465d6e619d81f47a623a17e33e9717e5cfc08fdeec48a03f94d236fc6",
+      "bytes": 32420,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/wall_frame/v002/wall_frame.glb.import",
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "owner": "SEA-ASSET",
+      "sha256": "d0adb456f3b931e82cafc1dcaf240dae294febafde0513187b0a4a133701ba0d",
+      "bytes": 1231,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/water_outlet/v002/water_outlet.glb",
+      "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+      "owner": "SEA-ASSET",
+      "sha256": "c55b0b3c7996fea6a28a203c138cea5337c813228fad0f899db9527081865557",
+      "bytes": 56112,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/water_outlet/v002/water_outlet.glb.import",
+      "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+      "owner": "SEA-ASSET",
+      "sha256": "aa61b0f14b54d4930f84e46006417e34fdcd1d56ff3c80f6e87f376fae38219d",
+      "bytes": 1238,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/water_purifier/v002/water_purifier.glb",
+      "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "owner": "SEA-ASSET",
+      "sha256": "3b4520aacd87786f71c17c0cf3e43a6bfc3e4a4b322bf45b2602448c2881cada",
+      "bytes": 179224,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/water_purifier/v002/water_purifier.glb.import",
+      "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "owner": "SEA-ASSET",
+      "sha256": "7d260330aa8b67d9ad6377bfbb4bd4697c3467cfc24192b192b5a84692a172b6",
+      "bytes": 1247,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/watering_can/v002/watering_can.glb",
+      "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+      "owner": "SEA-ASSET",
+      "sha256": "d2e250869e8e443411cb08d5e49309afb6e5a9feefedade87f1b67ac11ff7552",
+      "bytes": 44516,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/watering_can/v002/watering_can.glb.import",
+      "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+      "owner": "SEA-ASSET",
+      "sha256": "1f16514d91e7a9f1749766e1e3029c9309776015d72bc19ec4e974e690b8fd76",
+      "bytes": 1239,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/awning.tscn",
+      "asset_id": "SEA-SCENE-CFH-AWNING",
+      "owner": "SEA-ASSET",
+      "sha256": "ccf526f9d856e9c0a57648fb1c28b848d8ecced3051ef6853e65258ccad56d6a",
+      "bytes": 344,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/awning_pole.tscn",
+      "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+      "owner": "SEA-ASSET",
+      "sha256": "d727e1118665774f35f649bb5bc2859fb106a401e68583ec000fc5001e5d9dd2",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/back_wall.tscn",
+      "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+      "owner": "SEA-ASSET",
+      "sha256": "c540c9f4011e34128bf14fcf5926d664a3d6e1cca7ee6a742603d099c6689bf8",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bar_counter.tscn",
+      "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+      "owner": "SEA-ASSET",
+      "sha256": "ed63b6ce5cdca6e2c91f65ca132d9d771a62cea46fd29a7d3756799f53c78bf7",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bar_stool.tscn",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "owner": "SEA-ASSET",
+      "sha256": "311a7583f46927866f53b1d0fbca8add3b7a0879d384b9cbac332454b6aca91e",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bean_grinder.tscn",
+      "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "owner": "SEA-ASSET",
+      "sha256": "49c543d36ab600f63327bf89d9acaedbdb8c578b1af6b908492c95949b367b2e",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bean_jar.tscn",
+      "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
+      "owner": "SEA-ASSET",
+      "sha256": "ebeb72ec02c1081b3ad333e6789f7362f7bf4da40e9a321e578cf88e372c0015",
+      "bytes": 354,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bean_sack.tscn",
+      "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+      "owner": "SEA-ASSET",
+      "sha256": "7cbe2af8b1e5dd6fca45991d212614d0dbe15795612c396c8a5a5f255b16afaf",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bed.tscn",
+      "asset_id": "SEA-SCENE-CFH-BED",
+      "owner": "SEA-ASSET",
+      "sha256": "019defc88b511585468a8c5e005ea3fd4278fa864990cd9c24f5cf15e22c93da",
+      "bytes": 329,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bedside_lamp.tscn",
+      "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "owner": "SEA-ASSET",
+      "sha256": "e02bff51ed3078b5f59a7e6fc1fb8e9fb1820ab264f78f44222a042a53061d76",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/boarding_platform.tscn",
+      "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "owner": "SEA-ASSET",
+      "sha256": "9cb596e0d93fc16ff7f32856c0b4747891037d0175c0d7edd75fdd9ab7c0fb6f",
+      "bytes": 399,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bow_bench.tscn",
+      "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+      "owner": "SEA-ASSET",
+      "sha256": "a03142d981da7f8febc52ec2f57c230b942a6d3b50e54df99bbfbeee9499f2ae",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/bow_rail.tscn",
+      "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+      "owner": "SEA-ASSET",
+      "sha256": "4db53e8255b052060e4262435d11e5a73e98604b89bca1d45c2fb939be63efe7",
+      "bytes": 354,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/cabin_door.tscn",
+      "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+      "owner": "SEA-ASSET",
+      "sha256": "a4a278ba8eaca3ea40f79e5e2d7cc9bb7d18a62207ecbb48657718fe07d3cba7",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/cabin_front.tscn",
+      "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+      "owner": "SEA-ASSET",
+      "sha256": "738501e5a3ff01f48476ef433d48692c1f2d2ce71f437489ab83a56bcdd95a4a",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/cabin_shell.tscn",
+      "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "a00a1b8a9a62f6eb8ab8ea94d51c478e25454700fcccb520cf354fa36936a0fc",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/cabin_window.tscn",
+      "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "owner": "SEA-ASSET",
+      "sha256": "709234b7267e9e42c3cd75451fd712adc3adb21e582f90ce98f456424ab54edb",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/cake_stand.tscn",
+      "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+      "owner": "SEA-ASSET",
+      "sha256": "957973dd169497a1f89564877381a2a8fd933045437a4ebf1370f974de2add4f",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/coffee_bags.tscn",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "owner": "SEA-ASSET",
+      "sha256": "2925adf9f8ca002039337b245c6d469f4b4fdb486183d669aa1079e0357afe25",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/coffee_bush.tscn",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "owner": "SEA-ASSET",
+      "sha256": "75f8cd93d4a9bfe5fc3697c8e6c20088566bf2cbdfc24b52d097e025cec3809c",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/counter_towel.tscn",
+      "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "owner": "SEA-ASSET",
+      "sha256": "9e5fbf0e72595d7675225b29003f9906cd37ad138325c461cd06765b3da68af5",
+      "bytes": 379,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/deck_floor.tscn",
+      "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+      "owner": "SEA-ASSET",
+      "sha256": "0f844064c0cc2a51b4c432f199f18526e336cc1cd04b3a618a47b68bb8516056",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/espresso_machine.tscn",
+      "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "owner": "SEA-ASSET",
+      "sha256": "99d21878d60241f82378b52e739da4934dc94aabf09e17ac8b0348c715d99787",
+      "bytes": 394,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/fender.tscn",
+      "asset_id": "SEA-SCENE-CFH-FENDER",
+      "owner": "SEA-ASSET",
+      "sha256": "1b1cb1b28aee045eb5aa46abc7badfe3ca00ad3cc3b201cea1904be9c8d0b78b",
+      "bytes": 344,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/flag.tscn",
+      "asset_id": "SEA-SCENE-CFH-FLAG",
+      "owner": "SEA-ASSET",
+      "sha256": "d6e63ef15a6ae16e6952bbe4e526e1336121b95b230f2107e9c26af711f41e1f",
+      "bytes": 334,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/hanging_cups.tscn",
+      "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+      "owner": "SEA-ASSET",
+      "sha256": "8b81f8dc62b57b118a6261569d98e996a577956e5d5f799e946b956b65794925",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/hull_shell.tscn",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "7c5c58ff883f5b0d907b15824d790c5bdf6add1f1e7ce8535ad73b0d2039ebec",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/keel.tscn",
+      "asset_id": "SEA-SCENE-CFH-KEEL",
+      "owner": "SEA-ASSET",
+      "sha256": "1098b0b90e66e672ecd3157662a28d51b9738ce5c154cec62a35bd6c367265a1",
+      "bytes": 334,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/lantern.tscn",
+      "asset_id": "SEA-SCENE-CFH-LANTERN",
+      "owner": "SEA-ASSET",
+      "sha256": "2380c4213d19127d99870fa3e3373f920411b7afabece1b95da22cc0756b371a",
+      "bytes": 349,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/life_ring.tscn",
+      "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+      "owner": "SEA-ASSET",
+      "sha256": "a1833ddd317a17a3bf15cef7c4555af2f5a354f9b8a691a4f8e32c11e3da3f94",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/menu_board.tscn",
+      "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+      "owner": "SEA-ASSET",
+      "sha256": "6d51bcd9820f56440caae32781fddfc6938ecd11075c651cd0d17bba04d587f5",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/net_bag.tscn",
+      "asset_id": "SEA-SCENE-CFH-NET-BAG",
+      "owner": "SEA-ASSET",
+      "sha256": "f3e70a84429e036d247c5da2530691b55d07fc1261b1ab80d18f65e0631bfa33",
+      "bytes": 349,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/pendant_lamp.tscn",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "owner": "SEA-ASSET",
+      "sha256": "0238e7a24a7f2257a6fbbe56dff880dd5857324494dc3a3a31804a4cb7808a8a",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/pergola_canopy.tscn",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "owner": "SEA-ASSET",
+      "sha256": "33153ba717f6a1f875dfe53c9bb0f82d6a0d74fbdf763121cd0e464ebe255b53",
+      "bytes": 384,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/pergola_frame.tscn",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "owner": "SEA-ASSET",
+      "sha256": "62fefb2e60e83df657c928eda362645055277f9a6dfe9eefc4d12e6fc470e127",
+      "bytes": 379,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/potted_plant.tscn",
+      "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+      "owner": "SEA-ASSET",
+      "sha256": "58c28d5795304361d05651aebe8fd81fa8c6b6c543b07d4b62ed81a3d68b261b",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/pour_over.tscn",
+      "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+      "owner": "SEA-ASSET",
+      "sha256": "5736bf4d1f3e5f49632e074710c8f98d564349000ca94cfbf3baca172e2e557d",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/roof_crate.tscn",
+      "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+      "owner": "SEA-ASSET",
+      "sha256": "adc5003be9fa9fb1c8faf20bf07744cd1470d6b0605481586e74661ed338ef4e",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/roof_planter_box.tscn",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "owner": "SEA-ASSET",
+      "sha256": "61efb42e97f1e8881d4a9ebeaa2c5c5fe796534cf317ff71d9ebea18be47ad53",
+      "bytes": 394,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/roof_rail.tscn",
+      "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
+      "owner": "SEA-ASSET",
+      "sha256": "e26e4686e4c82bfc1016fa78ab95e13ddbee2dba22dca8fa3b297b462592063d",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/roof_slab.tscn",
+      "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+      "owner": "SEA-ASSET",
+      "sha256": "c070cb386fdf001fbbd713577631436a76fe81e4089f5a8f069f6066679fef29",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/rope_ladder.tscn",
+      "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+      "owner": "SEA-ASSET",
+      "sha256": "38a90cbd2a1443c045ae227db9d83702f18cc5515023ca073a9b338f4db524a8",
+      "bytes": 369,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/shelf_jars.tscn",
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "owner": "SEA-ASSET",
+      "sha256": "5e9c4f501f6f215f4405c9e2a8457fd436cc280f02a801b45c2d242f66220abe",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/side_table.tscn",
+      "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+      "owner": "SEA-ASSET",
+      "sha256": "0d79664e40f0ac42ec81cc05fbbe1d72d641fef3ae1636418f88ed14089cf333",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/straw_cup.tscn",
+      "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+      "owner": "SEA-ASSET",
+      "sha256": "89cd15988b7f1067d4d09e57e1e6c860d55d60501763e4ea5203626e4ca1f812",
+      "bytes": 359,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/vine_plant.tscn",
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "owner": "SEA-ASSET",
+      "sha256": "2841e443dce46b3e06cd846a47b624ff7a2c29fa8fdcef4400ac5df299e15315",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/wall_frame.tscn",
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "owner": "SEA-ASSET",
+      "sha256": "2f9e5706c194f5e822b618a9c74f625f461e73eb28cc8f6e1f3b28e626fe6b93",
+      "bytes": 364,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/water_outlet.tscn",
+      "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+      "owner": "SEA-ASSET",
+      "sha256": "057d9326df1bd2c8c6eb541017355a2f7b617505c98d12ef60a3a825eba6cec0",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/water_purifier.tscn",
+      "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "owner": "SEA-ASSET",
+      "sha256": "70251a885f2af69dea06d6a027586b4ae139664728b96effc894787422193931",
+      "bytes": 384,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/facilities/coffehouse/watering_can.tscn",
+      "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+      "owner": "SEA-ASSET",
+      "sha256": "bad8b97daa85aa8bf0161f830ab8d3f7d62101f7511bdc11cdd62a25d5426a3a",
+      "bytes": 374,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/surface_collision/coffehouse_actor_collision_v002.scn",
+      "asset_id": "SEA-SCENE-CFH",
+      "owner": "SEA-WORLD",
+      "sha256": "e8d539b4684678c8425a9af2351846780a2c1c925264ddb56928a754665e7890",
+      "bytes": 252167,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/surface_collision/coffehouse_hull_collision_v002.scn",
+      "asset_id": "SEA-SCENE-CFH",
+      "owner": "SEA-WORLD",
+      "sha256": "742bdca51e6a68cb7e5cfae4116cb7ac6181a586cddd5122eef465754e23a1e3",
+      "bytes": 70755,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/components/surface_collision/coffehouse_layout.json",
+      "asset_id": "SEA-SCENE-CFH",
+      "owner": "SEA-WORLD",
+      "sha256": "8d6501a4d447d5ce174dc0e5fd3cae7f1c1e20fbc8162aab105a3bfd015b4126",
+      "bytes": 24592,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/scenes/facilities/coffehouse.tscn",
+      "asset_id": "SEA-SCENE-CFH",
+      "owner": "SEA-WORLD",
+      "sha256": "873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f",
+      "bytes": 23261,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/bar_seat.gd",
+      "asset_id": null,
+      "owner": "SEA-INTERACT",
+      "sha256": "5da0f2b50d8e0f7b148cbd6166b15c081974bd7ad24be607d8a0a89b70e925e0",
+      "bytes": 1050,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/bar_seat.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-INTERACT",
+      "sha256": "179d2341f95fb5e41d21952d9895c092a2151a96af2b649935c5ed028657110d",
+      "bytes": 19,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/barista_interactable.gd",
+      "asset_id": null,
+      "owner": "SEA-RESIDENT",
+      "sha256": "80c6c72d4a3cbed777583ab41dd79c6a3f7e39f4e936561f7097090662aab3e3",
+      "bytes": 722,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/barista_interactable.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-RESIDENT",
+      "sha256": "bf0775576cc4b2853e3ecc0ea75c7c7960da5fd2b336a31ad59cd4feb2b41adf",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/coffehouse_gameplay.gd",
+      "asset_id": null,
+      "owner": "SEA-INTERACT",
+      "sha256": "6a062ce337413e9063f074ebab96508b486b5f9844ce9b4aa0a6c6b13285343f",
+      "bytes": 4425,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/coffehouse_gameplay.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-INTERACT",
+      "sha256": "eb7fab48604c6fe98bc82de97cf59d1cdfbf2f8eb4fa308cefafd5c458928a72",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/interaction/interactor.gd",
+      "asset_id": null,
+      "owner": "SEA-INTERACT",
+      "sha256": "15b895ac095ad63e573a90d1462f92c5f17167ecccff971a83ecc562f3335611",
+      "bytes": 19622,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/player/animation/bar_seated_action.gd",
+      "asset_id": null,
+      "owner": "SEA-MOVE",
+      "sha256": "a139bcd70986169a4aff445bcbd7fc842f6fe3dfb60d1fda2b5017a983615d75",
+      "bytes": 697,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/player/animation/bar_seated_action.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-MOVE",
+      "sha256": "35a3634297e41e47be3bd443a0f51d3ff8bbf1de9bad58adaba749ab84f7c679",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/player/states/bar_seated.gd",
+      "asset_id": null,
+      "owner": "SEA-MOVE",
+      "sha256": "72e8372d4a7be6cc51c593d327a64ef406e944ef15e1b97abb4532ae38bfd4e2",
+      "bytes": 239,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/player/states/bar_seated.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-MOVE",
+      "sha256": "b27c873b85786058630613ecd7639d8fcbeb1cbf40a9cdd26d83eb225d4ec205",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tests/test_coffehouse_gameplay.gd",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "0b984cb6801d36e377ba5f38407dabfa024ad9b2cb2e6d70b0f58377bd4b6381",
+      "bytes": 15418,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tests/test_coffehouse_gameplay.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "730534d7efdd49fdb08d287d4865450e9ee56e65885a62c624fceed39635249b",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tools/author_coffehouse_collision.gd",
+      "asset_id": null,
+      "owner": "SEA-WORLD",
+      "sha256": "f01ce6496353fa975f4435d9e98506769dbc3eef02412ac6f604fa8b8cef6840",
+      "bytes": 13410,
+      "status": "reviewed_coffehouse_v002_generation_tool",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tools/capture_coffehouse.gd",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "1a08402d51673a90208807d2578b1215fe2576e8d50d897090ad0ad2a7d9e1cd",
+      "bytes": 6068,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tools/verify_coffehouse_blocking.gd",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "876e845160465c731f033bbe0c29fbff7487a9d22234e76098a2c87248bc93fd",
+      "bytes": 8116,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tools/verify_coffehouse_import.gd",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "0204954a607222a8f1430f7b53a543d64c41b9b762d4fa39cd8ce6c9f2684ea1",
+      "bytes": 9851,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tools/verify_coffehouse_main.gd",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "64a75cd663f1efe9cecf126371b1d6be1bfc5d6089e231cd5c6b38dbe10cb616",
+      "bytes": 9328,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/tools/verify_coffehouse_scene.gd",
+      "asset_id": null,
+      "owner": "SEA-QUALITY",
+      "sha256": "ae5d8053620f9925f2c97ee18a0bd49f7e7711c4310ddaca6dd08286e4c36f28",
+      "bytes": 17754,
+      "status": "runtime_verified_coffehouse_v002",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     }
   ]
 }

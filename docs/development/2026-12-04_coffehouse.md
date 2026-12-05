@@ -495,7 +495,7 @@ a('water_purifier', 5.08, -0.45, 0.50, 4, 'furniture', r=pi / 2, delay=16)
 
 `art_source/scenes/coffehouse/v002/coffehouse.blend` 经 Blender 5.3.0 MCP 安全模式完整重建，941,735 bytes；SHA-256 `f411b22a115620216754d94ac675e414e9a6a6984406b4b55573d05af99e2519`。880 个母版网格全部闭合流形、41,728 多边形／77,176 三角面；展开装配 118,144 三角面。逐面 PaletteUV 使用原 `sea_cozy_8x8_512.png`，四个共享材质角色、16 项材质检查全部通过。50 独立 Blend 包及优化副本重开通过，无新海水、草对象或人物几何。尺度与局部挂点的计划值见 `component_plan.json.layout_revision`，最终几何以实测 bounds 为准。
 
-新版 `spring_drop_v4` 保持固定正交镜头与 1–222 帧 / 24 FPS，64 件仅 Z 轴入场、两次衰减回弹，末帧无位姿差。14,208 个实例帧样本 0 错误，最小画外余量 0.16 m。已渲染 222 帧并交付 [v002 组装成片](../../promo/coffehouse/coffehouse_v002_assembly_spring_drop_v4.mp4)（1,065,236 bytes），原视频保留。安全模式的 AST 数量限制通过分阶段裁去无关函数满足，没有关闭安全模式；放大件初次超出 20 m 画外落差门禁时，调整固定镜头取景并重新打包，未放宽门禁。动画为 Blender 源和展示成片，不新增游戏内播放触发、建设状态或费用。
+新版 `spring_drop_v4` 保持固定正交镜头与 1–222 帧 / 24 FPS，64 件仅 Z 轴入场、两次衰减回弹，末帧无位姿差。14,208 个实例帧样本 0 错误，最小画外余量 0.16 m。已渲染 222 帧并交付 [v002 组装成片](../../promo/coffehouse/coffehouse_v002_assembly_spring_drop_v4.mp4)（1,065,236 bytes），原视频保留。收尾经 FFmpeg 完整解码，800×800、H.264、24 FPS、222 帧、9.25 秒，退出码 0。安全模式的 AST 数量限制通过分阶段裁去无关函数满足，没有关闭安全模式；放大件初次超出 20 m 画外落差门禁时，调整固定镜头取景并重新打包，未放宽门禁。动画为 Blender 源和展示成片，不新增游戏内播放触发、建设状态或费用。
 
 源级证据：`sea-work/coffehouse_v002/{verification.json,validate.json,package_report.json,walkable.json,animation_ordered_frames.json}`，规范十视图 `hero/front/right/back/top/bar/cabin/plan/dollhouse/roof.png` 及 222 个动画帧。沿用本设施计划的 `stylized_form.rule_version=2` 及已登记形体例外，当前 `check_stylized_form.py --plan` 为 0 项超限／0 项跳过，校验器 `--selftest` 的 33 个反例、正例及 v2 轮廓检查均通过。参考图授权和用户视觉确认仍 pending，未以源级检查替代人工美术签署。
 
@@ -546,4 +546,36 @@ Godot 4.7.2，全部运行验证经 `scripts/run_verification.py` 隔离用户�
 
 经 `make_runtime_manifest.py` 和 `register.py` 将 `SEA-SCENE-CFH` 且仅其所属的 51 条记录更新至 v002，保留旧源 `previous_source` 与历史版本。`assets/registry/ledgers/scenes.json`、`current_source_index.json` 及命名表对齐；分类仍为水上功能建筑，水下龙骨独立观赏。运行总成 `godot/scenes/facilities/coffehouse.tscn` 的 SHA-256 为 `873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f`。
 
-`art_source/scenes/coffehouse/v002/export/v002/runtime_export_manifest.json` 逐条核对 260 个源、导出和运行文件哈希（含 50 个源组件、50 个导出 GLB、50 个运行 GLB、50 个 `.import`、50 个包装场景及总成和碰撞支持），无不一致；100 个源导出/运行 GLB 均不含内嵌图片或纹理。六本功能账本仅追加对应条款，不将整体功能状态提升为已全面验收。最终运行库存依据已审核提交的实际字节定点补登，契约和摆位结果另在下方回填。
+`art_source/scenes/coffehouse/v002/export/v002/runtime_export_manifest.json` 逐条核对 260 个源、导出和运行文件哈希（含 50 个源组件、50 个导出 GLB、50 个运行 GLB、50 个 `.import`、50 个包装场景及总成和碰撞支持），无不一致；100 个源导出/运行 GLB 均不含内嵌图片或纹理。六本功能账本仅追加对应条款，不将整体功能状态提升为已全面验收。最终运行库存依据已审核提交的实际字节定点补登，结果如下。
+
+实现及资产提交为 **`0f39239b`**（`feat(coffehouse): 放大加宽咖啡屋并接入坐席与咖啡师`），基于 `74db6a9f`。提交前已核查 178 个 Godot 改动文件与两份终验副本一致；提交后再次按 `git show` 的真实字节核对全部 179 个目标运行/验证文件。旧库存的六项变化均能追溯到此提交、且旧登记哈希匹配改前提交：
+
+| 原登记路径 | SHA-256 前缀（旧 → 新） |
+|---|---|
+| `scripts/run_verification.py` | `044a2e7d93dc` → `ad5b395efc5b` |
+| `godot/assets/data/zones.json` | `87b9551a6ec8` → `9a38f2ed419f` |
+| `godot/src/bootstrap/main.gd` | `d2ab50930055` → `ca347f40d85f` |
+| `godot/src/interaction/hover_card.gd` | `48d3b087b3ec` → `21864b77f1df` |
+| `godot/src/player/actor_controller.gd` | `c6efcd22a8b1` → `43535f4cd142` |
+| `godot/src/player/character.gd` | `27abe8a1a6b7` → `271ba3ca648e` |
+
+运行库存另补登本次 173 个此前未登记的路径（含组件 GLB、导入设置、包装场景、新版碰撞与实际运行/验证脚本及新增 UID），共 2920 → **3093** 条。没有删除旧库存行或改写其他资源；六项旧登记保留历史 SHA-256，新增资源引用原有 AssetID 或明确运行文件所有者。资产分账本无需再发新 AssetID。详细报告哈希、实际退出码及失败基线写入 `runtime_resource_inventory.json` 的 `runtime_verification_evidence.runtime_verified_coffehouse_v002`。
+
+| 最终管理检查（2026-12-05） | 实际输出摘要 | 退出码 |
+|---|---|---:|
+| `check_feature_contracts.py --sync` | 47 features / 1338 source assets / 3093 runtime hashes；0 issues | 0 |
+| `check_feature_contracts.py` | 同上，0 issues | 0 |
+| `refresh_runtime_inventory.py`（只读） | drift 0 / untracked or uncommitted 0 / missing 0 | 0 |
+| `check_placed_positions.py` | 52 个结构，0 失败／0 警告 | 0 |
+| `check_architecture.py` | 25 个独立服务，0 issues | 0 |
+| `check_test_api.py` | 35 个退役成员、65 处旧引用、1 个此前恢复，0 新问题 | 0 |
+
+契约两次仍列出 51 条既有仓库外历史证据链接 NOTE，不将其视为当前功能失败。本次新增六个 runner 入口已登记到相应功能账本和派生 `docs/generated/feature_index.json`，没有把整体功能状态升为 verified。正式主场景及 v001 文件与改前提交逐字节一致。回滚应从 `74db6a9f` 按咖啡屋所属文件和资产登记审阅恢复，不能用整树重置覆盖用户后续布置。
+
+复验运行入口（在项目根）：
+
+```bash
+GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verification.py coffehouse-import coffehouse-scene coffehouse-blocking coffehouse-main coffehouse-gameplay visual-coffehouse --label cfh-v002
+```
+
+新版生产工具默认 `SEA_CFH_VERSION=v002`；上方历史首版命令仅供追溯，复建旧版时应在隔离候选工程中显式选择旧版本，不能覆盖已确认的正式 Main 或 v001 回滚源。

@@ -139,7 +139,12 @@
         "editor-scene-assembly",
         "editor-building-attachments",
         "editor-workshop-attachments",
-        "formal-facility-berths"
+        "formal-facility-berths",
+        "coffehouse-scene",
+        "coffehouse-blocking",
+        "coffehouse-main",
+        "coffehouse-gameplay",
+        "visual-coffehouse"
       ]
     },
     {
@@ -223,7 +228,9 @@
         "building-kit",
         "character-space-save",
         "visual-formal-surface-handoff",
-        "formal-facility-berths"
+        "formal-facility-berths",
+        "coffehouse-gameplay",
+        "visual-coffehouse"
       ]
     },
     {
@@ -336,7 +343,9 @@
         "board-click",
         "unreachable-menu",
         "pick-mesh",
-        "sea-supply"
+        "sea-supply",
+        "coffehouse-gameplay",
+        "visual-coffehouse"
       ]
     },
     {
@@ -848,7 +857,9 @@
         "godot/assets/data/npc/residences.json",
         "godot/assets/data/npc/dialogues.json",
         "godot/assets/data/npc/events.json",
-        "godot/assets/data/npc/requests.json"
+        "godot/assets/data/npc/requests.json",
+        "godot/src/interaction/coffehouse_gameplay.gd",
+        "godot/src/interaction/barista_interactable.gd"
       ],
       "verification": [
         "npc-shop",
@@ -868,7 +879,9 @@
         "npc-relocation",
         "visual-npc-people",
         "npc-conversation",
-        "visual-npc-conversation"
+        "visual-npc-conversation",
+        "coffehouse-gameplay",
+        "visual-coffehouse"
       ]
     },
     {
@@ -1225,7 +1238,8 @@
         "save-reset",
         "visual-save-reset",
         "fishery-environment",
-        "visual-fishery-environment"
+        "visual-fishery-environment",
+        "coffehouse-gameplay"
       ]
     },
     {
@@ -1307,7 +1321,9 @@
         "building-attachments",
         "build-attachment-library",
         "verify-attachment-library",
-        "visual-building-attachments"
+        "visual-building-attachments",
+        "coffehouse-import",
+        "visual-coffehouse"
       ]
     },
     {
