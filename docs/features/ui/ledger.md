@@ -47,7 +47,9 @@
     "visual-landing-markers",
     "close-hint",
     "visual-close-hint",
-    "visual-recipe-cards"
+    "visual-recipe-cards",
+    "coffehouse-gameplay",
+    "visual-coffehouse"
   ]
 }
 ```
@@ -414,3 +416,9 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-UI-R61 | 按用户要求撤回海面、游戏内航海图和潜水 HUD 的坐标显示，保留原有的界面和位置查询。[撤回与验证记录](../../development/2026-12-03_sea_surface_coordinate_grid.md#仅供设计的坐标)。 |
+
+## 2026-12-05 阿汐复用正式对话面板
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-UI-R62 | `character_dialogue.gd` 播放后记录会话归属，旧调用保留默认值。阿汐只操作自己取得的面板，按钮传会话及页面标记。1280×720 正式实窗已检查姓名、句子、四话题和分支页真实可见且无重叠，`visual-coffehouse` 36/0，退出 0；`coffehouse-gameplay` 165/0 通过真实键鼠。该项没有重新签署旧居民套件、手柄或其它分辨率。[界面证据与边界](../../development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。 |

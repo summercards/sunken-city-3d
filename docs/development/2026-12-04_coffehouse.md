@@ -579,3 +579,33 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 ```
 
 新版生产工具默认 `SEA_CFH_VERSION=v002`；上方历史首版命令仅供追溯，复建旧版时应在隔离候选工程中显式选择旧版本，不能覆盖已确认的正式 Main 或 v001 回滚源。
+
+## 第七轮：咖啡师阿汐
+
+2026-12-05 · 为原咖啡师补名字、来历和本地 NPC 行为。**阿汐**以前在渡船上当修理学徒。船退役后，她用船上剩下的木料搭起吧台，留着旧船舷上的擦痕，也习惯给路过的人留一把空凳。玩家可在游戏里听到她讲船长留下钥匙的往事。保留 `coffehouse/barista` 的身份、原棕色丸子头和米白马甲外观；不加入七位持久居民，不改变建筑、座位、玩家相机或主场景位姿。对应 SEA-RESIDENT-R30、SEA-INTERACT-R36、SEA-UI-R62、SEA-SAVE-R31。
+
+### 店员行为、会话与存档
+
+- `godot/src/npc/coffehouse_barista.gd` 继承 `NpcActor`，在现有 `BaristaStand` 下工作。06:00–10:59 备豆、11:00–16:59 理杯、17:00–05:59 收台；沿吧台内原站与局部 +X 0.45 m 的工作点短距离往返，朝向与步态随实际行动。三点探地只允许局部甲板高度带内的可通行支撑，再用 `CharacterMotor.move_ground` 执行胶囊扫掠；阻挡则停步并尝试返回，不写坐标抄近路。该短路线不开放给玩家，店员也不新增玩家碰撞障碍。
+- 使用实例注册的备豆、理杯、收台及点头手势，只驱动现有角色表现节点，不修改玩家动作、不生成杯子或交易。玩家在任一吧凳坐定后中断工作、朝实际座位点头；交谈时停止走动、退出对白仍面向坐席，玩家起身后继续工作。
+- `godot/src/interaction/coffehouse_gameplay.gd` 将名字和动态近距焦点接入四席原入口。另一次 E 或点击开始对话，读完问候选择「这船有故事吗？」、「今天这杯是什么？」、「聊聊海上的日子」或「就坐一会儿」。首访、完成聊天后同日回访、雨天问候，以及早/午/晚咖啡有所不同；本次对白锁定开始时的时段和天气。复用 `NpcDialogueRunner` 和 `CharacterDialogue`，以会话及页面验证选择，支持方向键/Tab、确认键或鼠标。ESC 退出仍坐着；设施隐藏、离树、回标题时清理会话，不自动复开。
+- 主场景只注入读时钟/天气和可用状态，`ActorController` 仍拥有玩家座位、站立碰撞和起身。正常保存只写原 v4 安全站点，不打断进行中对白；槽位不存在或校验拒绝时保留会话，成功读档恢复站姿并按恢复后的时间重新决定工作，旧选项与回访标记不持久化。没有咖啡订单、购买、礼物、关系结算、联网或大模型依赖。
+
+### 实测与边界
+
+证据时间 2026-12-05 20:42–20:58，Godot 4.7.2；基于 `fc0b1702` 和本轮差分。实际验证通过工程隔离入口执行，不读取玩家正式槽位。
+
+| 专项 | 实测结果 | 退出码 |
+|---|---|---:|
+| `coffehouse-gameplay` | **165/0**；三时段工作、实体步距、受阻及返位、四席从泊位实走、四分支的键鼠选择、长按/过期选项、隐藏与恢复、读写隔离槽及返船 | 0 |
+| `visual-coffehouse` | **36/0**；Metal Forward+ 实窗，11 张 1280×720 图；包含阿汐在实际工作点的动作、玩家坐姿、姓名、选项和身世页 | 0 |
+| `coffehouse-scene` / `coffehouse-main` / `formal-facility-berths` | 137/0、33/0、106/0；设施原装配、摆位及泊位连通回归 | 0 / 0 / 0 |
+| `actor-presentation` / `npc-rules` | 31/0、655/0 | 0 / 0 |
+| `character-space-save` / `save-boundaries` / `title-screen` | 11/0、180/0、40/0 | 0 / 0 / 0 |
+| `npc-conversation` | 旧屋顶夹具缺草皮节点和 `ROOF_Y`，在主对话断言之前中断；改前源码对照完全相同 | 124（改前同为 124） |
+
+[玩法终验](../../../sea-work/verification/20261205-204651-cfh-axi-footing-5d6d73/report.json) · [实际渲染](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/report.json) · [正式回归](../../../sea-work/verification/20261205-204921-cfh-axi-regression-548ad3/report.json) · [改前居民对话对照](../../../sea-work/verification/20261205-205430-cfh-axi-conversation-baseline-fbe86a/report.json)。改前将四个有改动的原生产脚本恢复到 `fc0b1702` 字节后，25 条失败标签、77 条错误记录与当前完全相同；不修改旧屋顶夹具来让咖啡屋验收变绿。之前记录的 `npc-save` 历史问题未重跑，不视为修复。
+
+首轮玩法 165 项中四项失败：移动前误用泊位的五点平地落脚检查，脚边采样读到真实板缝的 45° 倒角，把已供移动承托的甲板判为堵塞。改为本通道的前方支撑筛查及真实胶囊扫掠后 **165/0**，实体栏杆/障碍仍阻停，不修改通用泊位安全规则或原场景几何。
+
+[阿汐工作实拍](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse/09_barista_at_work.png) · [四个聊天话题](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse/10_barista_topics.png) · [渡船故事](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse/11_barista_story.png)。实窗由脚本定位拍摄、用正式键盘打开/推进对话；实际从泊位步行的证据单独由玩法专项提供。不签全工程运行、旧居民档、手柄、其它分辨率及跨平台表现；这不是新增 Blend/GLB，未重导模型或重制组装动画。

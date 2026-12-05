@@ -282,3 +282,9 @@ G03职业打捞取SalvageRewards整笔实际added/overflow/reason，无原子端
 | SEA-RESIDENT-R29 | `coffehouse_gameplay.gd` 在正式设施局部 `BaristaStand` 装配一位复用 `NpcActor` 的咖啡师，ID `coffehouse/barista`，常驻开放吧台内，使用原 `CharacterDialogue` 和模态输入。四席共用一次交谈入口；专项确认站着不能交谈、落座能打开、店员始终原位且七人居民快照在四次对白后完整一致。`coffehouse-gameplay` 115/0、实窗 25/0、`npc-rules` 655/0，均退出 0。 `npc-save` 381/28、退出 1，孤立改前 `74db6a9f` 同为 381/28，全部 28 条失败标签及 26 条 SCRIPT ERROR 一致，基线另有资源导入错误；旧居民存档测试仍失败，不宣称已修复或全局通过。 [本轮证据与范围](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |
 
 咖啡师不进入原七人关系、日程、礼物、商店、订单或持久快照；店员新对白已接通，不签署旧居民全功能验收，登记头保持原状态。
+
+## 2026-12-05 咖啡师阿汐的工作与接待
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-RESIDENT-R30 | `coffehouse_barista.gd` 在原 `BaristaStand` 组装阿汐，复用外观和表演骨架。实测原站至工作点约 0.45 m 往返、三时段动作、障碍停步及让开后回站；玩家入座时打断工作并朝四席各自方向，交谈时保持位置，起身后续回工作。四条话题写入修理学徒和旧渡船背景、早晚咖啡、雨天及短暂回访。`coffehouse-gameplay` 165/0、`visual-coffehouse` 36/0、`npc-rules` 655/0，均退出 0。对话及工作仅作本地演出，不增加七人关系、工作、存档或经营结算。旧居民集成夹具不在本项签署范围。[角色设定与验收](../../development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。 |

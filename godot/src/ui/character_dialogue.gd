@@ -18,6 +18,7 @@ var _entry_tween: Tween
 var _font: Font
 var _input_shield: Control
 var conversation_mode := false
+var conversation_owner: StringName = &""
 var choice_panel: PanelContainer
 var choice_buttons: Array[Button] = []
 var _choice_body: VBoxContainer
@@ -126,8 +127,9 @@ func _place() -> void:
 
 ## NPC会话只借用原底部壳；翻页、选项与持久结算由NPC模块拥有。
 func present_conversation(speaker: String, text: String, page: String, typing: bool,
-		options: Array, advance_label := "继续") -> void:
+		options: Array, advance_label := "继续", owner: StringName = &"") -> void:
 	conversation_mode = true
+	conversation_owner = owner
 	if _reveal_tween and _reveal_tween.is_valid(): _reveal_tween.kill()
 	if _entry_tween and _entry_tween.is_valid(): _entry_tween.kill()
 	_queue.clear()
@@ -182,6 +184,7 @@ func show_line(speaker: String, text: String) -> void:
 
 func show_sequence(lines: Array) -> void:
 	conversation_mode = false
+	conversation_owner = &""
 	choice_panel.hide()
 	panel.custom_minimum_size.x = 680
 	line_label.custom_minimum_size.x = 616
@@ -258,6 +261,7 @@ func close_line() -> void:
 	panel.hide()
 	choice_panel.hide()
 	conversation_mode = false
+	conversation_owner = &""
 	_input_shield.hide()
 	closed.emit()
 

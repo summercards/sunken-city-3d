@@ -921,6 +921,7 @@ func _surface_movement_held() -> bool:
 func _on_surface_focus_exited() -> void:
 	_surface_has_focus = false
 	_boat_wait_for_neutral = true
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.clear_dialogue_input()
 	if is_instance_valid(room_decoration): room_decoration.close()
 	if not is_inside_tree(): return
 	if is_instance_valid(cam):
@@ -2160,6 +2161,12 @@ func _on_click_command(command: String) -> void:
 ## 按下必须发生在世界里；拖出去再拖回来也仍是拖动。
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(interactor): interactor.observe_interact_release(event)
+	# IslandMenu routes fresh modal presses; this path also sees releases and echoes.
+	if event is InputEventKey and is_instance_valid(coffehouse_gameplay):
+		if coffehouse_gameplay.is_talking() and _surface_movement_held(): _boat_wait_for_neutral = true
+		if coffehouse_gameplay.handle_dialogue_key(event):
+			get_viewport().set_input_as_handled()
+			return
 	if is_instance_valid(room_decoration): room_decoration.track_pointer(event)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_world_press = false
@@ -2285,7 +2292,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_action_pressed("interact"):
 		var action := _near_action()
 		if str(action.get("kind", "")).begins_with("coffee_"):
-			if not interactor.waiting_for_release(): _activate_coffee_action(action)
+			if not interactor.waiting_for_release():
+				_activate_coffee_action(action)
+				if coffehouse_gameplay.is_talking(): coffehouse_gameplay.remember_opening_key(event)
 			get_viewport().set_input_as_handled()
 			return
 		if _press_boat_key(action):
@@ -2506,7 +2515,7 @@ func _boat_shortcut_text(arbitrated: Variant = null) -> String:
 		"boat_leave": return "上岸"
 		"pick": return "捕鱼" if str(action.get("pick", {}).get("type", "")) == "fish" else "打捞"
 		"coffee_sit": return "坐下 · 吧台座位"
-		"coffee_talk": return "与咖啡师交谈 · Q 切换起身"
+		"coffee_talk": return "与%s交谈 · Q 切换起身" % action.get("name", "咖啡师")
 		"coffee_stand": return "起身 · Q 切换交谈"
 		"spot": return ""
 	return ""
@@ -3300,12 +3309,16 @@ func _setup_coffehouse() -> void:
 	coffehouse_gameplay = preload("res://src/interaction/coffehouse_gameplay.gd").new()
 	coffehouse_gameplay.name = "CoffehouseGameplay"
 	facility.add_child(coffehouse_gameplay)
-	coffehouse_gameplay.bind(facility, actor_controller, hud.dialogue, _coffehouse_input_available)
+	coffehouse_gameplay.bind(facility, actor_controller, hud.dialogue, _coffehouse_input_available,
+		_npc_world_query, _coffehouse_presence_allowed)
 	coffehouse_gameplay.modal_changed.connect(_on_npc_modal_changed)
 
+func _coffehouse_presence_allowed() -> bool:
+	return not _title_active and not room_service.inside and not dive.active and not dive.switching
+
 func _coffehouse_input_available() -> bool:
-	return _surface_has_focus and not get_tree().paused and not input_blocked() \
-		and not room_service.inside and not dive.active and not building_controller.active
+	return _surface_has_focus and _coffehouse_presence_allowed() and not get_tree().paused \
+		and not input_blocked() and not building_controller.active
 
 func _activate_coffee_action(action: Dictionary) -> void:
 	if not _coffehouse_input_available(): return
@@ -3811,6 +3824,7 @@ func _after_restore() -> void:
 	if shop_panel != null: shop_panel.close()
 	if npc_career_panel != null: npc_career_panel.close()
 	if npc_world_presenter != null: npc_world_presenter.refresh_after_restore()
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.refresh_after_restore()
 	_sync_zone_levels()
 	cam.restore_follow(_surface_camera_subject())
 	markers.set_highlight(GameState.current_zone)
@@ -4026,6 +4040,7 @@ func _begin_title() -> void:
 func _suspend_for_avatar_or_title() -> void:
 	if is_instance_valid(room_decoration): room_decoration.close()
 	_title_active = true
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.suspend()
 	daylight_rig.apply(world_clock.query().hour)
 	(_sunroom_facility("RoomDoor") as Node3D).hide() if _sunroom_facility("RoomDoor") != null else null
 	_title_economy_ticking = Economy.ticking
@@ -4062,6 +4077,7 @@ func _resume_after_avatar_or_title() -> void:
 	props.process_mode = _title_props.process_mode
 	_title_props.clear()
 	_title_active = false
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.resume_presence()
 	(_sunroom_facility("RoomDoor") as Node3D).show() if _sunroom_facility("RoomDoor") != null else null
 	daylight_rig.apply(world_clock.query().hour)
 	Economy.ticking = _title_economy_ticking

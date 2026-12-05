@@ -3,6 +3,7 @@ extends SceneTree
 
 const Verify = preload("res://tools/verify_coffehouse_scene.gd")
 const Transfer = preload("res://src/navigation/berth_transfer.gd")
+const Barista = preload("res://src/npc/coffehouse_barista.gd")
 const OUT_DIR := "res://outputs/coffehouse"
 const SITE := "World/SeaStructures/coffehouse"
 
@@ -112,8 +113,34 @@ func _run() -> void:
 	for view: Array in views:
 		await _frame(site, view[1], view[2], view[3])
 		await _shot(view[0])
+	await _barista_at_work(site, barista)
 	await _seated(site, barista)
 	_finish()
+
+
+func _barista_at_work(site: Node3D, marker: Marker3D) -> void:
+	var body := marker.get_node_or_null("Barista") as Barista if marker != null else null
+	if not _check(body != null and body.display_name == "阿汐", "正式咖啡屋有具名店员阿汐"):
+		return
+	var focus := site.to_local(marker.global_position) + Vector3(0.24, 0.86, 0.0)
+	await _frame(site, focus, Vector3(1.65, 1.58, 2.95), 44.0)
+	var sampled := false
+	for i in 620:
+		await _physics_frames(1)
+		if body.animation_state() == "barista_cups" and body.action_progress() >= 0.44 and body.action_progress() <= 0.70:
+			sampled = true
+			break
+	if _check(sampled and body.position.x > 0.38, "阿汐实际走到工作处、在午间理杯动作中取景"):
+		await _shot("09_barista_at_work")
+
+
+func _wait_dialogue(page: String, phase: String) -> bool:
+	for i in 210:
+		var state: Dictionary = main.coffehouse_gameplay.dialogue_snapshot()
+		if state.get("phase") == phase and state.get("page", {}).get("id") == page:
+			return true
+		await _physics_frames(1)
+	return false
 
 
 func _seated(site: Node3D, barista: Marker3D) -> void:
@@ -143,11 +170,27 @@ func _seated(site: Node3D, barista: Marker3D) -> void:
 	await _shot("07_seated")
 	main.hud.show()
 	await _tap_e()
-	await _physics_frames(4)
-	if _check(main.coffehouse_gameplay.is_talking() and main.hud.dialogue.panel.is_visible_in_tree()
-			and main.actor_controller.bar_seat() == seat, "真实咖啡师对话面板打开，玩家仍坐在吧凳"):
-		await _frame(site, focus - Vector3.UP * 0.6, Vector3(-5.4, 2.3, 6.6), 49.0)
-		await _shot("08_barista_dialogue")
+	if not _check(await _wait_dialogue("hello", "WAIT_INPUT") and main.hud.dialogue.panel.is_visible_in_tree()
+			and main.hud.dialogue.speaker_label.text.contains("阿汐") and main.actor_controller.bar_seat() == seat,
+			"显示阿汐自我介绍，玩家仍坐在吧凳"):
+		return
+	await _frame(site, focus - Vector3.UP * 0.6, Vector3(-5.4, 2.3, 6.6), 49.0)
+	await _shot("08_barista_dialogue")
+	await _tap_e()
+	if not _check(await _wait_dialogue("topics", "WAIT_CHOICE"), "真实输入进入四个话题"):
+		return
+	var view: CanvasLayer = main.hud.dialogue
+	var paper: Control = view.panel
+	var choices: Control = view.choice_panel
+	var viewport := root.get_visible_rect()
+	if _check(view.choice_buttons.size() == 4 and choices.is_visible_in_tree()
+			and viewport.encloses(choices.get_global_rect()) and viewport.encloses(paper.get_global_rect())
+			and not choices.get_global_rect().intersects(paper.get_global_rect()), "话题和台词纸均完整入镜、互不重叠"):
+		await _shot("10_barista_topics")
+	await _tap_e()
+	if _check(await _wait_dialogue("ferry", "WAIT_INPUT") and view.line_label.text.contains("修理学徒"),
+			"实际选择听她讲退役渡船的来历"):
+		await _shot("11_barista_story")
 
 
 func _finish() -> void:
