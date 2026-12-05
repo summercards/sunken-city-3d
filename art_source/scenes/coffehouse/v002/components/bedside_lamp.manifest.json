@@ -1,0 +1,67 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+  "name": "床头灯",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bedside_lamp.blend",
+  "source_sha256": "da63d268b2cba9f93c77558a90028549baea09b64638aa4068159ffa29d8b806",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bedside_lamp.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bedside_lamp/v002/bedside_lamp.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bedside_lamp.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Emission",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.15120001137256622,
+      -0.15120001137256622,
+      0.0
+    ],
+    "max_m": [
+      0.15120001137256622,
+      0.15120001137256622,
+      0.6887999773025513
+    ],
+    "size_m": [
+      0.30240002274513245,
+      0.30240002274513245,
+      0.6887999773025513
+    ]
+  },
+  "asset_key": "bedside_lamp",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bedside_lamp.blend",
+    "source_sha256": "1c8579ee61be96d61d8812895ecba54e9162f396683e60e96becbbbbaface75b",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bedside_lamp.manifest.json"
+  },
+  "runtime_sha256": "578ff09ae63cdec3d4499fa05db77c9851e2ddc51f6ade1055951e1eb191dc91",
+  "prefab_sha256": "e02bff51ed3078b5f59a7e6fc1fb8e9fb1820ab264f78f44222a042a53061d76",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BEDSIDE-LAMP",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

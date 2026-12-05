@@ -424,3 +424,9 @@ NPC 路线由日程目标、`native_route()` 和 `CharacterMotor.move_ground()` 
 |---|---|
 | SEA-RESIDENT-R26 | NPC 移动由 `native_route()` 取引擎导航点、`CharacterMotor` 胶囊扫掠推进，不从 `WalkArea.surface_point()` 回写导航点。`world_snapshot()` 须能区分 moving / performing / blocked / idle 四态。日程到达后只播放与动作匹配的浇水、收获表现，**不得把表现当作真实业务结算**。验收覆盖世界观察、性能与规则套件。 |
 | SEA-RESIDENT-R27 | 跨区无连续地面路线时**不写 NPC 坐标**，转入受阻并尝试住所路线；同区物理受阻超过阈值后停止并记录 fallback。该项须在完整 Main 集成下验收，脚本编译通过不算通过。 |
+
+## 2026-12-05 海上咖啡屋的常驻店员
+
+| 条款 ID | 规则与验收 |
+|---|---|
+| SEA-RESIDENT-R29 | 咖啡屋增加一个站在开放吧台内、随 `BaristaStand` 移动的常驻咖啡师，复用现有 `NpcActor` 和角色外观。仅在玩家坐定于该设施的吧凳后允许交谈，复用已有底部对白与输入模态。它是设施里的聊天角色，不是新增持久居民：原七人目录、住所、日程、好感、剧情和 `npc.version=1` 不变，不附带购买、礼物或订单结算。 |

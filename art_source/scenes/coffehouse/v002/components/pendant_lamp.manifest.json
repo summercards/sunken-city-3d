@@ -1,0 +1,67 @@
+{
+  "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+  "name": "吊灯",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/pendant_lamp.blend",
+  "source_sha256": "a1210ca0c7a52f3712a0659963ffae50cc44c2a2d57802003833f20f48fff5bb",
+  "manifest": "art_source/scenes/coffehouse/v002/components/pendant_lamp.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/pendant_lamp/v002/pendant_lamp.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/pendant_lamp.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Emission",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.32256001234054565,
+      -0.3144727349281311,
+      0.0
+    ],
+    "max_m": [
+      0.32256001234054565,
+      0.3144727349281311,
+      1.0920000076293945
+    ],
+    "size_m": [
+      0.6451200246810913,
+      0.6289454698562622,
+      1.0920000076293945
+    ]
+  },
+  "asset_key": "pendant_lamp",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/pendant_lamp.blend",
+    "source_sha256": "1813e0ed4a00932e0f06aaa454de58ad4da60eb89f416022a11f37d0c251f788",
+    "manifest": "art_source/scenes/coffehouse/v001/components/pendant_lamp.manifest.json"
+  },
+  "runtime_sha256": "9beb57a88f6efb8f066ef76aa848aac3bb7e43252b86f189bd3d0142920c1103",
+  "prefab_sha256": "0238e7a24a7f2257a6fbbe56dff880dd5857324494dc3a3a31804a4cb7808a8a",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-PENDANT-LAMP",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

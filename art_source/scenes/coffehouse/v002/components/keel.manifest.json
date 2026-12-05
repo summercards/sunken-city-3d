@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-KEEL",
+  "name": "水下龙骨",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "underwater",
+  "water_layer": "submerged",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/keel.blend",
+  "source_sha256": "ba0980ae34c50750f9a29d33ce2f8b878b8fc6aaba41f0ceced1e68380d0c33a",
+  "manifest": "art_source/scenes/coffehouse/v002/components/keel.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/keel/v002/keel.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/keel.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -7.8665642738342285,
+      -2.7516510486602783,
+      0.0
+    ],
+    "max_m": [
+      7.895999908447266,
+      2.7516510486602783,
+      1.7135999202728271
+    ],
+    "size_m": [
+      15.762564182281494,
+      5.503302097320557,
+      1.7135999202728271
+    ]
+  },
+  "asset_key": "keel",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/keel.blend",
+    "source_sha256": "38f1f0441ac417b976f3988b88d3f38e37afaa58c807f7c9cb375aaeccf88e0e",
+    "manifest": "art_source/scenes/coffehouse/v001/components/keel.manifest.json"
+  },
+  "runtime_sha256": "0b3501f3e45a6f9ab17dc9f385e58f257d3e38cbd324349e93e72aa70f2b6408",
+  "prefab_sha256": "1098b0b90e66e672ecd3157662a28d51b9738ce5c154cec62a35bd6c367265a1",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-KEEL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

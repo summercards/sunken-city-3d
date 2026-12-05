@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+  "name": "承重背墙",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/back_wall.blend",
+  "source_sha256": "4708bc17785cdf3e29593879c4b49575d362467e51e4bfab433abfff30604933",
+  "manifest": "art_source/scenes/coffehouse/v002/components/back_wall.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/back_wall/v002/back_wall.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/back_wall.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -3.9647998809814453,
+      3.2970001697540283,
+      0.0
+    ],
+    "max_m": [
+      7.559999942779541,
+      4.1579999923706055,
+      3.863999366760254
+    ],
+    "size_m": [
+      11.524799823760986,
+      0.8609998226165771,
+      3.863999366760254
+    ]
+  },
+  "asset_key": "back_wall",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/back_wall.blend",
+    "source_sha256": "d5e95b11b2bb3202d27a3d1232db7d4002e1a0fd9be1653c75381df6cef9c469",
+    "manifest": "art_source/scenes/coffehouse/v001/components/back_wall.manifest.json"
+  },
+  "runtime_sha256": "e073505f347ff70b357c334e288b4451caf9ebbce9114a84105d100b961177e1",
+  "prefab_sha256": "c540c9f4011e34128bf14fcf5926d664a3d6e1cca7ee6a742603d099c6689bf8",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BACK-WALL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

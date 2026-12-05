@@ -103420,10 +103420,10 @@
       "building_class": "above_water",
       "water_layer": "amphibious",
       "water_layer_role": "entity",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/coffehouse.blend",
-      "source_sha256": "3f39316ba69f7ea0e462cde4bf6ec1c646d66414bddd088b2c8d123abdbd218f",
-      "manifest": "art_source/scenes/coffehouse/v001/asset_manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/coffehouse.blend",
+      "source_sha256": "f411b22a115620216754d94ac675e414e9a6a6984406b4b55573d05af99e2519",
+      "manifest": "art_source/scenes/coffehouse/v002/asset_manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
@@ -103433,7 +103433,10 @@
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET",
-        "SEA-WORLD"
+        "SEA-WORLD",
+        "SEA-MOVE",
+        "SEA-INTERACT",
+        "SEA-RESIDENT"
       ],
       "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
@@ -103444,15 +103447,22 @@
       ],
       "component_count": 50,
       "instance_count": 64,
-      "runtime_sha256": "451955648c44bcaa0d75d30240975c68f0f243028012e337ddc05070f8b6bad2",
-      "prefab_sha256": "451955648c44bcaa0d75d30240975c68f0f243028012e337ddc05070f8b6bad2",
-      "runtime_version": "v001",
-      "optimization_manifest": "art_source/scenes/coffehouse/v001/export/v001/runtime_export_manifest.json",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/coffehouse.blend",
+        "source_sha256": "3f39316ba69f7ea0e462cde4bf6ec1c646d66414bddd088b2c8d123abdbd218f",
+        "manifest": "art_source/scenes/coffehouse/v001/asset_manifest.json"
+      },
+      "runtime_sha256": "873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f",
+      "prefab_sha256": "873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f",
+      "runtime_integration": "integrated",
+      "runtime_version": "v002",
+      "optimization_manifest": "art_source/scenes/coffehouse/v002/export/v002/runtime_export_manifest.json",
       "collision": {
         "walkable_deck": true,
         "water_blocker": "hull_and_structure_geometry"
       },
-      "interactive": false
+      "interactive": true
     },
     {
       "asset_id": "SEA-SCENE-CFH-AWNING",
@@ -103469,42 +103479,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/awning.blend",
-      "source_sha256": "6fd1583924997175bf9470631da89331a5f66929a71b26988bda98f1ce54d056",
-      "manifest": "art_source/scenes/coffehouse/v001/components/awning.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/awning.blend",
+      "source_sha256": "747d0f57fa50d863204fa6527461970fe560ffafa895df468679dc016679e953",
+      "manifest": "art_source/scenes/coffehouse/v002/components/awning.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/awning/v002/awning.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/awning.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -1.3131694793701172,
-          -1.6747958660125732,
+          -2.206124782562256,
+          -3.51707124710083,
           0.0
         ],
         "max_m": [
-          1.613169550895691,
-          -0.9599999785423279,
-          0.7524659633636475
+          2.7101247310638428,
+          -2.0160000324249268,
+          1.2641429901123047
         ],
         "size_m": [
-          2.926339030265808,
-          0.7147958874702454,
-          0.7524659633636475
+          4.916249513626099,
+          1.5010712146759033,
+          1.2641429901123047
         ]
       },
-      "asset_key": "awning"
+      "asset_key": "awning",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/awning.blend",
+        "source_sha256": "6fd1583924997175bf9470631da89331a5f66929a71b26988bda98f1ce54d056",
+        "manifest": "art_source/scenes/coffehouse/v001/components/awning.manifest.json"
+      },
+      "runtime_sha256": "171ac1b40334384312a9da78431bbfd1a0e44c996a101f864b0275e5fe14fd82",
+      "prefab_sha256": "ccf526f9d856e9c0a57648fb1c28b848d8ecced3051ef6853e65258ccad56d6a",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
@@ -103521,42 +103540,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/awning_pole.blend",
-      "source_sha256": "1fc72fe76e6addf767529157856a3738085948ee54962323a5f97e17443764a6",
-      "manifest": "art_source/scenes/coffehouse/v001/components/awning_pole.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/awning_pole.blend",
+      "source_sha256": "ad59471bcc7ba5ad1db83ca61d1f1820386b4514f606edca6cde35e328b146c0",
+      "manifest": "art_source/scenes/coffehouse/v002/components/awning_pole.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/awning_pole/v002/awning_pole.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/awning_pole.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -3.384600877761841,
-          -1.571366548538208,
+          -5.686129570007324,
+          -3.2998697757720947,
           0.0
         ],
         "max_m": [
-          -2.6999998092651367,
-          -0.8500000238418579,
-          2.491056442260742
+          -4.535999774932861,
+          -1.7850000858306885,
+          4.184974670410156
         ],
         "size_m": [
-          0.6846010684967041,
-          0.7213665246963501,
-          2.491056442260742
+          1.150129795074463,
+          1.5148696899414062,
+          4.184974670410156
         ]
       },
-      "asset_key": "awning_pole"
+      "asset_key": "awning_pole",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/awning_pole.blend",
+        "source_sha256": "1fc72fe76e6addf767529157856a3738085948ee54962323a5f97e17443764a6",
+        "manifest": "art_source/scenes/coffehouse/v001/components/awning_pole.manifest.json"
+      },
+      "runtime_sha256": "f721c2fd2e24db12a4cea0c4364780239549039ae73a1a8cdcf77835cf814b36",
+      "prefab_sha256": "d727e1118665774f35f649bb5bc2859fb106a401e68583ec000fc5001e5d9dd2",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BACK-WALL",
@@ -103573,42 +103601,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/back_wall.blend",
-      "source_sha256": "d5e95b11b2bb3202d27a3d1232db7d4002e1a0fd9be1653c75381df6cef9c469",
-      "manifest": "art_source/scenes/coffehouse/v001/components/back_wall.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/back_wall.blend",
+      "source_sha256": "4708bc17785cdf3e29593879c4b49575d362467e51e4bfab433abfff30604933",
+      "manifest": "art_source/scenes/coffehouse/v002/components/back_wall.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/back_wall/v002/back_wall.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/back_wall.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -2.359999895095825,
-          1.5700000524520874,
+          -3.9647998809814453,
+          3.2970001697540283,
           0.0
         ],
         "max_m": [
-          4.5,
-          1.9800000190734863,
-          2.299999713897705
+          7.559999942779541,
+          4.1579999923706055,
+          3.863999366760254
         ],
         "size_m": [
-          6.859999895095825,
-          0.4099999666213989,
-          2.299999713897705
+          11.524799823760986,
+          0.8609998226165771,
+          3.863999366760254
         ]
       },
-      "asset_key": "back_wall"
+      "asset_key": "back_wall",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/back_wall.blend",
+        "source_sha256": "d5e95b11b2bb3202d27a3d1232db7d4002e1a0fd9be1653c75381df6cef9c469",
+        "manifest": "art_source/scenes/coffehouse/v001/components/back_wall.manifest.json"
+      },
+      "runtime_sha256": "e073505f347ff70b357c334e288b4451caf9ebbce9114a84105d100b961177e1",
+      "prefab_sha256": "c540c9f4011e34128bf14fcf5926d664a3d6e1cca7ee6a742603d099c6689bf8",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
@@ -103625,43 +103662,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bar_counter.blend",
-      "source_sha256": "589b6c086f5950dc4e87a89a148a6b36131dd088c1b472c177e2b3b0d86430a5",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bar_counter.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bar_counter.blend",
+      "source_sha256": "cffa91378ef792ff9894f7a60cf52f18586dbc14800221ed778315798f19be9e",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bar_counter.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bar_counter/v002/bar_counter.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bar_counter.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          -2.0199999809265137,
-          -0.7450000047683716,
+          -3.3935999870300293,
+          -1.5644999742507935,
           0.0
         ],
         "max_m": [
-          1.0,
-          0.9500000476837158,
-          0.8999999761581421
+          1.6799999475479126,
+          1.9950001239776611,
+          1.1249998807907104
         ],
         "size_m": [
-          3.0199999809265137,
-          1.6950000524520874,
-          0.8999999761581421
+          5.073599934577942,
+          3.5595000982284546,
+          1.1249998807907104
         ]
       },
-      "asset_key": "bar_counter"
+      "asset_key": "bar_counter",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bar_counter.blend",
+        "source_sha256": "589b6c086f5950dc4e87a89a148a6b36131dd088c1b472c177e2b3b0d86430a5",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bar_counter.manifest.json"
+      },
+      "runtime_sha256": "296bb4a3e6ce36af29c6df8912fc1c3489c0c3bafa86326f488145c2b0246915",
+      "prefab_sha256": "ed63b6ce5cdca6e2c91f65ca132d9d771a62cea46fd29a7d3756799f53c78bf7",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
@@ -103678,43 +103724,56 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bar_stool.blend",
-      "source_sha256": "34b9bf9250eb0a0a40365e462233d239985bfaf942ada1e79904cbd0a62bef1c",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bar_stool.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bar_stool.blend",
+      "source_sha256": "5b2b8d9031763219a3d16e53e7cf9d6657080fdd27533379c50f1e483e1db8e9",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bar_stool.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bar_stool/v002/bar_stool.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bar_stool.tscn",
       "license_status": "pending",
       "consumer_features": [
-        "SEA-ASSET"
+        "SEA-ASSET",
+        "SEA-WORLD",
+        "SEA-MOVE",
+        "SEA-INTERACT"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          -0.25,
-          -0.25,
+          -0.3449999988079071,
+          -0.3449999988079071,
           0.0
         ],
         "max_m": [
-          0.25,
-          0.25,
+          0.3449999988079071,
+          0.3449999988079071,
           0.7199999690055847
         ],
         "size_m": [
-          0.5,
-          0.5,
+          0.6899999976158142,
+          0.6899999976158142,
           0.7199999690055847
         ]
       },
-      "asset_key": "bar_stool"
+      "asset_key": "bar_stool",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bar_stool.blend",
+        "source_sha256": "34b9bf9250eb0a0a40365e462233d239985bfaf942ada1e79904cbd0a62bef1c",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bar_stool.manifest.json"
+      },
+      "runtime_sha256": "712c8492b4c06ec87e7fe3cb90484ee320516a8fc073d051f87fd8d52e4e31c6",
+      "prefab_sha256": "311a7583f46927866f53b1d0fbca8add3b7a0879d384b9cbac332454b6aca91e",
+      "runtime_version": "v002",
+      "interactive": true
     },
     {
       "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
@@ -103731,21 +103790,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bean_grinder.blend",
-      "source_sha256": "77a6027b84936a59fd42b68b79364178b28356d0ab3a1e12115dc856571507b9",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bean_grinder.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bean_grinder.blend",
+      "source_sha256": "1f75f3827523b597f11fbba475e9f2a92db09f8af99a7f15286633c5eeffc367",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bean_grinder.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bean_grinder/v002/bean_grinder.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bean_grinder.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte",
@@ -103753,22 +103812,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.15000000596046448,
-          -0.23837117850780487,
+          -0.1875,
+          -0.2979639768600464,
           0.0
         ],
         "max_m": [
-          0.15000000596046448,
-          0.15000000596046448,
-          0.5899999737739563
+          0.1875,
+          0.1875,
+          0.7374999523162842
         ],
         "size_m": [
-          0.30000001192092896,
-          0.38837118446826935,
-          0.5899999737739563
+          0.375,
+          0.4854639768600464,
+          0.7374999523162842
         ]
       },
-      "asset_key": "bean_grinder"
+      "asset_key": "bean_grinder",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bean_grinder.blend",
+        "source_sha256": "77a6027b84936a59fd42b68b79364178b28356d0ab3a1e12115dc856571507b9",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bean_grinder.manifest.json"
+      },
+      "runtime_sha256": "bd76277c000aebd1985802304d55bba1b20209f9bc13549a380168d20c7a9df6",
+      "prefab_sha256": "49c543d36ab600f63327bf89d9acaedbdb8c578b1af6b908492c95949b367b2e",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
@@ -103785,43 +103853,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bean_jar.blend",
-      "source_sha256": "41efdaa80a274dff5cdad07b87beaf797d0b5a08d98bd7c15930a33b8ed28bde",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bean_jar.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bean_jar.blend",
+      "source_sha256": "8e304b1a0b3055979df2fc5f8549a4500fe11380f787d2de356dd0ebf98e1498",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bean_jar.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bean_jar/v002/bean_jar.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bean_jar.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.26499998569488525,
-          -0.10499999672174454,
+          -0.33124998211860657,
+          -0.13124999403953552,
           0.0
         ],
         "max_m": [
-          0.26499998569488525,
-          0.10499999672174454,
-          0.2900000214576721
+          0.33124998211860657,
+          0.13124999403953552,
+          0.36250001192092896
         ],
         "size_m": [
-          0.5299999713897705,
-          0.20999999344348907,
-          0.2900000214576721
+          0.6624999642372131,
+          0.26249998807907104,
+          0.36250001192092896
         ]
       },
-      "asset_key": "bean_jar"
+      "asset_key": "bean_jar",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bean_jar.blend",
+        "source_sha256": "41efdaa80a274dff5cdad07b87beaf797d0b5a08d98bd7c15930a33b8ed28bde",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bean_jar.manifest.json"
+      },
+      "runtime_sha256": "7ae966c8dac94ac5567948e72c67deffd99d0f05d3a38ddaaf658d7b3b0cf41e",
+      "prefab_sha256": "ebeb72ec02c1081b3ad333e6789f7362f7bf4da40e9a321e578cf88e372c0015",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
@@ -103838,42 +103915,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bean_sack.blend",
-      "source_sha256": "cc54e086fb181abfa659fd2c33b06bb12c6a9cc14a4a311cfc62a13952d86141",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bean_sack.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bean_sack.blend",
+      "source_sha256": "33a975104dc6b2e28eba8ca8f288172f3d8d8c35b4501c482eed1a21aa739060",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bean_sack.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bean_sack/v002/bean_sack.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bean_sack.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.1962180733680725,
-          -0.1899999976158142,
+          -0.32964634895324707,
+          -0.3192000091075897,
           0.0
         ],
         "max_m": [
-          0.1962180733680725,
-          0.1471610814332962,
-          0.5049999952316284
+          0.32964634895324707,
+          0.2472306191921234,
+          0.8483999967575073
         ],
         "size_m": [
-          0.392436146736145,
-          0.3371610790491104,
-          0.5049999952316284
+          0.6592926979064941,
+          0.5664306282997131,
+          0.8483999967575073
         ]
       },
-      "asset_key": "bean_sack"
+      "asset_key": "bean_sack",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bean_sack.blend",
+        "source_sha256": "cc54e086fb181abfa659fd2c33b06bb12c6a9cc14a4a311cfc62a13952d86141",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bean_sack.manifest.json"
+      },
+      "runtime_sha256": "50b9aa5e70f1f6d0548eab46e719907f63799205da2477551c07a606bf5b23e7",
+      "prefab_sha256": "7cbe2af8b1e5dd6fca45991d212614d0dbe15795612c396c8a5a5f255b16afaf",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BED",
@@ -103890,42 +103976,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bed.blend",
-      "source_sha256": "1216014ac7bc266091eeb235a938e4249d8f8f8e6b72431d2ca80bdc89d29efa",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bed.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bed.blend",
+      "source_sha256": "0770b72f689734855a8e6418f767b163ffa592f9ad2d9b81cbebcdd62e919457",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bed.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bed/v002/bed.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bed.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.8299999833106995,
-          -0.5450000166893005,
+          -1.3944000005722046,
+          -0.9156000018119812,
           0.0
         ],
         "max_m": [
-          0.8199999928474426,
-          0.5450000166893005,
-          0.7899999618530273
+          1.3775999546051025,
+          0.9156000018119812,
+          1.3272000551223755
         ],
         "size_m": [
-          1.649999976158142,
-          1.090000033378601,
-          0.7899999618530273
+          2.771999955177307,
+          1.8312000036239624,
+          1.3272000551223755
         ]
       },
-      "asset_key": "bed"
+      "asset_key": "bed",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bed.blend",
+        "source_sha256": "1216014ac7bc266091eeb235a938e4249d8f8f8e6b72431d2ca80bdc89d29efa",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bed.manifest.json"
+      },
+      "runtime_sha256": "40aab05108b94a28e02592e21d1e41f373c4b569d518d55ae2e9b1a411eb0d25",
+      "prefab_sha256": "019defc88b511585468a8c5e005ea3fd4278fa864990cd9c24f5cf15e22c93da",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
@@ -103942,21 +104037,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bedside_lamp.blend",
-      "source_sha256": "1c8579ee61be96d61d8812895ecba54e9162f396683e60e96becbbbbaface75b",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bedside_lamp.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bedside_lamp.blend",
+      "source_sha256": "da63d268b2cba9f93c77558a90028549baea09b64638aa4068159ffa29d8b806",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bedside_lamp.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bedside_lamp/v002/bedside_lamp.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bedside_lamp.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Emission",
         "SEA_Matte",
@@ -103964,22 +104059,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.09000000357627869,
-          -0.09000000357627869,
+          -0.15120001137256622,
+          -0.15120001137256622,
           0.0
         ],
         "max_m": [
-          0.09000000357627869,
-          0.09000000357627869,
-          0.4099999964237213
+          0.15120001137256622,
+          0.15120001137256622,
+          0.6887999773025513
         ],
         "size_m": [
-          0.18000000715255737,
-          0.18000000715255737,
-          0.4099999964237213
+          0.30240002274513245,
+          0.30240002274513245,
+          0.6887999773025513
         ]
       },
-      "asset_key": "bedside_lamp"
+      "asset_key": "bedside_lamp",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bedside_lamp.blend",
+        "source_sha256": "1c8579ee61be96d61d8812895ecba54e9162f396683e60e96becbbbbaface75b",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bedside_lamp.manifest.json"
+      },
+      "runtime_sha256": "578ff09ae63cdec3d4499fa05db77c9851e2ddc51f6ade1055951e1eb191dc91",
+      "prefab_sha256": "e02bff51ed3078b5f59a7e6fc1fb8e9fb1820ab264f78f44222a042a53061d76",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
@@ -103996,43 +104100,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/boarding_platform.blend",
-      "source_sha256": "bb6a414cffc1b12ed62b6d79fbc1102df7e254d36c4d7da531d634118225708f",
-      "manifest": "art_source/scenes/coffehouse/v001/components/boarding_platform.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/boarding_platform.blend",
+      "source_sha256": "f683c3e932acda890aaabe18b38782022a6f43c69aeea77c960c3e4e22bed298",
+      "manifest": "art_source/scenes/coffehouse/v002/components/boarding_platform.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/boarding_platform/v002/boarding_platform.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/boarding_platform.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          0.4500000476837158,
-          -3.440000057220459,
+          0.7400000095367432,
+          -7.800000190734863,
           0.0
         ],
         "max_m": [
-          2.25,
-          -1.840000033378601,
-          1.2200000286102295
+          3.7799999713897705,
+          -3.6550002098083496,
+          2.9022364616394043
         ],
         "size_m": [
-          1.7999999523162842,
-          1.600000023841858,
-          1.2200000286102295
+          3.0399999618530273,
+          4.144999980926514,
+          2.9022364616394043
         ]
       },
-      "asset_key": "boarding_platform"
+      "asset_key": "boarding_platform",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/boarding_platform.blend",
+        "source_sha256": "bb6a414cffc1b12ed62b6d79fbc1102df7e254d36c4d7da531d634118225708f",
+        "manifest": "art_source/scenes/coffehouse/v001/components/boarding_platform.manifest.json"
+      },
+      "runtime_sha256": "23d2a0a1a42499245bff6f8906af6ba99a6cfb556e7944659f04f69cda23f55f",
+      "prefab_sha256": "9cb596e0d93fc16ff7f32856c0b4747891037d0175c0d7edd75fdd9ab7c0fb6f",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
@@ -104049,21 +104162,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bow_bench.blend",
-      "source_sha256": "9899f4e7aa2fb6ac7c520f954ef30144318fae979a74c3836cc34d7bca019be1",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bow_bench.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bow_bench.blend",
+      "source_sha256": "c4e863551009d772f7c8ac32405657ed08928eca50058528e7e66a630d1b0a69",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bow_bench.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bow_bench/v002/bow_bench.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bow_bench.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
@@ -104084,7 +104197,16 @@
           0.49000000953674316
         ]
       },
-      "asset_key": "bow_bench"
+      "asset_key": "bow_bench",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bow_bench.blend",
+        "source_sha256": "9899f4e7aa2fb6ac7c520f954ef30144318fae979a74c3836cc34d7bca019be1",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bow_bench.manifest.json"
+      },
+      "runtime_sha256": "73b591240fd3a2658b37406fb6efa31bf7f0382df9828c9da9799a3e5a684d6f",
+      "prefab_sha256": "a03142d981da7f8febc52ec2f57c230b942a6d3b50e54df99bbfbeee9499f2ae",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
@@ -104101,42 +104223,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/bow_rail.blend",
-      "source_sha256": "2cd1336344219f0a9e26b2265aa6d1f2f5fd463d06a6be4d94d5329930dbdac1",
-      "manifest": "art_source/scenes/coffehouse/v001/components/bow_rail.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/bow_rail.blend",
+      "source_sha256": "92ba7baef5528068d0d83f15b1d665a8f18d077a5746fb5e9f8a1e614f6fe059",
+      "manifest": "art_source/scenes/coffehouse/v002/components/bow_rail.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/bow_rail/v002/bow_rail.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/bow_rail.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -4.640000343322754,
-          -1.8801238536834717,
+          -7.795200347900391,
+          -3.9482600688934326,
           0.0
         ],
         "max_m": [
-          -1.459999918937683,
-          -0.0732899010181427,
-          0.9299998879432678
+          -2.4527997970581055,
+          -0.15390878915786743,
+          1.5623998641967773
         ],
         "size_m": [
-          3.180000424385071,
-          1.806833952665329,
-          0.9299998879432678
+          5.342400550842285,
+          3.794351279735565,
+          1.5623998641967773
         ]
       },
-      "asset_key": "bow_rail"
+      "asset_key": "bow_rail",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/bow_rail.blend",
+        "source_sha256": "2cd1336344219f0a9e26b2265aa6d1f2f5fd463d06a6be4d94d5329930dbdac1",
+        "manifest": "art_source/scenes/coffehouse/v001/components/bow_rail.manifest.json"
+      },
+      "runtime_sha256": "f253e12042914c75a087a31c4c5e98146d679a0526dc7acb1db9f8aeb2cce03f",
+      "prefab_sha256": "4db53e8255b052060e4262435d11e5a73e98604b89bca1d45c2fb939be63efe7",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
@@ -104153,21 +104284,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/cabin_door.blend",
-      "source_sha256": "294e5eed573d193e78effa521d16744997b1cfd4d6b51260a0108b12ce2116ea",
-      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_door.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/cabin_door.blend",
+      "source_sha256": "9f12534899327be8eda343c4136d2405ee8bb502abd05569a9d8908c62ba5ad3",
+      "manifest": "art_source/scenes/coffehouse/v002/components/cabin_door.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_door/v002/cabin_door.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/cabin_door.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte",
@@ -104175,22 +104306,31 @@
       ],
       "bounds": {
         "min_m": [
-          1.7579624652862549,
-          -0.6000000238418579,
+          2.9533770084381104,
+          -1.2599999904632568,
           0.0
         ],
         "max_m": [
-          2.8420374393463135,
-          -0.22808820009231567,
-          1.8666043281555176
+          4.774622917175293,
+          -0.47809433937072754,
+          3.135895252227783
         ],
         "size_m": [
-          1.0840749740600586,
-          0.37191182374954224,
-          1.8666043281555176
+          1.8212459087371826,
+          0.7819056510925293,
+          3.135895252227783
         ]
       },
-      "asset_key": "cabin_door"
+      "asset_key": "cabin_door",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/cabin_door.blend",
+        "source_sha256": "294e5eed573d193e78effa521d16744997b1cfd4d6b51260a0108b12ce2116ea",
+        "manifest": "art_source/scenes/coffehouse/v001/components/cabin_door.manifest.json"
+      },
+      "runtime_sha256": "4b95a24fc1fb5faabb00c449ad132c857ebac118009ebd292fe4809ae97536fd",
+      "prefab_sha256": "a4a278ba8eaca3ea40f79e5e2d7cc9bb7d18a62207ecbb48657718fe07d3cba7",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
@@ -104207,42 +104347,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/cabin_front.blend",
-      "source_sha256": "eea39adf3f2dc040c969e2738d93f37b44162d5fecafacf01d288bd53d5e44b1",
-      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_front.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/cabin_front.blend",
+      "source_sha256": "2d63055491ae3927451c234f4cc92355e3277a318db0a822a40ea88709e5744f",
+      "manifest": "art_source/scenes/coffehouse/v002/components/cabin_front.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_front/v002/cabin_front.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/cabin_front.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          1.600000023841858,
-          -0.5949999690055847,
+          2.687999963760376,
+          -1.2494999170303345,
           0.0
         ],
         "max_m": [
-          4.400000095367432,
-          -0.3499999940395355,
-          2.3000001907348633
+          7.392000198364258,
+          -0.7350000143051147,
+          3.863999843597412
         ],
         "size_m": [
-          2.8000000715255737,
-          0.2449999749660492,
-          2.3000001907348633
+          4.704000234603882,
+          0.5144999027252197,
+          3.863999843597412
         ]
       },
-      "asset_key": "cabin_front"
+      "asset_key": "cabin_front",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/cabin_front.blend",
+        "source_sha256": "eea39adf3f2dc040c969e2738d93f37b44162d5fecafacf01d288bd53d5e44b1",
+        "manifest": "art_source/scenes/coffehouse/v001/components/cabin_front.manifest.json"
+      },
+      "runtime_sha256": "2a3033e4a8077d9c67a24dbe788c4cf6abd3ebae062e23b07b2e37dcd7eb068e",
+      "prefab_sha256": "738501e5a3ff01f48476ef433d48692c1f2d2ce71f437489ab83a56bcdd95a4a",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
@@ -104259,42 +104408,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/cabin_shell.blend",
-      "source_sha256": "42e7cef04ac03763155cf6990ce3549d373acf552a4df4470e35d3b145abd9fb",
-      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_shell.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/cabin_shell.blend",
+      "source_sha256": "ba6fe08abfc61e7f0f9b6d709aca3e9babebc92f7f2086e050c07108bcd7a18f",
+      "manifest": "art_source/scenes/coffehouse/v002/components/cabin_shell.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_shell/v002/cabin_shell.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/cabin_shell.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          1.6999999284744263,
-          -0.5499999523162842,
+          2.8559999465942383,
+          -1.154999852180481,
           0.0
         ],
         "max_m": [
-          4.299999713897705,
-          1.75,
-          2.3000001907348633
+          7.223999500274658,
+          3.674999952316284,
+          3.863999843597412
         ],
         "size_m": [
-          2.599999785423279,
-          2.299999952316284,
-          2.3000001907348633
+          4.36799955368042,
+          4.829999804496765,
+          3.863999843597412
         ]
       },
-      "asset_key": "cabin_shell"
+      "asset_key": "cabin_shell",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/cabin_shell.blend",
+        "source_sha256": "42e7cef04ac03763155cf6990ce3549d373acf552a4df4470e35d3b145abd9fb",
+        "manifest": "art_source/scenes/coffehouse/v001/components/cabin_shell.manifest.json"
+      },
+      "runtime_sha256": "90aeb608f823b3235136641e82a668dff3042e1c67b864cab3c9f89bc903f2ed",
+      "prefab_sha256": "a00a1b8a9a62f6eb8ab8ea94d51c478e25454700fcccb520cf354fa36936a0fc",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
@@ -104311,43 +104469,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/cabin_window.blend",
-      "source_sha256": "04f24e81eb1969f0bb6ab43903864d87cb9ea51bba5ca1c5063e5ff2300fb1e9",
-      "manifest": "art_source/scenes/coffehouse/v001/components/cabin_window.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/cabin_window.blend",
+      "source_sha256": "5eefca5a4ee61b44958d127ddd62b91ba4df2d2a368d756b36885343c1494d38",
+      "manifest": "art_source/scenes/coffehouse/v002/components/cabin_window.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_window/v002/cabin_window.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/cabin_window.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          2.819999933242798,
-          -0.6500000357627869,
+          4.737599849700928,
+          -1.3650001287460327,
           0.0
         ],
         "max_m": [
-          4.179999828338623,
-          -0.4100000262260437,
-          1.1800000667572021
+          7.02239990234375,
+          -0.8610000610351562,
+          1.9823999404907227
         ],
         "size_m": [
-          1.3599998950958252,
-          0.24000000953674316,
-          1.1800000667572021
+          2.2848000526428223,
+          0.5040000677108765,
+          1.9823999404907227
         ]
       },
-      "asset_key": "cabin_window"
+      "asset_key": "cabin_window",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/cabin_window.blend",
+        "source_sha256": "04f24e81eb1969f0bb6ab43903864d87cb9ea51bba5ca1c5063e5ff2300fb1e9",
+        "manifest": "art_source/scenes/coffehouse/v001/components/cabin_window.manifest.json"
+      },
+      "runtime_sha256": "e47c3df84f7caa1b63e6c9c170e3811c2b459cbb5ab8188e3a1586d9bd7e8add",
+      "prefab_sha256": "709234b7267e9e42c3cd75451fd712adc3adb21e582f90ce98f456424ab54edb",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
@@ -104364,21 +104531,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/cake_stand.blend",
-      "source_sha256": "d0bc9707c4e66494bf7fe80a081a54e6f9338538aec9d62367a1fec00dc72b6a",
-      "manifest": "art_source/scenes/coffehouse/v001/components/cake_stand.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/cake_stand.blend",
+      "source_sha256": "f5f211bec1582285597925a49e277ad916b2d12e785e32a2f4e8c383e746fd62",
+      "manifest": "art_source/scenes/coffehouse/v002/components/cake_stand.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/cake_stand/v002/cake_stand.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/cake_stand.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte",
@@ -104386,22 +104553,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.23999999463558197,
-          -0.23999999463558197,
+          -0.29999998211860657,
+          -0.29999998211860657,
           0.0
         ],
         "max_m": [
-          0.23999999463558197,
-          0.23999999463558197,
-          0.44999998807907104
+          0.29999998211860657,
+          0.29999998211860657,
+          0.5625
         ],
         "size_m": [
-          0.47999998927116394,
-          0.47999998927116394,
-          0.44999998807907104
+          0.5999999642372131,
+          0.5999999642372131,
+          0.5625
         ]
       },
-      "asset_key": "cake_stand"
+      "asset_key": "cake_stand",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/cake_stand.blend",
+        "source_sha256": "d0bc9707c4e66494bf7fe80a081a54e6f9338538aec9d62367a1fec00dc72b6a",
+        "manifest": "art_source/scenes/coffehouse/v001/components/cake_stand.manifest.json"
+      },
+      "runtime_sha256": "9a65074450b48a76ed6b909096a22e78340f0ea376cc7459cdbfde5e19c4f5c9",
+      "prefab_sha256": "957973dd169497a1f89564877381a2a8fd933045437a4ebf1370f974de2add4f",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
@@ -104418,42 +104594,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/coffee_bags.blend",
-      "source_sha256": "99fb98d248e26dc13bef089f96150190440ac851bac98382b8144ee138c300e6",
-      "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bags.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/coffee_bags.blend",
+      "source_sha256": "3040193320fba171c1064435fd94cfd86237666c6934379f07f5b643b17cc137",
+      "manifest": "art_source/scenes/coffehouse/v002/components/coffee_bags.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/coffee_bags/v002/coffee_bags.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/coffee_bags.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.40764153003692627,
-          -0.17000000178813934,
+          -0.6848376989364624,
+          -0.2856000065803528,
           0.0
         ],
         "max_m": [
-          0.40764153003692627,
-          0.1281956136226654,
-          0.5049999952316284
+          0.6848376989364624,
+          0.21536864340305328,
+          0.8483999967575073
         ],
         "size_m": [
-          0.8152830600738525,
-          0.29819561541080475,
-          0.5049999952316284
+          1.3696753978729248,
+          0.5009686499834061,
+          0.8483999967575073
         ]
       },
-      "asset_key": "coffee_bags"
+      "asset_key": "coffee_bags",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/coffee_bags.blend",
+        "source_sha256": "99fb98d248e26dc13bef089f96150190440ac851bac98382b8144ee138c300e6",
+        "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bags.manifest.json"
+      },
+      "runtime_sha256": "2e31e9bce706687a8d615a6695a42a58bdb66d1ea7fbba8fdce1637dce97db86",
+      "prefab_sha256": "2925adf9f8ca002039337b245c6d469f4b4fdb486183d669aa1079e0357afe25",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
@@ -104470,42 +104655,51 @@
       "building_class": null,
       "water_layer": "none",
       "water_layer_role": "none",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/coffee_bush.blend",
-      "source_sha256": "6379bc645ccebf3e5527cf0b0a95a55ed63d6d20f4f9a6c983827972c1ee9264",
-      "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bush.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/coffee_bush.blend",
+      "source_sha256": "ec2f908c848906e0fb9f95c09d17d4a735751be99bbdd5264403057d1fa145cd",
+      "manifest": "art_source/scenes/coffehouse/v002/components/coffee_bush.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/coffee_bush/v002/coffee_bush.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/coffee_bush.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.2501809000968933,
-          -0.2387656271457672,
+          -0.42030391097068787,
+          -0.40112626552581787,
           0.0
         ],
         "max_m": [
-          0.2665702700614929,
-          0.26842936873435974,
-          1.162414789199829
+          0.44783806800842285,
+          0.4509613513946533,
+          1.9528568983078003
         ],
         "size_m": [
-          0.5167511701583862,
-          0.507194995880127,
-          1.162414789199829
+          0.8681419789791107,
+          0.8520876169204712,
+          1.9528568983078003
         ]
       },
-      "asset_key": "coffee_bush"
+      "asset_key": "coffee_bush",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/coffee_bush.blend",
+        "source_sha256": "6379bc645ccebf3e5527cf0b0a95a55ed63d6d20f4f9a6c983827972c1ee9264",
+        "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bush.manifest.json"
+      },
+      "runtime_sha256": "b1e8520335f671bf709768eed70bf5055fc4610cb7a33a2d0bc3697446e45aae",
+      "prefab_sha256": "75f8cd93d4a9bfe5fc3697c8e6c20088566bf2cbdfc24b52d097e025cec3809c",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
@@ -104522,42 +104716,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/counter_towel.blend",
-      "source_sha256": "b4c567b5b03e1fb82ba47d4ddd33c93614036cd63521ad81181793916faa78dd",
-      "manifest": "art_source/scenes/coffehouse/v001/components/counter_towel.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/counter_towel.blend",
+      "source_sha256": "f16e34485bc466f4138260bb1e2aa217e4377e8d14c2811fef13a3d10dc35b91",
+      "manifest": "art_source/scenes/coffehouse/v002/components/counter_towel.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/counter_towel/v002/counter_towel.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/counter_towel.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.25233373045921326,
-          -0.02199999988079071,
+          -0.31541717052459717,
+          -0.027499999850988388,
           0.0
         ],
         "max_m": [
-          0.25233373045921326,
-          0.18000000715255737,
-          0.38199999928474426
+          0.31541717052459717,
+          0.22500000894069672,
+          0.47749999165534973
         ],
         "size_m": [
-          0.5046674609184265,
-          0.20200000703334808,
-          0.38199999928474426
+          0.6308343410491943,
+          0.2525000087916851,
+          0.47749999165534973
         ]
       },
-      "asset_key": "counter_towel"
+      "asset_key": "counter_towel",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/counter_towel.blend",
+        "source_sha256": "b4c567b5b03e1fb82ba47d4ddd33c93614036cd63521ad81181793916faa78dd",
+        "manifest": "art_source/scenes/coffehouse/v001/components/counter_towel.manifest.json"
+      },
+      "runtime_sha256": "637df76f3dbeb0c1ed644231c7e586f72a820b18a04af5513af07b28f12dae1c",
+      "prefab_sha256": "9e5fbf0e72595d7675225b29003f9906cd37ad138325c461cd06765b3da68af5",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
@@ -104574,42 +104777,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/deck_floor.blend",
-      "source_sha256": "87dcb7ff2b87cdae10b8c10717e69cbb3c207ef3c05ce86998d943a5553150de",
-      "manifest": "art_source/scenes/coffehouse/v001/components/deck_floor.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/deck_floor.blend",
+      "source_sha256": "334ea64986f9db5e1708d6219d722e38cfaa18bf979ef7f5022117a9c38e9282",
+      "manifest": "art_source/scenes/coffehouse/v002/components/deck_floor.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/deck_floor/v002/deck_floor.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/deck_floor.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -4.997000217437744,
-          -1.8441463708877563,
+          -8.394960403442383,
+          -3.8727073669433594,
           0.0
         ],
         "max_m": [
-          4.75,
-          1.8441463708877563,
-          0.24500000476837158
+          7.980000019073486,
+          3.8727073669433594,
+          0.4115999937057495
         ],
         "size_m": [
-          9.747000217437744,
-          3.6882927417755127,
-          0.24500000476837158
+          16.37496042251587,
+          7.745414733886719,
+          0.4115999937057495
         ]
       },
-      "asset_key": "deck_floor"
+      "asset_key": "deck_floor",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/deck_floor.blend",
+        "source_sha256": "87dcb7ff2b87cdae10b8c10717e69cbb3c207ef3c05ce86998d943a5553150de",
+        "manifest": "art_source/scenes/coffehouse/v001/components/deck_floor.manifest.json"
+      },
+      "runtime_sha256": "562d1e06a83633d93322639e815ccbab36ac22053cf106c3c1f281be80406bfe",
+      "prefab_sha256": "0f844064c0cc2a51b4c432f199f18526e336cc1cd04b3a618a47b68bb8516056",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
@@ -104626,43 +104838,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/espresso_machine.blend",
-      "source_sha256": "1d9c21cf47ca16b7d6e6c66b18fdc9d3cd0e2bf7358954a70a2a557b926432cd",
-      "manifest": "art_source/scenes/coffehouse/v001/components/espresso_machine.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/espresso_machine.blend",
+      "source_sha256": "cca8e2f881fb121a24813220efeefeedfe89ba8e8eb995e79f39e31f3bab21cc",
+      "manifest": "art_source/scenes/coffehouse/v002/components/espresso_machine.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/espresso_machine/v002/espresso_machine.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/espresso_machine.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          -0.3199999928474426,
-          -0.4000000059604645,
+          -0.3999999761581421,
+          -0.5,
           0.0
         ],
         "max_m": [
-          0.3777906894683838,
-          0.23000000417232513,
-          0.5768672227859497
+          0.47223836183547974,
+          0.2874999940395355,
+          0.7210840582847595
         ],
         "size_m": [
-          0.6977906823158264,
-          0.6300000101327896,
-          0.5768672227859497
+          0.8722383379936218,
+          0.7874999940395355,
+          0.7210840582847595
         ]
       },
-      "asset_key": "espresso_machine"
+      "asset_key": "espresso_machine",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/espresso_machine.blend",
+        "source_sha256": "1d9c21cf47ca16b7d6e6c66b18fdc9d3cd0e2bf7358954a70a2a557b926432cd",
+        "manifest": "art_source/scenes/coffehouse/v001/components/espresso_machine.manifest.json"
+      },
+      "runtime_sha256": "f58303a79cecc43772f68b3c8a9bb21b984f54a5e8fbc8d6ed06b2664e66bc95",
+      "prefab_sha256": "99d21878d60241f82378b52e739da4934dc94aabf09e17ac8b0348c715d99787",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-FENDER",
@@ -104679,42 +104900,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/fender.blend",
-      "source_sha256": "869126f6962a2db5a6a2bb5aad27f2a6ecb0a1b09ce7a705f55dead7b233efa3",
-      "manifest": "art_source/scenes/coffehouse/v001/components/fender.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/fender.blend",
+      "source_sha256": "04372b7e059a1172446d5fcc0daa5f4c5ee76ed1aa0685afac1a7bbc3c3d1d29",
+      "manifest": "art_source/scenes/coffehouse/v002/components/fender.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/fender/v002/fender.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/fender.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -1.9850000143051147,
-          -2.214146137237549,
+          -3.3348000049591064,
+          -4.649706840515137,
           0.0
         ],
         "max_m": [
-          3.484999895095825,
-          2.214146137237549,
-          0.7199999690055847
+          5.854799747467041,
+          4.649706840515137,
+          1.2095999717712402
         ],
         "size_m": [
-          5.46999990940094,
-          4.428292274475098,
-          0.7199999690055847
+          9.189599752426147,
+          9.299413681030273,
+          1.2095999717712402
         ]
       },
-      "asset_key": "fender"
+      "asset_key": "fender",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/fender.blend",
+        "source_sha256": "869126f6962a2db5a6a2bb5aad27f2a6ecb0a1b09ce7a705f55dead7b233efa3",
+        "manifest": "art_source/scenes/coffehouse/v001/components/fender.manifest.json"
+      },
+      "runtime_sha256": "7608031e5c761120a61fc8f6af9f2730b914132819a69f5205eeb90f4f8f5e95",
+      "prefab_sha256": "1b1cb1b28aee045eb5aa46abc7badfe3ca00ad3cc3b201cea1904be9c8d0b78b",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-FLAG",
@@ -104731,43 +104961,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/flag.blend",
-      "source_sha256": "276aba1e134028fa5af8759893be26127b2aa0a4078c059838e8f93bed4af624",
-      "manifest": "art_source/scenes/coffehouse/v001/components/flag.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/flag.blend",
+      "source_sha256": "9530695160aa49ddf93275ff640ea3f3ecf2231688de0b8281abee4e5b5d46ff",
+      "manifest": "art_source/scenes/coffehouse/v002/components/flag.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/flag/v002/flag.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/flag.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          -2.282221555709839,
-          -1.149999976158142,
+          -3.834132194519043,
+          -2.4149999618530273,
           0.0
         ],
         "max_m": [
-          -1.4353814125061035,
-          -0.9544963240623474,
-          0.7323262691497803
+          -2.411440849304199,
+          -2.0044422149658203,
+          1.2303080558776855
         ],
         "size_m": [
-          0.8468401432037354,
-          0.19550365209579468,
-          0.7323262691497803
+          1.4226913452148438,
+          0.41055774688720703,
+          1.2303080558776855
         ]
       },
-      "asset_key": "flag"
+      "asset_key": "flag",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/flag.blend",
+        "source_sha256": "276aba1e134028fa5af8759893be26127b2aa0a4078c059838e8f93bed4af624",
+        "manifest": "art_source/scenes/coffehouse/v001/components/flag.manifest.json"
+      },
+      "runtime_sha256": "4e4cfd8dfc8934505a15d93a1c0394ceba95fc1fc690d214f1504fb63a07d5c4",
+      "prefab_sha256": "d6e63ef15a6ae16e6952bbe4e526e1336121b95b230f2107e9c26af711f41e1f",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
@@ -104784,43 +105023,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/hanging_cups.blend",
-      "source_sha256": "6b565fc804511f391d7245439c91250e3d5d2d248d581a2faf047306b9e53ce9",
-      "manifest": "art_source/scenes/coffehouse/v001/components/hanging_cups.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/hanging_cups.blend",
+      "source_sha256": "81767cd759cc6714bb0990e0df3b801311525db0942e2caad83d06d622515151",
+      "manifest": "art_source/scenes/coffehouse/v002/components/hanging_cups.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/hanging_cups/v002/hanging_cups.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/hanging_cups.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          -0.3400000035762787,
-          -0.061818674206733704,
+          -0.5712000131607056,
+          -0.10385537147521973,
           0.0
         ],
         "max_m": [
-          0.34200000762939453,
-          0.061818674206733704,
-          0.3199999928474426
+          0.5745599865913391,
+          0.10385537147521973,
+          0.5375999212265015
         ],
         "size_m": [
-          0.6820000112056732,
-          0.12363734841346741,
-          0.3199999928474426
+          1.1457599997520447,
+          0.20771074295043945,
+          0.5375999212265015
         ]
       },
-      "asset_key": "hanging_cups"
+      "asset_key": "hanging_cups",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/hanging_cups.blend",
+        "source_sha256": "6b565fc804511f391d7245439c91250e3d5d2d248d581a2faf047306b9e53ce9",
+        "manifest": "art_source/scenes/coffehouse/v001/components/hanging_cups.manifest.json"
+      },
+      "runtime_sha256": "859896a1c62f191f1852e5c88810e2bf6201737570b21b1337976a3de2f950f8",
+      "prefab_sha256": "8b81f8dc62b57b118a6261569d98e996a577956e5d5f799e946b956b65794925",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
@@ -104837,42 +105085,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/hull_shell.blend",
-      "source_sha256": "9c02e974d2405d360d56bb173dbf041b2234e190c9c1102b81483365321ba19a",
-      "manifest": "art_source/scenes/coffehouse/v001/components/hull_shell.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/hull_shell.blend",
+      "source_sha256": "eff0f5826e63fc8c626104a666ff66a6375ea555788ca42c6f946623468bd0a6",
+      "manifest": "art_source/scenes/coffehouse/v002/components/hull_shell.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/hull_shell/v002/hull_shell.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/hull_shell.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -4.77488899230957,
-          -2.202390193939209,
+          -8.02181339263916,
+          -4.625019550323486,
           0.0
         ],
         "max_m": [
-          4.819999694824219,
-          2.204113721847534,
-          1.62294340133667
+          8.097599029541016,
+          4.628638744354248,
+          2.7265448570251465
         ],
         "size_m": [
-          9.594888687133789,
-          4.406503915786743,
-          1.62294340133667
+          16.119412422180176,
+          9.253658294677734,
+          2.7265448570251465
         ]
       },
-      "asset_key": "hull_shell"
+      "asset_key": "hull_shell",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/hull_shell.blend",
+        "source_sha256": "9c02e974d2405d360d56bb173dbf041b2234e190c9c1102b81483365321ba19a",
+        "manifest": "art_source/scenes/coffehouse/v001/components/hull_shell.manifest.json"
+      },
+      "runtime_sha256": "c8cb32e487b7a03f865d05b3abd4047cb0826dba6f13240c90f46db8168b9512",
+      "prefab_sha256": "7c5c58ff883f5b0d907b15824d790c5bdf6add1f1e7ce8535ad73b0d2039ebec",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-KEEL",
@@ -104889,42 +105146,51 @@
       "building_class": "underwater",
       "water_layer": "submerged",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/keel.blend",
-      "source_sha256": "38f1f0441ac417b976f3988b88d3f38e37afaa58c807f7c9cb375aaeccf88e0e",
-      "manifest": "art_source/scenes/coffehouse/v001/components/keel.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/keel.blend",
+      "source_sha256": "ba0980ae34c50750f9a29d33ce2f8b878b8fc6aaba41f0ceced1e68380d0c33a",
+      "manifest": "art_source/scenes/coffehouse/v002/components/keel.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/keel/v002/keel.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/keel.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -4.679938316345215,
-          -1.3083850145339966,
+          -7.8665642738342285,
+          -2.7516510486602783,
           0.0
         ],
         "max_m": [
-          4.699999809265137,
-          1.3083850145339966,
-          1.0199999809265137
+          7.895999908447266,
+          2.7516510486602783,
+          1.7135999202728271
         ],
         "size_m": [
-          9.379938125610352,
-          2.616770029067993,
-          1.0199999809265137
+          15.762564182281494,
+          5.503302097320557,
+          1.7135999202728271
         ]
       },
-      "asset_key": "keel"
+      "asset_key": "keel",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/keel.blend",
+        "source_sha256": "38f1f0441ac417b976f3988b88d3f38e37afaa58c807f7c9cb375aaeccf88e0e",
+        "manifest": "art_source/scenes/coffehouse/v001/components/keel.manifest.json"
+      },
+      "runtime_sha256": "0b3501f3e45a6f9ab17dc9f385e58f257d3e38cbd324349e93e72aa70f2b6408",
+      "prefab_sha256": "1098b0b90e66e672ecd3157662a28d51b9738ce5c154cec62a35bd6c367265a1",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-LANTERN",
@@ -104941,21 +105207,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/lantern.blend",
-      "source_sha256": "1362df77e22bd874173e20276381b326deb1c390dba6c877e548445a9a70ce8f",
-      "manifest": "art_source/scenes/coffehouse/v001/components/lantern.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/lantern.blend",
+      "source_sha256": "e5cd0f9c5777b1f1befa9ed2ceff8916f1a30b48c3b530e819d4d65f6c656af1",
+      "manifest": "art_source/scenes/coffehouse/v002/components/lantern.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/lantern/v002/lantern.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/lantern.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Emission",
         "SEA_Matte",
@@ -104963,22 +105229,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.18000000715255737,
-          -0.18000000715255737,
+          -0.30240002274513245,
+          -0.30240002274513245,
           0.0
         ],
         "max_m": [
-          0.18000000715255737,
-          0.18000000715255737,
-          0.6100000143051147
+          0.30240002274513245,
+          0.30240002274513245,
+          1.0247999429702759
         ],
         "size_m": [
-          0.36000001430511475,
-          0.36000001430511475,
-          0.6100000143051147
+          0.6048000454902649,
+          0.6048000454902649,
+          1.0247999429702759
         ]
       },
-      "asset_key": "lantern"
+      "asset_key": "lantern",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/lantern.blend",
+        "source_sha256": "1362df77e22bd874173e20276381b326deb1c390dba6c877e548445a9a70ce8f",
+        "manifest": "art_source/scenes/coffehouse/v001/components/lantern.manifest.json"
+      },
+      "runtime_sha256": "dc937adbf89592c050c0ac57a372377cb5c6cf243bb8d24bc4b727da576b1cff",
+      "prefab_sha256": "2380c4213d19127d99870fa3e3373f920411b7afabece1b95da22cc0756b371a",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-LIFE-RING",
@@ -104995,43 +105270,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/life_ring.blend",
-      "source_sha256": "d49e4bf38df9799d8b57f10a882728e4445995a950dad8433df6971a2e57cb19",
-      "manifest": "art_source/scenes/coffehouse/v001/components/life_ring.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/life_ring.blend",
+      "source_sha256": "b4feceb4dc0f95b65f95fab11136b3b1f93724151b5182654c88ab1f7bb6ba1e",
+      "manifest": "art_source/scenes/coffehouse/v002/components/life_ring.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/life_ring/v002/life_ring.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/life_ring.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          4.825001239776611,
-          0.4752841591835022,
+          8.106001853942871,
+          0.9980967044830322,
           0.0
         ],
         "max_m": [
-          5.014998912811279,
-          1.2247158288955688,
-          0.7747145295143127
+          8.425198554992676,
+          2.5719032287597656,
+          1.3015203475952148
         ],
         "size_m": [
-          0.18999767303466797,
-          0.7494316697120667,
-          0.7747145295143127
+          0.3191967010498047,
+          1.5738065242767334,
+          1.3015203475952148
         ]
       },
-      "asset_key": "life_ring"
+      "asset_key": "life_ring",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/life_ring.blend",
+        "source_sha256": "d49e4bf38df9799d8b57f10a882728e4445995a950dad8433df6971a2e57cb19",
+        "manifest": "art_source/scenes/coffehouse/v001/components/life_ring.manifest.json"
+      },
+      "runtime_sha256": "9a2e5ba08cc26bbc341a342558ae10f244a8099d82ec73da2eaeac94013a9682",
+      "prefab_sha256": "a1833ddd317a17a3bf15cef7c4555af2f5a354f9b8a691a4f8e32c11e3da3f94",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
@@ -105048,42 +105332,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/menu_board.blend",
-      "source_sha256": "f3fe9614032bc429a4cfecb3c1f73af81138246d993944e155d484e0641134c0",
-      "manifest": "art_source/scenes/coffehouse/v001/components/menu_board.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/menu_board.blend",
+      "source_sha256": "a6309cf325e488a249738cc3c67d87fb30cffbd83030d9873d5c30ed689cf8ae",
+      "manifest": "art_source/scenes/coffehouse/v002/components/menu_board.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/menu_board/v002/menu_board.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/menu_board.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          0.8999999761581421,
-          -0.8299999833106995,
+          1.5119999647140503,
+          -1.7429999113082886,
           0.0
         ],
         "max_m": [
-          1.6999999284744263,
-          -0.6899999976158142,
-          1.1999998092651367
+          2.8559999465942383,
+          -1.4490000009536743,
+          2.0159997940063477
         ],
         "size_m": [
-          0.7999999523162842,
-          0.13999998569488525,
-          1.1999998092651367
+          1.343999981880188,
+          0.29399991035461426,
+          2.0159997940063477
         ]
       },
-      "asset_key": "menu_board"
+      "asset_key": "menu_board",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/menu_board.blend",
+        "source_sha256": "f3fe9614032bc429a4cfecb3c1f73af81138246d993944e155d484e0641134c0",
+        "manifest": "art_source/scenes/coffehouse/v001/components/menu_board.manifest.json"
+      },
+      "runtime_sha256": "63b543b3a21df17727c289b27895ac8d55fc749f582bb0820fd1cafb9a465a64",
+      "prefab_sha256": "6d51bcd9820f56440caae32781fddfc6938ecd11075c651cd0d17bba04d587f5",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-NET-BAG",
@@ -105100,43 +105393,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/net_bag.blend",
-      "source_sha256": "e3f94e6d14c2ae4f0fcd8defba2c738db0a086d53be5b8ebba0ab1aa18c799c8",
-      "manifest": "art_source/scenes/coffehouse/v001/components/net_bag.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/net_bag.blend",
+      "source_sha256": "dafacbb9d3169e092db295f6da15b96f1ada662c9a6e5f05518ca3356e4659ae",
+      "manifest": "art_source/scenes/coffehouse/v002/components/net_bag.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/net_bag/v002/net_bag.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/net_bag.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          4.223999977111816,
-          0.7331138849258423,
+          7.096320152282715,
+          1.539539098739624,
           0.0
         ],
         "max_m": [
-          4.657754898071289,
-          1.1668860912322998,
-          0.6755259037017822
+          7.825028419494629,
+          2.450460910797119,
+          1.1348836421966553
         ],
         "size_m": [
-          0.43375492095947266,
-          0.4337722063064575,
-          0.6755259037017822
+          0.7287082672119141,
+          0.9109218120574951,
+          1.1348836421966553
         ]
       },
-      "asset_key": "net_bag"
+      "asset_key": "net_bag",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/net_bag.blend",
+        "source_sha256": "e3f94e6d14c2ae4f0fcd8defba2c738db0a086d53be5b8ebba0ab1aa18c799c8",
+        "manifest": "art_source/scenes/coffehouse/v001/components/net_bag.manifest.json"
+      },
+      "runtime_sha256": "60ad445e078b5b0b053f04ecc5480fcf1a0c39d88451fe4fe4644c556403f848",
+      "prefab_sha256": "f3e70a84429e036d247c5da2530691b55d07fc1261b1ab80d18f65e0631bfa33",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
@@ -105153,21 +105455,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/pendant_lamp.blend",
-      "source_sha256": "1813e0ed4a00932e0f06aaa454de58ad4da60eb89f416022a11f37d0c251f788",
-      "manifest": "art_source/scenes/coffehouse/v001/components/pendant_lamp.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/pendant_lamp.blend",
+      "source_sha256": "a1210ca0c7a52f3712a0659963ffae50cc44c2a2d57802003833f20f48fff5bb",
+      "manifest": "art_source/scenes/coffehouse/v002/components/pendant_lamp.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/pendant_lamp/v002/pendant_lamp.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/pendant_lamp.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Emission",
         "SEA_Matte",
@@ -105175,22 +105477,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.19200000166893005,
-          -0.18718615174293518,
+          -0.32256001234054565,
+          -0.3144727349281311,
           0.0
         ],
         "max_m": [
-          0.19200000166893005,
-          0.18718615174293518,
-          0.6499999761581421
+          0.32256001234054565,
+          0.3144727349281311,
+          1.0920000076293945
         ],
         "size_m": [
-          0.3840000033378601,
-          0.37437230348587036,
-          0.6499999761581421
+          0.6451200246810913,
+          0.6289454698562622,
+          1.0920000076293945
         ]
       },
-      "asset_key": "pendant_lamp"
+      "asset_key": "pendant_lamp",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/pendant_lamp.blend",
+        "source_sha256": "1813e0ed4a00932e0f06aaa454de58ad4da60eb89f416022a11f37d0c251f788",
+        "manifest": "art_source/scenes/coffehouse/v001/components/pendant_lamp.manifest.json"
+      },
+      "runtime_sha256": "9beb57a88f6efb8f066ef76aa848aac3bb7e43252b86f189bd3d0142920c1103",
+      "prefab_sha256": "0238e7a24a7f2257a6fbbe56dff880dd5857324494dc3a3a31804a4cb7808a8a",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
@@ -105207,42 +105518,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/pergola_canopy.blend",
-      "source_sha256": "b44b97ee5681bc8548e29b973a5cb19ac0bed598a1394e74c83f4bbc8e4d53d1",
-      "manifest": "art_source/scenes/coffehouse/v001/components/pergola_canopy.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/pergola_canopy.blend",
+      "source_sha256": "67ad7b0397e4d670722d9a928428332800f6ff372eb27511509afa81e64cf0a4",
+      "manifest": "art_source/scenes/coffehouse/v002/components/pergola_canopy.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/pergola_canopy/v002/pergola_canopy.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/pergola_canopy.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          0.020164838060736656,
-          0.024019239470362663,
+          0.0338769294321537,
+          0.05044040456414223,
           0.0
         ],
         "max_m": [
-          3.299835205078125,
-          1.5259807109832764,
-          0.44781494140625
+          5.543723106384277,
+          3.204559564590454,
+          0.7523288726806641
         ],
         "size_m": [
-          3.2796703670173883,
-          1.5019614715129137,
-          0.44781494140625
+          5.509846176952124,
+          3.154119160026312,
+          0.7523288726806641
         ]
       },
-      "asset_key": "pergola_canopy"
+      "asset_key": "pergola_canopy",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/pergola_canopy.blend",
+        "source_sha256": "b44b97ee5681bc8548e29b973a5cb19ac0bed598a1394e74c83f4bbc8e4d53d1",
+        "manifest": "art_source/scenes/coffehouse/v001/components/pergola_canopy.manifest.json"
+      },
+      "runtime_sha256": "e3b39610d131c74c30b5bb9e7a5fb9be8ed1c88f9879f3cbc4073595c67e5a52",
+      "prefab_sha256": "33153ba717f6a1f875dfe53c9bb0f82d6a0d74fbdf763121cd0e464ebe255b53",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
@@ -105259,42 +105579,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/pergola_frame.blend",
-      "source_sha256": "c0e70c5df5c94c1671c2a1939afa69656ec0b9846983583aeee1f5cae0fcd01b",
-      "manifest": "art_source/scenes/coffehouse/v001/components/pergola_frame.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/pergola_frame.blend",
+      "source_sha256": "17fcefbda362d84757b1697175d71e458c1a97aacf0f5b21db3bc4a447f7f1be",
+      "manifest": "art_source/scenes/coffehouse/v002/components/pergola_frame.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/pergola_frame/v002/pergola_frame.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/pergola_frame.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.07999999821186066,
-          -0.5,
+          -0.13439999520778656,
+          -1.0499999523162842,
           0.0
         ],
         "max_m": [
-          3.380000114440918,
-          1.6299999952316284,
-          2.2713634967803955
+          5.678400039672852,
+          3.4230000972747803,
+          3.8158907890319824
         ],
         "size_m": [
-          3.4600001126527786,
-          2.1299999952316284,
-          2.2713634967803955
+          5.812800034880638,
+          4.4730000495910645,
+          3.8158907890319824
         ]
       },
-      "asset_key": "pergola_frame"
+      "asset_key": "pergola_frame",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/pergola_frame.blend",
+        "source_sha256": "c0e70c5df5c94c1671c2a1939afa69656ec0b9846983583aeee1f5cae0fcd01b",
+        "manifest": "art_source/scenes/coffehouse/v001/components/pergola_frame.manifest.json"
+      },
+      "runtime_sha256": "8f8942d420143763ff6674ae5d66798ad1097081c510092618c0355702ea57ab",
+      "prefab_sha256": "62fefb2e60e83df657c928eda362645055277f9a6dfe9eefc4d12e6fc470e127",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
@@ -105311,42 +105640,51 @@
       "building_class": null,
       "water_layer": "none",
       "water_layer_role": "none",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/potted_plant.blend",
-      "source_sha256": "8f854d01489266dda733e17b4e12c69c08f41f0191ef8bd641eca7a99fad24e7",
-      "manifest": "art_source/scenes/coffehouse/v001/components/potted_plant.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/potted_plant.blend",
+      "source_sha256": "b06a4a57a258766bc9585500b642295b5d10b34879846a92976ba9d3cad1eed0",
+      "manifest": "art_source/scenes/coffehouse/v002/components/potted_plant.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/potted_plant/v002/potted_plant.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/potted_plant.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.14499999582767487,
-          -0.1498270332813263,
+          -0.18124999105930328,
+          -0.18728378415107727,
           0.0
         ],
         "max_m": [
-          0.14499999582767487,
-          0.1498270332813263,
-          0.6104354858398438
+          0.18124999105930328,
+          0.18728378415107727,
+          0.7630443572998047
         ],
         "size_m": [
-          0.28999999165534973,
-          0.2996540665626526,
-          0.6104354858398438
+          0.36249998211860657,
+          0.37456756830215454,
+          0.7630443572998047
         ]
       },
-      "asset_key": "potted_plant"
+      "asset_key": "potted_plant",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/potted_plant.blend",
+        "source_sha256": "8f854d01489266dda733e17b4e12c69c08f41f0191ef8bd641eca7a99fad24e7",
+        "manifest": "art_source/scenes/coffehouse/v001/components/potted_plant.manifest.json"
+      },
+      "runtime_sha256": "cf5f37f22b14d648b285905586d9ba2aa82892a5e8e92d799e2a84c5a7a14b90",
+      "prefab_sha256": "58c28d5795304361d05651aebe8fd81fa8c6b6c543b07d4b62ed81a3d68b261b",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-POUR-OVER",
@@ -105363,21 +105701,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/pour_over.blend",
-      "source_sha256": "2d8610f8aa09ade8711f70ccbac3d5ba8f02c5aba7a5b1c29323c8daf13d6e6b",
-      "manifest": "art_source/scenes/coffehouse/v001/components/pour_over.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/pour_over.blend",
+      "source_sha256": "ca173d800a15c94de86779ef728f69ac98280ed21fc7043e042f25500c38cb3d",
+      "manifest": "art_source/scenes/coffehouse/v002/components/pour_over.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/pour_over/v002/pour_over.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/pour_over.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte",
@@ -105385,22 +105723,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.17152921855449677,
-          -0.09035036712884903,
+          -0.21441152691841125,
+          -0.11293795704841614,
           0.0
         ],
         "max_m": [
-          0.4350000023841858,
-          0.09035036712884903,
-          0.25999999046325684
+          0.543749988079071,
+          0.11293795704841614,
+          0.32499998807907104
         ],
         "size_m": [
-          0.6065292209386826,
-          0.18070073425769806,
-          0.25999999046325684
+          0.7581615149974823,
+          0.22587591409683228,
+          0.32499998807907104
         ]
       },
-      "asset_key": "pour_over"
+      "asset_key": "pour_over",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/pour_over.blend",
+        "source_sha256": "2d8610f8aa09ade8711f70ccbac3d5ba8f02c5aba7a5b1c29323c8daf13d6e6b",
+        "manifest": "art_source/scenes/coffehouse/v001/components/pour_over.manifest.json"
+      },
+      "runtime_sha256": "5caa1d4fd3ed04b83e3bc1c1a8743f7e1cd5b511d16fce3e689d468ff94e9252",
+      "prefab_sha256": "5736bf4d1f3e5f49632e074710c8f98d564349000ca94cfbf3baca172e2e557d",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
@@ -105417,42 +105764,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/roof_crate.blend",
-      "source_sha256": "66c3d117513157d542c451924cc9142a40547d895e933664f53398ec313697d5",
-      "manifest": "art_source/scenes/coffehouse/v001/components/roof_crate.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/roof_crate.blend",
+      "source_sha256": "770a7249a1bd1c1964f49ce435642f4868e346c13b53a3d0a8c01cc13c975fda",
+      "manifest": "art_source/scenes/coffehouse/v002/components/roof_crate.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/roof_crate/v002/roof_crate.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/roof_crate.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.33000001311302185,
-          -0.2199999988079071,
+          -0.5544000267982483,
+          -0.36959999799728394,
           0.0
         ],
         "max_m": [
-          0.33000001311302185,
-          0.2199999988079071,
-          0.29499998688697815
+          0.5544000267982483,
+          0.36959999799728394,
+          0.49559998512268066
         ],
         "size_m": [
-          0.6600000262260437,
-          0.4399999976158142,
-          0.29499998688697815
+          1.1088000535964966,
+          0.7391999959945679,
+          0.49559998512268066
         ]
       },
-      "asset_key": "roof_crate"
+      "asset_key": "roof_crate",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/roof_crate.blend",
+        "source_sha256": "66c3d117513157d542c451924cc9142a40547d895e933664f53398ec313697d5",
+        "manifest": "art_source/scenes/coffehouse/v001/components/roof_crate.manifest.json"
+      },
+      "runtime_sha256": "6b45e8c5a7fdcaea8ebb80473e6f670d966369b0a1cfc366f9ebbf3960ce38dd",
+      "prefab_sha256": "adc5003be9fa9fb1c8faf20bf07744cd1470d6b0605481586e74661ed338ef4e",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
@@ -105469,42 +105825,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/roof_planter_box.blend",
-      "source_sha256": "fe5d65e4734b2ddda687389d737f37ba067237856ab16705672efe3f27c4aaa3",
-      "manifest": "art_source/scenes/coffehouse/v001/components/roof_planter_box.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/roof_planter_box.blend",
+      "source_sha256": "0e95a1204efd84a4a3450e8725a50b1efe31790cbfee47a10f24057f18e09790",
+      "manifest": "art_source/scenes/coffehouse/v002/components/roof_planter_box.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/roof_planter_box/v002/roof_planter_box.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/roof_planter_box.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.44999998807907104,
-          -0.3100000023841858,
+          -0.7559999823570251,
+          -0.520799994468689,
           0.0
         ],
         "max_m": [
-          0.44999998807907104,
-          0.27000001072883606,
-          0.3269999921321869
+          0.7559999823570251,
+          0.4536000192165375,
+          0.5493599772453308
         ],
         "size_m": [
-          0.8999999761581421,
-          0.5800000131130219,
-          0.3269999921321869
+          1.5119999647140503,
+          0.9744000136852264,
+          0.5493599772453308
         ]
       },
-      "asset_key": "roof_planter_box"
+      "asset_key": "roof_planter_box",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/roof_planter_box.blend",
+        "source_sha256": "fe5d65e4734b2ddda687389d737f37ba067237856ab16705672efe3f27c4aaa3",
+        "manifest": "art_source/scenes/coffehouse/v001/components/roof_planter_box.manifest.json"
+      },
+      "runtime_sha256": "4d57a50d02fc1d9901cfe4db593d4b2824c16910e9a6f369a794dec9305a08af",
+      "prefab_sha256": "61efb42e97f1e8881d4a9ebeaa2c5c5fe796534cf317ff71d9ebea18be47ad53",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
@@ -105521,42 +105886,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/roof_rail.blend",
-      "source_sha256": "4a5f314a30fe0784c60081a2ba05a7d0be1933d373fae5d209c68ff461f025e5",
-      "manifest": "art_source/scenes/coffehouse/v001/components/roof_rail.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/roof_rail.blend",
+      "source_sha256": "a40e1e0faf93f161cfe87000bd482b48d303140a5c430cad6a90074bc95fede8",
+      "manifest": "art_source/scenes/coffehouse/v002/components/roof_rail.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/roof_rail/v002/roof_rail.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/roof_rail.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -2.299999952316284,
-          -0.9500000476837158,
+          -3.863999843597412,
+          -1.9950001239776611,
           0.0
         ],
         "max_m": [
-          4.5,
-          1.9500000476837158,
-          0.8299999237060547
+          7.559999942779541,
+          4.095000267028809,
+          1.394399642944336
         ],
         "size_m": [
-          6.799999952316284,
-          2.9000000953674316,
-          0.8299999237060547
+          11.423999786376953,
+          6.09000039100647,
+          1.394399642944336
         ]
       },
-      "asset_key": "roof_rail"
+      "asset_key": "roof_rail",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/roof_rail.blend",
+        "source_sha256": "4a5f314a30fe0784c60081a2ba05a7d0be1933d373fae5d209c68ff461f025e5",
+        "manifest": "art_source/scenes/coffehouse/v001/components/roof_rail.manifest.json"
+      },
+      "runtime_sha256": "067f028dc89bd82fd7a750c5994571e385203aab025b949527b7a08fdf9c4140",
+      "prefab_sha256": "e26e4686e4c82bfc1016fa78ab95e13ddbee2dba22dca8fa3b297b462592063d",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
@@ -105573,42 +105947,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/roof_slab.blend",
-      "source_sha256": "bf800e47b07a1b095d5909fda377d3cf5d30490905f01269b0eaeb123ac448ac",
-      "manifest": "art_source/scenes/coffehouse/v001/components/roof_slab.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/roof_slab.blend",
+      "source_sha256": "2e165592543a7d8feff611fdfed75076d01917a2c0989e8f12c5f7e62526f142",
+      "manifest": "art_source/scenes/coffehouse/v002/components/roof_slab.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/roof_slab/v002/roof_slab.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/roof_slab.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -2.379999876022339,
-          -1.0649999380111694,
+          -3.9983997344970703,
+          -2.236499786376953,
           0.0
         ],
         "max_m": [
-          4.580000400543213,
-          1.9500000476837158,
-          2.549999713897705
+          7.694400787353516,
+          4.095000267028809,
+          4.283999443054199
         ],
         "size_m": [
-          6.960000276565552,
-          3.0149999856948853,
-          2.549999713897705
+          11.692800521850586,
+          6.331500053405762,
+          4.283999443054199
         ]
       },
-      "asset_key": "roof_slab"
+      "asset_key": "roof_slab",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/roof_slab.blend",
+        "source_sha256": "bf800e47b07a1b095d5909fda377d3cf5d30490905f01269b0eaeb123ac448ac",
+        "manifest": "art_source/scenes/coffehouse/v001/components/roof_slab.manifest.json"
+      },
+      "runtime_sha256": "0995084b410fbb0a153c40522d1bf4c4d46931c800128fb3629f520d208d97df",
+      "prefab_sha256": "c070cb386fdf001fbbd713577631436a76fe81e4089f5a8f069f6066679fef29",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
@@ -105625,42 +106008,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/rope_ladder.blend",
-      "source_sha256": "60918a35910517d9fcc62124e6821f1d80c3705a0475bdea22d5ee07cf50ad8c",
-      "manifest": "art_source/scenes/coffehouse/v001/components/rope_ladder.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/rope_ladder.blend",
+      "source_sha256": "a7d7a2d92c27d9d395f066294dae9d71564773e031beb70e4a34de742f8d0fc2",
+      "manifest": "art_source/scenes/coffehouse/v002/components/rope_ladder.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/rope_ladder/v002/rope_ladder.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/rope_ladder.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          4.451784133911133,
-          -0.4703066051006317,
+          7.478997230529785,
+          -0.9876438975334167,
           0.0
         ],
         "max_m": [
-          4.78000020980835,
-          0.07030661404132843,
-          2.5450525283813477
+          8.030400276184082,
+          0.14764389395713806,
+          4.275688171386719
         ],
         "size_m": [
-          0.3282160758972168,
-          0.5406132191419601,
-          2.5450525283813477
+          0.5514030456542969,
+          1.1352877914905548,
+          4.275688171386719
         ]
       },
-      "asset_key": "rope_ladder"
+      "asset_key": "rope_ladder",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/rope_ladder.blend",
+        "source_sha256": "60918a35910517d9fcc62124e6821f1d80c3705a0475bdea22d5ee07cf50ad8c",
+        "manifest": "art_source/scenes/coffehouse/v001/components/rope_ladder.manifest.json"
+      },
+      "runtime_sha256": "0a14a0c5651f9297e8391bbede8ed7f34c72c0f89fc85d9924e69d28cb05f1fc",
+      "prefab_sha256": "38a90cbd2a1443c045ae227db9d83702f18cc5515023ca073a9b338f4db524a8",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
@@ -105677,43 +106069,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/shelf_jars.blend",
-      "source_sha256": "fb095883303dd44b66c1857f364b1939dcec908575ec6b4d3c836fad125dcb9f",
-      "manifest": "art_source/scenes/coffehouse/v001/components/shelf_jars.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/shelf_jars.blend",
+      "source_sha256": "e564d250e87a2a1433743da6e3ed32b3fcdea688159f2693b438de0cadfe6762",
+      "manifest": "art_source/scenes/coffehouse/v002/components/shelf_jars.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/shelf_jars/v002/shelf_jars.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/shelf_jars.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.75,
-          -0.13499999046325684,
+          -1.2599999904632568,
+          -0.22679997980594635,
           0.0
         ],
         "max_m": [
-          0.75,
-          0.14000000059604645,
-          0.7549999952316284
+          1.2599999904632568,
+          0.23520000278949738,
+          1.268399953842163
         ],
         "size_m": [
-          1.5,
-          0.2749999910593033,
-          0.7549999952316284
+          2.5199999809265137,
+          0.4619999825954437,
+          1.268399953842163
         ]
       },
-      "asset_key": "shelf_jars"
+      "asset_key": "shelf_jars",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/shelf_jars.blend",
+        "source_sha256": "fb095883303dd44b66c1857f364b1939dcec908575ec6b4d3c836fad125dcb9f",
+        "manifest": "art_source/scenes/coffehouse/v001/components/shelf_jars.manifest.json"
+      },
+      "runtime_sha256": "aef9083df5af687045a466be42326e477709f31a0c3156d2bb2b9310bfeebc3d",
+      "prefab_sha256": "5e9c4f501f6f215f4405c9e2a8457fd436cc280f02a801b45c2d242f66220abe",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
@@ -105730,21 +106131,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/side_table.blend",
-      "source_sha256": "b694b701b1aad52bc60a0035984aa7bb03945e1586c17434a694d31aa9305c1a",
-      "manifest": "art_source/scenes/coffehouse/v001/components/side_table.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/side_table.blend",
+      "source_sha256": "15b7b8a73d18fa51a2abd81d8a90960d34b7dccea3fa253d2bd7c617a255e64d",
+      "manifest": "art_source/scenes/coffehouse/v002/components/side_table.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/side_table/v002/side_table.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/side_table.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
@@ -105765,7 +106166,16 @@
           0.9600000381469727
         ]
       },
-      "asset_key": "side_table"
+      "asset_key": "side_table",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/side_table.blend",
+        "source_sha256": "b694b701b1aad52bc60a0035984aa7bb03945e1586c17434a694d31aa9305c1a",
+        "manifest": "art_source/scenes/coffehouse/v001/components/side_table.manifest.json"
+      },
+      "runtime_sha256": "81a02a01a4628e7073b0b7edae386e1372e595017372fa7e5215e24d88d9b27d",
+      "prefab_sha256": "0d79664e40f0ac42ec81cc05fbbe1d72d641fef3ae1636418f88ed14089cf333",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
@@ -105782,42 +106192,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/straw_cup.blend",
-      "source_sha256": "ee8c794d6f5a98d297c2a719ea8a5fd0099ad6caadadea8380280b4551c59732",
-      "manifest": "art_source/scenes/coffehouse/v001/components/straw_cup.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/straw_cup.blend",
+      "source_sha256": "6d5bbee4cb9d7c764513dbb4857b2e0ad84262132eadd09090bdfd559253d70a",
+      "manifest": "art_source/scenes/coffehouse/v002/components/straw_cup.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/straw_cup/v002/straw_cup.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/straw_cup.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.06499999761581421,
-          -0.061818674206733704,
+          -0.08124999701976776,
+          -0.07727333903312683,
           0.0
         ],
         "max_m": [
-          0.06499999761581421,
-          0.061818674206733704,
-          0.2407829612493515
+          0.08124999701976776,
+          0.07727333903312683,
+          0.3009786903858185
         ],
         "size_m": [
-          0.12999999523162842,
-          0.12363734841346741,
-          0.2407829612493515
+          0.16249999403953552,
+          0.15454667806625366,
+          0.3009786903858185
         ]
       },
-      "asset_key": "straw_cup"
+      "asset_key": "straw_cup",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/straw_cup.blend",
+        "source_sha256": "ee8c794d6f5a98d297c2a719ea8a5fd0099ad6caadadea8380280b4551c59732",
+        "manifest": "art_source/scenes/coffehouse/v001/components/straw_cup.manifest.json"
+      },
+      "runtime_sha256": "2d821aca9ec699f354cfb138fc55a4b493932bd470c919b4862ca169e7305b5e",
+      "prefab_sha256": "89cd15988b7f1067d4d09e57e1e6c860d55d60501763e4ea5203626e4ca1f812",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
@@ -105834,42 +106253,51 @@
       "building_class": null,
       "water_layer": "none",
       "water_layer_role": "none",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/vine_plant.blend",
-      "source_sha256": "e58cb0b07f204b1200fdd8c0ee061f77bb49e979cfee8ba4f3c650dd4e39335b",
-      "manifest": "art_source/scenes/coffehouse/v001/components/vine_plant.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/vine_plant.blend",
+      "source_sha256": "6a19a4766707023373319193f98875a52829b3617ded8f941060928340fa953d",
+      "manifest": "art_source/scenes/coffehouse/v002/components/vine_plant.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/vine_plant/v002/vine_plant.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/vine_plant.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.3211507201194763,
-          -0.09787137806415558,
+          -0.5395331978797913,
+          -0.16442391276359558,
           0.0
         ],
         "max_m": [
-          0.3440319299697876,
-          0.01787138357758522,
-          0.9534189105033875
+          0.5779736638069153,
+          0.030023925006389618,
+          1.6017436981201172
         ],
         "size_m": [
-          0.6651826500892639,
-          0.1157427616417408,
-          0.9534189105033875
+          1.1175068616867065,
+          0.1944478377699852,
+          1.6017436981201172
         ]
       },
-      "asset_key": "vine_plant"
+      "asset_key": "vine_plant",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/vine_plant.blend",
+        "source_sha256": "e58cb0b07f204b1200fdd8c0ee061f77bb49e979cfee8ba4f3c650dd4e39335b",
+        "manifest": "art_source/scenes/coffehouse/v001/components/vine_plant.manifest.json"
+      },
+      "runtime_sha256": "2c4bca4e650a62eb3587e637aab352b3903b2f5caf73f2dcb2d69c447387cd48",
+      "prefab_sha256": "2841e443dce46b3e06cd846a47b624ff7a2c29fa8fdcef4400ac5df299e15315",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
@@ -105886,42 +106314,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/wall_frame.blend",
-      "source_sha256": "4933ea9beee6f0fd9043f74c5a33d5ec9ec9db2bf39f2eda880c70221225a1d1",
-      "manifest": "art_source/scenes/coffehouse/v001/components/wall_frame.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/wall_frame.blend",
+      "source_sha256": "e51ace009b5b5f417b457222e8f7d207cac34eb063b795d7b607d3dc59499447",
+      "manifest": "art_source/scenes/coffehouse/v002/components/wall_frame.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/wall_frame/v002/wall_frame.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/wall_frame.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Matte"
       ],
       "bounds": {
         "min_m": [
-          -0.3100000023841858,
-          -0.05000000074505806,
+          -0.520799994468689,
+          -0.08399999886751175,
           0.0
         ],
         "max_m": [
-          0.3100000023841858,
-          0.02500000037252903,
-          0.4399999976158142
+          0.520799994468689,
+          0.041999999433755875,
+          0.7391999959945679
         ],
         "size_m": [
-          0.6200000047683716,
-          0.07500000111758709,
-          0.4399999976158142
+          1.041599988937378,
+          0.12599999830126762,
+          0.7391999959945679
         ]
       },
-      "asset_key": "wall_frame"
+      "asset_key": "wall_frame",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/wall_frame.blend",
+        "source_sha256": "4933ea9beee6f0fd9043f74c5a33d5ec9ec9db2bf39f2eda880c70221225a1d1",
+        "manifest": "art_source/scenes/coffehouse/v001/components/wall_frame.manifest.json"
+      },
+      "runtime_sha256": "7ea9701465d6e619d81f47a623a17e33e9717e5cfc08fdeec48a03f94d236fc6",
+      "prefab_sha256": "2f9e5706c194f5e822b618a9c74f625f461e73eb28cc8f6e1f3b28e626fe6b93",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
@@ -105938,43 +106375,52 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/water_outlet.blend",
-      "source_sha256": "75218d69cdfe0558e63d10783fa8b66a831f6bf93945944cd0339a84566c3fed",
-      "manifest": "art_source/scenes/coffehouse/v001/components/water_outlet.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/water_outlet.blend",
+      "source_sha256": "24590583fe0da347c8568bd539b1451df55c3e98ed0313ed37f231ca56e09758",
+      "manifest": "art_source/scenes/coffehouse/v002/components/water_outlet.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/water_outlet/v002/water_outlet.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/water_outlet.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          4.420000076293945,
-          -1.2200000286102295,
+          7.425600051879883,
+          -2.562000036239624,
           0.0
         ],
         "max_m": [
-          4.989713668823242,
-          -0.9800000190734863,
-          0.8041267395019531
+          8.382719039916992,
+          -2.058000087738037,
+          1.3509330749511719
         ],
         "size_m": [
-          0.5697135925292969,
-          0.24000000953674316,
-          0.8041267395019531
+          0.9571189880371094,
+          0.5039999485015869,
+          1.3509330749511719
         ]
       },
-      "asset_key": "water_outlet"
+      "asset_key": "water_outlet",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/water_outlet.blend",
+        "source_sha256": "75218d69cdfe0558e63d10783fa8b66a831f6bf93945944cd0339a84566c3fed",
+        "manifest": "art_source/scenes/coffehouse/v001/components/water_outlet.manifest.json"
+      },
+      "runtime_sha256": "c55b0b3c7996fea6a28a203c138cea5337c813228fad0f899db9527081865557",
+      "prefab_sha256": "057d9326df1bd2c8c6eb541017355a2f7b617505c98d12ef60a3a825eba6cec0",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
@@ -105991,21 +106437,21 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/water_purifier.blend",
-      "source_sha256": "5215b651dc6306e385f5aefe116a64d0f201abba13e49ecdc2c1eee61c3ee43c",
-      "manifest": "art_source/scenes/coffehouse/v001/components/water_purifier.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/water_purifier.blend",
+      "source_sha256": "4922772f8f2da38171bc00b4a667d6dfe1e7e8dc7a6340dd985bba674fc4ffb9",
+      "manifest": "art_source/scenes/coffehouse/v002/components/water_purifier.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/water_purifier/v002/water_purifier.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/water_purifier.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Gloss",
         "SEA_Matte",
@@ -106013,22 +106459,31 @@
       ],
       "bounds": {
         "min_m": [
-          -0.3499999940395355,
-          -0.36181867122650146,
+          -0.5879999995231628,
+          -0.6078553795814514,
           0.0
         ],
         "max_m": [
-          0.7400000095367432,
-          0.25,
-          1.1899999380111694
+          1.2432000637054443,
+          0.41999998688697815,
+          1.9991999864578247
         ],
         "size_m": [
-          1.0900000035762787,
-          0.6118186712265015,
-          1.1899999380111694
+          1.8312000632286072,
+          1.0278553664684296,
+          1.9991999864578247
         ]
       },
-      "asset_key": "water_purifier"
+      "asset_key": "water_purifier",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/water_purifier.blend",
+        "source_sha256": "5215b651dc6306e385f5aefe116a64d0f201abba13e49ecdc2c1eee61c3ee43c",
+        "manifest": "art_source/scenes/coffehouse/v001/components/water_purifier.manifest.json"
+      },
+      "runtime_sha256": "3b4520aacd87786f71c17c0cf3e43a6bfc3e4a4b322bf45b2602448c2881cada",
+      "prefab_sha256": "70251a885f2af69dea06d6a027586b4ae139664728b96effc894787422193931",
+      "runtime_version": "v002"
     },
     {
       "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
@@ -106045,42 +106500,51 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "version": "v001",
-      "source": "art_source/scenes/coffehouse/v001/components/watering_can.blend",
-      "source_sha256": "1cff47d03aea9d3329ce0433265de0af551adf2891bb8198d86b255ee6fcf0cf",
-      "manifest": "art_source/scenes/coffehouse/v001/components/watering_can.manifest.json",
+      "version": "v002",
+      "source": "art_source/scenes/coffehouse/v002/components/watering_can.blend",
+      "source_sha256": "eb0f79f5347273d364ba5bb182c57937ca9463065b14ed9201cdcac6699e5da0",
+      "manifest": "art_source/scenes/coffehouse/v002/components/watering_can.manifest.json",
       "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
       "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
       "front_axis": "-Y",
       "origin": "bottom_center",
-      "runtime_path": null,
-      "prefab": null,
+      "runtime_path": "godot/assets/models/facilities/coffehouse/watering_can/v002/watering_can.glb",
+      "prefab": "godot/scenes/components/facilities/coffehouse/watering_can.tscn",
       "license_status": "pending",
       "consumer_features": [
         "SEA-ASSET"
       ],
-      "stage": "source_verified_runtime_pending",
+      "stage": "source_runtime_verified_provenance_pending",
       "material_roles": [
         "SEA_Metal"
       ],
       "bounds": {
         "min_m": [
-          -0.19353458285331726,
-          -0.11999999731779099,
+          -0.3251380920410156,
+          -0.20160000026226044,
           0.0
         ],
         "max_m": [
-          0.4046079218387604,
-          0.11999999731779099,
-          0.35747113823890686
+          0.6797413229942322,
+          0.20160000026226044,
+          0.6005514860153198
         ],
         "size_m": [
-          0.5981425046920776,
-          0.23999999463558197,
-          0.35747113823890686
+          1.0048794150352478,
+          0.4032000005245209,
+          0.6005514860153198
         ]
       },
-      "asset_key": "watering_can"
+      "asset_key": "watering_can",
+      "previous_source": {
+        "version": "v001",
+        "source": "art_source/scenes/coffehouse/v001/components/watering_can.blend",
+        "source_sha256": "1cff47d03aea9d3329ce0433265de0af551adf2891bb8198d86b255ee6fcf0cf",
+        "manifest": "art_source/scenes/coffehouse/v001/components/watering_can.manifest.json"
+      },
+      "runtime_sha256": "d2e250869e8e443411cb08d5e49309afb6e5a9feefedade87f1b67ac11ff7552",
+      "prefab_sha256": "bad8b97daa85aa8bf0161f830ab8d3f7d62101f7511bdc11cdd62a25d5426a3a",
+      "runtime_version": "v002"
     }
   ]
 }

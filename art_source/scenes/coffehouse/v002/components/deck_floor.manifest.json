@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+  "name": "甲板铺板",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/deck_floor.blend",
+  "source_sha256": "334ea64986f9db5e1708d6219d722e38cfaa18bf979ef7f5022117a9c38e9282",
+  "manifest": "art_source/scenes/coffehouse/v002/components/deck_floor.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/deck_floor/v002/deck_floor.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/deck_floor.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -8.394960403442383,
+      -3.8727073669433594,
+      0.0
+    ],
+    "max_m": [
+      7.980000019073486,
+      3.8727073669433594,
+      0.4115999937057495
+    ],
+    "size_m": [
+      16.37496042251587,
+      7.745414733886719,
+      0.4115999937057495
+    ]
+  },
+  "asset_key": "deck_floor",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/deck_floor.blend",
+    "source_sha256": "87dcb7ff2b87cdae10b8c10717e69cbb3c207ef3c05ce86998d943a5553150de",
+    "manifest": "art_source/scenes/coffehouse/v001/components/deck_floor.manifest.json"
+  },
+  "runtime_sha256": "562d1e06a83633d93322639e815ccbab36ac22053cf106c3c1f281be80406bfe",
+  "prefab_sha256": "0f844064c0cc2a51b4c432f199f18526e336cc1cd04b3a618a47b68bb8516056",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-DECK-FLOOR",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

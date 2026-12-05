@@ -1,121 +1,155 @@
 extends SceneTree
-## coffehouse 摆进主场景后的**实际场景截图验证**（godot-model-asset-import-standard 要求）。
-##
-## 全部对着正式 main.tscn 的真实摆位 (95, 1.12, 60) 拍，不新建展示场景、不挪实例。
-## 拍之前钉到 12 点整：读档时刻若在半夜，整张图只有月光，几何对不对根本看不清。
-##
-## 视角约定：Blender 的 -Y（参考图观察侧 / 正面）→ Godot 的 +Z。
-## 泊位踏台在局部 z=3.11，也就是 +Z 侧 —— 正面同时是登船侧。
-##
-##   --script res://tools/capture_coffehouse.gd -- --skip-title --nosave
-##
-## 两个参数都不能少：
-##   --skip-title  标题屏（StartScreen，CanvasLayer layer=100）不是场景里的节点，而是
-##                 main.gd:477 在 _ready 里动态 new 的，只在不带 --skip-title / --capture
-##                 时才建。不传它，SEA 大字和「开始游戏」会压在画面上。
-##   --nosave      存档里角色是在卧室里的。跳过标题屏后读档会走
-##                 main.gd:3744 → room_controller.resync_inside() → _hide_outdoor()，
-##                 把 World/SeaStructures 整个容器藏掉（11 个设施全部 in_tree=false）。
-##                 这是正确的游戏逻辑（人在屋里当然看不见屋外），不是 bug ——
-##                 但拍照必须看室外，所以不读档、走全新开局。
+## 只拍正式 main.tscn，保留设施世界变换；通过隔离 runner 传 --skip-title --nosave（需要真实渲染）。
 
+const Verify = preload("res://tools/verify_coffehouse_scene.gd")
+const Transfer = preload("res://src/navigation/berth_transfer.gd")
 const OUT_DIR := "res://outputs/coffehouse"
+const SITE := "World/SeaStructures/coffehouse"
 
 var main: Node
 var checks := 0
 var errors := 0
 
 
-func _init() -> void:
-	call_deferred("run")
+func _initialize() -> void:
+	call_deferred("_run")
 
 
-func _check(ok: bool, label: String) -> void:
+func _check(ok: bool, label: String) -> bool:
 	checks += 1
 	print(("  OK   " if ok else "  FAIL ") + label)
 	if not ok:
 		errors += 1
+	return ok
+
+
+func _frame(site: Node3D, target: Vector3, offset: Vector3, fov: float) -> void:
+	var cam := main.cam as Camera3D
+	cam.suspend_follow()
+	cam.set_process(false)
+	cam.fov = fov
+	cam.target = site.to_global(target)
+	cam.global_position = site.to_global(target + offset)
+	cam.look_at(cam.target, Vector3.UP)
+	cam.reset_physics_interpolation()
+	main.water_node.update_surface(main._t, main.boat, cam.target)
+	for i in 8:
+		await process_frame
 
 
 func _shot(tag: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
-	_check(image.get_width() > 0, "抓到图 %s（%dx%d）" % [tag, image.get_width(), image.get_height()])
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
+	if not _check(image != null and not image.is_empty(), "抓到真实渲染 " + tag):
+		return
 	var path := "%s/%s.png" % [OUT_DIR, tag]
-	image.save_png(path)
-	print("  -> ", path)
+	var result := image.save_png(path)
+	_check(result == OK, "写入 %s（%dx%d）：%s" % [path, image.get_width(), image.get_height(), error_string(result)])
 
 
-func _frame(eye: Vector3, target: Vector3, fov: float) -> void:
-	var cam: Camera3D = main.cam as Camera3D
-	cam.fov = fov
-	cam.global_position = eye
-	cam.look_at(target, Vector3.UP)
-	for i in 8:
+func _physics_frames(count: int) -> void:
+	for i in count:
+		await physics_frame
 		await process_frame
 
 
-func run() -> void:
+func _tap_e() -> void:
+	for pressed in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_E
+		event.physical_keycode = KEY_E
+		event.pressed = pressed
+		root.push_input(event, true)
+		await _physics_frames(2)
+
+
+func _run() -> void:
+	if not _check(DisplayServer.get_name() != "headless", "截图需要非 headless 渲染"):
+		_finish()
+		return
+	if not _check(DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR)) == OK, "截图输出目录可写"):
+		_finish()
+		return
 	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
+	current_scene = main
 	main._autosave_on = false
+	await _physics_frames(8)
+	var site := main.get_node_or_null(SITE) as Node3D
+	var data := Verify.layout()
+	if not _check(not main.get("_title_active") and not main.room_service.inside
+			and site != null and site.is_visible_in_tree() and data.has("dock_outer_z")
+			and Verify.has_v002_ramp(data), "全新室外开局，正式 v002 咖啡屋可见"):
+		_finish()
+		return
+	_check(absf(site.global_position.y - Boat.WATER_LEVEL) <= 0.001, "设施原点等于水线")
+	main.world_clock.paused = true
+	main.world_clock.seconds = 12.0 * 3600.0
+	main.daylight_rig.set_preview(12.0)
+	main.hud.hide()
+	main.hover.hide()
+	main.prompt.hide()
 	main.set_process(false)
-	main.set_physics_process(false)
-	main.cam.set_process(false)
-	main.cam.suspend_follow()
-	if main.get("world_clock") != null:
-		main.world_clock.paused = true
-	for i in 40:
-		await process_frame
-	# 保险：万一参数没生效（StartScreen 仍被建出来），直接把它隐藏。
-	for node in main.find_children("*", "CanvasLayer", true, false):
-		if node.name == "StartScreen":
-			node.hide()
-			node.process_mode = Node.PROCESS_MODE_DISABLED
-	_check(not main.get("_title_active"), "标题屏未启动（--skip-title 生效）")
-	var structures := main.get_node("World/SeaStructures") as Node3D
-	_check(structures.visible, "World/SeaStructures 容器可见（角色不在卧室里）")
-
-	print("=== 准备 ===")
-	var before := -1.0
-	if main.get("world_clock") != null:
-		before = float(main.world_clock.query().get("hour", -1.0))
-		print("  存档时刻 %.1f 点 → 钉到 12.0 点" % before)
-		main.world_clock.seconds = 12.0 * 3600.0
-		if main.get("daylight_rig") != null:
-			main.daylight_rig.set_preview(12.0)
-		for i in 8:
-			await process_frame
-	if main.get("hud") != null:
-		main.hud.visible = false
-
-	var site: Node3D = main.get_node("World/SeaStructures/coffehouse")
-	_check(site != null, "World/SeaStructures/coffehouse 存在")
-	_check(site.is_visible_in_tree(), "在默认最小范围下可见（未被 _apply_play_scope 隐藏）")
-	var origin: Vector3 = site.global_position
-	print("  世界位 = (%.2f, %.2f, %.2f)" % [origin.x, origin.y, origin.z])
-	_check(absf(origin.y - 1.12) < 0.01, "Y = 水面 1.12（局部原点 y=0 即水面）")
-
-	var hub := origin + Vector3(0.0, 1.6, 0.0)
+	var bounds := Verify.mesh_bounds(site.get_node("Visual") as Node3D, site)
+	var center := bounds.get_center()
+	var deck := float(data.deck_top)
+	var ramp_z := Verify.ramp_z(data)
+	var berth := Vector3(float(data.dock_center_x), float(data.platform_top) + 0.5,
+		(ramp_z.x + float(data.dock_outer_z)) * 0.5)
+	var barista := site.get_node_or_null("BaristaStand") as Marker3D
+	var bar := site.to_local(barista.global_position) if barista != null else Vector3(0.0, deck, 0.0)
+	var roof := Verify.mesh_bounds(Verify.component(site, "roof_slab"), site)
+	var roof_target := Vector3(roof.get_center().x, roof.end.y + 0.7, roof.get_center().z)
+	var front := Vector3(center.x, deck + 1.3, center.z)
 	var views := [
-		# 远景 3/4 俯视：看整栋在水里的体量与水面高度对不对。
-		{"tag": "01_overview", "eye": hub + Vector3(-13.0, 9.0, 15.0), "target": hub, "fov": 50.0},
-		# 正面平视（+Z 侧 = 参考图观察侧 = 登船侧）。
-		{"tag": "02_front", "eye": hub + Vector3(0.0, 1.4, 15.0), "target": hub, "fov": 48.0},
-		# 斜近景：吧台 / 顶棚 / 卧室舱。
-		{"tag": "03_bar_close", "eye": hub + Vector3(-6.5, 2.4, 7.5), "target": hub + Vector3(-0.8, 0.6, 0.0), "fov": 52.0},
-		# 登船侧：踏台 / 斜坡 / 泊位。
-		{"tag": "04_berth", "eye": hub + Vector3(4.5, 2.6, 10.5), "target": hub + Vector3(1.35, -0.6, 2.6), "fov": 50.0},
-		# 屋顶咖啡园俯视。
-		{"tag": "05_roof_garden", "eye": hub + Vector3(-5.0, 8.5, 6.5), "target": hub + Vector3(0.6, 2.4, -0.4), "fov": 46.0},
-		# 船尾侧（+X）看排水管与船尾。
-		{"tag": "06_stern", "eye": hub + Vector3(13.0, 3.0, 6.0), "target": hub + Vector3(1.0, 0.8, 0.0), "fov": 50.0},
+		["01_overview", center, Vector3(-22.0, 14.0, 25.0), 50.0],
+		["02_front", front, Vector3(0.0, 3.0, 27.0), 48.0],
+		["03_bar_close", bar + Vector3(0.0, 0.9, 2.4), Vector3(-8.0, 3.0, 10.0), 52.0],
+		["04_berth", berth, Vector3(8.0, 5.2, 13.0), 50.0],
+		["05_roof_garden", roof_target, Vector3(-7.0, 14.0, 11.0), 46.0],
+		["06_stern", center, Vector3(24.0, 5.0, 9.0), 50.0],
 	]
-	for v: Dictionary in views:
-		print("=== %s ===" % v["tag"])
-		_frame(v["eye"], v["target"], float(v["fov"]))
-		await _shot(str(v["tag"]))
+	for view: Array in views:
+		await _frame(site, view[1], view[2], view[3])
+		await _shot(view[0])
+	await _seated(site, barista)
+	_finish()
 
+
+func _seated(site: Node3D, barista: Marker3D) -> void:
+	var stool := "Visual/Furnishings/" + String(Verify.STOOLS[1])
+	var seat := site.get_node_or_null(stool + "/Seat") as Marker3D
+	var stand := site.get_node_or_null(stool + "/Stand") as Marker3D
+	var spot := site.get_node_or_null(stool + "/SeatInteraction") as Interactable
+	if not _check(seat != null and stand != null and spot != null and barista != null
+			and is_instance_valid(main.coffehouse_gameplay), "实际场景附带咖啡师及可用座位"):
+		return
+	# 仅此截图夹具定位角色。坐下、交谈仍走 E 输入和实际 HUD，不伪造姿态或面板。
+	var feet := Transfer.new().safe_feet(main.player, stand.global_position, 0.14, 0.14)
+	if not _check(feet.is_finite(), "截图起点有真实站立支撑"):
+		return
+	main.actor_controller.restore_pose({"mode": 0, "player": [feet.x, feet.y, feet.z]})
+	main.player.global_rotation.y = seat.global_rotation.y
+	main.player.reset_physics_interpolation()
+	main.set_process(true)
+	await _physics_frames(16)
+	if not _check(main._near_action().get("node") == spot, "实际交互仲裁选中截图座位"):
+		return
+	await _tap_e()
+	if not _check(main.actor_controller.bar_seat() == seat, "正式角色通过 E 坐到实际座位"):
+		return
+	var focus := site.to_local(seat.global_position.lerp(barista.global_position, 0.5)) + Vector3.UP * 0.70
+	await _frame(site, focus, Vector3(-4.5, 1.9, 5.4), 49.0)
+	await _shot("07_seated")
+	main.hud.show()
+	await _tap_e()
+	await _physics_frames(4)
+	if _check(main.coffehouse_gameplay.is_talking() and main.hud.dialogue.panel.is_visible_in_tree()
+			and main.actor_controller.bar_seat() == seat, "真实咖啡师对话面板打开，玩家仍坐在吧凳"):
+		await _frame(site, focus - Vector3.UP * 0.6, Vector3(-5.4, 2.3, 6.6), 49.0)
+		await _shot("08_barista_dialogue")
+
+
+func _finish() -> void:
 	print("[capture-cfh] checks=%d errors=%d" % [checks, errors])
 	quit(0 if errors == 0 else 1)

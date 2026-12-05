@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+  "name": "垂挂藤蔓",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "plant",
+  "category_label": "花草",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "plant"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/vine_plant.blend",
+  "source_sha256": "6a19a4766707023373319193f98875a52829b3617ded8f941060928340fa953d",
+  "manifest": "art_source/scenes/coffehouse/v002/components/vine_plant.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/vine_plant/v002/vine_plant.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/vine_plant.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.5395331978797913,
+      -0.16442391276359558,
+      0.0
+    ],
+    "max_m": [
+      0.5779736638069153,
+      0.030023925006389618,
+      1.6017436981201172
+    ],
+    "size_m": [
+      1.1175068616867065,
+      0.1944478377699852,
+      1.6017436981201172
+    ]
+  },
+  "asset_key": "vine_plant",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/vine_plant.blend",
+    "source_sha256": "e58cb0b07f204b1200fdd8c0ee061f77bb49e979cfee8ba4f3c650dd4e39335b",
+    "manifest": "art_source/scenes/coffehouse/v001/components/vine_plant.manifest.json"
+  },
+  "runtime_sha256": "2c4bca4e650a62eb3587e637aab352b3903b2f5caf73f2dcb2d69c447387cd48",
+  "prefab_sha256": "2841e443dce46b3e06cd846a47b624ff7a2c29fa8fdcef4400ac5df299e15315",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-VINE-PLANT",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+  "name": "圆边桌",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/side_table.blend",
+  "source_sha256": "15b7b8a73d18fa51a2abd81d8a90960d34b7dccea3fa253d2bd7c617a255e64d",
+  "manifest": "art_source/scenes/coffehouse/v002/components/side_table.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/side_table/v002/side_table.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/side_table.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.4399999976158142,
+      -0.4399999976158142,
+      0.0
+    ],
+    "max_m": [
+      0.4399999976158142,
+      0.4399999976158142,
+      0.9600000381469727
+    ],
+    "size_m": [
+      0.8799999952316284,
+      0.8799999952316284,
+      0.9600000381469727
+    ]
+  },
+  "asset_key": "side_table",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/side_table.blend",
+    "source_sha256": "b694b701b1aad52bc60a0035984aa7bb03945e1586c17434a694d31aa9305c1a",
+    "manifest": "art_source/scenes/coffehouse/v001/components/side_table.manifest.json"
+  },
+  "runtime_sha256": "81a02a01a4628e7073b0b7edae386e1372e595017372fa7e5215e24d88d9b27d",
+  "prefab_sha256": "0d79664e40f0ac42ec81cc05fbbe1d72d641fef3ae1636418f88ed14089cf333",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-SIDE-TABLE",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

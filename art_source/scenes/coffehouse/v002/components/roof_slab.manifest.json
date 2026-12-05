@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+  "name": "屋顶板",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/roof_slab.blend",
+  "source_sha256": "2e165592543a7d8feff611fdfed75076d01917a2c0989e8f12c5f7e62526f142",
+  "manifest": "art_source/scenes/coffehouse/v002/components/roof_slab.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/roof_slab/v002/roof_slab.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/roof_slab.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -3.9983997344970703,
+      -2.236499786376953,
+      0.0
+    ],
+    "max_m": [
+      7.694400787353516,
+      4.095000267028809,
+      4.283999443054199
+    ],
+    "size_m": [
+      11.692800521850586,
+      6.331500053405762,
+      4.283999443054199
+    ]
+  },
+  "asset_key": "roof_slab",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/roof_slab.blend",
+    "source_sha256": "bf800e47b07a1b095d5909fda377d3cf5d30490905f01269b0eaeb123ac448ac",
+    "manifest": "art_source/scenes/coffehouse/v001/components/roof_slab.manifest.json"
+  },
+  "runtime_sha256": "0995084b410fbb0a153c40522d1bf4c4d46931c800128fb3629f520d208d97df",
+  "prefab_sha256": "c070cb386fdf001fbbd713577631436a76fe81e4089f5a8f069f6066679fef29",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-ROOF-SLAB",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

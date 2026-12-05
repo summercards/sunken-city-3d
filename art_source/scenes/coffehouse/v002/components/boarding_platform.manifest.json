@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+  "name": "登船踏台",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/boarding_platform.blend",
+  "source_sha256": "f683c3e932acda890aaabe18b38782022a6f43c69aeea77c960c3e4e22bed298",
+  "manifest": "art_source/scenes/coffehouse/v002/components/boarding_platform.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/boarding_platform/v002/boarding_platform.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/boarding_platform.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      0.7400000095367432,
+      -7.800000190734863,
+      0.0
+    ],
+    "max_m": [
+      3.7799999713897705,
+      -3.6550002098083496,
+      2.9022364616394043
+    ],
+    "size_m": [
+      3.0399999618530273,
+      4.144999980926514,
+      2.9022364616394043
+    ]
+  },
+  "asset_key": "boarding_platform",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/boarding_platform.blend",
+    "source_sha256": "bb6a414cffc1b12ed62b6d79fbc1102df7e254d36c4d7da531d634118225708f",
+    "manifest": "art_source/scenes/coffehouse/v001/components/boarding_platform.manifest.json"
+  },
+  "runtime_sha256": "23d2a0a1a42499245bff6f8906af6ba99a6cfb556e7944659f04f69cda23f55f",
+  "prefab_sha256": "9cb596e0d93fc16ff7f32856c0b4747891037d0175c0d7edd75fdd9ab7c0fb6f",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BOARDING-PLATFORM",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

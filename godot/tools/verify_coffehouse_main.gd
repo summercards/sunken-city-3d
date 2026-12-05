@@ -1,66 +1,27 @@
 extends SceneTree
-## coffehouse 主场景级验收（只读，不改场景、不写存档）。
-##
-## 与 verify_coffehouse_scene.gd / verify_coffehouse_blocking.gd 的区别：
-## 那两个把 coffehouse 单独实例化来量**组件局部**几何；本脚本跑**正式 main.tscn**，
-## 量它在世界里的实际状态：
-##   1. 结构登记 —— 节点在 World/SeaStructures 下、zone_id 登记进 _zone_nodes、
-##      默认最小范围下没被 _apply_play_scope 隐藏/禁用。
-##   2. 世界摆位 —— 变换与台账一致、Y 等于水面、占地不与任何既有结构或岸线相交。
-##   3. 泊位与行走 —— 泊位交接成功、导航能到甲板可达域、踏台与斜坡连通。
-##   4. 水面阻挡 —— 世界阻挡矩形覆盖船壳与踏台伸出段，且不挡停船位与进场水道。
-##
-## 用法：
-##   /Applications/Godot.app/Contents/MacOS/Godot --headless --path godot \
-##       --script res://tools/verify_coffehouse_main.gd
+## 在正式 main.tscn 中验证登记、摆位、泊位、导航及实际发布的水面阻挡。
 
+const Verify = preload("res://tools/verify_coffehouse_scene.gd")
+const Blocking = preload("res://tools/verify_coffehouse_blocking.gd")
 const Transfer = preload("res://src/navigation/berth_transfer.gd")
-const WATER_Y := 1.12
-const BAND_HEIGHT := 1.6
-const LEDGER_POS := Vector3(95.0, 1.12, 60.0)
-const POS_TOL := 0.01
-
-## 局部包络（Godot 局部坐标），来自 asset_manifest.json bounds + layout origin。
-const HULL_X := Vector2(-4.77, 4.82)
-const HULL_Z := Vector2(-2.20, 2.20)
-const PLATFORM_X := Vector2(0.45, 2.25)
-const PROTRUSION_Z := Vector2(2.30, 3.30)
-## 与其它 SeaStructures 的最小净空（米）。泊船要留船宽 1.4 + 余量 0.9。
+const SITE := "World/SeaStructures/coffehouse"
+const ZONES := "res://assets/data/zones.json"
 const MIN_STRUCT_GAP := 3.0
-
+const POS_TOL := 0.01
 var checks := 0
 var errors := 0
 
 
-func _check(ok: bool, message: String) -> void:
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _check(ok: bool, message: String) -> bool:
 	checks += 1
-	if ok:
-		print("  OK   " + message)
-	else:
+	print(("  OK   " if ok else "  FAIL ") + message)
+	if not ok:
 		errors += 1
-		print("  FAIL " + message)
-
-
-func _init() -> void:
-	call_deferred("run")
-
-
-func _xz_bounds(root: Node3D) -> Rect2:
-	var result := Rect2()
-	var first := true
-	var stack: Array = [root]
-	while not stack.is_empty():
-		var n: Node = stack.pop_back()
-		if n is MeshInstance3D:
-			var mi := n as MeshInstance3D
-			if mi.mesh != null and mi.is_visible_in_tree():
-				var box: AABB = mi.global_transform * mi.mesh.get_aabb()
-				var r := Rect2(Vector2(box.position.x, box.position.z),
-					Vector2(box.size.x, box.size.z))
-				result = r if first else result.merge(r)
-				first = false
-		stack.append_array(n.get_children())
-	return result
+	return ok
 
 
 func _rect_gap(a: Rect2, b: Rect2) -> float:
@@ -69,180 +30,168 @@ func _rect_gap(a: Rect2, b: Rect2) -> float:
 	if dx == 0.0 and dz == 0.0:
 		return -minf(minf(a.end.x - b.position.x, b.end.x - a.position.x),
 			minf(a.end.y - b.position.y, b.end.y - a.position.y))
-	return sqrt(dx * dx + dz * dz)
+	return Vector2(dx, dz).length()
 
 
-func _covered(rects: Array, point: Vector2) -> bool:
-	for r: Rect2 in rects:
-		if r.has_point(point):
-			return true
-	return false
+func _footprint(node: Node3D, world: Node3D) -> Rect2:
+	var box := Verify.mesh_bounds(node, world)
+	return Rect2(Vector2(box.position.x, box.position.z), Vector2(box.size.x, box.size.z))
 
 
-func _coverage_ratio(rects: Array, x_range: Vector2, z_range: Vector2, step := 0.1) -> float:
-	var total := 0
-	var hit := 0
-	var z := z_range.x + step * 0.5
-	while z < z_range.y:
-		var x := x_range.x + step * 0.5
-		while x < x_range.y:
-			total += 1
-			if _covered(rects, Vector2(x, z)):
-				hit += 1
-			x += step
-		z += step
-	return float(hit) / float(maxi(total, 1))
+func _ledger() -> Dictionary:
+	var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(ZONES))
+	if value is Array:
+		for row: Dictionary in value:
+			if row.get("id") == "coffehouse":
+				return row
+	return {}
 
 
-func run() -> void:
-	var path := str(ProjectSettings.get_setting("application/run/main_scene", "res://scenes/main.tscn"))
-	var main: Node = (load(path) as PackedScene).instantiate()
+func _run() -> void:
+	var data := Verify.layout()
+	if not _check(data.has("deck_top") and data.has("platform_top") and Verify.has_v002_ramp(data), "读取 v002 布局"):
+		_finish()
+		return
+	var path := str(ProjectSettings.get_setting("application/run/main_scene"))
+	var main := (load(path) as PackedScene).instantiate()
+	# Capture the authored transform before any runtime registration. Creating a
+	# second inactive Main would allocate unrelated services and leak them at exit.
+	var authored_site := main.get_node_or_null(SITE) as Node3D
+	if not _check(authored_site != null, "正式场景中有咖啡屋实例"):
+		main.free()
+		_finish()
+		return
+	var authored_transform := authored_site.transform
 	root.add_child(main)
 	main._autosave_on = false
-	for i in 40:
-		await process_frame
-
-	print("=== 1. 结构登记 ===")
-	var site: Node3D = main.get_node_or_null("World/SeaStructures/coffehouse")
-	_check(site != null, "World/SeaStructures/coffehouse 存在")
-	if site == null:
-		print("[verify-cfh-main] checks=%d errors=%d" % [checks, errors])
-		quit(1)
-		return
-	_check(str(site.zone_id) == "coffehouse", "zone_id = %s" % str(site.zone_id))
-	_check(main._zone_nodes.has("coffehouse"), "已登记进 _zone_nodes（%d 个区块）" % main._zone_nodes.size())
-	_check(site.is_visible_in_tree(), "默认最小范围下可见（未被 _apply_play_scope 隐藏）")
-	_check(site.process_mode != Node.PROCESS_MODE_DISABLED, "process_mode 未被禁用")
-	_check(str(site.asset_id) == "SEA-SCENE-CFH", "asset_id = %s" % str(site.asset_id))
-	_check(str(site.water_layer) == "amphibious" and str(site.water_layer_role) == "entity",
-		"水层 %s / %s" % [str(site.water_layer), str(site.water_layer_role)])
-
-	print("=== 2. 世界摆位 ===")
-	var pos := site.global_position
-	print("  global_position = (%.4f, %.4f, %.4f)" % [pos.x, pos.y, pos.z])
-	_check(pos.distance_to(LEDGER_POS) <= POS_TOL, "与摆位台账一致（容差 %.2f m）" % POS_TOL)
-	_check(absf(pos.y - WATER_Y) < 0.001, "Y 等于水面 %.2f（局部原点 y=0 即水面）" % WATER_Y)
-	var scale := site.global_transform.basis.get_scale()
-	_check(absf(scale.x - 1.0) < 0.001 and absf(scale.y - 1.0) < 0.001 and absf(scale.z - 1.0) < 0.001,
-		"无缩放 (%.4f, %.4f, %.4f)" % [scale.x, scale.y, scale.z])
-
-	var own := _xz_bounds(site)
-	print("  世界占地 x %.2f..%.2f  z %.2f..%.2f"
-		% [own.position.x, own.end.x, own.position.y, own.end.y])
-	var worst_gap := INF
-	var worst_name := ""
-	for child in main.get_node("World/SeaStructures").get_children():
-		if child == site or not (child is Node3D):
-			continue
-		var other := _xz_bounds(child as Node3D)
-		if other.size == Vector2.ZERO:
-			continue
-		var g := _rect_gap(own, other)
-		if g < worst_gap:
-			worst_gap = g
-			worst_name = str(child.name)
-	_check(worst_gap >= MIN_STRUCT_GAP, "离最近既有结构 %s 净空 %.2f m (>= %.1f)"
-		% [worst_name, worst_gap, MIN_STRUCT_GAP])
-
-	print("=== 3. 泊位与行走 ===")
-	var berth: Node3D = site.landing_point("main")
-	_check(berth != null, "landing_point('main') 存在")
-	if berth == null:
-		print("[verify-cfh-main] checks=%d errors=%d" % [checks, errors])
-		quit(1)
-		return
-	var park := berth.get_node("BoatPark") as Marker3D
-	var park_at := park.global_position
-	var stand: Vector3 = berth.stand_position()
-	print("  stand=(%.3f, %.3f, %.3f)  park=(%.3f, %.3f, %.3f)"
-		% [stand.x, stand.y, stand.z, park_at.x, park_at.y, park_at.z])
-	_check(absf(park_at.y - WATER_Y) < 0.01, "停船位在水面")
-	_check(absf(stand.y - (WATER_Y + 0.35)) < 0.01, "落脚点高出水面 %.3f m" % (stand.y - WATER_Y))
-
-	var boat: Boat = main.boat
-	var player: CharacterBody3D = main.player
-	var transfer := Transfer.new()
-	boat.place_at(park_at, park.global_rotation.y)
-	for frame in 4:
+	for i in 4:
 		await physics_frame
-	_check(transfer.hull_at_berth(boat, berth), "船体进入 DockingArea 触发区")
-	_check(boat.hull_clear_at(boat.global_transform), "停船位船体不与任何结构相交")
-	var result := transfer.inspect(boat, player, berth, true, true)
-	_check(result.has("point"), "靠泊交接成功 " + str(result))
-	if result.has("point"):
-		main.actor_controller.restore_pose({"mode": 0,
-			"player": [result.point.x, result.point.y, result.point.z]})
-		for frame in 3:
-			await physics_frame
-		var boarding := transfer.inspect(boat, player, berth, false, true)
-		_check(boarding.has("point"), "站在踏台上能上船 " + str(boarding))
-		main.actor_controller.restore_pose({"mode": 1})
-
-	# 导航：从泊位落脚点能走到甲板可达域的最大矩形中心。
-	# 目标点 y 必须取 deck.floor_y()（WalkArea 自己的世界站立高度），不能手写：
-	# local_surface_height=true 时它是「节点 y + surface_y」，手写局部值会差一个水面高度，
-	# native_route 的 ENDPOINT_TOLERANCE=0.25 直接判空。
-	var gs: Node3D = site.ground_space
-	_check(gs != null, "GroundSpace 已建立")
-	var deck: Node3D = site.get_node("WalkAreas/Walk_coffehouse_deck")
-	var biggest := Rect2()
-	for r: Rect2 in deck.rects:
-		if r.get_area() > biggest.get_area():
-			biggest = r
-	var deck_y: float = deck.floor_y()
-	_check(absf(deck_y - (WATER_Y + 0.94)) < 0.01,
-		"甲板导航面世界高度 %.3f（= 水面 %.2f + 局部 0.94）" % [deck_y, WATER_Y])
-	var goal_local := Vector3(biggest.position.x + biggest.size.x * 0.5, 0.0,
-		biggest.position.y + biggest.size.y * 0.5)
-	var goal := deck.to_global(Vector3(goal_local.x, deck_y - site.global_position.y, goal_local.z))
-	var route: Array = gs.native_route(stand, goal)
-	_check(route.size() >= 2, "泊位 -> 甲板可达域 导航路径 %d 点" % route.size())
-	if route.size() >= 2:
-		var end: Vector3 = route[route.size() - 1]
-		_check(Vector2(end.x - goal.x, end.z - goal.z).length() < 0.30,
-			"路径终点离目标 %.3f m" % Vector2(end.x - goal.x, end.z - goal.z).length())
-	# 船头不可达域：导航必须拒绝，不能规划穿吧台。
-	var bow := deck.to_global(Vector3(-4.0, deck_y - site.global_position.y, 0.0))
-	var bow_route: Array = gs.native_route(stand, bow)
-	_check(bow_route.is_empty(), "船头（不可达域）导航拒绝，points=%d" % bow_route.size())
-
-	print("=== 4. 水面阻挡 ===")
-	site.rebuild_blockers(WATER_Y, BAND_HEIGHT)
-	var rects: Array = site.water_block_rects
-	_check(rects.size() > 0, "世界阻挡矩形 %d 个" % rects.size())
-	if rects.is_empty():
-		print("[verify-cfh-main] checks=%d errors=%d" % [checks, errors])
-		quit(1)
-		return
-	var origin := Vector2(pos.x, pos.z)
-	var local_rects: Array = []
-	for r: Rect2 in rects:
-		local_rects.append(Rect2(r.position - origin, r.size))
-	var hull_ratio := _coverage_ratio(local_rects, HULL_X, HULL_Z)
-	_check(hull_ratio >= 0.80, "船壳占地覆盖率 %.1f%% (>= 80%%)" % (hull_ratio * 100.0))
-	var protrusion := _coverage_ratio(local_rects, PLATFORM_X, PROTRUSION_Z)
-	_check(protrusion >= 0.90, "踏台伸出段覆盖率 %.1f%% (>= 90%%)" % (protrusion * 100.0))
-	_check(not _covered(rects, Vector2(park_at.x, park_at.z)), "停船位不在阻挡内")
-	var approach_clear := true
-	for step in range(1, 13):
-		if _covered(rects, Vector2(park_at.x, park_at.z + 0.5 * float(step))):
-			approach_clear = false
-			break
-	_check(approach_clear, "停船位外侧 6 m 直线进场无阻挡")
-
-	# 阻挡已并进主场景的岸线形状集合（船开不进来）。
-	var shapes: Array = main._water_shapes()
-	var in_shore := false
-	for s: Dictionary in shapes:
-		var hx := float(s["hx"])
-		var hz := float(s["hz"])
-		var rect := Rect2(Vector2(float(s["x"]) - hx, float(s["z"]) - hz), Vector2(hx * 2.0, hz * 2.0))
-		if rect.intersects(own.grow(-0.5)):
-			in_shore = true
-			break
-	_check(in_shore, "coffehouse 阻挡已并进 _water_shapes（%d 个形状）" % shapes.size())
-
+	_check(not main.get("_title_active"), "跳过标题屏并从新开局验证")
+	var site := main.get_node_or_null(SITE) as Node3D
+	if _check(site != null, "主场景绑定 " + SITE):
+		_placement(main, site, authored_transform)
+		var landing := site.landing_point("main") as Node3D
+		if _check(landing != null, "找到主泊位"):
+			await _berth(main, landing, site, data)
+			_navigation(site, landing.global_position, data)
+			_water(main, site, landing, data)
 	root.remove_child(main)
 	main.free()
+	_finish()
+
+
+func _placement(main: Node, site: Node3D, authored_transform: Transform3D) -> void:
+	_check(site.get("zone_id") == "coffehouse" and main._zone_nodes.get("coffehouse") == site, "主场景登记正确实例")
+	_check(site.is_visible_in_tree() and site.process_mode != Node.PROCESS_MODE_DISABLED, "默认游玩范围可见且启用")
+	_check(site.get("asset_id") == "SEA-SCENE-CFH" and site.get_meta("asset_version", "") == "v002"
+		and site.get("water_layer") == "amphibious" and site.get("water_layer_role") == "entity", "v002 资产及水层身份")
+	var record := _ledger()
+	_check(record.get("scene_binding") == SITE, "zones.json 区块绑定不变；origin 仅作参考")
+	# Main 中手摆 transform 才是实际位置真值。核对运行态没有偷偷移动它，
+	# 初放参考位与实摆的差异单独由 check_placed_positions.py 检查台账。
+	_check(site.transform.is_equal_approx(authored_transform), "运行态保留正式 Main 手摆变换")
+	_check(absf(site.global_position.y - Boat.WATER_LEVEL) <= 0.001, "本次可停靠状态下局部原点在海面")
+	var own := _footprint(site.get_node("Visual") as Node3D, main as Node3D)
+	_check(own.has_area(), "扩大后的实际美术包络非空")
+	var worst_gap := INF
+	var worst_name := ""
+	for child in site.get_parent().get_children():
+		if child == site or not child is Node3D:
+			continue
+		var other := _footprint(child as Node3D, main as Node3D)
+		if not other.has_area():
+			continue
+		var gap := _rect_gap(own, other)
+		if gap < worst_gap:
+			worst_gap = gap
+			worst_name = String(child.name)
+	_check(worst_gap >= MIN_STRUCT_GAP, "离最近既有海上结构 %s 净空 %.2f m" % [worst_name, worst_gap])
+
+
+func _berth(main: Node, landing: Node3D, site: Node3D, data: Dictionary) -> void:
+	var park := landing.get_node_or_null("BoatPark") as Marker3D
+	if not _check(park != null, "实际 BoatPark 存在"):
+		return
+	_check(absf(park.global_position.y - Boat.WATER_LEVEL) <= 0.01
+		and absf(site.to_local(landing.global_position).y - float(data.platform_top)) <= 0.02,
+		"停船位在水面，落脚点在低踏台")
+	var boat: Boat = main.boat
+	var player: CharacterBody3D = main.player
+	boat.place_at(park.global_position, park.global_rotation.y)
+	for i in 4:
+		await physics_frame
+	var transfer := Transfer.new()
+	_check(transfer.hull_at_berth(boat, landing) and boat.hull_clear_at(boat.global_transform), "主场景船体触发泊位且有净空")
+	var result := transfer.inspect(boat, player, landing, true, true)
+	if _check(result.has("point"), "主场景靠泊交接成功 " + str(result)):
+		var point: Vector3 = result.point
+		main.actor_controller.restore_pose({"mode": 0, "player": [point.x, point.y, point.z]})
+		for i in 4:
+			await physics_frame
+		_check(transfer.inspect(boat, player, landing, false, true).has("point"), "实际踏台可返船")
+		main.actor_controller.restore_pose({"mode": 1})
+
+
+func _navigation(site: Node3D, stand: Vector3, data: Dictionary) -> void:
+	var ground: Node3D = site.ground_space
+	var deck := site.get_node_or_null(Verify.DECK) as Node3D
+	if not _check(ground != null and deck != null, "主场景 GroundSpace 和甲板存在"):
+		return
+	var top := float(data.deck_top)
+	_check(absf(float(deck.floor_y()) - site.to_global(Vector3.UP * top).y) <= 0.02, "甲板导航面符合布局的世界高度")
+	var biggest := Rect2()
+	for rect: Rect2 in deck.rects:
+		if rect.get_area() > biggest.get_area():
+			biggest = rect
+	_check(biggest.has_area() and Verify.connected(ground, stand, Verify.deck_point(deck, biggest.get_center())), "泊位经坡道通到甲板")
+	for stool: String in Verify.STOOLS:
+		var marker := site.get_node_or_null("Visual/Furnishings/" + stool + "/Stand") as Marker3D
+		_check(marker != null and Verify.connected(ground, stand, marker.global_position)
+			and Verify.connected(ground, marker.global_position, stand), stool + " 主场景 Stand 可双向导航")
+	var bedroom := Verify.bedroom_point(site, top)
+	_check(bedroom.is_finite() and ground.native_route(stand, bedroom).is_empty(), "主场景拒绝从泊位导航进入封闭卧室")
+
+
+func _water(main: Node, site: Node3D, landing: Node3D, data: Dictionary) -> void:
+	# 读取主场景已经发布的形状；不手动重算以免掩盖主场景漏登记。
+	var shapes: Array = main._water_shapes()
+	var rects: Array = site.water_block_rects
+	var regions := Blocking.footprints(site, data)
+	if _check(not rects.is_empty() and not regions.is_empty(), "主场景生成了本设施水面阻挡"):
+		var hull_ratio := Blocking.coverage(rects, site, regions.hull)
+		var dock_ratio := Blocking.coverage(rects, site, regions.dock)
+		_check(hull_ratio >= 0.80 and dock_ratio >= 0.90, "船壳／低踏台覆盖率分别为 %.1f%%／%.1f%%" % [100.0 * hull_ratio, 100.0 * dock_ratio])
+		var dock: Rect2 = regions.dock
+		var center := dock.get_center()
+		var point := site.to_global(Vector3(center.x, 0.0, center.y))
+		_check(not main.navigation.is_geometric_water(point.x, point.z), "低踏台伸出段确实并入主场景水域导航")
+		var published: Array[Rect2] = []
+		for shape: Dictionary in shapes:
+			if not shape.get("round", false):
+				var half := Vector2(float(shape["hx"]), float(shape["hz"]))
+				published.append(Rect2(Vector2(float(shape["x"]), float(shape["z"])) - half, half * 2.0))
+		var missing := 0
+		for rect: Rect2 in rects:
+			if not published.any(func(candidate: Rect2) -> bool: return rect.is_equal_approx(candidate)):
+				missing += 1
+		_check(missing == 0, "实际设施阻挡矩形已并入 _water_shapes（缺失 %d）" % missing)
+	var park := landing.get_node_or_null("BoatPark") as Marker3D
+	var edge := landing.get_node_or_null("DockEdge") as Marker3D
+	if not _check(park != null and edge != null, "进场路线有停船位和码头边挂点"):
+		return
+	var direction := park.global_position - edge.global_position
+	direction.y = 0.0
+	direction = direction.normalized()
+	var clear := true
+	for i in 13:
+		var point := park.global_position + direction * (i * 0.50)
+		clear = clear and main.navigation.is_geometric_water(point.x, point.z)
+	_check(clear, "主场景水域含其它结构及岸线：停船位与外侧 6 m 直线进场均畅通")
+	var boat: Boat = main.boat
+	var approach := boat.global_transform.translated(direction * 6.0)
+	_check(boat.hull_clear_at(approach) and not boat.test_move(approach, -direction * 6.0), "正式船体沿实际进场水道无实体碰撞")
+
+
+func _finish() -> void:
 	print("[verify-cfh-main] checks=%d errors=%d" % [checks, errors])
 	quit(0 if errors == 0 else 1)

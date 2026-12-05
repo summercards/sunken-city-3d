@@ -56,6 +56,15 @@ def arrangement():
     items = []
 
     def a(k, x, y, z, p, zone='structure', r=0, scale=(1, 1, 1), delay=0, tilt=(0, 0)):
+        if LAYOUT:
+            sx, sy, sz = LAYOUT['assembly_scale_xyz']
+            x,y,z=x*sx,y*sy,z*sz
+            if k in ('bar_stool','bow_bench','side_table'):
+                z=LAYOUT['deck_surface_m']
+            if k=='bar_stool':
+                y=LAYOUT['seat']['stool_center_blender_y']
+            if k in ('espresso_machine','bean_grinder','pour_over','cake_stand','bean_jar','straw_cup','counter_towel','potted_plant'):
+                z=DECK*sz+(COUNTER-DECK)*LAYOUT['counter_height_scale']
         items.append((k, (x, y, z), (tilt[0], tilt[1], r), scale, p, zone, delay))
 
     # 0 基础：龙骨、船壳、甲板、登船踏台（按世界坐标建，z 一律 0）
@@ -141,6 +150,14 @@ def arrangement():
 
 
 def camera(scene, col, name, pos, target, scale):
+    if LAYOUT:
+        sx,sy,sz=LAYOUT['assembly_scale_xyz']
+        pos=(pos[0]*sx,pos[1]*sy,pos[2]*sz)
+        target=(target[0]*sx,target[1]*sy,target[2]*sz)
+        # The final assembly occupies about 18.5m in the hero projection.
+        # Keep its off-screen drop below the existing 20m travel limit rather
+        # than blindly expanding the unused sky margin with the short axis.
+        scale*=1.75 if name=='Assembly hero' else max(sx,sy,sz)
     d = bpy.data.cameras.new(name)
     o = bpy.data.objects.new(name, d)
     col.objects.link(o)
@@ -153,6 +170,12 @@ def camera(scene, col, name, pos, target, scale):
 
 
 def light(col, name, pos, target, power, size, color):
+    if LAYOUT:
+        sx,sy,sz=LAYOUT['assembly_scale_xyz']
+        pos=(pos[0]*sx,pos[1]*sy,pos[2]*sz)
+        target=(target[0]*sx,target[1]*sy,target[2]*sz)
+        power*=sz*sz
+        size*=sz
     l = bpy.data.lights.new(name, 'AREA')
     l.energy = power
     l.shape = 'DISK'
@@ -221,6 +244,9 @@ def stage(scene, kind):
 
 def initialize():
     """把当前 Blender 会话重置为干净的母版起点（可重复执行）。"""
+    if LAYOUT:
+        assert bpy.data.filepath in (BASE_SOURCE, DEST), 'Open the saved coffehouse base or target before rebuilding.'
+        assert not bpy.data.is_dirty, 'Save the current coffehouse before rebuilding its version.'
     master = bpy.data.scenes.get(MASTER) or bpy.context.scene
     for win in bpy.context.window_manager.windows:
         win.scene = master

@@ -1,0 +1,70 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+  "name": "吧凳",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bar_stool.blend",
+  "source_sha256": "5b2b8d9031763219a3d16e53e7cf9d6657080fdd27533379c50f1e483e1db8e9",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bar_stool.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bar_stool/v002/bar_stool.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bar_stool.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-WORLD",
+    "SEA-MOVE",
+    "SEA-INTERACT"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.3449999988079071,
+      -0.3449999988079071,
+      0.0
+    ],
+    "max_m": [
+      0.3449999988079071,
+      0.3449999988079071,
+      0.7199999690055847
+    ],
+    "size_m": [
+      0.6899999976158142,
+      0.6899999976158142,
+      0.7199999690055847
+    ]
+  },
+  "asset_key": "bar_stool",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bar_stool.blend",
+    "source_sha256": "34b9bf9250eb0a0a40365e462233d239985bfaf942ada1e79904cbd0a62bef1c",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bar_stool.manifest.json"
+  },
+  "runtime_sha256": "712c8492b4c06ec87e7fe3cb90484ee320516a8fc073d051f87fd8d52e4e31c6",
+  "prefab_sha256": "311a7583f46927866f53b1d0fbca8add3b7a0879d384b9cbac332454b6aca91e",
+  "runtime_version": "v002",
+  "interactive": true,
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BAR-STOOL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+  "name": "船头长凳",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bow_bench.blend",
+  "source_sha256": "c4e863551009d772f7c8ac32405657ed08928eca50058528e7e66a630d1b0a69",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bow_bench.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bow_bench/v002/bow_bench.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bow_bench.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.6000000238418579,
+      -0.20999999344348907,
+      0.0
+    ],
+    "max_m": [
+      0.6000000238418579,
+      0.20999999344348907,
+      0.49000000953674316
+    ],
+    "size_m": [
+      1.2000000476837158,
+      0.41999998688697815,
+      0.49000000953674316
+    ]
+  },
+  "asset_key": "bow_bench",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bow_bench.blend",
+    "source_sha256": "9899f4e7aa2fb6ac7c520f954ef30144318fae979a74c3836cc34d7bca019be1",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bow_bench.manifest.json"
+  },
+  "runtime_sha256": "73b591240fd3a2658b37406fb6efa31bf7f0382df9828c9da9799a3e5a684d6f",
+  "prefab_sha256": "a03142d981da7f8febc52ec2f57c230b942a6d3b50e54df99bbfbeee9499f2ae",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BOW-BENCH",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

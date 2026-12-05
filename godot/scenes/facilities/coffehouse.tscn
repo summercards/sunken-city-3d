@@ -5,8 +5,8 @@
 [ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk"]
 [ext_resource type="Script" path="res://src/navigation/landing_point.gd" id="landing"]
 [ext_resource type="PackedScene" path="res://scenes/components/docking_area.tscn" id="dock_area"]
-[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/coffehouse_actor_collision.scn" id="actor_collision"]
-[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/coffehouse_hull_collision.scn" id="hull_collision"]
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/coffehouse_actor_collision_v002.scn" id="actor_collision"]
+[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/coffehouse_hull_collision_v002.scn" id="hull_collision"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/awning.tscn" id="awning"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/awning_pole.tscn" id="awning_pole"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/back_wall.tscn" id="back_wall"]
@@ -67,14 +67,14 @@ role = "landmark"
 water_layer = "amphibious"
 water_layer_role = "entity"
 metadata/asset_id = "SEA-SCENE-CFH"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/building_class = "above_water"
-metadata/source_version = "v001"
+metadata/source_version = "v002"
 metadata/component_count = 50
 metadata/instance_count = 64
-metadata/deck_top_local = 0.94
-metadata/deck_reachable_area_m2 = 1.514
-metadata/deck_unreachable_area_m2 = 6.0788
+metadata/deck_top_local = 1.5876
+metadata/deck_reachable_area_m2 = 10.3104
+metadata/deck_unreachable_area_m2 = 24.5824
 
 [node name="Visual" type="Node3D" parent="."]
 
@@ -91,133 +91,227 @@ metadata/water_layer = "submerged"
 metadata/water_layer_role = "part"
 
 [node name="awning_012" parent="Visual/Structure" instance=ExtResource("awning")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.817534, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.733457, 0)
+
 [node name="awning_pole_013" parent="Visual/Structure" instance=ExtResource("awning_pole")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86833, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.458794, 0)
+
 [node name="back_wall_005" parent="Visual/Structure" instance=ExtResource("back_wall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="bar_counter_006" parent="Visual/Structure" instance=ExtResource("bar_counter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="bar_stool_025" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.9, 1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.016, 1.5876, 2.12)
+
+[node name="Seat" type="Marker3D" parent="Visual/Furnishings/bar_stool_025"]
+position = Vector3(0, 0.72, 0)
+rotation = Vector3(0, 3.141592654, 0)
+
+[node name="Stand" type="Marker3D" parent="Visual/Furnishings/bar_stool_025"]
+position = Vector3(0, 0, 0.66)
+
 [node name="bar_stool_026" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.9, 1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 1.5876, 2.12)
+
+[node name="Seat" type="Marker3D" parent="Visual/Furnishings/bar_stool_026"]
+position = Vector3(0, 0.72, 0)
+rotation = Vector3(0, 3.141592654, 0)
+
+[node name="Stand" type="Marker3D" parent="Visual/Furnishings/bar_stool_026"]
+position = Vector3(0, 0, 0.66)
+
 [node name="bar_stool_027" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.9, 1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.336, 1.5876, 2.12)
+
+[node name="Seat" type="Marker3D" parent="Visual/Furnishings/bar_stool_027"]
+position = Vector3(0, 0.72, 0)
+rotation = Vector3(0, 3.141592654, 0)
+
+[node name="Stand" type="Marker3D" parent="Visual/Furnishings/bar_stool_027"]
+position = Vector3(0, 0, 0.66)
+
 [node name="bar_stool_028" parent="Visual/Furnishings" instance=ExtResource("bar_stool")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.9, 1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.512, 1.5876, 2.12)
+
+[node name="Seat" type="Marker3D" parent="Visual/Furnishings/bar_stool_028"]
+position = Vector3(0, 0.72, 0)
+rotation = Vector3(0, 3.141592654, 0)
+
+[node name="Stand" type="Marker3D" parent="Visual/Furnishings/bar_stool_028"]
+position = Vector3(0, 0, 0.66)
+
 [node name="bean_grinder_032" parent="Visual/Furnishings" instance=ExtResource("bean_grinder")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.8, 0.22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2096, 2.637, 0.462)
+
 [node name="bean_jar_035" parent="Visual/Furnishings" instance=ExtResource("bean_jar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.8, 0.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0416, 2.637, 1.428)
+
 [node name="bean_sack_061" parent="Visual/Structure" instance=ExtResource("bean_sack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 3.455, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.048, 5.8044, -0.84)
+
 [node name="bed_044" parent="Visual/Furnishings" instance=ExtResource("bed")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.02, -1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.628, 1.7136, -2.415)
+
 [node name="bedside_lamp_045" parent="Visual/Furnishings" instance=ExtResource("bedside_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.5, -1.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.612, 2.52, -3.255)
+
 [node name="boarding_platform_004" parent="Visual/Structure" instance=ExtResource("boarding_platform")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+
 [node name="bow_bench_030" parent="Visual/Furnishings" instance=ExtResource("bow_bench")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 0.9, 0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.628, 1.5876, 1.995)
+
 [node name="bow_rail_015" parent="Visual/Structure" instance=ExtResource("bow_rail")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="cabin_door_009" parent="Visual/Structure" instance=ExtResource("cabin_door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="cabin_front_008" parent="Visual/Structure" instance=ExtResource("cabin_front")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="cabin_shell_007" parent="Visual/Structure" instance=ExtResource("cabin_shell")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="cabin_window_010" parent="Visual/Structure" instance=ExtResource("cabin_window")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7888, 0)
+
 [node name="cake_stand_034" parent="Visual/Furnishings" instance=ExtResource("cake_stand")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.8, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.924, 2.637, 0.63)
+
 [node name="coffee_bags_040" parent="Visual/Furnishings" instance=ExtResource("coffee_bags")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2.33, -1.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.168, 3.9144, -3.108)
+
 [node name="coffee_bush_056" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 3.692883, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.504, 6.204044, 0.882)
+
 [node name="coffee_bush_057" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.65, 3.687672, 0.42)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 1.092, 6.195289, 0.882)
+
 [node name="coffee_bush_058" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
-transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 1.6, 3.695489, 0.42)
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 2.688, 6.208422, 0.882)
+
 [node name="coffee_bush_059" parent="Visual/Plants" instance=ExtResource("coffee_bush")]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 2.55, 3.690278, 0.42)
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 4.284, 6.199667, 0.882)
+
 [node name="counter_towel_037" parent="Visual/Furnishings" instance=ExtResource("counter_towel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.448, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.756, 2.197, 1.68)
+
 [node name="deck_floor_003" parent="Visual/Structure" instance=ExtResource("deck_floor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.176, 0)
+
 [node name="espresso_machine_031" parent="Visual/Furnishings" instance=ExtResource("espresso_machine")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.795, 0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.268, 2.63075, 0.525)
+
 [node name="fender_020" parent="Visual/Structure" instance=ExtResource("fender")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7896, 0)
+
 [node name="flag_014" parent="Visual/Structure" instance=ExtResource("flag")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.667674, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.481692, 0)
+
 [node name="hanging_cups_038" parent="Visual/Furnishings" instance=ExtResource("hanging_cups")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.75, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.184, 4.62, -0.42)
+
 [node name="hull_shell_002" parent="Visual/Structure" instance=ExtResource("hull_shell")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.252, 0)
+
 [node name="keel_001" parent="Visual/UnderwaterVisual" instance=ExtResource("keel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7136, 0)
+
 [node name="lantern_043" parent="Visual/Furnishings" instance=ExtResource("lantern")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 2.83, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.628, 4.7544, 2.1)
+
 [node name="life_ring_023" parent="Visual/Structure" instance=ExtResource("life_ring")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675285, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13448, 0)
+
 [node name="menu_board_022" parent="Visual/Structure" instance=ExtResource("menu_board")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.688, 0)
+
 [node name="net_bag_024" parent="Visual/Structure" instance=ExtResource("net_bag")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.684474, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.829916, 0)
+
 [node name="pendant_lamp_041" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 2.25, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.924, 3.78, 1.89)
+
 [node name="pendant_lamp_042" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.25, 0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.008, 3.78, 1.785)
+
 [node name="pendant_lamp_051" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.47, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.352, 4.1496, -0.84)
+
 [node name="pergola_canopy_018" parent="Visual/Structure" instance=ExtResource("pergola_canopy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.225, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.778, 0)
+
 [node name="pergola_frame_017" parent="Visual/Structure" instance=ExtResource("pergola_frame")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.398637, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.70971, 0)
+
 [node name="potted_plant_064" parent="Visual/Plants" instance=ExtResource("potted_plant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.8, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.94, 2.637, 0.63)
+
 [node name="pour_over_033" parent="Visual/Furnishings" instance=ExtResource("pour_over")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.8, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.168, 2.637, 0.63)
+
 [node name="roof_crate_060" parent="Visual/Structure" instance=ExtResource("roof_crate")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 3.445, -0.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.956, 5.7876, -1.302)
+
 [node name="roof_planter_box_052" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 3.445, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.504, 5.7876, 0.882)
+
 [node name="roof_planter_box_053" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 3.445, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.092, 5.7876, 0.882)
+
 [node name="roof_planter_box_054" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.445, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.688, 5.7876, 0.882)
+
 [node name="roof_planter_box_055" parent="Visual/Structure" instance=ExtResource("roof_planter_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 3.445, 0.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.284, 5.7876, 0.882)
+
 [node name="roof_rail_016" parent="Visual/Structure" instance=ExtResource("roof_rail")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.712, 0)
+
 [node name="roof_slab_011" parent="Visual/Structure" instance=ExtResource("roof_slab")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.512, 0)
+
 [node name="rope_ladder_019" parent="Visual/Structure" instance=ExtResource("rope_ladder")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.899197, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.51065, 0)
+
 [node name="shelf_jars_039" parent="Visual/Furnishings" instance=ExtResource("shelf_jars")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 2.13, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.428, 3.5784, -3.15)
+
 [node name="shelf_jars_050" parent="Visual/Furnishings" instance=ExtResource("shelf_jars")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.52, 0.98, -0.55)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5536, 1.6464, -1.155)
+
 [node name="side_table_029" parent="Visual/Furnishings" instance=ExtResource("side_table")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.9, 1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.108, 1.5876, 2.415)
+
 [node name="straw_cup_036" parent="Visual/Furnishings" instance=ExtResource("straw_cup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.8, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5456, 2.637, 0.42)
+
 [node name="vine_plant_049" parent="Visual/Plants" instance=ExtResource("vine_plant")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.64, 1.970218, -1.15)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.7552, 3.309966, -2.415)
+
 [node name="vine_plant_063" parent="Visual/Plants" instance=ExtResource("vine_plant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.000218, -1.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.184, 3.360366, -3.402)
+
 [node name="wall_frame_046" parent="Visual/Furnishings" instance=ExtResource("wall_frame")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.13, -1.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.544, 3.5784, -3.486)
+
 [node name="wall_frame_048" parent="Visual/Furnishings" instance=ExtResource("wall_frame")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.66, 1.83, -0.3)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.7888, 3.0744, -0.63)
+
 [node name="water_outlet_021" parent="Visual/Structure" instance=ExtResource("water_outlet")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6552, 0)
+
 [node name="water_purifier_047" parent="Visual/Furnishings" instance=ExtResource("water_purifier")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.08, 0.44, 0.45)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.5344, 0.7392, 0.945)
+
 [node name="watering_can_062" parent="Visual/Structure" instance=ExtResource("watering_can")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.62, 3.445, -1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0816, 5.7876, -2.31)
+
+[node name="BaristaStand" type="Marker3D" parent="."]
+position = Vector3(-0.65, 1.5876, -1.28)
 
 [node name="WalkAreas" type="Node3D" parent="."]
 
@@ -227,11 +321,11 @@ area_id = "coffehouse_deck"
 scene_collision = true
 zone_id = "coffehouse"
 local_surface_height = true
-surface_y = 0.94
-span_min = 0.64
-span_max = 1.39
+surface_y = 1.5876
+span_min = 1.2876
+span_max = 1.8876
 body_radius = 0.0
-rects = [Rect2(0.96, 1.62, 0.02, 0.02), Rect2(0.98, 1.62, 0.76, 0.16), Rect2(1, 1.6, 0.74, 0.02), Rect2(1.06, 1.58, 0.68, 0.02), Rect2(1.1, 1.56, 0.64, 0.02), Rect2(1.14, 1.54, 0.6, 0.02), Rect2(1.18, 1.52, 0.58, 0.02), Rect2(1.2, 1.5, 0.56, 0.02), Rect2(1.22, 1.48, 0.56, 0.02), Rect2(1.24, 1.46, 0.54, 0.02), Rect2(1.26, 1.44, 0.54, 0.02), Rect2(1.28, 1.4, 0.54, 0.04), Rect2(1.3, 1.38, 0.58, 0.02), Rect2(1.32, 1.34, 0.66, 0.04), Rect2(1.34, 1.28, 1.3, 0.06), Rect2(1.36, 1.04, 2.02, 0.24), Rect2(1.6, 1.02, 1.78, 0.02), Rect2(1.7, 1, 1.68, 0.02), Rect2(1.76, 0.98, 1.62, 0.02), Rect2(1.8, 0.96, 1.58, 0.02), Rect2(1.82, 0.94, 1.56, 0.02), Rect2(1.82, 1.4, 0.02, 0.02), Rect2(1.84, 0.92, 1.54, 0.02), Rect2(1.86, 0.9, 1.52, 0.02), Rect2(1.88, 0.88, 1.5, 0.02), Rect2(1.9, 0.82, 0.82, 0.02), Rect2(1.9, 0.84, 0.86, 0.02), Rect2(1.9, 0.86, 0.94, 0.02), Rect2(1.92, 0.8, 0.76, 0.02), Rect2(1.96, 0.78, 0.52, 0.02), Rect2(1.98, 1.34, 0.36, 0.02), Rect2(2, 0.76, 0.42, 0.02), Rect2(2.02, 0.74, 0.34, 0.02), Rect2(2.04, 0.72, 0.28, 0.02), Rect2(2.06, 0.7, 0.22, 0.02), Rect2(2.08, 0.68, 0.16, 0.02), Rect2(2.64, 1.28, 0.28, 0.04), Rect2(2.92, 1.28, 0.26, 0.02), Rect2(3.38, 0.88, 0.78, 0.28), Rect2(3.38, 1.16, 0.4, 0.06), Rect2(3.38, 1.22, 0.14, 0.04), Rect2(3.52, 1.22, 0.12, 0.02), Rect2(3.78, 1.16, 0.26, 0.02), Rect2(3.78, 1.18, 0.12, 0.02), Rect2(4.16, 0.86, 0.06, 0.28)]
+rects = [Rect2(-2.88, 3.04, 4.4, 0.08), Rect2(-2.72, 2.96, 4.24, 0.08), Rect2(-2.64, 2.88, 4.16, 0.08), Rect2(-2.56, 2.8, 4.08, 0.08), Rect2(-2.48, 2.56, 0.08, 0.08), Rect2(-2.48, 2.64, 0.24, 0.08), Rect2(-2.48, 2.72, 4, 0.08), Rect2(-1.84, 2.64, 0.8, 0.08), Rect2(-1.68, 2.56, 0.48, 0.08), Rect2(-1.6, 2.48, 0.32, 0.08), Rect2(-1.52, 2.4, 0.16, 0.08), Rect2(-1.44, 2.32, 0.08, 0.08), Rect2(-0.64, 2.64, 0.8, 0.08), Rect2(-0.48, 2.56, 0.48, 0.08), Rect2(-0.4, 2.48, 0.32, 0.08), Rect2(-0.32, 2.32, 0.08, 0.08), Rect2(-0.32, 2.4, 0.16, 0.08), Rect2(0.56, 2.64, 0.72, 0.08), Rect2(0.72, 2.56, 0.48, 0.08), Rect2(0.8, 2.4, 0.24, 0.16), Rect2(0.88, 2.24, 0.08, 0.16), Rect2(1.36, 3.12, 0.08, 0.08), Rect2(1.44, 3.12, 0.08, 0.16), Rect2(1.52, 2.72, 1.52, 0.96), Rect2(1.76, 2.64, 1.28, 0.08), Rect2(1.84, 2.56, 1.2, 0.08), Rect2(1.92, 2.48, 1.12, 0.08), Rect2(2, 2.4, 1.04, 0.08), Rect2(2.08, 2, 5.28, 0.4), Rect2(2.64, 1.92, 4.72, 0.08), Rect2(2.96, 1.84, 4.4, 0.08), Rect2(3.04, 1.76, 4.32, 0.08), Rect2(3.04, 2.4, 2.8, 0.48), Rect2(3.04, 2.88, 1.36, 0.16), Rect2(3.04, 3.04, 0.32, 0.08), Rect2(3.04, 3.12, 0.08, 0.08), Rect2(3.12, 1.52, 1.52, 0.08), Rect2(3.12, 1.6, 4.16, 0.08), Rect2(3.12, 1.68, 4.24, 0.08), Rect2(3.2, 1.44, 1.04, 0.08), Rect2(3.36, 1.36, 0.72, 0.08), Rect2(3.44, 1.12, 0.16, 0.08), Rect2(3.44, 1.2, 0.32, 0.08), Rect2(3.44, 1.28, 0.48, 0.08), Rect2(4.4, 1.44, 0.08, 0.08), Rect2(4.4, 2.88, 0.88, 0.08), Rect2(5.84, 2.4, 1.2, 0.24), Rect2(5.84, 2.64, 0.48, 0.16), Rect2(6.32, 2.64, 0.4, 0.08), Rect2(7.04, 2.4, 0.24, 0.16), Rect2(7.12, 1.52, 0.16, 0.08), Rect2(7.28, 2.4, 0.08, 0.08)]
 
 [node name="Walk_coffehouse_platform" type="Node3D" parent="WalkAreas"]
 script = ExtResource("walk")
@@ -243,7 +337,7 @@ surface_y = 0.35
 span_min = 0.05
 span_max = 0.65
 body_radius = 0.0
-rects = [Rect2(0.44, 2.79, 1.82, 0.64), Rect2(0.48, 3.43, 1.74, 0.02), Rect2(2.26, 2.79, 0.02, 0.14), Rect2(2.26, 2.97, 0.02, 0.18), Rect2(2.26, 3.19, 0.02, 0.2)]
+rects = [Rect2(0.96, 6.48, 2.56, 1.04), Rect2(1.28, 6.4, 1.92, 0.08)]
 
 [node name="Walk_coffehouse_ramp" type="Node3D" parent="WalkAreas"]
 script = ExtResource("walk")
@@ -253,25 +347,27 @@ zone_id = "coffehouse"
 local_surface_height = true
 surface_y = 0.35
 span_min = 0.3
-span_max = 0.99
+span_max = 1.6376
 body_radius = 0.0
-surface_triangles = PackedVector3Array(0.98, 0.94, 1.78, 0.919406, 0.94, 2.12, 1.793861, 0.94, 2.12, 0.98, 0.94, 1.78, 1.793861, 0.94, 2.12, 1.74, 0.94, 1.78, 0.919406, 0.94, 2.12, 0.8, 0.35, 2.79, 1.9, 0.35, 2.79, 0.919406, 0.94, 2.12, 1.9, 0.35, 2.79, 1.793861, 0.94, 2.12)
+surface_triangles = PackedVector3Array(1.68, 1.5876, 3.68, 1.68, 1.5876, 4.02, 2.8, 1.5876, 4.02, 1.68, 1.5876, 3.68, 2.8, 1.5876, 4.02, 2.8, 1.5876, 3.68, 1.68, 1.5876, 4.02, 1.68, 0.35, 6.4, 2.8, 0.35, 6.4, 1.68, 1.5876, 4.02, 2.8, 0.35, 6.4, 2.8, 1.5876, 4.02)
 
 [node name="Landing_main" type="Marker3D" parent="WalkAreas/Walk_coffehouse_platform"]
-position = Vector3(1.35, 0.35, 3.11)
+position = Vector3(2.26, 0.35, 7.28)
 script = ExtResource("landing")
 landing_label = "海上咖啡屋"
+metadata/check_park_clearance = true
+metadata/require_standing_on_dock = true
 
 [node name="BoatPark" type="Marker3D" parent="WalkAreas/Walk_coffehouse_platform/Landing_main"]
-position = Vector3(0, -0.35, 2.15)
-rotation = Vector3(0, 1.570796, 0)
+position = Vector3(0, -0.35, 2.42)
+rotation = Vector3(0, 1.570796327, 0)
 
 [node name="DockEdge" type="Marker3D" parent="WalkAreas/Walk_coffehouse_platform/Landing_main"]
-position = Vector3(0, 0, 0.45)
+position = Vector3(0, 0, 0.52)
 
 [node name="DockingArea" parent="WalkAreas/Walk_coffehouse_platform/Landing_main/DockEdge" instance=ExtResource("dock_area")]
 position = Vector3(0, -0.35, 0.9)
-rotation = Vector3(0, 1.570796, 0)
+rotation = Vector3(0, 1.570796327, 0)
 
 [node name="ActorCollision" parent="." instance=ExtResource("actor_collision")]
 
@@ -280,5 +376,10 @@ rotation = Vector3(0, 1.570796, 0)
 [node name="Blockers" type="Node3D" parent="."]
 script = ExtResource("blocker")
 target_path = NodePath("../Visual/Structure")
+cell = 0.2
+
+[node name="SternEquipmentBlockers" type="Node3D" parent="."]
+script = ExtResource("blocker")
+target_path = NodePath("../Visual/Furnishings/water_purifier_047")
 cell = 0.2
 

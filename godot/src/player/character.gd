@@ -363,6 +363,18 @@ func set_boat_seated(on: bool) -> void:
 	elif _base_action=="rowing": _base_action="idle"
 	if leaving_seat: _reset_action_pose()
 
+func set_bar_seated(on: bool) -> void:
+	if on:
+		cancel_action("bar_seated")
+		_base_action = "bar_seated"
+	elif _base_action == "bar_seated":
+		_base_action = "idle"
+	_action = _base_action
+	_reset_action_pose()
+	if body_pivot != null and on:
+		_actions[_base_action].sample(self, 0.0)
+		sync_visual_pose()
+
 func set_diving(on: bool) -> void:
 	if on and not _diving:
 		_hat_visible_before_diving = hat != null and hat.visible
@@ -407,6 +419,7 @@ var _actions := {
 	"walking":preload("res://src/player/animation/walking_action.gd").new(),
 	"climbing":preload("res://src/player/animation/climbing_action.gd").new(),
 	"rowing":preload("res://src/player/animation/rowing_action.gd").new(),
+	"bar_seated":preload("res://src/player/animation/bar_seated_action.gd").new(),
 	"planting":preload("res://src/player/animation/planting_action.gd").new(),
 	"watering":preload("res://src/player/animation/watering_action.gd").new(),
 	"harvesting":preload("res://src/player/animation/harvesting_action.gd").new()}
@@ -435,7 +448,7 @@ func register_action(action_id: String, sampler: RefCounted, duration: float) ->
 
 ## Returns a unique token, or 0 without changing the current action on rejection.
 func play_action(action_id: String, context: Dictionary = {}) -> int:
-	if not _action_durations.has(action_id): return 0
+	if _base_action == "bar_seated" or not _action_durations.has(action_id): return 0
 	if action_id == "harvesting" and not _item_receive.Produce.supports(str(context.get("crop","lettuce"))): return 0
 	var result: Dictionary = _action_playback.start(action_id, float(_action_durations[action_id]))
 	if result.is_empty(): return 0

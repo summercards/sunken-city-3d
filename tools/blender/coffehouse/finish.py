@@ -18,7 +18,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
 SUITE = "coffehouse"
-VERSION = "v001"
+VERSION = os.environ.get("SEA_CFH_VERSION", "v002")
 FOLDER = ROOT / "art_source/scenes" / SUITE / VERSION
 SOURCE = FOLDER / f"{SUITE}.blend"
 PLAN = FOLDER / "component_plan.json"

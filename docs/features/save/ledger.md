@@ -29,7 +29,8 @@
     "save-reset",
     "visual-save-reset",
     "fishery-environment",
-    "visual-fishery-environment"
+    "visual-fishery-environment",
+    "coffehouse-gameplay"
   ]
 }
 ```
@@ -283,3 +284,9 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
 |---|---|
 | SEA-SAVE-R28 | `SaveGame.read` / `read_recoverable` / `write` 增加可选宿主修复钩子；`Main._repair_world_pose` 只处理两类世界姿态错误，在同区现存泊位内迁移角色与船，修复后仍走完整注册表校验并立即写回槽位。真实玩家槽副本（第 159 天、`tunnel_floor_01`、80 瓶盖、10 建造件、7 种植格）恢复成功且进度不变；`save-boundaries` 180/0、`save-reset` 207/0。 [交付与验证](../../development/2026-12-04_save_pose_repair.md)。 |
 | SEA-SAVE-R29 | `decode` 在 `version<4` 的空建造快照迁移中同步丢弃 `dynamic/*` 农田格；v0–v3 迁移用例转绿，普通种植格保留由同专项断言。 [同记录](../../development/2026-12-04_save_pose_repair.md)。 |
+
+## 2026-12-05 咖啡屋就座存读与安全站点
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-SAVE-R30 | `Main.capture_world_state()` 就座时借 `ActorController.bar_standing_feet()` 写原 `game.player` 安全站立坐标，不把坐垫标高或瞬态对白写入 v4。无安全站点时保存入口明确拒绝且不生成槽位；成功从真实磁盘槽读取后恢复站姿、关闭对话，失败读取保留坐姿。`coffehouse-gameplay` 115/0（含隔离槽实写、实际读档、受阻不写、读档失败和居民快照不变）、`character-space-save` 11/0，退出码均为 0。未改玩家正常存档文件或根 schema。旧 `npc-save` 381/28、退出 1，与改前同失败标签及脚本错误，不算通过。 [验证及未覆盖范围](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |

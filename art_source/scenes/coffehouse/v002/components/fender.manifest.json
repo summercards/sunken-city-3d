@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-FENDER",
+  "name": "护舷浮球",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/fender.blend",
+  "source_sha256": "04372b7e059a1172446d5fcc0daa5f4c5ee76ed1aa0685afac1a7bbc3c3d1d29",
+  "manifest": "art_source/scenes/coffehouse/v002/components/fender.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/fender/v002/fender.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/fender.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -3.3348000049591064,
+      -4.649706840515137,
+      0.0
+    ],
+    "max_m": [
+      5.854799747467041,
+      4.649706840515137,
+      1.2095999717712402
+    ],
+    "size_m": [
+      9.189599752426147,
+      9.299413681030273,
+      1.2095999717712402
+    ]
+  },
+  "asset_key": "fender",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/fender.blend",
+    "source_sha256": "869126f6962a2db5a6a2bb5aad27f2a6ecb0a1b09ce7a705f55dead7b233efa3",
+    "manifest": "art_source/scenes/coffehouse/v001/components/fender.manifest.json"
+  },
+  "runtime_sha256": "7608031e5c761120a61fc8f6af9f2730b914132819a69f5205eeb90f4f8f5e95",
+  "prefab_sha256": "1b1cb1b28aee045eb5aa46abc7badfe3ca00ad3cc3b201cea1904be9c8d0b78b",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-FENDER",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

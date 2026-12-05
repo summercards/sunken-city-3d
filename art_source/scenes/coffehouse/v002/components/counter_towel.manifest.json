@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+  "name": "条纹抹布",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/counter_towel.blend",
+  "source_sha256": "f16e34485bc466f4138260bb1e2aa217e4377e8d14c2811fef13a3d10dc35b91",
+  "manifest": "art_source/scenes/coffehouse/v002/components/counter_towel.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/counter_towel/v002/counter_towel.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/counter_towel.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.31541717052459717,
+      -0.027499999850988388,
+      0.0
+    ],
+    "max_m": [
+      0.31541717052459717,
+      0.22500000894069672,
+      0.47749999165534973
+    ],
+    "size_m": [
+      0.6308343410491943,
+      0.2525000087916851,
+      0.47749999165534973
+    ]
+  },
+  "asset_key": "counter_towel",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/counter_towel.blend",
+    "source_sha256": "b4c567b5b03e1fb82ba47d4ddd33c93614036cd63521ad81181793916faa78dd",
+    "manifest": "art_source/scenes/coffehouse/v001/components/counter_towel.manifest.json"
+  },
+  "runtime_sha256": "637df76f3dbeb0c1ed644231c7e586f72a820b18a04af5513af07b28f12dae1c",
+  "prefab_sha256": "9e5fbf0e72595d7675225b29003f9906cd37ad138325c461cd06765b3da68af5",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-COUNTER-TOWEL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

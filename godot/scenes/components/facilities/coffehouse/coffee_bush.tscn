@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/coffee_bush/coffee_bush.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/coffee_bush/v002/coffee_bush.glb" id="visual"]
 
 [node name="coffee_bush" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-COFFEE-BUSH"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "coffee_bush"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

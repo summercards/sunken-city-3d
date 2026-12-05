@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+  "name": "屋顶豆袋",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bean_sack.blend",
+  "source_sha256": "33a975104dc6b2e28eba8ca8f288172f3d8d8c35b4501c482eed1a21aa739060",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bean_sack.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bean_sack/v002/bean_sack.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bean_sack.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.32964634895324707,
+      -0.3192000091075897,
+      0.0
+    ],
+    "max_m": [
+      0.32964634895324707,
+      0.2472306191921234,
+      0.8483999967575073
+    ],
+    "size_m": [
+      0.6592926979064941,
+      0.5664306282997131,
+      0.8483999967575073
+    ]
+  },
+  "asset_key": "bean_sack",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bean_sack.blend",
+    "source_sha256": "cc54e086fb181abfa659fd2c33b06bb12c6a9cc14a4a311cfc62a13952d86141",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bean_sack.manifest.json"
+  },
+  "runtime_sha256": "50b9aa5e70f1f6d0548eab46e719907f63799205da2477551c07a606bf5b23e7",
+  "prefab_sha256": "7cbe2af8b1e5dd6fca45991d212614d0dbe15795612c396c8a5a5f255b16afaf",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BEAN-SACK",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

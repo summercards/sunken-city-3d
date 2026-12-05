@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+  "name": "背墙货架",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/shelf_jars.blend",
+  "source_sha256": "e564d250e87a2a1433743da6e3ed32b3fcdea688159f2693b438de0cadfe6762",
+  "manifest": "art_source/scenes/coffehouse/v002/components/shelf_jars.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/shelf_jars/v002/shelf_jars.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/shelf_jars.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -1.2599999904632568,
+      -0.22679997980594635,
+      0.0
+    ],
+    "max_m": [
+      1.2599999904632568,
+      0.23520000278949738,
+      1.268399953842163
+    ],
+    "size_m": [
+      2.5199999809265137,
+      0.4619999825954437,
+      1.268399953842163
+    ]
+  },
+  "asset_key": "shelf_jars",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/shelf_jars.blend",
+    "source_sha256": "fb095883303dd44b66c1857f364b1939dcec908575ec6b4d3c836fad125dcb9f",
+    "manifest": "art_source/scenes/coffehouse/v001/components/shelf_jars.manifest.json"
+  },
+  "runtime_sha256": "aef9083df5af687045a466be42326e477709f31a0c3156d2bb2b9310bfeebc3d",
+  "prefab_sha256": "5e9c4f501f6f215f4405c9e2a8457fd436cc280f02a801b45c2d242f66220abe",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-SHELF-JARS",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

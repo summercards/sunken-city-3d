@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/potted_plant/potted_plant.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/potted_plant/v002/potted_plant.glb" id="visual"]
 
 [node name="potted_plant" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-POTTED-PLANT"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "potted_plant"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

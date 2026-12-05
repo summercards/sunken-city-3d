@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+  "name": "咖啡豆袋",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/coffee_bags.blend",
+  "source_sha256": "3040193320fba171c1064435fd94cfd86237666c6934379f07f5b643b17cc137",
+  "manifest": "art_source/scenes/coffehouse/v002/components/coffee_bags.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/coffee_bags/v002/coffee_bags.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/coffee_bags.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.6848376989364624,
+      -0.2856000065803528,
+      0.0
+    ],
+    "max_m": [
+      0.6848376989364624,
+      0.21536864340305328,
+      0.8483999967575073
+    ],
+    "size_m": [
+      1.3696753978729248,
+      0.5009686499834061,
+      0.8483999967575073
+    ]
+  },
+  "asset_key": "coffee_bags",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/coffee_bags.blend",
+    "source_sha256": "99fb98d248e26dc13bef089f96150190440ac851bac98382b8144ee138c300e6",
+    "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bags.manifest.json"
+  },
+  "runtime_sha256": "2e31e9bce706687a8d615a6695a42a58bdb66d1ea7fbba8fdce1637dce97db86",
+  "prefab_sha256": "2925adf9f8ca002039337b245c6d469f4b4fdb486183d669aa1079e0357afe25",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-COFFEE-BAGS",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

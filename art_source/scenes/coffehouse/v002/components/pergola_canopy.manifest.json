@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+  "name": "布幔",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/pergola_canopy.blend",
+  "source_sha256": "67ad7b0397e4d670722d9a928428332800f6ff372eb27511509afa81e64cf0a4",
+  "manifest": "art_source/scenes/coffehouse/v002/components/pergola_canopy.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/pergola_canopy/v002/pergola_canopy.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/pergola_canopy.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      0.0338769294321537,
+      0.05044040456414223,
+      0.0
+    ],
+    "max_m": [
+      5.543723106384277,
+      3.204559564590454,
+      0.7523288726806641
+    ],
+    "size_m": [
+      5.509846176952124,
+      3.154119160026312,
+      0.7523288726806641
+    ]
+  },
+  "asset_key": "pergola_canopy",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/pergola_canopy.blend",
+    "source_sha256": "b44b97ee5681bc8548e29b973a5cb19ac0bed598a1394e74c83f4bbc8e4d53d1",
+    "manifest": "art_source/scenes/coffehouse/v001/components/pergola_canopy.manifest.json"
+  },
+  "runtime_sha256": "e3b39610d131c74c30b5bb9e7a5fb9be8ed1c88f9879f3cbc4073595c67e5a52",
+  "prefab_sha256": "33153ba717f6a1f875dfe53c9bb0f82d6a0d74fbdf763121cd0e464ebe255b53",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-PERGOLA-CANOPY",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -1,0 +1,67 @@
+{
+  "asset_id": "SEA-SCENE-CFH-LANTERN",
+  "name": "船头提灯",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/lantern.blend",
+  "source_sha256": "e5cd0f9c5777b1f1befa9ed2ceff8916f1a30b48c3b530e819d4d65f6c656af1",
+  "manifest": "art_source/scenes/coffehouse/v002/components/lantern.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/lantern/v002/lantern.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/lantern.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Emission",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.30240002274513245,
+      -0.30240002274513245,
+      0.0
+    ],
+    "max_m": [
+      0.30240002274513245,
+      0.30240002274513245,
+      1.0247999429702759
+    ],
+    "size_m": [
+      0.6048000454902649,
+      0.6048000454902649,
+      1.0247999429702759
+    ]
+  },
+  "asset_key": "lantern",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/lantern.blend",
+    "source_sha256": "1362df77e22bd874173e20276381b326deb1c390dba6c877e548445a9a70ce8f",
+    "manifest": "art_source/scenes/coffehouse/v001/components/lantern.manifest.json"
+  },
+  "runtime_sha256": "dc937adbf89592c050c0ac57a372377cb5c6cf243bb8d24bc4b727da576b1cff",
+  "prefab_sha256": "2380c4213d19127d99870fa3e3373f920411b7afabece1b95da22cc0756b371a",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-LANTERN",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

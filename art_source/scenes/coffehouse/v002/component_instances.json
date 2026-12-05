@@ -1,0 +1,3560 @@
+{
+  "schema_version": 1,
+  "suite": "coffehouse",
+  "version": "v002",
+  "source": {
+    "path": "art_source/scenes/coffehouse/v002/coffehouse.blend",
+    "sha256": "f411b22a115620216754d94ac675e414e9a6a6984406b4b55573d05af99e2519",
+    "bytes": 941735
+  },
+  "source_sha256": "f411b22a115620216754d94ac675e414e9a6a6984406b4b55573d05af99e2519",
+  "scene": "咖啡屋_参考装配",
+  "animation_scene": "咖啡屋_组装动画",
+  "units": "meters",
+  "coordinate_mapping": "(x,y,z)->(x,z,-y)",
+  "instances": [
+    {
+      "name": "awning 012",
+      "asset_key": "awning",
+      "asset_id": "SEA-SCENE-CFH-AWNING",
+      "instance_index": 12,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        4.733457088470459
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.733457088470459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "awning_pole 013",
+      "asset_key": "awning_pole",
+      "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+      "instance_index": 13,
+      "phase": 2,
+      "position_m": [
+        0.0,
+        0.0,
+        1.4587937593460083
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.4587937593460083
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "back_wall 005",
+      "asset_key": "back_wall",
+      "asset_id": "SEA-SCENE-CFH-BACK-WALL",
+      "instance_index": 5,
+      "phase": 1,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5119999647140503
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5119999647140503
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bar_counter 006",
+      "asset_key": "bar_counter",
+      "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+      "instance_index": 6,
+      "phase": 1,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5119999647140503
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5119999647140503
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bar_stool 025",
+      "asset_key": "bar_stool",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "instance_index": 25,
+      "phase": 4,
+      "position_m": [
+        -2.0160000324249268,
+        -2.119999885559082,
+        1.5875999927520752
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.0160000324249268
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.119999885559082
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5875999927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bar_stool 026",
+      "asset_key": "bar_stool",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "instance_index": 26,
+      "phase": 4,
+      "position_m": [
+        -0.8399999737739563,
+        -2.119999885559082,
+        1.5875999927520752
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.8399999737739563
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.119999885559082
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5875999927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bar_stool 027",
+      "asset_key": "bar_stool",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "instance_index": 27,
+      "phase": 4,
+      "position_m": [
+        0.335999995470047,
+        -2.119999885559082,
+        1.5875999927520752
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.335999995470047
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.119999885559082
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5875999927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bar_stool 028",
+      "asset_key": "bar_stool",
+      "asset_id": "SEA-SCENE-CFH-BAR-STOOL",
+      "instance_index": 28,
+      "phase": 4,
+      "position_m": [
+        1.5119999647140503,
+        -2.119999885559082,
+        1.5875999927520752
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.5119999647140503
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.119999885559082
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5875999927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bean_grinder 032",
+      "asset_key": "bean_grinder",
+      "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+      "instance_index": 32,
+      "phase": 4,
+      "position_m": [
+        -1.2095999717712402,
+        -0.4620000123977661,
+        2.63700008392334
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.2095999717712402
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.4620000123977661
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.63700008392334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bean_jar 035",
+      "asset_key": "bean_jar",
+      "asset_id": "SEA-SCENE-CFH-BEAN-JAR",
+      "instance_index": 35,
+      "phase": 4,
+      "position_m": [
+        -1.041599988937378,
+        -1.4279999732971191,
+        2.63700008392334
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.041599988937378
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -1.4279999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.63700008392334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bean_sack 061",
+      "asset_key": "bean_sack",
+      "asset_id": "SEA-SCENE-CFH-BEAN-SACK",
+      "instance_index": 61,
+      "phase": 5,
+      "position_m": [
+        6.047999858856201,
+        0.8399999737739563,
+        5.8043999671936035
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          6.047999858856201
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8399999737739563
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.8043999671936035
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bed 044",
+      "asset_key": "bed",
+      "asset_id": "SEA-SCENE-CFH-BED",
+      "instance_index": 44,
+      "phase": 4,
+      "position_m": [
+        5.627999782562256,
+        2.4149999618530273,
+        1.7136000394821167
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.627999782562256
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.4149999618530273
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.7136000394821167
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bedside_lamp 045",
+      "asset_key": "bedside_lamp",
+      "asset_id": "SEA-SCENE-CFH-BEDSIDE-LAMP",
+      "instance_index": 45,
+      "phase": 4,
+      "position_m": [
+        3.611999988555908,
+        3.255000114440918,
+        2.5199999809265137
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.611999988555908
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.255000114440918
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.5199999809265137
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "boarding_platform 004",
+      "asset_key": "boarding_platform",
+      "asset_id": "SEA-SCENE-CFH-BOARDING-PLATFORM",
+      "instance_index": 4,
+      "phase": 0,
+      "position_m": [
+        0.0,
+        0.0,
+        -0.41999998688697815
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.41999998688697815
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bow_bench 030",
+      "asset_key": "bow_bench",
+      "asset_id": "SEA-SCENE-CFH-BOW-BENCH",
+      "instance_index": 30,
+      "phase": 4,
+      "position_m": [
+        -5.627999782562256,
+        -1.9950000047683716,
+        1.5875999927520752
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.627999782562256
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -1.9950000047683716
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5875999927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "bow_rail 015",
+      "asset_key": "bow_rail",
+      "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+      "instance_index": 15,
+      "phase": 2,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5120000839233398
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5120000839233398
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "cabin_door 009",
+      "asset_key": "cabin_door",
+      "asset_id": "SEA-SCENE-CFH-CABIN-DOOR",
+      "instance_index": 9,
+      "phase": 1,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5120000839233398
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5120000839233398
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "cabin_front 008",
+      "asset_key": "cabin_front",
+      "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+      "instance_index": 8,
+      "phase": 1,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5119999647140503
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5119999647140503
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "cabin_shell 007",
+      "asset_key": "cabin_shell",
+      "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+      "instance_index": 7,
+      "phase": 1,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5119999647140503
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5119999647140503
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "cabin_window 010",
+      "asset_key": "cabin_window",
+      "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+      "instance_index": 10,
+      "phase": 1,
+      "position_m": [
+        0.0,
+        0.0,
+        2.7888002395629883
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.7888002395629883
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "cake_stand 034",
+      "asset_key": "cake_stand",
+      "asset_id": "SEA-SCENE-CFH-CAKE-STAND",
+      "instance_index": 34,
+      "phase": 4,
+      "position_m": [
+        0.9240000247955322,
+        -0.6299999952316284,
+        2.63700008392334
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.9240000247955322
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.6299999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.63700008392334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "coffee_bags 040",
+      "asset_key": "coffee_bags",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BAGS",
+      "instance_index": 40,
+      "phase": 4,
+      "position_m": [
+        0.1679999977350235,
+        3.1080000400543213,
+        3.914400100708008
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.1679999977350235
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.1080000400543213
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.914400100708008
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "coffee_bush 056",
+      "asset_key": "coffee_bush",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "instance_index": 56,
+      "phase": 6,
+      "position_m": [
+        -0.5040000081062317,
+        -0.8820000290870667,
+        6.204044342041016
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.5040000081062317
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          6.204044342041016
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "coffee_bush 057",
+      "asset_key": "coffee_bush",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "instance_index": 57,
+      "phase": 6,
+      "position_m": [
+        1.0920000076293945,
+        -0.8820000290870667,
+        6.19528865814209
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.100000023841858,
+        1.100000023841858,
+        1.100000023841858
+      ],
+      "matrix_world": [
+        [
+          1.100000023841858,
+          0.0,
+          0.0,
+          1.0920000076293945
+        ],
+        [
+          0.0,
+          1.100000023841858,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.100000023841858,
+          6.19528865814209
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "coffee_bush 058",
+      "asset_key": "coffee_bush",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "instance_index": 58,
+      "phase": 6,
+      "position_m": [
+        2.687999963760376,
+        -0.8820000290870667,
+        6.2084221839904785
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.949999988079071,
+        0.949999988079071,
+        0.949999988079071
+      ],
+      "matrix_world": [
+        [
+          0.949999988079071,
+          0.0,
+          0.0,
+          2.687999963760376
+        ],
+        [
+          0.0,
+          0.949999988079071,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          0.949999988079071,
+          6.2084221839904785
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "coffee_bush 059",
+      "asset_key": "coffee_bush",
+      "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+      "instance_index": 59,
+      "phase": 6,
+      "position_m": [
+        4.283999919891357,
+        -0.8820000290870667,
+        6.199666500091553
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0499999523162842,
+        1.0499999523162842,
+        1.0499999523162842
+      ],
+      "matrix_world": [
+        [
+          1.0499999523162842,
+          0.0,
+          0.0,
+          4.283999919891357
+        ],
+        [
+          0.0,
+          1.0499999523162842,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.0499999523162842,
+          6.199666500091553
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "counter_towel 037",
+      "asset_key": "counter_towel",
+      "asset_id": "SEA-SCENE-CFH-COUNTER-TOWEL",
+      "instance_index": 37,
+      "phase": 4,
+      "position_m": [
+        -0.7559999823570251,
+        -1.6799999475479126,
+        2.197000026702881
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.7559999823570251
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -1.6799999475479126
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.197000026702881
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "deck_floor 003",
+      "asset_key": "deck_floor",
+      "asset_id": "SEA-SCENE-CFH-DECK-FLOOR",
+      "instance_index": 3,
+      "phase": 0,
+      "position_m": [
+        0.0,
+        0.0,
+        1.1759999990463257
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1759999990463257
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "espresso_machine 031",
+      "asset_key": "espresso_machine",
+      "asset_id": "SEA-SCENE-CFH-ESPRESSO-MACHINE",
+      "instance_index": 31,
+      "phase": 4,
+      "position_m": [
+        -2.2679998874664307,
+        -0.5249999761581421,
+        2.6307499408721924
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.2679998874664307
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.5249999761581421
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.6307499408721924
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "fender 020",
+      "asset_key": "fender",
+      "asset_id": "SEA-SCENE-CFH-FENDER",
+      "instance_index": 20,
+      "phase": 2,
+      "position_m": [
+        0.0,
+        0.0,
+        0.7895999550819397
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.7895999550819397
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "flag 014",
+      "asset_key": "flag",
+      "asset_id": "SEA-SCENE-CFH-FLAG",
+      "instance_index": 14,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        4.481691837310791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.481691837310791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "hanging_cups 038",
+      "asset_key": "hanging_cups",
+      "asset_id": "SEA-SCENE-CFH-HANGING-CUPS",
+      "instance_index": 38,
+      "phase": 4,
+      "position_m": [
+        -2.184000015258789,
+        0.41999998688697815,
+        4.619999885559082
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.184000015258789
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.41999998688697815
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.619999885559082
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "hull_shell 002",
+      "asset_key": "hull_shell",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "instance_index": 2,
+      "phase": 0,
+      "position_m": [
+        0.0,
+        0.0,
+        -0.25199997425079346
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.25199997425079346
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "keel 001",
+      "asset_key": "keel",
+      "asset_id": "SEA-SCENE-CFH-KEEL",
+      "instance_index": 1,
+      "phase": 0,
+      "position_m": [
+        0.0,
+        0.0,
+        -1.7135999202728271
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.7135999202728271
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "lantern 043",
+      "asset_key": "lantern",
+      "asset_id": "SEA-SCENE-CFH-LANTERN",
+      "instance_index": 43,
+      "phase": 4,
+      "position_m": [
+        -5.627999782562256,
+        -2.0999999046325684,
+        4.754400253295898
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -5.627999782562256
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.0999999046325684
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.754400253295898
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "life_ring 023",
+      "asset_key": "life_ring",
+      "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+      "instance_index": 23,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        1.1344795227050781
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.1344795227050781
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "menu_board 022",
+      "asset_key": "menu_board",
+      "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+      "instance_index": 22,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        2.688000202178955
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.688000202178955
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "net_bag 024",
+      "asset_key": "net_bag",
+      "asset_id": "SEA-SCENE-CFH-NET-BAG",
+      "instance_index": 24,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        2.82991623878479
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.82991623878479
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pendant_lamp 041",
+      "asset_key": "pendant_lamp",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "instance_index": 41,
+      "phase": 4,
+      "position_m": [
+        -0.9240000247955322,
+        -1.8899999856948853,
+        3.7799999713897705
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.9240000247955322
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -1.8899999856948853
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.7799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pendant_lamp 042",
+      "asset_key": "pendant_lamp",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "instance_index": 42,
+      "phase": 4,
+      "position_m": [
+        1.0080000162124634,
+        -1.784999966621399,
+        3.7799999713897705
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0080000162124634
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -1.784999966621399
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.7799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pendant_lamp 051",
+      "asset_key": "pendant_lamp",
+      "asset_id": "SEA-SCENE-CFH-PENDANT-LAMP",
+      "instance_index": 51,
+      "phase": 4,
+      "position_m": [
+        2.3519999980926514,
+        0.8399999737739563,
+        4.149600028991699
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.3519999980926514
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8399999737739563
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.149600028991699
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pergola_canopy 018",
+      "asset_key": "pergola_canopy",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-CANOPY",
+      "instance_index": 18,
+      "phase": 4,
+      "position_m": [
+        0.0,
+        0.0,
+        8.777999877929688
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          8.777999877929688
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pergola_frame 017",
+      "asset_key": "pergola_frame",
+      "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+      "instance_index": 17,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        5.709709644317627
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.709709644317627
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "potted_plant 064",
+      "asset_key": "potted_plant",
+      "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+      "instance_index": 64,
+      "phase": 6,
+      "position_m": [
+        -2.940000057220459,
+        -0.6299999952316284,
+        2.63700008392334
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.940000057220459
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.6299999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.63700008392334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "pour_over 033",
+      "asset_key": "pour_over",
+      "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+      "instance_index": 33,
+      "phase": 4,
+      "position_m": [
+        -0.1679999977350235,
+        -0.6299999952316284,
+        2.63700008392334
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.1679999977350235
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.6299999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.63700008392334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_crate 060",
+      "asset_key": "roof_crate",
+      "asset_id": "SEA-SCENE-CFH-ROOF-CRATE",
+      "instance_index": 60,
+      "phase": 5,
+      "position_m": [
+        4.955999851226807,
+        1.3020000457763672,
+        5.787600040435791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.955999851226807
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.3020000457763672
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.787600040435791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_planter_box 052",
+      "asset_key": "roof_planter_box",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "instance_index": 52,
+      "phase": 5,
+      "position_m": [
+        -0.5040000081062317,
+        -0.8820000290870667,
+        5.787600040435791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.5040000081062317
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.787600040435791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_planter_box 053",
+      "asset_key": "roof_planter_box",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "instance_index": 53,
+      "phase": 5,
+      "position_m": [
+        1.0920000076293945,
+        -0.8820000290870667,
+        5.787600040435791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0920000076293945
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.787600040435791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_planter_box 054",
+      "asset_key": "roof_planter_box",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "instance_index": 54,
+      "phase": 5,
+      "position_m": [
+        2.687999963760376,
+        -0.8820000290870667,
+        5.787600040435791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.687999963760376
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.787600040435791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_planter_box 055",
+      "asset_key": "roof_planter_box",
+      "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+      "instance_index": 55,
+      "phase": 5,
+      "position_m": [
+        4.283999919891357,
+        -0.8820000290870667,
+        5.787600040435791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.283999919891357
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.8820000290870667
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.787600040435791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_rail 016",
+      "asset_key": "roof_rail",
+      "asset_id": "SEA-SCENE-CFH-ROOF-RAIL",
+      "instance_index": 16,
+      "phase": 3,
+      "position_m": [
+        0.0,
+        0.0,
+        5.712000370025635
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.712000370025635
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "roof_slab 011",
+      "asset_key": "roof_slab",
+      "asset_id": "SEA-SCENE-CFH-ROOF-SLAB",
+      "instance_index": 11,
+      "phase": 2,
+      "position_m": [
+        0.0,
+        0.0,
+        1.5119999647140503
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5119999647140503
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "rope_ladder 019",
+      "asset_key": "rope_ladder",
+      "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+      "instance_index": 19,
+      "phase": 2,
+      "position_m": [
+        0.0,
+        0.0,
+        1.510650396347046
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.510650396347046
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "shelf_jars 039",
+      "asset_key": "shelf_jars",
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "instance_index": 39,
+      "phase": 4,
+      "position_m": [
+        -1.4279999732971191,
+        3.1500000953674316,
+        3.578399896621704
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.4279999732971191
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.1500000953674316
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.578399896621704
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "shelf_jars 050",
+      "asset_key": "shelf_jars",
+      "asset_id": "SEA-SCENE-CFH-SHELF-JARS",
+      "instance_index": 50,
+      "phase": 4,
+      "position_m": [
+        2.5536000728607178,
+        1.1549999713897705,
+        1.646399974822998
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        -1.5707964897155762
+      ],
+      "rotation_quaternion_wxyz": [
+        0.7071067690849304,
+        -0.0,
+        -0.0,
+        -0.7071067690849304
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          -4.371138828673793e-08,
+          1.0,
+          0.0,
+          2.5536000728607178
+        ],
+        [
+          -1.0,
+          -4.371138828673793e-08,
+          0.0,
+          1.1549999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.646399974822998
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "side_table 029",
+      "asset_key": "side_table",
+      "asset_id": "SEA-SCENE-CFH-SIDE-TABLE",
+      "instance_index": 29,
+      "phase": 4,
+      "position_m": [
+        -3.1080000400543213,
+        -2.4149999618530273,
+        1.5875999927520752
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -3.1080000400543213
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -2.4149999618530273
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5875999927520752
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "straw_cup 036",
+      "asset_key": "straw_cup",
+      "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+      "instance_index": 36,
+      "phase": 4,
+      "position_m": [
+        1.5456000566482544,
+        -0.41999998688697815,
+        2.63700008392334
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.5456000566482544
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.41999998688697815
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.63700008392334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "vine_plant 049",
+      "asset_key": "vine_plant",
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "instance_index": 49,
+      "phase": 6,
+      "position_m": [
+        2.755199909210205,
+        2.4149999618530273,
+        3.3099660873413086
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        -1.5707964897155762
+      ],
+      "rotation_quaternion_wxyz": [
+        0.7071067690849304,
+        -0.0,
+        -0.0,
+        -0.7071067690849304
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          -4.371138828673793e-08,
+          1.0,
+          0.0,
+          2.755199909210205
+        ],
+        [
+          -1.0,
+          -4.371138828673793e-08,
+          0.0,
+          2.4149999618530273
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.3099660873413086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "vine_plant 063",
+      "asset_key": "vine_plant",
+      "asset_id": "SEA-SCENE-CFH-VINE-PLANT",
+      "instance_index": 63,
+      "phase": 6,
+      "position_m": [
+        2.184000015258789,
+        3.4019999504089355,
+        3.360366106033325
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          2.184000015258789
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.4019999504089355
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.360366106033325
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "wall_frame 046",
+      "asset_key": "wall_frame",
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "instance_index": 46,
+      "phase": 4,
+      "position_m": [
+        5.544000148773193,
+        3.4860000610351562,
+        3.578399896621704
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          5.544000148773193
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.4860000610351562
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.578399896621704
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "wall_frame 048",
+      "asset_key": "wall_frame",
+      "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+      "instance_index": 48,
+      "phase": 4,
+      "position_m": [
+        2.788800001144409,
+        0.6299999952316284,
+        3.074399948120117
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        -1.5707964897155762
+      ],
+      "rotation_quaternion_wxyz": [
+        0.7071067690849304,
+        -0.0,
+        -0.0,
+        -0.7071067690849304
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          -4.371138828673793e-08,
+          1.0,
+          0.0,
+          2.788800001144409
+        ],
+        [
+          -1.0,
+          -4.371138828673793e-08,
+          0.0,
+          0.6299999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.074399948120117
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "water_outlet 021",
+      "asset_key": "water_outlet",
+      "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+      "instance_index": 21,
+      "phase": 2,
+      "position_m": [
+        0.0,
+        0.0,
+        -0.6552000045776367
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.6552000045776367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "water_purifier 047",
+      "asset_key": "water_purifier",
+      "asset_id": "SEA-SCENE-CFH-WATER-PURIFIER",
+      "instance_index": 47,
+      "phase": 4,
+      "position_m": [
+        8.53439998626709,
+        -0.9449999928474426,
+        0.7391999959945679
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        1.5707964897155762
+      ],
+      "rotation_quaternion_wxyz": [
+        0.7071067690849304,
+        0.0,
+        0.0,
+        0.7071067690849304
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          -4.371138828673793e-08,
+          -1.0,
+          0.0,
+          8.53439998626709
+        ],
+        [
+          1.0,
+          -4.371138828673793e-08,
+          0.0,
+          -0.9449999928474426
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.7391999959945679
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "watering_can 062",
+      "asset_key": "watering_can",
+      "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+      "instance_index": 62,
+      "phase": 5,
+      "position_m": [
+        6.081600189208984,
+        2.309999942779541,
+        5.787600040435791
+      ],
+      "rotation_euler_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "rotation_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          6.081600189208984
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.309999942779541
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          5.787600040435791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "assembly": {
+    "static_instance_count": 64,
+    "animation_instance_count": 64,
+    "keyed_instance_count": 64,
+    "source_fps": 24.0,
+    "landed_counts": [
+      {
+        "frame": 1,
+        "landed": 0,
+        "by_phase": {}
+      },
+      {
+        "frame": 42,
+        "landed": 1,
+        "by_phase": {
+          "0": 1
+        }
+      },
+      {
+        "frame": 86,
+        "landed": 8,
+        "by_phase": {
+          "0": 4,
+          "1": 4
+        }
+      },
+      {
+        "frame": 126,
+        "landed": 14,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 4
+        }
+      },
+      {
+        "frame": 166,
+        "landed": 21,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 6,
+          "3": 5
+        }
+      },
+      {
+        "frame": 205,
+        "landed": 44,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 6,
+          "3": 7,
+          "4": 14,
+          "5": 7
+        }
+      },
+      {
+        "frame": 222,
+        "landed": 64,
+        "by_phase": {
+          "0": 4,
+          "1": 6,
+          "2": 6,
+          "3": 7,
+          "4": 27,
+          "5": 7,
+          "6": 7
+        }
+      }
+    ],
+    "landed_definition": "实例可见（对象可见性标志）且求值后的世界矩阵与静态实例相符；不代表碰撞或支撑接触验证。",
+    "matrix_tolerance": 0.0001,
+    "final_mismatches": [],
+    "vertical_motion": {
+      "mode": "spring_drop_v4",
+      "fixed_orthographic_camera": true,
+      "instances": 64,
+      "frame_samples": 14208,
+      "errors": 0,
+      "no_visibility_tracks": true,
+      "minimum_offscreen_margin_m": 0.16,
+      "minimum_top_edge_crossing_frames": 2.4583
+    },
+    "expanded_polygons": 64649,
+    "expanded_triangles": 118144
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-WATERING-CAN",
+  "name": "喷壶",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/watering_can.blend",
+  "source_sha256": "eb0f79f5347273d364ba5bb182c57937ca9463065b14ed9201cdcac6699e5da0",
+  "manifest": "art_source/scenes/coffehouse/v002/components/watering_can.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/watering_can/v002/watering_can.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/watering_can.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.3251380920410156,
+      -0.20160000026226044,
+      0.0
+    ],
+    "max_m": [
+      0.6797413229942322,
+      0.20160000026226044,
+      0.6005514860153198
+    ],
+    "size_m": [
+      1.0048794150352478,
+      0.4032000005245209,
+      0.6005514860153198
+    ]
+  },
+  "asset_key": "watering_can",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/watering_can.blend",
+    "source_sha256": "1cff47d03aea9d3329ce0433265de0af551adf2891bb8198d86b255ee6fcf0cf",
+    "manifest": "art_source/scenes/coffehouse/v001/components/watering_can.manifest.json"
+  },
+  "runtime_sha256": "d2e250869e8e443411cb08d5e49309afb6e5a9feefedade87f1b67ac11ff7552",
+  "prefab_sha256": "bad8b97daa85aa8bf0161f830ab8d3f7d62101f7511bdc11cdd62a25d5426a3a",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-WATERING-CAN",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

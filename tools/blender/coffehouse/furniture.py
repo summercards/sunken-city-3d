@@ -21,7 +21,13 @@ def build_bar_stool():
     cyl('stool seat pan', (0, 0, 0.55), 0.24, 0.05, 'wood_dark', sides=14)
     cyl('stool seat cushion', (0, 0, 0.60), 0.25, 0.09, 'coral', sides=14)
     oval('stool seat crown', (0, 0, 0.69), (0.25, 0.25, 0.03), 'peach')
-    tube('stool foot ring', [(cos(tau * i / 14) * 0.15, sin(tau * i / 14) * 0.15, 0.22) for i in range(15)], 0.02, 'steel', 'Metal', sides=6)
+    # Keep the ring circular and give the chibi seated legs an actual footrest.
+    radius,height = (.32,.47) if LAYOUT else (.15,.22)
+    tube('stool foot ring', [(cos(tau * i / 16) * radius, sin(tau * i / 16) * radius, height) for i in range(17)], 0.025, 'steel', 'Metal', sides=8)
+    if LAYOUT:
+        for i in range(4):
+            a=tau*i/4
+            tube('stool foot spoke %d'%i,[(0,0,height),(cos(a)*radius,sin(a)*radius,height)],.022,'slate','Metal',sides=6)
 
 
 def build_side_table():

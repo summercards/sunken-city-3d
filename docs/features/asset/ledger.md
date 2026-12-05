@@ -52,7 +52,9 @@
     "building-attachments",
     "build-attachment-library",
     "verify-attachment-library",
-    "visual-building-attachments"
+    "visual-building-attachments",
+    "coffehouse-import",
+    "visual-coffehouse"
   ]
 }
 ```
@@ -1358,4 +1360,12 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
   床铺完整可见。
 - **未签**：`reference_license` 与 `visual_acceptance` 仍待用户确认。
   [交付记录](../../development/2026-12-04_coffehouse.md)。
+
+## 2026-12-05 海上咖啡屋 v002 放大、加宽与可用座位
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R108 | 已在 Blender MCP 安全模式完成 v002；船体长、高 ×1.68，短轴 ×2.10，按实际角色保留座凳、台面和低位泊位尺度。船壳实测约 16.12×9.25 m（v001 为 9.59×4.41 m，不含舷外码头），50 个组件、64 个实例及原 AssetID 保持。880 个母版网格全部闭合，77,176 三角面；展开 118,144 三角面。16 项 PaletteUV/材质检查、母版及 50 个独立包重开通过；222 帧组装动画逐实例采样 14,208 次、0 错误。新版 50 个 GLB 与稳定 PackedScene 已正式接入，导入专项 0 错误、实窗 25/0，退出码均为 0。运行碰撞及坐席玩法按 SEA-WORLD-R100、SEA-MOVE-R49 等相应条款验证。51 条主记录更新至 v002，保留 `previous_source` 与 v001 文件；用户参考图授权和美术确认仍 pending。 [第六轮交付与证据](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |
+
+本条只签新版咖啡屋的已测范围。装配动画交付为 Blender 时间线及 MP4，不增加正式游戏中的建造流程或自动落装时机；不提升整个 SEA-ASSET 的登记头状态。
 

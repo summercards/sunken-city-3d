@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/coffee_bags/coffee_bags.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/coffee_bags/v002/coffee_bags.glb" id="visual"]
 
 [node name="coffee_bags" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-COFFEE-BAGS"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "coffee_bags"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

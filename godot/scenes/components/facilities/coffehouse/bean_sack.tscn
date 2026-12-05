@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/bean_sack/bean_sack.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/bean_sack/v002/bean_sack.glb" id="visual"]
 
 [node name="bean_sack" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-BEAN-SACK"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "bean_sack"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-MENU-BOARD",
+  "name": "菜单黑板",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/menu_board.blend",
+  "source_sha256": "a6309cf325e488a249738cc3c67d87fb30cffbd83030d9873d5c30ed689cf8ae",
+  "manifest": "art_source/scenes/coffehouse/v002/components/menu_board.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/menu_board/v002/menu_board.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/menu_board.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      1.5119999647140503,
+      -1.7429999113082886,
+      0.0
+    ],
+    "max_m": [
+      2.8559999465942383,
+      -1.4490000009536743,
+      2.0159997940063477
+    ],
+    "size_m": [
+      1.343999981880188,
+      0.29399991035461426,
+      2.0159997940063477
+    ]
+  },
+  "asset_key": "menu_board",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/menu_board.blend",
+    "source_sha256": "f3fe9614032bc429a4cfecb3c1f73af81138246d993944e155d484e0641134c0",
+    "manifest": "art_source/scenes/coffehouse/v001/components/menu_board.manifest.json"
+  },
+  "runtime_sha256": "63b543b3a21df17727c289b27895ac8d55fc749f582bb0820fd1cafb9a465a64",
+  "prefab_sha256": "6d51bcd9820f56440caae32781fddfc6938ecd11075c651cd0d17bba04d587f5",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-MENU-BOARD",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

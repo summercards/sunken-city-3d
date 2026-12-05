@@ -244,7 +244,7 @@ def build_fender():
         tube('fender rope %s' % tag, [(x, y, z + 0.64), (x, side * (boat_half_width(x) - 0.02), 1.02)], 0.025, 'sand', sides=6)
     one('a', -1.85, -1)
     one('b', 0.15, -1)
-    one('c', 1.85, -1)
+    one('c', 2.38 if LAYOUT else 1.85, -1)
     one('d', 3.35, -1)
     one('e', 2.40, 1)
     one('f', 0.20, 1)

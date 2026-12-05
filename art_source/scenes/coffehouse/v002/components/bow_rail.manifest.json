@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BOW-RAIL",
+  "name": "船头护栏",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bow_rail.blend",
+  "source_sha256": "92ba7baef5528068d0d83f15b1d665a8f18d077a5746fb5e9f8a1e614f6fe059",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bow_rail.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bow_rail/v002/bow_rail.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bow_rail.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -7.795200347900391,
+      -3.9482600688934326,
+      0.0
+    ],
+    "max_m": [
+      -2.4527997970581055,
+      -0.15390878915786743,
+      1.5623998641967773
+    ],
+    "size_m": [
+      5.342400550842285,
+      3.794351279735565,
+      1.5623998641967773
+    ]
+  },
+  "asset_key": "bow_rail",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bow_rail.blend",
+    "source_sha256": "2cd1336344219f0a9e26b2265aa6d1f2f5fd463d06a6be4d94d5329930dbdac1",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bow_rail.manifest.json"
+  },
+  "runtime_sha256": "f253e12042914c75a087a31c4c5e98146d679a0526dc7acb1db9f8aeb2cce03f",
+  "prefab_sha256": "4db53e8255b052060e4262435d11e5a73e98604b89bca1d45c2fb939be63efe7",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BOW-RAIL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

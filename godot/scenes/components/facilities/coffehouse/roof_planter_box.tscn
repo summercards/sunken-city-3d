@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/roof_planter_box/roof_planter_box.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/roof_planter_box/v002/roof_planter_box.glb" id="visual"]
 
 [node name="roof_planter_box" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-ROOF-PLANTER-BOX"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "roof_planter_box"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

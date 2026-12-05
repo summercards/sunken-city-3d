@@ -1,0 +1,67 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BEAN-GRINDER",
+  "name": "磨豆机",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bean_grinder.blend",
+  "source_sha256": "1f75f3827523b597f11fbba475e9f2a92db09f8af99a7f15286633c5eeffc367",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bean_grinder.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bean_grinder/v002/bean_grinder.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bean_grinder.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.1875,
+      -0.2979639768600464,
+      0.0
+    ],
+    "max_m": [
+      0.1875,
+      0.1875,
+      0.7374999523162842
+    ],
+    "size_m": [
+      0.375,
+      0.4854639768600464,
+      0.7374999523162842
+    ]
+  },
+  "asset_key": "bean_grinder",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bean_grinder.blend",
+    "source_sha256": "77a6027b84936a59fd42b68b79364178b28356d0ab3a1e12115dc856571507b9",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bean_grinder.manifest.json"
+  },
+  "runtime_sha256": "bd76277c000aebd1985802304d55bba1b20209f9bc13549a380168d20c7a9df6",
+  "prefab_sha256": "49c543d36ab600f63327bf89d9acaedbdb8c578b1af6b908492c95949b367b2e",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BEAN-GRINDER",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -155,6 +155,7 @@ var weather_service = preload("res://src/weather/weather_service.gd").new()
 var npc_service = NpcServiceScript.new()
 var shop_service = ShopServiceScript.new()
 var npc_world_presenter
+var coffehouse_gameplay
 ## 菜园桥招呼：台词表、气泡节点、当天是否已经喊过。
 ## 「今天喊过」只活在本次运行里：NPC 存档有严格字段校验，塞新字段会让旧档拒绝加载，
 ## 存档是核心资产，这里宁可不持久化。读档后当天可再喊一次，属已知取舍。
@@ -269,6 +270,7 @@ func _ready() -> void:
 	_setup_room()
 	_setup_building()
 	_setup_npc_systems()
+	_setup_coffehouse()
 	_setup_workshop()
 	_setup_quick_tools()
 	_setup_keepsakes()
@@ -533,6 +535,10 @@ func save_game(path := "", quiet := false, toast_seconds := 2.6) -> Dictionary:
 	var target := path if path != "" else _save_path
 	if _save_protected and target == _save_path:
 		return {"ok":false,"reason":"原存档读取失败，已保护旧档不被覆盖；按 F9 可重试读档，或重置存档（旧档会归档保留）"}
+	if actor_controller.is_bar_seated() and not actor_controller.bar_standing_feet().is_finite():
+		if not quiet: hud.toast("起身位置被挡住了，暂时无法存档")
+		_autosave_left = AUTOSAVE_SECONDS
+		return {"ok": false, "reason": "起身位置被挡住了，暂时无法存档"}
 	var res: Dictionary = SaveGameLib.write(target, self, Callable(self, "_repair_world_pose"))
 	_autosave_left = AUTOSAVE_SECONDS
 	if not quiet:
@@ -936,6 +942,15 @@ func _update_keyboard_move(delta: float) -> void:
 		_boat_wait_for_neutral = false
 	elif _surface_has_focus and not _boat_wait_for_neutral and not input_blocked() and not building_busy:
 		axis = Input.get_vector("move_left","move_right","move_forward","move_back")
+	if actor_controller.is_bar_seated():
+		if input_blocked() and _surface_movement_held():
+			# 对话或面板里按下的方向键，关闭后也不能触发起身。
+			_boat_wait_for_neutral = true
+		elif axis != Vector2.ZERO:
+			# 一次方向输入只尝试起身；先落脚，松手后再接受步行。
+			_activate_coffee_action({"kind": "coffee_stand"})
+			_boat_wait_for_neutral = true
+		return
 	var world := _camera_relative(axis)
 	var mode := actor_controller.mode()
 	var shift_held := axis != Vector2.ZERO and Input.is_physical_key_pressed(KEY_SHIFT)
@@ -970,6 +985,8 @@ func _near_action() -> Dictionary:
 		return {}
 	if building_controller != null and building_controller.active:
 		return {}
+	if actor_controller.is_bar_seated():
+		return coffehouse_gameplay.seated_action() if is_instance_valid(coffehouse_gameplay) and _coffehouse_input_available() else {}
 	# 交互焦点是上下船仲裁的对手方。它每 0.12 秒才重扫一次，而这里可能正好
 	# 落在两次扫描之间（菜单刚关、过场刚结束）—— 那时 target 还是 null，
 	# `_boat_key_action()` 会以为「旁边没有可操作的东西」而直接判上船。
@@ -986,7 +1003,11 @@ func _near_action() -> Dictionary:
 		elif is_instance_valid(boat):
 			return {"kind": "boat_board", "node": boat}
 	if interactor.active and is_instance_valid(interactor.target):
-		return {"kind": "spot", "node": interactor.target}
+		var spot: Node3D = interactor.target
+		if spot.get_meta("coffehouse_action", false):
+			if spot.can_interact() and interactor.is_within_reach(spot): return {"kind": "coffee_sit", "node": spot}
+		else:
+			return {"kind": "spot", "node": spot}
 	var pick := _sea_pick_candidate()
 	if not pick.is_empty() and bool(pick.get("near", false)):
 		var item: Dictionary = pick.item
@@ -1026,6 +1047,13 @@ func _update_near_interaction(arbitrated: Variant = null) -> void:
 			hover.keyboard_focus = node
 			hover.show_near_action(node.global_position + Vector3.UP * 0.5,
 				"fish" if str(action.get("pick", {}).get("type", "")) == "fish" else "hand")
+		"coffee_sit":
+			hover.show_near_focus(node)
+		"coffee_talk":
+			hover.show_near_focus(node)
+		"coffee_stand":
+			if is_instance_valid(node): hover.show_near_action(node.global_position + Vector3.UP * 0.95, "back")
+			else: hover.hide_near_focus()
 		"spot":
 			hover.show_near_focus(node, interactor.progress())
 		_:
@@ -1522,8 +1550,7 @@ func _setup_prompt() -> void:
 	# 近距交互改为原悬停图标；底部文字操作说明不再显示。
 	prompt.enabled = false
 	interactor.target_changed.connect(prompt.focus_changed)
-	prompt.action_requested.connect(func() -> void:
-		if interactor.target != null: _interact_here(interactor.target))
+	prompt.action_requested.connect(_activate_near_action)
 	if interactor != null:
 		interactor.blocked.connect(func(reason: String) -> void:
 			interactor.auto_hold = false
@@ -1792,6 +1819,8 @@ func _activate_near_action() -> void:
 			_toggle_boat_by_key()
 		"pick":
 			_press_sea_pick(action.get("pick", {}))
+		"coffee_sit", "coffee_talk", "coffee_stand":
+			_activate_coffee_action(action)
 		"spot":
 			_open_spot_bubbles(action.get("node"))
 
@@ -2059,6 +2088,9 @@ func _on_click_command(command: String) -> void:
 	if _title_active or (sleep_cycle != null and sleep_cycle.busy): return
 	if building_controller!=null and building_controller.active and command not in ["craft","save"]: building_controller.close()
 	if not Scope.command_enabled(command): return
+	if actor_controller.is_bar_seated() and command in ["craft", "building_workshop", "appearance"]:
+		hud.toast("请先从吧凳起身")
+		return
 	if is_instance_valid(room_decoration) and room_decoration.is_open() and command not in ["room_exit", "save", "load_menu", "load", "reset"]:
 		if command == "cancel": room_decoration.close()
 		return
@@ -2127,6 +2159,7 @@ func _on_click_command(command: String) -> void:
 
 ## 按下必须发生在世界里；拖出去再拖回来也仍是拖动。
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(interactor): interactor.observe_interact_release(event)
 	if is_instance_valid(room_decoration): room_decoration.track_pointer(event)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_world_press = false
@@ -2231,11 +2264,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if world_key == KEY_K:
-			building_controller.open_keyboard()
+			if not actor_controller.is_bar_seated(): building_controller.open_keyboard()
 			get_viewport().set_input_as_handled()
 			return
 		if world_key == KEY_Q and actor_controller.mode() == 0:
-			if interactor.cycle_target(-1 if event.shift_pressed else 1):
+			if actor_controller.is_bar_seated():
+				coffehouse_gameplay.cycle_seated_action()
+			elif interactor.cycle_target(-1 if event.shift_pressed else 1):
 				if prompt != null: prompt._finish_left = 0.0
 			else: hud.toast("附近没有可操作物件")
 			get_viewport().set_input_as_handled()
@@ -2246,10 +2281,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			hud.toast("镜头已回到小船" if subject == boat else "镜头已回到角色")
 			get_viewport().set_input_as_handled()
 			return
-	# E：上下船 / 海面打捞（SEA-INTERACT-R13 / R15）。有交互焦点时不抢 —— 那时 E 是采集。
-	if event is InputEventKey and event.pressed and not event.echo \
-			and (event as InputEventKey).physical_keycode == KEY_E:
-		if _press_boat_key():
+	# E：与可点击的近距提示共用仲裁；普通采集仍由 Interactor 处理。
+	if event is InputEventKey and event.is_action_pressed("interact"):
+		var action := _near_action()
+		if str(action.get("kind", "")).begins_with("coffee_"):
+			if not interactor.waiting_for_release(): _activate_coffee_action(action)
+			get_viewport().set_input_as_handled()
+			return
+		if _press_boat_key(action):
 			get_viewport().set_input_as_handled()
 			return
 	if event is InputEventMouseButton:
@@ -2261,7 +2300,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_world_press = true
 		elif _world_press and not _dragged and _press_pos.distance_to(mb.position) < 11.0:
 			_world_press = false
-			if dive.active:
+			if dive.active or (actor_controller.is_bar_seated() and input_blocked()):
 				return
 			# 点击角色身边的交互图标。
 			if hover != null:
@@ -2360,7 +2399,7 @@ func _formal_berth_position(_location: Vector3) -> Vector3:
 	return _formal_berth_candidate(true, 4.5, false).get("park", Vector3.INF)
 
 func _formal_berth_result(afloat: bool) -> Dictionary:
-	if boat == null or player == null or _boat_key_left > 0.0 or input_blocked() or (dive != null and dive.active):
+	if boat == null or player == null or actor_controller.is_bar_seated() or _boat_key_left > 0.0 or input_blocked() or (dive != null and dive.active):
 		return {}
 	if building_controller != null and building_controller.active: return {}
 	if _pick_phase != PICK_PHASE_IDLE or not _surface_has_focus: return {}
@@ -2442,9 +2481,8 @@ func _sea_pick_candidate() -> Dictionary:
 ## E 的总入口：读近距仲裁的同一份结果。
 ##
 ## 提示、图标和按键分派共用 `_near_action()` 的结果。
-func _press_boat_key() -> bool:
+func _press_boat_key(action: Dictionary) -> bool:
 	if input_blocked(): return false
-	var action := _near_action()
 	match str(action.get("kind", "")):
 		"boat_board", "boat_leave": return _toggle_boat_by_key()
 		"pick": return _press_sea_pick(action.get("pick", {}))
@@ -2467,6 +2505,9 @@ func _boat_shortcut_text(arbitrated: Variant = null) -> String:
 		"boat_board": return "上船"
 		"boat_leave": return "上岸"
 		"pick": return "捕鱼" if str(action.get("pick", {}).get("type", "")) == "fish" else "打捞"
+		"coffee_sit": return "坐下 · 吧台座位"
+		"coffee_talk": return "与咖啡师交谈 · Q 切换起身"
+		"coffee_stand": return "起身 · Q 切换交谈"
 		"spot": return ""
 	return ""
 
@@ -2654,7 +2695,7 @@ func _try_salvage() -> void:
 
 
 func _on_dive() -> void:
-	if _title_active or dive.switching: return
+	if _title_active or dive.switching or actor_controller.is_bar_seated(): return
 	if boat.starts_sailing():
 		hud.toast("先靠岸或停船再潜水")
 		return
@@ -2736,6 +2777,7 @@ func _on_energy_exhausted() -> void:
 	var energy_generation: int = Economy.energy.generation
 	_exhausted_rest = true
 	_cancel_action()
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.close_dialogue()
 	hud.show_dialogue("我", "啊，太累了，今天需要休息了。")
 	await get_tree().create_timer(EXHAUSTED_LINE_SECONDS).timeout
 	if generation != _exhausted_generation or not is_inside_tree(): return
@@ -2810,12 +2852,13 @@ func _process(delta: float) -> void:
 	# 交互只在岸上、站定时开放：船上/航行中/潜水都不该出现采集提示。
 	if interactor != null:
 		interactor.set_interaction_context("room" if inside_room else ("shore" if actor_controller.mode() == GameState.Mode.ASHORE else "sea"))
-		interactor.active = (not dive.active) and (not _walking) \
+		interactor.active = (not dive.active) and (not _walking) and not actor_controller.is_bar_seated() \
 			and GameState.mode == GameState.Mode.ASHORE and not input_blocked()
 	# One read-only arbitration per presentation update; actual input paths still
 	# re-query immediately and never consume a cross-frame target cache.
 	var near_action := _near_action()
 	if prompt != null:
+		prompt.enabled = str(near_action.get("kind", "")).begins_with("coffee_")
 		prompt.shortcut = _boat_shortcut_text(near_action)
 		prompt.unavailable_hint = ""
 		if near_action.is_empty() and actor_controller.mode() in [0, 1, 2]:
@@ -2921,7 +2964,7 @@ func _setup_quick_tools() -> void:
 
 func _quick_tools_context() -> Dictionary:
 	var own_menu: bool = quick_tools != null and quick_tools.is_open()
-	var blocked := _gameplay_input_blocked(own_menu)
+	var blocked := _gameplay_input_blocked(own_menu) or actor_controller.is_bar_seated()
 	if building_controller != null and building_controller.active: blocked = true
 	if dive != null and (dive.active or dive.switching): blocked = true
 	if room_service != null and room_service.inside: blocked = true
@@ -3251,6 +3294,32 @@ func _setup_npc_systems() -> void:
 	world_clock.changed.connect(_on_npc_clock_changed)
 	_setup_garden_greetings()
 
+func _setup_coffehouse() -> void:
+	var facility := get_node_or_null("World/SeaStructures/coffehouse") as Node3D
+	if facility == null: return
+	coffehouse_gameplay = preload("res://src/interaction/coffehouse_gameplay.gd").new()
+	coffehouse_gameplay.name = "CoffehouseGameplay"
+	facility.add_child(coffehouse_gameplay)
+	coffehouse_gameplay.bind(facility, actor_controller, hud.dialogue, _coffehouse_input_available)
+	coffehouse_gameplay.modal_changed.connect(_on_npc_modal_changed)
+
+func _coffehouse_input_available() -> bool:
+	return _surface_has_focus and not get_tree().paused and not input_blocked() \
+		and not room_service.inside and not dive.active and not building_controller.active
+
+func _activate_coffee_action(action: Dictionary) -> void:
+	if not _coffehouse_input_available(): return
+	var result: Dictionary
+	if action.kind == "coffee_stand":
+		result = coffehouse_gameplay.stand()
+	else:
+		var spot: Node3D = action.get("node")
+		if not is_instance_valid(spot): return
+		result = spot.interact(interactor)
+	interactor.require_release()
+	if result.has("blocked"): hud.toast(str(result.blocked))
+	if prompt != null: prompt.focus_changed(null)
+
 func _setup_workshop() -> void:
 	workshop_host = WorkshopHostScript.new()
 	workshop_host.name = "WorkshopHost"
@@ -3263,6 +3332,7 @@ func _setup_workshop() -> void:
 		"after_close": _workshop_after_close})
 
 func _workshop_can_open() -> String:
+	if actor_controller.is_bar_seated(): return "请先从吧凳起身"
 	if _title_active: return "标题或开场流程进行中"
 	if sleep_cycle != null and sleep_cycle.busy: return "睡觉过场进行中"
 	if dive != null and (dive.active or dive.switching): return "潜水或地图切换进行中"
@@ -3319,15 +3389,19 @@ func _npc_world_query() -> Dictionary:
 	return snapshot
 
 func _npc_owned_modal() -> bool:
-	return (npc_world_presenter != null and npc_world_presenter.is_modal()) or (shop_panel != null and shop_panel.is_open()) or (npc_career_panel != null and npc_career_panel.is_open()) or (_npc_previous_modal_query.is_valid() and _npc_previous_modal_query.call())
+	return (is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking()) or (npc_world_presenter != null and npc_world_presenter.is_modal()) or (shop_panel != null and shop_panel.is_open()) or (npc_career_panel != null and npc_career_panel.is_open()) or (_npc_previous_modal_query.is_valid() and _npc_previous_modal_query.call())
 
 func _npc_close_modal() -> void:
-	if shop_panel != null and shop_panel.is_open(): shop_panel.close()
+	if is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking(): coffehouse_gameplay.close_dialogue()
+	elif shop_panel != null and shop_panel.is_open(): shop_panel.close()
 	elif npc_career_panel != null and npc_career_panel.is_open(): npc_career_panel.close()
 	elif npc_world_presenter != null and npc_world_presenter.is_modal(): npc_world_presenter.cancel_session()
 	elif _npc_previous_modal_close.is_valid(): _npc_previous_modal_close.call()
 
 func _npc_modal_input(event: InputEvent) -> bool:
+	if event is InputEventKey and is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking():
+		if _surface_movement_held(): _boat_wait_for_neutral = true
+		return coffehouse_gameplay.handle_dialogue_key(event)
 	if shop_panel != null and shop_panel.is_open(): return shop_panel.handle_input(event)
 	if npc_career_panel != null and npc_career_panel.is_open(): return npc_career_panel.handle_input(event)
 	if npc_world_presenter != null and npc_world_presenter.is_modal(): return npc_world_presenter.handle_input(event)
@@ -3503,7 +3577,7 @@ func _on_npc_interaction_requested(npc_id: String = "") -> Dictionary:
 			if Vector2(offset.x, offset.z).length_squared() > 0.0001:
 				player.rotation.y = atan2(offset.x, offset.z)
 	return {
-		"enabled": not _title_active and not _exhausted_rest and not actor_controller.climbing()
+		"enabled": not _title_active and not _exhausted_rest and not actor_controller.climbing() and not actor_controller.is_bar_seated()
 			and not room_controller.busy and (dive == null or not dive.active)
 			and (building_controller == null or not building_controller.active)
 			and not hud.is_panel_open() and not hud.menu.active and not hud.menu.external_open()
@@ -3648,6 +3722,7 @@ func capture_world_state() -> Dictionary:
 			"boat":[parked.x,parked.y,parked.z,boat.rotation.y],
 			"player":[door_pose.x,door_pose.y,door_pose.z]}
 	var p := player.global_position
+	if actor_controller.is_bar_seated(): p = actor_controller.bar_standing_feet()
 	var b := boat.position
 	return {"zone":GameState.current_zone,"landing":GameState.landing_id,"mode":actor_controller.mode(),"far_sea":GameState.far_sea_unlocked,"boat":[b.x,b.y,b.z,boat.rotation.y],"player":[p.x,p.y,p.z] if actor_controller.mode()==0 else []}
 
@@ -4031,7 +4106,7 @@ func _play_arrival_monologue(traveler_name: String) -> void:
 	])
 
 func _begin_avatar_edit() -> void:
-	if avatar_session.active() or actor_controller.mode()==3: return
+	if avatar_session.active() or actor_controller.mode()==3 or actor_controller.is_bar_seated(): return
 	_cancel_action()
 	cam_panel.set_open(false); grade.set_open(false)
 	if hud.is_panel_open(): hud.toggle_panel()
@@ -4072,6 +4147,9 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 	var unreachable: String = _land_reach_reason(spot)
 	if unreachable != "":
 		hud.toast(unreachable)
+		return
+	if spot.get_meta("coffehouse_action", false):
+		_activate_coffee_action({"kind": "coffee_spot", "node": spot})
 		return
 	# 居民对话及单动作纪念品不再额外弹菜单。
 	if spot.has_signal("npc_requested") or str(spot.id).begins_with("keepsake/"):
@@ -4130,6 +4208,11 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 func _land_reach_reason(spot: Node3D) -> String:
 	if not is_instance_valid(spot) or actor_controller.mode() != GameState.Mode.ASHORE:
 		return "请先上岸"
+	if spot.get_meta("coffehouse_action", false):
+		if actor_controller.is_bar_seated():
+			return "" if spot.can_interact() else "请先从吧凳起身"
+		return "" if spot.can_interact() and interactor.is_within_reach(spot) else "请先到吧台座位外侧"
+	if actor_controller.is_bar_seated(): return "请先从吧凳起身"
 	if not interactor.is_within_reach(spot): return "请走近后互动"
 	return ""
 
@@ -4258,6 +4341,7 @@ func _outdoor_nodes() -> Array:
 
 
 func _close_owned_modals() -> void:
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.close_dialogue()
 	if is_instance_valid(room_decoration): room_decoration.close()
 	if shop_panel != null: shop_panel.close()
 	if npc_career_panel != null: npc_career_panel.close()

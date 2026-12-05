@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+  "name": "屋顶种植箱",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/roof_planter_box.blend",
+  "source_sha256": "0e95a1204efd84a4a3450e8725a50b1efe31790cbfee47a10f24057f18e09790",
+  "manifest": "art_source/scenes/coffehouse/v002/components/roof_planter_box.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/roof_planter_box/v002/roof_planter_box.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/roof_planter_box.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.7559999823570251,
+      -0.520799994468689,
+      0.0
+    ],
+    "max_m": [
+      0.7559999823570251,
+      0.4536000192165375,
+      0.5493599772453308
+    ],
+    "size_m": [
+      1.5119999647140503,
+      0.9744000136852264,
+      0.5493599772453308
+    ]
+  },
+  "asset_key": "roof_planter_box",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/roof_planter_box.blend",
+    "source_sha256": "fe5d65e4734b2ddda687389d737f37ba067237856ab16705672efe3f27c4aaa3",
+    "manifest": "art_source/scenes/coffehouse/v001/components/roof_planter_box.manifest.json"
+  },
+  "runtime_sha256": "4d57a50d02fc1d9901cfe4db593d4b2824c16910e9a6f369a794dec9305a08af",
+  "prefab_sha256": "61efb42e97f1e8881d4a9ebeaa2c5c5fe796534cf317ff71d9ebea18be47ad53",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-ROOF-PLANTER-BOX",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

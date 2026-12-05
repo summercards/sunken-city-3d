@@ -52,7 +52,12 @@
     "editor-scene-assembly",
     "editor-building-attachments",
     "editor-workshop-attachments",
-    "formal-facility-berths"
+    "formal-facility-berths",
+    "coffehouse-scene",
+    "coffehouse-blocking",
+    "coffehouse-main",
+    "coffehouse-gameplay",
+    "visual-coffehouse"
   ]
 }
 ```
@@ -867,3 +872,11 @@ R98 同一底图与索引已打包成 [单文件网页](../../../web/sea-surface
 |---|---|
 | SEA-WORLD-R22 | 2026-12-04 用户明确「主场景建筑位置全部为有意手动调整，以手动调整为准」，据此不把任何结构抬回水线迁就旧断言。用 `godot/tools/probe_facility_berths.gd` 实测：`tunnel_floor_03` 泊位高出水面 −5.079、`rooftop_arcade` −10.420（停船位离落点 12.62 m，已出触发盒）、`neon_garden_quarter` −8.482，船体固定浮于 y=1.12，上述泊位无法交接；`water_building_005` 泊位 +0.451、停船位 +0.264，按水面停放的船与放大后的码头相交，`check_park_clearance` 拒绝。新增 `godot/tests/fixtures/berth_acceptance.json` 与读取脚本，测试对已登记泊位改断言「高度与登记一致且确实仍不可用」，未登记泊位仍按 0.30 m 与可交接要求；数值漂移即失败并提示移出登记表，不允许记录悄悄过期。`town-tunnel-03` 35/0、`water-building-005-access` 25/0、`formal-facility-berths` 97/0。[登记与取舍](../../development/2026-12-04_p1_berth_acceptance.md) |
 | SEA-WORLD-R13 | 同轮删去 `town-tunnel-03` 里与手摆冲突的「位于 01 以东」「1:1 缩放」「原点贴合水线」「东西轴分离」五条断言，改为「两栋包围盒不重叠」与「缩放均匀」两条真实不变量；顺带修正该套件自身缺陷：`dock.position += Vector3.RIGHT` 的世界位移应按父级 basis 换算，原断言在带旋转/缩放的父级下必然失败。[取舍](../../development/2026-12-04_p1_berth_acceptance.md) |
+
+## 2026-12-05 咖啡屋 v002 正式场景与通路
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-WORLD-R100 | `main.tscn` 字节未改，沿用 `World/SeaStructures/coffehouse` 与原区块、主泊位 ID。新版 50 包装场景、角色实体（layer 8192）和船壳接触（layer 4096）分别交付；水域占用按实际结构含外伸踏台、外挂净水设备派生，龙骨仍 `visual_only`。局部水线 0、甲板 1.5876 m、低踏台 0.35 m；六级可见踏步由约 27.47° 连续实体坡支撑。52 个甲板中心域矩形连通 10.3104 m²，四个 Stand 均可从坡顶双向到达。正式场景 137/0、阻挡 94/0、最终 Main 33/0、正式泊位 106/0、玩法 115/0，均退出 0；船壳／低踏台占地覆盖 84%／100%，最近其他海上结构净空 13.92 m，停船位及外侧 6 m 进场通过。房门和屋顶保留展示、不登记行走面。摆位见 [实测账本](placed_positions.md)，[第六轮交付与验证](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |
+
+实窗 25/0，8 张真实场景图；首次 Main 专项的退出泄漏已在唯一 Main 实例的测试夹具中修正并独立复验。既有设施的降级泊位登记及家园远船偶发断言不改，本轮不签署所有海域通路。

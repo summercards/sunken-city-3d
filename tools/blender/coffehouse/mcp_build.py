@@ -9,7 +9,8 @@ from mcp.client.stdio import stdio_client
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = ROOT / 'art_source/scenes/coffehouse/v001'
+VERSION = os.environ.get('SEA_CFH_VERSION', 'v002')
+OUT = ROOT / 'art_source/scenes/coffehouse' / VERSION
 PALETTE = ROOT / 'art_source/shared/palettes/sea_cozy_8x8_512.png'
 STAGES = ('mesh', 'boat', 'arch', 'fittings', 'furniture', 'plants', 'house', 'motion')
 STAGE_FILES = {
@@ -37,8 +38,9 @@ def builder_map(parts):
 
 def build_codes():
     plan = json.loads((OUT / 'component_plan.json').read_text(encoding='utf-8'))
-    constants = ('PALETTE = %r\nDEST = %r\nCOLORS = %r\nPLAN = %r\n'
-                 % (str(PALETTE), str(OUT / 'coffehouse.blend'), palette_colors(), plan['components']))
+    constants = ('PALETTE = %r\nDEST = %r\nCOLORS = %r\nPLAN = %r\nLAYOUT = %r\nBASE_SOURCE = %r\n'
+                 % (str(PALETTE), str(OUT / 'coffehouse.blend'), palette_colors(), plan['components'],
+                    plan.get('layout_revision', {}), str(OUT.parent / 'v001/coffehouse.blend')))
     mesh = (HERE / 'mesh.py').read_text(encoding='utf-8')
     parts = {name: (HERE / (name + '.py')).read_text(encoding='utf-8') for name in
              ('boat', 'arch', 'fittings', 'furniture', 'plants', 'house', 'motion')}
@@ -60,13 +62,17 @@ def build_codes():
     head = ('ARCHITECTURE_BUILDERS = %r\nFURNITURE_BUILDERS = %r\nPLANT_BUILDERS = %r\n'
             % (groups['architecture'], groups['furniture'], groups['plants']))
     house = parts['house']
-    common = constants + mesh + '\n' + parts['motion'] + '\n' + head
+    # Each operation has only the functions it uses. Keep the modelling stages
+    # below the server's script-size limit; animation belongs to assembly only.
+    preparation = (house[:house.index('def path(')] + '\n' +
+                   house[house.index('def initialize():'):house.index('def finish_assembly():')])
+    common = constants + mesh + '\n' + head
     codes = {
         'architecture': (common + registry(groups['architecture']) + parts['boat'] + '\n' + parts['arch'] + '\n'
-                         + parts['fittings'] + '\n' + house + '\ninitialize()\nbuild_all()\n'),
+                         + parts['fittings'] + '\n' + preparation + '\ninitialize()\nbuild_all()\n'),
         'interior': (common + registry(groups['furniture'] + groups['plants']) + parts['furniture'] + '\n'
-                     + parts['plants'] + '\n' + house + '\nrecover()\nbuild_all()\n'),
-        'assembly': (common + house + '\nfinish_assembly()\n'),
+                     + parts['plants'] + '\n' + preparation + '\nrecover()\nbuild_all()\n'),
+        'assembly': (common + parts['motion'] + '\n' + house + '\nfinish_assembly()\n'),
     }
     return codes
 

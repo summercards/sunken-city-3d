@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BED",
+  "name": "卧室床铺",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bed.blend",
+  "source_sha256": "0770b72f689734855a8e6418f767b163ffa592f9ad2d9b81cbebcdd62e919457",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bed.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bed/v002/bed.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bed.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -1.3944000005722046,
+      -0.9156000018119812,
+      0.0
+    ],
+    "max_m": [
+      1.3775999546051025,
+      0.9156000018119812,
+      1.3272000551223755
+    ],
+    "size_m": [
+      2.771999955177307,
+      1.8312000036239624,
+      1.3272000551223755
+    ]
+  },
+  "asset_key": "bed",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bed.blend",
+    "source_sha256": "1216014ac7bc266091eeb235a938e4249d8f8f8e6b72431d2ca80bdc89d29efa",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bed.manifest.json"
+  },
+  "runtime_sha256": "40aab05108b94a28e02592e21d1e41f373c4b569d518d55ae2e9b1a411eb0d25",
+  "prefab_sha256": "019defc88b511585468a8c5e005ea3fd4278fa864990cd9c24f5cf15e22c93da",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BED",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

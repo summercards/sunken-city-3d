@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-STRAW-CUP",
+  "name": "吸管杯",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/straw_cup.blend",
+  "source_sha256": "6d5bbee4cb9d7c764513dbb4857b2e0ad84262132eadd09090bdfd559253d70a",
+  "manifest": "art_source/scenes/coffehouse/v002/components/straw_cup.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/straw_cup/v002/straw_cup.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/straw_cup.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.08124999701976776,
+      -0.07727333903312683,
+      0.0
+    ],
+    "max_m": [
+      0.08124999701976776,
+      0.07727333903312683,
+      0.3009786903858185
+    ],
+    "size_m": [
+      0.16249999403953552,
+      0.15454667806625366,
+      0.3009786903858185
+    ]
+  },
+  "asset_key": "straw_cup",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/straw_cup.blend",
+    "source_sha256": "ee8c794d6f5a98d297c2a719ea8a5fd0099ad6caadadea8380280b4551c59732",
+    "manifest": "art_source/scenes/coffehouse/v001/components/straw_cup.manifest.json"
+  },
+  "runtime_sha256": "2d821aca9ec699f354cfb138fc55a4b493932bd470c919b4862ca169e7305b5e",
+  "prefab_sha256": "89cd15988b7f1067d4d09e57e1e6c860d55d60501763e4ea5203626e4ca1f812",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-STRAW-CUP",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

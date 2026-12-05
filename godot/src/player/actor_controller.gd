@@ -29,6 +29,10 @@ var move_intent := Vector3.ZERO
 var move_velocity := Vector3.ZERO
 ## Shift 小跑只改变岸上自由行走的目标速度；不读键，Main 每帧写入。
 var sprint_held := false
+var _bar_seat: Marker3D
+var _bar_stand: Marker3D
+var _bar_entry_feet := Vector3.INF
+var _bar_support = preload("res://src/navigation/berth_transfer.gd").new()
 
 func configure(body: Node3D, boat: Node3D, root: Node3D, interaction: Node, boundary: Dictionary) -> void:
 	actor = body
@@ -44,6 +48,7 @@ func configure(body: Node3D, boat: Node3D, root: Node3D, interaction: Node, boun
 		"climbing":preload("res://src/player/states/climbing.gd").new(),
 		"ashore_idle":preload("res://src/player/states/ashore_idle.gd").new(),
 		"strolling":preload("res://src/player/states/strolling.gd").new(),
+		"bar_seated":preload("res://src/player/states/bar_seated.gd").new(),
 		"interacting":preload("res://src/player/states/interacting.gd").new(),
 		"boarding":preload("res://src/player/states/boarding.gd").new(),
 		"boat_idle":preload("res://src/player/states/boat_idle.gd").new(),
@@ -52,9 +57,10 @@ func configure(body: Node3D, boat: Node3D, root: Node3D, interaction: Node, boun
 	var edges := {
 		"sleeping":["ashore_idle"],
 		"climbing":["ashore_idle"],
-		"ashore_idle":["strolling","boarding","diving","interacting","climbing"],
+		"ashore_idle":["strolling","boarding","diving","interacting","climbing","bar_seated"],
 		"strolling":["ashore_idle","strolling","boarding"],
 		"interacting":["ashore_idle","boarding","diving"],
+		"bar_seated":["ashore_idle"],
 		"boarding":["boat_idle"], "boat_idle":["sailing","diving","boarding"],
 		"sailing":["boat_idle"], "diving":["boat_idle","ashore_idle"]}
 	machine.transitioned.connect(_transitioned)
@@ -83,12 +89,74 @@ func walking() -> bool: return machine.current == "strolling"
 func strolling() -> bool: return walking()
 func climbing() -> bool: return machine.current == "climbing"
 func state_id() -> String: return machine.current
+func bar_seat() -> Marker3D: return _bar_seat if machine.current == "bar_seated" else null
+func is_bar_seated() -> bool: return machine.current == "bar_seated"
+
+const BAR_ENTRY_RADIUS := 0.65
+const BAR_FOOTING_TOLERANCE := 0.14
+
+func bar_entry_feet(seat: Marker3D, stand: Marker3D) -> Vector3:
+	if machine.current != "ashore_idle" or not is_instance_valid(seat) or not is_instance_valid(stand): return Vector3.INF
+	if actor.global_position.distance_to(stand.global_position) > BAR_ENTRY_RADIUS: return Vector3.INF
+	var outward := stand.global_position - seat.global_position
+	var approach := actor.global_position - seat.global_position
+	if Vector2(outward.x, outward.z).normalized().dot(Vector2(approach.x, approach.z)) < 0.20: return Vector3.INF
+	var tolerance := BAR_FOOTING_TOLERANCE
+	var feet: Vector3 = _bar_support.safe_feet(actor, stand.global_position, tolerance, tolerance)
+	var entry: Vector3 = _bar_support.safe_feet(actor, actor.global_position, tolerance, tolerance)
+	if not feet.is_finite() or not entry.is_finite() or absf(feet.y - entry.y) > 0.06: return Vector3.INF
+	var offset := feet - entry
+	var from := Transform3D(actor.global_basis, entry + Vector3.UP * 0.02)
+	if offset.length() > 0.015 and actor.test_move(from, offset, null, 0.002): return Vector3.INF
+	return entry
+
+func sit_at_bar(seat: Marker3D, stand: Marker3D) -> bool:
+	var entry := bar_entry_feet(seat, stand)
+	if not entry.is_finite(): return false
+	clear_interaction()
+	move_intent = Vector3.ZERO
+	move_velocity = Vector3.ZERO
+	_bar_entry_feet = entry
+	_bar_seat = seat
+	_bar_stand = stand
+	actor.set_grounded_motion(false)
+	actor.global_transform = Transform3D(seat.global_basis.orthonormalized(), seat.global_position + Vector3.UP * 0.02)
+	actor.reset_physics_interpolation()
+	return machine.change("bar_seated")
+
+func bar_standing_feet() -> Vector3:
+	if not is_bar_seated(): return Vector3.INF
+	var tolerance := BAR_FOOTING_TOLERANCE
+	if is_instance_valid(_bar_stand):
+		var feet: Vector3 = _bar_support.safe_feet(actor, _bar_stand.global_position, tolerance, tolerance)
+		if feet.is_finite(): return feet
+	if _bar_entry_feet.is_finite():
+		return _bar_support.safe_feet(actor, _bar_entry_feet, tolerance, tolerance)
+	return Vector3.INF
+
+func stand_from_bar() -> bool:
+	if not is_bar_seated(): return false
+	var feet := bar_standing_feet()
+	if not feet.is_finite(): return false
+	actor.global_position = feet
+	actor.reset_physics_interpolation()
+	_clear_bar_markers()
+	return machine.change("ashore_idle")
+
+func _clear_bar_markers() -> void:
+	_bar_seat = null
+	_bar_stand = null
+	_bar_entry_feet = Vector3.INF
+
 func tick(delta: float) -> void:
+	if is_bar_seated() and is_instance_valid(_bar_seat):
+		actor.global_transform = Transform3D(_bar_seat.global_basis.orthonormalized(), _bar_seat.global_position + Vector3.UP * 0.02)
 	if actor.grounded_motion_enabled and machine.current in ["ashore_idle", "interacting"]:
 		actor.move_on_scene(Vector3.ZERO, delta)
 	machine.tick(delta)
 
 func climb_ladder(start: Vector3, end: Vector3, subject: Node3D) -> Dictionary:
+	if is_bar_seated(): return {"blocked": "请先从吧凳起身"}
 	if subject == null or not is_instance_valid(subject):
 		return {"blocked": "梯子已经不在了"}
 	if mode() != 0 or (ports.has("input_blocked") and bool(ports.input_blocked.call())):
@@ -127,7 +195,7 @@ func set_move_intent(dir: Vector3) -> void:
 	if move_intent == Vector3.ZERO:
 		set_sprint_held(false)
 		return
-	if mode() != 0 or machine.current in ["diving","sleeping","boarding","interacting","climbing"]:
+	if mode() != 0 or machine.current in ["diving","sleeping","boarding","interacting","climbing","bar_seated"]:
 		move_intent = Vector3.ZERO
 		set_sprint_held(false)
 		return
@@ -140,7 +208,7 @@ func set_move_intent(dir: Vector3) -> void:
 		machine.change("strolling")
 
 func interact_here(target: Node3D, command := Callable()) -> bool:
-	if mode() != 0 or not interactor.candidates().has(target): return false
+	if mode() != 0 or is_bar_seated() or not interactor.candidates().has(target): return false
 	clear_interaction()
 	if not machine.change("interacting", {}, true): return false
 	interaction_target = target
@@ -185,13 +253,17 @@ func cancel() -> void:
 	if is_instance_valid(actor):
 		actor.walk_speed_ratio = 0.0
 		if actor.has_method("set_sprinting"): actor.set_sprinting(false)
-	if mode() == 3: return
+	# 通用取消（开背包、尝试读档）不是实际起身或恢复。
+	if mode() == 3 or is_bar_seated(): return
 	if mode() == 2: vessel.stop_drive()
 	machine.change("ashore_idle" if mode()==0 else "boat_idle",{},true)
 
 func reconcile_mode(value: int) -> void:
 	# Compatibility projection for old debug/test entry points; normal commands own transitions.
 	if value == mode(): return
+	if is_bar_seated():
+		mode_changed.emit(mode())
+		return
 	var next: String = ["ashore_idle","boat_idle","sailing","diving"][clampi(value,0,3)]
 	machine.change(next,{},true)
 
@@ -208,6 +280,8 @@ func complete_interaction() -> void:
 
 func begin_sleep() -> void:
 	cancel()
+	# 清净空被临时堵住时，保留坐姿直到黑幕中的 restore_pose。
+	if is_bar_seated() and not stand_from_bar(): return
 	machine.change("sleeping",{},true)
 
 func snapshot() -> Dictionary:
@@ -222,5 +296,7 @@ func restore_pose(data: Dictionary) -> void:
 		actor.global_position = Vector3(pos[0],pos[1],pos[2])
 	else:
 		board.execute(self)
+	_clear_bar_markers()
 	actor.set_diving(false)
 	machine.change("ashore_idle" if ashore else "boat_idle",{},true)
+	actor.reset_physics_interpolation()

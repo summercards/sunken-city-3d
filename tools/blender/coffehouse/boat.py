@@ -134,13 +134,24 @@ def build_hull_shell():
     # 船尾横梁
     box('transom board', (4.66, 0, 0.30), (0.14, hull_w(4.70, 0.30) * 2, 0.9), 'wood_dark', b=0.04)
     box('transom cap', (4.72, 0, 0.78), (0.20, hull_w(4.70, 0.78) * 2 + 0.06, 0.12), 'bark', b=0.03)
+    if LAYOUT:
+        # The wider stern can now be reached on foot. Close its exposed edge
+        # with a warm timber/rope rail; the low boarding dock stays open.
+        for i,y in enumerate((-1.36,-.68,0,.68,1.36)):
+            box('stern rail post %d'%i,(4.58,y,1.13),(.14,.14,.52),'wood_mid',b=.022)
+            box('stern rail cap %d'%i,(4.58,y,1.41),(.18,.18,.07),'coral',b=.014)
+        for z,r,col in ((1.16,.03,'sand'),(1.38,.048,'bark')):
+            tube('stern rail %.2f'%z,[(4.58,-1.40,z),(4.58,1.40,z)],r,col,sides=8)
 
 
 def build_deck_floor():
     part('deck_floor')
     # 甲板实体：板厚 0.2，顶面 +0.9。
+    # The solid substrate closes deep plank seams at the enlarged scale. The
+    # visible seam remains 2.2cm below the boards, within the five-point foot check.
+    core_top = DECK_Z + (0.032 if LAYOUT else 0.0)
     rings = [[(x, -deck_w(x), DECK_Z - 0.20), (x, deck_w(x), DECK_Z - 0.20),
-              (x, deck_w(x), DECK_Z), (x, -deck_w(x), DECK_Z)] for x in XS]
+              (x, deck_w(x), core_top), (x, -deck_w(x), core_top)] for x in XS]
     loft('deck slab core', rings, 'wood_mid', 'Matte', 0.02)
     # 逐块铺板（板宽 0.89、拼缝 0.026、节距 0.92），按船形裁短。
     pitch, width = 0.92, 0.894
@@ -161,6 +172,9 @@ def build_deck_floor():
 
 def build_boarding_platform():
     part('boarding_platform')
+    if LAYOUT:
+        wide_boarding_platform()
+        return
     # 登船踏台：地板顶 +0.3、板底 +0.1（按水上临水平台基准），板厚 0.2。
     cx = 1.35
     cy = -2.95
@@ -177,3 +191,49 @@ def build_boarding_platform():
         box('boarding pontoon strap %d' % k, (cx + sx, cy, 0.06), (0.16, 0.60, 0.08), 'steel', b=0.01, mat='Metal')
     # 踏台外沿橙色防撞条
     box('boarding edge guard', (cx, cy - 0.46, 0.20), (1.80, 0.06, 0.14), 'coral', b=0.02)
+
+
+def wide_boarding_platform():
+    # v002: low dock follows the real boat, not the enlarged cabin floor.
+    r = LAYOUT['ramp']
+    low = LAYOUT['platform_surface_m']
+    high = LAYOUT['deck_surface_m']
+    cx, outer, inner = r['center_x'], r['platform_outer_z'], r['platform_inner_z']
+    cy = -(outer+inner)*0.5
+    width, depth = r['platform_width'], outer-inner
+    box('boarding platform slab', (cx,cy,low-.15),(width,depth,.20),'wood_mid',b=.035)
+    for i in range(7):
+        pitch = depth/7
+        box('boarding platform board %d' % i,(cx,-inner-(i+.5)*pitch,low-.025),
+            (width-.06,pitch-.018,.05),('wood','honey','wood_light')[i%3],b=.01)
+    # Let the substrate rise into the seams, but NOT to the visible top faces.
+    # The outer lip is open for the boat; step-side handrails protect the ascent.
+    box('boarding platform seam support',(cx,cy,low-.045),(width-.08,depth-.04,.065),'wood',b=.008)
+    left,right=r['physical_x']
+    tread_width=right-left
+    flat,foot=r['flat_end_z'],r['foot_z']
+    n=r['step_count']
+    run=(foot-flat)/n
+    rise=(high-low)/n
+    # Flush top entry. Subsequent treads are under the straight nose-line ramp.
+    z0=r['top_z']-.025
+    box('boarding step entry',((left+right)*.5,-(z0+flat)*.5,high-.105),
+        (tread_width,flat-z0,.21),'wood_mid',b=.022)
+    for i in range(n):
+        a,b=flat+i*run,flat+(i+1)*run
+        top=high-(i+1)*rise
+        box('boarding step tread %d'%i,((left+right)*.5,-(a+b)*.5,top-.105),
+            (tread_width,run+.006,.21),('wood','honey','wood_mid')[i%3],b=.021)
+    for k,x in enumerate((left+.035,right-.035)):
+        path_pts=[]
+        for j,z in enumerate((r['top_z']+.06,flat+.08,(flat+foot)*.5,foot-.06,foot+.25)):
+            height=high if z<=flat else low if z>=foot else high-(z-flat)/(foot-flat)*(high-low)
+            box('boarding rail post %d %d'%(k,j),(x,-z,height+.41),(.115,.115,.82),('wood_dark','wood_mid')[k],b=.02)
+            box('boarding rail cap %d %d'%(k,j),(x,-z,height+.84),(.15,.15,.07),'coral',b=.014)
+            path_pts.append((x,-z,height+.84))
+        tube('boarding rail %d'%k,path_pts,.055,'wood_light',sides=8)
+        tube('boarding stringer %d'%k,[(x,-r['top_z'],high-.19),(x,-flat,high-.19),(x,-foot,low-.19)],.12,'bark',sides=8)
+    for i,x in enumerate((cx-.88,cx+.88)):
+        cyl('boarding pontoon %d'%i,(x,cy,-.42),.36,.64,('ocean','teal')[i],sides=12)
+        box('boarding pontoon strap %d'%i,(x,cy,.09),(.24,1.1,.10),'steel',b=.018,mat='Metal')
+    box('boarding edge guard',(cx,-outer+.025,low-.14),(width,.09,.17),'coral',b=.025)

@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/roof_rail/roof_rail.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/roof_rail/v002/roof_rail.glb" id="visual"]
 
 [node name="roof_rail" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-ROOF-RAIL"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "roof_rail"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

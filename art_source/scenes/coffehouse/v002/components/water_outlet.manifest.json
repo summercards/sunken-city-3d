@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-WATER-OUTLET",
+  "name": "船尾排水管",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/water_outlet.blend",
+  "source_sha256": "24590583fe0da347c8568bd539b1451df55c3e98ed0313ed37f231ca56e09758",
+  "manifest": "art_source/scenes/coffehouse/v002/components/water_outlet.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/water_outlet/v002/water_outlet.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/water_outlet.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      7.425600051879883,
+      -2.562000036239624,
+      0.0
+    ],
+    "max_m": [
+      8.382719039916992,
+      -2.058000087738037,
+      1.3509330749511719
+    ],
+    "size_m": [
+      0.9571189880371094,
+      0.5039999485015869,
+      1.3509330749511719
+    ]
+  },
+  "asset_key": "water_outlet",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/water_outlet.blend",
+    "source_sha256": "75218d69cdfe0558e63d10783fa8b66a831f6bf93945944cd0339a84566c3fed",
+    "manifest": "art_source/scenes/coffehouse/v001/components/water_outlet.manifest.json"
+  },
+  "runtime_sha256": "c55b0b3c7996fea6a28a203c138cea5337c813228fad0f899db9527081865557",
+  "prefab_sha256": "057d9326df1bd2c8c6eb541017355a2f7b617505c98d12ef60a3a825eba6cec0",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-WATER-OUTLET",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-WALL-FRAME",
+  "name": "挂画",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/wall_frame.blend",
+  "source_sha256": "e51ace009b5b5f417b457222e8f7d207cac34eb063b795d7b607d3dc59499447",
+  "manifest": "art_source/scenes/coffehouse/v002/components/wall_frame.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/wall_frame/v002/wall_frame.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/wall_frame.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.520799994468689,
+      -0.08399999886751175,
+      0.0
+    ],
+    "max_m": [
+      0.520799994468689,
+      0.041999999433755875,
+      0.7391999959945679
+    ],
+    "size_m": [
+      1.041599988937378,
+      0.12599999830126762,
+      0.7391999959945679
+    ]
+  },
+  "asset_key": "wall_frame",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/wall_frame.blend",
+    "source_sha256": "4933ea9beee6f0fd9043f74c5a33d5ec9ec9db2bf39f2eda880c70221225a1d1",
+    "manifest": "art_source/scenes/coffehouse/v001/components/wall_frame.manifest.json"
+  },
+  "runtime_sha256": "7ea9701465d6e619d81f47a623a17e33e9717e5cfc08fdeec48a03f94d236fc6",
+  "prefab_sha256": "2f9e5706c194f5e822b618a9c74f625f461e73eb28cc8f6e1f3b28e626fe6b93",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-WALL-FRAME",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

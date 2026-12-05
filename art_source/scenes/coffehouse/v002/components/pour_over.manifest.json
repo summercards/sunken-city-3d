@@ -1,0 +1,67 @@
+{
+  "asset_id": "SEA-SCENE-CFH-POUR-OVER",
+  "name": "手冲壶",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "固定设施",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "furnishing"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/pour_over.blend",
+  "source_sha256": "ca173d800a15c94de86779ef728f69ac98280ed21fc7043e042f25500c38cb3d",
+  "manifest": "art_source/scenes/coffehouse/v002/components/pour_over.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/pour_over/v002/pour_over.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/pour_over.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.21441152691841125,
+      -0.11293795704841614,
+      0.0
+    ],
+    "max_m": [
+      0.543749988079071,
+      0.11293795704841614,
+      0.32499998807907104
+    ],
+    "size_m": [
+      0.7581615149974823,
+      0.22587591409683228,
+      0.32499998807907104
+    ]
+  },
+  "asset_key": "pour_over",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/pour_over.blend",
+    "source_sha256": "2d8610f8aa09ade8711f70ccbac3d5ba8f02c5aba7a5b1c29323c8daf13d6e6b",
+    "manifest": "art_source/scenes/coffehouse/v001/components/pour_over.manifest.json"
+  },
+  "runtime_sha256": "5caa1d4fd3ed04b83e3bc1c1a8743f7e1cd5b511d16fce3e689d468ff94e9252",
+  "prefab_sha256": "5736bf4d1f3e5f49632e074710c8f98d564349000ca94cfbf3baca172e2e557d",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-POUR-OVER",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

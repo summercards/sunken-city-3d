@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-AWNING-POLE",
+  "name": "顶棚立柱",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/awning_pole.blend",
+  "source_sha256": "ad59471bcc7ba5ad1db83ca61d1f1820386b4514f606edca6cde35e328b146c0",
+  "manifest": "art_source/scenes/coffehouse/v002/components/awning_pole.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/awning_pole/v002/awning_pole.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/awning_pole.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -5.686129570007324,
+      -3.2998697757720947,
+      0.0
+    ],
+    "max_m": [
+      -4.535999774932861,
+      -1.7850000858306885,
+      4.184974670410156
+    ],
+    "size_m": [
+      1.150129795074463,
+      1.5148696899414062,
+      4.184974670410156
+    ]
+  },
+  "asset_key": "awning_pole",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/awning_pole.blend",
+    "source_sha256": "1fc72fe76e6addf767529157856a3738085948ee54962323a5f97e17443764a6",
+    "manifest": "art_source/scenes/coffehouse/v001/components/awning_pole.manifest.json"
+  },
+  "runtime_sha256": "f721c2fd2e24db12a4cea0c4364780239549039ae73a1a8cdcf77835cf814b36",
+  "prefab_sha256": "d727e1118665774f35f649bb5bc2859fb106a401e68583ec000fc5001e5d9dd2",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-AWNING-POLE",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

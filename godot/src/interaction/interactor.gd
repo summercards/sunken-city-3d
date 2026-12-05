@@ -145,6 +145,14 @@ func require_release() -> void:
 	_cancel_current_action()
 	_wait_release = true
 
+func waiting_for_release() -> bool:
+	return _wait_release
+
+func observe_interact_release(event: InputEvent) -> void:
+	if event.is_action_released("interact"):
+		_wait_release = false
+		_acted_once = false
+
 func cycle_target(direction := 1) -> bool:
 	if not active: return false
 	var scanned := _scan_candidates()
@@ -255,6 +263,8 @@ func update(delta: float, holding: bool) -> void:
 		return
 	if _wait_release and not auto_hold:
 		return
+	# 咖啡屋的坐下、交谈、起身由 Main 的同一个 E 按下／点击入口仲裁。
+	if target.get_meta("coffehouse_action", false): return
 	_begin_action()
 
 

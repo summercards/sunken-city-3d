@@ -311,6 +311,7 @@ static func _ray_triangle(o: Vector3, d: Vector3, a: Vector3, b: Vector3, c: Vec
 func reach_reason(spot: Node3D) -> String:
 	if not reach_gate.is_valid() or spot == null or not is_instance_valid(spot):
 		return ""
+	if spot.get_meta("coffehouse_action", false): return reach_gate.call(spot)
 	var key := spot.get_instance_id()
 	var now := Time.get_ticks_msec()
 	var entry: Dictionary = _reach_cache.get(key, {})
@@ -402,7 +403,7 @@ func _pick(screen: Vector2, include_barred := false) -> Dictionary:
 			best = {
 				"type": "spot", "node": spot, "screen": shown, "world": anchor,
 				"title": spot.focus_text(),
-				"sub": "点击前往并操作" if blocked == "" else blocked,
+				"sub": ("点击" + str(spot.verb) if spot.get_meta("coffehouse_action", false) else "点击前往并操作") if blocked == "" else blocked,
 				"warn": blocked != "",
 				"barred": barred,
 			}

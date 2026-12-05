@@ -47,7 +47,9 @@
     "building-kit",
     "character-space-save",
     "visual-formal-surface-handoff",
-    "formal-facility-berths"
+    "formal-facility-berths",
+    "coffehouse-gameplay",
+    "visual-coffehouse"
   ]
 }
 ```
@@ -396,3 +398,11 @@ NPC 集成测试改为手动 `Boat.set_drive()`，通过船壳泊位触发区和
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-MOVE-R48 | 普通／Shift 水平半幅为 0.09／0.14 rad，肩部随新握点摆动而不拉长手臂。`visual-rowing-fit` 102175/0，退出码 0；九种体型和三个采样帧率下最大掌柄偏差 1.15 mm，蒙皮腿穿座板 0 顶点。 [实测与截图](../../development/2026-11-23_manual_rowing.md#2026-12-02-巡航提速与加大桨幅)。 |
+
+## 2026-12-05 咖啡屋岸上坐姿和安全起身
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-MOVE-R49 | `ActorController` 唯一持有 `bar_seated` 与本次 Seat/Stand/进入脚点，实际站立支撑、同层、凳外侧、接近扫掠合格才落座。凳面距自身凳底 0.72 m，独立 `bar_seated_action.gd` 屈膝坐姿随凳朝向，暂停原站立碰撞，不借划桨状态；角色通用胶囊仍 0.22/1.30 m。显式起身、方向键请求起身先重新查净空；两处候选都被堵就保留坐姿。`coffehouse-gameplay` 115/0 以真实键盘走坡往返全部四座、验证坐站及受阻，`visual-coffehouse` 25/0 含实际 E 坐姿和对白，`character-space-save` 11/0，退出码均 0。[验证与截图](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |
+
+未改变玩家通用移动速度、划桨与角色比例；新版坐姿未作全体型、全部装扮或手柄表现矩阵验收。

@@ -6,8 +6,9 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-FOLDER = ROOT / 'art_source/scenes/coffehouse/v001'
-WORK = Path(os.environ.get('SEA_WORK_ROOT') or ROOT.parent / 'sea-work') / 'coffehouse_v001'
+VERSION = os.environ.get('SEA_CFH_VERSION', 'v002')
+FOLDER = ROOT / 'art_source/scenes/coffehouse' / VERSION
+WORK = Path(os.environ.get('SEA_WORK_ROOT') or ROOT.parent / 'sea-work') / ('coffehouse_' + VERSION)
 AID = 'SEA-SCENE-CFH'
 NAMES = ['条纹顶棚','顶棚立柱','承重背墙','L 形吧台','吧凳','磨豆机','咖啡豆罐','屋顶豆袋','卧室床铺','床头灯','登船踏台','船头长凳','船头护栏','舱门','舱体正面墙','卧室舱外壳','圆角舱窗','蛋糕台','咖啡豆袋','咖啡树','条纹抹布','甲板铺板','意式咖啡机','护舷浮球','咖啡豆旗','吊杯架','船壳','水下龙骨','船头提灯','救生圈','菜单黑板','网兜','吊灯','布幔','屋顶木架','盆栽','手冲壶','莓果木箱','屋顶种植箱','屋顶绳栏','屋顶板','绳梯','背墙货架','圆边桌','吸管杯','垂挂藤蔓','挂画','船尾排水管','净水设备','喷壶']
 
@@ -101,8 +102,12 @@ def main():
     runtime_file = ROOT / runtime_rel
     assert runtime_file.is_file(), runtime_file
     runtime_sha = digest(runtime_file)
-    opt_manifest_rel = 'art_source/scenes/coffehouse/v001/export/v001/runtime_export_manifest.json'
-    assert (ROOT / opt_manifest_rel).is_file(), opt_manifest_rel
+    opt_manifest_rel = rel(FOLDER / 'export' / VERSION / 'runtime_export_manifest.json')
+    runtime_manifest = read(ROOT / opt_manifest_rel)
+    assert runtime_manifest['runtime_scene']['sha256'] == runtime_sha
+    assert f'metadata/asset_version = "{VERSION}"' in runtime_file.read_text(encoding='utf-8')
+    runtime_components = {row['asset_key']: row for row in runtime_manifest['components']}
+    assert len(runtime_components) == 50 and plan['version'] == m['version'] == VERSION
     entries = []
     manifests = {}
     for aid, name, category, saved, props, manifest_path in [
@@ -114,19 +119,31 @@ def main():
         assert digest(ROOT / saved['path']) == saved['sha256']
         layer, role = policy.classify(aid)
         asset = {'asset_id':aid, 'name':name, 'suite':plan['suite'], 'domain':'scenes', 'category':category, 'category_label':{'building_assembly':'建筑总成','structure':'建筑结构','furnishing':'固定设施','plant':'花草'}[category], 'scope':'scene_local', 'classification':{'category':'building','subcategory':category}, 'building_class':policy.classify_building(aid), 'water_layer':layer, 'water_layer_role':role, 'version':plan['version'], 'source':saved['path'], 'source_sha256':saved['sha256'], 'manifest':rel(manifest_path), 'palette':plan['palette'], 'palette_sha256':report['palette']['sha256'], 'front_axis':'-Y', 'origin':'bottom_center', 'runtime_path':None, 'prefab':None, 'license_status':'pending', 'consumer_features':['SEA-ASSET'], 'stage':'source_verified_runtime_pending', **props}
+        if aid in existing and existing[aid].get('version') != VERSION:
+            previous = existing[aid]
+            asset['previous_source'] = {k: previous[k] for k in ('version', 'source', 'source_sha256', 'manifest')}
+        elif aid in existing and 'previous_source' in existing[aid]:
+            asset['previous_source'] = existing[aid]['previous_source']
         if aid == AID:
-            # The assembly is the only row that owns a runtime wrapper scene.
-            # Components are instantiated *by* that scene, so they keep the
-            # source-only fields (their own glb/prefab hashes live in
-            # runtime_export_manifest.json).
+            interactive = VERSION == 'v002'
             asset.update(runtime_path=runtime_rel, prefab=runtime_rel,
                          runtime_sha256=runtime_sha, prefab_sha256=runtime_sha,
-                         runtime_version=plan['version'],
+                         runtime_integration='integrated', runtime_version=VERSION,
                          optimization_manifest=opt_manifest_rel,
                          collision={'walkable_deck': True, 'water_blocker': 'hull_and_structure_geometry'},
-                         interactive=False,
-                         consumer_features=['SEA-ASSET', 'SEA-WORLD'],
+                         interactive=interactive,
+                         consumer_features=['SEA-ASSET', 'SEA-WORLD'] + (['SEA-MOVE', 'SEA-INTERACT', 'SEA-RESIDENT'] if interactive else []),
                          stage='source_runtime_verified_provenance_pending')
+        elif VERSION == 'v002':
+            row = runtime_components[props['asset_key']]
+            assert row['asset_id'] == aid
+            assert digest(ROOT / row['runtime_path']) == row['glb_sha256']
+            assert digest(ROOT / row['prefab']) == row['prefab_sha256']
+            asset.update(runtime_path=row['runtime_path'], prefab=row['prefab'],
+                         runtime_sha256=row['glb_sha256'], prefab_sha256=row['prefab_sha256'],
+                         runtime_version=VERSION, stage='source_runtime_verified_provenance_pending')
+            if props['asset_key'] == 'bar_stool':
+                asset.update(interactive=True, consumer_features=['SEA-ASSET', 'SEA-WORLD', 'SEA-MOVE', 'SEA-INTERACT'])
         # 总成为 above_water；水下龙骨为 underwater，屋顶植物不承担建筑空间职责故为 None。
         expected = 'above_water' if aid == AID else policy.classify_building(aid)
         assert asset['building_class'] == expected, (aid, asset['building_class'], expected)

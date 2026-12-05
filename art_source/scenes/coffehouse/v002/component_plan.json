@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "suite": "coffehouse",
+  "display_name": "海上咖啡屋 coffehouse",
+  "version": "v002",
+  "feature_id": "SEA-ASSET",
+  "building_class": "above_water",
+  "source_stage": "blender_only",
+  "runtime_integration": "pending",
+  "reference_license": "pending_user_reference_rights_review",
+  "references": [
+    {
+      "name": "Clipboard_Screenshot.png",
+      "sha256": "7fd9588f95497ac03aeb4718fac3b54100230fe7da8858714c099fdc7969de38",
+      "role": "船形咖啡屋外立面、甲板吧台、卧室舱、屋顶咖啡园与全部陈设的唯一参考图（1254x1254）"
+    }
+  ],
+  "units": "meters",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "waterline": {
+    "assembly_reference_z_m": 0.0,
+    "note": "总成局部 z=0 为水线；船壳/主体长高×1.68、横向×2.10。低位登船踏台保水面上 0.35m，六级伸长踏步配连续坡面。"
+  },
+  "form_style_notes": "用户明确要求「整体带有一定的倾斜风格化」，与现行 skill「建筑体量优先工整」冲突，按用户指令执行并在此登记例外：倾斜只落在非承重与可动构件上——船体舷侧外飘（flare）、顶棚立柱外倾、顶棚布面下垂。承重主体（甲板、背墙、舱体墙壳、屋顶板）保持水平垂直与直角，门窗为矩形开口，保证行走面与净门洞可用。第二轮（2026-12-04 晚）用户追加要求「咖啡店里的装饰要工整」：甲板与舱内陈设、吧凳、屋顶木箱 / 豆袋 / 喷壶、种植箱与咖啡树全部去掉歪斜摆放并对齐网格；先前登记的「种植箱与货架微倾、招牌与菜单板斜挂、旗杆外倾」已随之取消——旗子按参考图改成了挂在檐口下的竖直咖啡豆幡（无旗杆），菜单板改挂承重柱正面。 第三轮（2026-12-04 下午）用户反馈三处：（a）净水桶穿模 —— 摆位由原位改到 (3.55, -1.05)，贴在舱体正面窗下墙外、整体落在甲板内，复测包围盒 min[3.29,-1.41,0.90] max[4.29,-0.81,1.80] 已完全在甲板内，不碰舷墙与登船踏步；（b）里屋缺少装饰 —— 在舱体左墙外侧（墙面 x=1.70，朝 -X）补挂画、藤蔓、货架与吊灯，物件绕 Z 转 -90° 让正面转向 -X，全部贴墙不外飘；复用已登记组件，未新增组件（单套件预算 50 已满）；（c）顶棚往里收、角度抬高 —— 见 dimensions.awning_revision_note。\n第六轮：整体长、高按用户要求放大1.68，短水平轴在此基础额外加宽25%。建筑改造在几何制作时回烘，圆形独立陈设不做非等比缩放；保留可坐凳和人可用台面、低位靠泊踏台，净水设备仍在船尾。四吧凳和开放吧台咖啡师由 Godot 实例及局部挂点接入，非静态网格。",
+  "stylized_form": {
+    "rule_version": 2,
+    "bodies": [
+      {
+        "id": "hull_shell",
+        "lower_width_m": 3.2,
+        "upper_width_m": 4.8,
+        "upper_offset_m": 0.0
+      },
+      {
+        "id": "cabin_shell",
+        "lower_width_m": 3.0,
+        "upper_width_m": 3.0
+      },
+      {
+        "id": "awning_pole",
+        "lower_width_m": 0.22,
+        "upper_width_m": 0.16,
+        "upper_offset_m": 0.25
+      }
+    ],
+    "bevel_profiles": [
+      {
+        "id": "hull_rub_rail",
+        "mode": "outward",
+        "segments": 1
+      },
+      {
+        "id": "deck_plank_outer_edges",
+        "mode": "outward",
+        "segments": 1
+      },
+      {
+        "id": "cabin_door_frame",
+        "mode": "outward",
+        "segments": 1
+      },
+      {
+        "id": "bar_counter_top_edge",
+        "mode": "outward",
+        "segments": 1
+      },
+      {
+        "id": "deck_plank_joints",
+        "mode": "square",
+        "segments": 0
+      },
+      {
+        "id": "window_reveals",
+        "mode": "square",
+        "segments": 0
+      }
+    ]
+  },
+  "visual_priorities": [
+    "船形浮台轮廓：尖船头、橙/米白/棕三段船舷、船头咖啡杯徽标、四只护舷浮球与船尾排水管",
+    "主甲板吧台：L 形木吧台、咖啡机、磨豆机、手冲壶、蛋糕台、豆罐、条纹抹布、四张橙垫吧凳与圆边桌",
+    "右侧卧室舱：拱形圆舷门、圆角卧室窗、菜单黑板、舱内床铺与床头灯",
+    "屋顶咖啡园：四只种植箱与咖啡树、木架与米白布幔、咖啡豆袋、喷壶、莓果木箱、绳栏与咖啡豆旗",
+    "条纹顶棚：橙/米白相间布面、扇贝前檐、咖啡杯徽标、外倾立柱与吊灯臂",
+    "邻近色搭配：每件至少两种颜色，木/橙/米白为主结构色，绿系只给植物，蓝灰只给净水设备与金属",
+    "不做海水网格、不做草对象（游戏内刷）；咖啡师复用游戏角色，不烘入建筑。四把可用吧台座位按角色尺寸布置。"
+  ],
+  "dimensions": {
+    "hull_length_m": 15.792,
+    "hull_beam_m": 10.08,
+    "hull_bottom_m": -1.512,
+    "waterline_m": 0.0,
+    "deck_top_m": 1.5876,
+    "boarding_platform_top_m": 0.35,
+    "boarding_platform_bottom_m": 0.1,
+    "bar_clear_height_m": 3.7884,
+    "roof_slab_bottom_m": 5.376,
+    "roof_top_m": 5.796,
+    "cabin_clear_height_m": 3.8639999999999994,
+    "cabin_door_clear_width_m": 1.344,
+    "cabin_door_clear_height_m": 2.52,
+    "counter_top_m": 2.637,
+    "stool_seat_m": 2.3076,
+    "approximate_top_m": 9.576,
+    "scale_exception": "用户指定扩大船屋并加宽短轴；按实际角色尺寸保留凳面、调整吧台高度、低位泊位与坡道，不改变通用玩家胶囊。卧室与屋顶保持展示。",
+    "awning_front_y_m": -3.423,
+    "awning_front_z_m": 5.0736,
+    "awning_back_y_m": -2.121,
+    "awning_back_z_m": 5.796,
+    "awning_revision_note": "第二轮用户反馈「一楼的棚子太大了，往里收一点」，第三轮追加「顶蓬往里收一点，然后角度高一些」：前缘 y 由 -1.78 收到 -1.63，前缘 z 由 2.80 抬到 3.02，徽标随之移到 (-0.15, -1.34, 3.22)、倾角 0.72。"
+  },
+  "thickness_m": {
+    "hull_shell": 0.2,
+    "deck_slab": 0.336,
+    "wall_shell": 0.2,
+    "roof_slab": 0.336,
+    "counter_top": 0.125,
+    "glass": 0.04,
+    "door": 0.06,
+    "awning_canvas": 0.03,
+    "boarding_platform": 0.2,
+    "stair_tread": 0.2
+  },
+  "bevel": {
+    "L0": {
+      "radius_m": 0.034,
+      "segments": 3
+    },
+    "L1": {
+      "radius_m": 0.015,
+      "segments": 2
+    },
+    "L2": {
+      "radius_m": 0.01,
+      "segments": 1
+    },
+    "small_glyph_and_fastener_exception": "轮廓文字、缝线和小铆钉按自身厚度限制；顶棚与布幔使用实体闭合曲面。"
+  },
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_policy": "共用已登记的 SEA-PALETTE-COZY-64，不新建色板、不复制进包。邻近色分组：row0 米白族（cream/sand/plaster/stone）、row1 木色族（honey/wood_light/wood/wood_mid/wood_dark/bark/darkwood/wood_edge）、row2 蓝族、row3-4 绿族、row5 粉族、row6 暖橙族（butter/yellow/gold/ochre/peach/coral/red/red_dark）、row7 冷灰族。单个物体不得只用一个颜色。",
+  "animation": {
+    "fps": 24,
+    "start": 1,
+    "end": 222,
+    "revision": "spring_drop_v4",
+    "notes": "固定正交镜头，部件从画外正上方连续入画。Z 轴加速落地，按部件体量做两次衰减回弹，第二次幅度为第一次的 19%。不切显隐、不旋转、不缩放，末帧与静态总装逐件对齐。"
+  },
+  "delivery_scope": {
+    "excluded": [
+      "海水/水面网格（游戏提供）",
+      "草对象（游戏内刷）",
+      "人物几何（运行时复用现有 NPC），不进入组件预算或 GLB"
+    ],
+    "included": [
+      "船形浮台外观",
+      "甲板吧台区",
+      "卧室舱室内结构与物件",
+      "屋顶咖啡园",
+      "登船踏台与上下层连接",
+      "组装下落动画",
+      "扩大后四把吧凳与服务侧留空、低位泊位回程"
+    ]
+  },
+  "components": {
+    "architecture": [
+      "keel",
+      "hull_shell",
+      "deck_floor",
+      "boarding_platform",
+      "back_wall",
+      "bar_counter",
+      "cabin_shell",
+      "cabin_front",
+      "cabin_door",
+      "cabin_window",
+      "roof_slab",
+      "awning",
+      "awning_pole",
+      "flag",
+      "bow_rail",
+      "roof_rail",
+      "pergola_frame",
+      "pergola_canopy",
+      "rope_ladder",
+      "fender",
+      "water_outlet",
+      "menu_board",
+      "life_ring",
+      "net_bag"
+    ],
+    "furniture": [
+      "bar_stool",
+      "side_table",
+      "bow_bench",
+      "espresso_machine",
+      "bean_grinder",
+      "pour_over",
+      "cake_stand",
+      "bean_jar",
+      "straw_cup",
+      "counter_towel",
+      "hanging_cups",
+      "shelf_jars",
+      "coffee_bags",
+      "pendant_lamp",
+      "lantern",
+      "bed",
+      "bedside_lamp",
+      "wall_frame",
+      "water_purifier",
+      "roof_planter_box",
+      "roof_crate",
+      "bean_sack",
+      "watering_can"
+    ],
+    "plants": [
+      "coffee_bush",
+      "vine_plant",
+      "potted_plant"
+    ]
+  },
+  "layout_revision": {
+    "base_version": "v001",
+    "assembly_scale_xyz": [
+      1.68,
+      2.1,
+      1.68
+    ],
+    "short_axis_extra_factor": 1.25,
+    "pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "waterline_local_m": 0.0,
+    "deck_surface_m": 1.5876,
+    "platform_surface_m": 0.35,
+    "ramp": {
+      "center_x": 2.26,
+      "top_z": 3.68,
+      "flat_end_z": 4.02,
+      "foot_z": 6.4,
+      "physical_x": [
+        1.4,
+        3.12
+      ],
+      "nav_x": [
+        1.68,
+        2.8
+      ],
+      "platform_outer_z": 7.78,
+      "platform_inner_z": 6.22,
+      "platform_width": 3.04,
+      "thickness": 0.2,
+      "step_count": 6
+    },
+    "seat": {
+      "stool_center_blender_y": -2.12,
+      "seat_height_m": 0.72,
+      "stand_offset_m": 0.66,
+      "facing_godot": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "barista_local_godot": [
+      -0.65,
+      1.5876,
+      -1.28
+    ],
+    "counter_height_scale": 1.25,
+    "human_scale_exceptions": [
+      "bar_stool",
+      "side_table",
+      "bow_bench",
+      "bar_counter",
+      "boarding_platform"
+    ],
+    "notes": "158.76cm deck, low waterline dock, true metre seat markers; widening is baked before real bevel segments, never an anisotropically scaled physics root."
+  }
+}

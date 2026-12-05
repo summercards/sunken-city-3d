@@ -72,6 +72,11 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Generation is only allowed in the external, reviewable project copy.
+	if not FileAccess.file_exists("res://.sea-generation-candidate"):
+		push_error("[coffehouse-collision] use a generation candidate, not the live project")
+		quit(2)
+		return
 	_layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 	if _layout.is_empty():
 		push_error("[coffehouse-collision] 无法读取 %s" % LAYOUT)
@@ -96,7 +101,8 @@ func _run() -> void:
 			continue
 		if key == "hull_shell":
 			var all := _faces(node, [])
-			var band := _clip_band(all, HULL_ACTOR_BAND.x, HULL_ACTOR_BAND.y)
+			var enlarged: bool = _layout.get("version", "v001") == "v002"
+			var band := _clip_band(all, 1.48 if enlarged else HULL_ACTOR_BAND.x, 2.60 if enlarged else HULL_ACTOR_BAND.y)
 			actor_faces.append_array(band)
 			hull_faces.append_array(_clip_band(all, HULL_CONTACT_BAND.x, HULL_CONTACT_BAND.y))
 			per_key[key] = band.size() / 3
@@ -109,7 +115,9 @@ func _run() -> void:
 				faces = _reject(faces, _faces(node, ACTOR_EXCLUDE[key]))
 			actor_faces.append_array(faces)
 			per_key[key] = faces.size() / 3
-		if HULL_SOLID.has(key):
+		# The stern-mounted purifier remains outside the player's walk domain, but
+		# its enlarged projecting geometry must stop a real boat in the water band.
+		if HULL_SOLID.has(key) or (key == "water_purifier" and _layout.get("version", "v001") == "v002"):
 			hull_faces.append_array(_clip_band(_faces(node, []), HULL_CONTACT_BAND.x, HULL_CONTACT_BAND.y))
 			per_key[key + "@hull"] = _faces(node, []).size() / 3
 
@@ -127,8 +135,10 @@ func _run() -> void:
 			% [actor_faces.size(), hull_faces.size()])
 		quit(2)
 		return
-	_save("coffehouse_actor_collision", actor_faces, ACTOR_LAYER)
-	_save("coffehouse_hull_collision", hull_faces, HULL_LAYER)
+	var suffix: String = _layout.get("collision_suffix", "")
+	if not _save("coffehouse_actor_collision" + suffix, actor_faces, ACTOR_LAYER) or not _save("coffehouse_hull_collision" + suffix, hull_faces, HULL_LAYER):
+		quit(2)
+		return
 	var keys := per_key.keys()
 	keys.sort()
 	var parts: PackedStringArray = []
@@ -223,10 +233,14 @@ func _ramp() -> PackedVector3Array:
 	var low_y: float = _layout["platform_top"]
 	var high_y: float = _layout["deck_top"]
 	var spec: Dictionary = _layout["ramp"]
-	var tx0: float = spec["top_x"][0]
-	var tx1: float = spec["top_x"][1]
-	var fx0: float = spec["foot_x"][0]
-	var fx1: float = spec["foot_x"][1]
+	# Nav uses capsule-centre clearance; the real supporting slab extends
+	# to the full tread width, with independent solid rail geometry at its sides.
+	var tx: Array = spec.get("physical_x", spec["top_x"])
+	var fx: Array = spec.get("physical_x", spec["foot_x"])
+	var tx0: float = tx[0]
+	var tx1: float = tx[1]
+	var fx0: float = fx[0]
+	var fx1: float = fx[1]
 	var z_top: float = spec["z_top"]
 	var z_flat: float = spec["z_flat"]
 	var z_foot: float = spec["z_foot"]
@@ -262,7 +276,7 @@ func _clip_band(faces: PackedVector3Array, lo: float, hi: float) -> PackedVector
 	return result
 
 
-func _save(label: String, faces: PackedVector3Array, layer: int) -> void:
+func _save(label: String, faces: PackedVector3Array, layer: int) -> bool:
 	var body := StaticBody3D.new()
 	body.name = label.to_pascal_case()
 	body.collision_layer = layer
@@ -277,5 +291,6 @@ func _save(label: String, faces: PackedVector3Array, layer: int) -> void:
 	collider.owner = body
 	var packed := PackedScene.new()
 	packed.pack(body)
-	ResourceSaver.save(packed, OUT_DIR + label + ".scn", ResourceSaver.FLAG_COMPRESS)
+	var result := ResourceSaver.save(packed, OUT_DIR + label + ".scn", ResourceSaver.FLAG_COMPRESS)
 	body.free()
+	return result == OK

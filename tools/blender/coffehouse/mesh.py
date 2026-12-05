@@ -35,7 +35,30 @@ def part(key):
     CURRENT.append(PARTS[key])
 
 
+# Final-size authoring, before bevel application; local asset roots stay unit scale.
+# The explicit waterline pivot is the common origin of architecture and layout.
+def authored_vertices(vertices, bevel):
+    if not LAYOUT:
+        return vertices, bevel
+    key = CURRENT[0]['asset_key']
+    if key == 'boarding_platform':  # rebuilt at the real player/boat scale
+        return vertices, bevel
+    sx, sy, sz = LAYOUT['assembly_scale_xyz']
+    if key == 'bar_counter':
+        h = LAYOUT['counter_height_scale']
+        return [(v[0]*sx, v[1]*sy, .90*sz+(v[2]-.90)*h) for v in vertices], bevel*h
+    if key in PLAN['architecture']:
+        return [(v[0]*sx, v[1]*sy, v[2]*sz) for v in vertices], bevel*min(sx, sy, sz)
+    # Independent circular seats, coffee ware and other human-scale items must
+    # not become stretched ovals when the vessel's short axis is widened.
+    factor = 1.0 if key in ('bar_stool','side_table','bow_bench') else sz
+    if key in ('espresso_machine','bean_grinder','pour_over','cake_stand','bean_jar','straw_cup','counter_towel','potted_plant'):
+        factor = 1.25
+    return [(v[0]*factor, v[1]*factor, v[2]*factor) for v in vertices], bevel*factor
+
+
 def new_mesh(name,v,f,col,mat='Matte',b=0,seg=1,smooth=False,weld=0):
+    v,b = authored_vertices(v,b)
     m=bpy.data.meshes.new(name); m.from_pydata(v,[],f); m.update()
     bm=bmesh.new(); bm.from_mesh(m)
     if weld: bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=weld)

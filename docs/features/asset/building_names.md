@@ -48,7 +48,7 @@
 | 19 | 牵线的修船间 | `SEA-SCENE-RESIDENCE-DOCK-WORKSHOP` | — | v001 | 已导入 | 1 | 账本 |
 | 20 | 花序花店 | `SEA-SCENE-RESIDENCE-FLOWER-SHOP` | — | v001 | 已导入 | 1 | 账本 |
 | 21 | 货架综合商店 | `SEA-SCENE-RESIDENCE-GENERAL-STORE` | — | v001 | 已导入 | 1 | 账本 |
-| 22 | 海上咖啡屋 coffehouse | `SEA-SCENE-CFH` | — | v001 | 已接入 | 50 | 账本 |
+| 22 | 海上咖啡屋 coffehouse | `SEA-SCENE-CFH` | — | v002 | 已接入 | 50 | 账本 |
 
 ## 底座（9 栋）
 

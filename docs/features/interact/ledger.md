@@ -34,7 +34,9 @@
     "board-click",
     "unreachable-menu",
     "pick-mesh",
-    "sea-supply"
+    "sea-supply",
+    "coffehouse-gameplay",
+    "visual-coffehouse"
   ]
 }
 ```
@@ -352,3 +354,9 @@ R31：停船、松键后才显示可执行的 E 上岸；相反键同时按着�
 |---|---|
 | SEA-INTERACT-R33 | 交互触发器增加 `interaction_context`（`shore` / `room` / `any`）和对象自有 `trigger_padding`。岸上对象不会在海上被 `Interactor` 选中，房间床铺和出门点只在 `room` 上下文生效。出货箱、房门、NPC、种植格、采集点分别声明自己的边缘范围，不再由基类统一追加同一个隐式距离。 |
 | SEA-INTERACT-R34 | 船岸交接成功后，`Interactor` 进入等待释放状态，完成交接的同一次 `E` 不会在下一帧重新触发邻近岸上对象。房门出口优先级高于室内床铺，门口重叠时不会抢错焦点。`room`、`interact-focus`、`interaction-reach`、`interactor-query-reuse` 均通过。 |
+
+## 2026-12-05 咖啡屋独立坐席与对话仲裁
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-INTERACT-R35 | `bar_seat.gd` 在各吧凳下配置独立热区及资格查询，`coffehouse_gameplay.gd` 仅对本设施已经入座的玩家开放咖啡师交谈；Main 的 `_near_action()` 与 `_activate_coffee_action()` 统一近距 E、Q 选择和点击原图标，`Interactor` 等松键、不重复执行。结束对话仍坐着、默认起身，Q 可切回交谈；方向键只在对白关闭且释放后请求起身。`coffehouse-gameplay` 115/0（真实键鼠事件、四座焦点、E 长按/echo、Q、点击、对白方向键、阻塞起身及存读），`visual-coffehouse` 25/0（实际坐姿和对白图），均退出 0。 [流程及证据](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |

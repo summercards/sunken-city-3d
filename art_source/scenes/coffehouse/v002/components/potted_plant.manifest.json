@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-POTTED-PLANT",
+  "name": "盆栽",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "plant",
+  "category_label": "花草",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "plant"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/potted_plant.blend",
+  "source_sha256": "b06a4a57a258766bc9585500b642295b5d10b34879846a92976ba9d3cad1eed0",
+  "manifest": "art_source/scenes/coffehouse/v002/components/potted_plant.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/potted_plant/v002/potted_plant.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/potted_plant.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.18124999105930328,
+      -0.18728378415107727,
+      0.0
+    ],
+    "max_m": [
+      0.18124999105930328,
+      0.18728378415107727,
+      0.7630443572998047
+    ],
+    "size_m": [
+      0.36249998211860657,
+      0.37456756830215454,
+      0.7630443572998047
+    ]
+  },
+  "asset_key": "potted_plant",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/potted_plant.blend",
+    "source_sha256": "8f854d01489266dda733e17b4e12c69c08f41f0191ef8bd641eca7a99fad24e7",
+    "manifest": "art_source/scenes/coffehouse/v001/components/potted_plant.manifest.json"
+  },
+  "runtime_sha256": "cf5f37f22b14d648b285905586d9ba2aa82892a5e8e92d799e2a84c5a7a14b90",
+  "prefab_sha256": "58c28d5795304361d05651aebe8fd81fa8c6b6c543b07d4b62ed81a3d68b261b",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-POTTED-PLANT",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

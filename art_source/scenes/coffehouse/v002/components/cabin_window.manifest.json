@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-CABIN-WINDOW",
+  "name": "圆角舱窗",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/cabin_window.blend",
+  "source_sha256": "5eefca5a4ee61b44958d127ddd62b91ba4df2d2a368d756b36885343c1494d38",
+  "manifest": "art_source/scenes/coffehouse/v002/components/cabin_window.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_window/v002/cabin_window.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/cabin_window.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Gloss",
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      4.737599849700928,
+      -1.3650001287460327,
+      0.0
+    ],
+    "max_m": [
+      7.02239990234375,
+      -0.8610000610351562,
+      1.9823999404907227
+    ],
+    "size_m": [
+      2.2848000526428223,
+      0.5040000677108765,
+      1.9823999404907227
+    ]
+  },
+  "asset_key": "cabin_window",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/cabin_window.blend",
+    "source_sha256": "04f24e81eb1969f0bb6ab43903864d87cb9ea51bba5ca1c5063e5ff2300fb1e9",
+    "manifest": "art_source/scenes/coffehouse/v001/components/cabin_window.manifest.json"
+  },
+  "runtime_sha256": "e47c3df84f7caa1b63e6c9c170e3811c2b459cbb5ab8188e3a1586d9bd7e8add",
+  "prefab_sha256": "709234b7267e9e42c3cd75451fd712adc3adb21e582f90ce98f456424ab54edb",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-CABIN-WINDOW",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

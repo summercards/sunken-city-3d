@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/water_outlet/water_outlet.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/water_outlet/v002/water_outlet.glb" id="visual"]
 
 [node name="water_outlet" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-WATER-OUTLET"
-metadata/asset_version = "v001"
+metadata/asset_version = "v002"
 metadata/asset_key = "water_outlet"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

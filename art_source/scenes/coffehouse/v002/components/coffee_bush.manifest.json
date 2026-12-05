@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-COFFEE-BUSH",
+  "name": "咖啡树",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "plant",
+  "category_label": "花草",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "plant"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/coffee_bush.blend",
+  "source_sha256": "ec2f908c848906e0fb9f95c09d17d4a735751be99bbdd5264403057d1fa145cd",
+  "manifest": "art_source/scenes/coffehouse/v002/components/coffee_bush.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/coffee_bush/v002/coffee_bush.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/coffee_bush.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.42030391097068787,
+      -0.40112626552581787,
+      0.0
+    ],
+    "max_m": [
+      0.44783806800842285,
+      0.4509613513946533,
+      1.9528568983078003
+    ],
+    "size_m": [
+      0.8681419789791107,
+      0.8520876169204712,
+      1.9528568983078003
+    ]
+  },
+  "asset_key": "coffee_bush",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/coffee_bush.blend",
+    "source_sha256": "6379bc645ccebf3e5527cf0b0a95a55ed63d6d20f4f9a6c983827972c1ee9264",
+    "manifest": "art_source/scenes/coffehouse/v001/components/coffee_bush.manifest.json"
+  },
+  "runtime_sha256": "b1e8520335f671bf709768eed70bf5055fc4610cb7a33a2d0bc3697446e45aae",
+  "prefab_sha256": "75f8cd93d4a9bfe5fc3697c8e6c20088566bf2cbdfc24b52d097e025cec3809c",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-COFFEE-BUSH",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

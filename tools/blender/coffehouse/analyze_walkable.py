@@ -21,7 +21,9 @@
 用法: blender -b <coffehouse.blend> --python analyze_walkable.py -- <scene> <out.json>
 """
 import json
+import math
 import sys
+from pathlib import Path
 
 import bpy
 
@@ -236,9 +238,123 @@ def greedy_rects(cells, x0, y0):
     return rects
 
 
+def wide_layout(scene, data, spec):
+    """v002: derive a centre-safe navigable domain at the unchanged avatar scale.
+
+    A grid cell is valid only when its centre and four foot probes are on real
+    deck boards/substrate. Obstacles are inflated by the capsule and grid error;
+    the exposed ramp joins the domain on exactly two authored cut lines.
+    """
+    global CELL
+    CELL = .08
+    radius = BODY_RADIUS
+    deck_top, platform_top = spec['deck_surface_m'], spec['platform_surface_m']
+    ramp = spec['ramp']
+    top, flat, foot = ramp['top_z'], ramp['flat_end_z'], ramp['foot_z']
+    lx, rx = ramp['physical_x']
+    nx0, nx1 = ramp['nav_x']
+    # Use the same lattice on both ends. Its coarser cells keep the exact
+    # navigation mesh's edges above the Godot map cell_size (0.05 m).
+    assert abs(top/CELL-round(top/CELL)) < 1e-5 and abs(foot/CELL-round(foot/CELL)) < 1e-5
+    assert abs(nx0/CELL-round(nx0/CELL)) < 1e-5 and abs(nx1/CELL-round(nx1/CELL)) < 1e-5
+    def domain(support, height, window, extra_support=()):
+        x0, x1, y0, y1 = window
+        x0, y0 = math.floor(x0/CELL)*CELL, math.floor(y0/CELL)*CELL
+        nx, ny = math.ceil((x1-x0)/CELL), math.ceil((y1-y0)/CELL)
+        sup = [[False]*nx for _ in range(ny)]
+        raster_mark(band(support, height-.04, height+.02), x0, y0, nx, ny, .028, sup)
+        for y in range(ny):
+            py=y0+(y+.5)*CELL
+            for x in range(nx):
+                px=x0+(x+.5)*CELL
+                if any(a<=px<=b and c<=py<=d for a,b,c,d in extra_support):
+                    sup[y][x]=True
+        blk = [[False]*nx for _ in range(ny)]
+        for key,tris in data.items():
+            if key in NOT_OBSTACLE or key=='water_purifier': continue
+            raster_mark(band(tris, height+.045,height+CLEAR_ABOVE),x0,y0,nx,ny,radius+.035,blk)
+        # Reject the last row of unsupported cells at open edges. At the two
+        # stair interfaces the real flat/slope provides the continuation.
+        reach_cells = math.ceil(.18/CELL)
+        free = [[False]*nx for _ in range(ny)]
+        for j in range(reach_cells,ny-reach_cells):
+            for i in range(reach_cells,nx-reach_cells):
+                if not sup[j][i] or blk[j][i]: continue
+                if all(sup[j+dj][i+di] for di,dj in ((reach_cells,0),(-reach_cells,0),(0,reach_cells),(0,-reach_cells))):
+                    free[j][i]=True
+        return x0,y0,nx,ny,free
+    # The solid top entry is genuine support, from the deck edge to the first
+    # descending tread. Keep the outer part only in the ramp area, not twice.
+    dx0,dy0,nx,ny,free=domain(data['deck_floor'],deck_top,(-8.8,8.4,-4.4,4.4),
+                              ((lx,rx,-flat,-top+.12),))
+    seeds=[]
+    for j in range(ny):
+        py=dy0+(j+.5)*CELL
+        if not -top<=py<=-top+.28: continue
+        for i in range(nx):
+            if nx0<=dx0+(i+.5)*CELL<=nx1: seeds.append((i,j))
+    reach=flood(seeds,nx,ny,free)
+    reach={(i,j) for i,j in reach if dy0+j*CELL>=-top-1e-7}
+    # The ramp and deck use one uninterrupted edge, even if the deck interior
+    # has larger rectangles. Verify that the entire intended interface is free.
+    top_row=int(round((-top-dy0)/CELL))
+    top_columns=[i for i in range(nx) if nx0<dx0+(i+.5)*CELL<nx1]
+    assert top_columns and all((i,top_row) in reach for i in top_columns), 'deck/ramp interface obstructed'
+    pleft=ramp['center_x']-ramp['platform_width']*.5
+    pright=ramp['center_x']+ramp['platform_width']*.5
+    outer=ramp['platform_outer_z']
+    px0,py0,pnx,pny,pfree=domain(data['boarding_platform'],platform_top,
+                                (pleft-.5,pright+.5,-outer-.5,-foot+.6),
+                                ((lx,rx,-foot-.10,-foot+.28),))
+    p_cells={(i,j) for j in range(pny) for i in range(pnx) if pfree[j][i] and py0+(j+1)*CELL<=-foot+1e-7}
+    assert p_cells, 'platform has no safe foot positions'
+    for i in range(pnx):
+        if nx0<px0+(i+.5)*CELL<nx1:
+            assert (i,int(round((-foot-py0)/CELL))-1) in p_cells, 'platform/ramp interface obstructed'
+    step_noses=[[round(flat+(i+1)*(foot-flat)/ramp['step_count'],6),
+                 round(deck_top-(i+1)*(deck_top-platform_top)/ramp['step_count'],6)]
+                 for i in range(ramp['step_count'])]
+    seats=[]
+    for ob in scene.objects:
+        if ob.get('asset_key')!='bar_stool': continue
+        p=ob.location
+        stand=(float(p.x),-float(p.y)+spec['seat']['stand_offset_m'])
+        i,j=math.floor((stand[0]-dx0)/CELL),math.floor((-stand[1]-dy0)/CELL)
+        assert (i,j) in reach, 'seat %s stand not reachable: %s'%(ob.name,stand)
+        seats.append({'index':int(ob['instance_index']),'stand_local':[stand[0],deck_top,stand[1]],
+                      'seat_local':[p.x,p.z+spec['seat']['seat_height_m'],-p.y]})
+    assert len(seats)==4
+    # The stationary barista is behind the counter, on the same true deck.
+    bx,by,bz=spec['barista_local_godot']
+    bi,bj=math.floor((bx-dx0)/CELL),math.floor((-bz-dy0)/CELL)
+    assert 0<=bi<nx and 0<=bj<ny and free[bj][bi], 'barista has no clear standing space'
+    free_count=sum(sum(row) for row in free)
+    area=CELL*CELL
+    return {'schema_version':3,'cell':CELL,'body_radius':radius,'support_tol':.028,
+            'deck_top':deck_top,'platform_top':platform_top,
+            'deck_rects_godot':greedy_rects(reach,dx0,dy0),
+            'platform_rects_godot':greedy_rects(p_cells,px0,py0),
+            'deck_free_area_m2':round(free_count*area,4),
+            'deck_reachable_area_m2':round(len(reach)*area,4),
+            'deck_unreachable_area_m2':round((free_count-len(reach))*area,4),
+            'platform_area_m2':round(len(p_cells)*area,4),
+            'ramp':{'top_x':[nx0,nx1],'foot_x':[nx0,nx1],'physical_x':[lx,rx],
+                    'y_top':-top,'y_flat':-flat,'y_foot':-foot,'z_top':deck_top,'z_foot':platform_top,
+                    'thickness':ramp['thickness'],'step_noses':step_noses},
+            'seats':sorted(seats,key=lambda s:s['index']), 'barista_local_godot':[bx,by,bz],
+            'dock_center_x':ramp['center_x'],'dock_outer_z':outer+.02}
+
+
 def main():
     scene = bpy.data.scenes[SCENE]
     data = collect(scene)
+    plan = json.loads(Path(bpy.data.filepath).with_name('component_plan.json').read_text())
+    if 'layout_revision' in plan:
+        result=wide_layout(scene,data,plan['layout_revision'])
+        Path(OUT).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        print('[walkable] v002 deck %.3f m2 reachable, platform %.3f m2, %d rects, %d reachable stands'%(
+            result['deck_reachable_area_m2'],result['platform_area_m2'],len(result['deck_rects_godot']),len(result['seats'])))
+        return
 
     # ---- 甲板 ----
     dx0, dx1, dy0, dy1 = -5.0, 4.8, -2.0, 2.0

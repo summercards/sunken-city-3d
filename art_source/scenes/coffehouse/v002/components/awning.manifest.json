@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-AWNING",
+  "name": "条纹顶棚",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/awning.blend",
+  "source_sha256": "747d0f57fa50d863204fa6527461970fe560ffafa895df468679dc016679e953",
+  "manifest": "art_source/scenes/coffehouse/v002/components/awning.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/awning/v002/awning.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/awning.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -2.206124782562256,
+      -3.51707124710083,
+      0.0
+    ],
+    "max_m": [
+      2.7101247310638428,
+      -2.0160000324249268,
+      1.2641429901123047
+    ],
+    "size_m": [
+      4.916249513626099,
+      1.5010712146759033,
+      1.2641429901123047
+    ]
+  },
+  "asset_key": "awning",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/awning.blend",
+    "source_sha256": "6fd1583924997175bf9470631da89331a5f66929a71b26988bda98f1ce54d056",
+    "manifest": "art_source/scenes/coffehouse/v001/components/awning.manifest.json"
+  },
+  "runtime_sha256": "171ac1b40334384312a9da78431bbfd1a0e44c996a101f864b0275e5fe14fd82",
+  "prefab_sha256": "ccf526f9d856e9c0a57648fb1c28b848d8ecced3051ef6853e65258ccad56d6a",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-AWNING",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

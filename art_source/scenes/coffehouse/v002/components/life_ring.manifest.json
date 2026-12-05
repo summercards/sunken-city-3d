@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-LIFE-RING",
+  "name": "救生圈",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/life_ring.blend",
+  "source_sha256": "b4feceb4dc0f95b65f95fab11136b3b1f93724151b5182654c88ab1f7bb6ba1e",
+  "manifest": "art_source/scenes/coffehouse/v002/components/life_ring.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/life_ring/v002/life_ring.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/life_ring.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      8.106001853942871,
+      0.9980967044830322,
+      0.0
+    ],
+    "max_m": [
+      8.425198554992676,
+      2.5719032287597656,
+      1.3015203475952148
+    ],
+    "size_m": [
+      0.3191967010498047,
+      1.5738065242767334,
+      1.3015203475952148
+    ]
+  },
+  "asset_key": "life_ring",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/life_ring.blend",
+    "source_sha256": "d49e4bf38df9799d8b57f10a882728e4445995a950dad8433df6971a2e57cb19",
+    "manifest": "art_source/scenes/coffehouse/v001/components/life_ring.manifest.json"
+  },
+  "runtime_sha256": "9a2e5ba08cc26bbc341a342558ae10f244a8099d82ec73da2eaeac94013a9682",
+  "prefab_sha256": "a1833ddd317a17a3bf15cef7c4555af2f5a354f9b8a691a4f8e32c11e3da3f94",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-LIFE-RING",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

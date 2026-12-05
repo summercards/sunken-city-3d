@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-CABIN-SHELL",
+  "name": "卧室舱外壳",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/cabin_shell.blend",
+  "source_sha256": "ba6fe08abfc61e7f0f9b6d709aca3e9babebc92f7f2086e050c07108bcd7a18f",
+  "manifest": "art_source/scenes/coffehouse/v002/components/cabin_shell.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_shell/v002/cabin_shell.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/cabin_shell.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      2.8559999465942383,
+      -1.154999852180481,
+      0.0
+    ],
+    "max_m": [
+      7.223999500274658,
+      3.674999952316284,
+      3.863999843597412
+    ],
+    "size_m": [
+      4.36799955368042,
+      4.829999804496765,
+      3.863999843597412
+    ]
+  },
+  "asset_key": "cabin_shell",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/cabin_shell.blend",
+    "source_sha256": "42e7cef04ac03763155cf6990ce3549d373acf552a4df4470e35d3b145abd9fb",
+    "manifest": "art_source/scenes/coffehouse/v001/components/cabin_shell.manifest.json"
+  },
+  "runtime_sha256": "90aeb608f823b3235136641e82a668dff3042e1c67b864cab3c9f89bc903f2ed",
+  "prefab_sha256": "a00a1b8a9a62f6eb8ab8ea94d51c478e25454700fcccb520cf354fa36936a0fc",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-CABIN-SHELL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

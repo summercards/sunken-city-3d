@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-BAR-COUNTER",
+  "name": "L 形吧台",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/bar_counter.blend",
+  "source_sha256": "cffa91378ef792ff9894f7a60cf52f18586dbc14800221ed778315798f19be9e",
+  "manifest": "art_source/scenes/coffehouse/v002/components/bar_counter.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/bar_counter/v002/bar_counter.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/bar_counter.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      -3.3935999870300293,
+      -1.5644999742507935,
+      0.0
+    ],
+    "max_m": [
+      1.6799999475479126,
+      1.9950001239776611,
+      1.1249998807907104
+    ],
+    "size_m": [
+      5.073599934577942,
+      3.5595000982284546,
+      1.1249998807907104
+    ]
+  },
+  "asset_key": "bar_counter",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/bar_counter.blend",
+    "source_sha256": "589b6c086f5950dc4e87a89a148a6b36131dd088c1b472c177e2b3b0d86430a5",
+    "manifest": "art_source/scenes/coffehouse/v001/components/bar_counter.manifest.json"
+  },
+  "runtime_sha256": "296bb4a3e6ce36af29c6df8912fc1c3489c0c3bafa86326f488145c2b0246915",
+  "prefab_sha256": "ed63b6ce5cdca6e2c91f65ca132d9d771a62cea46fd29a7d3756799f53c78bf7",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-BAR-COUNTER",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

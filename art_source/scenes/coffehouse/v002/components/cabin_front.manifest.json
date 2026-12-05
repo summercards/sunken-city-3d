@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-CABIN-FRONT",
+  "name": "舱体正面墙",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/cabin_front.blend",
+  "source_sha256": "2d63055491ae3927451c234f4cc92355e3277a318db0a822a40ea88709e5744f",
+  "manifest": "art_source/scenes/coffehouse/v002/components/cabin_front.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/cabin_front/v002/cabin_front.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/cabin_front.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      2.687999963760376,
+      -1.2494999170303345,
+      0.0
+    ],
+    "max_m": [
+      7.392000198364258,
+      -0.7350000143051147,
+      3.863999843597412
+    ],
+    "size_m": [
+      4.704000234603882,
+      0.5144999027252197,
+      3.863999843597412
+    ]
+  },
+  "asset_key": "cabin_front",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/cabin_front.blend",
+    "source_sha256": "eea39adf3f2dc040c969e2738d93f37b44162d5fecafacf01d288bd53d5e44b1",
+    "manifest": "art_source/scenes/coffehouse/v001/components/cabin_front.manifest.json"
+  },
+  "runtime_sha256": "2a3033e4a8077d9c67a24dbe788c4cf6abd3ebae062e23b07b2e37dcd7eb068e",
+  "prefab_sha256": "738501e5a3ff01f48476ef433d48692c1f2d2ce71f437489ab83a56bcdd95a4a",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-CABIN-FRONT",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

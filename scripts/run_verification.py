@@ -489,6 +489,12 @@ TESTS.update({
     'visual-minimal-surface-reuse': ('tests/test_surface_visual_reuse.gd', r'\[surface-visual-reuse\] [1-9]\d* checks, 0 failures'),
     'visual-legacy-surface-reference': ('tests/test_surface_visual_reuse.gd', r'\[surface-visual-reuse\] [1-9]\d* checks, 0 failures'),
     'legacy-main-restore': ('tests/test_legacy_main_restore.gd', r'\[legacy-main-restore\] [1-9]\d* checks, 0 failures'),
+    'coffehouse-import': ('tools/verify_coffehouse_import.gd', r'\[coffehouse-import\] errors=0'),
+    'coffehouse-scene': ('tools/verify_coffehouse_scene.gd', r'\[verify-cfh\] checks=[1-9]\d* errors=0'),
+    'coffehouse-blocking': ('tools/verify_coffehouse_blocking.gd', r'\[verify-cfh-blocking\] checks=[1-9]\d* errors=0'),
+    'coffehouse-main': ('tools/verify_coffehouse_main.gd', r'\[verify-cfh-main\] checks=[1-9]\d* errors=0'),
+    'coffehouse-gameplay': ('tests/test_coffehouse_gameplay.gd', r'\[coffehouse-gameplay\] [1-9]\d* checks, 0 failures'),
+    'visual-coffehouse': ('tools/capture_coffehouse.gd', r'\[capture-cfh\] checks=[1-9]\d* errors=0'),
 })
 
 
@@ -1080,7 +1086,7 @@ def main():
         if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff'}:
             if '--' not in cmd: cmd.append('--')
             cmd.append('--skip-title')
-        if name == 'visual-legacy-surface-reference':
+        if name in ('visual-legacy-surface-reference', 'visual-coffehouse'):
             cmd.append('--nosave')
         if name == 'build-attachment-library':
             if '--' not in cmd: cmd.append('--')
@@ -1117,8 +1123,8 @@ def main():
                     check_env['SEA_WORKSHOP_SWITCH_USER'] = str(user_data_root(check_user_name).resolve())
                 if args.lighting_profile:
                     check_env['SEA_CAPTURE_LIGHTING_PROFILE'] = str(args.lighting_profile.resolve())
-                if name == 'botanical-library-extract':
-                    # 提取脚本运行在隔离 Godot 副本中，但冻结计划/账本仍是只读主工程输入。
+                if name in ('botanical-library-extract', 'coffehouse-import'):
+                    # 隔离工程的只读源计划/账本由主工程提供。
                     check_env['SEA_SOURCE_ROOT'] = str(ROOT)
                     check_env['SEA_WORK_ROOT'] = str(work)
                 code = subprocess.run(cmd, stdout=output, stderr=subprocess.STDOUT, timeout=args.timeout, env=check_env).returncode

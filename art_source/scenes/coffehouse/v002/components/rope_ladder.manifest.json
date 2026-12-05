@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-ROPE-LADDER",
+  "name": "绳梯",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/rope_ladder.blend",
+  "source_sha256": "a7d7a2d92c27d9d395f066294dae9d71564773e031beb70e4a34de742f8d0fc2",
+  "manifest": "art_source/scenes/coffehouse/v002/components/rope_ladder.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/rope_ladder/v002/rope_ladder.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/rope_ladder.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      7.478997230529785,
+      -0.9876438975334167,
+      0.0
+    ],
+    "max_m": [
+      8.030400276184082,
+      0.14764389395713806,
+      4.275688171386719
+    ],
+    "size_m": [
+      0.5514030456542969,
+      1.1352877914905548,
+      4.275688171386719
+    ]
+  },
+  "asset_key": "rope_ladder",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/rope_ladder.blend",
+    "source_sha256": "60918a35910517d9fcc62124e6821f1d80c3705a0475bdea22d5ee07cf50ad8c",
+    "manifest": "art_source/scenes/coffehouse/v001/components/rope_ladder.manifest.json"
+  },
+  "runtime_sha256": "0a14a0c5651f9297e8391bbede8ed7f34c72c0f89fc85d9924e69d28cb05f1fc",
+  "prefab_sha256": "38a90cbd2a1443c045ae227db9d83702f18cc5515023ca073a9b338f4db524a8",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-ROPE-LADDER",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

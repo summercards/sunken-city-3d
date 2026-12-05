@@ -476,3 +476,74 @@ a('water_purifier', 5.08, -0.45, 0.50, 4, 'furniture', r=pi / 2, delay=16)
 | 契约 `--sync` / 只读 | **0 issues** / 0 issues |
 
 截图确认：净水桶挂在船尾外侧、吊挂立柱可见、高于水面、与救生圈有明显间隙；舱室窗下原位已腾空、床铺完整可见。
+
+## 第六轮：放大、加宽、四座位与咖啡师
+
+2026-12-05。用户原话：「太小了，放大1.68倍，然后船的宽度太遍了，要更宽一些，就是最小边的那一面。椅子是可以坐的。里头增加一个npc 坐上去后可以对话」。承接第五轮的净水设备外挂、舱门及屋顶仅展示决定。本轮换为 **coffehouse v002**；对应 SEA-ASSET-R108 / SEA-WORLD-R100 / SEA-MOVE-R49 / SEA-INTERACT-R35 / SEA-RESIDENT-R29 / SEA-SAVE-R30，不另造功能树或资产 ID。
+
+### 尺度、源文件与组装动画
+
+以 Blender 局部水线原点 `(0,0,0)` 作轴心，用户指定长、高 ×1.68，本轮短水平轴在此基础再加宽 25%（×2.10）。`mesh.py` 将尺度写入网格顶点、保留实际倒角；`house.py` 同步实例位置。独立圆形陈设、吧凳、吧台和低位码头按游戏角色及船的使用尺度处理，不把非均匀缩放施加到正式物理根。玩家、玩家小船及通用胶囊尺寸不变。
+
+| 实测 / 契约 | v001 | v002 |
+|---|---:|---:|
+| 船壳包围盒长 × 最小水平边（不含外伸码头） | 9.5949 × 4.4065 m | 16.1194 × 9.2537 m |
+| 甲板承托高于水线 | 0.94 m | 1.5876 m |
+| 低位登船踏台 | 0.35 m | 0.35 m |
+| 甲板连通角色中心域 | 约 1.514 m² | 10.3104 m² |
+| 独立组件 / 静态实例 | 50 / 64 | 50 / 64 |
+
+`art_source/scenes/coffehouse/v002/coffehouse.blend` 经 Blender 5.3.0 MCP 安全模式完整重建，941,735 bytes；SHA-256 `f411b22a115620216754d94ac675e414e9a6a6984406b4b55573d05af99e2519`。880 个母版网格全部闭合流形、41,728 多边形／77,176 三角面；展开装配 118,144 三角面。逐面 PaletteUV 使用原 `sea_cozy_8x8_512.png`，四个共享材质角色、16 项材质检查全部通过。50 独立 Blend 包及优化副本重开通过，无新海水、草对象或人物几何。尺度与局部挂点的计划值见 `component_plan.json.layout_revision`，最终几何以实测 bounds 为准。
+
+新版 `spring_drop_v4` 保持固定正交镜头与 1–222 帧 / 24 FPS，64 件仅 Z 轴入场、两次衰减回弹，末帧无位姿差。14,208 个实例帧样本 0 错误，最小画外余量 0.16 m。已渲染 222 帧并交付 [v002 组装成片](../../promo/coffehouse/coffehouse_v002_assembly_spring_drop_v4.mp4)（1,065,236 bytes），原视频保留。安全模式的 AST 数量限制通过分阶段裁去无关函数满足，没有关闭安全模式；放大件初次超出 20 m 画外落差门禁时，调整固定镜头取景并重新打包，未放宽门禁。动画为 Blender 源和展示成片，不新增游戏内播放触发、建设状态或费用。
+
+源级证据：`sea-work/coffehouse_v002/{verification.json,validate.json,package_report.json,walkable.json,animation_ordered_frames.json}`，规范十视图 `hero/front/right/back/top/bar/cabin/plan/dollhouse/roof.png` 及 222 个动画帧。沿用本设施计划的 `stylized_form.rule_version=2` 及已登记形体例外，当前 `check_stylized_form.py --plan` 为 0 项超限／0 项跳过，校验器 `--selftest` 的 33 个反例、正例及 v2 轮廓检查均通过。参考图授权和用户视觉确认仍 pending，未以源级检查替代人工美术签署。
+
+### 正式游戏装配、阻挡与通路
+
+- 原 `main.tscn` 未改，保持既有 `World/SeaStructures/coffehouse`、区块及泊位身份。参考位和实测位沿用[摆位账本](../features/world/placed_positions.md)。`zones.json` 只更新说明，不改变参考位。`build_coffehouse_scene.py` 在带标记的仓库外候选工程生成装配，审阅后只回填咖啡屋目标资源，不重写 Main。
+- 50 个稳定组件包装场景引用 `godot/assets/models/facilities/coffehouse/<key>/v002/<key>.glb`；旧运行 GLB 和旧碰撞文件保留。导入坐标为 Blender `(x,y,z)` → Godot `(x,z,-y)`，旋转保留完整 Basis。复查发现净水器等四个侧挂件曾因矩阵行列序误转，已修生成器，重新派生碰撞；新增逐个实例完整 Basis 对照，而不只验原点。最终船尾设备滤芯、屏幕朝外，救生圈分开可见。
+- `godot/scenes/components/surface_collision/` 新增 `coffehouse_actor_collision_v002.scn`（角色 layer 8192，35,539 三角面）、`coffehouse_hull_collision_v002.scn`（船体 layer 4096，8,247 三角面），更新 `coffehouse_layout.json`。水域占用另从实际结构及伸出的净水设备派生；外挂净水器无角色实体，水下龙骨仍只有观赏职责。可见六级踏步配连续实体坡，坡角约 27.47°。实体坡宽 `x=[1.40,3.12]`，导航中心带 `x=[1.68,2.80]`（设施局部米制）。导航声明 `scene_collision=true`、`local_surface_height=true`；角色中心域已经扣胶囊净空，`body_radius=0` 不做二次缩边。
+- `analyze_walkable.py` 对真实三角面按 0.08 m 栅格核支撑、障碍和五点承托，从坡顶做连通搜索，52 个甲板矩形合 10.3104 m²、低踏台中心域合 2.816 m²；四个 Stand 都可到达。低踏台落点局部参考 `(2.26,0.35,7.28)`，停船标记 `(2.26,0,9.70)`，实际位置服从场景变换。正式船体停船和外侧 6 m 进场无实体相交；船壳／低踏台水域覆盖率 84%／100%，最近其它海面结构 `floating_shop` 净空 13.92 m。卧室及屋顶仍不开放，也不生成对应可走面。
+
+### 椅子与咖啡师实际玩法
+
+在 `godot/scenes/facilities/coffehouse.tscn` 中四张 `bar_stool_025`–`028` 各自安装 `Seat`、`Stand`：座面距各自凳底 0.72 m，面朝吧台（Godot −Z），起身点在凳外侧 +Z 0.66 m；咖啡师局部参考站点 `BaristaStand=(-0.65,1.5876,-1.28)`。`coffehouse_gameplay.gd` 绑定这四个独立凳子交互和一个复用 `NpcActor` 的站立店员，人物不烘进模型。
+
+实际流程：靠岸按 E 上岸 → 手动走坡上甲板 → 走到某凳外侧，按 E 或点击提示坐下 → 松键再按 E 或点图标交谈 → 关闭对白后仍坐着，默认起身（Q 可切换交谈/起身，方向键也可请求起身）→ 沿实际通路走回踏台按 E 返船。站立与船上不开放咖啡师对白，不开新模态座位菜单或点击自动走路。
+
+`ActorController` 拥有唯一 `bar_seated`，仍属岸上模式；`bar_entry_feet` 检查同层、朝向侧、目标与当前落脚支撑、胶囊净空及接近扫掠。坐姿暂停行走和站立碰撞，独立 `bar_seated_action.gd` 提供屈膝和手臂姿态；`bar_standing_feet` 重新检查 Stand 及进入时脚点，没有安全候选则不强行恢复胶囊。Main 统一 E/点击/近距提示，`Interactor.require_release()` 与释放观察避免一次按下穿透坐下→交谈或关闭对白→起身；工具、船岸交接和对白期间方向键均不越过坐姿限制。
+
+咖啡师 ID `coffehouse/barista`，台词「欢迎。今天海风正好，坐一会儿再出发吧。」复用 `CharacterDialogue`；不加入七名持久居民及其日程、好感、礼物或订单。存档只写原 v4 `game.player` 的安全起身点，不改变实时坐姿，不新增 NPC/座位/对白字段；无安全点明确拒绝写档，成功恢复时清除座位及对白、失败读档保留现场。专项真实写读隔离槽位，玩家正常存档未动。
+
+### 最终实测与回归
+
+Godot 4.7.2，全部运行验证经 `scripts/run_verification.py` 隔离用户数据执行。结论取以下实际日志，不把只编译或引擎退出 0 当作完整通过：
+
+| 检查 | 范围与结果 | 退出码 |
+|---|---|---:|
+| `coffehouse-import` | 50 组件、880 surfaces、64 实例及完整 Basis；0 错误 | 0 |
+| `coffehouse-scene` | 137/0；可达域、实体、座位、挂点、局部跟随 | 0 |
+| `coffehouse-blocking` | 94/0；船体、码头、屋顶/水下职责及实际进场 | 0 |
+| `coffehouse-main` | 最终 33/0；正式实例、区块、四凳导航、实际泊位 | 0 |
+| `coffehouse-gameplay` | 115/0；真实按键/点击、四凳往返、长按、模态、受阻、存读及返船 | 0 |
+| `visual-coffehouse` | 25/0；Metal Forward+ 实窗，8 张 1280×720 PNG | 0 |
+| `parity` | 422/0（旧规则对照，不代替正式运行） | 0 |
+| `formal-facility-berths` | 106/0（含咖啡屋；旧家园远船偶发断言本轮未失败） | 0 |
+| `character-space-save` | 11/0 | 0 |
+| `npc-rules` | 655/0 | 0 |
+| `npc-save` | 381/28，既有失败，详见基线 | 1 |
+
+实际报告（2026-12-05 17:11–17:31，基于 `74db6a9f` 加本轮已审阅的工作树改动；改前基线为同提交的独立干净工作树）：
+
+- [v002 最终资源、场景、阻挡、玩法与实窗批次](../../../sea-work/verification/20261205-172143-cfh-v002-release-24d920/report.json)。其中初次 Main 32/0 但因测试为取原始 transform 额外实例化第二个 Main、退出仍有两项资源占用，runner 正确判失败。测试修为唯一 Main 实例入树前读取 authored transform，未改生产逻辑；最终 Main 单独复验见 [33/0 终验](../../../sea-work/verification/20261205-172817-cfh-v002-main-final-4d5a9c/report.json)。其余五个专项以前一批通过值为准。178 个本轮 Godot 改动文件与两份对应验收副本实际字节一致。
+- [集成回归](../../../sea-work/verification/20261205-171119-cfh-v002-regression-eead5c/report.json)；[改前 74db6a9f 的 npc-save 基线](../../../sea-work/verification/20261205-172521-cfh-v002-npc-save-baseline-d2fbb0/report.json)。两次均 381 检查／28 失败、退出 1；28 条断言失败标签及 26 条 SCRIPT ERROR 逐条一致。旧基线额外有 15 条与 zone2 贴图、Terrain3D 类等有关的导入/资源错误，当前没有新增错误标签。失败涉及旧天台草地站点/高度及重复建平台的存档前置，不改旧套件或其它设施来迁就本轮。此对照只说明已见失败不是本轮新增，不签全居民或全存档通过。
+- [实际游戏全景](../../../sea-work/verification/20261205-172143-cfh-v002-release-24d920/project/outputs/coffehouse/01_overview.png)、[船尾](../../../sea-work/verification/20261205-172143-cfh-v002-release-24d920/project/outputs/coffehouse/06_stern.png)、[实际坐姿](../../../sea-work/verification/20261205-172143-cfh-v002-release-24d920/project/outputs/coffehouse/07_seated.png)、[咖啡师对白](../../../sea-work/verification/20261205-172143-cfh-v002-release-24d920/project/outputs/coffehouse/08_barista_dialogue.png)。同目录另有正面、吧台、泊位与屋顶花园四图。截图以 `--skip-title --nosave` 的新开局取景，没有读写玩家正常槽位。实窗为脚本驱动实际渲染；完整键鼠往返另由玩法专项验证，不把截图等同人工游玩验收。
+
+本轮仍有 Godot 导航体素半径取整和现有 UI 锚点警告，专项无未预期错误。未执行全工程全部验证入口、全体型/装扮坐姿矩阵、手柄和跨平台性能检查；参考图授权、优化副本定量视觉同一性及用户美术确认不签。封闭舱室、屋顶通行与游戏内咖啡买卖不属于本轮范围。
+
+### 资产登记与交付追溯
+
+经 `make_runtime_manifest.py` 和 `register.py` 将 `SEA-SCENE-CFH` 且仅其所属的 51 条记录更新至 v002，保留旧源 `previous_source` 与历史版本。`assets/registry/ledgers/scenes.json`、`current_source_index.json` 及命名表对齐；分类仍为水上功能建筑，水下龙骨独立观赏。运行总成 `godot/scenes/facilities/coffehouse.tscn` 的 SHA-256 为 `873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f`。
+
+`art_source/scenes/coffehouse/v002/export/v002/runtime_export_manifest.json` 逐条核对 260 个源、导出和运行文件哈希（含 50 个源组件、50 个导出 GLB、50 个运行 GLB、50 个 `.import`、50 个包装场景及总成和碰撞支持），无不一致；100 个源导出/运行 GLB 均不含内嵌图片或纹理。六本功能账本仅追加对应条款，不将整体功能状态提升为已全面验收。最终运行库存依据已审核提交的实际字节定点补登，契约和摆位结果另在下方回填。

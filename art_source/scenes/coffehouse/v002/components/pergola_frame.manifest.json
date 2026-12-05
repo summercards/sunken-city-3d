@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-PERGOLA-FRAME",
+  "name": "屋顶木架",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/pergola_frame.blend",
+  "source_sha256": "17fcefbda362d84757b1697175d71e458c1a97aacf0f5b21db3bc4a447f7f1be",
+  "manifest": "art_source/scenes/coffehouse/v002/components/pergola_frame.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/pergola_frame/v002/pergola_frame.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/pergola_frame.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -0.13439999520778656,
+      -1.0499999523162842,
+      0.0
+    ],
+    "max_m": [
+      5.678400039672852,
+      3.4230000972747803,
+      3.8158907890319824
+    ],
+    "size_m": [
+      5.812800034880638,
+      4.4730000495910645,
+      3.8158907890319824
+    ]
+  },
+  "asset_key": "pergola_frame",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/pergola_frame.blend",
+    "source_sha256": "c0e70c5df5c94c1671c2a1939afa69656ec0b9846983583aeee1f5cae0fcd01b",
+    "manifest": "art_source/scenes/coffehouse/v001/components/pergola_frame.manifest.json"
+  },
+  "runtime_sha256": "8f8942d420143763ff6674ae5d66798ad1097081c510092618c0355702ea57ab",
+  "prefab_sha256": "62fefb2e60e83df657c928eda362645055277f9a6dfe9eefc4d12e6fc470e127",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-PERGOLA-FRAME",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

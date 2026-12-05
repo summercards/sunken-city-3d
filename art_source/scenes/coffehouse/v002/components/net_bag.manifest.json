@@ -1,0 +1,66 @@
+{
+  "asset_id": "SEA-SCENE-CFH-NET-BAG",
+  "name": "网兜",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v002",
+  "source": "art_source/scenes/coffehouse/v002/components/net_bag.blend",
+  "source_sha256": "dafacbb9d3169e092db295f6da15b96f1ada662c9a6e5f05518ca3356e4659ae",
+  "manifest": "art_source/scenes/coffehouse/v002/components/net_bag.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/net_bag/v002/net_bag.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/net_bag.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "bounds": {
+    "min_m": [
+      7.096320152282715,
+      1.539539098739624,
+      0.0
+    ],
+    "max_m": [
+      7.825028419494629,
+      2.450460910797119,
+      1.1348836421966553
+    ],
+    "size_m": [
+      0.7287082672119141,
+      0.9109218120574951,
+      1.1348836421966553
+    ]
+  },
+  "asset_key": "net_bag",
+  "previous_source": {
+    "version": "v001",
+    "source": "art_source/scenes/coffehouse/v001/components/net_bag.blend",
+    "source_sha256": "e3f94e6d14c2ae4f0fcd8defba2c738db0a086d53be5b8ebba0ab1aa18c799c8",
+    "manifest": "art_source/scenes/coffehouse/v001/components/net_bag.manifest.json"
+  },
+  "runtime_sha256": "60ad445e078b5b0b053f04ecc5480fcf1a0c39d88451fe4fe4644c556403f848",
+  "prefab_sha256": "f3e70a84429e036d247c5da2530691b55d07fc1261b1ab80d18f65e0631bfa33",
+  "runtime_version": "v002",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-NET-BAG",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}
