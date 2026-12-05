@@ -184,6 +184,116 @@
       },
       "development_record": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
       "snapshot_policy": "179 条依据该提交实际文件字节，其中178条 Godot 文件逐一与最后通过的对应验收快照相同；不批量刷新其他文件。"
+    },
+    "runtime_verified_coffehouse_axi": {
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
+      "base_commit": "fc0b1702ac44d32663eccd2a4714f11312acc190",
+      "scope": "只登记海上咖啡屋阿汐的角色行为、分支对白、宿主接线及相应验证脚本；原场景、角色外观、居民目录和存档格式不改。",
+      "external_reports": [
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-204651-cfh-axi-footing-5d6d73/report.json",
+          "sha256": "11c5f2a69269bc15914800972f033d189fbf7920a381c3ef851bc117ea10d8b4"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/report.json",
+          "sha256": "314536e2cdefcfb40b80b316f34d171ac0b42ef848e6a599d105d084a943be75"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-204921-cfh-axi-regression-548ad3/report.json",
+          "sha256": "ecf00bab716886dec0ddd5928cb1aedf4f5c9aa71797f2d01bb38f499a4d199f"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261205-205430-cfh-axi-conversation-baseline-fbe86a/report.json",
+          "sha256": "dc318d9c1621d0e4d4ad3caa3a3c357064c8cc07bea2654a49fc0cf9dae73b97"
+        }
+      ],
+      "counts": {
+        "target_files": 8,
+        "new_runtime_inventory_rows": 3,
+        "updated_rows": 5,
+        "snapshot_matched_godot_files": 7,
+        "editor_generated_uids": 1
+      },
+      "accepted_results": {
+        "coffehouse-gameplay": {
+          "checks": 165,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "visual-coffehouse": {
+          "checks": 36,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "real"
+        },
+        "coffehouse-scene": {
+          "checks": 137,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "coffehouse-main": {
+          "checks": 33,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "formal-facility-berths": {
+          "checks": 106,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "actor-presentation": {
+          "checks": 31,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "npc-rules": {
+          "checks": 655,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "character-space-save": {
+          "checks": 11,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "save-boundaries": {
+          "checks": 180,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        },
+        "title-screen": {
+          "checks": 40,
+          "failures": 0,
+          "exit_code": 0,
+          "renderer": "headless"
+        }
+      },
+      "known_failure": {
+        "check": "npc-conversation",
+        "exit_code": 124,
+        "baseline_exit_code": 124,
+        "failure_label_count": 25,
+        "error_record_count": 77,
+        "same_failure_labels": true,
+        "same_error_records": true,
+        "note": "改前四个原生产脚本用 fc0b1702 提交字节覆盖隔离副本；改前后均因旧屋顶夹具的草皮节点和 ROOF_Y 缺失中断。未签该套件通过。"
+      },
+      "visual_evidence": {
+        "directory": "/Users/zyq/work/sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse",
+        "screenshots": 11,
+        "renderer": "Metal Forward+",
+        "resolution": "1280x720"
+      },
+      "development_record": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "snapshot_policy": "七个脚本与对应隔离终验副本逐字节相同，另一个 UID 来自独立编辑器生成结果；八个路径均按已提交字节登记，其他条目不变。"
     }
   },
   "resources": [
@@ -10033,10 +10143,10 @@
     {
       "path": "godot/src/bootstrap/main.gd",
       "asset_id": null,
-      "status": "runtime_verified_coffehouse_v002",
-      "bytes": 206552,
-      "sha256": "ca347f40d85f322f1eb4e8cbb4b9d3ce8c3a00123aba623b3a84fb5d74a39739",
-      "previous_sha256": "d2ab50930055dcbb87222a47e2591100530e457f75532d026833730491702a1b",
+      "status": "runtime_verified_coffehouse_axi",
+      "bytes": 207539,
+      "sha256": "2348d7521aa007be6d0e2741ffd6685a670af8483f69d71df5c68f7637cdace9",
+      "previous_sha256": "ca347f40d85f322f1eb4e8cbb4b9d3ce8c3a00123aba623b3a84fb5d74a39739",
       "note": "SEA-ROOM：正式装饰入口注入方形物品目录、装饰模式收回和关闭后功能物品端口。",
       "hash_history": [
         {
@@ -10082,13 +10192,21 @@
           "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
           "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。",
           "review": "本次登记前的已提交基线 74db6a9f"
+        },
+        {
+          "sha256": "ca347f40d85f322f1eb4e8cbb4b9d3ce8c3a00123aba623b3a84fb5d74a39739",
+          "previous_sha256": "d2ab50930055dcbb87222a47e2591100530e457f75532d026833730491702a1b",
+          "status": "runtime_verified_coffehouse_v002",
+          "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+          "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+          "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
         }
       ],
-      "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
+      "audit_note": "2026-12-05 阿汐：以隔离玩法与回归副本核对已提交字节，仅签咖啡屋时钟和天气注入、输入及恢复接线。",
       "verification": "docs/development/2026-11-23_workshop_dock.md",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
       "owner": "SEA-WORLD",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
     },
     {
       "path": "godot/src/building/assembly_rules.gd",
@@ -26340,12 +26458,13 @@
       "path": "godot/src/interaction/barista_interactable.gd",
       "asset_id": null,
       "owner": "SEA-RESIDENT",
-      "sha256": "80c6c72d4a3cbed777583ab41dd79c6a3f7e39f4e936561f7097090662aab3e3",
-      "bytes": 722,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "9c7299d41de2e8fee02d8bef279f41c7d4ed25cb6d301a3d92ab73cf4e7e3379",
+      "bytes": 940,
+      "status": "runtime_verified_coffehouse_axi",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 阿汐：显示实体角色姓名，交互焦点随店员走动；原坐席门槛不变。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
+      "previous_sha256": "80c6c72d4a3cbed777583ab41dd79c6a3f7e39f4e936561f7097090662aab3e3"
     },
     {
       "path": "godot/src/interaction/barista_interactable.gd.uid",
@@ -26362,12 +26481,13 @@
       "path": "godot/src/interaction/coffehouse_gameplay.gd",
       "asset_id": null,
       "owner": "SEA-INTERACT",
-      "sha256": "6a062ce337413e9063f074ebab96508b486b5f9844ce9b4aa0a6c6b13285343f",
-      "bytes": 4425,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "d59d97b6a09f01166aa87c2274ffcc6e4d9d5305dadb7786ae7da6fb729c5abb",
+      "bytes": 10598,
+      "status": "runtime_verified_coffehouse_axi",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 阿汐：独立设施会话、上下文冻结、过期按钮过滤和恢复；正式四席验收 165/0。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
+      "previous_sha256": "6a062ce337413e9063f074ebab96508b486b5f9844ce9b4aa0a6c6b13285343f"
     },
     {
       "path": "godot/src/interaction/coffehouse_gameplay.gd.uid",
@@ -26439,12 +26559,13 @@
       "path": "godot/tests/test_coffehouse_gameplay.gd",
       "asset_id": null,
       "owner": "SEA-QUALITY",
-      "sha256": "0b984cb6801d36e377ba5f38407dabfa024ad9b2cb2e6d70b0f58377bd4b6381",
-      "bytes": 15418,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "4bf2fe0109af4ae21bc504d2f4f6e121036d4dfe6ad929720347925e5ded0903",
+      "bytes": 23823,
+      "status": "runtime_verified_coffehouse_axi",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 阿汐：实测时段、行走、阻挡、四席分支、隐藏和存读档；165/0、exit 0。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
+      "previous_sha256": "0b984cb6801d36e377ba5f38407dabfa024ad9b2cb2e6d70b0f58377bd4b6381"
     },
     {
       "path": "godot/tests/test_coffehouse_gameplay.gd.uid",
@@ -26472,12 +26593,13 @@
       "path": "godot/tools/capture_coffehouse.gd",
       "asset_id": null,
       "owner": "SEA-QUALITY",
-      "sha256": "1a08402d51673a90208807d2578b1215fe2576e8d50d897090ad0ad2a7d9e1cd",
-      "bytes": 6068,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "0fa8cbf7dbd7fca33a92068f35d91c77dc1a793c1b25d8257273db0c42d0e977",
+      "bytes": 8079,
+      "status": "runtime_verified_coffehouse_axi",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 阿汐：正式场景中实际拍摄工作、就座与分支对白，36/0，退出 0；不等同人工全流程验收。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
+      "previous_sha256": "1a08402d51673a90208807d2578b1215fe2576e8d50d897090ad0ad2a7d9e1cd"
     },
     {
       "path": "godot/tools/verify_coffehouse_blocking.gd",
@@ -26522,6 +26644,39 @@
       "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
       "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
       "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+      "path": "godot/src/npc/coffehouse_barista.gd",
+      "asset_id": null,
+      "owner": "SEA-RESIDENT",
+      "sha256": "60a4de2a6da95102052e7273990cb802b76d107e4132a390f9eea68989c6b3d1",
+      "bytes": 10028,
+      "status": "runtime_verified_coffehouse_axi",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 阿汐：复用原角色外观，增加定时工作、走动、接待和本地话题。仅登记本轮实现，不发新角色资产 ID。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+    },
+    {
+      "path": "godot/src/npc/coffehouse_barista.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-RESIDENT",
+      "sha256": "99a8eb4db2f2b07da6a65ce76af7691246125e6216f8a31c38cedfeb9cc25b83",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 独立空工程由 Godot 生成脚本标识，与正式脚本一起提交。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+    },
+    {
+      "path": "godot/src/ui/character_dialogue.gd",
+      "asset_id": null,
+      "owner": "SEA-UI",
+      "sha256": "bcbdc944b7301ecb54187b6c171f06bc13abaebdc39b405ac924b7d37faf5640",
+      "bytes": 11046,
+      "status": "runtime_verified_coffehouse_axi",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+      "audit_note": "2026-12-05 补登记共用对话框的本次会话归属改动。仅签咖啡屋实窗及通过的相关回归；原居民实景对话套件仍受历史屋顶夹具阻断。",
+      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
     }
   ]
 }

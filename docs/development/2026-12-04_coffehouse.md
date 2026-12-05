@@ -609,3 +609,7 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 首轮玩法 165 项中四项失败：移动前误用泊位的五点平地落脚检查，脚边采样读到真实板缝的 45° 倒角，把已供移动承托的甲板判为堵塞。改为本通道的前方支撑筛查及真实胶囊扫掠后 **165/0**，实体栏杆/障碍仍阻停，不修改通用泊位安全规则或原场景几何。
 
 [阿汐工作实拍](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse/09_barista_at_work.png) · [四个聊天话题](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse/10_barista_topics.png) · [渡船故事](../../../sea-work/verification/20261205-204921-cfh-axi-visual-36cc0f/project/outputs/coffehouse/11_barista_story.png)。实窗由脚本定位拍摄、用正式键盘打开/推进对话；实际从泊位步行的证据单独由玩法专项提供。不签全工程运行、旧居民档、手柄、其它分辨率及跨平台表现；这不是新增 Blend/GLB，未重导模型或重制组装动画。
+
+### 交付登记
+
+角色实现与四项功能条款提交 `a5208032`，基线 `fc0b1702`。运行库存按已提交字节更新 5 条、补登 3 条，7 个脚本匹配各自隔离终验副本，新增 UID 匹配独立编辑器输出。未改资产主记录、场景几何或主场景摆位。功能契约 `--sync` 与只读复核均为 47 项功能、1338 项源资产、3096 条运行哈希、0 issues，退出 0；51 条仓库外历史链接仍为 NOTE。摆位 52 处、0 警告；库存无漂移及遗漏，架构边界通过。未推送远程。
