@@ -283,6 +283,9 @@ def build_wall_frame():
 def build_water_purifier():
     part('water_purifier')
     # 净水设备：控制箱 + 压力罐 + 三只滤芯（参考图右下）。
+    # 第四轮用户要求「挪到船外面来悬挂」：本体不再放在甲板上，改挂到船尾横梁外侧。
+    # 组件预算 50 已满，所以吊具（托架 / 吊带 / 吊环 / 背板）并进本组件，不新增组件。
+    # 本体仍按「正面 -Y」建模，摆放时由 house.py 绕 Z 转 +90° 让正面朝船外（+X）。
     box('purifier cabinet', (0, 0, 0.30), (0.52, 0.36, 0.56), 'lightgray', b=0.04, mat='Metal')
     box('purifier screen', (-0.05, -0.185, 0.40), (0.24, 0.02, 0.18), 'sky', b=0.01, mat='Gloss')
     oval('purifier screen drop', (-0.05, -0.20, 0.40), (0.05, 0.015, 0.07), 'white', 'Gloss')
@@ -299,3 +302,11 @@ def build_water_purifier():
     for k, x in enumerate((-0.16, 0.0, 0.16)):
         cyl('purifier filter %d' % k, (x, -0.30, 0.0), 0.06, 0.26, 'sky', 'Gloss', sides=10)
         cyl('purifier filter cap %d' % k, (x, -0.30, 0.26), 0.065, 0.05, 'slate', 'Metal', sides=10)
+    # 船外悬挂：背板贴在船尾横梁外表面，底下托架托住整机，两根吊带从托架绕到上方吊环。
+    # 背板在 +Y 侧（贴船尾），正面滤芯在 -Y 侧（朝船外）。
+    box('purifier mount plate', (0.13, 0.215, 0.46), (0.96, 0.05, 0.86), 'slate', b=0.015, mat='Metal')
+    box('purifier mount bracket low', (0.13, 0.02, -0.03), (0.94, 0.42, 0.06), 'wood_dark', b=0.02)
+    for k, x in enumerate((-0.20, 0.52)):
+        box('purifier mount strap %d' % k, (x, 0.02, 0.50), (0.07, 0.46, 0.05), 'sand', b=0.012)
+        box('purifier mount upright %d' % k, (x, 0.215, 0.52), (0.07, 0.05, 1.06), 'wood_dark', b=0.012)
+        oval('purifier mount eye %d' % k, (x, 0.215, 1.07), (0.06, 0.03, 0.06), 'steel', 'Metal')

@@ -37,8 +37,10 @@ const ACTOR_SOLID := {
 	"bow_rail": "posts", "roof_rail": "posts", "pergola_frame": "posts",
 	# 大件陈设
 	"bar_counter": "all", "bar_stool": "all", "side_table": "all",
-	"bow_bench": "all", "water_purifier": "all", "awning_pole": "all",
+	"bow_bench": "all", "awning_pole": "all",
 	"bed": "all", "bedside_lamp": "all",
+	# water_purifier 已于第四轮按用户要求挂到船尾横梁外侧（船外、无可行走面），
+	# 不再进角色碰撞 —— 留着只会在船外生成实体三角面。船壳本身已挡住来船。
 	# 屋顶陈设
 	"roof_planter_box": "all", "roof_crate": "all", "bean_sack": "all",
 	"watering_can": "all",

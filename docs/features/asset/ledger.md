@@ -1326,3 +1326,36 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 - **未签**：`reference_license` 与 `visual_acceptance` 仍待用户确认；舱门与屋顶按 `rooftop_arcade`
   「室内与阁楼仅作展示」先例处理（`zones.json` 的 `purpose` 已写明）。
   [交付记录](../../development/2026-12-04_coffehouse.md)。
+
+### 2026-12-05 海上咖啡屋 coffehouse v001 第五轮：净水设备改挂船尾外侧
+
+承接第四轮。用户指令：「净水设备挪到船外面来悬挂」，并确认舱门与屋顶保持「仅作展示」。
+
+- **改动范围**：只动 `water_purifier` 一个组件。`tools/blender/coffehouse/furniture.py` 给它加吊具
+  （背板 `mount plate` / 托架 `mount bracket low` / 两根吊带 `mount strap` / 两根立柱 `mount upright` /
+  两个吊环 `mount eye`）—— **组件预算 50 已满，吊具并进本组件，不新增组件**；
+  `tools/blender/coffehouse/house.py` 摆位由甲板内 `(3.55, -1.05, DECK)` 改为船尾横梁外侧
+  `(5.08, -0.45, 0.50)` 并绕 Z 转 `+90°`（正面滤芯/屏幕朝船外 `+X`，背板贴 transom）。
+- **实测几何**（`water_purifier.manifest.json`，含吊具）：局部 `x[-0.35, 0.74] y[-0.362, 0.25] z[0, 1.19]`，
+  摆位后世界 `x[4.830, 5.442] y[-0.800, 0.290] z[0.500, 1.690]`。距 transom cap 外表面 4.82 留 0.010 m
+  （不穿模也不悬空）；离救生圈 y 下沿 0.475 净空 0.185 m、离排水管 y 上沿 −1.010 净空 0.210 m
+  （`oy` 取 −0.45 让两侧最均衡；初版 −0.35 离救生圈只 0.085 m 太贴）；整机仍在船尾板半宽 1.35 以内；
+  底面离水面 0.50 m，顶 1.69 m 略高于船体接触带上沿 1.6（船壳本身已挡住来船，无需额外阻挡）。
+- **碰撞**：净水桶从 `author_coffehouse_collision.gd` 的 `ACTOR_SOLID` 移除 —— 船外没有可行走面，
+  留着只会在船外生成实体三角面。重新派生后 `per key` 已无 `water_purifier`（actor 33015 / hull 6178 三角面）。
+- **可达域变化**：甲板可达矩形 45 个 / 1.514 m²（`free` 由 7.575 升到 7.593 m²，原位腾空）；
+  导航多边形 750 → 1045；泊位→甲板路径 38 → 43 点。`verify_coffehouse_scene` 的「净水桶本体」阻挡断言
+  改为两条：「净水桶原甲板位已腾空」与「船尾外挂点无角色实体」，checks 82 → **83 / 0**。
+- **产物**：重跑 `mcp_build` 三段（**必须按序全跑** —— 单独重跑 `interior` 段会因 `recover()` 不清旧对象
+  产生 `.001` 副本，`finish.py package` 报 82 项「仍有未应用的 BEVEL 修改器」）→ `finish.py package`
+  （50 组件 / 64 实例）→ `analyze_walkable.py` → `build_coffehouse_scene.py` → 同步 GLB → `--editor --quit`
+  重新导入 → `author_coffehouse_collision.gd` → `register.py`。**50 个 GLB 中只有 `water_purifier.glb` 字节变化**
+  （126160 → 179240），其余 49 个完全一致。
+- **验收**：`verify_coffehouse_scene` **83/0**、`verify_coffehouse_blocking` 20/0、`verify_coffehouse_main` 29/0、
+  `capture_coffehouse` 11/0、`test_core` 422/0、`test_formal_facility_berths` **106/0**、
+  `finish.py verify --require-packages` 通过、契约 `--sync` 与只读均 **0 issues**。
+  截图已逐张查看：净水桶挂在船尾外侧、吊挂立柱可见、高于水面、与救生圈有明显间隙；舱室窗下原位已腾空、
+  床铺完整可见。
+- **未签**：`reference_license` 与 `visual_acceptance` 仍待用户确认。
+  [交付记录](../../development/2026-12-04_coffehouse.md)。
+

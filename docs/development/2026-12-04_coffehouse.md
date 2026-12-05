@@ -406,3 +406,73 @@ RuntimeError: 验收发现 1 项错误：路径、大小或 SHA-256 不匹配：
 不准确，本轮如实更正。本轮**没有改这条断言**（属家园栈桥泊位，不在 coffehouse 范围内，改动需另立一轮）。
 6 次运行中 coffehouse 的 9 项从未失败。
 
+
+## 第五轮：净水设备改挂船尾外侧（2026-12-05）
+
+用户指令：「净水设备挪到船外面来悬挂」，并确认舱门与屋顶**保持「仅作展示」**（沿用 `rooftop_arcade` 先例，
+不改门扇开合与绳梯）。用户同时在两个选项里选了：挂在船尾横梁外侧、移除角色碰撞。
+
+### 5.1 为什么只能改一个组件
+
+单套件组件预算 **50 已满**，不能新增独立吊架组件。所以吊具（背板 / 托架 / 吊带 / 立柱 / 吊环）
+全部并进 `water_purifier` 组件本身，摆位只在 `house.py` 一行：
+
+```python
+a('water_purifier', 5.08, -0.45, 0.50, 4, 'furniture', r=pi / 2, delay=16)
+```
+
+绕 Z 转 `+90°` 后正面（滤芯/屏幕）朝船外 `+X`，背板贴 transom。
+
+### 5.2 实测几何与间距（不是按包络估的）
+
+`water_purifier.manifest.json` 实测局部包围盒（含吊具）`x[-0.35, 0.74] y[-0.362, 0.25] z[0, 1.19]`，
+摆位后世界 `x[4.830, 5.442] y[-0.800, 0.290] z[0.500, 1.690]`：
+
+| 相对物 | 间距 | 说明 |
+|---|---|---|
+| transom cap 外表面 x=4.82 | **0.010 m** | 不穿模也不悬空 |
+| 救生圈 y 下沿 0.475 | **0.185 m** | 初版 `oy=-0.35` 只 0.085 m，太贴；改 `-0.45` |
+| 排水管 y 上沿 −1.010 | **0.210 m** | 两侧最均衡 |
+| 水面 z=0 | 底面高 0.50 m | 未浸水；顶 1.69 m 略高于船体接触带上沿 1.6 |
+
+**教训**：我第一版按手算包络估「离救生圈 0.29 m」，实测只有 0.085 m —— 救生圈是「环半径 0.30 + 管半径
+0.075 = 外沿 0.375」，不是按 0.30 算的。**间距一律用实测包围盒复核，别用估算。**
+
+### 5.3 碰撞与可达域
+
+- 净水桶从 `author_coffehouse_collision.gd` 的 `ACTOR_SOLID` 移除（船外没有可行走面，留着只会在船外生成
+  实体三角面）。重新派生后 `per key` 已无 `water_purifier`。
+- `verify_coffehouse_scene` 的「净水桶本体」阻挡断言改为两条：
+  「净水桶原甲板位已腾空」与「船尾外挂点无角色实体」，checks **82 → 83 / 0**。
+- 甲板可达矩形 45 个 / 1.514 m²（`free` 7.575 → 7.593 m²）；导航多边形 **750 → 1045**；
+  泊位→甲板路径 **38 → 43 点**（原位腾空后路径变宽）。
+
+### 5.4 重跑 `mcp_build` 必须三段按序全跑
+
+第一次只重跑 `interior` + `assembly`，`finish.py package` 报 **82 项**「仍有未应用的 BEVEL 修改器」。
+根因：`architecture` 段调 `initialize()`（全清后重建），而 `interior` 段调 `recover()` **只恢复
+`PARTS` 引用、不清旧对象**，重跑就产生 `.001` 副本（`stool base arm 1.001`、`grinder base.001` 等）。
+**正确做法是三段按序全跑**（`architecture` 的 `initialize()` 会清空）。
+
+### 5.5 产物与验收
+
+链路：`mcp_build`（三段）→ `finish.py package`（50 组件 / 64 实例）→ `analyze_walkable.py` →
+`build_coffehouse_scene.py` → 同步 GLB → `--editor --quit` 重新导入 → `author_coffehouse_collision.gd`
+→ `finish.py verify --require-packages` → `register.py`。
+
+**50 个 GLB 里只有 `water_purifier.glb` 字节变化**（126160 → 179240），其余 49 个完全一致。
+重跑 `mcp_build` 会重新保存每个组件 `.blend`，所以 50 个 `manifest.json` 的 `source_sha256` 都变了，
+但逐字段比对确认**只有净水桶的 `bounds` / `material_roles` 真变**，其余 49 个几何完全一致。
+
+| 检查 | 结果 |
+|---|---|
+| `verify_coffehouse_scene.gd` | **83 / 0** |
+| `verify_coffehouse_blocking.gd` | 20 / 0 |
+| `verify_coffehouse_main.gd` | 29 / 0 |
+| `capture_coffehouse.gd` | 11 / 0（6 张截图已逐张查看） |
+| `test_core.gd` | 422 / 0 |
+| `test_formal_facility_berths.gd` | **106 / 0** |
+| `finish.py verify --require-packages` | 通过 |
+| 契约 `--sync` / 只读 | **0 issues** / 0 issues |
+
+截图确认：净水桶挂在船尾外侧、吊挂立柱可见、高于水面、与救生圈有明显间隙；舱室窗下原位已腾空、床铺完整可见。

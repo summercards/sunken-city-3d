@@ -15,7 +15,7 @@
   "water_layer_role": "part",
   "version": "v001",
   "source": "art_source/scenes/coffehouse/v001/components/water_purifier.blend",
-  "source_sha256": "e0a3cf4a41f31d03d85ba8dd5f21fbda93ce8496141047fdeeb14432e42f2955",
+  "source_sha256": "5215b651dc6306e385f5aefe116a64d0f201abba13e49ecdc2c1eee61c3ee43c",
   "manifest": "art_source/scenes/coffehouse/v001/components/water_purifier.manifest.json",
   "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
   "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
@@ -30,23 +30,24 @@
   "stage": "source_verified_runtime_pending",
   "material_roles": [
     "SEA_Gloss",
+    "SEA_Matte",
     "SEA_Metal"
   ],
   "bounds": {
     "min_m": [
-      -0.25999999046325684,
+      -0.3499999940395355,
       -0.36181867122650146,
       0.0
     ],
     "max_m": [
       0.7400000095367432,
-      0.23999999463558197,
-      0.8999999761581421
+      0.25,
+      1.1899999380111694
     ],
     "size_m": [
-      1.0,
-      0.6018186658620834,
-      0.8999999761581421
+      1.0900000035762787,
+      0.6118186712265015,
+      1.1899999380111694
     ]
   },
   "asset_key": "water_purifier",

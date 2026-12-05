@@ -73,8 +73,8 @@ metadata/source_version = "v001"
 metadata/component_count = 50
 metadata/instance_count = 64
 metadata/deck_top_local = 0.94
-metadata/deck_reachable_area_m2 = 1.1116
-metadata/deck_unreachable_area_m2 = 6.246
+metadata/deck_reachable_area_m2 = 1.514
+metadata/deck_unreachable_area_m2 = 6.0788
 
 [node name="Visual" type="Node3D" parent="."]
 
@@ -215,7 +215,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.66, 1.83, -0.3)
 [node name="water_outlet_021" parent="Visual/Structure" instance=ExtResource("water_outlet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
 [node name="water_purifier_047" parent="Visual/Furnishings" instance=ExtResource("water_purifier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.9, 1.05)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.08, 0.44, 0.45)
 [node name="watering_can_062" parent="Visual/Structure" instance=ExtResource("watering_can")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.62, 3.445, -1.1)
 
@@ -231,7 +231,7 @@ surface_y = 0.94
 span_min = 0.64
 span_max = 1.39
 body_radius = 0.0
-rects = [Rect2(0.96, 1.62, 0.02, 0.02), Rect2(0.98, 1.62, 0.76, 0.16), Rect2(1, 1.6, 0.74, 0.02), Rect2(1.06, 1.58, 0.68, 0.02), Rect2(1.1, 1.56, 0.64, 0.02), Rect2(1.14, 1.54, 0.6, 0.02), Rect2(1.18, 1.52, 0.58, 0.02), Rect2(1.2, 1.5, 0.56, 0.02), Rect2(1.22, 1.48, 0.56, 0.02), Rect2(1.24, 1.46, 0.54, 0.02), Rect2(1.26, 1.44, 0.54, 0.02), Rect2(1.28, 1.4, 0.54, 0.04), Rect2(1.3, 1.38, 0.58, 0.02), Rect2(1.32, 1.34, 0.66, 0.04), Rect2(1.34, 1.28, 1.3, 0.06), Rect2(1.36, 1.04, 1.7, 0.16), Rect2(1.36, 1.2, 1.72, 0.08), Rect2(1.6, 1.02, 1.46, 0.02), Rect2(1.7, 1, 1.36, 0.02), Rect2(1.76, 0.98, 1.3, 0.02), Rect2(1.8, 0.96, 1.26, 0.02), Rect2(1.82, 0.94, 1.24, 0.02), Rect2(1.82, 1.4, 0.02, 0.02), Rect2(1.84, 0.92, 1.22, 0.02), Rect2(1.86, 0.9, 1.2, 0.02), Rect2(1.88, 0.88, 1.2, 0.02), Rect2(1.9, 0.82, 0.82, 0.02), Rect2(1.9, 0.84, 0.86, 0.02), Rect2(1.9, 0.86, 0.94, 0.02), Rect2(1.92, 0.8, 0.76, 0.02), Rect2(1.96, 0.78, 0.52, 0.02), Rect2(1.98, 1.34, 0.36, 0.02), Rect2(2, 0.76, 0.42, 0.02), Rect2(2.02, 0.74, 0.34, 0.02), Rect2(2.04, 0.72, 0.28, 0.02), Rect2(2.06, 0.7, 0.22, 0.02), Rect2(2.08, 0.68, 0.16, 0.02), Rect2(2.64, 1.28, 0.28, 0.04), Rect2(2.92, 1.28, 0.18, 0.02)]
+rects = [Rect2(0.96, 1.62, 0.02, 0.02), Rect2(0.98, 1.62, 0.76, 0.16), Rect2(1, 1.6, 0.74, 0.02), Rect2(1.06, 1.58, 0.68, 0.02), Rect2(1.1, 1.56, 0.64, 0.02), Rect2(1.14, 1.54, 0.6, 0.02), Rect2(1.18, 1.52, 0.58, 0.02), Rect2(1.2, 1.5, 0.56, 0.02), Rect2(1.22, 1.48, 0.56, 0.02), Rect2(1.24, 1.46, 0.54, 0.02), Rect2(1.26, 1.44, 0.54, 0.02), Rect2(1.28, 1.4, 0.54, 0.04), Rect2(1.3, 1.38, 0.58, 0.02), Rect2(1.32, 1.34, 0.66, 0.04), Rect2(1.34, 1.28, 1.3, 0.06), Rect2(1.36, 1.04, 2.02, 0.24), Rect2(1.6, 1.02, 1.78, 0.02), Rect2(1.7, 1, 1.68, 0.02), Rect2(1.76, 0.98, 1.62, 0.02), Rect2(1.8, 0.96, 1.58, 0.02), Rect2(1.82, 0.94, 1.56, 0.02), Rect2(1.82, 1.4, 0.02, 0.02), Rect2(1.84, 0.92, 1.54, 0.02), Rect2(1.86, 0.9, 1.52, 0.02), Rect2(1.88, 0.88, 1.5, 0.02), Rect2(1.9, 0.82, 0.82, 0.02), Rect2(1.9, 0.84, 0.86, 0.02), Rect2(1.9, 0.86, 0.94, 0.02), Rect2(1.92, 0.8, 0.76, 0.02), Rect2(1.96, 0.78, 0.52, 0.02), Rect2(1.98, 1.34, 0.36, 0.02), Rect2(2, 0.76, 0.42, 0.02), Rect2(2.02, 0.74, 0.34, 0.02), Rect2(2.04, 0.72, 0.28, 0.02), Rect2(2.06, 0.7, 0.22, 0.02), Rect2(2.08, 0.68, 0.16, 0.02), Rect2(2.64, 1.28, 0.28, 0.04), Rect2(2.92, 1.28, 0.26, 0.02), Rect2(3.38, 0.88, 0.78, 0.28), Rect2(3.38, 1.16, 0.4, 0.06), Rect2(3.38, 1.22, 0.14, 0.04), Rect2(3.52, 1.22, 0.12, 0.02), Rect2(3.78, 1.16, 0.26, 0.02), Rect2(3.78, 1.18, 0.12, 0.02), Rect2(4.16, 0.86, 0.06, 0.28)]
 
 [node name="Walk_coffehouse_platform" type="Node3D" parent="WalkAreas"]
 script = ExtResource("walk")

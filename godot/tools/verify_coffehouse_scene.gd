@@ -240,7 +240,6 @@ func _blocking(root: Node3D) -> void:
 	var space := root.get_world_3d().direct_space_state
 	# 该被挡的点（Godot 局部 x,z，脚踩甲板面）。
 	var solid: Array = [
-		[Vector2(3.55, 1.05), "净水桶本体"],
 		[Vector2(-1.20, 1.15), "1 号吧凳"],
 		[Vector2(0.90, 1.15), "4 号吧凳"],
 		[Vector2(-0.50, 0.30), "吧台正面"],
@@ -257,6 +256,20 @@ func _blocking(root: Node3D) -> void:
 		_check(blocked, "阻挡 %s" % label, "at (%.2f, %.2f) blocked=%s want=true" % [p.x, p.y, blocked])
 		print("  %-18s at (%.2f,%.2f) blocked=%s want=true %s"
 			% [label, p.x, p.y, blocked, "OK" if blocked else "FAIL"])
+	# 净水设备第四轮按用户要求挂到船尾横梁外侧，不再占甲板：
+	#   1) 它原来在甲板上的位置 (3.55, 1.05) 现在必须空出来，否则就是没挪走；
+	#   2) 挂点处（船尾外侧）不得有角色实体碰撞 —— 船外没有可行走面，
+	#      留着只会在船外生成实体三角面。船壳本身已挡住来船。
+	var vacated := _capsule_hits(space, Vector3(3.55, DECK_TOP + 0.03, 1.05))
+	_check(not vacated, "净水桶原甲板位已腾空", "at (3.55, 1.05) blocked=%s want=false" % vacated)
+	print("  %-18s at (3.55,1.05) blocked=%s want=false %s"
+		% ["净水桶原位腾空", vacated, "OK" if not vacated else "FAIL"])
+	# 船尾外侧挂点：Blender (5.08, -0.45, 0.50) -> Godot (x, z=-y) = (5.08, 0.45)。
+	# 取整机中心高度做一次胶囊探测，脚下与身位都应在船外无实体。
+	var hung := _capsule_hits(space, Vector3(5.08, 0.50 + 0.03, 0.45))
+	_check(not hung, "船尾外挂点无角色实体", "at (5.08, 0.45) blocked=%s want=false" % hung)
+	print("  %-18s at (5.08,0.45) blocked=%s want=false %s"
+		% ["船尾外挂点", hung, "OK" if not hung else "FAIL"])
 	# 不该被挡：可达域里最大的三个矩形中心（角色中心可站 = 已按 0.22 外扩过障碍）
 	var deck := root.get_node("WalkAreas/Walk_coffehouse_deck") as Node3D
 	var deck_rects: Array = deck.get("rects")

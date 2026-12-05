@@ -4,10 +4,10 @@
   "version": "v001",
   "source": {
     "path": "art_source/scenes/coffehouse/v001/coffehouse.blend",
-    "sha256": "3a33f9f873ba3e4a3ec8be9f24834abd5b90c5703a56d180b75aa2ee292f2a21",
-    "bytes": 900187
+    "sha256": "3f39316ba69f7ea0e462cde4bf6ec1c646d66414bddd088b2c8d123abdbd218f",
+    "bytes": 910551
   },
-  "source_sha256": "3a33f9f873ba3e4a3ec8be9f24834abd5b90c5703a56d180b75aa2ee292f2a21",
+  "source_sha256": "3f39316ba69f7ea0e462cde4bf6ec1c646d66414bddd088b2c8d123abdbd218f",
   "scene": "咖啡屋_参考装配",
   "animation_scene": "咖啡屋_组装动画",
   "units": "meters",
@@ -3368,20 +3368,20 @@
       "instance_index": 47,
       "phase": 4,
       "position_m": [
-        3.549999952316284,
-        -1.0499999523162842,
-        0.8999999761581421
+        5.079999923706055,
+        -0.44999998807907104,
+        0.4399999976158142
       ],
       "rotation_euler_xyz": [
         0.0,
         -0.0,
-        0.0
+        1.5707964897155762
       ],
       "rotation_quaternion_wxyz": [
-        1.0,
+        0.7071067690849304,
         0.0,
         0.0,
-        0.0
+        0.7071067690849304
       ],
       "scale": [
         1.0,
@@ -3390,22 +3390,22 @@
       ],
       "matrix_world": [
         [
+          -4.371138828673793e-08,
+          -1.0,
+          0.0,
+          5.079999923706055
+        ],
+        [
           1.0,
+          -4.371138828673793e-08,
           0.0,
-          0.0,
-          3.549999952316284
+          -0.44999998807907104
         ],
         [
           0.0,
-          1.0,
-          0.0,
-          -1.0499999523162842
-        ],
-        [
-          0.0,
           0.0,
           1.0,
-          0.8999999761581421
+          0.4399999976158142
         ],
         [
           0.0,
@@ -3554,7 +3554,7 @@
       "minimum_offscreen_margin_m": 0.16,
       "minimum_top_edge_crossing_frames": 2.5833
     },
-    "expanded_polygons": 62797,
-    "expanded_triangles": 114742
+    "expanded_polygons": 63209,
+    "expanded_triangles": 115454
   }
 }
