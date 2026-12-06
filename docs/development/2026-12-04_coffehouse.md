@@ -643,3 +643,7 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 ### 复建和回滚
 
 用 `SEA_CFH_VERSION=v003` 下的 `finish.py recolor` 从 v002 母版生成新源，再用 `package` 从新母版生成优化副本与单一船壳 GLB。使用 `verify --require-packages`、共享色盘校验脚本与 `render`，再隔离导入并用 `make_runtime_manifest.py` 和 `register.py` 核对和登记。复拍连续帧时给原 `visual-coffehouse` 设置 `SEA_CFH_BREEZE_CLIP=1`。只更新 `SEA-SCENE-CFH` 和 `SEA-SCENE-CFH-HULL-SHELL` 两条主记录及其派生源索引，原 49 条保持。若回退，只恢复底版提交中设施视觉总成、船壳包装和对应登记，保留两版模型，不回写 Main 或重生碰撞。
+
+### 最终登记
+
+实现提交 `087f3367`。运行库存更新 6 项、补登 6 项，无删除；全部 12 路径的哈希和大小对应实际提交与隔离验收副本。隔离工作树保留已提交的 Main，并带入本机原有的两份建筑外挂证据附件；功能契约 `--sync` 和只读复核均退出 0：47 项功能、1338 项源资产、3102 条运行资源、0 issues。正式工作区只读契约仍退出 1，唯一差异为开始工作前已有的 `main.tscn` 外链声明顺序，未改写、暂存或重新登记。摆位 52 处、0 警告；架构和测试接口检查均退出 0。未推送远程。

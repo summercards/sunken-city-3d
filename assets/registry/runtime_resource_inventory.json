@@ -294,6 +294,44 @@
       },
       "development_record": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
       "snapshot_policy": "七个脚本与对应隔离终验副本逐字节相同，另一个 UID 来自独立编辑器生成结果；八个路径均按已提交字节登记，其他条目不变。"
+    },
+    "runtime_verified_coffehouse_v003": {
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "base_commit": "dc4b7bb2f5ced88d1b2566f516ac0da80f153559",
+      "scope": "咖啡屋 v003 船壳调色与纯视觉风动；实体、布局和其它四十九个组件沿用 v002。原有 Main 工作区资源声明顺序差异未登记、不纳入本次提交。",
+      "external_reports": [
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261206-151835-cfh-v003-engine-probe-ec8241/report.json",
+          "sha256": "4aa920c812c6af837a947d8511629e970ab38633ffda217250cd320243678fa7"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261206-153013-cfh-v003-validation-5b373f/report.json",
+          "sha256": "a70a777f2ae03cd84341382932adc20b3c81bfbff81fda9c7cb0085bf7407ce6"
+        },
+        {
+          "path": "/Users/zyq/work/sea-work/verification/20261206-153013-cfh-v003-visual-e2e360/report.json",
+          "sha256": "0c7b4f96039dcd53cd683c9bbf6df7a91dba154ae11931b8eb2b37c2555f9d25"
+        }
+      ],
+      "accepted_results": {
+        "asset-import": {"exit_code": 0, "errors": 0},
+        "coffehouse-import": {"exit_code": 0, "errors": 0, "components": 50, "instances": 64, "recolored_hull_meshes": 15},
+        "coffehouse-scene": {"exit_code": 0, "checks": 210, "failures": 0},
+        "coffehouse-blocking": {"exit_code": 0, "checks": 94, "failures": 0},
+        "coffehouse-main": {"exit_code": 0, "checks": 33, "failures": 0},
+        "coffehouse-gameplay": {"exit_code": 0, "checks": 165, "failures": 0},
+        "formal-facility-berths": {"exit_code": 0, "checks": 106, "failures": 0},
+        "visual-coffehouse": {"exit_code": 0, "checks": 59, "failures": 0}
+      },
+      "visual_evidence": {
+        "directory": "/Users/zyq/work/sea-work/verification/20261206-153013-cfh-v003-visual-e2e360/project/outputs/coffehouse",
+        "screenshots": 17,
+        "video_frames": 288,
+        "renderer": "Metal Forward+",
+        "resolution": "1280x720"
+      },
+      "development_record": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "snapshot_policy": "6 条更新、6 条新增；全部 12 路径依据 087f3367 的实际提交字节，逐一匹配对应隔离副本的导入或验收文件。未批量刷新其他条目；不签参考图授权、用户美术确认或跨端性能。"
     }
   },
   "resources": [
@@ -26128,12 +26166,20 @@
       "path": "godot/scenes/components/facilities/coffehouse/hull_shell.tscn",
       "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
       "owner": "SEA-ASSET",
-      "sha256": "7c5c58ff883f5b0d907b15824d790c5bdf6add1f1e7ce8535ad73b0d2039ebec",
+      "sha256": "9daa769fba9a2ff3d96f1dd778eec04c7338ebdc4c445e192fc3e19c9cc1a2c6",
       "bytes": 364,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：稳定包装只切换船壳视觉 GLB 版本，原 AssetID、变换和玩法不变。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "previous_sha256": "7c5c58ff883f5b0d907b15824d790c5bdf6add1f1e7ce8535ad73b0d2039ebec",
+      "hash_history": [
+        {
+          "sha256": "7c5c58ff883f5b0d907b15824d790c5bdf6add1f1e7ce8535ad73b0d2039ebec",
+          "status": "runtime_verified_coffehouse_v002",
+          "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+        }
+      ]
     },
     {
       "path": "godot/scenes/components/facilities/coffehouse/keel.tscn",
@@ -26425,12 +26471,20 @@
       "path": "godot/scenes/facilities/coffehouse.tscn",
       "asset_id": "SEA-SCENE-CFH",
       "owner": "SEA-WORLD",
-      "sha256": "873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f",
-      "bytes": 23261,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "b9cf6cafaa85ab64bb3f124da8ce8488cbd8be2ff1eb599fc348be156161bef7",
+      "bytes": 23464,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：v003 外观和局部 Breeze 接线；保留 v002 的实体、布局、手摆和玩法。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "previous_sha256": "873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f",
+      "hash_history": [
+        {
+          "sha256": "873142eba01a48c4468d26b38289cf28bc85a79db88b684c401c8024c540156f",
+          "status": "runtime_verified_coffehouse_v002",
+          "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+        }
+      ]
     },
     {
       "path": "godot/src/interaction/bar_seat.gd",
@@ -26593,13 +26647,21 @@
       "path": "godot/tools/capture_coffehouse.gd",
       "asset_id": null,
       "owner": "SEA-QUALITY",
-      "sha256": "0fa8cbf7dbd7fca33a92068f35d91c77dc1a793c1b25d8257273db0c42d0e977",
-      "bytes": 8079,
-      "status": "runtime_verified_coffehouse_axi",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
-      "audit_note": "2026-12-05 阿汐：正式场景中实际拍摄工作、就座与分支对白，36/0，退出 0；不等同人工全流程验收。",
-      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
-      "previous_sha256": "1a08402d51673a90208807d2578b1215fe2576e8d50d897090ad0ad2a7d9e1cd"
+      "sha256": "e4de4ae36b9be75c48939f1df0836c786772755e5c129e0934db86bcc3592df4",
+      "bytes": 12299,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：正式渲染验收增加同机位换色对照、风动相位和可选实拍帧序列；保留坐席与阿汐拍摄。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "previous_sha256": "0fa8cbf7dbd7fca33a92068f35d91c77dc1a793c1b25d8257273db0c42d0e977",
+      "hash_history": [
+        {
+          "sha256": "0fa8cbf7dbd7fca33a92068f35d91c77dc1a793c1b25d8257273db0c42d0e977",
+          "previous_sha256": "1a08402d51673a90208807d2578b1215fe2576e8d50d897090ad0ad2a7d9e1cd",
+          "status": "runtime_verified_coffehouse_axi",
+          "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+        }
+      ]
     },
     {
       "path": "godot/tools/verify_coffehouse_blocking.gd",
@@ -26616,34 +26678,58 @@
       "path": "godot/tools/verify_coffehouse_import.gd",
       "asset_id": null,
       "owner": "SEA-QUALITY",
-      "sha256": "0204954a607222a8f1430f7b53a543d64c41b9b762d4fa39cd8ce6c9f2684ea1",
-      "bytes": 9851,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "0a10c31bc0fae28dba811ca1aac3332abe1ee7f7b2b0537d1a90efe3658a48ab",
+      "bytes": 14128,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：实测导入的分件版本、依赖和色盘格；换色不改船壳顶点、索引或装配变换。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "previous_sha256": "0204954a607222a8f1430f7b53a543d64c41b9b762d4fa39cd8ce6c9f2684ea1",
+      "hash_history": [
+        {
+          "sha256": "0204954a607222a8f1430f7b53a543d64c41b9b762d4fa39cd8ce6c9f2684ea1",
+          "status": "runtime_verified_coffehouse_v002",
+          "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+        }
+      ]
     },
     {
       "path": "godot/tools/verify_coffehouse_main.gd",
       "asset_id": null,
       "owner": "SEA-QUALITY",
-      "sha256": "64a75cd663f1efe9cecf126371b1d6be1bfc5d6089e231cd5c6b38dbe10cb616",
-      "bytes": 9328,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "532d7aa8c4a9690ed5f5281c7287b4c10a2603fd7d3a30618e65a93ff9c29f03",
+      "bytes": 9392,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：区分 v003 外观与 v002 物理布局，保留实摆变换和原泊位回归。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "previous_sha256": "64a75cd663f1efe9cecf126371b1d6be1bfc5d6089e231cd5c6b38dbe10cb616",
+      "hash_history": [
+        {
+          "sha256": "64a75cd663f1efe9cecf126371b1d6be1bfc5d6089e231cd5c6b38dbe10cb616",
+          "status": "runtime_verified_coffehouse_v002",
+          "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+        }
+      ]
     },
     {
       "path": "godot/tools/verify_coffehouse_scene.gd",
       "asset_id": null,
       "owner": "SEA-QUALITY",
-      "sha256": "ae5d8053620f9925f2c97ee18a0bd49f7e7711c4310ddaca6dd08286e4c36f28",
-      "bytes": 17754,
-      "status": "runtime_verified_coffehouse_v002",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "sha256": "70edd737fbffc385384311ad5935e803acda3d0e9e3d31fb94de71639a64c907",
+      "bytes": 25016,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：八组挂件、十一组柔性风动，以及暂停、显隐和实体占水不变的专项。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166",
+      "previous_sha256": "ae5d8053620f9925f2c97ee18a0bd49f7e7711c4310ddaca6dd08286e4c36f28",
+      "hash_history": [
+        {
+          "sha256": "ae5d8053620f9925f2c97ee18a0bd49f7e7711c4310ddaca6dd08286e4c36f28",
+          "status": "runtime_verified_coffehouse_v002",
+          "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+        }
+      ]
     },
     {
       "path": "godot/src/npc/coffehouse_barista.gd",
@@ -26677,6 +26763,72 @@
       "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
       "audit_note": "2026-12-05 补登记共用对话框的本次会话归属改动。仅签咖啡屋实窗及通过的相关回归；原居民实景对话套件仍受历史屋顶夹具阻断。",
       "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/hull_shell/v003/hull_shell.glb",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "79820cde87bff42c51ab0ae1a489186de2b72a2162f965f2473a659e31c06420",
+      "bytes": 443808,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：只换 15 个船壳网格的公共色盘 UV，旧导出保持可回滚。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
+    },
+    {
+      "path": "godot/assets/models/facilities/coffehouse/hull_shell/v003/hull_shell.glb.import",
+      "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+      "owner": "SEA-ASSET",
+      "sha256": "0282918e056fc12a31604c4deec674d889543de40fcc7796237898dee0fb8eff",
+      "bytes": 1230,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：新版独立 UID，沿用咖啡屋公共材质导入、禁内嵌图与禁自动 LOD 的设置。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
+    },
+    {
+      "path": "godot/shaders/coffehouse_breeze.gdshader",
+      "asset_id": null,
+      "owner": "SEA-AMBIENT",
+      "sha256": "41329c0ff034f77fad597f6017ec73d0214e08dadba2903fe37deb9c91826435",
+      "bytes": 1531,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：仅对选定布与植株做固定边或根部约束下的局部形变，复用共享色盘。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
+    },
+    {
+      "path": "godot/shaders/coffehouse_breeze.gdshader.uid",
+      "asset_id": null,
+      "owner": "SEA-AMBIENT",
+      "sha256": "7daff2188adf7f3a0bdfb24c6591c1f0680819c4243a836717ddc20aca15ec1f",
+      "bytes": 19,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：标识来自隔离重新导入。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
+    },
+    {
+      "path": "godot/src/ambient/coffehouse_breeze.gd",
+      "asset_id": null,
+      "owner": "SEA-AMBIENT",
+      "sha256": "3ad8edf349c155d8d16437aa62c640c8e0ce90c590fcf06006d0323d3d55a1ce",
+      "bytes": 8157,
+      "status": "runtime_verified_coffehouse_v003",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：设施局部风动自动播放，只写选定视觉节点及实例参数，不拥有实体、交互或存档。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
+    },
+    {
+      "path": "godot/src/ambient/coffehouse_breeze.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-AMBIENT",
+      "sha256": "6d1488a64706c103d9f5d99f7c8774f6996ec517a5514066643ac640514d022e",
+      "bytes": 20,
+      "status": "stable_script_uid",
+      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
+      "audit_note": "2026-12-06：标识来自隔离重新导入。",
+      "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
     }
   ]
 }
