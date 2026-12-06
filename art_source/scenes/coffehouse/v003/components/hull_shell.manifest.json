@@ -1,0 +1,65 @@
+{
+  "asset_id": "SEA-SCENE-CFH-HULL-SHELL",
+  "name": "船壳",
+  "suite": "coffehouse",
+  "domain": "scenes",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "scope": "scene_local",
+  "classification": {
+    "category": "building",
+    "subcategory": "structure"
+  },
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "version": "v003",
+  "source": "art_source/scenes/coffehouse/v003/components/hull_shell.blend",
+  "source_sha256": "84af4f898fac454da626e3ece67494e278b20608ddcf82bd67ff3d94ac50e4bc",
+  "manifest": "art_source/scenes/coffehouse/v003/components/hull_shell.manifest.json",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "front_axis": "-Y",
+  "origin": "bottom_center",
+  "runtime_path": "godot/assets/models/facilities/coffehouse/hull_shell/v003/hull_shell.glb",
+  "prefab": "godot/scenes/components/facilities/coffehouse/hull_shell.tscn",
+  "license_status": "pending",
+  "consumer_features": [
+    "SEA-ASSET"
+  ],
+  "stage": "source_runtime_verified_provenance_pending",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "bounds": {
+    "min_m": [
+      -8.02181339263916,
+      -4.625019550323486,
+      0.0
+    ],
+    "max_m": [
+      8.097599029541016,
+      4.628638744354248,
+      2.7265448570251465
+    ],
+    "size_m": [
+      16.119412422180176,
+      9.253658294677734,
+      2.7265448570251465
+    ]
+  },
+  "asset_key": "hull_shell",
+  "previous_source": {
+    "version": "v002",
+    "source": "art_source/scenes/coffehouse/v002/components/hull_shell.blend",
+    "source_sha256": "eff0f5826e63fc8c626104a666ff66a6375ea555788ca42c6f946623468bd0a6",
+    "manifest": "art_source/scenes/coffehouse/v002/components/hull_shell.manifest.json"
+  },
+  "runtime_sha256": "79820cde87bff42c51ab0ae1a489186de2b72a2162f965f2473a659e31c06420",
+  "prefab_sha256": "9daa769fba9a2ff3d96f1dd778eec04c7338ebdc4c445e192fc3e19c9cc1a2c6",
+  "runtime_version": "v003",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-CFH-HULL-SHELL",
+  "visual_acceptance": "user_review_pending",
+  "saved_package_reopen": "passed",
+  "source_verification": "palette_uv_and_saved_source_reopen_passed"
+}

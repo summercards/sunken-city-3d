@@ -83,8 +83,9 @@ func _run() -> void:
 func _placement(main: Node, site: Node3D, authored_transform: Transform3D) -> void:
 	_check(site.get("zone_id") == "coffehouse" and main._zone_nodes.get("coffehouse") == site, "主场景登记正确实例")
 	_check(site.is_visible_in_tree() and site.process_mode != Node.PROCESS_MODE_DISABLED, "默认游玩范围可见且启用")
-	_check(site.get("asset_id") == "SEA-SCENE-CFH" and site.get_meta("asset_version", "") == "v002"
-		and site.get("water_layer") == "amphibious" and site.get("water_layer_role") == "entity", "v002 资产及水层身份")
+	_check(site.get("asset_id") == "SEA-SCENE-CFH" and site.get_meta("asset_version", "") == "v003"
+		and site.get_meta("layout_version", "") == "v002"
+		and site.get("water_layer") == "amphibious" and site.get("water_layer_role") == "entity", "v003 资产、原布局及水层身份")
 	var record := _ledger()
 	_check(record.get("scene_binding") == SITE, "zones.json 区块绑定不变；origin 仅作参考")
 	# Main 中手摆 transform 才是实际位置真值。核对运行态没有偷偷移动它，

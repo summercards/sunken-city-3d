@@ -4,7 +4,11 @@ extends SceneTree
 const Verify = preload("res://tools/verify_coffehouse_scene.gd")
 const Transfer = preload("res://src/navigation/berth_transfer.gd")
 const Barista = preload("res://src/npc/coffehouse_barista.gd")
+const Breeze = preload("res://src/ambient/coffehouse_breeze.gd")
+const OLD_HULL := "res://assets/models/facilities/coffehouse/hull_shell/v002/hull_shell.glb"
 const OUT_DIR := "res://outputs/coffehouse"
+const BREEZE_FPS := 24
+const BREEZE_FRAMES := 96
 const SITE := "World/SeaStructures/coffehouse"
 
 var main: Node
@@ -38,14 +42,15 @@ func _frame(site: Node3D, target: Vector3, offset: Vector3, fov: float) -> void:
 		await process_frame
 
 
-func _shot(tag: String) -> void:
+func _shot(tag: String) -> Image:
 	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
 	if not _check(image != null and not image.is_empty(), "抓到真实渲染 " + tag):
-		return
+		return null
 	var path := "%s/%s.png" % [OUT_DIR, tag]
 	var result := image.save_png(path)
 	_check(result == OK, "写入 %s（%dx%d）：%s" % [path, image.get_width(), image.get_height(), error_string(result)])
+	return image
 
 
 func _physics_frames(count: int) -> void:
@@ -80,7 +85,7 @@ func _run() -> void:
 	var data := Verify.layout()
 	if not _check(not main.get("_title_active") and not main.room_service.inside
 			and site != null and site.is_visible_in_tree() and data.has("dock_outer_z")
-			and Verify.has_v002_ramp(data), "全新室外开局，正式 v002 咖啡屋可见"):
+			and site.get_meta("asset_version", "") == "v003" and Verify.has_v002_ramp(data), "全新室外开局，正式 v003 咖啡屋可见"):
 		_finish()
 		return
 	_check(absf(site.global_position.y - Boat.WATER_LEVEL) <= 0.001, "设施原点等于水线")
@@ -113,9 +118,91 @@ func _run() -> void:
 	for view: Array in views:
 		await _frame(site, view[1], view[2], view[3])
 		await _shot(view[0])
+	await _capture_restyle(site)
 	await _barista_at_work(site, barista)
 	await _seated(site, barista)
 	_finish()
+
+
+func _capture_restyle(site: Node3D) -> void:
+	var breeze := site.get_node_or_null("Visual/Breeze") as Breeze
+	var hull := Verify.component(site, "hull_shell")
+	var old := load(OLD_HULL) as PackedScene
+	if not _check(breeze != null and hull != null and old != null, "配色对照使用真船壳和正式风动"):
+		return
+	breeze.set_process(false)
+	breeze.sample_at(0.0, 0.0)
+	var current := hull.get_node("Visual") as Node3D
+	var previous := old.instantiate() as Node3D
+	previous.transform = current.transform
+	hull.add_child(previous)
+	current.hide()
+	await _frame(site, Vector3(0.0, 4.35, 0.78), Vector3(-9.6, 6.9, 16.8), 45.0)
+	var lighter := await _shot("12_hull_v002_before")
+	previous.free()
+	current.show()
+	for i in 8: await process_frame
+	var coffee := await _shot("13_hull_v003_coffee")
+	_check(_pixel_changes(lighter, coffee, Vector2(0.5, 0.67), Vector2(0.35, 0.25)) > 350,
+		"同机位同日光，仅替换船壳有可见配色差")
+
+	await _frame(site, Vector3(-4.12, 4.94, 2.13), Vector3(-1.4, 0.3, 5.65), 36.0)
+	var cam := main.cam as Camera3D
+	var lantern_focus := cam.unproject_position(site.to_global(Vector3(-5.628, 5.05, 2.10))) / root.get_visible_rect().size
+	var flag_focus := cam.unproject_position(site.to_global(Vector3(-3.10, 4.95, 2.28))) / root.get_visible_rect().size
+	breeze.sample_at(0.2)
+	for i in 4: await process_frame
+	var close_a := await _shot("14_lantern_flag_a")
+	breeze.sample_at(2.25)
+	for i in 4: await process_frame
+	var close_b := await _shot("15_lantern_flag_b")
+	_check(_pixel_changes(close_a, close_b, lantern_focus, Vector2(0.11, 0.18)) > 70, "灯笼下沿有实际像素位移")
+	_check(_pixel_changes(close_a, close_b, flag_focus, Vector2(0.12, 0.18)) > 35, "咖啡豆幡有实际像素形变")
+	await _frame(site, Vector3(1.85, 7.63, -0.58), Vector3(-3.8, 5.35, 8.65), 43.0)
+	var garden_a := await _shot("16_roof_breeze_a")
+	breeze.sample_at(4.1)
+	for i in 4: await process_frame
+	var garden_b := await _shot("17_roof_breeze_b")
+	_check(_pixel_changes(garden_a, garden_b, Vector2(0.50, 0.44), Vector2(0.48, 0.39)) > 100,
+		"同机位实际看到屋顶叶簇和布幔变化")
+
+	if OS.get_environment("SEA_CFH_BREEZE_CLIP") == "1":
+		await _record_breeze(site, breeze, "bow", Vector3(-4.12, 4.94, 2.13), Vector3(-1.4, 0.3, 5.65), 36.0)
+		await _record_breeze(site, breeze, "bar", Vector3(-1.23, 4.00, 0.88), Vector3(-2.55, 1.59, 7.95), 43.0)
+		await _record_breeze(site, breeze, "roof", Vector3(1.85, 7.63, -0.58), Vector3(-3.8, 5.35, 8.65), 43.0)
+	breeze.set_process(true)
+
+
+func _pixel_changes(a: Image, b: Image, center: Vector2, extent: Vector2) -> int:
+	if a == null or b == null or a.get_size() != b.get_size(): return 0
+	var dimensions := Vector2(a.get_size())
+	var start := Vector2i(((center - extent * 0.5) * dimensions).max(Vector2.ZERO))
+	var end := Vector2i(((center + extent * 0.5) * dimensions).min(dimensions))
+	var changed := 0
+	for y in range(start.y, end.y, 2):
+		for x in range(start.x, end.x, 2):
+			var q := a.get_pixel(x, y)
+			var p := b.get_pixel(x, y)
+			if maxf(absf(q.r - p.r), maxf(absf(q.g - p.g), absf(q.b - p.b))) > 0.045:
+				changed += 1
+	return changed
+
+
+func _record_breeze(site: Node3D, breeze: Breeze, tag: String, target: Vector3, offset: Vector3, fov: float) -> void:
+	var directory := "%s/breeze_%s" % [OUT_DIR, tag]
+	if not _check(DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory)) == OK, "可写的 PNG 序列：" + tag):
+		return
+	await _frame(site, target, offset, fov)
+	var written := 0
+	for i in BREEZE_FRAMES:
+		breeze.sample_at(float(i) / BREEZE_FPS + 0.15)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var image := root.get_texture().get_image()
+		if image == null or image.is_empty() or image.save_png("%s/frame_%04d.png" % [directory, i]) != OK:
+			break
+		written += 1
+	_check(written == BREEZE_FRAMES, "%s 实拍 %d 帧 / %d fps" % [tag, written, BREEZE_FPS])
 
 
 func _barista_at_work(site: Node3D, marker: Marker3D) -> void:

@@ -3,7 +3,8 @@ extends SceneTree
 ## 由隔离 runner 注入 SEA_SOURCE_ROOT；源资产不需要挂载进 res://。
 
 const Verify = preload("res://tools/verify_coffehouse_scene.gd")
-const SOURCE := "art_source/scenes/coffehouse/v002"
+const SOURCE := "art_source/scenes/coffehouse"
+const HULL_BASE := "res://assets/models/facilities/coffehouse/hull_shell/v002/hull_shell.glb"
 
 
 func _json(path: String) -> Dictionary:
@@ -28,18 +29,38 @@ func _pose(node: Node3D, root: Node3D) -> Transform3D:
 	return pose
 
 func _run() -> void:
-	var source_root := OS.get_environment("SEA_SOURCE_ROOT")
-	var source := source_root.path_join(SOURCE)
-	var manifest := _json(source.path_join("asset_manifest.json")) if not source_root.is_empty() else {}
-	var catalog := _json(source.path_join("component_instances.json")) if not source_root.is_empty() else {}
-	var plan := _json(source.path_join("component_plan.json")) if not source_root.is_empty() else {}
-	var errors: Array[String] = []
-	if manifest.get("version") != "v002" or catalog.get("version") != "v002" or plan.get("version") != "v002":
-		print("[coffehouse-import] ERROR SEA_SOURCE_ROOT 必须指向含 v002 源清单及计划的仓库：", source)
+	var assembly := load(Verify.SCENE) as PackedScene
+	if assembly == null:
+		print("[coffehouse-import] ERROR 无法加载实际装配场景")
 		print("[coffehouse-import] errors=1")
 		quit(1)
 		return
-	_check_plan(plan, Verify.layout(), errors)
+	var site := assembly.instantiate() as Node3D
+	var version := str(site.get_meta("asset_version", ""))
+	var source_root := OS.get_environment("SEA_SOURCE_ROOT")
+	var source := source_root.path_join(SOURCE).path_join(version)
+	var manifest := _json(source.path_join("asset_manifest.json")) if not source_root.is_empty() else {}
+	var catalog := _json(source.path_join("component_instances.json")) if not source_root.is_empty() else {}
+	var plan := _json(source.path_join("component_plan.json")) if not source_root.is_empty() else {}
+	var release := _json(source.path_join("export/%s/runtime_export_manifest.json" % version)) if not source_root.is_empty() else {}
+	var errors: Array[String] = []
+	if version.is_empty() or manifest.get("version") != version or catalog.get("version") != version \
+			or plan.get("version") != version or release.get("components", []).size() != 50:
+		print("[coffehouse-import] ERROR 缺少与正式装配版本对应的源和运行清单：", source)
+		print("[coffehouse-import] errors=1")
+		site.free()
+		quit(1)
+		return
+	var data := Verify.layout()
+	if site.get_meta("layout_version", version) != data.get("version") \
+			or release.get("layout_version", version) != data.get("version"):
+		errors.append("运行清单、场景和物理布局的版本不一致")
+	_check_plan(plan, data, errors)
+	var delivery := {}
+	for row: Dictionary in release["components"]:
+		delivery[row["asset_key"]] = row
+	if delivery.size() != 50:
+		errors.append("运行清单组件键必须唯一")
 	var component_keys := {}
 	var checked := 0
 	var surfaces := 0
@@ -53,6 +74,12 @@ func _run() -> void:
 			errors.append("重复组件键：" + key)
 		component_keys[key] = int(c["instance_count"])
 		var path := "res://scenes/components/facilities/coffehouse/%s.tscn" % key
+		var exported: Dictionary = delivery.get(key, {})
+		var model_path := "res://" + str(exported.get("runtime_path", "")).trim_prefix("godot/")
+		if str(exported.get("prefab", "")) != "godot/" + path.trim_prefix("res://") \
+				or FileAccess.get_sha256(path) != exported.get("prefab_sha256", "") \
+				or FileAccess.get_sha256(model_path) != exported.get("glb_sha256", ""):
+			errors.append("逐件运行清单路径或哈希不符：" + key)
 		var packed := load(path) as PackedScene
 		if packed == null:
 			errors.append("%s 无法加载" % key)
@@ -63,8 +90,15 @@ func _run() -> void:
 			errors.append("%s 缺 Visual 节点" % key)
 			root.free()
 			continue
-		if root.get_meta("asset_id", "") != c["asset_id"] or root.get_meta("asset_version", "") != "v002":
-			errors.append("%s asset_id 或 v002 版本不符" % key)
+		if root.get_meta("asset_id", "") != c["asset_id"] or exported.get("asset_id") != c["asset_id"] \
+				or root.get_meta("asset_version", "") != exported.get("version") \
+				or c.get("package_version", version) != exported.get("version"):
+			errors.append("%s 的 AssetID 或分件版本与清单不符" % key)
+		if (visual as Node).scene_file_path != model_path:
+			errors.append("%s 未实例化清单所列的实际 GLB" % key)
+		if key == "hull_shell" and version == "v003":
+			_check_hull_recolor(visual, plan["palette_revision"]["targets"],
+				_json(source_root.path_join(str(plan["palette"]).get_basename() + ".json")), errors)
 		if not root.transform.is_equal_approx(Transform3D.IDENTITY):
 			errors.append("%s 组件根存在额外变换" % key)
 		var lo := Vector3(INF, INF, INF)
@@ -116,15 +150,8 @@ func _run() -> void:
 		checked += 1
 		root.free()
 	# 2. 源装配实例与实际 Godot 组件实例一一对应。
-	var assembly := load(Verify.SCENE) as PackedScene
-	if assembly == null:
-		errors.append("无法加载实际装配场景")
-		for e in errors:
-			print("[coffehouse-import] ERROR ", e)
-		print("[coffehouse-import] errors=%d" % errors.size())
-		quit(1)
-		return
-	var site := assembly.instantiate() as Node3D
+	if FileAccess.get_sha256(Verify.SCENE) != release["runtime_scene"].get("sha256", ""):
+		errors.append("正式总成与运行清单的哈希不符")
 	var visual_root := site.get_node_or_null("Visual")
 	var instances: Array = catalog.get("instances", [])
 	var counts := {}
@@ -162,6 +189,61 @@ func _run() -> void:
 		print("[coffehouse-import] ERROR ", e)
 	print("[coffehouse-import] errors=%d" % errors.size())
 	quit(1 if not errors.is_empty() else 0)
+
+
+func _hull_meshes(root: Node) -> Dictionary:
+	var result := {}
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		result[String(mi.name).replace("_", " ")] = mi
+	return result
+
+
+func _check_hull_recolor(visual: Node, targets: Dictionary, palette: Dictionary, errors: Array[String]) -> void:
+	var packed := load(HULL_BASE) as PackedScene
+	if packed == null or palette.get("cells", []).size() != 64:
+		errors.append("缺少船壳配色对照或共享色板字典")
+		return
+	var base := packed.instantiate()
+	var before := _hull_meshes(base)
+	var after := _hull_meshes(visual)
+	var cells := {}
+	for i in palette["cells"].size():
+		var cell: Dictionary = palette["cells"][i]
+		cells[cell["name"]] = int(cell["row"]) * 8 + int(cell["column"])
+	var changed := 0
+	for key: String in after:
+		var old := before.get(key) as MeshInstance3D
+		var current := after[key] as MeshInstance3D
+		if old == null or old.mesh == null or current.mesh == null or old.mesh.get_surface_count() != 1 or current.mesh.get_surface_count() != 1:
+			errors.append("船壳分件不一致：" + key)
+			continue
+		var a := old.mesh.surface_get_arrays(0)
+		var b := current.mesh.surface_get_arrays(0)
+		if a[Mesh.ARRAY_VERTEX] != b[Mesh.ARRAY_VERTEX] or a[Mesh.ARRAY_INDEX] != b[Mesh.ARRAY_INDEX] \
+				or not _pose(old, base).is_equal_approx(_pose(current, visual)):
+			errors.append("船壳换色改变了顶点、索引或节点姿态：" + key)
+		var old_uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+		var new_uv: PackedVector2Array = b[Mesh.ARRAY_TEX_UV]
+		if not targets.has(key):
+			if old_uv != new_uv: errors.append("改变了非目标色格：" + key)
+			continue
+		var row: Array = targets[key]
+		var old_cell: int = cells[row[0]]
+		var new_cell: int = cells[row[1]]
+		var valid := old_uv.size() == new_uv.size() and not new_uv.is_empty()
+		var changed_uv := 0
+		if valid:
+			for uv in new_uv:
+				var cell := floori(uv.y * 8.0) * 8 + floori(uv.x * 8.0)
+				if cell == new_cell: changed_uv += 1
+				elif cell != old_cell: valid = false
+		valid = valid and changed_uv > 0 and ((changed_uv < new_uv.size()) if row.size() > 2 else (changed_uv == new_uv.size()))
+		if valid: changed += 1
+		else: errors.append("船壳目标色格不符：" + key)
+	if after.size() != before.size() or changed != targets.size():
+		errors.append("船壳换色目标数量不符")
+	print("[coffehouse-import] hull_meshes=%d recolored=%d shared_palette=sea_cozy_8x8_512" % [after.size(), changed])
+	base.free()
 
 
 func _check_plan(plan: Dictionary, data: Dictionary, errors: Array[String]) -> void:

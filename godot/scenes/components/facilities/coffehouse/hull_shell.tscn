@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/hull_shell/v002/hull_shell.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/models/facilities/coffehouse/hull_shell/v003/hull_shell.glb" id="visual"]
 
 [node name="hull_shell" type="Node3D"]
 metadata/asset_id = "SEA-SCENE-CFH-HULL-SHELL"
-metadata/asset_version = "v002"
+metadata/asset_version = "v003"
 metadata/asset_key = "hull_shell"
 
 [node name="Visual" parent="." instance=ExtResource("visual")]

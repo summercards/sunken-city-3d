@@ -605,6 +605,56 @@ def checks_pass(errors):
     require(not errors, f"验收发现 {len(errors)} 项错误：" + "；".join(errors[:8]))
 
 
+def recolor(plan):
+    """UV-only revision of the previous, committed master; never run the builder."""
+    base = FOLDER.parent / plan["base_version"] / SOURCE.name
+    require(Path(bpy.data.filepath).resolve() == base and not SOURCE.exists(),
+            f"请打开 {base}，新母版不得已存在：{SOURCE}")
+    base_manifest = read_json(base.with_name("asset_manifest.json"))
+    require(base_manifest["source"] == file_record(base), "底版母版哈希不符")
+    report, parts, images = inspect_source(plan, base, with_topology=False)
+    checks_pass(report["errors"])
+    revision = plan["palette_revision"]
+    targets = revision["targets"]
+    objects = parts[revision["component"]].objects
+    require(all(name in objects for name in targets), "调色目标须逐一对应到底版母版")
+    palette = read_json(PALETTE.with_suffix(".json"))
+    columns, rows = palette["grid"]
+    cells = {c["name"]: (c["column"], rows - c["row"] - 1) for c in palette["cells"]}
+    changed = {}
+    with active_scene(bpy.data.scenes[MASTER]):
+        for name, (old, new, *side) in targets.items():
+            require(old != new and len(side) <= 1 and (not side or side[0] in (-1, 1)), name)
+            obj = objects[name]
+            require(obj["palette_color"] == old and obj.data.users == 1, f"色格或对象归属与底版不符：{name}")
+            uv = obj.data.uv_layers["PaletteUV"].uv
+            ox, oy = cells[old]
+            nx, ny = cells[new]
+            count = 0
+            for face in obj.data.polygons:
+                # Keep the walk-facing inner side cream/wood. Only the outboard
+                # faces (including their outer bevels) become coffee brown.
+                if side and face.normal.y * side[0] <= 0.28:
+                    continue
+                for i in face.loop_indices:
+                    u, v = uv[i].vector
+                    require(int(u * columns) == ox and int(v * rows) == oy, f"底版面岛不在 {old}：{name}")
+                    uv[i].vector = (u + (nx - ox) / columns, v + (ny - oy) / rows)
+                count += 1
+            require(0 < count and (not side or count < len(obj.data.polygons)), f"换色范围为空或选中整面舷墙：{name}")
+            if side:
+                obj["palette_outboard_color"] = new
+            else:
+                obj["palette_color"] = new
+            changed[name] = count
+    with output_palette_paths(images, SOURCE):
+        require(bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE), compress=True, copy=True, relative_remap=False)
+                == {"FINISHED"}, "新母版保存失败")
+    write_json(work_dir() / "recolor.json", {"base": file_record(base), "source": file_record(SOURCE),
+                                            "faces": changed, "revision": revision})
+    log(f"已在 {len(changed)} 个船壳网格换色，共 {sum(changed.values())} 面；不重建几何")
+
+
 def package(plan):
     out = work_dir()
     source = file_record(SOURCE)
@@ -612,13 +662,40 @@ def package(plan):
     write_json(out / "package_report.json", {"passed": False, "source": source, **report})
     checks_pass(report["errors"])
     catalog, instances = report["catalog"], report["instances"]
+    inherited = {}
+    if "palette_revision" in plan:
+        base = read_json(FOLDER.parent / plan["base_version"] / "asset_manifest.json")
+        require(base["version"] == plan["base_version"] and base["assembly"] == report["assembly"],
+                "仅配色版必须沿用底版装配与落装时间线")
+        inherited = {c["asset_key"]: c for c in base["components"] if c["asset_key"] != plan["palette_revision"]["component"]}
+        require(set(inherited) | {plan["palette_revision"]["component"]} == set(components), "复用组件不完整")
     (FOLDER / "components").mkdir(exist_ok=True)
     EXPORT.mkdir(parents=True, exist_ok=True)
     try:
+        if inherited:
+            optimized = write_optimized(images)
+            require(bpy.ops.wm.open_mainfile(filepath=str(OPTIMIZED), load_ui=False) == {"FINISHED"}, "无法重开优化副本")
+            optimized_report, components, images = inspect_source(plan, OPTIMIZED, with_topology=False, relative_required=True)
+            checks_pass(optimized_report["errors"])
         for number, entry in enumerate(catalog, 1):
-            log(f"打包 {number}/{len(catalog)}：{entry['asset_key']}")
-            write_component(components[entry["asset_key"]], entry, images)
-        optimized = write_optimized(images)
+            key = entry["asset_key"]
+            if key in inherited:
+                previous = inherited[key]
+                require(all(entry[name] == previous[name] for name in ("geometry_sha256", "bounds", "triangles", "materials")),
+                        f"未获准的组件差异：{key}")
+                for field in ("component_blend", "staging_glb"):
+                    record = previous[field]
+                    actual = file_record(ROOT / record["path"])
+                    require(all(record[k] == v for k, v in actual.items()), f"底版派生资源哈希不符：{actual['path']}")
+                    entry[field] = record
+                entry["package_version"] = previous.get("package_version", plan["base_version"])
+            else:
+                log(f"打包 {number}/{len(catalog)}：{key}")
+                write_component(components[key], entry, images)
+                if inherited:
+                    entry["package_version"] = VERSION
+        if not inherited:
+            optimized = write_optimized(images)
         require(sha256(SOURCE) == source["sha256"], "母版文件 SHA-256 在打包期间发生变化")
     except Exception as exc:
         report["errors"].append(str(exc))
@@ -726,8 +803,13 @@ def verify_deliverables(plan, source, report, required):
     try:
         for number, entry in enumerate(catalog, 1):
             key = entry["asset_key"]
-            blend, glb = FOLDER / "components" / f"{key}.blend", EXPORT / f"{key}.glb"
             recorded = manifest_entries.get(key, {})
+            changed = plan.get("palette_revision", {}).get("component")
+            version = plan["base_version"] if changed and key != changed else VERSION
+            folder = FOLDER.parent / version
+            blend, glb = folder / "components" / f"{key}.blend", folder / "export" / version / f"{key}.glb"
+            if changed and recorded.get("package_version") != version:
+                errors.append(f"{key} 的包版本未与增量计划对齐")
             if check_file(glb, recorded.get("staging_glb", {})):
                 try:
                     glb_stats = inspect_glb(glb)
@@ -861,16 +943,20 @@ def render_animation():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("package", "render", "animation", "verify", "refresh-motion"))
+    parser.add_argument("command", choices=("package", "render", "animation", "verify", "refresh-motion", "recolor"))
     parser.add_argument("--require-packages", action="store_true", help="verify 时要求打包产物已存在")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.command != "verify" and args.require_packages:
         parser.error("--require-packages 仅用于 verify")
-    require(bpy.data.filepath and Path(bpy.data.filepath).resolve() == SOURCE, f"请先用 Blender 打开源文件：{SOURCE}")
     require(PALETTE.is_file(), f"共享色板不存在：{PALETTE}")
     work_dir().mkdir(parents=True, exist_ok=True)
+    plan = read_json(PLAN)
+    if args.command == "recolor":
+        recolor(plan)
+        return
+    require(bpy.data.filepath and Path(bpy.data.filepath).resolve() == SOURCE, f"请先用 Blender 打开源文件：{SOURCE}")
     if args.command == "package":
-        package(read_json(PLAN))
+        package(plan)
     elif args.command == "refresh-motion":
         refresh_motion(read_json(PLAN))
     elif args.command == "verify":

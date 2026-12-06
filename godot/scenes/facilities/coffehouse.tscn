@@ -57,6 +57,7 @@
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/water_outlet.tscn" id="water_outlet"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/water_purifier.tscn" id="water_purifier"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/watering_can.tscn" id="watering_can"]
+[ext_resource type="Script" path="res://src/ambient/coffehouse_breeze.gd" id="breeze"]
 
 [node name="coffehouse" type="Node3D"]
 script = ExtResource("zone")
@@ -67,9 +68,10 @@ role = "landmark"
 water_layer = "amphibious"
 water_layer_role = "entity"
 metadata/asset_id = "SEA-SCENE-CFH"
-metadata/asset_version = "v002"
+metadata/asset_version = "v003"
 metadata/building_class = "above_water"
-metadata/source_version = "v002"
+metadata/source_version = "v003"
+metadata/layout_version = "v002"
 metadata/component_count = 50
 metadata/instance_count = 64
 metadata/deck_top_local = 1.5876
@@ -309,6 +311,9 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.5344, 0.7392, 0.945)
 
 [node name="watering_can_062" parent="Visual/Structure" instance=ExtResource("watering_can")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0816, 5.7876, -2.31)
+
+[node name="Breeze" type="Node3D" parent="Visual"]
+script = ExtResource("breeze")
 
 [node name="BaristaStand" type="Marker3D" parent="."]
 position = Vector3(-0.65, 1.5876, -1.28)

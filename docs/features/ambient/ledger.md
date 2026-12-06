@@ -15,7 +15,8 @@
     "godot/src/ambient",
     "godot/scenes/plants",
     "godot/addons/proton_scatter",
-    "godot/scenes/vegetation_authoring"
+    "godot/scenes/vegetation_authoring",
+    "godot/shaders/coffehouse_breeze.gdshader"
   ],
   "verification": [
     "plant-authoring",
@@ -35,7 +36,9 @@
     "visual-scenic-fish-distribution",
     "sunroom-underwater",
     "visual-sunroom-underwater",
-    "framework-integration"
+    "framework-integration",
+    "coffehouse-scene",
+    "visual-coffehouse"
   ]
 }
 ```
@@ -297,3 +300,9 @@ b2-session51/0中暂停雨夜/晴昼互读即时同步、clock.changed计数0，
 ## 2026-11-19 家园光束交接 SEA-OCEAN-R45
 
 `sunroom_underwater_atmosphere.gd` 保留编辑预览的光柱及锚点位置、升降水面和快照行为；生产场景启动后关闭十个代理的可见性与逐帧材质更新，不再重复提交；既有泡尘仍为两次 MultiMesh 绘制。视觉测试区分浅中层日光束和深街暗水，不以节点计数代替真实像素。见 [本轮实测](../../development/2026-11-09_underwater_middepth_visibility.md#2026-11-19-abyssal-garden-参考试做)。
+
+## 2026-12-06 咖啡屋灯笼、布和枝叶风动
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-AMBIENT-R37 | `coffehouse_breeze.gd` 控制八个独立摆动组：船头灯笼、三盏吊灯、三个吊杯、船尾网兜；三盏灯补齐可见吊绳。咖啡豆幡与豆标、条纹棚扇贝边、屋顶两幅布、四株咖啡树、两处垂藤和台面盆栽使用十一组局部形变参数，固定挂点／根部和色盘 UV。自动播放、暂停、隐藏续相、挂点稳定与占水等价由 `coffehouse-scene` 210/0 核对；`visual-coffehouse` 59/0，17 张实窗图、三段共 288 帧，均退出 0。未做跨端性能签署或更改其它区块。[动效与验收](../../development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件)。 |

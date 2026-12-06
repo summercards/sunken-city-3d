@@ -9,6 +9,7 @@ const RAMP := "WalkAreas/Walk_coffehouse_ramp"
 const LANDING := PLATFORM + "/Landing_main"
 const STOOLS := ["bar_stool_025", "bar_stool_026", "bar_stool_027", "bar_stool_028"]
 const Body = preload("res://src/avatar/avatar_dimensions.gd")
+const Breeze = preload("res://src/ambient/coffehouse_breeze.gd")
 const MOTOR_SCENE_GROUND := 8192
 const HULL_LAYER := 4096
 const FLOOR_COS := 0.6691 # CharacterMotor 的 48°
@@ -113,7 +114,7 @@ func _run() -> void:
 	_layout = layout()
 	var packed := load(SCENE) as PackedScene
 	if _check(packed != null and _layout.has("deck_top") and _layout.has("platform_top")
-			and has_v002_ramp(_layout), "读取 v002 场景及布局", LAYOUT):
+			and has_v002_ramp(_layout), "读取咖啡屋场景与 v002 碰撞布局", LAYOUT):
 		var site := packed.instantiate() as Node3D
 		root.add_child(site)
 		await physics_frame
@@ -124,6 +125,7 @@ func _run() -> void:
 		_blocking(site)
 		_navigation(site)
 		_hull(site)
+		await _breeze(site)
 		root.remove_child(site)
 		site.free()
 	for error in _errors:
@@ -136,7 +138,8 @@ func _structure(site: Node3D) -> void:
 	_check(site.get_script() != null, "根节点挂脚本")
 	_check(site.get("asset_id") == "SEA-SCENE-CFH", "asset_id")
 	_check(site.get("water_layer") == "amphibious", "water_layer")
-	_check(site.get_meta("asset_version", "") == "v002", "装配版本 v002")
+	_check(site.get_meta("asset_version", "") == "v003" and site.get_meta("layout_version", "") == _layout.get("version"),
+		"v003 视觉总成保留 v002 物理布局")
 	_check(site.transform.is_equal_approx(Transform3D.IDENTITY), "独立装配根保持水线原点且不缩放")
 	var count := 0
 	for group in ["Structure", "Furnishings", "Plants", "UnderwaterVisual"]:
@@ -351,6 +354,137 @@ func _hull(site: Node3D) -> void:
 	for x in [box.position.x - 0.5, box.end.x + 0.5]:
 		_check(not _ray(site, Vector3(x, 0.30, center.z), Vector3(center.x, 0.30, center.z), HULL_LAYER).is_empty(), "船头／船尾挡船", str(x))
 	_check(_ray(site, Vector3(center.x, -0.6, box.end.z + 0.5), Vector3(center.x, -0.6, center.z), HULL_LAYER).is_empty(), "水线以下无船体接触")
+
+
+func _named_mesh(part: Node3D, name_prefix: String) -> MeshInstance3D:
+	for child in part.find_children("*", "MeshInstance3D", true, false):
+		if String(child.name).replace("_", " ").begins_with(name_prefix):
+			return child as MeshInstance3D
+	return null
+
+
+func _breeze(site: Node3D) -> void:
+	var breeze := site.get_node_or_null("Visual/Breeze") as Breeze
+	if not _check(breeze != null and breeze.is_processing(), "设施自带自动风动，不依赖 Main 插件"):
+		return
+	breeze.set_process(false)
+	breeze.sample_at(0.0, 0.0)
+	var site_node: Node3D = site.get_node("Visual")
+	var anchors := [site, site.get_node("ActorCollision"), site.get_node("HullContact"), site.get_node(LANDING),
+		site.get_node(LANDING + "/BoatPark"), site.get_node("BaristaStand"), component(site, "fender"),
+		component(site, "water_purifier"), component(site, "deck_floor"), component(site, "hull_shell")]
+	var fixed := []
+	for anchor: Node3D in anchors:
+		fixed.append(anchor.global_transform)
+	var hardware := [
+		["Furnishings/lantern_043", "lantern hanger"], ["Furnishings/hanging_cups_038", "cup rail"],
+		["Structure/net_bag_024", "net bag hook"], ["Structure/flag_014", "flag hanger"],
+		["Structure/awning_012", "awning front bar"], ["Structure/pergola_canopy_018", "pergola canopy tie"],
+		["Structure/pergola_frame_017", "pergola top beam"], ["Plants/potted_plant_064", "potted plant pot"],
+	]
+	for pair: Array in hardware:
+		var mesh := _named_mesh(site_node.get_node(pair[0]), pair[1])
+		if _check(mesh != null and mesh.get_active_material(0) is StandardMaterial3D, "固定支架使用原材质：" + pair[1]):
+			anchors.append(mesh)
+			fixed.append(mesh.global_transform)
+	var rigid := [
+		["Furnishings/lantern_043", "lantern bottom plate", Vector3(0, .756, 0), .045, .145],
+		["Furnishings/pendant_lamp_041", "pendant shade", Vector3(0, 1.596, 0), .045, .165],
+		["Furnishings/pendant_lamp_042", "pendant shade", Vector3(0, 1.596, 0), .045, .165],
+		["Furnishings/pendant_lamp_051", "pendant shade", Vector3(0, 1.2264, 0), .037, .135],
+		["Furnishings/hanging_cups_038", "hanging cup 0", Vector3(-.3696, .2688, 0), .010, .042],
+		["Furnishings/hanging_cups_038", "hanging cup 1", Vector3(0, .2688, 0), .010, .042],
+		["Furnishings/hanging_cups_038", "hanging cup 2", Vector3(.3696, .2688, 0), .010, .042],
+		["Structure/net_bag_024", "net bag content", Vector3(7.4592, 1.00048, -1.995), .025, .105],
+	]
+	var trajectories := []
+	for entry: Array in rigid:
+		var part := site_node.get_node(entry[0]) as Node3D
+		var mesh := _named_mesh(part, entry[1])
+		if not _check(mesh != null, "摆动实体：%s/%s" % [entry[0], entry[1]]):
+			continue
+		breeze.sample_at(0.0, 0.0)
+		var tip := mesh.mesh.get_aabb().get_center()
+		var start := part.to_local(mesh.to_global(tip))
+		var pivot := mesh.to_local(part.to_global(entry[2]))
+		var distance := 0.0
+		var pivot_error := 0.0
+		var track: Array[Vector3] = []
+		for frame in 21:
+			breeze.sample_at(frame * 0.24)
+			var step := part.to_local(mesh.to_global(tip)) - start
+			track.append(step)
+			distance = maxf(distance, step.length())
+			pivot_error = maxf(pivot_error, part.to_local(mesh.to_global(pivot)).distance_to(entry[2]))
+		trajectories.append(track)
+		_check(pivot_error < 0.0001 and distance >= entry[3] and distance <= entry[4],
+			"挂点锁定、下端可见且摆幅受限：%s/%s" % [entry[0], entry[1]], "%.3f m" % distance)
+	_check(trajectories.size() == 8 and trajectories[1] != trajectories[2] and trajectories[4] != trajectories[5]
+		and trajectories[5] != trajectories[6], "相邻吊灯和吊杯各自错相")
+	breeze.sample_at(0.0, 0.0)
+	for i in range(1, 4):
+		var part := site_node.get_node(rigid[i][0]) as Node3D
+		var cord := _named_mesh(part, "pendant cord")
+		if _check(cord != null, "吊灯使用实际绳网格：" + String(part.name)):
+			var cord_box := mesh_bounds(cord, site)
+			_check(cord_box.end.y >= 5.376 and cord_box.end.y < 5.40, "绳端到达屋板底面：" + String(part.name))
+
+	var flex := [
+		["Structure/flag_014", "flag cloth"], ["Structure/awning_012", "awning scallop"],
+		["Structure/pergola_canopy_018", "pergola canopy sheet 0"], ["Structure/pergola_canopy_018", "pergola canopy sheet 1"],
+		["Plants/coffee_bush_056", "coffee trunk"], ["Plants/coffee_bush_057", "coffee trunk"],
+		["Plants/coffee_bush_058", "coffee trunk"], ["Plants/coffee_bush_059", "coffee trunk"],
+		["Plants/vine_plant_049", "vine stem 0"], ["Plants/vine_plant_063", "vine stem 0"],
+		["Plants/potted_plant_064", "potted plant leaf"],
+	]
+	var material_ids := {}
+	for pair: Array in flex:
+		var mesh := _named_mesh(site_node.get_node(pair[0]), pair[1])
+		var mat := mesh.get_active_material(0) as ShaderMaterial if mesh != null else null
+		if not _check(mat != null and mat.shader == Breeze.FLEX, "布面或根固定风动：" + pair[0] + "/" + pair[1]):
+			continue
+		breeze.sample_at(0.27)
+		var a: Vector3 = mat.get_shader_parameter("offset")
+		breeze.sample_at(2.46)
+		var b: Vector3 = mat.get_shader_parameter("offset")
+		_check(a.distance_to(b) > 0.005 and mesh.custom_aabb.encloses(mesh.mesh.get_aabb()), "可见位移和扩展裁切范围：" + pair[1])
+		_check((mat.get_shader_parameter("palette") as Texture2D).resource_path.ends_with("sea_cozy_8x8_512.png"),
+			"动效仍采样公共色板：" + pair[1])
+		material_ids[mat.get_instance_id()] = true
+	_check(material_ids.size() == flex.size(), "独立布面和植物不共写材质相位")
+	var flag := site_node.get_node("Structure/flag_014") as Node3D
+	var flag_cloth := _named_mesh(flag, "flag cloth")
+	var flag_mark := _named_mesh(flag, "flag bean mark")
+	_check(flag_cloth != null and flag_mark != null and flag_cloth.get_active_material(0) == flag_mark.get_active_material(0),
+		"幡面与咖啡豆标共享同一变形，不分家")
+
+	site.rebuild_blockers(site.global_position.y, 1.6)
+	var moving: Array = site.water_block_rects.duplicate()
+	breeze.sample_at(0.0, 0.0)
+	site.rebuild_blockers(site.global_position.y, 1.6)
+	_check(not moving.is_empty() and moving == site.water_block_rects, "风动前后占水矩形完全一致")
+	var unchanged := true
+	for i in anchors.size():
+		unchanged = unchanged and (anchors[i] as Node3D).global_transform.is_equal_approx(fixed[i])
+	_check(unchanged, "整个船体、泊位、实体及固定支座均不移动")
+
+	var lantern := _named_mesh(site_node.get_node("Furnishings/lantern_043"), "lantern bottom plate")
+	if lantern == null: return
+	var pose := lantern.transform
+	breeze.set_process(true)
+	for i in 10: await process_frame
+	_check(not pose.is_equal_approx(lantern.transform), "无人操作也会自动摆动")
+	pose = lantern.transform
+	site.hide()
+	for i in 5: await process_frame
+	_check(not breeze.is_processing() and pose.is_equal_approx(lantern.transform), "隐藏时不继续更新")
+	site.show()
+	paused = true
+	for i in 5: await process_frame
+	_check(pose.is_equal_approx(lantern.transform), "暂停时定格")
+	paused = false
+	for i in 8: await process_frame
+	_check(breeze.is_processing() and not pose.is_equal_approx(lantern.transform), "恢复后沿原相位继续")
 
 
 func _ray(site: Node3D, from: Vector3, to: Vector3, mask: int) -> Dictionary:
