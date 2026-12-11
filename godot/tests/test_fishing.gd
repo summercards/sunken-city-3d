@@ -109,8 +109,18 @@ func purse_of(service: Object) -> Purse:
 
 
 ## 一直 tick 到目标阶段；超时返回 false（阶段永不出现）。
-func advance_to(service, phase: String, delta := 0.05, limit := 400) -> bool:
-	for _i in limit:
+##
+## ⚠️ `limit` 默认从规则层的**硬上限**推导，不能写死步数。
+## 2026-12-11 r5 把「落水到咬钩」的上限放到 `ARRIVAL_BUDGET`（30 秒），而这里原本是
+## 写死的 `400 × 0.05 = 20 秒` —— 潜伏(3–9) + 游过(3.5–7) + 探饵(0.9–1.7 × 1–6 次)
+## 最长 26 秒，鱼来得慢的那一竿夹具就超时了：咬饵没走到 → 后面的图鉴 / 存档断言连带红。
+## 表现为「同一份代码有时全绿有时 3 条红」的偶发失败。
+## 现在按「抛竿 + 30 秒预算 + 提竿」的总时长除以步长给上限，规则层改上限时这里自动跟上。
+func advance_to(service, phase: String, delta := 0.05, limit := -1) -> bool:
+	var steps := limit
+	if steps < 0:
+		steps = ceili((Service.CAST_TIME + Service.ARRIVAL_BUDGET + Service.LAND_TIME + 2.0) / delta)
+	for _i in steps:
 		if str(service.phase) == phase:
 			return true
 		service.tick(delta)
@@ -118,8 +128,12 @@ func advance_to(service, phase: String, delta := 0.05, limit := 400) -> bool:
 
 
 ## 一直 tick 到指定鱼情（游过 / 探饵 / 咬饵 / 挣扎）；超时返回 false。
-func advance_to_mood(service, mood: String, delta := 0.05, limit := 400) -> bool:
-	for _i in limit:
+## `limit` 默认同 `advance_to`：从 `ARRIVAL_BUDGET` 推导，不写死步数（见上面的说明）。
+func advance_to_mood(service, mood: String, delta := 0.05, limit := -1) -> bool:
+	var steps := limit
+	if steps < 0:
+		steps = ceili((Service.CAST_TIME + Service.ARRIVAL_BUDGET + Service.LAND_TIME + 2.0) / delta)
+	for _i in steps:
 		if str(service.mood()) == mood:
 			return true
 		service.tick(delta)
@@ -1026,7 +1040,7 @@ func scene_case() -> void:
 	# ---- 放生：不进包、不扣体力，但图鉴照记（用户拍板）----
 	var school_free: Dictionary = seed_school()
 	check(main._start_fishing(school_free) == "", "放生夹具抛竿成功")
-	check(advance_to(economy.fishing, "biting", 0.05, 600), "放生夹具推进到咬饵")
+	check(advance_to(economy.fishing, "biting"), "放生夹具推进到咬饵")
 	economy.fishing.strike()
 	check(advance_to(economy.fishing, "hold", 0.05, 200), "放生夹具推进到举鱼")
 	var freed := str(economy.fishing.hooked())
@@ -1046,7 +1060,7 @@ func scene_case() -> void:
 	# ---- 举鱼期强制收竿（船开动）按放生算 ----
 	var school_boat: Dictionary = seed_school()
 	check(main._start_fishing(school_boat) == "", "强制收竿夹具抛竿成功")
-	check(advance_to(economy.fishing, "biting", 0.05, 600), "强制收竿夹具推进到咬饵")
+	check(advance_to(economy.fishing, "biting"), "强制收竿夹具推进到咬饵")
 	economy.fishing.strike()
 	check(advance_to(economy.fishing, "hold", 0.05, 200), "强制收竿夹具推进到举鱼")
 	main._update_fishing(0.016)
@@ -1169,7 +1183,7 @@ func scene_case() -> void:
 	# 咬钩窗口内不提竿 → 鱼跑了，同样留一朵水花。
 	var school_escape: Dictionary = seed_school()
 	check(main._start_fishing(school_escape) == "", "跑鱼夹具抛竿成功")
-	check(advance_to(economy.fishing, "biting", 0.05, 800), "跑鱼夹具推进到咬饵")
+	check(advance_to(economy.fishing, "biting"), "跑鱼夹具推进到咬饵")
 	for _i in 200:
 		if not economy.fishing.is_active():
 			break
@@ -1284,8 +1298,13 @@ func scene_case() -> void:
 		and p_body.get_luminance() < p_belly.get_luminance(),
 		"背比体侧暗、腹比体侧亮（背 %.2f / 体侧 %.2f / 腹 %.2f）"
 		% [p_back.get_luminance(), p_body.get_luminance(), p_belly.get_luminance()])
-	check(absf(p_fin.get_luminance() - p_body.get_luminance()) > 0.04
-		and absf(p_fin.get_luminance() - p_back.get_luminance()) > 0.04,
+	# ⚠️ 阈值必须与下面「80 种全扫」那份**完全一致**（都是 0.02）。
+	# 2026-12-11 第一版单条卡 0.04、全扫卡 0.02，两者不一致：「珊瑚鲷」鳍色与背色差 0.024
+	# 正好夹在中间 —— 全扫放行、单条判红，而钓上它是随机的（海面池权重 1.9%），
+	# 于是表现为「同一条代码有时绿有时红」的偶发失败。全扫已经覆盖当前这一条，
+	# 单条再卡更严的阈值没有额外保护，只会把随机性引进测试。
+	check(absf(p_fin.get_luminance() - p_body.get_luminance()) > 0.02
+		and absf(p_fin.get_luminance() - p_back.get_luminance()) > 0.02,
 		"鳍色与体侧、背都分得开（鳍 %.2f / 体侧 %.2f / 背 %.2f）"
 		% [p_fin.get_luminance(), p_body.get_luminance(), p_back.get_luminance()])
 	check(p_belly.get_luminance() < 0.97,

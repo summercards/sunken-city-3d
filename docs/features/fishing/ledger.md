@@ -69,6 +69,7 @@
 | SEA-FISHING-R24 | `_roll_temper()` 按「稀有度基值 + 体长在物种范围内的位置 × 0.28」算力气，再派生探饵次数（1–6）、探饵下沉幅度（0.20–0.52，恒 < 咬饵的 1.0）、咬钩窗口（基准 × 1.15–0.70，硬下限 1.2 s）、水花（0.70–1.60）、浮漂抖动（0.50–1.00）、出水甩尾（0.45–1.00）；表现层逐项读 `_temper` | `fishing` 319/0：`fish_salmon`(common) vs `fish_whale_shark`(legend) 的 power / nibbles / nibble_depth / bite_window / splash / wag / shake 单调；`nibble_depth < 1.0` 硬约束；窗口 1.2 s 硬下限；`to_dict()` 不含 `rod` / `temper` |
 | SEA-FISHING-R25 | 每次探饵轻点各发一下水花（`_emit_mood_events` 按 `nibbles` 计数）；新增 `escape_splash()` —— 鱼逃走或探饵吓跑后由主场景在 `_end_fishing()` **之后**显式调用（水花节点挂在 rig 的**父节点**下，因为 `top_level` 不脱离可见性继承，挂在 rig 下会被收竿一起藏掉）；鱼影入场带涟漪，距离按 `ShadowScript.APPROACH_DISTANCE` 而非写死米数；徽标改用 `_fishing_badge_visible()`（只在探饵 / 咬饵期亮） | `fishing` 319/0：潜伏期无鱼影 / 不亮徽标 / 鱼影在游过阶段出现 / 探饵水花数 == 轻点次数 / 咬饵期亮徽标 / 水花不挂在 rig 下 / 吓跑与跑鱼后水面留水花且鱼群留在水里；`visual-fishing-scene` 23/0 目检 08-nibble / 09-bite 两帧 |
 | SEA-FISHING-R26 | 所有可被钓竿改写的数收进 `ROD_BASE`（潜伏 / 游过 / 探饵时长、探饵次数加减、咬钩窗口倍率、探饵是否吓跑、抛竿与提竿时长），规则层内部一律读 `_rod`；`set_rod(profile)` 只覆盖给了的键，未知键与类型不符的键忽略，**数值键允许 int / float 互转**（`nibble_count_bonus` 在表里是 int，从 JSON 读进来是 float，死卡 `typeof` 会让整档被静默忽略），时长类强制保序；`ARRIVAL_BUDGET` 不在表里也写不进去 | `fishing` 319/0：潜伏 / 游过压到 0.05 s 照样走到探饵；`nibble_scare: false` 的「钝口不跑」竿探饵期按 E 不吓跑；类型不对的键被忽略而其余键生效；`set_rod({"nibble_count_bonus": 2.0})` 之后该键是 int 2；各段拉到 100 s 以上仍受 30 s 上限约束 |
+| SEA-FISHING-R27 | `FishingRig.surface_height()` 改为 `water.global_position.y + water.sample_surface(...).x` —— `sample_surface().x` 是波高**位移**（0 附近）不是绝对水高，水面节点自己还坐在 `WATER_LEVEL = 1.12 m` 上；改前整只浮漂沉在绝对浪面下 0.75–1.16 m。`surface_height()` 是唯一口径点，落水点（`fishing_action._cast_anchor` / `main._fishing_anchor`）、浮漂站位、水花、水下鱼影、渔获出水轨迹全从它派生 | 一次性探针 `_probe_bobber_height.gd` 实测：`rig.surface_height()` 与绝对浪面差 **0.0000 m**；漂身最低点在浪面下 **0.044 m**（正常吃水）、漂尾最高点高出浪面 **0.371 m**；相对水面网格底板最低点 +0.016 m / 最高点 +0.430 m；咬钩 `sink = 1` 时漂尾最高点仍在浪面上 **+0.210 m**。`visual-fishing-scene` 23/0 目检 06-lurk（浮漂站在浪面上、旁边是涟漪）与 09-bite（咬钩半沉、漂尾仍可见）两帧 |
 
 ## 资源与调用入口
 
@@ -206,4 +207,4 @@ r3（鱼类图鉴）修掉的真实缺陷：
   （后者曾让工具挂死跑满超时）—— 修好后它第一次真的跑起来，随即暴露一条**从未执行过的过时断言**
   `schools.size() == 7`：`ocean_enabled = true`（HEAD 就有）之后钓点走 `sync_population()` 流式生成，
   数量随船所在格变化（实测 18），已改为「不少于声明的 `school_count`」。`visual-sea-style` 现 PASS。
-
+- 2026-12-11（r6，浮漂站在浪面上）：`surface_height()` 补上 `water.global_position.y`（详见 R27 行）。同一轮修掉两处测试缺陷：① 单条与全扫的鳍色断言阈值不一致（0.04 vs 0.02，`fish_snapper` 差值 0.024 夹在中间，钓上它随机 → 表现为偶发红），统一为 0.02；② `advance_to` / `advance_to_mood` 的 `limit` 原写死 `400 × 0.05 = 20 秒`，而 r5 把来鱼上限放到 `ARRIVAL_BUDGET = 30 秒`（潜伏 3–9 + 游过 3.5–7 + 探饵 0.9–1.7 × 1–6 次最长 26 秒，加抛竿共 31.35 秒）—— 鱼来得慢的那一竿夹具超时，咬饵没走到，图鉴 / 存档断言连带红。改为从 `CAST_TIME + ARRIVAL_BUDGET + LAND_TIME + 2.0` 自动推导上限，规则层改上限时夹具自动跟上；L1043 / L1063 / L1186 三处显式 `limit` 一并去掉。`fishing` 连跑 10 轮 **319 checks, 0 failures**。

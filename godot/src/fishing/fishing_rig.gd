@@ -338,10 +338,19 @@ func tip_position() -> Vector3:
 	return tip.global_position if tip != null else rod.global_position + rod.global_basis.y * ROD_TIP_Y
 
 
-## 该点此刻的真实浪面高度（米）。没有水面节点时按静水给。
+## 该点此刻的**绝对**浪面高度（米，世界 y）。
+##
+## ⚠️ `water.sample_surface().x` 返回的是波高**位移**（0 附近），**不是**绝对水高 ——
+## 水面节点自己还坐在 `WATER_LEVEL`（1.12 m）上。2026-12-11 用户反馈「浮标不要到水下去，
+## 应该在水面跟着水面一起动」：实测整只浮漂沉在浪面下 0.75–1.16 m，根因就是这里少了
+## `water.global_position.y`。`fish_school_visual.animate()` 踩过同一个坑并已修
+## （见那里的 `surface_local`），钓鱼这侧当时没跟着修。
+##
+## 这是**唯一口径点**：落水点（`fishing_action._cast_anchor` / `main._fishing_anchor`）、
+## 浮漂站位、水花、水下鱼影、渔获出水轨迹全从这里取浪面，改一处就全对。
 func surface_height(x: float, z: float) -> float:
 	if water != null:
-		return water.sample_surface(Vector2(x, z)).x
+		return water.global_position.y + water.sample_surface(Vector2(x, z)).x
 	return global_position.y
 
 
