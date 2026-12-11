@@ -3,18 +3,23 @@ extends Node3D
 const Catalog = preload("res://src/diving/dive_map_catalog.gd")
 const Grid = preload("res://src/diving/dive_grid.gd")
 const DiveKeepsakes = preload("res://src/keepsakes/dive_keepsakes.gd")
+const SeabedMaterials = preload("res://src/diving/seabed_materials.gd")
+const DiveBag = preload("res://src/diving/dive_bag.gd")
+const Items = preload("res://src/inventory/item_db.gd")
 const Air = preload("res://src/diving/dive_air.gd")
 const Schedule = preload("res://src/time/day_schedule.gd")
 const UnderwaterSurfaceDebugScript = preload("res://src/rendering/underwater_surface_debug.gd")
 const EXPEDITION_VERSION := 1
 const DAILY_CAPS := {"wood": 2, "rope": 1, "parts": 1, "glass": 1, "pearl": 1, "fish": 2}
 const MAX_CONSUMED_IDS := 256
+const MAX_DAILY_NODES := 256
 const MAX_PHOTOS := 256
 signal depth_changed(depth: float)
 signal zone_changed(label: String)
 signal air_changed(ratio: float, lamp_on: bool, found: int, total: int)
 signal message(text: String)
 signal exited
+signal bag_changed
 signal transition_started(phase: String)
 signal transition_phase(phase: String)
 signal transition_completed(phase: String)
@@ -29,7 +34,13 @@ var keepsake_held: Callable
 var keepsake_release: Callable
 var keepsake_drops_query: Callable
 var keepsake_drops_commit: Callable
+## 丢弃电包物品时从现实背包扣除的唯一写入口；不复制 Inventory 或自建第二份库存。
+var bag_release_item: Callable
 var _dive_keepsakes: DiveKeepsakes
+var _seabed_materials: SeabedMaterials
+## 本次下潜的 8 格电包；只记录这次捞到什么，返回海面即清空。
+var _bag = DiveBag.new()
+var _bag_penalty_done := false
 ## P1 content settlement uses a silent Inventory reservation followed by a
 ## single publish/rollback boundary; legacy chest rewards keep give_rewards.
 var reward_prepare: Callable
@@ -202,6 +213,9 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 	switching = true
 	_session_generation += 1
 	_invalidate_content()
+	_bag.clear()
+	_bag_penalty_done = false
+	bag_changed.emit()
 	var aligned := bool(entry.get("world_aligned",false))
 	source_id = id
 	map_id = str(entry.map_id)
@@ -272,6 +286,7 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 	if underwater_surface_debug != null:
 		underwater_surface_debug.bind_runtime(runtime)
 	_install_dive_keepsakes(aligned)
+	_install_seabed_materials()
 	# Preserve the established local HUD order as additional map owners mount.
 	if is_instance_valid(_dive_keepsakes): runtime.move_child(_dive_keepsakes, overlay.get_index())
 	if not production: switching = false
@@ -283,10 +298,63 @@ func _install_dive_keepsakes(aligned: bool) -> void:
 	_dive_keepsakes.name = "DiveKeepsakes"
 	var drops: Array[Dictionary] = []
 	if keepsake_drops_query.is_valid(): drops = keepsake_drops_query.call(map_id)
-	_dive_keepsakes.configure(runtime, map_id, aligned, {"taken": keepsake_taken, "collect": keepsake_collect,
-		"day": keepsake_day, "held": keepsake_held, "release": keepsake_release,
+	_dive_keepsakes.configure(runtime, map_id, aligned, {"taken": keepsake_taken, "collect": Callable(self, "_collect_keepsake"),
+		"day": keepsake_day, "held": keepsake_held, "release": Callable(self, "_release_keepsake"),
 		"enabled": _keepsake_interactive, "notify": func(text: String) -> void: message.emit(text)}, drops)
 	runtime.add_child(_dive_keepsakes)
+
+
+## 收藏品拾取先占电包格；电包满或现实背包放不下时整件拒绝，目标留在原处。
+func _collect_keepsake(owner_map: String, slot: int, item_id: String, home_key := "") -> Dictionary:
+	if not _bag.can_add(item_id, 1):
+		return {"ok": false, "reason": "潜水电包已满（%d 格），先丢弃或用 T 丢出" % DiveBag.CAPACITY}
+	var result: Dictionary = keepsake_collect.call(owner_map, slot, item_id, home_key)
+	if result.get("ok", false) and _bag.add(item_id, 1): bag_changed.emit()
+	return result
+
+
+func _release_keepsake(item_id: String) -> bool:
+	var released := bool(keepsake_release.call(item_id)) if keepsake_release.is_valid() else false
+	if released and _bag.take_one(item_id): bag_changed.emit()
+	return released
+
+
+func dive_bag_entries() -> Array[Dictionary]:
+	return _bag.entries()
+
+
+func dive_bag_slots() -> int:
+	return _bag.slots_used()
+
+
+func dive_bag_capacity() -> int:
+	return _bag.capacity()
+
+
+func dive_bag_total() -> int:
+	return _bag.total_items()
+
+
+func dive_bag_signature() -> String:
+	return _bag.signature()
+
+
+## 电包里的丢弃：先从同一份背包扣除，再把收藏品实体留在当前海域（材料只消失）。
+## 整个堆一次丢出，避免一格格点；UI 在操作前已让玩家明确选中这一格。
+func discard_bag_entry(index: int) -> Dictionary:
+	if not active or switching or _closing or not is_instance_valid(runtime):
+		return {"ok": false, "reason": "当前不能丢弃电包物品"}
+	var row: Dictionary = _bag.entries()[index] if index >= 0 and index < _bag.slots_used() else {}
+	if row.is_empty(): return {"ok": false, "reason": "这格已经是空的"}
+	var id := str(row.id)
+	var amount := int(row.count)
+	if bag_release_item.is_valid() and not bool(bag_release_item.call(id, amount)):
+		return {"ok": false, "reason": "背包里已经没有这件物品"}
+	_bag.remove_at(index)
+	if is_instance_valid(_dive_keepsakes): _dive_keepsakes.spawn_discard(id)
+	message.emit("已丢弃：%s ×%d" % [Items.label(id), amount])
+	bag_changed.emit()
+	return {"ok": true, "id": id, "count": amount}
 
 func _keepsake_interactive() -> bool:
 	return active and not switching and not _closing and not _content_busy and not _return_requested
@@ -294,6 +362,25 @@ func _keepsake_interactive() -> bool:
 ## 隔离夹具可访问当前地图的状态与同输入链命令，不强制刷取或绕过拾取验证。
 func keepsake_runtime() -> DiveKeepsakes:
 	return _dive_keepsakes if is_instance_valid(_dive_keepsakes) else null
+
+func _install_seabed_materials() -> void:
+	var layout := runtime.get_node_or_null("MaterialLayout") as Node3D
+	if layout == null: return
+	_seabed_materials = SeabedMaterials.new()
+	_seabed_materials.name = "SeabedMaterials"
+	_seabed_materials.configure(runtime, map_id, layout, {"enabled": _keepsake_interactive,
+		"taken": material_taken, "collect": collect_material,
+		"notify": func(text: String) -> void: message.emit(text)})
+	runtime.add_child(_seabed_materials)
+
+func material_runtime() -> SeabedMaterials:
+	return _seabed_materials if is_instance_valid(_seabed_materials) else null
+
+## 每个定点每天只采一次；状态跟远征同一日界，随潜水快照保存。
+func material_taken(owner_map: String, key: String) -> bool:
+	if owner_map != map_id or key.is_empty(): return true
+	var rows: Dictionary = _expedition.get("materials", {})
+	return int(rows.get(key, -1)) == _clock_day(_clock_snapshot())
 
 func _begin_production_dive(id: String, route: Dictionary) -> void:
 	if _closing: return
@@ -601,9 +688,13 @@ func _request_return() -> void:
 		_return_requested = true
 		return
 	if not active or not is_instance_valid(runtime): return
+	_apply_air_penalty()
 	_invalidate_content()
 	_return_requested = true
 	switching = true
+	if is_instance_valid(runtime):
+		var materials_runtime := runtime.get_node_or_null("SeabedMaterials")
+		if materials_runtime != null: materials_runtime.suspend_interaction()
 	if is_instance_valid(_dive_keepsakes): _dive_keepsakes.suspend_interaction()
 	if not _curtain_session:
 		_commit_return.call_deferred()
@@ -612,6 +703,20 @@ func _request_return() -> void:
 		_transition_pending = true
 		_set_runtime_transition_frozen(true)
 		_return_with_curtain.call_deferred()
+
+## 氧气耗尽返航：电包按件数只保留不超过一半（向下取整），后获得的一半遗落。
+## 正常上浮不清包；只有 emptied 且尚未结算过才执行一次。
+func _apply_air_penalty() -> void:
+	if _bag_penalty_done or not bool(air.emptied): return
+	_bag_penalty_done = true
+	var lost: Array[Dictionary] = _bag.halve()
+	if lost.is_empty(): return
+	var names := PackedStringArray()
+	for row: Dictionary in lost:
+		if bag_release_item.is_valid(): bag_release_item.call(str(row.id), int(row.count))
+		names.append("%s×%d" % [Items.label(str(row.id)), int(row.count)])
+	bag_changed.emit()
+	message.emit("氧气耗尽 · 电包只保住一半，%s 遗落在海里" % "、".join(names))
 
 func _return_with_curtain() -> void:
 	if _closing: return
@@ -651,6 +756,7 @@ func _return_with_curtain() -> void:
 
 func _commit_return(finish := true, merge := true) -> void:
 	if not active or not is_instance_valid(runtime): return
+	if merge: _apply_air_penalty()
 	if underwater_surface_debug != null:
 		underwater_surface_debug.clear_runtime()
 	if _curtain_session: _trace("commit_return")
@@ -694,6 +800,9 @@ func _commit_return(finish := true, merge := true) -> void:
 	if is_instance_valid(_surface_camera): _surface_camera.make_current()
 	active = false
 	_invalidate_content()
+	_bag.clear()
+	_bag_penalty_done = false
+	bag_changed.emit()
 	# 回到海面是唯一恢复换气的生命周期边界，即使是异常/兼容返回也不能把
 	# 正式潜水的 surface_refill_enabled=false 留在共享 Air 上。
 	air.surface_refill_enabled = true
@@ -705,7 +814,37 @@ func _commit_return(finish := true, merge := true) -> void:
 		reparent(_host,false)
 		exited.emit()
 
-func surface() -> void:
+func can_surface() -> bool:
+	if not is_instance_valid(runtime): return false
+	var controller: Node = runtime.get("dive_controller")
+	return controller == null or not controller.has_method("can_request_surface") \
+		or bool(controller.call("can_request_surface"))
+
+
+## 玩家上浮：浅水直接进入 exit 的可见上浮；深处不瞬移，先自动向水面游，
+## 进入水面约 6 米范围后由同一控制器自动交接 exit。幕布只在 exit 真正开始时拉。
+func surface() -> bool:
+	if switching:
+		_return_requested = true
+		return true
+	if not is_instance_valid(runtime): return false
+	var controller: Node = runtime.get("dive_controller")
+	if controller != null and controller.has_method("request_auto_surface"):
+		return bool(controller.call("request_auto_surface"))
+	if not bool(runtime.surface()): return false
+	if _curtain_session: _request_return()
+	return true
+
+## 本次潜水是否正在自动往水面游（HUD 用它显示「上浮中」）。
+func auto_surfacing() -> bool:
+	if not is_instance_valid(runtime): return false
+	var controller: Node = runtime.get("dive_controller")
+	return controller != null and controller.has_method("auto_surfacing") \
+		and bool(controller.call("auto_surfacing"))
+
+
+## 夹具/工具专用：绕过玩家 5 米门禁，返回事务与正式路径相同。
+func debug_surface() -> void:
 	if switching:
 		_return_requested = true
 		return
@@ -782,7 +921,7 @@ func current_resource_epoch() -> int:
 
 func _empty_expedition(epoch := 0) -> Dictionary:
 	return {"version": EXPEDITION_VERSION, "resource_epoch": maxi(epoch, 0),
-		"consumed": [], "daily_yield": {}, "photos": []}
+		"consumed": [], "daily_yield": {}, "photos": [], "materials": {}}
 
 func _sync_expedition_epoch() -> void:
 	var epoch := current_resource_epoch()
@@ -793,6 +932,7 @@ func _sync_expedition_epoch() -> void:
 		_expedition.resource_epoch = epoch
 		_expedition.consumed = []
 		_expedition.daily_yield = {}
+		_expedition.materials = {}
 	elif epoch < saved:
 		# A clock cannot legally move backwards through the live owner. Keep the
 		# persisted watermark until the save validator rejects a future snapshot.
@@ -932,6 +1072,33 @@ func complete_content(token: String, reward: Dictionary, action := "") -> Dictio
 	return {"ok":true,"target_id":target_id,"reward":normalized.duplicate(true),
 		"daily_yield":_expedition.daily_yield.duplicate(true)}
 
+## 海底定点采集：产出既有海上物品，整份原子入包；每个节点每天一次。
+func collect_material(owner_map: String, key: String, item_id: String, amount: int) -> Dictionary:
+	if owner_map != map_id or not active or switching or _closing or not is_instance_valid(runtime):
+		return {"ok": false, "reason": "当前海域无法采集"}
+	if item_id not in ["soil", "seed"] or not _is_integer(amount, 1, 8) \
+			or not _valid_content_id(key, 64):
+		return {"ok": false, "reason": "这处采集点无效"}
+	if material_taken(owner_map, key): return {"ok": false, "reason": "今天已经采过这里了"}
+	if not _bag.can_add(item_id, amount):
+		return {"ok": false, "reason": "潜水电包已满（%d 格），先丢弃或上浮" % DiveBag.CAPACITY}
+	if not (reward_prepare.is_valid() and reward_commit.is_valid() and reward_rollback.is_valid()):
+		return {"ok": false, "reason": "采集未装配背包事务"}
+	var reward := {item_id: int(amount)}
+	var reservation: Variant = reward_prepare.call(reward)
+	if not reservation is Dictionary or not reservation.get("ok", false):
+		return {"ok": false, "reason": str(reservation.get("reason", "背包装不下")) if reservation is Dictionary else "背包装不下"}
+	if not bool(reward_commit.call(reservation)):
+		reward_rollback.call(reservation)
+		return {"ok": false, "reason": "背包装不下，物品留在原处"}
+	_bag.add(item_id, amount)
+	bag_changed.emit()
+	var rows: Variant = _expedition.get("materials", {})
+	if not rows is Dictionary: rows = {}
+	rows[key] = _clock_day(_clock_snapshot())
+	_expedition.materials = rows
+	return {"ok": true, "reward": reward}
+
 static func _valid_image_ref(value: String) -> bool:
 	return value.length() <= 256 and not value.is_empty() and not value.begins_with("/") \
 		and not value.begins_with("\\") and not value.contains("\\") and not value.contains("..") \
@@ -1014,6 +1181,13 @@ func validate_snapshot(data: Dictionary, clock_data: Dictionary = {}) -> String:
 		if not id is String or not DAILY_CAPS.has(id): return "dive.expedition.daily_yield 未知物品"
 		var amount: Variant = expedition.daily_yield[id]
 		if not _is_integer(amount, 0, int(DAILY_CAPS[id])): return "dive.expedition.daily_yield 数量非法"
+	if expedition.has("materials"):
+		var materials: Variant = expedition.materials
+		if not materials is Dictionary or materials.size() > MAX_DAILY_NODES:
+			return "dive.expedition.materials 类型或长度非法"
+		for key in materials:
+			if not key is String or not _valid_content_id(key, 64): return "dive.expedition.materials 节点名非法"
+			if not _is_integer(materials[key], 1, 2147483647): return "dive.expedition.materials 日期非法"
 	var photo_ids := {}
 	var candidate_day := _clock_day(clock_data) if has_candidate_clock else 2147483647
 	for photo in expedition.photos:
@@ -1050,6 +1224,7 @@ func from_dict(data: Dictionary) -> bool:
 	_merge_progress(data)
 	_expedition = data.get("expedition", _empty_expedition(current_resource_epoch())).duplicate(true)
 	if not data.has("expedition"): _expedition = _empty_expedition(current_resource_epoch())
+	if not _expedition.get("materials") is Dictionary: _expedition.materials = {}
 	_invalidate_content()
 	if is_instance_valid(runtime): runtime.from_dict(_progress)
 	return true
@@ -1091,6 +1266,8 @@ func dispose() -> void:
 	if is_instance_valid(runtime) and runtime.is_inside_tree(): runtime.queue_free()
 	runtime = null
 	_dive_keepsakes = null
+	_seabed_materials = null
+	_bag.clear()
 	_restore_curtain()
 	_thaw_surface()
 	if is_inside_tree() and is_instance_valid(curtain) and curtain.get_parent() == get_tree().root:

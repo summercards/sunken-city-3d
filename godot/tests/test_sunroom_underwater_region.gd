@@ -159,16 +159,57 @@ func run() -> void:
 		shadow_lights+=int(light.shadow_enabled)
 		check(light.light_energy>0 and light.is_visible_in_tree(),"active real lamp "+str(light.name))
 	check(lights==24 and shadow_lights<=4,"real underwater lights with bounded shadow cost")
+	# 鱼群已换成「路径 + 发射器」系统：旧 10 群 decorative_fish_school 下掉，
+	# 现在每群是 FishPaths 下的一个 Path3D + Emitter，鱼沿可编辑曲线成束前进。
+	# ⚠️ 变换一律走 agent_transforms()：headless 是 dummy renderer，
+	#    MultiMesh.get_instance_transform() 读回来恒为恒等变换，会把朝向/缩放误判成全错。
+	var emitters: Array = scene.fish_emitters()
 	var total_fish := 0
 	var fish_changed := 0
-	for school in scene.get_node("FishSchools").get_children():
-		total_fish+=school.members.size()
-		school.sample(0)
-		var first: Transform3D = school.transforms[0]
-		school.sample(2.0)
-		fish_changed+=int(not first.is_equal_approx(school.transforms[0]))
-		check(school.position.y<scene.water_level-2.0 and not school.ride_water,"fish live below surface "+str(school.name))
-	check(total_fish==178 and fish_changed==10,"ten animated schools, 178 fish (original 138 plus shallow18/mid22)")
+	var emitters_ok := true
+	var in_water := true
+	var heading_ok := true
+	var scale_ok := true
+	for emitter in emitters:
+		var stats: Dictionary = emitter.statistics()
+		total_fish += int(stats["count"])
+		# 每群必须真的绑在一条曲线上，否则鱼会堆在原点。
+		emitters_ok = emitters_ok and bool(stats["has_path"]) and float(stats["path_length"]) > 10.0
+		var before: Array[Transform3D] = emitter.agent_transforms(0.0)
+		var after: Array[Transform3D] = emitter.agent_transforms(2.0)
+		fish_changed += int(not before[0].is_equal_approx(after[0]))
+		var curve: Curve3D = emitter.get_parent().curve
+		var length: float = float(stats["path_length"])
+		var steps := int(length / 2.0) + 1
+		for i in steps:
+			var point := curve.sample_baked(length * float(i) / float(steps))
+			in_water = in_water and point.y < scene.water_level - 2.0
+		# 朝向必须跟路径切线同向（-Z 指向行进方向），体长必须是鱼种体长而不是 1 m。
+		# 体长带 size_jitter（默认 ±15%），所以判据是「落在抖动区间内」而不是等于体长。
+		#
+		# ⚠️ 取的是 **z** 轴（体长轴）不是 x：12-10 第二轮起鱼有**体型**（非等比缩放，
+		# 体侧 / 背腹 / 体长），x 轴长度是「体型.x × 体长」（梭鱼只有 0.52 倍），
+		# 拿它比体长会把所有非标准体型的鱼误判成没缩放。体型 z 恒为 1.0，所以 z 才是体长。
+		var body_length: float = preload("res://src/diving/fish_species.gd").get_species(emitter.species)["length"]
+		var jitter: float = emitter.size_jitter
+		for pose in after:
+			var forward := -pose.basis.z.normalized()
+			var best := -2.0
+			for k in 48:
+				var along := length * float(k) / 48.0
+				var tangent := (curve.sample_baked(minf(along + 0.5, length)) - curve.sample_baked(maxf(along - 0.5, 0.0))).normalized()
+				best = maxf(best, forward.dot(tangent))
+			heading_ok = heading_ok and best > 0.8
+			var size := pose.basis.get_scale().z
+			scale_ok = scale_ok and absf(size - body_length) <= body_length * (jitter + 0.001)
+	check(emitters.size() == 22 and total_fish == 1241 and fish_changed == 22,
+		"二十二条路径发射器、1241 条鱼，全部随时间移动（实测 schools=%d fish=%d animated=%d）"
+		% [emitters.size(), total_fish, fish_changed])
+	check(emitters_ok, "每个发射器都绑在一条真实曲线上（长度 > 10 m）")
+	check(in_water, "所有路径全程在水面以下")
+	check(heading_ok, "鱼头朝向跟随路径切线")
+	check(scale_ok, "鱼体长取自鱼种表（不是 1 m 的未缩放模型）")
+	check(scene.get_node_or_null("FishSchools") == null, "旧 decorative_fish_school 鱼群已下掉")
 	check(scene.collision_runtime.stats.proxy_count>=750,"standalone region has real mesh blocking")
 	check(seabed.collision_mode==3,"local seabed enables full game collision")
 	var environment_main: Environment = scene.get_node("WorldEnvironment").environment

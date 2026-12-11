@@ -84,8 +84,21 @@ func _add_meshes(node: Node, assembly: Node, role: String) -> void:
 			var count := multi.instance_count
 			if multi.visible_instance_count >= 0:
 				count = mini(count, multi.visible_instance_count)
+			# ⚠️ headless（dummy renderer）下 MultiMesh.get_instance_transform() 读回**恒等变换**，
+			# 摆出来的碰撞体会丢掉全部旋转 / 缩放。实测（tools/_probe_collision_modes.gd）：
+			# 阳光房基座 298 个构件全是 MultiMesh，headless 下 solar_base 碰撞体包围盒
+			# z∈[-10.53, 28.32]，带渲染是 z∈[-12.57, 28.96] —— headless 的地面和游戏里不是同一个。
+			# `sunny_bloom_visual.gd` 落盘时把真实姿态存在 `instance_transforms` meta 里，
+			# 有它就优先用，保证 headless 与带渲染摆出同一套碰撞体。
+			var authored: Variant = visual.get_meta("instance_transforms", null)
+			var use_authored := authored is Array and (authored as Array).size() >= count
 			for index in count:
-				_add_proxy(multi.mesh, visual.global_transform * multi.get_instance_transform(index), visual, assembly, role, index)
+				var local := Transform3D.IDENTITY
+				if use_authored:
+					local = (authored as Array)[index] as Transform3D
+				else:
+					local = multi.get_instance_transform(index)
+				_add_proxy(multi.mesh, visual.global_transform * local, visual, assembly, role, index)
 	for child in node.get_children():
 		_add_meshes(child, assembly, role)
 

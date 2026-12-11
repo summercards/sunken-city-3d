@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+; SEA-DIVE：海底可采集的泥土与种子。模型只做世界陈设，
+; 采集后进入既有海上物品（土壤 / 种子），每处每天一次。
+; 位置取自 2026-12-07 家园海底地表探针的开阔路面点，避开了收藏品定点与台阶。
+
+[node name="MaterialLayout" type="Node3D"]
+
+[node name="LowerRoad" type="Node3D" parent="."]
+metadata/label = "下层街道"
+
+[node name="SoilLower" type="Marker3D" parent="LowerRoad"]
+position = Vector3(54, -17.81, 46)
+rotation = Vector3(0, 0.4, 0)
+metadata/key = "soil_lower"
+metadata/item_id = "soil"
+metadata/amount = 2
+
+[node name="SeedBridge" type="Marker3D" parent="LowerRoad"]
+position = Vector3(44, -15.18, 42)
+rotation = Vector3(0, -0.9, 0)
+metadata/key = "seed_bridge"
+metadata/item_id = "seed"
+metadata/amount = 2
+
+[node name="SeedBridgeEast" type="Marker3D" parent="LowerRoad"]
+position = Vector3(50, -15.18, 42)
+rotation = Vector3(0, 1.35, 0)
+metadata/key = "seed_bridge_east"
+metadata/item_id = "seed"
+metadata/amount = 1
+
+[node name="UpperRoad" type="Node3D" parent="."]
+metadata/label = "外侧路面"
+
+[node name="SoilEast" type="Marker3D" parent="UpperRoad"]
+position = Vector3(60, -17.82, 52)
+rotation = Vector3(0, 2.1, 0)
+metadata/key = "soil_east"
+metadata/item_id = "soil"
+metadata/amount = 1
+
+[node name="SoilNorth" type="Marker3D" parent="UpperRoad"]
+position = Vector3(56, -17.82, 40)
+rotation = Vector3(0, 0.75, 0)
+metadata/key = "soil_north"
+metadata/item_id = "soil"
+metadata/amount = 1
+
+[node name="SeedFar" type="Marker3D" parent="UpperRoad"]
+position = Vector3(72, -17.61, 20)
+rotation = Vector3(0, -0.3, 0)
+metadata/key = "seed_far"
+metadata/item_id = "seed"
+metadata/amount = 2

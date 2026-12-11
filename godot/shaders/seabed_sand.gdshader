@@ -1,0 +1,238 @@
+shader_type spatial;
+// 海床沙层：沙粒 + 水流沙波纹 + 角色踩踏压痕。
+//
+// 口径：
+//  · 实体水下材质，**不写 ALPHA**（水面 shader 会把不写深度的透明物体当「水下空白」抹掉），
+//    边缘用噪声 discard 碎掉，而不是半透明淡出。
+//  · 沙粒是**离散颗粒**：每格一颗位置随机、半径随机的圆点，每颗有自己的明暗；
+//    三层（粗 4.5 cm / 细 1.4 cm / 极细 0.5 cm），按屏幕足迹逐层淡出到中性值，远看不闪烁。
+//  · 沙波纹（ripple marks）：波长约 0.7 m 的平行波纹，方向随位置缓慢偏转，
+//    只做法线扰动与弱明暗，不改几何。
+//  · 踩踏：读一张世界空间的压痕图（R8 = 压实强度）。**老化在 CPU 侧做**
+//    （时间戳放进贴图会被双线性插值破坏），着色器只按压痕梯度扰动法线做出坑的明暗，
+//    压实处变暗（湿沙）、颗粒对比度降低，坑壁被挤起来的沙略亮。
+//  · 光照 / 焦散 / 头灯 / 水雾全部走 uw_common，与其它水下实体同口径。
+
+render_mode diffuse_lambert, specular_schlick_ggx, cull_back, depth_draw_opaque;
+
+#include "res://shaders/uw_common.gdshaderinc"
+
+uniform vec3 sand_light : source_color = vec3(0.98, 0.90, 0.74);
+uniform vec3 sand_dark : source_color = vec3(0.72, 0.62, 0.48);
+// 压实后的湿沙。
+uniform vec3 sand_wet : source_color = vec3(0.48, 0.41, 0.31);
+// 稀疏亮颗粒（石英 / 贝壳碎屑）。
+uniform vec3 sand_glint : source_color = vec3(1.0, 0.97, 0.90);
+uniform float glint_density : hint_range(0.0, 0.5) = 0.10;
+// 颗粒对比度（0 = 完全均匀，1 = 沙粒分明）。
+uniform float grain_contrast : hint_range(0.0, 3.0) = 1.0;
+uniform float grain_scale : hint_range(0.2, 4.0) = 1.0;
+// 沙面反照率的**逐通道**增益。⚠️ 不是美术偏好，是实测反推（tools/_probe_sand_tune.gd）：
+// 家园海底的环境光偏青绿，gain=(1,1,1) 时沙面出屏 (0.389, 0.507, 0.372) —— 红只有绿的 0.77 倍，
+// 读成「黄绿苔地」。统一增益改不了红/绿比，必须逐通道给。
+// 实测定值 (3.8, 1.8, 1.7)：出屏 (0.737, 0.674, 0.525)，距浅米色目标 0.028，过曝 0%。
+// ⚠️ 定值与**机位**绑定：4.2 m 斜视定出的增益拿到 1.5 m 近景下红通道会高 0.12，
+// 沙面直接读成赤陶。所以扫描探针的选点规则必须和验收探针逐条一致。
+// ⚠️ 换环境光 / 换水深 / 换 tonemap 都要重跑扫描，这个数不是通用的。
+// ⚠️ 不能加 source_color：那是 sRGB→线性转换，会把乘数变成乱值。增益就是乘数。
+uniform vec3 tint_gain = vec3(3.8, 1.8, 1.7);
+// 沙波纹强度（法线）与明暗。
+uniform float ripple_strength : hint_range(0.0, 3.0) = 1.0;
+uniform float ripple_tint : hint_range(0.0, 1.0) = 0.20;
+uniform float ripple_wavelength : hint_range(0.2, 3.0) = 0.70;
+// 边缘遮罩：1 m 分辨率的「到非平坦区距离」场，由 tools/build_seabed_sand.gd 烘焙。
+// ⚠️ 沙斑形状必须走**贴图**而不是顶点属性：1 m 的距离场经 2 m 顶点插值，
+// 等值线必然沿网格走，出来就是大段直线和直角（tools/_probe_sand_edge.gd 实测）。
+uniform sampler2D mask_map : filter_linear, repeat_disable;
+uniform float mask_half = 120.0;
+// 边缘带宽度（米）：离墙根/台阶多远开始有沙。
+uniform float edge_width : hint_range(0.5, 8.0) = 2.0;
+// 边缘碎化的噪声幅度（米）：撕出的毛边能有多不规则。
+uniform float edge_noise : hint_range(0.0, 3.0) = 1.1;
+
+// 踩踏压痕图（R8，单通道）。窗口跟随潜水员，见 src/diving/seabed_sand.gd。
+uniform sampler2D stamp_map : filter_linear, repeat_disable;
+uniform vec2 stamp_center = vec2(0.0);
+uniform float stamp_extent = 64.0;
+uniform float stamp_depth : hint_range(0.0, 4.0) = 2.2;
+uniform float stamp_darken : hint_range(0.0, 1.0) = 0.42;
+uniform float stamp_rim : hint_range(0.0, 1.0) = 0.30;
+// 压痕斜光强度。压痕梯度量级约 1.9 /m（强度 0.78 / 半径 0.42 m），
+// 所以这个系数在 0.5 上下就是满强度；给大了整圈坑壁会硬切成黑白两半。
+uniform float stamp_relief : hint_range(0.0, 2.0) = 0.55;
+uniform bool stamp_enabled = false;
+
+varying vec2 v_sand;
+
+void vertex() {
+	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_normal_w = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	v_color = COLOR;
+	v_view_depth = -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z;
+	// UV = (到非平坦区的距离系数, 沙斑密度)。
+	v_sand = UV;
+}
+
+float sand_hash(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float sand_value(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = sand_hash(i);
+	float b = sand_hash(i + vec2(1.0, 0.0));
+	float c = sand_hash(i + vec2(0.0, 1.0));
+	float d = sand_hash(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+// 颗粒层：每格一颗沙粒，位置在格内随机（会越到邻格，所以查 3×3），
+// 半径占格子的 0.26–0.56，每颗有自己的明暗。返回 (明暗 0..1, 覆盖率 0..1)。
+//
+// ⚠️ 必须是**圆点**，不能是「格子值 + 格内 value noise」：粗层一颗 4.5 cm 的格子在近景
+// 有 17 px 宽，value noise 出来是连成片的软斑驳，读成「苔地」而不是沙。
+// ⚠️ 格子号先 mod：世界坐标 ±120 m 除以 0.5 cm 的格子会到 ±24000，
+// hash 里乘 123.34 之后 float32 只剩两位小数精度，颗粒会糊成一片。
+vec2 sand_grain(vec2 p, float cell_m) {
+	vec2 g = p / cell_m;
+	vec2 cell = floor(g);
+	vec2 f = fract(g);
+	float cover = 0.0;
+	float shade = 0.0;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 o = vec2(float(i), float(j));
+			vec2 id = mod(cell + o, 2048.0);
+			vec2 pos = o + vec2(sand_hash(id + 1.7), sand_hash(id + 5.3)) - f;
+			float radius = 0.26 + 0.30 * sand_hash(id + 9.1);
+			float d = length(pos) / radius;
+			if (d < 1.0) {
+				float a = 1.0 - d * d;
+				shade += a * sand_hash(id + 13.9);
+				cover += a;
+			}
+		}
+	}
+	if (cover <= 0.0) {
+		return vec2(0.5, 0.0);
+	}
+	return vec2(shade / cover, clamp(cover, 0.0, 1.0));
+}
+
+void fragment() {
+	vec2 q = v_world.xz;
+	float view_m = max(v_view_depth, 0.0);
+	// 一个像素在世界里跨多少米：用来把小于屏幕分辨率的颗粒层淡出。
+	float px_m = max(fwidth(q.x), fwidth(q.y));
+
+	// ---- 沙斑形状 ----
+	// 采样烘焙的 1 m 距离场（世界坐标 → 遮罩 UV），得到「离墙根/台阶多远」。
+	// ⚠️ 形状必须在这里按世界坐标算，不能靠顶点属性：1 m 的距离场经 2 m 顶点插值，
+	// 等值线必然沿网格走，出来就是大段直线和直角（tools/_probe_sand_edge.gd 实测）。
+	// 遮罩按米存距离（R 通道 = 米），采样格中心在 -half + (i + 0.5) * cell。
+	vec2 mask_uv = (q + vec2(mask_half)) / (mask_half * 2.0);
+	float dist = texture(mask_map, mask_uv).r;
+	// 噪声把「到墙根的距离」推前推后，撕出不规则的毛边。
+	// 两层：大尺度（1.5 m）决定沙斑的进退，小尺度（0.3 m）给边缘细节。
+	float jitter = (sand_value(q * 0.67) - 0.5) * 1.4 + (sand_value(q * 3.3) - 0.5) * 0.6;
+	float reach = dist + jitter * edge_noise;
+	// 墙根那一格（dist < 1 m）无条件丢弃：网格边界就在那里，不丢会露出网格直边。
+	if (dist < 1.0 || reach < edge_width) {
+		discard;
+	}
+
+	// ---- 踩踏压痕 ----
+	float press = 0.0;
+	vec2 press_slope = vec2(0.0);
+	if (stamp_enabled) {
+		vec2 stamp_uv = (q - stamp_center) / max(stamp_extent, 0.001) + 0.5;
+		if (stamp_uv.x > 0.0 && stamp_uv.x < 1.0 && stamp_uv.y > 0.0 && stamp_uv.y < 1.0) {
+			float texel = 1.0 / 512.0;
+			float cell_m = stamp_extent / 512.0;
+			press = texture(stamp_map, stamp_uv).r;
+			float left = texture(stamp_map, stamp_uv - vec2(texel, 0.0)).r;
+			float right = texture(stamp_map, stamp_uv + vec2(texel, 0.0)).r;
+			float up = texture(stamp_map, stamp_uv - vec2(0.0, texel)).r;
+			float down = texture(stamp_map, stamp_uv + vec2(0.0, texel)).r;
+			press_slope = vec2(right - left, down - up) / (2.0 * cell_m);
+		}
+	}
+
+	// ---- 沙波纹 ----
+	float heading = sand_value(q * 0.045) * 1.3 + 0.35;
+	vec2 dir = vec2(cos(heading), sin(heading));
+	float along = dot(q, dir);
+	float across = dot(q, vec2(-dir.y, dir.x));
+	float warp = sand_value(q * 0.55) * 0.6;
+	float phase = along * (TAU / max(ripple_wavelength, 0.05)) + warp * 4.2 + sin(across * 0.85) * 1.3;
+	float ripple = sin(phase);
+	// 远看波纹会摩尔纹，按屏幕足迹淡出。
+	float ripple_fade = 1.0 - clamp(fwidth(phase) * 0.55, 0.0, 1.0);
+	vec2 ripple_slope = dir * cos(phase) * ripple_strength * ripple_fade;
+
+	// ---- 沙粒（三层）----
+	// 每层按「一个像素跨多少个格子」淡出到中性值：格子比像素还小时颗粒只会闪烁。
+	float near_detail = 1.0 - smoothstep(3.0, 14.0, view_m);
+	float coarse_keep = 1.0 - clamp(px_m * 1.2 / 0.045, 0.0, 1.0);
+	float fine_keep = near_detail * (1.0 - clamp(px_m * 1.2 / 0.014, 0.0, 1.0));
+	float dust_keep = near_detail * (1.0 - clamp(px_m * 1.2 / 0.005, 0.0, 1.0));
+	vec2 coarse = sand_grain(q * grain_scale, 0.045);
+	vec2 fine = sand_grain(q * grain_scale, 0.014);
+	vec2 dust = sand_grain(q * grain_scale, 0.005);
+	float grain = 0.5
+		+ (coarse.x - 0.5) * 0.40 * coarse_keep
+		+ (fine.x - 0.5) * 0.35 * fine_keep
+		+ (dust.x - 0.5) * 0.25 * dust_keep;
+	grain = clamp(0.5 + (grain - 0.5) * grain_contrast, 0.0, 1.0);
+	// 稀疏亮颗粒：细层里最亮的那一小撮，换成石英色。
+	float glint = step(1.0 - glint_density, fine.x) * fine.y * fine_keep;
+
+	// 低频明暗：沙斑本身有深浅。
+	float tone = sand_value(q * 0.21) * 0.55 + sand_value(q * 0.07) * 0.45;
+
+	// ---- 颜色 ----
+	vec3 base = mix(sand_dark, sand_light, grain);
+	base *= 0.90 + 0.20 * tone;
+	base = mix(base, sand_glint, glint * 0.85);
+	base *= 1.0 - ripple_tint * (0.5 - 0.5 * ripple) * ripple_fade;
+	// 压实：湿沙更暗、颗粒对比度降低。
+	float packed = clamp(press * 1.25, 0.0, 1.0);
+	base = mix(base, mix(sand_wet, sand_light, grain * 0.35), packed * (0.35 + 0.65 * stamp_darken));
+	// 坑壁被挤起来的沙略亮。
+	float rim = smoothstep(0.05, 0.32, length(press_slope)) * (1.0 - packed) * stamp_rim;
+	base = mix(base, sand_light * 1.06, clamp(rim, 0.0, 1.0));
+
+	// ---- 压痕的立体感 ----
+	// ⚠️ 家园海底水深约 123 m，直射日光到不了，光照几乎全是**各向同性**的环境光 ——
+	// 法线怎么扰动明暗都不变，压痕只会是一块平涂的暗斑（实测就是这个结果）。
+	// 所以坑的立体感必须自己算：按压痕梯度给一道「水下散射主方向」的斜光，
+	// 远侧坑壁受光略亮、近侧坑壁背光略暗；坑底再压一层环境遮蔽。
+	// press_slope 指向坑中心（press 增大的方向），所以与光向同侧的坑壁是受光面。
+	vec2 light_xz = normalize(sun_direction.xz + vec2(0.0001));
+	float relief = clamp(dot(press_slope, light_xz) * stamp_relief, -1.0, 1.0);
+	base *= 1.0 + relief * 0.55;
+	// 坑底遮蔽：压得越深越暗，把「平涂暗斑」变成有深度的坑。
+	base *= 1.0 - 0.22 * packed;
+
+	// ---- 法线 ----
+	vec3 n_w = normalize(v_normal_w);
+	n_w = normalize(n_w + vec3(-ripple_slope.x, 0.0, -ripple_slope.y)
+		+ vec3(press_slope.x, 0.0, press_slope.y) * stamp_depth);
+
+	// 逐通道增益同时给 ALBEDO 和焦散，否则亮色被环境光压回去而焦散不变，沙面会发灰。
+	vec3 lit = base * tint_gain;
+	ALBEDO = lit;
+	ROUGHNESS = mix(0.86, 0.72, packed);
+	METALLIC = 0.0;
+	SPECULAR = 0.35;
+	NORMAL = normalize((VIEW_MATRIX * vec4(n_w, 0.0)).xyz);
+	// ⚠️ 头灯下不跟着 tint_gain 放大：家园海底水深约 123 m，uw_emission 里焦散与闪光的
+	// shallow 系数已经是 0，剩下的只有头灯项 —— 4 倍反照率 × 头灯增益会直接烧成一片白。
+	// 沙面朝上，焦散/头灯按扰动后的世界法线给。
+	float lamp_hit = clamp(uw_lamp(n_w) * 0.75, 0.0, 1.0);
+	EMISSION = uw_emission(base * mix(tint_gain, vec3(1.0), lamp_hit), n_w);
+}

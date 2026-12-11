@@ -66,7 +66,7 @@ func _ready() -> void:
 	_rows.add_theme_constant_override("h_separation", 8)
 	_rows.add_theme_constant_override("v_separation", 8)
 	_catalog.add_child(_rows)
-	_empty = _label("还没有可摆的纪念品。\n潜水时拾取发光的物品，带回这里。", 17, SOFT)
+	_empty = _label("还没有可摆的收藏品。\n潜水时拾取发光的物品，带回这里。", 17, SOFT)
 	content.add_child(_empty)
 
 	_selection = VBoxContainer.new()
@@ -128,7 +128,7 @@ func show_catalog(rows: Array) -> void:
 	_selection_actions.visible = true
 	_reclaim.hide()
 	_selection.hide()
-	_note.text = "点击方形物品图标，确认摆放才会取出。"
+	_note.text = "点击方形物品图标，确认摆放才会取出。摆件按家园海底的尺寸显示，放不下矮柜台面时会提示改放地面。"
 	_close.text = "关闭"
 	_catalog.scroll_vertical = 0
 	_fit_catalog()

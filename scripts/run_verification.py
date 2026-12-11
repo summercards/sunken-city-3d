@@ -39,6 +39,15 @@ TESTS = {
     'sunroom-collision': ('tests/test_sunroom_underwater_collision.gd', r'\[sunroom-collision\] \d+ checks, 0 failures'),
     'sunroom-underwater': ('tests/test_sunroom_underwater_region.gd', r'\[sunroom-underwater\] \d+ checks, 0 failures'),
     'visual-sunroom-underwater': ('tests/test_sunroom_underwater_region.gd', r'\[sunroom-underwater\] \d+ checks, 0 failures'),
+    # 家园海底氛围三件套（鱼群路径发射器 / 海草 / 沙层）。全是结构与行为断言，
+    # 不依赖渲染服务器，所以不需要 visual- 前缀也能跑。
+    'sunroom-ambience': ('tests/test_sunroom_ambience.gd', r'\[sunroom-ambience\] \d+ checks, 0 failures'),
+    # 鱼群实拍：结构断言证明不了「鱼长得像不像鱼」，所以单独一个带渲染的抓图验收。
+    # 必须 visual- 前缀 —— headless 是 dummy renderer，截不到图。
+    'visual-sunroom-fish-schools': ('tools/_probe_fish_schools.gd', r'\[sunroom-fish-schools\] \d+ checks, 0 failures'),
+    # 鱼身固有色实拍量化：结构断言全绿时暖色鱼其实被水色洗成了暗褐（12/11 实拍抓到），
+    # 所以色彩必须单独用像素量，不能靠肉眼。
+    'visual-sunroom-fish-color': ('tools/_probe_fish_color.gd', r'\[fish-color\] \d+ checks, 0 failures'),
     'visual-frame-diagnosis': ('tools/profile_frame_diagnosis.gd', r'\[frame-diagnosis\] complete'),
     'visual-frame-process': ('tools/profile_frame_process.gd', r'\[frame-process\] complete'),
     'visual-frame-subsystems': ('tools/profile_frame_subsystems.gd', r'\[frame-subsystems\] complete'),
@@ -111,6 +120,8 @@ TESTS = {
     'visual-residence': ('tests/test_residence.gd', r'\[residence\] \d+ checks, 0 failures'),
     'flower-crops': ('tests/test_flower_crops.gd', r'\[flower-crops\] \d+ checks, 0 failures'),
     'npc-careers': ('tests/test_npc_careers.gd', r'\[npc-careers\] \d+ checks, 0 failures'),
+    'home-upgrade': ('tests/test_home_upgrade.gd', r'\[home-upgrade\] [1-9]\d* checks, 0 failures'),
+    'visual-home-upgrade': ('tests/test_home_upgrade.gd', r'\[home-upgrade\] [1-9]\d* checks, 0 failures'),
     'npc-integration': ('tests/test_npc_integration.gd', r'\[npc-integration\] \d+ checks, 0 failures'),
     'npc-relocation': ('tests/test_npc_relocation.gd', r'\[npc-relocation\] \d+ checks, 0 failures'),
     'npc-save': ('tests/test_npc_save.gd', r'\[npc-save\] \d+ checks, 0 failures'),
@@ -179,6 +190,8 @@ TESTS = {
 }
 CORE = list(TESTS)
 TESTS.update({
+    'home-upgrade-seed': ('tests/test_home_upgrade.gd', r'\[home-upgrade\] [1-9]\d* checks, 0 failures'),
+    'home-upgrade-restart': ('tests/test_home_upgrade.gd', r'\[home-upgrade\] [1-9]\d* checks, 0 failures'),
     'surface-collision-authoring': ('tools/probe_surface_collision_authoring.gd', r'\[surface-collision-authoring\] complete'),
     'editor-workshop': ('', r'\[workshop-editor\] \d+ checks, 0 failures'),
     'editor-workshop-upgrade': ('', r'\[workshop-upgrade\] \d+ checks, 0 failures'),
@@ -258,6 +271,16 @@ TESTS.update({
     'building-kit': ('tests/test_building_kit.gd', r'\[building-kit\] \d+ checks, 0 failures'),
     'visual-building-kit': ('tests/test_building_kit.gd', r'\[building-kit\] \d+ checks, 0 failures'),
     'ocean-pickups': ('tests/test_ocean_pickups.gd', r'\[ocean-pickups\] \d+ checks, 0 failures'),
+    # SEA-FISHING：钓鱼规则层 + 主场景接线。旧「停船 1.6 秒捞一条鱼」已被整体替换，
+    # 它的链路断言在 quick-tools 里已失效（引用了不存在的 PICK_PHASE_SAILING）。
+    'fishing': ('tests/test_fishing.gd', r'\[fishing\] \d+ checks, 0 failures'),
+    'visual-fishing': ('tests/test_fishing.gd', r'\[fishing\] \d+ checks, 0 failures'),
+    # 三个抓图工具必须以 visual- 开头：它们要真渲染器（不带 --headless），
+    # 且都靠 `-- --skip-title --nosave` 跳过标题层与读档（见各文件头）。
+    # 没登记进 runner 时只能手工跑，账本里的证据不可复现。
+    'visual-fishing-poses': ('tools/capture_fishing_poses.gd', r'\[fishing-pose\] \d+ checks, 0 failures'),
+    'visual-fishing-scene': ('tools/capture_fishing_scene.gd', r'\[fishing-scene\] \d+ checks, 0 failures'),
+    'visual-fish-codex': ('tools/capture_fish_codex.gd', r'\[fish-codex\] \d+ checks, 0 failures'),
     'wood-density': ('tests/test_wood_density.gd', r'\[wood-density\] \d+ checks, 0 failures'),
     'wood-bundles': ('tests/test_wood_bundles.gd', r'\[wood-bundles\] \d+ checks, 0 failures'),
     'visual-wood-bundles': ('tests/test_wood_bundles.gd', r'\[wood-bundles\] \d+ checks, 0 failures'),
@@ -332,6 +355,7 @@ TESTS.update({
     'sea-supply': ('tests/test_gift_kiosk.gd', r'\[sea-supply\] \d+ checks, 0 failures'),
     # 顶层牧场：原顶部梯段不挪位，整楼下沉至仅最后一段在水上，登陆可达屋顶。
     'rooftop-ranch': ('tests/test_rooftop_ranch.gd', r'\[rooftop-ranch\] \d+ checks, 0 failures'),
+    'rooftop-ranch-safety': ('tests/test_rooftop_ranch_safety.gd', r'\[rooftop-ranch-safety\] \d+ checks, 0 failures'),
     'rooftop-house-repair': ('tests/test_rooftop_ranch.gd', r'\[rooftop-ranch\] \d+ checks, 0 failures'),
     'visual-rooftop-house-repair': ('tests/test_rooftop_ranch.gd', r'\[rooftop-ranch\] \d+ checks, 0 failures'),
     'ranch-deck-probe': ('tools/probe_ranch_decks.gd', r'DOCKEDGE world='),
@@ -364,12 +388,14 @@ TESTS.update({
     # SEA-ROOM：从门口进屋的过场、剖切换面、室内行走、床上睡觉、床铺布置与存档往返。
     'room': ('tests/test_room.gd', r'\[room\] \d+ checks, 0 failures'),
     'room-decoration': ('tests/test_room_decoration.gd', r'\[room-decoration\] [1-9]\d* checks, 0 failures'),
-    'visual-room-decoration': ('tests/test_room_decoration.gd', r'\[room-decoration\] 3 PNG\s+\[room-decoration\] [1-9]\d* checks, 0 failures'),
+    'visual-room-decoration': ('tests/test_room_decoration.gd', r'\[room-decoration\] 4 PNG\s+\[room-decoration\] [1-9]\d* checks, 0 failures'),
     'room-decoration-restart': ('tests/test_room_decoration.gd', r'\[room-decoration\] [1-9]\d* checks, 0 failures'),
     'keepsakes': ('tests/test_keepsakes.gd', r'\[keepsakes\] [1-9]\d* checks, 0 failures'),
     'visual-keepsakes': ('tests/test_keepsakes.gd', r'(?s)\[keepsakes\] room PNG: .+?\n.*\[keepsakes\] [1-9]\d* checks, 0 failures'),
     'home-seabed-keepsakes': ('tests/test_home_seabed_keepsakes.gd', r'\[home-seabed-keepsakes\] [1-9]\d* checks, 0 failures'),
     'visual-home-seabed-keepsakes': ('tests/test_home_seabed_keepsakes.gd', r'\[home-seabed-keepsakes\] 4 PNG\s+\[home-seabed-keepsakes\] [1-9]\d* checks, 0 failures'),
+    'seabed-materials': ('tests/test_seabed_materials.gd', r'\[seabed-materials\] [1-9]\d* checks, 0 failures'),
+    'visual-seabed-materials': ('tests/test_seabed_materials.gd', r'\[seabed-materials\] \d+ PNG\s+\[seabed-materials\] [1-9]\d* checks, 0 failures'),
     # 同一份专项的真实渲染版：门口 / 室内 / 床铺 / 前厅 / 换面剖切 / 夜景。
     'visual-room': ('tools/capture_room.gd', r'\[room-render\] 0 failures'),
     # 室内环绕机位的实拍：绕房间转一圈（四个方位）+ 最近/最远/最低/最高，
@@ -893,6 +919,9 @@ def main():
         elif checks.index('room-decoration') > checks.index('room-decoration-restart'):
             checks.remove('room-decoration')
             checks.insert(checks.index('room-decoration-restart'), 'room-decoration')
+    if 'home-upgrade-restart' in checks:
+        checks = [name for name in checks if name != 'home-upgrade-seed']
+        checks.insert(checks.index('home-upgrade-restart'), 'home-upgrade-seed')
     unknown = set(checks) - set(TESTS)
     if unknown:
         parser.error('unknown checks: ' + ', '.join(sorted(unknown)))
@@ -1044,6 +1073,7 @@ def main():
                  'building-open-restart' if name in ['building-open-seed','building-open-restart'] else
                  'building-restart' if name in ['building-seed','building-restart'] else
                  'room-decoration' if name in ['room-decoration', 'room-decoration-restart'] else
+                 'home-upgrade-restart' if name in ['home-upgrade-seed', 'home-upgrade-restart'] else
                  'title-clock' if name == 'title-clock-seed' or name in title_cases else
                  'restart' if name in ['save-seed', 'framework-integration'] else
                  'protection' if name in ['save-corrupt-seed', 'save-protection'] else name)
@@ -1086,7 +1116,7 @@ def main():
         if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff'}:
             if '--' not in cmd: cmd.append('--')
             cmd.append('--skip-title')
-        if name in ('visual-legacy-surface-reference', 'visual-coffehouse'):
+        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex'):
             cmd.append('--nosave')
         if name == 'build-attachment-library':
             if '--' not in cmd: cmd.append('--')
@@ -1099,6 +1129,10 @@ def main():
             cmd.append('--title-fixture=' + name.rsplit('-', 1)[-1])
         if name == 'room-decoration-restart':
             cmd.append('--room-decoration-restart')
+        if name in ['home-upgrade-seed', 'home-upgrade-restart']:
+            cmd.append('--home-upgrade-phase=' + name.rsplit('-', 1)[-1])
+        if name == 'home-upgrade-restart':
+            cmd.append('--load=user://home-upgrade-restart.json')
         if name == 'building-seed':
             if '--' not in cmd: cmd.append('--')
             cmd.append('--building-seed')

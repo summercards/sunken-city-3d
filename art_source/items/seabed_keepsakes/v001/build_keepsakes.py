@@ -5,6 +5,10 @@ from math import sin, cos, pi
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
+# 历史首批生成器会全量写入；正式制作请使用 scripts/collectibles.py。
+sys.path.insert(0, str(ROOT / 'godot/tools'))
+from authored_guard import require_candidate
+require_candidate(ROOT / 'godot/tools/authored_guard.py')
 OUT = ROOT / 'godot/assets/models/items/keepsakes/v001'
 PREVIEW = ROOT.parent / 'sea-work/outputs/keepsakes_v001'
 PLAN = json.loads((HERE / 'component_plan.json').read_text())

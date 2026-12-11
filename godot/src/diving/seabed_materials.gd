@@ -1,0 +1,197 @@
+extends Node3D
+## 家园海底的泥土堆与种子袋：世界里的可采集物，拾取后进既有海上物品。
+## 不新建背包物品、不复制库存；每日按节点 key 记录一次，交给 DiveSession 结算与保存。
+
+const Items = preload("res://src/inventory/item_db.gd")
+const REACH := 2.6
+const LABELS := {"soil": "土壤", "seed": "种子"}
+## 世界展示尺寸：最长可见边。模型本身保持原尺寸，只有海底这一份实例等比放大，
+## 与收藏品「海底可辨认」的取景标准一致；背包物品数量与资产不变。
+const DISPLAY_SPAN := {"soil": 1.25, "seed": 1.05}
+
+var _layout: Node3D
+var _map: Node3D
+var _map_id: String
+var _day := 1
+var _enabled: Callable
+var _taken: Callable
+var _collect: Callable
+var _notify: Callable
+var _nodes: Array[Dictionary] = []
+var _bodies: Array[Node3D] = []
+var _near: Node3D
+var _hint := ""
+var _action := false
+var _ready_done := false
+
+
+func configure(map: Node3D, map_id: String, layout: Node3D, ports: Dictionary) -> void:
+	_map = map
+	_map_id = map_id
+	_layout = layout
+	_enabled = ports["enabled"]
+	_taken = ports["taken"]
+	_collect = ports["collect"]
+	_notify = ports["notify"]
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		_action = false
+		_set_near(null)
+
+
+func suspend_interaction() -> void:
+	_action = false
+	_set_near(null)
+
+
+func _can_interact() -> bool:
+	return not get_tree().paused and _enabled.is_valid() and bool(_enabled.call())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo: return
+	var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if queue_key(code): get_viewport().set_input_as_handled()
+
+
+## 与收藏品同一把 G 键；测试可排入同一命令，目标在下一物理帧重验。
+## 附近没有采集点时不吃掉 G，避免抢走同一帧的收藏品拾取。
+func queue_key(code: int) -> bool:
+	if code != KEY_G or not _can_interact() or not is_instance_valid(_near): return false
+	_action = true
+	return true
+
+
+func _physics_process(_delta: float) -> void:
+	if _layout == null:
+		_layout = _map.get_node_or_null("MaterialLayout") if is_instance_valid(_map) else null
+	if _layout == null: return
+	if not _ready_done:
+		_ready_done = true
+		_spawn()
+	if not _can_interact():
+		suspend_interaction()
+		return
+	_set_near(_nearest())
+	if _action:
+		_action = false
+		_collect_near()
+
+
+func _spawn() -> void:
+	for group in _layout.get_children():
+		for child in group.get_children():
+			var marker := child as Marker3D
+			if marker == null: continue
+			var item_id := str(marker.get_meta("item_id", ""))
+			var key := str(marker.get_meta("key", marker.name)).to_lower()
+			if not LABELS.has(item_id) or key.is_empty():
+				push_warning("Invalid seabed material marker: %s" % str(marker.get_path()))
+				continue
+			_nodes.append({"key": key, "item_id": item_id, "amount": maxi(1, int(marker.get_meta("amount", 1))),
+				"pose": marker.global_transform})
+			if _taken.is_valid() and bool(_taken.call(_map_id, key)): continue
+			var body := _make_prop(item_id, key)
+			if body == null: continue
+			add_child(body)
+			body.global_transform = marker.global_transform
+			_bodies.append(body)
+
+
+func _make_prop(item_id: String, key: String) -> Node3D:
+	var path := "res://scenes/components/items/seabed_materials/v001/%s.tscn"
+	var scene: PackedScene = load(path % ("soil_pile" if item_id == "soil" else "seed_cache"))
+	if scene == null:
+		push_warning("Missing seabed material prop for " + item_id)
+		return null
+	var body := scene.instantiate() as Node3D
+	body.name = "Material_" + key
+	body.set_meta("material_key", key)
+	body.set_meta("material_item", item_id)
+	var visual := body.get_node_or_null("Visual") as Node3D
+	if visual != null:
+		var span := maxf(float(DISPLAY_SPAN.get(item_id, 1.0)), 0.05)
+		var size := _visual_size(visual)
+		if size > 0.0:
+			visual.scale = Vector3.ONE * (span / size)
+			body.set_meta("display_span", span)
+	return body
+
+
+func _visual_size(root: Node3D) -> float:
+	var box := AABB()
+	var found := false
+	for child in root.get_children():
+		var node := child as MeshInstance3D
+		if node == null or node.mesh == null: continue
+		box = node.mesh.get_aabb() if not found else box.merge(node.mesh.get_aabb())
+		found = true
+	return maxf(box.size.x, maxf(box.size.y, box.size.z)) if found else 0.0
+
+
+func _nearest() -> Node3D:
+	var origin: Vector3 = _map.call("dive_position")
+	var best: Node3D
+	var distance := REACH * REACH
+	for body in _bodies:
+		if not is_instance_valid(body): continue
+		var point := body.global_position + Vector3.UP * 0.22
+		var d := origin.distance_squared_to(point)
+		if d >= distance: continue
+		# 隔着墙体或台阶时不提示，避免隔空采集。
+		var hit := get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(origin, point, 1))
+		if not hit.is_empty(): continue
+		distance = d
+		best = body
+	return best
+
+
+func _set_near(body: Node3D) -> void:
+	if _near == body: return
+	_near = body
+	_hint = "" if body == null else "[G] 采集 · " + LABELS.get(str(body.get_meta("material_item", "")), "")
+
+
+func _collect_near() -> void:
+	if not is_instance_valid(_near): return
+	var key := str(_near.get_meta("material_key", ""))
+	var item_id := str(_near.get_meta("material_item", ""))
+	var amount := 1
+	for row in _nodes:
+		if row.key == key: amount = int(row.amount)
+	var result: Dictionary = _collect.call(_map_id, key, item_id, amount)
+	if not result.get("ok", false):
+		_notify.call(str(result.get("reason", "现在无法采集")))
+		return
+	_bodies.erase(_near)
+	_near.queue_free()
+	_set_near(null)
+	_notify.call("已采集：%s ×%d" % [LABELS.get(item_id, item_id), amount])
+
+
+func pickup_hint() -> String:
+	return _hint if is_instance_valid(_near) and _can_interact() else ""
+
+
+func fixture_state() -> Dictionary:
+	var rows: Array[String] = []
+	for body in _bodies:
+		if is_instance_valid(body): rows.append(str(body.get_meta("material_key", "")))
+	return {"ready": _ready_done, "keys": rows, "hint": pickup_hint(), "near": _near != null,
+		"near_key": str(_near.get_meta("material_key", "")) if is_instance_valid(_near) else ""}
+
+
+func collect_key(key: String) -> bool:
+	for body in _bodies:
+		if is_instance_valid(body) and str(body.get_meta("material_key", "")) == key:
+			_set_near(body)
+			_collect_near()
+			return true
+	return false

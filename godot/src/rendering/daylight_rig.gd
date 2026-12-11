@@ -34,13 +34,18 @@ const WATER_KEYS := [
 	# 日间层的
 	# 输出，一个像素都不接收灯光 —— 不动这几项的话，夜里建筑全暗了、
 	# 水面还是一片亮青色，那是整幅画面里最假的一块。
-	"body_shallow", "body_deep",
+	"body_shallow", "body_deep", "outer_sea_color",
 	"night_albedo", "night_roughness",
 	"night_deep_albedo", "night_depth_distance", "night_shallow_opacity",
 ]
 const SKY_KEYS := [
 	"sky_top_color", "sky_horizon_color", "ground_bottom_color", "ground_horizon_color",
 	"sun_curve", "sun_angle_max",
+]
+## 带云天空（`OceanSkyMaterial`）额外要随时段走的着色器参数（霾、三层厚云体积色、星光）。
+## 必须与 `OceanSkyMaterial.EXTRA_KEYS` 逐项一致。
+const SKY_EXTRA_KEYS := [
+	"haze_color", "haze_strength", "cloud_lit", "cloud_mid", "cloud_shade", "star_strength",
 ]
 
 # ---- 时变曲线 ---------------------------------------------------------------
@@ -66,10 +71,29 @@ const DUSK_SKY_HORIZON := Color(0.96, 0.66, 0.48)
 # 天空盒自己的四个色。和上面水面反射那组是**两套独立的值**：水面反射是美术
 # 手调过的解析渐变，不跟着天空盒走（水面那组「基准不纠偏」的注释里有原因）；
 # 天空盒是玩家抬头真看到的那个。两套都要改，否则会出现「水是黄昏色、天还是正午蓝」。
-const SKY_DUSK_TOP := Color(0.16, 0.19, 0.42)
-const SKY_DUSK_HORIZON := Color(0.98, 0.60, 0.34)
-const SKY_NIGHT_TOP := Color(0.012, 0.020, 0.055)
-const SKY_NIGHT_HORIZON := Color(0.055, 0.080, 0.150)
+# 全部按 tonemap_exposure=1.17 + adjustment_brightness=1.11 标定，确保不发白过曝。
+const SKY_DAWN_TOP := Color(0.14, 0.34, 0.56)
+const SKY_DAWN_HORIZON := Color(0.84, 0.58, 0.44)
+const SKY_NOON_TOP := Color(0.05, 0.38, 0.68)
+const SKY_NOON_HORIZON := Color(0.42, 0.72, 0.84)
+const SKY_DUSK_TOP := Color(0.14, 0.18, 0.40)
+const SKY_DUSK_HORIZON := Color(0.88, 0.46, 0.28)
+# 夜晚天空与云色：注意 Presets 在夜间把 `background_energy_multiplier` 压到 0.16，
+# 如果这里给极暗值（0.01..0.05），再乘 0.16 会直接掉成纯黑，与可读的月光蓝海面脱节。
+# 抬升基准使乘以 0.16 后正好呈现丝绒般的月光深蓝夜空与柔蓝夜云，与夜海无缝衔接。
+const SKY_NIGHT_TOP := Color(0.11, 0.20, 0.38)
+const SKY_NIGHT_HORIZON := Color(0.24, 0.36, 0.56)
+
+# 厚积云三层体积色（亮顶 / 柔中调 / 底部暗影）的清晨 / 黄昏 / 深夜目标色。
+const CLOUD_DAWN_LIT := Color(0.92, 0.72, 0.56)
+const CLOUD_DAWN_MID := Color(0.62, 0.54, 0.60)
+const CLOUD_DAWN_SHADE := Color(0.32, 0.34, 0.48)
+const CLOUD_DUSK_LIT := Color(0.95, 0.62, 0.40)
+const CLOUD_DUSK_MID := Color(0.58, 0.38, 0.44)
+const CLOUD_DUSK_SHADE := Color(0.24, 0.20, 0.34)
+const CLOUD_NIGHT_LIT := Color(0.36, 0.48, 0.68)
+const CLOUD_NIGHT_MID := Color(0.19, 0.29, 0.47)
+const CLOUD_NIGHT_SHADE := Color(0.10, 0.16, 0.30)
 ## 日光体色层在夜间退出；夜间ALBEDO/法线/PBR由真实月光与局部灯照亮。
 ## 夜间环境/天空能量只在Presets中声明，太阳仍为零。
 const NIGHT_WATER_FLOOR := 0.0
@@ -94,7 +118,10 @@ var _fill_lights: Array = []
 var _home_lights: Array = []
 var _boat_lights: Array = []
 var _env: Environment
-var _sky: ProceduralSkyMaterial
+## 天空盒材质。`ProceduralSkyMaterial` 与 `OceanSkyMaterial`（带云的天空）都走
+## 这一个变量：后者用同名属性桥接 uniform，`get`/`set` 两个接口一致，所以
+## `_apply_sky` / `_scene_read` / `_scene_write` 一行都不用分叉。
+var _sky: Material
 var _water: ShaderMaterial
 var _water_query: Callable
 var _base := {TARGET_SUN: {}, TARGET_ENV: {}, TARGET_WATER: {}, TARGET_SKY: {}}
@@ -201,15 +228,49 @@ func _capture_sky() -> void:
 	var material := _env.sky.sky_material
 	if material is ProceduralSkyMaterial:
 		_sky = material as ProceduralSkyMaterial
+	elif material is OceanSkyMaterial:
+		# 带云的天空（2026-12-09）。它用 `OceanSkyMaterial` 把同名属性桥接到
+		# 着色器 uniform，所以下面 `_sky.get/set` 这一套原样能用，天空照样随时段
+		# 变色、面板照样可调。
+		_sky = material as OceanSkyMaterial
 	elif material is ShaderMaterial:
-		# 换过天空着色器时不猜属性名，直接跳过：宁可天空不随时段变色，
-		# 也不要往一个不认识的材质上写不存在的属性。
+		# 换过别的不认识的天空着色器时不猜属性名，直接跳过：宁可天空不随时段
+		# 变色，也不要往一个不认识的材质上写不存在的属性。
 		_sky = null
 		return
 	if _sky == null:
 		return
 	for key in SKY_KEYS:
 		_base[TARGET_SKY][key] = _sky.get(key)
+	# 带云的天空另有三组要随时段走的参数（霾色/霾量、云受光/背光）。基准在这里
+	# 抄一份，`_apply_sky` 才能在基准上叠时变 —— 直接读着色器当前值的话，每帧
+	# 都会把上一帧算出来的黄昏色再乘一遍，越叠越偏。
+	#
+	# 读法与上面那几项**完全一样**：`OceanSkyMaterial` 把这四项也桥成了同名属性
+	# （`EXTRA_KEYS`），所以这里不需要判断「这是不是带云的天空」。散着判断是
+	# 上一版的写法，它让 `_write_base` 的 `set()` 静默丢掉这四项。
+	for key in SKY_EXTRA_KEYS:
+		if _sky.get(key) != null:
+			_base[TARGET_SKY][key] = _sky.get(key)
+
+
+## 读一个天空键。两种天空都走 `get()`：`OceanSkyMaterial` 把兼容名**和**云/霾
+## 那四项都桥成了同名属性（`BRIDGED_KEYS`），所以这里不需要分岔。
+func _sky_read(key: String) -> Variant:
+	if _sky == null:
+		return null
+	return _sky.get(key)
+
+
+## 写一个天空键。云/霾四项只有带云天空才有 —— 往 `ProceduralSkyMaterial` 上写
+## 一个不存在的属性会被静默吞掉，所以先认材质再写。
+func _sky_write(key: String, value: Variant) -> bool:
+	if _sky == null:
+		return false
+	if SKY_EXTRA_KEYS.has(key) and not (_sky is OceanSkyMaterial):
+		return false
+	_sky.set(key, value)
+	return true
 
 
 func _capture_sun() -> void:
@@ -577,9 +638,7 @@ func _scene_read(target: String, prop: String) -> Variant:
 			return null
 		return _water.get_shader_parameter(prop)
 	if target == TARGET_SKY:
-		if _sky == null:
-			return null
-		return _sky.get(prop)
+		return _sky_read(prop)
 	var obj: Object = null
 	if target == TARGET_ENV:
 		obj = _env
@@ -605,8 +664,7 @@ func _scene_write(target: String, prop: String, value: Variant) -> void:
 			_water.set_shader_parameter(prop, value)
 		return
 	if target == TARGET_SKY:
-		if _sky != null:
-			_sky.set(prop, value)
+		_sky_write(prop, value)
 		return
 	var obj: Object = null
 	if target == TARGET_ENV:
@@ -809,24 +867,83 @@ func _apply_sky(f: Dictionary) -> void:
 		return
 	var warm: float = f.warm
 	var night: float = f.night
+	var h := fposmod(_hour, 24.0)
+	var is_dawn := h < 7.0
+	# 正午（11:00–15:00）稍微加深天顶的夏日澄蓝，避免烈日下背景被 sky_energy 1.18 拉浅。
+	var noon := smoothstep(11.0, 12.0, h) * (1.0 - smoothstep(14.0, 15.2, h))
 	var top: Color = base["sky_top_color"]
-	top = top.lerp(Color(0.30,0.46,0.66) if _hour < 7.0 else SKY_DUSK_TOP, warm * 0.85)
+	top = top.lerp(SKY_NOON_TOP, noon * 0.65)
+	top = top.lerp(SKY_DAWN_TOP if is_dawn else SKY_DUSK_TOP, warm * 0.85)
 	top = top.lerp(SKY_NIGHT_TOP, night)
 	var horizon: Color = base["sky_horizon_color"]
-	horizon = horizon.lerp(Color(1.0,0.72,0.46) if _hour < 7.0 else SKY_DUSK_HORIZON, warm * 0.9)
+	horizon = horizon.lerp(SKY_NOON_HORIZON, noon * 0.50)
+	horizon = horizon.lerp(SKY_DAWN_HORIZON if is_dawn else SKY_DUSK_HORIZON, warm * 0.90)
 	horizon = horizon.lerp(SKY_NIGHT_HORIZON, night)
 	var ground_h: Color = base["ground_horizon_color"]
-	ground_h = ground_h.lerp(SKY_DUSK_HORIZON, warm * 0.5)
+	ground_h = ground_h.lerp(SKY_DAWN_HORIZON if is_dawn else SKY_DUSK_HORIZON, warm * 0.55)
 	ground_h = ground_h.lerp(SKY_NIGHT_HORIZON, night)
 	var ground_b: Color = base["ground_bottom_color"]
 	ground_b = ground_b.lerp(SKY_NIGHT_TOP, night)
-	_sky.sky_top_color = top
-	_sky.sky_horizon_color = horizon
-	_sky.ground_horizon_color = ground_h
-	_sky.ground_bottom_color = ground_b
+	# 用 `_sky_write()` 而不是 `_sky.set()`：`_sky` 的声明类型是 `Material`（两种天空
+	# 共用），静态类型上没有 `sky_top_color` 这个属性，直接赋值编译不过；而且云/霾
+	# 那几项只存在于着色器 uniform 里，属性桥接层不认，走 `set` 会被静默丢掉。
+	_sky_write("sky_top_color", top)
+	_sky_write("sky_horizon_color", horizon)
+	_sky_write("ground_horizon_color", ground_h)
+	_sky_write("ground_bottom_color", ground_b)
 	# 日晕的锐度：太阳低的时候大气散射更散，光晕该更大更软。
-	_sky.sun_curve = lerpf(float(base.sun_curve),0.62,warm)
-	_sky.sun_angle_max = lerpf(float(base.sun_angle_max),27.0,warm)
+	_sky_write("sun_curve", lerpf(float(base["sun_curve"]), 0.62, warm))
+	_sky_write("sun_angle_max", lerpf(float(base["sun_angle_max"]), 27.0, warm))
+
+	# ---- 云与大气霾也要随时段走 ----------------------------------------------
+	# 只改上面四个色的话，黄昏会变成「橙色的天 + 正午的清新蓝白云」，夜里
+	# 则是「墨蓝的天上挂着白天那朵白云」—— 比不改还假。
+	if _sky is OceanSkyMaterial:
+		# 霾跟着地平线走：白天保持 authored 的清透浅青白，黄昏染成暖桃橙、
+		# 清晨偏淡金粉、深夜压到深海蓝。混合权重跟着时段走，保证白天不丢本色。
+		var haze_base: Color = base.get("haze_color", Color(0.46, 0.72, 0.84))
+		var haze := haze_base.lerp(horizon, 0.82 * maxf(warm, night))
+		if noon > 0.001:
+			# 正午空气更通透，霾略收一点亮度避免发白
+			haze = haze.lerp(Color(0.38, 0.68, 0.82), noon * 0.40)
+		_write_haze(haze)
+		# 黄昏雾气微浓（增强晚霞空气感），深夜收敛。
+		var haze_str := float(base.get("haze_strength", 0.30))
+		haze_str = haze_str * (1.0 + 0.30 * warm) * (1.0 - 0.50 * night)
+		_sky_write("haze_strength", clampf(haze_str, 0.0, 1.0))
+
+		# 三层厚积云体积色（亮顶 / 中调 / 暗影）分别随时段变色：
+		#   清晨：柔和蜜桃金顶 + 淡薰衣草灰中调 + 浅紫蓝暗底
+		#   上午/正午：暖奶油白顶 + 清透长春花灰蓝腰 + 沉稳蓝灰暗底
+		#   黄昏：炽暖晚霞橘顶 + 玫紫中调 + 深蓝紫暗底
+		#   深夜：月光浅蓝银边 + 深藏青云体 + 墨蓝暗底
+		var lit: Color = base.get("cloud_lit", Color(0.95, 0.93, 0.84))
+		var mid: Color = base.get("cloud_mid", Color(0.52, 0.68, 0.83))
+		var shade: Color = base.get("cloud_shade", Color(0.30, 0.46, 0.68))
+		if noon > 0.001:
+			# 正午 sky_energy=1.18 会整体抬亮天空，云色略收敛 8% 防止顶面过曝
+			lit = lit * (1.0 - 0.09 * noon)
+			mid = mid * (1.0 - 0.06 * noon)
+		lit = lit.lerp(CLOUD_DAWN_LIT if is_dawn else CLOUD_DUSK_LIT, warm * 0.88).lerp(CLOUD_NIGHT_LIT, night)
+		mid = mid.lerp(CLOUD_DAWN_MID if is_dawn else CLOUD_DUSK_MID, warm * 0.85).lerp(CLOUD_NIGHT_MID, night)
+		shade = shade.lerp(CLOUD_DAWN_SHADE if is_dawn else CLOUD_DUSK_SHADE, warm * 0.82).lerp(CLOUD_NIGHT_SHADE, night)
+		_sky_write("cloud_lit", lit)
+		_sky_write("cloud_mid", mid)
+		_sky_write("cloud_shade", shade)
+		# 夜晚柔和星光（night > 0.35 起渐入）
+		var star := smoothstep(0.35, 0.95, night)
+		_sky_write("star_strength", star)
+
+
+## 海天在海平线处收口成同一个颜色，所以天空的霾和水面远端的雾必须是**同一个值**：
+## 两边各拿一个色的话，雾带上方和下方对不上，那条硬边还在。
+##
+## 单独抽出来是因为 07:00–11:00 走的是 `apply()` 的早退分支，那一段根本不进
+## `_apply_sky` —— 不同步的话水面会留着黎明/深夜那一版的雾色整整一个上午。
+func _write_haze(haze: Color) -> void:
+	_sky_write("haze_color", haze)
+	if is_instance_valid(_water):
+		_water.set_shader_parameter("haze_color", haze)
 
 
 func _apply_water(f: Dictionary) -> void:
@@ -861,7 +978,7 @@ func _apply_water(f: Dictionary) -> void:
 				_water.set_shader_parameter(key, float(value) * float(f.sun_energy))
 			"sun_direction":
 				_water.set_shader_parameter(key, water_sun_direction())
-			"body_shallow", "body_deep":
+			"body_shallow", "body_deep", "outer_sea_color":
 				# 亮度：用和环境光/太阳同一条曲线推出的「照亮程度」，而不是另一套手写系数。
 				# 两条曲线一旦分家，就会出现「傍晚的水面比正午还亮」这种明显错的画面
 				# （第一版把暖色插值直接乘了上去，就是这个问题）。
@@ -875,7 +992,8 @@ func _apply_water(f: Dictionary) -> void:
 				# 出来是一片灰橄榄，不是金色（第三版就是这样，18:00 的水看着发灰绿）。
 				# 所以先把亮度摘出来，用暖色按同一亮度重建一个颜色，再按权重混回去：
 				# 亮度守恒，色相由暖色决定。深水只混一半 —— 深海在傍晚依然是蓝的。
-				var warm_mix := warm * (0.62 if key == "body_shallow" else 0.30) * (0.42 if _hour < 7.0 else 1.0)
+				var warm_share := 0.62 if key == "body_shallow" else (0.18 if key == "outer_sea_color" else 0.30)
+				var warm_mix := warm * warm_share * (0.42 if _hour < 7.0 else 1.0)
 				if warm_mix > 0.001:
 					var lum := body.get_luminance()
 					var warm_body := Color(WARM_WATER.r, WARM_WATER.g, WARM_WATER.b) * (lum / maxf(WARM_WATER.get_luminance(), 0.001))
@@ -924,10 +1042,18 @@ func _write_base() -> void:
 		_env.adjustment_contrast = e["adjustment_contrast"]
 	if _sky != null and not _base[TARGET_SKY].is_empty():
 		for key in _base[TARGET_SKY]:
-			_sky.set(key, _base[TARGET_SKY][key])
+			_sky_write(key, _base[TARGET_SKY][key])
 	if is_instance_valid(_water) and not _base[TARGET_WATER].is_empty():
 		for key in _base[TARGET_WATER]:
 			_water.set_shader_parameter(key, _base[TARGET_WATER][key])
+		# 水面远端的雾色是**天空霾色的镜像**，不是一个独立参数：海天在海平线处
+		# 收口成同一个颜色，两边各拿一个色那条硬边就回来了。
+		#
+		# 07:00–11:00 走的是 `apply()` 的早退分支，根本不进 `_apply_sky` —— 少了
+		# 这一句，水面会留着黎明/深夜那一版的雾色整整一个上午，海平线上下对不上。
+		var haze_base: Variant = _base[TARGET_SKY].get("haze_color")
+		if haze_base is Color:
+			_water.set_shader_parameter("haze_color", haze_base)
 
 
 # ---- 太阳朝向 ---------------------------------------------------------------

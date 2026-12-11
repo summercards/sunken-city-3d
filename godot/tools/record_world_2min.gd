@@ -351,7 +351,7 @@ func run() -> void:
 	mark("H")
 	uw_hold = false
 	await fade_to(1.0, 12)
-	main.dive.surface()
+	main.dive.debug_surface()
 	var s1 := f
 	while main.dive.active and f - s1 < 600:
 		await w(1)

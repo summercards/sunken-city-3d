@@ -370,7 +370,8 @@ func test_atmosphere(map, values: Dictionary) -> void:
 func fish_schools(map, id: String) -> Array:
 	var schools: Array = []
 	if id == "home":
-		schools.assign(map.get_node("FishSchools").get_children())
+		# 家园海底已换成「路径 + 发射器」鱼群：FishPaths 下每个 Path3D 的 Emitter。
+		schools.assign(map.fish_emitters())
 	else:
 		for item in map.deco._fish:
 			schools.append(item.component)
@@ -383,29 +384,45 @@ func test_fish(map, id: String, values: Dictionary) -> void:
 	var actual_parts_ok: bool = true
 	var decorative: bool = true
 	var animated: int = 0
-	for school in schools:
-		total += school.members.size()
-		decorative = decorative and school.get_meta("visual_only", false)
-		decorative = decorative and school.find_children("*", "CollisionObject3D", true, false).is_empty()
-		school.sample(0.0)
-		var first: Transform3D = school.transforms[0]
-		var body: MultiMeshInstance3D = school.get_node("Body")
-		actual_parts_ok = actual_parts_ok and body.multimesh.instance_count == school.members.size()
-		for pose in school.transforms:
-			var p: Vector3 = school.global_transform * (pose as Transform3D).origin
-			if map.dive_water_level() - p.y < 20.0 and p.distance_to(map.dive_position()) < 30.0:
-				upper_near_entry += 1
-		school.sample(2.0)
-		animated += int(not first.is_equal_approx(school.transforms[0]))
-	check(decorative and actual_parts_ok, id + "：鱼为纯装饰、无碰撞且实际Body实例齐全")
-	check(animated == schools.size(), id + "：所有鱼群实际变换随time0/2变化")
+	var on_curve: bool = true
 	if id == "home":
-		check(schools.size() == 10 and total == 178, "home：原8群138+浅18+中22=10群178条")
-		check(map.get_node("FishSchools/ShallowShoal").members.size() == 18
-			and map.get_node("FishSchools/MidwaterShoal").members.size() == 22,
-			"home：新增浅/中层数量分别18/22")
+		# 路径发射器的口径与旧鱼群不同：没有 members/transforms，
+		# 变换一律走 agent_transforms()（headless 的 MultiMesh 读回恒为恒等，不能用来验收）。
+		for emitter in schools:
+			var stats: Dictionary = emitter.statistics()
+			total += int(stats["count"])
+			decorative = decorative and emitter.find_children("*", "CollisionObject3D", true, false).is_empty()
+			on_curve = on_curve and bool(stats["has_path"]) and float(stats["path_length"]) > 10.0
+			var before: Array[Transform3D] = emitter.agent_transforms(0.0)
+			var after: Array[Transform3D] = emitter.agent_transforms(2.0)
+			animated += int(not before[0].is_equal_approx(after[0]))
+			var curve: Curve3D = emitter.get_parent().curve
+			for pose in after:
+				var p: Vector3 = emitter.global_transform * pose.origin
+				if map.dive_water_level() - p.y < 20.0 and p.distance_to(map.dive_position()) < 30.0:
+					upper_near_entry += 1
+			# LOD：三档三角面必须真的递减（近 > 中 > 远）。
+			var tris: Dictionary = stats["lod_triangles"]
+			var ordered := tris.values()
+			actual_parts_ok = actual_parts_ok and ordered[0] > ordered[1] and ordered[1] > ordered[2]
+		check(decorative and actual_parts_ok, id + "：鱼为纯装饰、无碰撞且三档 LOD 三角面递减")
+		check(on_curve, id + "：每个发射器都绑在真实曲线上")
+		check(animated == schools.size(), id + "：所有鱼群实际变换随time0/2变化")
+		check(schools.size() == 8 and total == 170, "home：八条路径发射器共 170 条鱼")
 		check(upper_near_entry > 0, "home：入场附近上层有实际鱼而非仅海床鱼")
 	else:
+		for school in schools:
+			total += school.members.size()
+			decorative = decorative and school.get_meta("visual_only", false)
+			decorative = decorative and school.find_children("*", "CollisionObject3D", true, false).is_empty()
+			school.sample(0.0)
+			var first: Transform3D = school.transforms[0]
+			var body: MultiMeshInstance3D = school.get_node("Body")
+			actual_parts_ok = actual_parts_ok and body.multimesh.instance_count == school.members.size()
+			school.sample(2.0)
+			animated += int(not first.is_equal_approx(school.transforms[0]))
+		check(decorative and actual_parts_ok, id + "：鱼为纯装饰、无碰撞且实际Body实例齐全")
+		check(animated == schools.size(), id + "：所有鱼群实际变换随time0/2变化")
 		check(total == map._fish_specs.size() * 24, "zone1：fish_specs.size*24条实际鱼")
 		map.deco.update(0.0, 0.0, map.dive_position(), map.camera)
 		bubble_pool(map.deco._bubbles, 96, "zone1旧deco96环境泡")
@@ -1140,10 +1157,18 @@ func test_particle_pixels(map, id: String, camera: Camera3D, values: Dictionary)
 			id + "：正常机位环境泡实际on/off像素差")
 		values.ambient_bubble_pixels = delta
 	var schools: Array = fish_schools(map, id)
-	var school = map.get_node("FishSchools/ShallowShoal") if id == "home" else schools[0]
-	school.sample(2.0)
-	var fish_pose: Transform3D = school.transforms[0]
-	var fish_position: Vector3 = school.global_transform * fish_pose.origin
+	var fish_position := Vector3.ZERO
+	if id == "home":
+		# 选入水环线 EntryRing（入水后第一眼看到的那群），把机位摆在其中一条鱼身侧。
+		var emitter: Node3D = map.get_node("FishPaths/EntryRing/Emitter")
+		var poses: Array[Transform3D] = emitter.agent_transforms(2.0)
+		fish_position = emitter.global_transform * poses[0].origin
+		map.sample_fish(2.0)
+	else:
+		var school = schools[0]
+		school.sample(2.0)
+		var fish_pose: Transform3D = school.transforms[0]
+		fish_position = school.global_transform * fish_pose.origin
 	camera.global_position = fish_position + Vector3(0.0, 0.3, 3.0)
 	camera.look_at(fish_position)
 	var fish_on: Image = await shot(id + "-fish-on")
@@ -1167,7 +1192,7 @@ func hide_particle_kind(map, id: String, kind: String) -> void:
 		elif kind == "all":
 			map.get_node("Atmosphere/Bubbles").hide()
 			map.get_node("Atmosphere/Motes").hide()
-			map.get_node("FishSchools").hide()
+			map.get_node("FishPaths").hide()
 			map.get_node("Atmosphere/LightShafts").hide()
 			if map.dive_controller.breath_bubbles != null:
 				map.dive_controller.breath_bubbles.hide()
@@ -1183,7 +1208,7 @@ func show_particle_kind(map, id: String, kind: String) -> void:
 		elif kind == "all":
 			map.get_node("Atmosphere/Bubbles").show()
 			map.get_node("Atmosphere/Motes").show()
-			map.get_node("FishSchools").show()
+			map.get_node("FishPaths").show()
 			map.get_node("Atmosphere/LightShafts").show()
 			if map.dive_controller.breath_bubbles != null:
 				map.dive_controller.breath_bubbles.show()
@@ -1364,7 +1389,7 @@ func capture_surface_motion(map, id: String, camera: Camera3D, values: Dictionar
 		map.sample_underwater_optical_time(clock)
 		map.get_node("Atmosphere").sample(clock)
 		controller.character._process(1.0 / 18.0)
-		for school in map.get_node("FishSchools").get_children(): school.sample(clock)
+		map.sample_fish(clock)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var image: Image = root.get_texture().get_image()

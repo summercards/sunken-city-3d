@@ -345,7 +345,7 @@ func run() -> void:
 
 	# N: surface, night
 	mark("N")
-	main.dive.surface()
+	main.dive.debug_surface()
 	await wait_until(func() -> bool: return not main.dive.active, 380)
 	await w(10)
 	main._debug_set_clock(1, 21.0 * 3600.0)

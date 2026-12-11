@@ -81,10 +81,14 @@ func run() -> void:
 		env = Environment.new()
 	var sun := _scene_sun_values()
 	var sky := _scene_sky_values()
-	# 天空盒要一个 ProceduralSkyMaterial 实例来查属性表。它是 **RefCounted**，
-	# 不用也不能 `free()` —— 出作用域自己回收。太阳那个 `DirectionalLight3D`
-	# 是 Node，才必须手工 free，否则退出时会打 RID 泄漏。
-	var probe_sky := ProceduralSkyMaterial.new()
+	# 天空盒这一组要用**场景里真实挂载的那个材质**查属性表，而不是另建一个
+	# `ProceduralSkyMaterial` 临时实例：换了带云的天空之后，另建的那个上根本没有
+	# 这七个属性，检查却照样绿 —— 正是「滑杆静默无效」要防的那类错。
+	# 材质是 RefCounted，出作用域自己回收；太阳那个 `DirectionalLight3D` 是 Node，
+	# 才必须手工 free。
+	var probe_sky: Object = _scene_sky_material()
+	if probe_sky == null:
+		probe_sky = ProceduralSkyMaterial.new()
 
 	var seen := {}
 	for g in Params.GROUPS:
@@ -135,7 +139,7 @@ func _count(target: String) -> int:
 
 
 func _check_row(row: Dictionary, env: Environment, sun: Dictionary, sky: Dictionary,
-		probe_sky: ProceduralSkyMaterial, seen: Dictionary) -> void:
+		probe_sky: Object, seen: Dictionary) -> void:
 	var key := String(row.key)
 	var label := String(row.label)
 	var target := String(row.target)
@@ -202,19 +206,25 @@ func _check_row(row: Dictionary, env: Environment, sun: Dictionary, sky: Diction
 ## 和运行期拿到的完全一致，不会因为手改缩进或类型写错而读偏。
 func _scene_sky_values() -> Dictionary:
 	var out := {}
-	var sky_res: Sky = load(SKY_PATH)
-	if sky_res == null:
+	var material := _scene_sky_material()
+	# 带云的天空（`OceanSkyMaterial`）也实现了这七个同名属性，用 `get` 读即可。
+	# 不认它的话这里会返回空字典，于是每一行都报「在出厂值里找不到」。
+	if not (material is ProceduralSkyMaterial) and not (material is OceanSkyMaterial):
 		return out
-	var material := sky_res.sky_material
-	if not (material is ProceduralSkyMaterial):
-		return out
-	var mat := material as ProceduralSkyMaterial
 	for row in Params.GROUPS:
 		if String(row.id) != Params.section_of(Params.TARGET_SKY):
 			continue
 		for r in row.rows:
-			out[String(r.prop)] = mat.get(String(r.prop))
+			out[String(r.prop)] = material.get(String(r.prop))
 	return out
+
+
+## `ocean_sky.tres` 里真实挂载的那个天空材质（读不到返回 null）。
+func _scene_sky_material() -> Object:
+	var sky_res: Sky = load(SKY_PATH)
+	if sky_res == null:
+		return null
+	return sky_res.sky_material
 
 
 func _has_property(obj: Object, prop: String) -> bool:

@@ -221,6 +221,11 @@ func run() -> void:
 	check(uw.air.ratio() < air_before,"恢复探索后氧气继续消耗")
 	await key(KEY_ESCAPE)
 	await click_at(map_hud.menu_buttons.surface.get_global_rect().get_center())
+	# 菜单上浮同样先自动向水面游，进入范围才交接 exit。
+	var surface_waited := 0
+	while uw.phase == "swim" and surface_waited < 900:
+		await frames(1)
+		surface_waited += 1
 	check(not paused and uw.phase == "exit","本地暂停菜单上浮先解除暂停并进入退出阶段")
 	uw.phase_machine.tick(uw.ENTER_TIME)
 	await frames(3)

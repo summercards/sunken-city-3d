@@ -1,0 +1,57 @@
+{
+  "asset_id": "SEA-ITEM-SEABED-SOIL-PILE",
+  "name": "海底泥土堆",
+  "asset_key": "soil_pile",
+  "domain": "items",
+  "category": "seabed_material",
+  "category_label": "海底采集物",
+  "stage": "source_ready",
+  "version": "v001",
+  "source": "art_source/items/seabed_materials/v001/soil_pile.blend",
+  "source_sha256": "f5f00cd8f54035b427b1a4741577bfe94a661e28df046204a957f6b25e02abee",
+  "manifest": "art_source/items/seabed_materials/v001/soil_pile.manifest.json",
+  "runtime_path": "godot/assets/models/items/seabed_materials/v001/soil_pile.glb",
+  "runtime_sha256": "854ebdd2d9618699294b0094343a3b9e4ac54b9412652f86ddfd2440ca1a5f25",
+  "prefab": "godot/scenes/components/items/seabed_materials/v001/soil_pile.tscn",
+  "prefab_sha256": "1322fbe731976fd34e28fcfb451e348c8bcc03755c972b5af7b4c14f88c7f68e",
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "brief": "湿泥堆、碎石与几株嫩芽；挖掘后得到既有「土壤」",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-SEABED-SOIL-PILE",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://scenes/components/items/seabed_materials/v001/soil_pile.tscn",
+  "collision": {
+    "type": "BoxShape3D",
+    "position_m": [
+      0.0,
+      0.2404085,
+      0.0
+    ],
+    "size_m": [
+      1.084238,
+      0.480817,
+      0.829882
+    ]
+  },
+  "parts": 20,
+  "polygons": 1896,
+  "triangles": 1896,
+  "godot_bounds": [
+    [
+      -0.542119,
+      0.0,
+      -0.414941
+    ],
+    [
+      0.542119,
+      0.480817,
+      0.414941
+    ]
+  ],
+  "roles": [
+    "SEA_Matte"
+  ],
+  "geometry_sha256": "70162bed7d21b63196ba89851af88bf57fcae2c67ff2e8238789743ada39472e"
+}

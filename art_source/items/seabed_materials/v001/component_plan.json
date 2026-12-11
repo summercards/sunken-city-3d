@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_import_script": "res://assets/models/items/keepsakes/v001/keepsake_palette_import.gd",
+  "note": "海底采集物：模型只做世界陈设，拾取后进入既有海上物品（土壤 / 种子）。",
+  "components": [
+    {
+      "key": "soil_pile",
+      "asset_id": "SEA-ITEM-SEABED-SOIL-PILE",
+      "name": "海底泥土堆",
+      "category": "seabed_material",
+      "category_label": "海底采集物",
+      "brief": "湿泥堆、碎石与几株嫩芽；挖掘后得到既有「土壤」"
+    },
+    {
+      "key": "seed_cache",
+      "asset_id": "SEA-ITEM-SEABED-SEED-CACHE",
+      "name": "海底种子袋",
+      "category": "seabed_material",
+      "category_label": "海底采集物",
+      "brief": "敞口麻袋、溢出的种子与两枚种荚；拾取后得到既有「种子」"
+    }
+  ]
+}

@@ -2,7 +2,8 @@ extends Control
 ## Category index, six cards per page and a readable detail leaf.
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const Art = preload("res://src/ui/illustrated_icons.gd")
-const CATEGORIES := [["overview","总目录"],["plant","种植"],["goods","物产"],["life","生活"]]
+const IconTile = preload("res://src/ui/icon_tile.gd")
+const CATEGORIES := [["overview","总目录"],["plant","种植"],["goods","物产"],["fish","鱼类"],["life","生活"]]
 const PAGE_SIZE := 6
 signal requested(command: String)
 signal close_requested
@@ -49,7 +50,10 @@ func _ready() -> void:
 	var index:=HBoxContainer.new();index.position=Vector2(36,112);index.size=Vector2(1008,66)
 	index.add_theme_constant_override("separation",12);add_child(index)
 	for entry in CATEGORIES:
-		var button:=_button(entry[1],24);button.custom_minimum_size=Vector2(243,62)
+		# 分类行总宽 1008 px、间距 12 px：4 个分类时每个 243 px，5 个时每个 (1008-4*12)/5 = 192 px。
+		# 按 CATEGORIES.size() 现算而不是写死 —— 以后再加分页不会再挤出面板。
+		var button_width := floorf((1008.0 - 12.0 * float(CATEGORIES.size() - 1)) / float(CATEGORIES.size()))
+		var button:=_button(entry[1],24);button.custom_minimum_size=Vector2(button_width,62)
 		index.add_child(button);categories[entry[0]]=button
 		button.pressed.connect(func(): show_category(entry[0]))
 		button.focus_entered.connect(func(): _focus_area="categories")
@@ -102,10 +106,11 @@ func _button(text: String, pixels: int) -> Button:
 	for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]: button.add_theme_color_override(state,Cozy.INK)
 	return button
 
-func _icon(kind: String) -> TextureRect:
-	var icon:=TextureRect.new();icon.texture=Art.texture(kind)
-	if icon.texture==null:
-		icon.texture=Art.texture(kind,true);icon.modulate=Cozy.TEAL
+## 图标宿主：有手绘贴图走贴图，鱼种走程序化绘制（`icon_tile.gd`）。
+## 具体鱼种没有手绘 PNG —— 80 种各画一张代价太高，体型只有 9 种、颜色在物品表里。
+func _icon(kind: String, as_silhouette := false) -> TextureRect:
+	var icon: TextureRect = IconTile.new()
+	icon.set_kind(kind, as_silhouette)
 	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	return icon
@@ -154,7 +159,7 @@ func refresh() -> void:
 		var style:=Cozy.surface(Color("#e9edce") if row.id==selected else Color("#f3efdb"),16)
 		style.border_color=Color("#b3c792") if row.id==selected else Color("#e6dfc7");style.set_border_width_all(2)
 		tile.add_theme_stylebox_override("normal",style)
-		var icon:=_icon(row.icon);icon.position=Vector2(56,16);icon.size=Vector2(86,86);tile.add_child(icon)
+		var icon:=_icon(row.icon,bool(row.get("silhouette",false)));icon.position=Vector2(56,16);icon.size=Vector2(86,86);tile.add_child(icon)
 		var title:=_add_label(row.title,Vector2(8,113),23);title.reparent(tile);title.position=Vector2(8,113)
 		title.size=Vector2(182,34);title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;title.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		var subtitle:=_add_label(row.subtitle,Vector2(8,153),18,Cozy.DIM);subtitle.reparent(tile);subtitle.position=Vector2(8,153)
@@ -180,8 +185,7 @@ func _signature(data: Dictionary, display_page: int, display_selected: String) -
 func _show_detail(row: Dictionary) -> void:
 	detail_tag.text=row.tag;detail_title.text=row.title;detail_body.text=row.body
 	detail_facts.text="\n".join(PackedStringArray(row.facts))
-	detail_icon.texture=Art.texture(row.icon);detail_icon.modulate=Color.WHITE
-	if detail_icon.texture==null: detail_icon.texture=Art.texture(row.icon,true);detail_icon.modulate=Cozy.TEAL
+	detail_icon.set_kind(str(row.icon),bool(row.get("silhouette",false)))
 	_action=row.action;action_button.text=row.button;action_button.visible=_action!=""
 	action_button.disabled=bool(row.get("disabled",false))
 	if row.get("reason","")!="": detail_facts.text+="\n"+str(row.reason)

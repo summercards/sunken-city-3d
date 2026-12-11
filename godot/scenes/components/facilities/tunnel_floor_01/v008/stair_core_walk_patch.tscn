@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk"]
+[ext_resource type="Texture2D" path="res://assets/textures/shared/sea_cozy_8x8_512.png" id="palette"]
+
+[sub_resource type="StandardMaterial3D" id="ThresholdWood"]
+albedo_texture = ExtResource("palette")
+texture_filter = 0
+uv1_scale = Vector3(0.08, 0.08, 1)
+uv1_offset = Vector3(0.275, 0.15, 0)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ThresholdMesh"]
+material = SubResource("ThresholdWood")
+size = Vector3(1.45, 0.16, 0.64)
+
+[sub_resource type="BoxShape3D" id="SideRail"]
+size = Vector3(0.12, 1.18, 4.05)
+
+[sub_resource type="BoxShape3D" id="InnerRail"]
+size = Vector3(0.12, 1.18, 3.18)
+
+[sub_resource type="ConcavePolygonShape3D" id="StairSurface"]
+backface_collision = true
+; 与下方 WalkArea 共用相同的梯面和转台坐标，不叠加两套坡面。
+data = PackedVector3Array(
+-1.545, 0.24, 2.5, -0.095, 0.24, 2.5, -0.095, 0.24, 2.08,
+-1.545, 0.24, 2.5, -0.095, 0.24, 2.08, -1.545, 0.24, 2.08,
+-1.545, 0.24, 2.08, -0.095, 0.24, 2.08, -0.095, 2.79, -1.28,
+-1.545, 0.24, 2.08, -0.095, 2.79, -1.28, -1.545, 2.79, -1.28,
+-1.615, 2.79, -1.28, 1.615, 2.79, -1.28, 1.615, 2.79, -1.923,
+-1.615, 2.79, -1.28, 1.615, 2.79, -1.923, -1.615, 2.79, -1.923,
+0.095, 2.79, -1.28, 1.545, 2.79, -1.28, 1.545, 5.34, 1.72,
+0.095, 2.79, -1.28, 1.545, 5.34, 1.72, 0.095, 5.34, 1.72,
+0.095, 5.34, 1.72, 1.545, 5.34, 1.72, 1.545, 5.34, 2.5,
+0.095, 5.34, 1.72, 1.545, 5.34, 2.5, 0.095, 5.34, 2.5
+)
+
+[node name="StairCoreWalkPatch" type="Node3D"]
+script = ExtResource("walk")
+area_id = "tunnel_floor_stair_core_walk_patch"
+zone_id = "tunnel_floor_01"
+surface_y = 0.24
+local_surface_height = true
+span_min = 0.02
+span_max = 5.57
+scene_collision = true
+; 两段梯面在同一转台边缘接合；两端平面伸入各自有支撑的甲板。
+surface_triangles = PackedVector3Array(
+-1.545, 0.24, 2.5, -0.095, 0.24, 2.5, -0.095, 0.24, 2.08,
+-1.545, 0.24, 2.5, -0.095, 0.24, 2.08, -1.545, 0.24, 2.08,
+-1.545, 0.24, 2.08, -0.095, 0.24, 2.08, -0.095, 2.79, -1.28,
+-1.545, 0.24, 2.08, -0.095, 2.79, -1.28, -1.545, 2.79, -1.28,
+-1.545, 2.79, -1.28, 1.545, 2.79, -1.28, 1.545, 2.79, -1.92,
+-1.545, 2.79, -1.28, 1.545, 2.79, -1.92, -1.545, 2.79, -1.92,
+0.095, 2.79, -1.28, 1.545, 2.79, -1.28, 1.545, 5.34, 1.72,
+0.095, 2.79, -1.28, 1.545, 5.34, 1.72, 0.095, 5.34, 1.72,
+0.095, 5.34, 1.72, 1.545, 5.34, 1.72, 1.545, 5.34, 2.5,
+0.095, 5.34, 1.72, 1.545, 5.34, 2.5, 0.095, 5.34, 2.5
+)
+metadata/building_class = "above_water"
+
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="LowerOuterGuardRail" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-1.62, 1.72, 0.38)
+rotation = Vector3(0.6608321, 0, 0)
+shape = SubResource("SideRail")
+
+[node name="LowerInnerGuardRail" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.02, 1.42, 0.79)
+rotation = Vector3(0.6608321, 0, 0)
+shape = SubResource("InnerRail")
+
+[node name="UpperInnerGuardRail" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0.02, 4.52, 0.79)
+rotation = Vector3(-0.6608321, 0, 0)
+shape = SubResource("InnerRail")
+
+[node name="UpperOuterGuardRail" type="CollisionShape3D" parent="Solid"]
+position = Vector3(1.62, 4.22, 0.38)
+rotation = Vector3(-0.6608321, 0, 0)
+shape = SubResource("SideRail")
+
+[node name="StairSurface" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("StairSurface")
+
+[node name="UpperThresholdVisual" type="MeshInstance3D" parent="."]
+position = Vector3(0.82, 5.26, 2.14)
+mesh = SubResource("ThresholdMesh")

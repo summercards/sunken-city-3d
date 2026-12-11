@@ -13,7 +13,29 @@
   "owner": "DiveSession / DiveAir / Shared DiveRuntimeController / Map适配器",
   "code_paths": [
     "godot/src/diving",
-    "godot/scenes/underwater"
+    "godot/scenes/underwater",
+    "godot/shaders/fish_swim.gdshader",
+    "godot/shaders/seaweed_card.gdshader",
+    "godot/shaders/seabed_sand.gdshader",
+    "godot/shaders/sand_puff.gdshader",
+    "godot/assets/textures/vegetation/seaweed_atlas.png",
+    "godot/assets/models/underwater/fish/sea_fish.fbx",
+    "godot/assets/models/underwater/fish/sea_fish.json",
+    "godot/assets/baked/seabed_sand.json",
+    "godot/assets/baked/seabed_sand.bin",
+    "godot/assets/baked/seabed_sand_mask.bin",
+    "art_source/underwater/fish/sea_fish.blend",
+    "tools/blender/underwater_fish/build_fish.py",
+    "tools/blender/underwater_seaweed/make_seaweed_atlas.py",
+    "godot/tools/build_seabed_sand.gd",
+    "godot/tools/build_fish_paths.gd",
+    "godot/tools/_probe_fish_schools.gd",
+    "godot/tools/_probe_fish_color.gd",
+    "godot/tools/_probe_fish_sweep.gd",
+    "godot/tools/_probe_fish_overlap.gd",
+    "godot/tools/_probe_fish_schools_density.gd",
+    "godot/tools/_probe_fish_solve_routes.gd",
+    "godot/tests/test_sunroom_ambience.gd"
   ],
   "verification": [
     "dive-control",
@@ -21,10 +43,15 @@
     "dive-transition",
     "visual-dive-transition",
     "sunroom-collision",
+    "sunroom-ambience",
+    "visual-sunroom-fish-schools",
+    "visual-sunroom-fish-color",
     "dive-maps",
     "visual-dive-maps",
     "sunroom-underwater",
     "visual-sunroom-underwater",
+    "underwater-experience",
+    "visual-underwater-experience",
     "modules",
     "framework-integration",
     "decorations",
@@ -464,3 +491,78 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 ## 2026-12-04 家园海底纪念品装配
 
 家园海底仍按 R83–R84 加载，场景内新增三个定点旧物组，所有权、拾取与存档归 [SEA-KEEPSAKE-R11/R12](../keepsakes/spec.md#2026-12-04--家园海底定点布置)。不改胶囊移动、深度限位、水体或旧图目录。隔离联跑 `dive-maps` 917/0、`dive-transition` 507/0，退出 0；从家园测试入水点至二十件的可拾站位经实体胶囊双向扫掠。[布置及范围](../../development/2026-12-04_home_seabed_keepsakes.md)。
+
+## 2026-12-07 海底泥土与种子采集
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-DIVE-R89 | 家园海底 `MaterialLayout` 六处定点：泥土堆三处、种子袋三处；`SeabedMaterials` 只做陈设、提示与 `G` 采集，产出既有 `soil` / `seed`，每日按 key 一次。已采记录存于远征快照 `materials`，不写入 `keepsakes`。 | `seabed-materials` 68/0、`visual-seabed-materials` 实拍；覆盖满包拒绝、重复与次日刷新、快照校验与重入。 |
+
+<a id="dive-bag-oxygen-ledger-20261207"></a>
+## 2026-12-07 潜水电包、上浮门禁与深度耗氧实施承接
+
+承接 [SEA-DIVE-R90–R94](spec.md#dive-bag-oxygen-20261207)。电包是本次潜水的 8 格临时视图，物品仍由 Inventory 唯一持有；不新增存档键，不改根 v4。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-DIVE-R90 | `DiveBag` 固定 8 格、按 `stack` 合堆；`DiveSession` 在收藏品与材料采集入口先占电包格，满格整件拒绝。HUD `DiveBagPanel` 固定 8 个格子并显示图标/件数。 | `seabed-materials` 通过 8 格容量、采集入包、HUD 8 格与丢弃扣除；`home-seabed-keepsakes` 复核真实 G 拾取仍走原事务。 |
+| SEA-DIVE-R91 | HUD 选中一格后“丢弃选中”调用 `DiveSession.discard_bag_entry`：先扣同一 Inventory，再把收藏品实体留在当前海域；材料只扣除。 | `seabed-materials` 验土壤丢弃后 Inventory 扣除、电包格释放。 |
+| SEA-DIVE-R92 | `_apply_air_penalty` 只在 `air.emptied` 时执行一次，按件数保留不超过一半，后获得的一半从 Inventory 扣除。 | `seabed-materials` 真实缺氧返航：soil×1 + seed×2 → 保留 1 件 soil、seed 全失，电包清空。 |
+| SEA-DIVE-R93 | `DiveSession.surface()` 走 `DiveRuntimeController.request_auto_surface()`：浅水直接进 exit；深处置 `_auto_surface`，每段以 `dive_route()` 规划约 6 米爬升（`AUTO_SURFACE_LATERALS` 兜底横向绕挡），`_auto_surface_tick()` 在 `SURFACE_RANGE=6.0` 内自动交接 `request_surface()`。玩家推杆、`cancel_navigation()`、点击水面或路线被挡都会解除自动。`debug_surface()` 与地图层 `surface()` 仍是夹具/工具的强制收束端口；缺氧走 `request_surface(true)`。 | `dive-control` zone1 校验 20 米点击不瞬移、自动爬升 >8 米后才进入 exit；`seabed-materials` 浅水真实上浮且 `_exit_compressed=false`；`dive-transition` entering 阶段菜单上浮仍保留。 |
+| SEA-DIVE-R94 | `DiveAir.depth_steps()`：50 米起每 20 米一档，`depth_step_factor()` 每档 +30%，与连续深度/移动/冲刺共同相乘；HUD 不增加档位文字。 | `dive-control` 十图校验档位 0/1/2/3/4 与 50/70/90 米每秒耗氧常数值。 |
+
+| SEA-DIVE-R95 | `dive_map_hud.gd` 的命令栏只建 `DiveSurfaceButton` 一枚按钮，`command_buttons` 仅剩 `surface`；`_process` 按 `session.auto_surfacing()` 写「上浮/上浮中」，不再因深度调暗。右下“操控提示”面板整块删除。 | `visual-click` 直接枚举命令栏按钮只有「上浮」，并实拍电包 8 格与单按钮 HUD；`click` 仍验海面 HUD 入口。 |
+
+电包只存在于当前潜水运行时：切图、返回、`dispose` 都会清空；活动潜水期间写盘仍由既有 busy 门禁阻断，不把电包写入 v4 存档。
+
+<a id="dive-sunroom-ambience-ledger-20261210"></a>
+## 2026-12-10 家园海底氛围三件套实施承接
+
+承接 [SEA-DIVE-R96–R104](spec.md#dive-sunroom-ambience-20261210)。三件套都是家园海底的观赏内容，不写玩法状态、不改潜水规则、Air、存档结构与既有碰撞；功能总体仍为 `partial`。实施细节、踩坑与证据见[开发记录](../../development/2026-12-10_sunroom_ambience.md)。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-DIVE-R96 | `FishPaths` 下 8 条 `Path3D`（入水点下方小环、浅水大环线、中层 S 形长线、深层绕柱大环、上层主街、下层街道、横向短街、南侧街区小环）各挂一个 `Emitter`（`fish_path_emitter.gd`），合计 170 条鱼、6 个鱼种。路线即鱼群路径，在编辑器里直接拖控制点与手柄；`tools/build_fish_paths.gd` 只是初始摆点，重跑会覆盖手调结果。 | `sunroom-ambience` 133/0：每条路线有长度、每条鱼都在路线包络内、每条鱼朝自己面对的方向前进（170/170 条被判，最差方向余弦 0.9385）、缩放合理。 |
+| SEA-DIVE-R105 | 发射器新增 `school_size` / `school_radius` / `school_spacing`：按群发射，同群共用出发点与游速；群内位置走拒绝采样，判据是平行盒子的分离轴检测（近景模型实测包围盒 + 着色器摆尾/起伏位移 + 两条鱼各自的游走量）。`statistics()` 报 `school_overlaps` 供验收。 | `_probe_fish_overlap.gd` 世界空间 15 轴 SAT 实测：同群交叠 **0 对**、采样未满足约束 0 条。`_probe_fish_schools_density.gd` 复测成群度：最差群内最近邻 0.94 m = 2.2 体长（判据 < 3 体长）、穿模 0/170。 |
+| SEA-DIVE-R106 | DeepColumn / MainStreet / CrossStreet / NorthLoop 的控制点由 `_probe_fish_solve_routes.gd` 栅格 A* 在**真实碰撞体**上重解（`_nearest_free` 吸附最大连通域），四条全部被挡 0 处；`_probe_fish_sweep.gd` 复核八条全程通畅。带渲染的 `_probe_fish_schools.gd` 注册进 runner（`visual-sunroom-fish-schools`）。 | `visual-sunroom-fish-schools` 36 checks 0 failures：八条路线近景与群像各出图 8/8、开/关鱼群像素差证明 8/8 真被渲染、穿模 0 条、焦点鱼在 9/36/110 m 分落近/中/远三档。 |
+| SEA-DIVE-R97 | `art_source/underwater/fish/sea_fish.blend`（Blender 5.3.0）+ 生成脚本 `tools/blender/underwater_fish/build_fish.py` + `godot/assets/models/underwater/fish/sea_fish.fbx` 与 `sea_fish.json` 契约：7 骨骼蒙皮权重归一、三套动画 `swim_cruise` / `swim_dart` / `swim_idle`（1.0 / 0.5 / 2.4 秒）。运行时摆尾走 `fish_swim.gdshader`，曲线常量与 `fish_species.gd` 的 `SWIM`、生成脚本的 `SWIM_PROFILES` 同名同值。 | `sunroom-ambience` 核验 FBX 蒙皮 7 骨骼、权重和≠1 的顶点数为 0、三套动画齐全、UV 与顶点色齐全；`_probe_fbx_skin.gd` 复核 3 个 bind 与各 14 条轨道。 |
+| SEA-DIVE-R98 | 三档网格（647 / 219 / 69 三角面）同在一份 FBX 内，运行时每档一个 MultiMesh、逐档一个 draw call，按鱼到相机的距离分档（`lod_for_distance()` 是判定的唯一来源，`sample()` 与验收接口共用），`force_lod` 可强制档位供验收与截图。验收走 `agent_transforms()` / `agent_world_positions()` / `agent_lods()`，不用 `MultiMesh.get_instance_transform()`。 | `sunroom-ambience` 断言三档三角面递减、相机贴近时近景档有鱼而拉远后清空。**基准必须是某条鱼的实际位置**，不能用发射器节点原点（那是曲线起点，鱼沿几十米曲线分布）。LOD 档位要看**指定那条鱼自己**：`agent_lods()`。 |
+| SEA-DIVE-R99 | `sunroom_region.tscn` 里的旧 `FishSchools`（8 个 `fish_school.tscn` 实例）整段删除，换成 `FishPaths`。海面 `sea_props.gd` 仍在用的 `src/pickups/fish_school_visual.gd` 未动。 | 场景 diff 可见旧鱼群整段移除；`sunroom-collision` PASS、`underwater-experience` PASS。 |
+| SEA-DIVE-R100 | `seaweed_card.gdshader` + 图集 `assets/textures/vegetation/seaweed_atlas.png`（4 列形态 × 3 行 LOD，1024²，由 `tools/blender/underwater_seaweed/make_seaweed_atlas.py` 生成）。每株一对交叉面片，三档竖向分段 8 / 4 / 1（每株 32 / 16 / 4 三角面）。面片走 alpha 截断 + `depth_draw_opaque`，不写 ALPHA。透射项不重复乘基础色。 | `sunroom-ambience` 断言三档三角面递减、三档都出现过；实拍确认逆光透光、无黑带、无穿模。 |
+| SEA-DIVE-R101 | `seaweed_patch.gd` 用物理射线打真实碰撞接地；`_sand_ok_at()` 逐字复现着色器的沙斑边缘 discard 判据并比较沙面高度与株位地面高度。8 丛共 758 株、25 块。中心探针用 `_ground_below()` 穿透斜坡/立面逐层往下找朝上的面（最多 8 层），并重试到中心射线打中为止（最多 240 物理帧）。LOD 按块切，块心先过节点全局变换再比相机距离。 | `sunroom-ambience` 断言每丛都种上、每株脚下有沙；`_probe_seaweed_layout.gd` 19 checks 0 failures（758/758 脚下有沙、沙面高出地面 0.025–0.286 m、八丛逐丛抓图 8/8、同框 8/8、玩家视角 4/4）。 |
+| SEA-DIVE-R102 | `tools/build_seabed_sand.gd` 离线烘焙落盘 `assets/baked/seabed_sand.{bin,json}` 与 1 m 距离场遮罩 `seabed_sand_mask.bin`：19,774 三角面 / 11,767 顶点 / 36 块 / 29,696 m²，是城市 2,903,296 三角面的 0.68%。沙层不建碰撞、不写 ALPHA、走边缘 discard；沙斑形状由遮罩贴图 + 两层噪声决定。 | 烘焙器落盘前自检；`sunroom-ambience` 断言沙层已加载；沙色与沙粒经真渲染实拍校准。 |
+| SEA-DIVE-R103 | `seabed_sand.gd` 维护一张跟随潜水员的压痕窗口图（512² / 64 m，盖章半径 0.42 m、强度上限 0.78）、扬沙池（40 个实例）与贴底更深的印章；`seabed_sand.gdshader` 按压痕梯度给斜光 + 坑底遮蔽，并降低压实处的颗粒对比度。沙粒是每格一颗位置与半径都随机的圆点。区域只在真正潜水时推进压痕与扬沙。 | `sunroom-ambience` 覆盖踩踏留痕、悬空不留痕、扬沙生成、压痕不消失、窗口滑走后旧压痕丢弃。窗口丢弃是有意的内存边界，不是缺陷。 |
+| SEA-DIVE-R104 | 珊瑚未改：`ecology.tscn` 的 32 簇珊瑚、模型、摆位与碰撞全部保持。盘点结论「珊瑚几乎全在沙斑边缘」（实测 32 簇里 29 簇距离 ≤ 1 m）已写进海草落点规则的前提说明。 | 无珊瑚改动；海草靠「放大半径 + 只种在沙里」铺到珊瑚脚下。 |
+
+三件套的正式回归是新增的 `sunroom-ambience`（`godot/tests/test_sunroom_ambience.gd`，已注册进 `scripts/run_verification.py`），鱼群另有一套带渲染的实拍验收 `visual-sunroom-fish-schools`（`godot/tools/_probe_fish_schools.gd`）。此前鱼群、海草、沙层只有临时探针在验——探针不进 runner 等于没有回归。本轮回归口径：`sunroom-ambience` 133 checks 0 failures、`visual-sunroom-fish-schools` 36 checks 0 failures、`sunroom-collision` PASS、`underwater-experience` PASS；`sunroom-underwater` 80 checks 1 failure（`every retained instance still points at the same packed component`）是 HEAD 就有的基线红，与本轮无关。
+
+实拍抓到过结构断言查不出的四件事，改判据时一并记下：
+- **鱼不成群**：原来鱼是沿整条路线均匀撒开的，88 米环线上 22 条鱼相邻平均隔 3.7 米（11 个体长），拍出来是零散几条。→ 加 `school_size` / `school_radius`（R105）。
+- **同群鱼穿插**：纯随机采的群内偏移让两条鱼贴到 0.06 米（0.16 体长），实拍里叠成一坨；而密度探针只量**平均**最近邻（0.79 米），平均值把少数几条贴在一起完全抹掉。→ 加间距约束的拒绝采样（R105）。判据曾漏掉着色器的整体起伏，差 0.004 米交叠，被世界空间 SAT 抓到。
+- **路线穿墙**：最初定路线时的扫掠跑在 headless 的**错误碰撞体**上（MultiMesh 读回恒等 → 阳光房基座碰撞体丢光旋转/缩放），修好后重扫八条里有四条被挡。→ 栅格 A* 在真实碰撞体上重解（R106）。
+- **朝向判据失效**：不能用「离鱼最近的曲线点」的切线当期望——NorthLoop 弧长 108.7 米与 116.6 米处有个发卡弯，两条腿空间只隔 0.26 米而切线相反，最近点会落到另一条腿上，4 条鱼游得完全正确（自己那段弧长的切线·朝向 = 1.000）却被判成倒着游。→ 改成「过 0.25 秒后鱼有没有朝自己面前走」，170/170 条全判、无跳过。
+
+未完成边界：三件套只覆盖家园海底，未接旧九图；鱼群不参与捕鱼/图鉴/存档；海草与沙层没有性能实测数据（三角面与 draw call 数已量，帧率未测）；沙斑内部仍有约 609 个点（20%）沙面低于铺装、最深 0.498 m，已确认主要是头顶架空结构造成的假阳性，未做进一步处理。跨群鱼在路线发卡弯处偶发擦身而过（实测 DeepColumn 在 t=120 秒有 2 对），未做跨群间距约束。
+
+<a id="dive-fish-species-expand-ledger-20261210"></a>
+## 2026-12-10 鱼种与规模扩充实施承接（同日第二轮）
+
+承接 [SEA-DIVE-R107–R113](spec.md#dive-sunroom-ambience-20261210)。用户要求「鱼群的种类需要多一些，主要是色彩和大小。还有范围大小。可以在海底多布置一些」。只加观赏内容，功能总体仍为 `partial`。实施细节与证据见[开发记录](../../development/2026-12-10_fish_species_expand.md)。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-DIVE-R107 | `fish_species.gd` 从 6 鱼种扩到 **17 鱼种**：体长 0.13–1.16 m（8.9 倍，原先只有 0.24–0.42 = 1.75 倍），色相铺满黄 / 橙 / 红 / 玫红 / 紫 / 蓝 / 青 / 绿 / 银白 / 深蓝黑。`SPECIES_ORDER` 同步，发射器的 `@export_enum` 也补齐。 | `sunroom-ambience` 231 checks 0 failures：17 鱼种全部出场、体长跨度 ≥ 6 倍。 |
+| SEA-DIVE-R108 | 新增**体型**维度 `shape`（体侧 / 背腹 / 体长的非等比缩放，z 恒为 1.0），17 个鱼种里 12 种体型档位。实例变换走 `look * Basis.from_scale(_shape * scale)`（局部缩放，不用会扭歪的 `Basis.scaled`）；体型同时进 `_school_offset()` 的盒子半长与中心、`_probe_fish_overlap.gd` 的世界空间 SAT，以及两条测试的体长判据（改取 z 轴）。 | `_probe_fish_overlap.gd`：同群交叠 0 对、采样未满足约束 0 条。`_probe_fish_schools.gd` 断言体型档位 ≥ 5 种。 |
+| SEA-DIVE-R109 | `_drift_scale()` 按体长缩放群内游走量（`DRIFT_REACH` 是 0.34 m 锚点值）；`swim_rate()` 按 `pow(0.34 / length, 0.6)` 降摆尾频率，只改 `swim_period`、不多出动画。 | `_probe_fish_schools_density.gd`：最差群内最近邻 2.7 体长（判据 < 3）、穿模 0 / 421。 |
+| SEA-DIVE-R110 | 路线 8 → **20 条**、鱼 170 → **421 条**，规模分四档（迷你 5–7 条 / 小 8–12 / 中 14–20 / 大 28–40，半径 0.48–2.6 m）。`build_fish_paths.gd` 支持可选的 `school_spacing` / `size_jitter`。 | `_probe_fish_sweep.gd`：20 条路线在真实碰撞体上全部全程通畅。 |
+| SEA-DIVE-R111 | 暖色鱼全部放浅层（y 72–92，实测 100% 净空），街区层只放冷色。MainStreet / TetraLane 两处误配的暖色鱼种已改回冷色，另加 GoldReef / LemonDart 两条浅层路线安置金花鮨与柠檬灯鱼。 | 色彩探针量化：8 条暖色路线主色色相漂移全部 ≤ 25.6°。 |
+| SEA-DIVE-R112 | `fish_swim.gdshader` 加 `color_preserve` 固有色保持（`EMISSION += base * color_preserve`），鱼种表逐鱼种给 `glow`：暖色 0.55–0.90、冷色 0。第一版 0.30–0.45 实测不够。 | `visual-sunroom-fish-color` 17 checks 0 failures：暖色主色饱和度保持 58%–80%、主色占鱼身 36%–75%。 |
+| SEA-DIVE-R113 | 新建 `godot/tools/_probe_fish_color.gd` 并注册进 runner（`visual-sunroom-fish-color`）：同机位开 / 关鱼群拍两张，像素差里挑**主色像素**（色相在窗口内、饱和度不低于固有色的 0.35 倍）量色相 / 饱和度 / 占比，统计前做一次 4 邻域腐蚀。 | 见 R112。**这条探针第一版量错了东西**（整条鱼平均色），把肉眼读得很清楚的金花鮨判成 32% 保持率而红 —— 与「成群度不能只量平均最近邻」是同一个坑。 |
+
+本轮回归口径：`sunroom-ambience` 231 checks 0 failures、`visual-sunroom-fish-schools` 74 checks 0 failures、`visual-sunroom-fish-color` 17 checks 0 failures、`_probe_fish_sweep.gd` 20 条全通畅、`_probe_fish_overlap.gd` 同群交叠 0 对、`_probe_fish_schools_density.gd` 穿模 0 / 421；`sunroom-underwater` 80 checks 1 failure 仍是 HEAD `be00d554` 就有的那条基线红（已用 git worktree 对照证实），与本轮无关。
+
+实拍再次抓到结构断言查不出的两件事：
+- **暖色被水色洗掉**：结构断言全绿时，深红笛鲷读成暗红褐、琥珀雀鲷读成暗橙、落日蝶鱼读成芥末黄。根因是水下太阳光偏青、红通道本来就少，暖色只靠 `ALBEDO × 引擎光照` 拿不到足够的红。→ 着色器加固有色保持（R112）。
+- **暖色鱼放进深水层会整只读不出来**：柠檬灯鱼放 y=-17 时色相漂移 120°（黄读成青）、金花鮨放 y=-8 时饱和度只剩 5%（读成灰）。这违反了鱼种表里自己写的「暖色鱼放浅层」。→ 改路线鱼种分配 + 补两条浅层路线（R111）。
+
+未完成边界：同上一节全部保留（未接旧九图、不参与捕鱼/图鉴/存档、无性能实测、沙斑内部 609 个点、跨群鱼偶发擦身而过）。新增一条：跨群擦身而过在扩充后仍是 1 对（ShallowDrift t=4），跨群间距约束未做。

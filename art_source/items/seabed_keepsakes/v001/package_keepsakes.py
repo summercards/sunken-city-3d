@@ -5,6 +5,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
+# 历史初始化脚本会覆写整批包装，只允许在显式生成候选内试用。
+sys.path.insert(0, str(ROOT / 'godot/tools'))
+from authored_guard import require_candidate
+require_candidate(ROOT / 'godot/tools/authored_guard.py')
 OUTPUT = ROOT.parent/'sea-work/outputs/keepsakes_v001'
 MODEL = ROOT/'godot/assets/models/items/keepsakes/v001'
 WRAP = ROOT/'godot/scenes/components/items/keepsakes/v001'

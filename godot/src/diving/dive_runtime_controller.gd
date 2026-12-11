@@ -24,6 +24,16 @@ const TURN_TAU := 0.14
 const REVERSE_SPEED := 2.7
 const WALL_LOOKAHEAD := 1.65
 const BOTTOM_LOOKAHEAD := 1.32
+## 进入 exit 的可见上浮只在水面约 6 米内生效（旧九图胶囊最近也只能到水面下 5.92 米）。
+## 更深处点「上浮」不会瞬移，而是先自动往水面游，到范围内自动交接 exit。缺氧强制返航不受此限。
+const SURFACE_RANGE := 6.0
+## 自动上浮每次只把目标抬高这么多米，逐段按地图路线重算，避免一步顶到水面。
+const AUTO_SURFACE_STEP := 6.0
+## 自动上浮的航线终点至少离水面这么远，不把目标塞进水面禁游带。
+const AUTO_SURFACE_GAP := 1.2
+## 正上方被平台/礁体挡住时，按这些水平偏移另找一条能往上走的路。
+const AUTO_SURFACE_LATERALS := [Vector3.ZERO, Vector3(7, 0, 0), Vector3(-7, 0, 0),
+	Vector3(0, 0, 7), Vector3(0, 0, -7), Vector3(5, 0, 5), Vector3(-5, 0, -5)]
 const INPUT_ACTIONS := {
 	"dive_left": [KEY_A, KEY_LEFT], "dive_right": [KEY_D, KEY_RIGHT],
 	"dive_forward": [KEY_W, KEY_UP], "dive_back": [KEY_S, KEY_DOWN],
@@ -91,6 +101,8 @@ var _test_sprint := false
 ## 由内容适配器在真实工具动作期间置位；默认 false，不按按钮意图耗气。
 var tool_active := false
 var motion := "悬浮"
+## 玩家点了「上浮」后正在自动往水面游；玩家重新操作、点击水面或路线被挡时解除。
+var _auto_surface := false
 ## 只由 Session 控制过场冻结；默认 false 保持预览与旧测试行为。
 var transition_frozen := false:
 	set(value):
@@ -184,22 +196,56 @@ func begin(payload: Dictionary = {}) -> bool:
 	_emit_air()
 	return true
 
-func request_surface() -> void:
-	if machine.current in ["enter", "swim"]:
-		exit_presentation_granted = false
-		exit_presentation_finished = false
-		machine.change("exit")
+func surfacing_depth() -> float:
+	if map == null: return 0.0
+	return maxf(0.0, float(map.call("dive_water_level")) - _map_position().y)
 
-func surface() -> void:
-	request_surface()
+
+## 水面约 6 米内才能直接进入 exit；更深处由 request_auto_surface() 先自动上浮。
+func can_request_surface() -> bool:
+	return machine.current != "swim" or surfacing_depth() <= SURFACE_RANGE
+
+
+## 进入 exit 阶段；exit 的地图实现会播一段真实碰撞的可见上浮，而不是瞬移。
+## force 仅供氧气耗尽等强制返航使用，不开放给普通输入。
+func request_surface(force := false) -> bool:
+	if machine.current not in ["enter", "swim"]: return false
+	if not force and machine.current == "swim" and surfacing_depth() > SURFACE_RANGE:
+		_emit_message("离水面 %.0f 米 · 先游到 6 米以内再上浮" % surfacing_depth())
+		return false
+	exit_presentation_granted = false
+	exit_presentation_finished = false
+	machine.change("exit")
+	return true
+
+func surface() -> bool:
+	return request_auto_surface()
+
+func auto_surfacing() -> bool:
+	return _auto_surface
+
+## 玩家点「上浮」的唯一入口：浅水直接进 exit；深处先自动往水面游，
+## 进入水面约 6 米范围后由同一 tick 自动交接 exit 的可见上浮。
+func request_auto_surface() -> bool:
+	if machine.current not in ["enter", "swim"]: return false
+	if machine.current != "swim": return request_surface()
+	if surfacing_depth() <= SURFACE_RANGE:
+		_auto_surface = false
+		return request_surface()
+	if _auto_surface: return true
+	if not _start_auto_surface(): return false
+	_emit_message("自动上浮 · 正在游向水面 · 还差 %.0f 米" % maxf(0.0, surfacing_depth() - SURFACE_RANGE))
+	return true
 
 func abort_to_surface() -> void:
 	if machine.current == "surface": return
+	_auto_surface = false
 	exit_presentation_granted = false
 	exit_presentation_finished = false
 	machine.change("surface", {}, true)
 
 func cancel_navigation() -> void:
+	_auto_surface = false
 	route.clear()
 	_blocked_seconds = 0.0
 	if map != null: map.call("dive_cancel_content")
@@ -220,6 +266,50 @@ func navigate_path(points: Array) -> bool:
 	route = points.duplicate()
 	_blocked_seconds = 0.0
 	return true
+
+## 自动上浮的一次选点：优先正上方，正上方被平台挡住时按水平偏移另找一条上行路线。
+func _auto_surface_aim() -> Array:
+	if map == null or not map.has_method("dive_route"): return []
+	var here := _map_position()
+	var ceiling := float(map.call("dive_water_level")) - AUTO_SURFACE_GAP
+	for offset: Vector3 in AUTO_SURFACE_LATERALS:
+		var aim := here + offset
+		aim.y = minf(here.y + AUTO_SURFACE_STEP, ceiling)
+		if aim.y <= here.y + 0.05: continue
+		var points: Array = map.call("dive_route", aim)
+		if not points.is_empty(): return points
+	return []
+
+func _start_auto_surface() -> bool:
+	var points := _auto_surface_aim()
+	if points.is_empty():
+		_emit_message("上方没有通路 · 请手动绕开后再上浮")
+		return false
+	_auto_surface = true
+	route = points
+	_blocked_seconds = 0.0
+	return true
+
+## 返回 true 表示本帧已经进入 exit，调用方必须停止游泳结算。
+func _auto_surface_tick() -> bool:
+	if can_request_surface():
+		_auto_surface = false
+		route.clear()
+		_emit_message("已到水面 · 正在上浮")
+		request_surface()
+		return true
+	if not route.is_empty(): return false
+	var points := _auto_surface_aim()
+	if points.is_empty():
+		_auto_surface = false
+		_emit_message("上方没有通路 · 已停止自动上浮，请手动绕开")
+		return false
+	route = points
+	_blocked_seconds = 0.0
+	return false
+
+func _stop_auto_surface() -> void:
+	_auto_surface = false
 
 func swim_to_screen(screen: Vector2) -> bool:
 	if machine.current != "swim": return false
@@ -309,6 +399,12 @@ func step_swim(dt: float) -> void:
 	var axis := _motion_input()
 	var desired := Vector3.ZERO
 	_reverse_requested = false
+	# 自动上浮期间不接受鼠标改向：玩家重新推杆即交还手动控制，不弹提示打断。
+	if _auto_surface:
+		if axis.length_squared() > 0.001:
+			_stop_auto_surface()
+		elif _auto_surface_tick():
+			return
 	sprinting = (_test_sprint if _test_input_enabled else Input.is_action_pressed("dive_sprint")) and axis.length_squared() > 0.001
 	if axis.length_squared() > 0.001:
 		cancel_navigation()
@@ -370,15 +466,18 @@ func step_swim(dt: float) -> void:
 	if not route.is_empty() and desired.length() > 0.5 and velocity.length() < 0.12:
 		_blocked_seconds += dt
 		if _blocked_seconds > 0.7:
+			var auto_blocked := _auto_surface
+			_auto_surface = false
 			cancel_navigation()
-			_emit_message("前方被挡住了，已停止自动游动")
+			_emit_message("上方被挡住了 · 已停止自动上浮，请手动绕开" if auto_blocked
+				else "前方被挡住了，已停止自动游动")
 	else:
 		_blocked_seconds = 0.0
 	_sync_depth()
 	var event: String = air.update(dt, float(map.get("depth")), velocity.length() > 0.20, sprinting, tool_active)
 	if event == "empty":
 		_emit_message("氧气耗尽 · 正在上浮")
-		request_surface()
+		request_surface(true)
 	elif event == "crit": _emit_message("氧气危急 · 请上浮返回海面")
 	elif event == "low": _emit_message("余气不多了 · 注意返程")
 	_air_emit -= dt
@@ -386,6 +485,7 @@ func step_swim(dt: float) -> void:
 		_air_emit = 0.15
 		_emit_air()
 	motion = "加速游动" if sprinting else ("自动游动" if not route.is_empty() else ("游动" if velocity.length() > 0.2 else "悬浮"))
+	if _auto_surface: motion = "自动上浮"
 	if _reverse_swim: motion = "倒游"
 	if _wall_brace > 0.40: motion = "沿壁缓行" if velocity.length() > 0.25 else "靠墙收势"
 	elif _bottom_trim > 0.56 and velocity.y < 0.30: motion = "贴底收蹼"
@@ -563,6 +663,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _state_enter(id: String, _payload: Dictionary) -> void:
 	match id:
 		"surface":
+			_auto_surface = false
 			velocity = Vector3.ZERO
 			_reset_swim_response()
 			sprinting = false
@@ -578,6 +679,7 @@ func _state_enter(id: String, _payload: Dictionary) -> void:
 				_session_started = false
 				map.call("dive_end")
 		"enter":
+			_auto_surface = false
 			character.set_diving(true)
 			character.visible = true
 			character.set_process(true)

@@ -1,13 +1,11 @@
 extends RefCounted
 ## Feature-owned rules. External state is accessed only through configured ports.
+const HomePlan = preload("res://src/home_expansion/plan.gd")
 signal sites_changed
 signal site_work_started(id: String, seconds: float)
 signal site_work_finished(id: String, level: int)
 const SITES := {
-	"home_cabin": {"name": "太阳能木屋", "zone": "zone1", "max_level": 3, "costs": [
-		{"coins": 20, "wood": 4, "parts": 2},
-		{"coins": 45, "wood": 9, "parts": 5},
-	], "seconds": [18.0, 30.0]},
+	"home_cabin": HomePlan.SITE_SPEC,
 	"rooftop_planter": {"name": "圆弧屋顶农场", "zone": "zone3", "max_level": 3, "costs": [
 		{"coins": 25, "wood": 5, "parts": 3},
 		{"coins": 55, "wood": 11, "parts": 6},
@@ -72,13 +70,15 @@ func site_work_progress(id: String) -> float:
 	var w: Dictionary = site_work[id]
 	return clampf(1.0 - float(w.left) / maxf(float(w.total), 0.001), 0.0, 1.0)
 
-func begin_site_upgrade(id: String) -> Dictionary:
+func begin_site_upgrade(id: String, expected_level := 0) -> Dictionary:
 	if not SITES.has(id):
 		return {"ok": false, "reason": "未知建造点"}
 	if is_building(id):
 		return {"ok": false, "reason": "正在施工中"}
 	if site_maxed(id):
 		return {"ok": false, "reason": "已经是最高等级"}
+	if expected_level != 0 and expected_level != site_level(id):
+		return {"ok": false, "reason": "木屋等级已变化，请重新查看报价"}
 	var cost := site_next_cost(id)
 	if cost.is_empty():
 		return {"ok": false, "reason": "没有更多等级"}
@@ -95,9 +95,11 @@ func begin_site_upgrade(id: String) -> Dictionary:
 	_busy = false
 	return {"ok": true, "seconds": seconds, "cost": cost, "name": SITES[id].name}
 
-func tick_sites(delta: float) -> Array:
+func tick_sites(delta: float, only_id := "") -> Array:
 	var done: Array = []
 	for id in site_work.keys():
+		if not only_id.is_empty() and id != only_id:
+			continue
 		var w: Dictionary = site_work[id]
 		w.left = float(w.left) - delta
 		if w.left > 0.0:

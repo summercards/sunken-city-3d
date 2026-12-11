@@ -39,7 +39,6 @@ func run() -> void:
 	root.get_node("Economy").ticking = false
 	main.hud.hide()
 	main.markers.hide()
-	main.ribbon.hide()
 	main.cam.suspend_follow()
 	await process_frame
 	main.set_process(false)
@@ -57,6 +56,9 @@ func run() -> void:
 	main.room_controller.enter(true)
 	await process_frame
 	main.hud.hide()
+	main.daylight_rig.apply(9.0)
+	var inside: Vector3 = room.inner_position()
+	main.actor_controller.restore_pose({"mode": 0, "player": [inside.x, inside.y, inside.z]})
 	var pose: Dictionary = room.camera_pose()
 	await shot("inside", pose.target, pose.distance, pose.dir)
 
@@ -64,14 +66,16 @@ func run() -> void:
 	var bed: Node3D = room.get_node("Furnishings/Bed")
 	await shot("bed", bed.global_position + Vector3(0.5, 0.7, 0.3), 4.6, Vector3(0.45, 0.55, 0.70))
 
-	# ④ 前厅：站在屋里朝外看 —— 门洞后面就是那间玻璃厅，再外面是海。
-	# 机位放在房间内侧（z<0），所以前墙与门框仍然可见，玻璃厅整间露出来。
-	await shot("porch", room.to_global(Vector3(0.0, 1.15, 2.05)), 6.4, Vector3(-0.10, 0.22, -0.97))
+	# ④ 从屋里朝外看，确认前厅玻璃外透出天空。
+	await shot("porch", room.to_global(Vector3(0.0, 1.15, 2.05)), room.orbit_zoom_range().x, Vector3(-0.10, 0.22, -0.97))
 
 	# ⑤ 门口热区（SEA-ROOM-R16）：站到前厅门洞 → 近距图标与「[E] 离开房间」都在。
 	# 这张图是「屋里出得去」的可见证据：热区没有几何，玩家只能靠图标与按键提示认出来。
-	var entry: Vector3 = room.entry_position()
+	var entry: Vector3 = room.to_global(Vector3(0, 0, 3.8))
 	main.actor_controller.restore_pose({"mode": 0, "player": [entry.x, entry.y, entry.z]})
+	for frame in 3:
+		await physics_frame
+	main.interactor.set_interaction_context("room")
 	main.interactor.active = true
 	main.interactor.update(1.0 / 60.0, false)
 	main.interactor.refresh_now()

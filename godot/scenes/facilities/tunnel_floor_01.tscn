@@ -123,6 +123,9 @@
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v006/scaled/street_deck_116.tscn" id="p117"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v008/street_deck_117.tscn" id="p118"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v008/street_deck_118.tscn" id="p119"]
+[ext_resource type="Script" path="res://src/npc/npc_site_anchors.gd" id="npc_site"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v008/stair_core_walk_patch.tscn" id="stair_walk_patch"]
+[ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v008/quayside_stone_and_broken_rail.tscn" id="quayside_broken_rail_art"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v008/street_deck_west_inset.tscn" id="west_inset"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v008/ground_square_128.tscn" id="ground_inset"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v006/scaled/ground_square_119.tscn" id="p120"]
@@ -3548,6 +3551,14 @@ rotation = Vector3(0, 0, 0)
 position = Vector3(-5.8999996, 10.7500002, 11.6388754)
 rotation = Vector3(0, 0, 0)
 
+[node name="StairCoreWalkPatch" parent="StreetAndRail" instance=ExtResource("stair_walk_patch")]
+position = Vector3(-5.8999996, 5.6499999, 11.6388754)
+rotation = Vector3(0, 0, 0)
+
+[node name="QuaysideStoneAndBrokenRailArt" parent="StreetAndRail" instance=ExtResource("quayside_broken_rail_art")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
 [node name="guard_274" parent="StreetAndRail" instance=ExtResource("p101")]
 position = Vector3(-6.3999996, 5.9399998, 21.2600002)
 rotation = Vector3(0, 0, 0)
@@ -4136,6 +4147,67 @@ span_max = 6.15
 scene_collision = true
 rects = [Rect2(-11.5, 4.15, 8.27, 17.19), Rect2(3.23, 3.42, 8.29, 10.05), Rect2(-3.25, -19.59, 1.49, 41.98), Rect2(1.77, -19.59, 1.49, 41.98), Rect2(-1.84, 11.33, 3.68, 1.9), Rect2(4.77, 13.01, 6.46, 0.86)]
 
+[node name="UpperGreenFloor" type="Node3D" parent="."]
+script = ExtResource("walk")
+area_id = "tunnel_floor_upper_green_floor"
+zone_id = "tunnel_floor_01"
+surface_y = 10.99
+local_surface_height = true
+span_min = 10.77
+span_max = 11.35
+scene_collision = true
+; 避免平面覆盖尚未到达甲板高度的回程梯。
+rects = [Rect2(-8.94, 13.59, 4.95, 2.60)]
+
+[node name="StreetResidentStations" type="Node3D" parent="."]
+script = ExtResource("npc_site")
+zone_path = NodePath("..")
+walk_path = NodePath("SecondFloor")
+
+[node name="residence_builder_loft" type="Node3D" parent="StreetResidentStations"]
+position = Vector3(-8.0, 5.89, 16.0)
+metadata/npc_id = "npc_nan_zhi"
+metadata/home_label = "隧道街区 · 一楼"
+
+[node name="Home" type="Marker3D" parent="StreetResidentStations/residence_builder_loft"]
+
+[node name="Work" type="Marker3D" parent="StreetResidentStations/residence_builder_loft"]
+position = Vector3(0, 0, 1.05)
+
+[node name="Social" type="Marker3D" parent="StreetResidentStations/residence_builder_loft"]
+position = Vector3(1.05, 0, 0.85)
+
+[node name="Rest" type="Marker3D" parent="StreetResidentStations/residence_builder_loft"]
+position = Vector3(-0.65, 0, 0)
+
+[node name="Door" type="Marker3D" parent="StreetResidentStations/residence_builder_loft"]
+position = Vector3(0.7, 0, 0)
+
+[node name="UpperResidentStations" type="Node3D" parent="."]
+script = ExtResource("npc_site")
+zone_path = NodePath("..")
+walk_path = NodePath("UpperGreenFloor")
+
+[node name="residence_flower_shop" type="Node3D" parent="UpperResidentStations"]
+position = Vector3(-7.3, 10.99, 15.42)
+metadata/npc_id = "npc_hua_yi"
+metadata/home_label = "隧道街区 · 二楼"
+metadata/work_anchor_id = "anchor_flower_shop"
+
+[node name="Home" type="Marker3D" parent="UpperResidentStations/residence_flower_shop"]
+
+[node name="Work" type="Marker3D" parent="UpperResidentStations/residence_flower_shop"]
+position = Vector3(1.2, 0, -0.45)
+
+[node name="Social" type="Marker3D" parent="UpperResidentStations/residence_flower_shop"]
+position = Vector3(0.7, 0, 0)
+
+[node name="Rest" type="Marker3D" parent="UpperResidentStations/residence_flower_shop"]
+position = Vector3(-0.8, 0, 0)
+
+[node name="Door" type="Marker3D" parent="UpperResidentStations/residence_flower_shop"]
+position = Vector3(1.5, 0, -0.65)
+
 [node name="RailBed" type="Node3D" parent="."]
 script = ExtResource("walk")
 area_id = "tunnel_floor_rail_bed"
@@ -4146,3 +4218,15 @@ span_min = 5.06
 span_max = 5.38
 scene_collision = true
 rects = [Rect2(-1.78, -19.59, 3.56, 29.42), Rect2(-1.78, 14.73, 3.56, 7.66)]
+
+; 保留原楼梯模型，以连续的 StairCoreWalkPatch 碰撞替换旧的三块碰撞。
+[node name="Piece0" parent="StreetAndRail/stair_core_272/Solid" index="0"]
+disabled = true
+
+[node name="Piece1" parent="StreetAndRail/stair_core_272/Solid" index="1"]
+disabled = true
+
+[node name="Piece2" parent="StreetAndRail/stair_core_272/Solid" index="2"]
+disabled = true
+
+[editable path="StreetAndRail/stair_core_272"]

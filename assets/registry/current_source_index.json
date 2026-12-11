@@ -5379,7 +5379,7 @@
     {
       "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
       "source": "godot/scenes/underwater/sunroom_region.tscn",
-      "source_sha256": "f499e533e9c6ef9460702e07407cf7d761c2a26886844b380024a8ef6fe8231f",
+      "source_sha256": "2cd77b6a1a4cfa1e95e5ab1feeb3bab5561ef05eee0054c1a825f5d9d10190cb",
       "manifest": "assets/registry/manifests/scene_components/sea-scene-sunroom-underwater-region.json"
     },
     {
@@ -7820,9 +7820,9 @@
     },
     {
       "asset_id": "SEA-ITEM-KEEPSAKE-GLOBE",
-      "source": "art_source/items/seabed_keepsakes/v001/globe.blend",
+      "source": "art_source/items/seabed_keepsakes/v002/globe.blend",
       "source_sha256": "f6426e8ff27964361915e1f5e99b8a077e1c14443ce82f1ade95aa424626bc57",
-      "manifest": "art_source/items/seabed_keepsakes/v001/globe.manifest.json"
+      "manifest": "art_source/items/seabed_keepsakes/v002/globe.manifest.json"
     },
     {
       "asset_id": "SEA-ITEM-KEEPSAKE-VASE",
@@ -7931,6 +7931,24 @@
       "source": "art_source/items/seabed_keepsakes/v001/watering_can.blend",
       "source_sha256": "11dfa8b6323efebab6a7937fec7304b0d6957ff4b89ca71b117d4e8a130e58c1",
       "manifest": "art_source/items/seabed_keepsakes/v001/watering_can.manifest.json"
+    },
+    {
+      "asset_id": "SEA-ITEM-SEABED-SOIL-PILE",
+      "source": "art_source/items/seabed_materials/v001/soil_pile.blend",
+      "source_sha256": "f5f00cd8f54035b427b1a4741577bfe94a661e28df046204a957f6b25e02abee",
+      "manifest": "art_source/items/seabed_materials/v001/soil_pile.manifest.json"
+    },
+    {
+      "asset_id": "SEA-ITEM-SEABED-SEED-CACHE",
+      "source": "art_source/items/seabed_materials/v001/seed_cache.blend",
+      "source_sha256": "b0246683b9518cf80c322ff5eac2a31bceec8e2cb4b85cf6bfb61b33c686156e",
+      "manifest": "art_source/items/seabed_materials/v001/seed_cache.manifest.json"
+    },
+    {
+      "asset_id": "SEA-ITEM-FISHING-ROD",
+      "source": "art_source/items/fishing_rod/v002/fishing_rod.blend",
+      "source_sha256": "6ed9e445d7d7a641d8280bd0ff823c72ce9932d34cf8dea0cc752c50525f9be4",
+      "manifest": "art_source/items/fishing_rod/v002/fishing_rod.manifest.json"
     },
     {
       "asset_id": "SEA-VFX-WATER-CROSS-RIPPLE-001",

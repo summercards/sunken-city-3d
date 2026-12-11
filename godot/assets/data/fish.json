@@ -1,0 +1,2921 @@
+{
+  "_note": "钓鱼鱼种表（唯一来源），共 80 种。item 是物品 ID（必须在 items.json 里有定义）。\n\n【来源】source=acnh 照《集合啦!动物森友会》的海鱼 / 河口鱼 / 栈桥鱼原样收（acnh_no 是动森图鉴编号，acnh_price 是动森铃钱售价）；source=real 是本项目按真实海水鱼补的 —— 动森 80 种里有 46 种是淡水鱼，本项目只有海水，用真实海鱼补足到 80。\n\n【出没条件】habitat 三档按落水点离最近水阻挡物的距离定：sea 开阔海面（>= 14 m）、mouth 近岸水道（4–14 m）、pier 栈桥边（< 4 m）。months 是北半球出没月份（1–12），hours 是出没时段（0–24，跨零点写成 [16,9] 这种起 > 止的）。三个条件同时生效。\n\n【体长与克数】length_cm 是体长范围（按真实物种范围定的；动森只给一个固定值），weight_g 由体长按 W = weight_a * L^weight_b 推算（克）。每次上钩按范围 roll 一个具体体长再算克数。\n\n【shadow】动森鱼影档位：1 特小 … 6 特大，thin 细长，fin 背鳍。决定咬钩前鱼影的大小。\n\n【weight】是钓点池权重（沿用旧语义），不是克数 —— 克数由 weight_a / weight_b 推算。\n\n【sell】瓶盖售价。acnh 行由 acnh_price 对数压缩到 2–60；project 行是本项目按稀有度分档定的（common 4–10 / uncommon 11–20 / rare 21–36 / legend 40–60）。既有已出货的 6 条 legacy 鱼（fish / fish_mackerel / fish_bream / fish_snapper / fish_ribbon / fish_sunfin）售价沿用项目原值、不按动森重算 —— 它们已在订单、图鉴与出货里用了很久，改价会动既有经济。其余 37 条 acnh 鱼（含 fish_squid / fish_puffer）统一按 acnh_price 对数压缩定价。\n\n【其它】shippable 表示能否进出货箱。legacy 表示旧「捞鱼群」也能产出、不是本功能新增。新增鱼种只改这张表 + items.json；出货白名单、存档校验、图鉴都从这里派生。",
+  "version": 3,
+  "fish": [
+    {
+      "item": "fish_salmon",
+      "name": "鲑鱼",
+      "source": "acnh",
+      "acnh_no": 31,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "mouth",
+      "habitat_label": "近岸水道",
+      "shadow": 5,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        55.0,
+        100.0
+      ],
+      "weight_a": 0.01,
+      "weight_b": 3.0,
+      "note": "秋天成群溯河而上，回到出生的那条溪流。",
+      "legacy": false,
+      "acnh_price": 700,
+      "sell": 21,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_king_salmon",
+      "name": "帝王鲑",
+      "source": "acnh",
+      "acnh_no": 32,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "mouth",
+      "habitat_label": "近岸水道",
+      "shadow": 6,
+      "weight": 7.0,
+      "shippable": true,
+      "months": [
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        95.0,
+        165.0
+      ],
+      "weight_a": 0.011,
+      "weight_b": 3.0,
+      "note": "鲑鱼里最大的一种，一个嘴巴能塞进一只小蟹。",
+      "legacy": false,
+      "acnh_price": 1800,
+      "sell": 33,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_sturgeon",
+      "name": "鲟鱼",
+      "source": "acnh",
+      "acnh_no": 46,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "mouth",
+      "habitat_label": "近岸水道",
+      "shadow": 6,
+      "weight": 2.5,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        180.0,
+        280.0
+      ],
+      "weight_a": 0.006,
+      "weight_b": 3.0,
+      "note": "背上五排骨板，寿命能超过一百年。",
+      "legacy": false,
+      "acnh_price": 10000,
+      "sell": 55,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_sea_butterfly",
+      "name": "海蝴蝶",
+      "source": "acnh",
+      "acnh_no": 47,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 1,
+      "weight": 8.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        3.0,
+        6.0
+      ],
+      "weight_a": 0.06,
+      "weight_b": 3.0,
+      "note": "翼足在海里缓缓扇动，像一只透明的小蝴蝶。",
+      "legacy": false,
+      "acnh_price": 1000,
+      "sell": 26,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_seahorse",
+      "name": "海马",
+      "source": "acnh",
+      "acnh_no": 48,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 1,
+      "weight": 8.0,
+      "shippable": true,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        5.0,
+        12.0
+      ],
+      "weight_a": 0.03,
+      "weight_b": 3.0,
+      "note": "卷着尾巴挂在海草上，公的负责孵卵。",
+      "legacy": false,
+      "acnh_price": 1100,
+      "sell": 27,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_clown",
+      "name": "小丑鱼",
+      "source": "acnh",
+      "acnh_no": 49,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 1,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        8.0,
+        14.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "橙白条纹，永远躲在海葵的触手中间。",
+      "legacy": false,
+      "acnh_price": 650,
+      "sell": 20,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_surgeon",
+      "name": "拟刺尾鲷",
+      "source": "acnh",
+      "acnh_no": 50,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        30.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "尾柄上有一根锋利的硬棘，蓝得像晴天的海。",
+      "legacy": false,
+      "acnh_price": 1000,
+      "sell": 26,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_butterfly",
+      "name": "耳带蝴蝶鱼",
+      "source": "acnh",
+      "acnh_no": 51,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        10.0,
+        20.0
+      ],
+      "weight_a": 0.03,
+      "weight_b": 3.0,
+      "note": "眼睛后面有一道黑色横纹，正好把眼睛藏起来。",
+      "legacy": false,
+      "acnh_price": 1000,
+      "sell": 26,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_napoleon",
+      "name": "苏眉鱼",
+      "source": "acnh",
+      "acnh_no": 52,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 6,
+      "weight": 1.2,
+      "shippable": true,
+      "months": [
+        7,
+        8
+      ],
+      "hours": [
+        4,
+        21
+      ],
+      "length_cm": [
+        110.0,
+        200.0
+      ],
+      "weight_a": 0.012,
+      "weight_b": 3.0,
+      "note": "额头隆起像拿破仑的帽子，只在最热的两个月出来。",
+      "legacy": false,
+      "acnh_price": 10000,
+      "sell": 55,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_turkeyfish",
+      "name": "狮子鱼",
+      "source": "acnh",
+      "acnh_no": 53,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        35.0
+      ],
+      "weight_a": 0.015,
+      "weight_b": 3.0,
+      "note": "鳍条像一排斑马纹的羽毛，毒腺就藏在那里面。",
+      "legacy": false,
+      "acnh_price": 500,
+      "sell": 17,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_puffer",
+      "name": "圆球河豚",
+      "source": "acnh",
+      "acnh_no": 54,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 6.0,
+      "shippable": true,
+      "legacy": false,
+      "months": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "hours": [
+        21,
+        4
+      ],
+      "length_cm": [
+        18.0,
+        32.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "受惊就鼓成圆球。看看就好，别乱吃。",
+      "acnh_price": 5000,
+      "sell": 46,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_puffer_spiny",
+      "name": "刺豚",
+      "source": "acnh",
+      "acnh_no": 55,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 10.0,
+      "shippable": true,
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        40.0
+      ],
+      "weight_a": 0.016,
+      "weight_b": 3.0,
+      "note": "鼓起来的时候全身的刺都会竖直，别用手碰。",
+      "legacy": false,
+      "acnh_price": 250,
+      "sell": 8,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_anchovy",
+      "name": "凤尾鱼",
+      "source": "acnh",
+      "acnh_no": 56,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 16.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        4,
+        21
+      ],
+      "length_cm": [
+        10.0,
+        20.0
+      ],
+      "weight_a": 0.008,
+      "weight_b": 3.0,
+      "note": "一晒干就变成餐桌上的小零嘴，整年都有。",
+      "legacy": false,
+      "acnh_price": 200,
+      "sell": 6,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_horse_mackerel",
+      "name": "竹荚鱼",
+      "source": "acnh",
+      "acnh_no": 57,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 18.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        45.0
+      ],
+      "weight_a": 0.007,
+      "weight_b": 3.0,
+      "note": "侧线上有一排硬鳞，摸上去像一串小竹片。",
+      "legacy": false,
+      "acnh_price": 150,
+      "sell": 2,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_knifejaw",
+      "name": "条石鲷",
+      "source": "acnh",
+      "acnh_no": 58,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 4.0,
+      "shippable": true,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        35.0,
+        60.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "牙齿像凿子一样，能把礁石上的贝壳敲下来。",
+      "legacy": false,
+      "acnh_price": 5000,
+      "sell": 46,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_sea_bass",
+      "name": "鲈鱼",
+      "source": "acnh",
+      "acnh_no": 59,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 20.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        40.0,
+        95.0
+      ],
+      "weight_a": 0.009,
+      "weight_b": 3.0,
+      "note": "全年都在，咬钩凶猛，是钓鱼佬的入门鱼。",
+      "legacy": false,
+      "acnh_price": 400,
+      "sell": 14,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_red_snapper",
+      "name": "鲷鱼",
+      "source": "acnh",
+      "acnh_no": 60,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        40.0,
+        90.0
+      ],
+      "weight_a": 0.012,
+      "weight_b": 3.0,
+      "note": "一身吉利的红，逢年过节餐桌上少不了它。",
+      "legacy": false,
+      "acnh_price": 3000,
+      "sell": 40,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_dab",
+      "name": "鲽鱼",
+      "source": "acnh",
+      "acnh_no": 61,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 14.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        42.0
+      ],
+      "weight_a": 0.011,
+      "weight_b": 3.0,
+      "note": "两只眼睛长在同一侧，贴着沙底游。",
+      "legacy": false,
+      "acnh_price": 300,
+      "sell": 11,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_flounder",
+      "name": "比目鱼",
+      "source": "acnh",
+      "acnh_no": 62,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 14.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        40.0,
+        80.0
+      ],
+      "weight_a": 0.01,
+      "weight_b": 3.0,
+      "note": "把自己埋进沙里只露两只眼，等猎物游过。",
+      "legacy": false,
+      "acnh_price": 800,
+      "sell": 23,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_squid",
+      "name": "小鱿鱼",
+      "source": "acnh",
+      "acnh_no": 63,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 16.0,
+      "shippable": true,
+      "legacy": false,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        15.0,
+        30.0
+      ],
+      "weight_a": 0.0018,
+      "weight_b": 3.0,
+      "note": "钓上来的不是鱼，是一只喷墨的小家伙。",
+      "acnh_price": 500,
+      "sell": 17,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_moray",
+      "name": "裸胸鳝",
+      "source": "acnh",
+      "acnh_no": 64,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "thin",
+      "weight": 8.0,
+      "shippable": true,
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        70.0,
+        130.0
+      ],
+      "weight_a": 0.0018,
+      "weight_b": 3.0,
+      "note": "白天躲在礁石缝里，咬住猎物就往洞里拖。",
+      "legacy": false,
+      "acnh_price": 2000,
+      "sell": 35,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_ribbon_eel",
+      "name": "五彩鳗",
+      "source": "acnh",
+      "acnh_no": 65,
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "thin",
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        60.0,
+        110.0
+      ],
+      "weight_a": 0.0015,
+      "weight_b": 3.0,
+      "note": "黄蓝相间的身体像一条飘带，从礁洞里探出来。",
+      "legacy": false,
+      "acnh_price": 600,
+      "sell": 19,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_tuna",
+      "name": "鲔鱼",
+      "source": "acnh",
+      "acnh_no": 66,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "pier",
+      "habitat_label": "栈桥边",
+      "shadow": 6,
+      "weight": 3.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        120.0,
+        250.0
+      ],
+      "weight_a": 0.014,
+      "weight_b": 3.0,
+      "note": "纺锤形的身体里全是红肉，游起来像一枚鱼雷。",
+      "legacy": false,
+      "acnh_price": 7000,
+      "sell": 50,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_marlin",
+      "name": "旗鱼",
+      "source": "acnh",
+      "acnh_no": 67,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "pier",
+      "habitat_label": "栈桥边",
+      "shadow": 6,
+      "weight": 1.5,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        180.0,
+        300.0
+      ],
+      "weight_a": 0.006,
+      "weight_b": 3.0,
+      "note": "上颌长成一根长吻，背鳍展开像一面蓝旗。",
+      "legacy": false,
+      "acnh_price": 10000,
+      "sell": 55,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_trevally",
+      "name": "浪人鲹",
+      "source": "acnh",
+      "acnh_no": 68,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "pier",
+      "habitat_label": "栈桥边",
+      "shadow": 5,
+      "weight": 4.0,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        80.0,
+        150.0
+      ],
+      "weight_a": 0.013,
+      "weight_b": 3.0,
+      "note": "一块冲浪板就能把它引来，是出了名的浪里白条。",
+      "legacy": false,
+      "acnh_price": 4500,
+      "sell": 45,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_mahi",
+      "name": "鬼头刀",
+      "source": "acnh",
+      "acnh_no": 69,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "pier",
+      "habitat_label": "栈桥边",
+      "shadow": 5,
+      "weight": 3.5,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        70.0,
+        140.0
+      ],
+      "weight_a": 0.009,
+      "weight_b": 3.0,
+      "note": "金黄带蓝绿的身子，额头隆起像一把砍刀。",
+      "legacy": false,
+      "acnh_price": 6000,
+      "sell": 48,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_sunfish",
+      "name": "翻车鱼",
+      "source": "acnh",
+      "acnh_no": 70,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 3.0,
+      "shippable": true,
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        4,
+        21
+      ],
+      "length_cm": [
+        150.0,
+        300.0
+      ],
+      "weight_a": 0.03,
+      "weight_b": 3.0,
+      "note": "像被人切掉了一半，常常平躺在海面上晒太阳。",
+      "legacy": false,
+      "acnh_price": 4000,
+      "sell": 43,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_ray",
+      "name": "鳐鱼",
+      "source": "acnh",
+      "acnh_no": 71,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 8.0,
+      "shippable": true,
+      "months": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "hours": [
+        4,
+        21
+      ],
+      "length_cm": [
+        70.0,
+        140.0
+      ],
+      "weight_a": 0.01,
+      "weight_b": 3.0,
+      "note": "胸鳍展开像一对翅膀，贴着海底滑翔。",
+      "legacy": false,
+      "acnh_price": 3000,
+      "sell": 40,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_saw_shark",
+      "name": "锯鲨",
+      "source": "acnh",
+      "acnh_no": 72,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 1.4,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        16,
+        9
+      ],
+      "length_cm": [
+        130.0,
+        200.0
+      ],
+      "weight_a": 0.004,
+      "weight_b": 3.0,
+      "note": "吻部两侧长着一排利齿，像一把锯子。",
+      "legacy": false,
+      "acnh_price": 12000,
+      "sell": 57,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_hammerhead",
+      "name": "双髻鲨",
+      "source": "acnh",
+      "acnh_no": 73,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 2.5,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        16,
+        9
+      ],
+      "length_cm": [
+        150.0,
+        260.0
+      ],
+      "weight_a": 0.005,
+      "weight_b": 3.0,
+      "note": "头宽得像一把锤子，两只眼睛各占一头。",
+      "legacy": false,
+      "acnh_price": 8000,
+      "sell": 52,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_great_white",
+      "name": "鲨鱼",
+      "source": "acnh",
+      "acnh_no": 74,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 1.0,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        16,
+        9
+      ],
+      "length_cm": [
+        250.0,
+        420.0
+      ],
+      "weight_a": 0.006,
+      "weight_b": 3.0,
+      "note": "海里的顶级猎手，只在最热的夏夜巡游。",
+      "legacy": false,
+      "acnh_price": 15000,
+      "sell": 60,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_whale_shark",
+      "name": "鲸鲨",
+      "source": "acnh",
+      "acnh_no": 75,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 1.0,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        350.0,
+        550.0
+      ],
+      "weight_a": 0.008,
+      "weight_b": 3.0,
+      "note": "世界上最大的鱼，性情温和，只吃浮游生物。",
+      "legacy": false,
+      "acnh_price": 13000,
+      "sell": 58,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_suckerfish",
+      "name": "吸盘鱼",
+      "source": "acnh",
+      "acnh_no": 76,
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 8.0,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        50.0,
+        90.0
+      ],
+      "weight_a": 0.008,
+      "weight_b": 3.0,
+      "note": "头顶有一个吸盘，喜欢搭在大型鱼身上搭便车。",
+      "legacy": false,
+      "acnh_price": 1500,
+      "sell": 31,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_football",
+      "name": "灯笼鱼",
+      "source": "acnh",
+      "acnh_no": 77,
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 4.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        16,
+        9
+      ],
+      "length_cm": [
+        18.0,
+        35.0
+      ],
+      "weight_a": 0.03,
+      "weight_b": 3.0,
+      "note": "深海里自己提着一盏灯，牙齿长到合不上嘴。",
+      "legacy": false,
+      "acnh_price": 2500,
+      "sell": 37,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_oarfish",
+      "name": "皇带鱼",
+      "source": "acnh",
+      "acnh_no": 78,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 6,
+      "weight": 1.2,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        280.0,
+        500.0
+      ],
+      "weight_a": 0.0012,
+      "weight_b": 3.0,
+      "note": "世界上最长的硬骨鱼，传说见到它就要地震。",
+      "legacy": false,
+      "acnh_price": 9000,
+      "sell": 54,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_barreleye",
+      "name": "太平洋桶眼鱼",
+      "source": "acnh",
+      "acnh_no": 79,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 1.2,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        21,
+        4
+      ],
+      "length_cm": [
+        12.0,
+        22.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "透明的头里长着一双朝上的绿眼睛，只在深夜浮上来。",
+      "legacy": false,
+      "acnh_price": 15000,
+      "sell": 60,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish_coelacanth",
+      "name": "矛尾鱼",
+      "source": "acnh",
+      "acnh_no": 80,
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 6,
+      "weight": 1.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        120.0,
+        200.0
+      ],
+      "weight_a": 0.014,
+      "weight_b": 3.0,
+      "note": "和恐龙同代的活化石，本该在六千多万年前就灭绝了。",
+      "legacy": false,
+      "acnh_price": 15000,
+      "sell": 60,
+      "sell_from": "acnh"
+    },
+    {
+      "item": "fish",
+      "name": "银鳞小鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 22.0,
+      "shippable": true,
+      "legacy": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        8.0,
+        18.0
+      ],
+      "weight_a": 0.012,
+      "weight_b": 3.0,
+      "note": "水巷里最常见的银鳞小鱼，成群结队。",
+      "sell": 5,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_mackerel",
+      "name": "青花鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 20.0,
+      "shippable": true,
+      "legacy": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        45.0
+      ],
+      "weight_a": 0.006,
+      "weight_b": 3.05,
+      "note": "纺锤形的青背鱼，咬钩很干脆。",
+      "sell": 7,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_bream",
+      "name": "金鳞鲷",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 18.0,
+      "shippable": true,
+      "legacy": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        38.0
+      ],
+      "weight_a": 0.014,
+      "weight_b": 3.0,
+      "note": "体侧宽扁、鳞片泛金，码头食堂常要。",
+      "sell": 9,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_snapper",
+      "name": "珊瑚鲷",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 12.0,
+      "shippable": true,
+      "legacy": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        30.0,
+        60.0
+      ],
+      "weight_a": 0.013,
+      "weight_b": 3.0,
+      "note": "珊瑚色的红鲷，肉厚刺少。",
+      "sell": 14,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_ribbon",
+      "name": "银丝带鱼",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "thin",
+      "weight": 5.0,
+      "shippable": true,
+      "legacy": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        60.0,
+        130.0
+      ],
+      "weight_a": 0.0012,
+      "weight_b": 3.0,
+      "note": "身体像一条银色的丝带，出水时还在扭。",
+      "sell": 24,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_sunfin",
+      "name": "晴扇鱼",
+      "source": "real",
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 1.6,
+      "shippable": true,
+      "legacy": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        12,
+        17
+      ],
+      "length_cm": [
+        90.0,
+        160.0
+      ],
+      "weight_a": 0.004,
+      "weight_b": 3.0,
+      "note": "背鳍像展开的扇子，只在晴朗的午后咬钩。",
+      "sell": 60,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_urchin",
+      "name": "海胆",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 1,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        5.0,
+        12.0
+      ],
+      "weight_a": 0.09,
+      "weight_b": 3.0,
+      "note": "浑身是刺，壳里那几瓣黄才是精华。",
+      "legacy": false,
+      "sell": 6,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_sardine",
+      "name": "沙丁鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 18.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        12.0,
+        24.0
+      ],
+      "weight_a": 0.007,
+      "weight_b": 3.0,
+      "note": "成群结队时整片海面都会变成银白色。",
+      "legacy": false,
+      "sell": 4,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_flying",
+      "name": "飞鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 13.0,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        35.0
+      ],
+      "weight_a": 0.007,
+      "weight_b": 3.0,
+      "note": "胸鳍展开能滑翔上百米，尾巴一沾水就再弹一次。",
+      "legacy": false,
+      "sell": 6,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_wrasse",
+      "name": "隆头鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        40.0
+      ],
+      "weight_a": 0.018,
+      "weight_b": 3.0,
+      "note": "体色会随年龄变化，幼鱼和成鱼像两种鱼。",
+      "legacy": false,
+      "sell": 7,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_filefish",
+      "name": "单角革鲀",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 11.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        40.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "皮像砂纸一样粗糙，晒干了能做灯笼。",
+      "legacy": false,
+      "sell": 8,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_herring",
+      "name": "鲱鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 15.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        32.0
+      ],
+      "weight_a": 0.006,
+      "weight_b": 3.0,
+      "note": "成群时能把整片海面挤成银色，是鲸鱼的口粮。",
+      "legacy": false,
+      "sell": 4,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_pompano",
+      "name": "卵形鲳鲹",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 13.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        42.0
+      ],
+      "weight_a": 0.014,
+      "weight_b": 3.0,
+      "note": "身子又高又扁，是海水养殖里最省心的鱼。",
+      "legacy": false,
+      "sell": 8,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_porcupinefish",
+      "name": "刺河豚",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 11.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        45.0
+      ],
+      "weight_a": 0.017,
+      "weight_b": 3.0,
+      "note": "眼睛能各自转动，吞水鼓气是它的保命手段。",
+      "legacy": false,
+      "sell": 9,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_saury",
+      "name": "秋刀鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 14.0,
+      "shippable": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        38.0
+      ],
+      "weight_a": 0.005,
+      "weight_b": 3.0,
+      "note": "秋天最肥美，烤起来满屋子都是香味。",
+      "legacy": false,
+      "sell": 6,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_parrotfish",
+      "name": "鹦嘴鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        55.0
+      ],
+      "weight_a": 0.016,
+      "weight_b": 3.0,
+      "note": "牙齿像鹦鹉的喙，啃珊瑚礁时会发出咯吱声。",
+      "legacy": false,
+      "sell": 8,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_flathead",
+      "name": "牛尾鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 13.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        30.0,
+        60.0
+      ],
+      "weight_a": 0.009,
+      "weight_b": 3.0,
+      "note": "头又宽又扁，埋进沙里只露出一双眼睛。",
+      "legacy": false,
+      "sell": 9,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_needlefish",
+      "name": "针鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "thin",
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        30.0,
+        70.0
+      ],
+      "weight_a": 0.002,
+      "weight_b": 3.0,
+      "note": "嘴比身子还长，喜欢贴着海面跳。",
+      "legacy": false,
+      "sell": 6,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_mullet",
+      "name": "鲻鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "mouth",
+      "habitat_label": "近岸水道",
+      "shadow": 4,
+      "weight": 16.0,
+      "shippable": true,
+      "legacy": false,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        30.0,
+        60.0
+      ],
+      "weight_a": 0.011,
+      "weight_b": 3.0,
+      "sell": 7,
+      "sell_from": "project",
+      "note": "近岸最常见的鱼，贴着栈桥和堤坝成群游弋，一年四季都咬钩。"
+    },
+    {
+      "item": "fish_skipjack",
+      "name": "鲣鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 14.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        40.0,
+        80.0
+      ],
+      "weight_a": 0.012,
+      "weight_b": 3.0,
+      "note": "腹部有几道深色纵纹，晒干了就是木鱼花。",
+      "legacy": false,
+      "sell": 12,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_cod",
+      "name": "鳕鱼",
+      "source": "real",
+      "rarity": "common",
+      "rarity_label": "常见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 12.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        50.0,
+        110.0
+      ],
+      "weight_a": 0.008,
+      "weight_b": 3.0,
+      "note": "下颌长着一根小须，肉白得几乎没有味道。",
+      "legacy": false,
+      "sell": 10,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_crab",
+      "name": "梭子蟹",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 9.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        10.0,
+        22.0
+      ],
+      "weight_a": 0.06,
+      "weight_b": 3.0,
+      "note": "最后一对足是扁的桨叶，能在海里横着游。",
+      "legacy": false,
+      "sell": 14,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_pomfret",
+      "name": "银鲳",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 10.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        18.0,
+        35.0
+      ],
+      "weight_a": 0.018,
+      "weight_b": 3.0,
+      "note": "身子扁得像一枚硬币，刺少肉嫩。",
+      "legacy": false,
+      "sell": 12,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_croaker",
+      "name": "黄花鱼",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 11.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        40.0
+      ],
+      "weight_a": 0.011,
+      "weight_b": 3.0,
+      "note": "鳔能发声，捕捞时整船都能听见它咕咕叫。",
+      "legacy": false,
+      "sell": 14,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_triggerfish",
+      "name": "鳞鲀",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 9.0,
+      "shippable": true,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        45.0
+      ],
+      "weight_a": 0.02,
+      "weight_b": 3.0,
+      "note": "背鳍第一根棘能锁死，钻进去就再也拔不出来。",
+      "legacy": false,
+      "sell": 13,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_sea_bream",
+      "name": "黑鲷",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 10.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        50.0
+      ],
+      "weight_a": 0.016,
+      "weight_b": 3.0,
+      "note": "警惕性极高，靠岸的礁石区总能见到它。",
+      "legacy": false,
+      "sell": 15,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_octopus",
+      "name": "章鱼",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 9.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        30.0,
+        70.0
+      ],
+      "weight_a": 0.008,
+      "weight_b": 3.0,
+      "note": "三颗心脏九个大脑，被抓住了还会断腕逃生。",
+      "legacy": false,
+      "sell": 15,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_turbot",
+      "name": "多宝鱼",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 9.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        35.0,
+        65.0
+      ],
+      "weight_a": 0.014,
+      "weight_b": 3.0,
+      "note": "身体接近圆形，皮下胶质厚，清蒸最合适。",
+      "legacy": false,
+      "sell": 16,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_barramundi",
+      "name": "尖吻鲈",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "mouth",
+      "habitat_label": "近岸水道",
+      "shadow": 5,
+      "weight": 7.0,
+      "shippable": true,
+      "legacy": false,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        50.0,
+        110.0
+      ],
+      "weight_a": 0.012,
+      "weight_b": 3.0,
+      "sell": 16,
+      "sell_from": "project",
+      "note": "暖季才从河口上溯的大鱼，咬钩凶猛，是近岸最值得等的一竿。"
+    },
+    {
+      "item": "fish_yellowtail",
+      "name": "鰤鱼",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 10.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        60.0,
+        110.0
+      ],
+      "weight_a": 0.012,
+      "weight_b": 3.0,
+      "note": "冬天最肥，一条鱼身上能分出好几种吃法。",
+      "legacy": false,
+      "sell": 18,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_wahoo",
+      "name": "刺鲅",
+      "source": "real",
+      "rarity": "uncommon",
+      "rarity_label": "少见",
+      "habitat": "pier",
+      "habitat_label": "栈桥边",
+      "shadow": 5,
+      "weight": 7.0,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        80.0,
+        170.0
+      ],
+      "weight_a": 0.005,
+      "weight_b": 3.0,
+      "note": "身体细长，咬钩后第一下冲得比什么都猛。",
+      "legacy": false,
+      "sell": 16,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_abalone",
+      "name": "鲍鱼",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 3.5,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        8.0,
+        20.0
+      ],
+      "weight_a": 0.12,
+      "weight_b": 3.0,
+      "note": "壳上有一排呼吸孔，紧贴在礁石上不下来。",
+      "legacy": false,
+      "sell": 26,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_snow_crab",
+      "name": "松叶蟹",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 2,
+      "weight": 3.8,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        10.0,
+        20.0
+      ],
+      "weight_a": 0.07,
+      "weight_b": 3.0,
+      "note": "腿比身子长三倍，冬季最肥美。",
+      "legacy": false,
+      "sell": 28,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_lobster",
+      "name": "龙虾",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 3.5,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        25.0,
+        55.0
+      ],
+      "weight_a": 0.04,
+      "weight_b": 3.0,
+      "note": "两只大螯一重一轻，尾巴一弹能倒着窜出好几米。",
+      "legacy": false,
+      "sell": 30,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_angler",
+      "name": "鮟鱇",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 4,
+      "weight": 4.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        16,
+        9
+      ],
+      "length_cm": [
+        30.0,
+        70.0
+      ],
+      "weight_a": 0.03,
+      "weight_b": 3.0,
+      "note": "雌鱼头顶有一盏发光的钓竿，雄鱼只有它的一成大。",
+      "legacy": false,
+      "sell": 26,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_grouper",
+      "name": "石斑鱼",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 4.5,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        45.0,
+        95.0
+      ],
+      "weight_a": 0.016,
+      "weight_b": 3.0,
+      "note": "守在礁洞门口等吃的，一口就能吞下一只章鱼。",
+      "legacy": false,
+      "sell": 32,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_halibut",
+      "name": "大比目鱼",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 6,
+      "weight": 3.5,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        90.0,
+        200.0
+      ],
+      "weight_a": 0.011,
+      "weight_b": 3.0,
+      "note": "比目鱼里的巨无霸，一条能摆满整张餐桌。",
+      "legacy": false,
+      "sell": 30,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_moonfish",
+      "name": "月鱼",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 5,
+      "weight": 3.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        90.0,
+        180.0
+      ],
+      "weight_a": 0.014,
+      "weight_b": 3.0,
+      "note": "通体银白带着淡粉，胸鳍像一对长长的翅膀。",
+      "legacy": false,
+      "sell": 30,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_tiger_shark",
+      "name": "虎鲨",
+      "source": "real",
+      "rarity": "rare",
+      "rarity_label": "稀有",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 2.2,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        16,
+        9
+      ],
+      "length_cm": [
+        220.0,
+        380.0
+      ],
+      "weight_a": 0.007,
+      "weight_b": 3.0,
+      "note": "身上有老虎一样的横纹，牙口好得什么都咬。",
+      "legacy": false,
+      "sell": 36,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_king_crab",
+      "name": "帝王蟹",
+      "source": "real",
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 3,
+      "weight": 1.3,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        20.0,
+        45.0
+      ],
+      "weight_a": 0.08,
+      "weight_b": 3.0,
+      "note": "一只脚展开能有一米长，是蟹里的帝王。",
+      "legacy": false,
+      "sell": 48,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_manta",
+      "name": "蝠鲼",
+      "source": "real",
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 1.2,
+      "shippable": true,
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        250.0,
+        450.0
+      ],
+      "weight_a": 0.004,
+      "weight_b": 3.0,
+      "note": "张开双鳍像一架滑翔机，会跃出海面再砸下来。",
+      "legacy": false,
+      "sell": 46,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_squid_giant",
+      "name": "大王乌贼",
+      "source": "real",
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": 6,
+      "weight": 1.0,
+      "shippable": true,
+      "months": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "hours": [
+        21,
+        4
+      ],
+      "length_cm": [
+        250.0,
+        500.0
+      ],
+      "weight_a": 0.0006,
+      "weight_b": 3.0,
+      "note": "眼睛像篮球那么大，是抹香鲸最爱的食物。",
+      "legacy": false,
+      "sell": 55,
+      "sell_from": "project"
+    },
+    {
+      "item": "fish_basking_shark",
+      "name": "姥鲨",
+      "source": "real",
+      "rarity": "legend",
+      "rarity_label": "传说",
+      "habitat": "sea",
+      "habitat_label": "开阔海面",
+      "shadow": "fin",
+      "weight": 1.1,
+      "shippable": true,
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hours": [
+        0,
+        24
+      ],
+      "length_cm": [
+        300.0,
+        500.0
+      ],
+      "weight_a": 0.007,
+      "weight_b": 3.0,
+      "note": "张着大嘴在海面滤食浮游生物，性子很温顺。",
+      "legacy": false,
+      "sell": 52,
+      "sell_from": "project"
+    }
+  ]
+}

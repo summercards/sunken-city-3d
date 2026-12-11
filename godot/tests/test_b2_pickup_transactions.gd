@@ -47,9 +47,13 @@ func fixture(ocean_enabled := false, kind := "crate") -> SeaProps:
 	props.from_dict(data)
 	return props
 
+## busy 期间重入：箱与钓点两条路都必须拒绝。
+##
+## 2026-12-10 起钓点不再有「采集」那条链 —— `deplete_school` 只消费实体、不入账也不发信号，
+## 但它同样受 `_collection_busy` 约束（跨类重入仍必须拒绝）。
 func reject_nested(props: SeaProps, crate: Dictionary, school: Dictionary, label: String) -> void:
 	check(props.is_busy(), label + "：owner busy")
-	check(props.collect_crate(crate).is_empty() and not props.collect_fish(school), label + "：同类和跨类collect重入拒绝")
+	check(props.collect_crate(crate).is_empty() and not props.deplete_school(school), label + "：同类和跨类collect重入拒绝")
 	var before := props.to_dict()
 	var ocean = props.ocean
 	props.from_dict({"reset":true})
@@ -107,110 +111,107 @@ func test_capacity() -> void:
 		check(inv.count("wood") == int(before.wood) + 2 and inv.count("parts") == int(before.get("parts",0)) + 1 if row.ok else inv.all() == before, "半堆成功完整增加，失败零增加")
 		props.free()
 
+## 满包拒收 → 腾空后原目标可重试。
+##
+## 2026-12-10 起只有漂流物资走「入账」这条链：钓点改成 `deplete_school`
+## （不入账、不发信号、不看背包），所以这里不再有「鱼满包拒收」那一支，
+## 改成单独验「钓点消费一次之后同一片不能再消费第二次」。
 func test_retry() -> void:
-	for fish in [false, true]:
-		var props := fixture(true)
-		var inv := Bag.new(2)
-		inv.from_dict({"capacity":2,"counts":{"rope":20,"glass":20}})
-		props.receive_all = inv.add_all
-		props.can_receive = func(_id, _amount): return true
-		props.give_resource = func(_id, _amount) -> void: check(false, "原子拒收后不回退legacy给物")
-		var crate: Dictionary = props.crates[0]
-		var school: Dictionary = props.schools[0]
-		var before := props.to_dict()
-		check(not props.collect_fish(school) if fish else props.collect_crate(crate).is_empty(), "真实满包拒收")
-		check(props.to_dict() == before and not props.is_busy(), "满包拒收保持随机流与冷却")
-		inv.clear()
-		check(props.collect_fish(school) if fish else not props.collect_crate(crate).is_empty(), "腾空后原目标可重试")
-		check(inv.all() == ({"fish":1} if fish else {"wood":2,"parts":1}), "拒收后重试只到账一次")
-		props.free()
+	var props := fixture(true)
+	var inv := Bag.new(2)
+	inv.from_dict({"capacity":2,"counts":{"rope":20,"glass":20}})
+	props.receive_all = inv.add_all
+	props.can_receive = func(_id, _amount): return true
+	props.give_resource = func(_id, _amount) -> void: check(false, "原子拒收后不回退legacy给物")
+	var crate: Dictionary = props.crates[0]
+	var school: Dictionary = props.schools[0]
+	var before := props.to_dict()
+	check(props.collect_crate(crate).is_empty(), "真实满包拒收")
+	check(props.to_dict() == before and not props.is_busy(), "满包拒收保持随机流与冷却")
+	inv.clear()
+	check(not props.collect_crate(crate).is_empty(), "腾空后原目标可重试")
+	check(inv.all() == {"wood":2,"parts":1}, "拒收后重试只到账一次")
+	check(props.deplete_school(school) and inv.all() == {"wood":2,"parts":1}, "钓点消费不入账也不发信号")
+	check(not props.deplete_school(school), "同一片钓点不能重复消费")
+	props.free()
 
 func test_callbacks() -> void:
 	for ocean_enabled in [false, true]:
-		for fish in [false, true]:
-			var props := fixture(ocean_enabled)
-			var inv := Bag.new(8)
-			var crate: Dictionary = props.crates[0]
-			var school: Dictionary = props.schools[0]
-			var before := props.to_dict()
-			var events := {"receive":0,"changed":0,"success":0}
-			props.give_resource = func(_id, _amount): check(false, "原子路径不得调用legacy give")
-			props.can_receive = func(_id, _amount): check(false, "原子路径不依赖逐项预检"); return false
-			props.receive_all = func(reward: Dictionary) -> bool:
-				events.receive += 1
-				reject_nested(props, crate, school, "receive_all")
-				check(props.to_dict() == before and not crate.root.is_queued_for_deletion() and not school.root.is_queued_for_deletion(), "入账之前实体和冷却仍完整")
-				var result: bool = inv.add_all(reward)
-				reward.clear()
-				return result
-			inv.changed.connect(func(_id, _delta):
-				events.changed += 1
-				reject_nested(props, crate, school, "Inventory.changed")
-				check(props.to_dict() == before and inv.is_busy(), "库存通知期间目标尚未消费，双owner busy")
-				check(inv.count("fish") == 1 if fish else inv.count("wood") == 2 and inv.count("parts") == 1, "首个changed已经可见完整奖励")
-			)
-			var success := func():
-				events.success += 1
-				reject_nested(props, crate, school, "成功信号")
-				check(not inv.is_busy(), "库存已释放而拾取owner仍busy")
-				var target: Dictionary = school if fish else crate
-				check(target.root.is_queued_for_deletion(), "成功信号看到目标已消费")
-				check(props.ocean.missing.has(target.slot) if ocean_enabled else (props._pending_fish.size() == 1 if fish else props._pending.size() == 1), "成功信号看到冷却已提交")
-			props.collected.connect(func(_kind, _label, reward): success.call(); reward.clear())
-			props.fish_collected.connect(func(_label): success.call())
-			var accepted: bool
-			if fish: accepted = props.collect_fish(school)
-			else:
-				var got := props.collect_crate(crate)
-				accepted = got.get("reward", {}) == {"wood":2,"parts":1}
-			check(accepted and events.receive == 1 and events.success == 1 and events.changed == (1 if fish else 2) and not props.is_busy(), "全部回调重入不重复且返回reward不受回调篡改")
-			props.free()
-	for fish in [false, true]:
-		var props := fixture(true)
+		var props := fixture(ocean_enabled)
+		var inv := Bag.new(8)
 		var crate: Dictionary = props.crates[0]
 		var school: Dictionary = props.schools[0]
 		var before := props.to_dict()
-		props.receive_all = func(reward):
-			reject_nested(props, crate, school, "拒收端口")
+		var events := {"receive":0,"changed":0,"success":0}
+		props.give_resource = func(_id, _amount): check(false, "原子路径不得调用legacy give")
+		props.can_receive = func(_id, _amount): check(false, "原子路径不依赖逐项预检"); return false
+		props.receive_all = func(reward: Dictionary) -> bool:
+			events.receive += 1
+			reject_nested(props, crate, school, "receive_all")
+			check(props.to_dict() == before and not crate.root.is_queued_for_deletion() and not school.root.is_queued_for_deletion(), "入账之前实体和冷却仍完整")
+			var result: bool = inv.add_all(reward)
 			reward.clear()
-			return false
-		props.blocked.connect(func(_reason): reject_nested(props, crate, school, "blocked"))
-		check(not props.collect_fish(school) if fish else props.collect_crate(crate).is_empty(), "端口失败明确拒收")
-		check(props.to_dict() == before and not crate.root.is_queued_for_deletion() and not school.root.is_queued_for_deletion() and not props.is_busy(), "失败及blocked重入后现场完全保留")
+			return result
+		inv.changed.connect(func(_id, _delta):
+			events.changed += 1
+			reject_nested(props, crate, school, "Inventory.changed")
+			check(props.to_dict() == before and inv.is_busy(), "库存通知期间目标尚未消费，双owner busy")
+			check(inv.count("wood") == 2 and inv.count("parts") == 1, "首个changed已经可见完整奖励")
+		)
+		var success := func():
+			events.success += 1
+			reject_nested(props, crate, school, "成功信号")
+			check(not inv.is_busy(), "库存已释放而拾取owner仍busy")
+			check(crate.root.is_queued_for_deletion(), "成功信号看到目标已消费")
+			check(props.ocean.missing.has(crate.slot) if ocean_enabled else props._pending.size() == 1, "成功信号看到冷却已提交")
+		props.collected.connect(func(_kind, _label, reward): success.call(); reward.clear())
+		var got := props.collect_crate(crate)
+		var accepted: bool = got.get("reward", {}) == {"wood":2,"parts":1}
+		check(accepted and events.receive == 1 and events.success == 1 and events.changed == 2 and not props.is_busy(), "全部回调重入不重复且返回reward不受回调篡改")
 		props.free()
+	var props := fixture(true)
+	var crate: Dictionary = props.crates[0]
+	var school: Dictionary = props.schools[0]
+	var before := props.to_dict()
+	props.receive_all = func(reward):
+		reject_nested(props, crate, school, "拒收端口")
+		reward.clear()
+		return false
+	props.blocked.connect(func(_reason): reject_nested(props, crate, school, "blocked"))
+	check(props.collect_crate(crate).is_empty(), "端口失败明确拒收")
+	check(props.to_dict() == before and not crate.root.is_queued_for_deletion() and not school.root.is_queued_for_deletion() and not props.is_busy(), "失败及blocked重入后现场完全保留")
+	props.free()
 
 func test_legacy() -> void:
 	var props := fixture(false)
 	var calls := {"preflight":0,"give":0}
 	var crate: Dictionary = props.crates[0]
-	var school: Dictionary = props.schools[0]
 	props.give_resource = func(_id, _amount) -> void: calls.give += 1
 	props.can_receive = func(_id, _amount): calls.preflight += 1; return true
 	var before := props.to_dict()
 	check(props.collect_crate(crate).is_empty() and props.to_dict() == before and calls.give == 0 and calls.preflight == 0, "legacy复合奖励安全拒绝，不能伪造合并原子保证")
 	props.free()
-	for fish in [false, true]:
-		props = fixture(false, "planks")
-		crate = props.crates[0]
-		school = props.schools[0]
-		var inv := Bag.new(2)
-		props.can_receive = func(id, amount):
-			reject_nested(props, crate, school, "legacy预检")
-			return inv.can_add(id, amount)
-		props.give_resource = func(id, amount) -> void:
-			reject_nested(props, crate, school, "legacy Void给物")
-			inv.add(id, amount)
-		check(props.collect_fish(school) if fish else not props.collect_crate(crate).is_empty(), "legacy单资源预检+保证完整Void给物保持兼容")
-		check(inv.all() == ({"fish":1} if fish else {"wood":3}) and not props.is_busy(), "legacy单资源实际数量准确")
-		props.free()
+	props = fixture(false, "planks")
+	crate = props.crates[0]
+	var school: Dictionary = props.schools[0]
+	var inv := Bag.new(2)
+	props.can_receive = func(id, amount):
+		reject_nested(props, crate, school, "legacy预检")
+		return inv.can_add(id, amount)
+	props.give_resource = func(id, amount) -> void:
+		reject_nested(props, crate, school, "legacy Void给物")
+		inv.add(id, amount)
+	check(not props.collect_crate(crate).is_empty(), "legacy单资源预检+保证完整Void给物保持兼容")
+	check(inv.all() == {"wood":3} and not props.is_busy(), "legacy单资源实际数量准确")
+	props.free()
 	props = fixture(false, "planks")
 	before = props.to_dict()
 	props.can_receive = func(_id, _amount): return false
-	props.give_resource = func(_id, _amount) -> void: check(false, "预检失败不能给物")
-	check(props.collect_crate(props.crates[0]).is_empty() and not props.collect_fish(props.schools[0]) and props.to_dict() == before, "legacy预检拒绝保留箱和鱼")
+	props.give_resource = func(_id, _amount): check(false, "预检失败不能给物")
+	check(props.collect_crate(props.crates[0]).is_empty() and props.schools.size() == 1 and props.to_dict() == before, "legacy预检拒绝保留箱与钓点")
 	props.can_receive = Callable()
 	props.give_resource = Callable()
-	check(props.collect_crate(props.crates[0]).is_empty() and not props.collect_fish(props.schools[0]), "未装配任一入账端口安全拒绝")
+	check(props.collect_crate(props.crates[0]).is_empty() and props.schools.size() == 1, "未装配任一入账端口安全拒绝")
 	props.free()
 
 func test_restore() -> void:
@@ -224,13 +225,13 @@ func test_restore() -> void:
 		registry.register("inventory",inv.to_dict,inv.from_dict,{},inv.to_dict(),Callable(),[inv])
 		var before := registry.capture()
 		props.collect_crate(props.crates[0])
-		props.collect_fish(props.schools[0])
+		props.deplete_school(props.schools[0])
 		var after := registry.capture()
 		check(registry.restore(before).ok and registry.capture() == before, "正常恢复收取前的实体/随机流/库存")
 		props.collect_crate(props.crates[0])
-		props.collect_fish(props.schools[0])
+		props.deplete_school(props.schools[0])
 		check(registry.capture() == after, "恢复后再次收取产生完全一致的奖励与冷却随机流")
-		check(registry.restore(after).ok and props.crates.is_empty() and props.schools.is_empty() and inv.all() == {"wood":2,"parts":1,"fish":1}, "恢复收取后快照不会复活已消费目标")
+		check(registry.restore(after).ok and props.crates.is_empty() and props.schools.is_empty() and inv.all() == {"wood":2,"parts":1}, "恢复收取后快照不会复活已消费目标")
 		props.free()
 
 func test_main_save() -> void:

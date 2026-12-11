@@ -1,0 +1,83 @@
+{
+  "asset_id": "SEA-ITEM-FISHING-ROD",
+  "name": "手作钓鱼竿",
+  "asset_key": "fishing_rod",
+  "domain": "items",
+  "category": "fishing_gear",
+  "category_label": "钓鱼装备",
+  "stage": "source_ready",
+  "version": "v001",
+  "source": "art_source/items/fishing_rod/v001/fishing_rod.blend",
+  "source_sha256": "9a2beac6a90c88c2bc80ab6fff8007a6a2749ca51a4196d399d040106cca0dd0",
+  "manifest": "art_source/items/fishing_rod/v001/fishing_rod.manifest.json",
+  "runtime_path": "godot/assets/models/items/fishing_rod/v001/fishing_rod.glb",
+  "runtime_sha256": "1d15959660da9fe6132d389f18afb0a28e65af26ca02db0be15114eae2a84cad",
+  "prefab": null,
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "right_hand_grip",
+  "front_axis": "rod along +Y; reel and guides face -Z",
+  "brief": "软木握把、竹色竿身与青蓝绕线轮；右手握点在原点，上半段可绕关节弯竿",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-FISHING-ROD",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://assets/models/items/fishing_rod/v001/fishing_rod.glb",
+  "godot_bounds": [
+    [
+      -0.061,
+      -0.16,
+      -0.119
+    ],
+    [
+      0.0302,
+      1.7042,
+      0.0212
+    ]
+  ],
+  "markers": {
+    "GripRight": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "GripLeft": [
+      0.0,
+      0.28,
+      0.0
+    ],
+    "Reel": [
+      0.0,
+      0.14,
+      -0.075
+    ],
+    "ReelCrank": [
+      -0.048,
+      0.09,
+      -0.075
+    ],
+    "LineStart": [
+      0.0,
+      0.1688,
+      -0.1038
+    ],
+    "Upper": [
+      0.0,
+      1.12,
+      0.0
+    ],
+    "Tip": [
+      0.0,
+      0.5799999999999998,
+      -0.009999999999999998
+    ]
+  },
+  "bend_joint_y": 1.12,
+  "rod_length_m": 1.8599999999999999,
+  "parts": 25,
+  "triangles": 3728,
+  "roles": [
+    "SEA_Gloss",
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "geometry_sha256": "4ab8134401d6ecc17fbf404ad660898196400294947c9b8cfd36b64cd7f3a4df"
+}

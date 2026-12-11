@@ -57,8 +57,9 @@ func run() -> void:
 	check(not has_slot(wood_slot),"90 real animation seconds do not bypass the world clock")
 	var school: Dictionary = props.schools[0]
 	var fish_slot: String = school.slot
-	check(props.collect_fish(school),"fish collection succeeds")
-	check(not props.collect_fish(school),"stale fish cannot pay twice")
+	# 2026-12-10 起钓点不再有「采集」那条链：`deplete_school` 只消费实体，不入账也不发信号。
+	check(props.deplete_school(school),"fish spot is consumed by one rod")
+	check(not props.deplete_school(school),"consumed spot cannot be taken twice")
 	var second: Dictionary = props.crates[0]
 	props.collect_crate(second)
 	check(not is_equal_approx(due,float(props.ocean.missing[second.slot])),"bundles draw independent random replenishment times")
@@ -83,7 +84,7 @@ func run() -> void:
 	sync(2,8,main.boat.position)
 	crate=props.crates[0]; school=props.schools[0]
 	wood_slot=crate.slot; fish_slot=school.slot
-	props.collect_crate(crate); props.collect_fish(school)
+	props.collect_crate(crate); props.deplete_school(school)
 	var captured: Dictionary = Save.encode(main)
 	check(Save.write("user://ocean-pickups.json",main).ok,"distant population and game-hour deadlines write to disk")
 	var loaded: Dictionary = Save.read("user://ocean-pickups.json")
@@ -116,15 +117,16 @@ func run() -> void:
 	check(migrated.ok,"legacy save without ocean fields migrates: "+str(migrated.get("reason","")))
 	check(props.ocean.missing.has("0:0:wood:5") and props.ocean.missing.has("0:0:fish:3"),"legacy collected slots remain depleted with new schedule")
 	Save.restore(main,captured)
+	# 满包只对**打捞**生效：钓点已经不看背包了（那一竿成不成由 FishingService 决定）。
 	economy.inventory.from_dict({"capacity":1,"counts":{"wood":999}})
-	var count_before: int = props.schools.size()
+	var count_before: int = props.crates.size()
 	var missing_before: Dictionary = props.ocean.missing.duplicate(true)
 	main.pickup_progress.clear()
-	check(not props.collect_fish(props.schools[0]) and props.schools.size()==count_before and props.ocean.missing==missing_before,"full bag preserves target and refresh state")
+	check(props.collect_crate(props.crates[0]).is_empty() and props.crates.size()==count_before and props.ocean.missing==missing_before,"full bag preserves target and refresh state")
 	check(main.pickup_progress.rewards.is_empty(),"failed receipt produces no floating reward")
 	Save.restore(main,captured)
 	main.pickup_progress.clear()
-	props.collect_fish(props.schools[0])
+	props.collect_crate(props.crates[0])
 	check(main.pickup_progress.rewards.size()==1,"successful receipt creates exactly one item effect")
 	main.pickup_progress.tick(0.2)
 	var row: Control = main.pickup_progress.rewards[0].node
@@ -143,7 +145,8 @@ func run() -> void:
 	sync(3,6.9)
 	crate=props.crates[0]
 	main.boat.place_at(crate.base+Vector3(1.2,0,0),0)
-	main._begin_pick_sail({"type":"crate","item":crate})
+	main._pending_pick = {"type":"crate","item":crate}
+	main._begin_pick_gather()
 	main._update_pickup_progress(0)
 	check(main._pick_phase==main.PICK_PHASE_GATHERING,"stationary nearby target enters gathering")
 	main.world_clock.from_dict({"day":3,"seconds":7*3600,"day_length":1200})

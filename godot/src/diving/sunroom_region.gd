@@ -112,8 +112,6 @@ func _ready() -> void:
 	$Atmosphere/LightShafts.visibility_changed.connect(_update_shaft_visibility)
 	_update_shaft_visibility()
 	_apply_underwater_light()
-	for school in $FishSchools.get_children():
-		school.apply_underwater_materials(MaterialLib)
 	$Water.show()
 	collision_runtime = RegionCollision.new()
 	collision_runtime.name = "RegionCollision"
@@ -199,6 +197,31 @@ func sample_underwater_optical_time(time: float) -> void:
 	for mat in _palette_materials:
 		mat.set_shader_parameter("elapsed", time)
 
+
+## 鱼群路径发射器（FishPaths 下的每个 Path3D/Emitter）。
+## 材质已由发射器自己向 MaterialLib 登记，这里只负责推进时钟与统一取样。
+func fish_emitters() -> Array:
+	var out: Array = []
+	var paths := get_node_or_null("FishPaths")
+	if paths == null:
+		return out
+	for path in paths.get_children():
+		var emitter := path.get_node_or_null("Emitter")
+		if emitter != null:
+			out.append(emitter)
+	return out
+
+
+## 把所有鱼群冻结在指定时刻（逐帧比对、截图与测试用）。
+func sample_fish(time: float) -> void:
+	for emitter in fish_emitters():
+		emitter.sample(time)
+
+
+## 海床沙层（SeabedSand）。网格是离线烘焙产物，这里只负责推进压痕与扬沙。
+func seabed_sand() -> Node:
+	return get_node_or_null("SeabedSand")
+
 func _update_underwater_view() -> void:
 	var viewer_y: float = dive_position().y if _diving else $Camera.global_position.y
 	var view_depth := maxf(0.0, water_level - viewer_y)
@@ -215,6 +238,9 @@ func _update_underwater_view() -> void:
 		mat.set_shader_parameter("region_view_depth", view_depth)
 		mat.set_shader_parameter("dive_depth", view_depth)
 	$Atmosphere.set_view_depth(view_depth)
+	var sand := seabed_sand()
+	if sand != null:
+		sand.set_view(view_depth, water_level)
 	# 天空 cubemap 已经乘 uw_depth_light 与 sun_strength；环境能量只保留一次固定的浅层基准。
 	# 不在 CPU 侧重复乘深度/夜间系数，避免 10–20m 被二次压暗；曝光、头灯和设施灯不变。
 	_environment.ambient_light_energy = 2.6 / PI
@@ -365,6 +391,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or not is_visible_in_tree(): return
 	_clock+=delta
 	_update_underwater_view()
+	_update_seabed_sand(delta)
 	if _notice != null:
 		var viewer_y: float = dive_position().y if _diving else $Camera.global_position.y
 		_notice.text="水深 %.1f 米 · 旧城 240 × 240 米" % maxf(0.0,water_level-viewer_y)
@@ -747,12 +774,14 @@ func _build_dive_lamp() -> void:
 	_lamp.shadow_enabled = false
 	$Camera.add_child(_lamp)
 
-func surface() -> void:
-	if dive_controller != null:
-		dive_controller.request_surface()
+## 地图层适配端口：沿用旧语义强制进入 exit；玩家“只能在水面附近上浮”由
+## DiveSession 的公开命令先做门禁，不在地图层重复限制测试/工具。
+func surface() -> bool:
+	return bool(dive_controller.request_surface(true)) if dive_controller != null else false
 
 func abort_to_surface() -> void:
-	surface()
+	# 失败/回滚收束不受玩家「深处先自动上浮」门禁限制。
+	if dive_controller != null: dive_controller.abort_to_surface()
 
 func _finish_dive() -> void:
 	_diving = false
@@ -795,6 +824,18 @@ func move_viewer(displacement: Vector3) -> Vector3:
 
 func set_viewer_position(world_position: Vector3) -> void:
 	dive_set_position(world_position)
+
+## 沙层压痕与扬沙只在真正潜水时推进；预览机位不留下脚印。
+func _update_seabed_sand(delta: float) -> void:
+	var sand := seabed_sand()
+	if sand == null or not _diving or dive_controller == null:
+		return
+	var state: Dictionary = dive_controller.snapshot()
+	var response: Dictionary = state.get("swim_response", {})
+	var position: Vector3 = state.get("position", dive_position())
+	var speed: float = float(state.get("speed", 0.0))
+	sand.update_sand(delta, position, float(response.get("bottom_clearance", 99.0)), speed)
+
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or _diving: return

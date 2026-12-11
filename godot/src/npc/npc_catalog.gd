@@ -5,11 +5,12 @@ const BASE := "res://assets/data/npc/"
 const AvatarCatalog = preload("res://src/avatar/avatar_catalog.gd")
 const AvatarProfile = preload("res://src/avatar/avatar_profile.gd")
 const DialogueRunner = preload("res://src/npc/npc_dialogue_runner.gd")
+const Items = preload("res://src/inventory/item_db.gd")
 static var _data: Dictionary = {}
 
 static func _load() -> void:
 	if not _data.is_empty(): return
-	for pair in [["roster", PATH], ["dialogues", BASE + "dialogues.json"], ["events", BASE + "events.json"], ["requests", BASE + "requests.json"], ["residences", BASE + "residences.json"], ["items", "res://assets/data/items.json"]]:
+	for pair in [["roster", PATH], ["dialogues", BASE + "dialogues.json"], ["events", BASE + "events.json"], ["requests", BASE + "requests.json"], ["residences", BASE + "residences.json"]]:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(pair[1]))
 		_data[pair[0]] = parsed if parsed is Dictionary else {}
 
@@ -87,11 +88,7 @@ static func dialogues() -> Array:
 static func get_event(id: String) -> Dictionary: return _find(events(), id)
 static func get_request(id: String) -> Dictionary: return _find(requests(), id)
 static func item_ids() -> Array:
-	_load()
-	var out: Array = []
-	for item in _data.items.get("items", []):
-		if item.get("category") != "currency": out.append(item.id)
-	return out
+	return Items.definition_ids().filter(func(id: String) -> bool: return not Items.is_currency(id))
 
 static func _find(rows: Array, id: String) -> Dictionary:
 	for row in rows:

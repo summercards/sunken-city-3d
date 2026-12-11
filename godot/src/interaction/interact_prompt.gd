@@ -19,7 +19,15 @@ signal action_requested
 var shortcut := ""
 ## A nearby but unsafe berth can explain why without displaying an E action.
 var unavailable_hint := ""
+## 只画键位徽标：不画底板、不画文字、不画进度条。
+##
+## 2026-12-09 用户要求钓鱼时「屏幕上只要有 e 快捷键提醒就好了」。钓鱼的反馈交给
+## 水花 / 浮漂 / 鱼影这些世界里的东西，UI 上只留一个 E 字样 —— 底板和文案会把
+## 画面下半幅挡掉，正好压住落水点。
+var badge_only := false
 var _panel: PanelContainer
+var _box: VBoxContainer
+var _badge: PanelContainer
 var _key_label: Button
 var _text: Label
 var _bar: ProgressBar
@@ -28,6 +36,26 @@ var _font: Font
 var _blocked_left := 0.0
 var _last_text := ""
 var _finish_left := 0.0
+## badge_only 下徽标放在屏幕底部偏上一点（贴底会被「视野 %」徽标压住）。
+const BADGE_ONLY_BOTTOM := -78
+## badge_only 下那块面板收成多宽多高（像素）。
+##
+## 2026-12-10 用户反馈「按 e 的那个对话框太大了，做成小的按钮图标即可」。
+## 完整面板是 490×88（`island_presenters` 还会再撑到 720×110），外加一张奶油色的
+## 「纸」把整个屏幕下半幅横成一条。徽标模式下把面板收成一个小方块，
+## 纸由 `paper_hidden` 撤掉，屏幕上只剩一个 40 px 左右的圆角 E 键。
+const BADGE_ONLY_SIZE := 64.0
+## badge_only 的键位字号。完整面板里是 12 px（小字配长文案），徽标里没有文案可配，
+## 26 px 才读得出「按 E」。
+const BADGE_ONLY_FONT := 26
+## 当前是否处于徽标布局。用来「进入时记下完整布局、退出时原样还原」——
+## 完整布局的偏移量由 `island_presenters` 在 attach 时改过（±360 / -205~-95），
+## 这里不能写死成自己的初值。
+var _badge_applied := false
+var _full_left := -245.0
+var _full_top := -252.0
+var _full_right := 245.0
+var _full_bottom := -164.0
 
 ## 主动切换焦点时立刻显示新目标，不让上一格的拒绝/成功提示遮住当前选择。
 func focus_changed(_spot: Node3D) -> void:
@@ -75,6 +103,7 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 5)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(box)
+	_box = box
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -85,7 +114,10 @@ func _ready() -> void:
 	var badge := PanelContainer.new()
 	badge.add_theme_stylebox_override("panel", _badge_style())
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	badge.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_child(badge)
+	_badge = badge
 	_key_label = Button.new()
 	_key_label.focus_mode = Control.FOCUS_NONE
 	_key_label.text = "操作"
@@ -128,8 +160,14 @@ func _process(delta: float) -> void:
 
 ## 每帧从 Interactor 同步显示状态。
 func update_from(actor: Node) -> void:
+	# 关掉时也要把徽标布局还原：下一次以完整面板出现时不能带着上一次的收窄尺寸。
+	if not enabled or not badge_only:
+		_restore_full_layout()
 	if not enabled:
 		visible = false
+		return
+	if badge_only:
+		_apply_badge_only()
 		return
 	if _finish_left > 0.0: return
 	_fill.bg_color = Color("#8edbb3")
@@ -175,11 +213,109 @@ func flash_blocked(reason: String) -> void:
 	if not enabled: return
 	if _text == null:
 		return
+	if badge_only:
+		# 只有徽标时没有文字可改色，闪一下徽标边框代替 —— 但不强行切回完整面板，
+		# 那会把刚清掉的底板又弹回来。
+		visible = true
+		return
 	visible = true
 	_blocked_left = 1.6
 	_text.add_theme_color_override("font_color", BLOCK_COLOR)
 	_text.text = reason
 	_bar.value = 0.0
+
+
+## 只画徽标：整块面板收成一个小方块，文字与进度条收起，奶油色的「纸」撤掉。
+##
+## 2026-12-10 用户反馈「按 e 的那个对话框太大了，做成小的按钮图标即可」：
+## 完整面板是 490×88（`island_presenters` 还会再撑到 720×110），外面还套一张奶油纸，
+## 屏幕下半幅被横成一条。这里把面板收成 `BADGE_ONLY_SIZE` 见方、纸用
+## `paper_hidden` 撤掉，屏幕上只剩一个圆角 E 键。
+func _apply_badge_only() -> void:
+	if not _badge_applied:
+		# 完整布局的偏移量由 `island_presenters` 在 attach 时改过，这里不能写死初值 ——
+		# 进入徽标前先记下当前值，退出时原样还原。
+		_full_left = _panel.offset_left
+		_full_top = _panel.offset_top
+		_full_right = _panel.offset_right
+		_full_bottom = _panel.offset_bottom
+		_badge_applied = true
+	_panel.add_theme_stylebox_override("panel", _ghost_style())
+	_panel.set_meta("paper_hidden", true)
+	_panel.offset_left = -BADGE_ONLY_SIZE * 0.5
+	_panel.offset_right = BADGE_ONLY_SIZE * 0.5
+	_panel.offset_top = BADGE_ONLY_BOTTOM - BADGE_ONLY_SIZE
+	_panel.offset_bottom = BADGE_ONLY_BOTTOM
+	_text.visible = false
+	_bar.visible = false
+	if _badge != null:
+		_badge.add_theme_stylebox_override("panel", _badge_only_style())
+	# 键位本身退成「只有一个字」：它自己那块默认的灰按钮底板留在里面，
+	# 外面再套一个圆角键帽就成了「按钮里还有个按钮」。
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		_key_label.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	_key_label.visible = true
+	_key_label.disabled = false
+	_key_label.text = "E"
+	_key_label.add_theme_font_size_override("font_size", BADGE_ONLY_FONT)
+	_key_label.add_theme_color_override("font_color", Color("#fff9e7"))
+	if not visible:
+		visible = true
+
+
+## 从 badge_only 回到完整面板：位置、纸、键位字号与键位底板全部还原。
+##
+## 只在真的从徽标退出来时动一次（`_badge_applied`），不是每帧重刷 ——
+## 完整布局归 `island_presenters` 与本文件 `_ready()` 管，反复覆盖会把别人的样式刷掉。
+func _restore_full_layout() -> void:
+	if not _badge_applied:
+		return
+	_badge_applied = false
+	_panel.add_theme_stylebox_override("panel", _panel_style())
+	_panel.set_meta("paper_hidden", false)
+	_panel.offset_left = _full_left
+	_panel.offset_top = _full_top
+	_panel.offset_right = _full_right
+	_panel.offset_bottom = _full_bottom
+	_text.visible = true
+	if _badge != null:
+		_badge.add_theme_stylebox_override("panel", _badge_style())
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		_key_label.remove_theme_stylebox_override(state)
+	_key_label.remove_theme_color_override("font_color")
+	_key_label.add_theme_font_size_override("font_size", 12)
+
+
+## badge_only 用的全透明底板：PanelContainer 仍然占位（保持锚点与居中），
+## 但不再画任何东西，屏幕上就只剩一个徽标。内容边距归零，让徽标占满整个小方块。
+func _ghost_style() -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0, 0, 0, 0)
+	s.border_color = Color(0, 0, 0, 0)
+	s.set_border_width_all(0)
+	s.set_corner_radius_all(0)
+	s.content_margin_left = 0
+	s.content_margin_right = 0
+	s.content_margin_top = 0
+	s.content_margin_bottom = 0
+	return s
+
+
+## badge_only 用的键帽：大圆角 + 奶油描边，读起来是「一个按钮」而不是「一条底板上的一块」。
+func _badge_only_style() -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = KEY_BG
+	s.border_color = Color(1.0, 0.976, 0.906, 0.92)
+	s.set_border_width_all(3)
+	s.set_corner_radius_all(22)
+	s.corner_detail = 12
+	s.anti_aliasing = true
+	s.anti_aliasing_size = 1.5
+	s.content_margin_left = 0
+	s.content_margin_right = 0
+	s.content_margin_top = 0
+	s.content_margin_bottom = 0
+	return s
 
 
 func _label(text: String, size: int, color: Color) -> Label:

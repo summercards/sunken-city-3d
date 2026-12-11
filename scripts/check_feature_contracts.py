@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -281,6 +282,12 @@ def check(sync=False):
         ids = [str(x[primary_key]) for x in values] if valid_rows else []
         require(ids == table['ids'] and len(ids) == len(set(ids)), 'content ID drift/duplicate ' + table['path'])
         require(table['owner'] in {r['feature_id'] for r in rows}, 'unknown content owner')
+    # 正式契约与单件制作共用同一校验，不复制收藏品的字段、能力或资源规则。
+    collectibles = subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/collectibles.py'), 'check'],
+                                  cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+    if collectibles.returncode:
+        lines = (collectibles.stderr or collectibles.stdout).splitlines()
+        issues.extend('SEA-KEEPSAKE: ' + line for line in (lines or ['收藏品总表检查失败']))
     target = ROOT / 'docs/generated/feature_index.json'
     value = {'generated_from': 'GDD_V1.0.md + individual feature ledgers; DO NOT EDIT', 'features': projected}
     if not issues and sync:

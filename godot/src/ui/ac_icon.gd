@@ -2,6 +2,7 @@ extends Button
 ## Procedural icon tile. All state here is presentation-only.
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const ItemDB = preload("res://src/inventory/item_db.gd")
+const FishSymbol = preload("res://src/ui/fish_symbol.gd")
 const INK := Cozy.INK
 const BLUE := Color("#4E9FC4")
 var kind := "fish"
@@ -186,6 +187,12 @@ func _draw_symbol(id: String, p: Vector2) -> void:
 	var art: Texture2D = preload("res://src/ui/illustrated_icons.gd").texture(id)
 	if art:
 		draw_texture_rect(art,Rect2(p-Vector2(36,36),Vector2(72,72)),false)
+		return
+	# 鱼种：按物品表的色与形态现画一张，不为 80 种鱼各做一张 PNG。
+	# 手绘贴图只覆盖通用图标（`item_fish.png`）；具体鱼种走 FishSymbol，
+	# 它同时服务图鉴格子与详情页（那些宿主是 TextureRect，不是本 Button）。
+	if FishSymbol.handles(id):
+		FishSymbol.draw(self, id, p)
 		return
 	if ItemDB.is_keepsake(id):
 		var tint := ItemDB.color(id)

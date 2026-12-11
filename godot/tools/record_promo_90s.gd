@@ -437,7 +437,7 @@ func run() -> void:
 
 	# ── P. surface ───────────────────────────────────────────────────────
 	mark("P")
-	main.dive.surface()
+	main.dive.debug_surface()
 	await wait_until(func() -> bool: return not main.dive.active, 300)
 	await w(10)
 	await till(sec(70.6))

@@ -173,19 +173,26 @@ func run() -> void:
 		"复位回到出厂朝向（%.2f / %.2f）" % [restored.x, restored.y])
 
 	# ---- 8. 天空盒：按段调 ---------------------------------------------------
-	var sky_mat := env.sky.sky_material as ProceduralSkyMaterial
-	check(sky_mat != null, "环境挂的是 ProceduralSkyMaterial（天空盒可调）")
-	if sky_mat != null:
+	# 声明成 `Material` 而不是 `ProceduralSkyMaterial`：2026-12-09 起环境挂的是
+	# 带云的 `OceanSkyMaterial`，`as ProceduralSkyMaterial` 会静默返回 null，于是
+	# 这一整段被 `if sky_mat != null` 跳过 —— 探针照样全绿，天空盒按段调却再也
+	# 没人验。两种材质都靠同名属性桥接，读写统一走 `get()`。
+	var sky_mat := env.sky.sky_material as Material
+	check(sky_mat != null and (sky_mat is ProceduralSkyMaterial or sky_mat is OceanSkyMaterial),
+		"环境挂的是可调的天空材质（%s）" % (sky_mat.get_class() if sky_mat != null else "<null>"))
+	if sky_mat != null and (sky_mat is ProceduralSkyMaterial or sky_mat is OceanSkyMaterial):
 		grade._pick_slot("slot", "sunset")
 		await frames(4)
 		grade._light_write("sky_horizon", Color(1.0, 0.30, 0.10))
 		await frames(4)
-		check(sky_mat.sky_horizon_color.is_equal_approx(Color(1.0, 0.30, 0.10)),
-			"天空盒地平线色真写进材质（%s）" % sky_mat.sky_horizon_color.to_html(false))
+		var sunset_horizon: Color = sky_mat.get("sky_horizon_color")
+		check(sunset_horizon.is_equal_approx(Color(1.0, 0.30, 0.10)),
+			"天空盒地平线色真写进材质（%s）" % sunset_horizon.to_html(false))
 		grade._pick_slot("slot", "noon")
 		await frames(4)
-		check(not sky_mat.sky_horizon_color.is_equal_approx(Color(1.0, 0.30, 0.10)),
-			"正午的天空没被夕阳的改动染上（%s）" % sky_mat.sky_horizon_color.to_html(false))
+		var noon_horizon: Color = sky_mat.get("sky_horizon_color")
+		check(not noon_horizon.is_equal_approx(Color(1.0, 0.30, 0.10)),
+			"正午的天空没被夕阳的改动染上（%s）" % noon_horizon.to_html(false))
 		check(rig.offset_count("spring", "clear", "sunset") > 0, "夕阳段记下了天空盒偏移")
 
 	# ---- 9. 水面：海水色也按段调 ---------------------------------------------

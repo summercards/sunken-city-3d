@@ -58,6 +58,35 @@ func run() -> void:
 	check(view.visible and not view.actions.visible,"Esc closes item choices before shipping view")
 	await action(1,"fish")
 	check(economy.count("fish")==4 and not economy.daily.query().items.has("fish"),"mouse withdraw restores fish")
+	var collectible_ids := ["keepsake_question_box", "keepsake_question_box_worn", "keepsake_question_box_broken"]
+	var prices := [48, 30, 13]
+	var crop_pending: int = economy.daily.query().expected
+	for i in collectible_ids.size():
+		var id: String = collectible_ids[i]
+		economy.inventory.add(id, 1)
+		view.refresh("shipping")
+		var tile := slot(0, id)
+		check(tile != null and tile.modulate.a == 1.0, "收藏品格可出货 " + id)
+		check(main.hud._pocket_options(id).any(func(option): return option.id == "ship"), "背包有出货选项 " + id)
+		if tile == null: continue
+		view.select(0, view.slots[0].find(tile));view.show_actions()
+		check(view.action_body.get_children().any(func(node): return node is Label and node.text == "出货单价 %d 瓶盖" % prices[i]), "气泡显示该品相单价 " + id)
+		var buttons: Array[Button] = view.action_buttons()
+		check(not buttons.is_empty(), "收藏品放入按钮可用 " + id)
+		if not buttons.is_empty(): buttons[0].pressed.emit()
+		await process_frame
+		check(economy.daily.query().items.get(id, 0) == 1 and economy.count(id) == 0, "界面放入该品相 " + id)
+	check(economy.coins == coins and economy.daily.query().expected == crop_pending + 91 and view.total.text.contains("待收 %d" % (crop_pending + 91)), "界面待收金额按品相合计且不立即付款")
+	for id in collectible_ids:
+		var tile := slot(1, id)
+		check(tile != null, "待出货格存在 " + id)
+		if tile == null: continue
+		view.select(1, view.slots[1].find(tile));view.show_actions()
+		var buttons: Array[Button] = view.action_buttons()
+		check(not buttons.is_empty(), "收藏品取回按钮可用 " + id)
+		if not buttons.is_empty(): buttons[0].pressed.emit()
+		await process_frame
+		check(economy.count(id) == 1 and not economy.daily.query().items.has(id), "界面原品相取回 " + id)
 	main.hud.close_card();main._on_click_command("storage");await process_frame
 	check(view.visible and not main.hud._panel.visible,"warehouse also uses pockets")
 	await action(0,"lettuce_seed")

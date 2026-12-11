@@ -70,7 +70,7 @@ func _glass_material(component: Node) -> ShaderMaterial:
 		var mesh_instance := node as MeshInstance3D
 		for surface in mesh_instance.mesh.get_surface_count():
 			var material: Material = mesh_instance.get_surface_override_material(surface)
-			if material is ShaderMaterial and str(material.resource_name) == "SEA_Room_Glass":
+			if material is ShaderMaterial and str(material.resource_name) in ["SEA_Room_Glass", "SEA_Room_Porch_Glass"]:
 				return material as ShaderMaterial
 	return null
 
@@ -169,11 +169,10 @@ func run() -> void:
 	# 不要求它在太阳房上 —— 玩家进屋后看不到外面，位置没有视觉含义。
 	check(room.global_position.y > 50.0, "房间远离室外所有内容（海面/屋顶/海鸥飞行层）")
 	check(not room.global_position.is_equal_approx(Vector3(2.5, 12.6, 1.0)), "房间不再压在太阳房顶上")
-	# 放大 1.5 倍：几何 1:1 建模，scale 在这里。
-	check(absf(room.scale.x - 1.5) < 0.001, "房间整体放大 1.5 倍，跟随角色 SCALE")
+	check(room.global_basis.get_scale().is_equal_approx(Vector3.ONE * (1.5 * 1.5)), "房间在上一版基础上线性放大 50%，三轴一致")
 	var floor_area: Node3D = room.get_node("WalkAreas/Walk_room_floor")
 	check(absf(floor_area.surface_y - room.global_position.y) < 0.01, "站立面高度取自房间世界高度")
-	check(room.area_at(room.global_position + Vector3(0, 1, 8), 0.6) == null, "房间外的空中不是可走面")
+	check(room.area_at(room.to_global(Vector3(0, 0, 5.0)), 0.6) == null, "前厅外的空中不是可走面")
 	check(room.area_at(room.global_position + Vector3(0, 0.05, 0), 0.5) != null, "室内中心是可走面")
 	var door = main._zone_nodes.zone1.get_node_or_null("Models/太阳能木屋/Facilities/RoomDoor")
 	check(door != null, "太阳房入口节点存在")
@@ -243,13 +242,18 @@ func run() -> void:
 	var cam_gap: float = main.cam.global_position.distance_to(room.center_position())
 	check(cam_gap < float(room.camera_pose().distance) * 1.6, "机位在房间附近（按缩放后的距离判），没飘到海上")
 	check(absf(main.cam.distance - float(room.camera_pose().distance)) < 0.05, "进屋用的是房间给的默认距离")
-	# 房间是室内：窗外与前厅外面不该有海、有天、有任何东西。
 	var sea: Node3D = main.world_root.get_node_or_null("Water")
-	check(sea != null and not sea.visible, "进屋后海面收起，窗里不会露出海")
+	check(sea != null and not sea.visible, "海面仍和室内隔离")
 	var env: Environment = (main.world_root.get_node("WorldEnvironment") as WorldEnvironment).environment
-	check(env.background_mode == Environment.BG_COLOR
-		and env.background_color.r < 0.02 and env.background_color.g < 0.02 and env.background_color.b < 0.02,
-		"进屋后世界背景是纯黑（不画天空盒）")
+	check(env.background_mode == Environment.BG_SKY and env.sky != null, "进屋仍显示昼夜天空，不再套纯黑背景")
+	var window_sun := room.get_node("Lights/WindowSun") as SpotLight3D
+	main.daylight_rig.apply(9.0)
+	await settle(2)
+	check(window_sun.is_visible_in_tree() and window_sun.light_energy > 0.5, "白天后窗有定向日光")
+	main.daylight_rig.apply(21.0)
+	await settle(2)
+	check(is_zero_approx(window_sun.light_energy), "深夜后窗的日光熄灭")
+	main.daylight_rig.apply(main.world_clock.query().hour)
 	# 海鸥不该飞进卧室。2026-11-06 用户截图里那几个白色剪影就是它们：
 	# 进屋时虽然藏了，但 `birds.set_hour` 会在时段切换时把 visible 设回去 ——
 	# 「在屋里睡一觉到天亮」正好走这条路径。这里把整条路径演一遍。
@@ -262,11 +266,12 @@ func run() -> void:
 	birds.set_hour(6.5)
 	await settle(1)
 	check(not birds.visible, "屋里跨到次日 06:30（鸟本该起飞）仍然不可见")
-	# 窗玻璃与前厅玻璃用室内玻璃实例：颜色固定深灰，不会乘上天空色盘读成蓝天。
-	var pane := _glass_material(room.get_node("Shell/WallWindow"))
-	check(pane != null and bool(pane.get_shader_parameter("interior_glass")), "窗玻璃走室内玻璃（不再取色盘 ice 格）")
-	var pane_tint: Color = pane.get_shader_parameter("tint")
-	check(pane_tint.v < 0.2, "室内玻璃是近乎无彩的深色，不会读成天空")
+	for path in ["Shell/WallWindow", "Shell/Porch"]:
+		var pane := _glass_material(room.get_node(path))
+		check(pane != null and bool(pane.get_shader_parameter("interior_glass"))
+			and float(pane.get_shader_parameter("alpha_value")) < 0.2
+			and (pane.get_shader_parameter("tint") as Color).get_luminance() > 0.5,
+			"后窗与前厅采用浅色透明玻璃：" + path)
 
 	# ---- 剖切必须看角色在哪一侧（SEA-ROOM-R17）--------------------------------
 	# 刚进屋时角色站在玻璃前厅里（ENTRY_LOCAL z=3.25），人还没进室内。
@@ -324,10 +329,7 @@ func run() -> void:
 	main.cam.distance = 60.0
 	main.cam.refresh()
 	check(main.cam.distance <= main.cam.orbit_zoom_max + 0.001, "拉太远会被室内上限挡住")
-	# Outdoor zoom_max was independently revised to 35.14m on 2026-11-09;
-	# room's authored scale-relative range remains 8..24 * 1.5 = 12..36m.
-	# Compare the owning room contract, never change either camera to satisfy a
-	# stale cross-domain ordering assumption.
+	# Room zoom is scale-relative; the outdoor lens is independent.
 	check(is_equal_approx(main.cam.orbit_zoom_min,room.orbit_zoom_range().x) and is_equal_approx(main.cam.orbit_zoom_max,room.orbit_zoom_range().y), "室内缩放上下限与房间scale派生契约一致")
 	# 左键在室内不平移：按住拖动不该改视点（左键留给点地面/点家具）。
 	var before_left: Vector3 = main.cam.target
@@ -413,8 +415,24 @@ func run() -> void:
 	# ---- 出门 -------------------------------------------------------------------
 	# 门口热区（SEA-ROOM-R16）：站到前厅门洞就有焦点，按交互键即出门 ——
 	# 2026-11-11 用户报「屋里没有出去的操作热区、键盘出不去」就是这一条。
-	var porch: Vector3 = room.entry_position()
-	main.actor_controller.restore_pose({"mode": 0, "player": [porch.x, porch.y, porch.z]})
+	main.set_physics_process(false)
+	for direction: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3(1, 0, 1).normalized(), Vector3.BACK]:
+		var start: Vector3 = room.inner_position() if direction == Vector3.BACK else room.to_global(Vector3(0, 0, 3.8))
+		main.actor_controller.restore_pose({"mode": 0, "player": [start.x, start.y, start.z]})
+		var lowest := 0.0
+		for frame in 130:
+			await physics_frame
+			main.actor_controller.set_move_intent(direction)
+			main.actor_controller.set_sprint_held(true)
+			main.actor_controller.tick(1.0 / 60.0)
+			lowest = minf(lowest, main.player.global_position.y - room.global_position.y)
+		var feet: Vector3 = room.to_local(main.player.global_position)
+		check(lowest > -0.02 and main.player.ground_contact and absf(feet.x) < 1.62 and feet.z < 4.40,
+			"前厅朝 %s 持续小跑仍有支撑，不能走出边缘" % str(direction))
+		if direction == Vector3.BACK:
+			check(feet.z > 4.15, "从卧室穿过真实门槛，在出口护栏前停住")
+	main.actor_controller.cancel()
+	main.set_physics_process(true)
 	await settle(2)
 	check(exit_point.is_in_group("interactable") and exit_point.is_visible_in_tree(),
 		"屋里时出门热区进交互组且可见")
@@ -450,7 +468,10 @@ func run() -> void:
 	check(not main.hud.is_room_mode() and not main.hud._room_exit.visible, "出门按钮与房间模式撤掉")
 	check(not main.cam.pose_lock and not main.cam.orbit_only and main.cam.follow_enabled,
 		"相机退出室内环绕、恢复跟随")
-	check(main.player.global_position.distance_to(rc.exit_position) < 1.2, "角色站回太阳房门口")
+	for frame in 12:
+		await physics_frame
+	check(main.player.global_position.distance_to(rc.exit_position) < 0.3 and main.player.ground_contact,
+		"出门后角色稳定站在太阳房门口的真实支撑面上")
 	check(main.validate_world_state(main.capture_world_state()) == "", "出门后的世界状态合法")
 
 	check(gate_phases.count("closing") == 2 and gate_phases.count("closed") == 2 and gate_phases.count("opening") == 2, "进出三阶段均检查公开 API 门禁")

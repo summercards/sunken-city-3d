@@ -5,6 +5,61 @@
 设计修订：r4（2026-10-26 原始参考形态、圆体字号比例与抗锯齿；未更改玩法数值）。所属系统：表现。
 范围来源：主文档保留的全局设计、拆分前文档与当前代码核对；下面明确区分目标与实现边界。
 
+## 设计参照源（最高优先级）
+
+**本功能 UI 以《集合啦！动物森友会 Nintendo Switch 2 Edition》（「动物之森2」）为主要设计标准，尽量贴近该作。**
+
+| 项 | 事实 |
+|---|---|
+| 参照作 | 《集合啦！动物森友会 Nintendo Switch 2 Edition》 |
+| 发售 | 2026-01-15（全球同步），配套 Ver.3.0 免费更新 |
+| 基础作 | 《集合啦！动物森友会》(ACNH)，2020-03 |
+| 平台 | Nintendo Switch 2（TV 模式 4K、Joy-Con 2 鼠标操作、12 人联机） |
+
+**承继关系（已查证）**：动森2 **没有更换 UI 设计语言**。Ver.3.0 与 Switch 2 Edition 的界面改动是功能性的（「岛屿生活 101」新增提示、摄影棚/酒店装潢目录订购界面重新整理、DIY 手册新增追踪页面、收纳库扩容至 9000；Switch 2 专属为 4K TV 模式、Joy-Con 2 鼠标操作、12 人联机、CameraPlay、大声公）。因此 **ACNH 的设计语言 = 动森2 的设计语言**，可直接作为本项目标准。
+
+出处：[任天堂官方更新说明](https://www.nintendo.com/whatsnew/out-now-welcome-back-to-the-island-with-updates-for-both-nintendo-switch-and-nintendo-switch-2) ·
+[Ver.3.0 更新日志](https://news.17173.com/content/01162026/015711212.shtml)
+
+### 作为标准的可查证特征
+
+| 维度 | 特征 | 出处 |
+|---|---|---|
+| 色板 | 低饱和高明度；薄荷绿为主强调、沙滩奶油为主导中性底、柔和天空蓝为次要场域；**深色仅用于文字易读性，绝不作大面积底色** | [Curio](https://designbycurio.com/zh/learn/animal-crossing-horizons) |
+| 圆角 | **结构性价值**而非细节；按钮/对话框/缩略图/徽章共享接近椭圆或药丸的半径；「保持圆润程度比匹配具体颜色更重要」 | 同上 |
+| 字体 | 笔画圆润、字重适中、从不压缩；字距宽松；层级靠**温和尺寸递进**而非戏剧性字重对比 | 同上 |
+| 图标质感 | **不是干净矢量**，是手绘轮廓 + 接近水彩的填色 + 略软边缘 | 同上 |
+| 环境温暖感 | 温暖感渗透整个视觉场域；**阴影带色调而非灰黑**；**高光是奶油色而非纯白** | 同上 |
+| 低层级压力 | **刻意平抑视觉层级**；不用红色做紧急警示 | 同上 |
+| 季节响应性 | 核心色板令牌稳定，季节/情境强调色层应时变换 | 同上 |
+| 对话框 | 薄荷绿底、柔绿边、最大圆角、浮动在角色旁、**短文本** | [TextBubbleGenerator](https://www.textbubblegenerator.com/animal-crossing-text-bubble-generator) |
+| NookPhone 参考色值 | Teal `#34a09c` / Navy `#1f526e` / Brown `#937c60` / Amber `#d69632` / Cream `#fffbed` / Sand `#e8e0d0` / Muted Red `#c45c5c`；按钮全药丸、卡片 `30–32px`；扁平 + 柔和漫射阴影，无硬边偏移 | [blocky-ui](https://furic.github.io/blocky-ui/docs/themes/animal-crossing.html) |
+| 字体族 | FOT-Rodin（标题/对话框）/ Quicksand（正文） | [Curio](https://designbycurio.com/es/animal-crossing-horizons) · [Rodin](https://ringtable.miraheze.org/wiki/Rodin?oldid=1039) |
+| 口袋（Pockets） | 容量演进 15 → 16(New Leaf) → 20(NH) → 30(收纳指南)；3.0 收纳库 9000；顶部玩家头像区（拖物品上去即装备）、钱包独立 | [Nookipedia](https://nookipedia.com/w/index.php?title=Pockets&oldid=196986) |
+| 动效 | 三原则：**反馈 / 连接 / 表达**；三者都不占就删掉；时长短、节奏柔和、不得激烈或闪烁 | [站酷动森动效分析](https://m.zcool.com.cn/article/ZMTIyODA0NA==.html) |
+
+### 不照搬的（平台差异）
+
+| 项 | 动森2 | 本项目 | 结论 |
+|---|---|---|---|
+| 分辨率基准 | Switch 掌机 720p / TV 4K | PC，1600×900 设计基准 | **不照搬**，保持 1600×900 |
+| 输入设备 | 手柄 + Joy-Con 2 鼠标 + 触屏 | 键鼠 + 触控板手势 | 鼠标悬停反馈保留；触屏未验（R03/R12） |
+| 字体授权 | FOT-Rodin 商用需授权 | 已用霞鹜 975 圆体 SC 700W（R13） | 圆体方向正确，**不换字体** |
+| 4K 适配 | 一等公民 | 未验 | 列为 P2 |
+| 12 人联机 UI | 有 | 无此功能 | 不适用 |
+
+### 未查到依据的（不写入标准）
+
+- 动森2 的**具体色值/圆角/动效时长官方规范** —— 任天堂未公开设计系统文档；上表色值均来自第三方复刻与组件库，**仅作方向参考，不作硬指标**
+- 动森2 **鼠标操作模式下的 UI 细节变化** —— 未找到公开的界面截图对比
+- 「AC:NH 对话框无尾巴」只有单一二手出处，**不作硬规则**
+- 动森2 的**动效时长与缓动曲线** —— 未找到可查证数值
+
+### 完整验收与优化计划
+
+设计标准 S1–S8、逐项验收结论与 O1–O22 优化计划见：
+[`sea-work/ui_report/ui_design_standard.md`](../../../sea-work/ui_report/ui_design_standard.md)
+
 ## 功能目的与边界
 
 正式或规划入口：顶部 HUD、背包、建造、种植与提示。

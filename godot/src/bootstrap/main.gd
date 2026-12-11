@@ -20,6 +20,7 @@ const OrbitCamScript = preload("res://src/camera/orbit_camera.gd")
 const WaterSurfaceScript = preload("res://src/rendering/water_surface.gd")
 const GullFlockScript = preload("res://src/ambient/building_gull_flock.gd")
 const HUDScript = preload("res://src/ui/hud.gd")
+const Cozy = preload("res://src/ui/cozy_ui.gd")
 const MarkersScript = preload("res://src/ui/landing_markers.gd")
 const CharacterScript = preload("res://src/player/character.gd")
 const PropsScript = preload("res://src/pickups/sea_props.gd")
@@ -38,6 +39,9 @@ const HoverCardScript = preload("res://src/interaction/hover_card.gd")
 const SalvagePanelScript = preload("res://src/salvage/salvage_panel.gd")
 const OrderPanelScript = preload("res://src/orders/order_panel.gd")
 const SalvageModelLib = preload("res://src/salvage/salvage.gd")
+const FishingRigScript = preload("res://src/fishing/fishing_rig.gd")
+const FishingActionScript = preload("res://src/player/animation/fishing_action.gd")
+const FishCatalog = preload("res://src/fishing/fish_catalog.gd")
 const ItemDB = preload("res://src/inventory/item_db.gd")
 const SaveGameLib = preload("res://src/save/save_game.gd")
 const NpcServiceScript = preload("res://src/npc/npc_service.gd")
@@ -134,16 +138,35 @@ const PICK_PHASE_GATHERING := 2
 
 ## 打捞耗时（秒）。这是本轮新增的玩法时长（原先到站瞬收）。
 ##   浮木 1.2 秒：木头捆就在船舷边，弯腰一捞。
-##   鱼群 1.6 秒：要下网兜一圈，比捞木头慢一点。
 ## 只决定「停下之后捞多久」，不影响航速、奖励数量与掉率。
 const PICK_GATHER_CRATE := 1.2
-const PICK_GATHER_FISH := 1.6
 
 var _pick_phase := PICK_PHASE_IDLE
 ## 当前阶段剩余秒数（只有 GATHERING 用）。
 var _pick_left := 0.0
 ## 当前这次打捞的总时长（用来算比例，避免每帧再查类型）。
 var _pick_span := 1.0
+
+## ---- 钓鱼（SEA-FISHING）----------------------------------------------------
+##
+## 入口只有两个：Alt 环「钓鱼」与 E 键近距 / 点击鱼群。两者最终都走 `_start_fishing()`。
+## 2026-12-10 用户要求「钓鱼只能在原来的采集鱼的地方进行钓鱼」「进入这个区域才能钓鱼」
+## 「每个鱼的区域只能钓到一只鱼」：没有鱼群区域时**不抛竿**，只给一句原因。
+## 表现（手臂 / 竿 / 线 / 浮漂 / 渔获）由 fishing_action.gd + fishing_rig.gd 负责，
+## 规则（阶段、咬钩、结算）由 Economy.fishing 负责；主场景只做接线与提示。
+var fishing_rig: Node3D
+var fishing_action: RefCounted
+## 这一竿锁定的鱼群（结算成功后要把它从 props 里移除）。空 = 不在任何鱼群上钓。
+var _fishing_school: Dictionary = {}
+## 钓鱼进行中（含 hold 举鱼待选）—— 期间挡住方向键、上下船、潜水与再抛竿。
+var _fishing_engaged := false
+## 落水点要离船多远才算「开阔水面」。船尾凳在 z=1.50、船半宽约 1.1 m。
+const FISHING_ANCHOR_REACH := 3.4
+const FISHING_ANCHOR_SIDE := -1.6
+## 举鱼待选的两个气泡（放生 / 收回包裹）是否已经弹出来。
+## 规则层 hold 不自动超时（用户拍板「一直等玩家选」），所以气泡必须由主场景开一次，
+## 并且不能因为「气泡开着 = modal」被 `_update_fishing` 误判成「输入被占」而强制收竿。
+var _fishing_choice_open := false
 ## 存档：当前槽位路径、自动存档倒计时、是否允许自动存档（截图/自检时关掉）。
 var _save_path := SaveGameLib.SLOT_PATH
 var _autosave_left := AUTOSAVE_SECONDS
@@ -250,6 +273,7 @@ func _ready() -> void:
 	cam.apply_pose()
 	_setup_props()
 	_setup_pickup_progress()
+	_setup_fishing()
 	_setup_dive()
 	_setup_hud()
 	_setup_shipping_box()
@@ -789,6 +813,8 @@ func _sync_zone_levels() -> void:
 		var site: String = site_of.get(zid, "")
 		var level: int = Economy.site_level(site) if site != "" else 2
 		node.set_zone_level(maxi(level, 1))
+	if is_instance_valid(room):
+		room.set_home_upgrade_level(Economy.site_level("home_cabin"))
 
 
 func _current_landing() -> Node3D:
@@ -1812,6 +1838,10 @@ func _setup_hover() -> void:
 func _activate_near_action() -> void:
 	if hud != null and hud.world_actions != null and hud.world_actions.is_open():
 		return
+	# 钓鱼进行中提示条上的 E 键归钓鱼（提竿 / 收竿）。
+	if _fishing_engaged:
+		_fishing_press()
+		return
 	var action := _near_action()
 	if action.is_empty():
 		return
@@ -1996,6 +2026,10 @@ func _setup_props() -> void:
 	props.give_resource = Economy.add_resource
 	props.receive_all = Economy.inventory.add_all
 	props.can_receive = Economy.inventory.can_add
+	# 每个钓点区域只产一条鱼（用户 2026-12-10 要求）：鱼群生成时就经这个端口把
+	# 「这一竿能钓到的那一条」定下来，水下黑影按它的体长缩放，抛竿时原样交给规则层。
+	# props 不该知道世界时钟，也不该知道「离岸多远」怎么算 —— 与 zones 同一原则。
+	props.catch_for = _fishing_catch_for
 	props.blocked.connect(func(reason: String): hud.toast(reason))
 	if Scope.minimal():
 		props.crate_count = 6
@@ -2005,7 +2039,31 @@ func _setup_props() -> void:
 	props.build()
 	props.sync_population(world_clock.query(),boat.position)
 	props.collected.connect(_on_crate_collected)
-	props.fish_collected.connect(_on_fish_collected)
+
+
+## 一个钓点区域预锁的渔获：`{"species": 鱼种ID, "length_cm": 体长}`。
+##
+## 栖息地看这个点「背离船」方向往外探到第一处岸有多远（与 `_fishing_spot_context` 同一算式），
+## 月份与时段取世界时钟此刻。池为空（这一档此刻没有鱼出没）时返回空字典 ——
+## 规则层会退回抛竿时现 roll，黑影按中等体型给，不会凭空造一条不存在的鱼。
+##
+## 鱼群位置是固定的、船可以停在任意一侧，所以「背离船」取**离船心最远的那个方向**：
+## 贴着栈桥停船时栈桥在另一侧，判定才对得上（与 `_fishing_anchor` 的设计一致）。
+func _fishing_catch_for(point: Vector2, _slot: String) -> Dictionary:
+	var away := point - Vector2(boat.global_position.x, boat.global_position.z) \
+		if is_instance_valid(boat) else Vector2(0, 1)
+	var clock: Dictionary = world_clock.query()
+	var context := {
+		"habitat": FishCatalog.habitat_at(point.x, point.y, away, navigation.is_open_water),
+		"month": int(clock.get("month", 1)),
+		"hour": float(clock.get("hour", 12.0)),
+	}
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var id := FishCatalog.roll(rng, context)
+	if id == "":
+		return {}
+	return {"species": id, "length_cm": FishCatalog.roll_length_cm(id, rng)}
 
 
 ## 海上拾取的进度条与成功收获浮层：角色头顶，停稳后才打捞。
@@ -2021,6 +2079,30 @@ func _setup_pickup_progress() -> void:
 	add_child(pickup_progress)
 	pickup_progress.camera = cam
 	pickup_progress.subject = player
+
+
+## 钓鱼的装配：rig（竿 / 线 / 漂 / 渔获）+ 动作（手臂 IK）注册进 Character。
+##
+## 为什么 rig 挂在主场景而不是角色上：竿不跟手骨走（见 fishing_rig.gd 文件头），
+## 它每帧由动作按姿势表摆到 body_pivot 的全局变换上；挂角色身上反而多一层无用父子关系。
+## 但动作必须注册进 Character —— 只有它才知道现在该播哪一段（`_actions[_action].sample`）。
+##
+## `register_action` 的 duration 只是「一次性动作时钟」的上限：钓鱼的时长由玩法决定
+## （等待随机 1.8–5.5 秒），这里给一个足够长的值，结束时由 `_end_fishing()` 主动取消，
+## 不靠时钟走完。
+func _setup_fishing() -> void:
+	fishing_rig = FishingRigScript.new()
+	fishing_rig.name = "FishingRig"
+	add_child(fishing_rig)
+	fishing_rig.water = water_node
+	fishing_action = FishingActionScript.new()
+	fishing_action.rig = fishing_rig
+	fishing_action.state_query = _fishing_state
+	if not player.register_action("fishing", fishing_action, 600.0):
+		push_error("钓鱼动作注册失败：Character 已有同名动作")
+		return
+	# 一竿结束（无论成败）时给反馈；结算已经由 FishingService 原子完成。
+	Economy.fishing.resolved.connect(_on_fishing_resolved)
 
 
 ## 海面只装配稳定会话所有者；海底PackedScene按来源海域真正切换，不常驻几何。
@@ -2082,6 +2164,7 @@ func _cancel_action() -> void:
 	if hud != null: hud.world_actions.close(true)
 	actor_controller.cancel()
 	_cancel_pending_pick()
+	_end_fishing()
 	if dive.active: dive.cancel_navigation()
 	hud.toast("已停止")
 
@@ -2461,8 +2544,8 @@ func _sea_pick_candidate() -> Dictionary:
 	var mode := actor_controller.mode()
 	if mode != 1 and mode != 2:
 		return {}
-	# 正在赶路或正在捞：等这一轮结束，别用 E 打断自己。
-	if boat.starts_sailing() or _pick_phase != PICK_PHASE_IDLE:
+	# 正在赶路、正在捞或正在钓鱼：等这一轮结束，别用 E 打断自己。
+	if boat.starts_sailing() or _pick_phase != PICK_PHASE_IDLE or _fishing_engaged:
 		return {}
 	var best := {}
 	var best_d := SEA_PICK_FAR
@@ -2492,13 +2575,24 @@ func _sea_pick_candidate() -> Dictionary:
 ## 提示、图标和按键分派共用 `_near_action()` 的结果。
 func _press_boat_key(action: Dictionary) -> bool:
 	if input_blocked(): return false
+	# 钓鱼进行中，E 归钓鱼（提竿 / 收竿），不再去仲裁上下船或打捞。
+	if _fishing_engaged:
+		return _fishing_press()
 	match str(action.get("kind", "")):
 		"boat_board", "boat_leave": return _toggle_boat_by_key()
 		"pick": return _press_sea_pick(action.get("pick", {}))
 	return false
 
 func _press_sea_pick(c: Dictionary) -> bool:
-	_handle_prop_click({"type": str(c.get("type", "")), "item": c.get("item")})
+	var kind := str(c.get("type", ""))
+	if kind == "fish":
+		# 鱼群不再是「停船 1.6 秒捞一条」——改为进入真正的钓鱼（SEA-FISHING）。
+		# 浮木打捞（crate）保持原样。
+		var reason := _start_fishing(c.get("item", {}))
+		if reason != "":
+			hud.toast(reason)
+		return true
+	_handle_prop_click({"type": kind, "item": c.get("item")})
 	return true
 
 
@@ -2513,7 +2607,7 @@ func _boat_shortcut_text(arbitrated: Variant = null) -> String:
 	match str(action.get("kind", "")):
 		"boat_board": return "上船"
 		"boat_leave": return "上岸"
-		"pick": return "捕鱼" if str(action.get("pick", {}).get("type", "")) == "fish" else "打捞"
+		"pick": return "钓鱼" if str(action.get("pick", {}).get("type", "")) == "fish" else "打捞"
 		"coffee_sit": return "坐下 · 吧台座位"
 		"coffee_talk": return "与%s交谈 · Q 切换起身" % action.get("name", "咖啡师")
 		"coffee_stand": return "起身 · Q 切换交谈"
@@ -2521,7 +2615,13 @@ func _boat_shortcut_text(arbitrated: Variant = null) -> String:
 	return ""
 
 func _handle_prop_click(prop: Dictionary) -> void:
-	if actor_controller.mode() != GameState.Mode.ON_BOAT or not boat.is_still() or _pick_phase != PICK_PHASE_IDLE: return
+	if str(prop.get("type", "")) == "fish":
+		# 点击鱼群 = 进入钓鱼（SEA-FISHING）。点击浮木仍然是打捞。
+		var reason := _start_fishing(prop.get("item", {}))
+		if reason != "":
+			hud.toast(reason)
+		return
+	if actor_controller.mode() != GameState.Mode.ON_BOAT or not boat.is_still() or _pick_phase != PICK_PHASE_IDLE or _fishing_engaged: return
 	_pending_pick = prop
 	if not _pick_in_reach():
 		_pending_pick = {}
@@ -2532,11 +2632,11 @@ func _handle_prop_click(prop: Dictionary) -> void:
 ## 船停稳且目标够得着：进入「打捞」阶段。
 ##
 ## 这里才是「开始拾取」的时刻 —— 进度条从这一帧起出现在角色头顶，
-## 从 0 走到 1，走满才结算。时长按目标类型给（浮木 1.2 / 鱼群 1.6 秒）。
+## 从 0 走到 1，走满才结算。鱼群不再走这条链（2026-12-10 起鱼群是**钓点**，
+## 靠近即进 `_start_fishing()`，不再有「停船 1.6 秒捞一条」）。
 func _begin_pick_gather() -> void:
 	_pick_phase = PICK_PHASE_GATHERING
-	var is_fish: bool = str(_pending_pick.get("type", "")) == "fish"
-	_pick_span = PICK_GATHER_FISH if is_fish else PICK_GATHER_CRATE
+	_pick_span = PICK_GATHER_CRATE
 	_pick_left = _pick_span
 	if pickup_progress != null:
 		pickup_progress.begin()
@@ -2562,10 +2662,7 @@ func _finish_pick() -> void:
 			hud.toast(tired, 3.0)
 			if pickup_progress != null: pickup_progress.clear()
 			return
-		if str(pick.get("type", "")) == "fish":
-			got = props.collect_fish(pick.item)
-		else:
-			got = not props.collect_crate(pick.item).is_empty()
+		got = not props.collect_crate(pick.item).is_empty()
 		if got: Economy.energy.spend("pickup")
 	if pickup_progress != null:
 		if got:
@@ -2578,19 +2675,16 @@ func _finish_pick() -> void:
 ##
 ## 必须查这一下：船半路被岸线挡住也会「停」，那时候离目标还有几十米，
 ## 不校验就会在原地对着空气捞 1.2 秒，然后什么都没收到。
-## 浮木按该束尺寸取范围，鱼群用 props 自己的捕捞半径。
+## 浮木按该束尺寸取范围。
 func _pick_in_reach() -> bool:
 	if props == null: return false
 	var item: Dictionary = _pending_pick.get("item", {})
-	var is_fish: bool = str(_pending_pick.get("type", "")) == "fish"
-	if not (props.schools if is_fish else props.crates).has(item): return false
+	if not props.crates.has(item): return false
 	var root = item.get("root")
 	if not (root is Node3D) or not is_instance_valid(root): return false
 	var d: float = Vector2(root.position.x - boat.position.x,
 		root.position.z - boat.position.z).length()
-	var reach: float = props.FISH_PICKUP_RADIUS \
-		if str(_pending_pick.get("type", "")) == "fish" else props.crate_reach(item)
-	return d <= reach
+	return d <= props.crate_reach(item)
 
 
 ## 取消一次待拾取：清掉待办、退回空闲并收起进度条。
@@ -2643,9 +2737,297 @@ func _on_crate_collected(_kind: String, label: String, reward: Dictionary) -> vo
 	hud.toast("%s · %s" % [label, "  ".join(parts)])
 
 
-func _on_fish_collected(_label: String) -> void:
-	if pickup_progress != null: pickup_progress.receive({"fish":1})
-	hud.toast("捞到 1 条鱼")
+## ---- 钓鱼（SEA-FISHING）----------------------------------------------------
+##
+## 轻度玩法：停船 → 抛竿 → 等咬钩（随机）→ 按键提竿 → 钓到鱼。不做张力小游戏。
+##
+## 分层：
+##   · 规则（阶段、咬钩窗口、原子入账、体力）在 Economy.fishing（fishing_service.gd）；
+##   · 表现（手臂 IK、竿、线、浮漂、渔获）在 fishing_action.gd + fishing_rig.gd；
+##   · 主场景只接线：什么时候能抛、按键怎么分派、提示说什么、结算后怎么收尾。
+
+## 动作层只读这一份，不 import 玩法模块（架构门禁不允许 src/fishing 反向依赖 Economy）。
+func _fishing_state() -> Dictionary:
+	var fishing = Economy.fishing
+	return {
+		"phase": str(fishing.phase),
+		"progress": float(fishing.progress()),
+		"bob_depth": float(fishing.bob_depth()),
+		"hooked": str(fishing.hooked()),
+		"caught": str(fishing.result().get("caught", "")),
+		# 体长与克数：鱼影大小与举鱼时的渔获模型都按它缩放（咬钩后才有值）。
+		"length_cm": float(fishing.hooked_spec().get("length_cm", 0.0)),
+		"weight_g": float(fishing.hooked_spec().get("weight_g", 0.0)),
+		# 鱼情四段（游过 / 探饵 / 咬饵 / 挣扎）与挣扎强度：鱼影、钓线甩动、甩尾都读它们。
+		"mood": str(fishing.mood()),
+		"thrash": float(fishing.thrash()),
+	}
+
+
+## 现在能不能抛竿。空串 = 能，否则是给玩家看的原因。
+##
+## 落水点必须是开阔水面：按「身前 3.4 m / 左侧 1.6 m」算出落点（人在船上面朝船尾），
+## 落在陆地或平台上就换个方向再试，四个方向都不行才拒绝 —— 否则玩家会在船尾对着
+## 木栈桥抛竿，浮漂穿进木板里。
+##
+## 2026-12-10 用户要求「钓鱼只能在原来的采集鱼的地方进行钓鱼」「进入这个区域才能钓鱼」：
+## 船心离最近的钓点区域超过 `props.FISH_PICKUP_RADIUS`（9 m）就直接拒绝 ——
+## 原来是「哪儿都能钓，只是没有鱼群可钓走」。
+func _fishing_block_reason() -> String:
+	if fishing_rig == null or fishing_action == null:
+		return "渔具还没准备好"
+	if dive != null and dive.active:
+		return "潜水时不能钓鱼"
+	if actor_controller.mode() != GameState.Mode.ON_BOAT:
+		return "上船之后才能钓鱼"
+	if boat == null or boat.starts_sailing() or not boat.is_still():
+		return "先停稳小船再抛竿"
+	if _pick_phase != PICK_PHASE_IDLE:
+		return "手上正忙着打捞"
+	if _fishing_school_in_reach().is_empty():
+		return "附近没有鱼影，划到水下的黑影旁边再抛竿"
+	return str(Economy.fishing.cast_reason())
+
+
+## 船心够得着的那个钓点区域（空 = 附近没有）。
+##
+## 传了 `school` 且它就在范围内就用它（点击 / E 键近距已经指明是哪一片）；
+## 传空或它够不着（Alt 环随便开的、点了远处那一片）就退回「范围内最近的一片」。
+## 只认范围内最近的一片：玩家永远钓的是自己船边那群黑影，不会隔着水钓到 20 米外。
+func _fishing_school_in_reach(school: Dictionary = {}) -> Dictionary:
+	if props == null or not is_instance_valid(boat):
+		return {}
+	var reach: float = props.FISH_PICKUP_RADIUS
+	if not school.is_empty() and props.schools.has(school):
+		var root = school.get("root")
+		if root is Node3D and is_instance_valid(root):
+			var d := Vector2((root as Node3D).position.x - boat.global_position.x,
+				(root as Node3D).position.z - boat.global_position.z).length()
+			if d <= reach:
+				return school
+	return props.nearest_school(boat.global_position, reach)
+
+
+## 落水点：与 fishing_action._cast_anchor 同一套算式，但这里先探测四个方向找开阔水面。
+##
+## 返回 Vector3.INF 表示四个方向都落在陆地/平台上。
+func _fishing_anchor() -> Vector3:
+	if not is_instance_valid(player):
+		return Vector3.INF
+	var origin: Vector3 = player.global_position
+	var basis: Basis = player.global_basis
+	for side in [FISHING_ANCHOR_SIDE, -FISHING_ANCHOR_SIDE, FISHING_ANCHOR_SIDE * 2.2, -FISHING_ANCHOR_SIDE * 2.2]:
+		var p := origin + basis.z * FISHING_ANCHOR_REACH + basis.x * float(side)
+		if navigation.is_open_water(p.x, p.z):
+			return Vector3(p.x, fishing_rig.surface_height(p.x, p.z), p.z)
+	return Vector3.INF
+
+
+## 开始钓鱼（抛竿）。三个入口（Alt 环 / E 键近距 / 点击鱼群）都走这里。
+##
+## `school` 是这一竿锁定的钓点区域。2026-12-10 起**不能为空**：不在区域里就不抛竿。
+## 区域在生成时已经经 `props.catch_for` 预锁了「这一竿能钓到的那一条」，
+## 这里原样交给规则层 —— 玩家看到的那片黑影多大，钓上来的就是多大那条。
+## 成功返回空串，失败返回原因。
+func _start_fishing(school: Dictionary = {}) -> String:
+	var reason := _fishing_block_reason()
+	if reason != "":
+		return reason
+	var target := _fishing_school_in_reach(school)
+	if target.is_empty():
+		return "附近没有鱼影，划到水下的黑影旁边再抛竿"
+	var anchor := _fishing_anchor()
+	if anchor == Vector3.INF:
+		return "这里离岸太近，划到开阔水面再抛竿"
+	# 出没条件按这一竿的落水点与此刻的时钟定：栖息地看落水点离岸多远，
+	# 月份与时段取世界时钟。区域没有预锁渔获（旧档）时规则层按它现 roll。
+	Economy.fishing.spot_context = _fishing_spot_context(anchor)
+	Economy.fishing.lock_catch(str(target.get("species", "")), float(target.get("length_cm", 0.0)))
+	var blocked: String = Economy.fishing.cast()
+	if blocked != "":
+		return blocked
+	_fishing_school = target
+	_fishing_engaged = true
+	_fishing_choice_open = false
+	fishing_action.resume()
+	# 一次性动作时钟：只要 token 非 0 动作就在播；结束由 `_end_fishing` 主动取消。
+	player.play_action("fishing")
+	return ""
+
+
+## 这一竿的出没条件：栖息地（落水点离岸距离）+ 月份 + 时段。
+##
+## 落水点已经在 `_fishing_anchor()` 里确认是开阔水面，所以「往外探到第一处不是水」
+## 得到的是船对面那一侧的岸 —— 贴着栈桥停船时栈桥就在船另一侧，判定才对得上。
+func _fishing_spot_context(anchor: Vector3) -> Dictionary:
+	var away := Vector2(anchor.x - boat.global_position.x, anchor.z - boat.global_position.z)
+	var clock: Dictionary = world_clock.query()
+	return {
+		"habitat": FishCatalog.habitat_at(anchor.x, anchor.z, away, navigation.is_open_water),
+		"month": int(clock.get("month", 1)),
+		"hour": float(clock.get("hour", 12.0)),
+	}
+
+
+## 收竿：取消动作、收起竿与线、回到空闲。
+##
+## 幂等：ESC 取消、读档、睡觉、潜水四条路径都会走到这里。
+func _end_fishing() -> void:
+	if fishing_action != null:
+		fishing_action.retire()
+	if is_instance_valid(player) and player.action_playback().get("id", "") == "fishing":
+		player.cancel_action("fishing")
+	_fishing_engaged = false
+	_fishing_choice_open = false
+	if hud != null and hud.world_actions != null and hud.world_actions.is_open():
+		hud.world_actions.close(true)
+	if Economy.fishing.is_active():
+		# 还在进行中：cancel 会结算（hold 阶段按放生算），`_on_fishing_resolved`
+		# 收到结果后自己清 `_fishing_school` 并收尾 —— 所以这里不能先清，
+		# 否则放生那一竿找不到是哪一片区域被钓过了。
+		Economy.fishing.cancel()
+	else:
+		_fishing_school = {}
+		if Economy.fishing.phase == "done":
+			Economy.fishing.reset()
+
+
+## 钓鱼中按 E / 空格：咬饵期 = 提竿；探饵期 = 把鱼吓跑；游过期 = 没反应。
+##
+## 举鱼待选（hold）时 E 归气泡（气泡自己接管键位），这里直接返回 false ——
+## 选「收回包裹」还是「放生」必须由玩家看着鱼做决定，不能由一次顺手按 E 决定。
+func _fishing_press() -> bool:
+	if not _fishing_engaged:
+		return false
+	var phase := str(Economy.fishing.phase)
+	if phase == "hold":
+		return false
+	if phase == "done" or phase == "idle":
+		# 结算之后还留着（表现层还没收完）：再按一次就收竿。
+		_end_fishing()
+		return true
+	Economy.fishing.strike()
+	return true
+
+
+## 一竿结束（无论成败）。结算已由 FishingService 原子完成，这里只做收尾与反馈。
+func _on_fishing_resolved(result: Dictionary) -> void:
+	var species := str(result.get("species", ""))
+	var caught := str(result.get("caught", ""))
+	var reason := str(result.get("reason", ""))
+	# 每个钓点区域只能钓到一只鱼（用户 2026-12-10 要求）：这条鱼真的被带出水面之后，
+	# 这一片黑影就整群消失 —— 放生也算「钓过了」，鱼已经离水，不能再钓第二次。
+	# 跑鱼 / 探饵时吓跑 / 抛空 / 背包满 / 体力见底都还没有把鱼带出水面，鱼群必须留在水里。
+	if species != "" and not _fishing_school.is_empty() and props != null:
+		props.deplete_school(_fishing_school)
+	_fishing_school = {}
+	var detail := ""
+	if species != "":
+		var rarity := FishCatalog.rarity_label(species)
+		if rarity != "":
+			detail += " · " + rarity
+		var size := FishCatalog.weight_text(float(result.get("weight_g", 0.0)))
+		if size != "—":
+			detail += "  " + size
+	match reason:
+		"caught":
+			if pickup_progress != null:
+				pickup_progress.receive({caught: 1})
+			hud.toast("钓到 %s%s！" % [ItemDB.label(caught), detail], 3.0)
+		"released":
+			# 放生不进背包、不扣体力，但图鉴照记（用户拍板）—— 说一句让玩家知道没白钓。
+			hud.toast("放生了 %s%s · 图鉴已记" % [ItemDB.label(species), detail], 3.0)
+		"full", "tired":
+			hud.toast(str(result.get("message", "这一竿没能带上来")), 3.0)
+	# 2026-12-09 用户要求「不需要提示，直接使用水花的提示」：跑鱼 / 收竿太早这类
+	# **教学性**文案全部去掉，咬钩与出水的水花、浮漂下沉本身就是反馈。
+	# 只有玩家真的被规则挡住（背包满 / 体力不够）才说一句 —— 那是拒绝原因，不是提示。
+	_end_fishing()
+
+
+## 每帧推进钓鱼：规则 tick、举鱼待选气泡、强制收竿条件。
+##
+## 强制收竿的四种情况：
+##   · 船开始移动（玩家按了方向键 —— 抛竿时已经要求停稳，开船就是「不钓了」）；
+##   · 人不在船上了（上岸 / 进屋）；
+##   · 潜水；
+##   · 输入被别的面板占了（菜单、订单、对话）。
+##
+## 举鱼待选气泡自己开着时**不算**「输入被占」：`hud.is_modal()` 会因为
+## `world_actions.is_open()` 变真，这里必须用 `_gameplay_input_blocked(true)` 忽略它，
+## 否则气泡一弹出来就把自己判成「别的面板占了输入」而强制收竿。
+func _update_fishing(delta: float) -> void:
+	if not _fishing_engaged:
+		return
+	if dive != null and dive.active or actor_controller.mode() != GameState.Mode.ON_BOAT \
+			or (boat != null and boat.starts_sailing()) or _gameplay_input_blocked(true):
+		_end_fishing()
+		return
+	Economy.fishing.tick(delta)
+	var holding := str(Economy.fishing.phase) == "hold"
+	if not holding:
+		if _fishing_choice_open:
+			_fishing_choice_open = false
+			if hud != null and hud.world_actions != null:
+				hud.world_actions.close(true)
+		return
+	if not _fishing_choice_open:
+		_open_fishing_choice()
+	elif hud != null and hud.world_actions != null and not hud.world_actions.is_open():
+		# 气泡被关掉了却没选（点空白处 / 被别的面板挤掉）—— 鱼已经出水，按放生收尾。
+		Economy.fishing.release()
+
+
+## 举鱼待选：头顶两枚圆按钮 —— 收回包裹 / 放生（用户 2026-12-10 要求）。
+##
+## 规则层 hold 不自动超时（用户拍板「一直等玩家选」），所以气泡只开一次、一直等。
+## ESC 走气泡自己的 back：按放生算 —— 鱼已经出水了，不能凭空没收。
+##
+## 「收回包裹」放左边并作为默认项：按 E 是最顺手的一键操作，默认不该是「把鱼扔了」。
+func _open_fishing_choice() -> void:
+	if hud == null or hud.world_actions == null:
+		return
+	_fishing_choice_open = true
+	var options: Array = [
+		{"id": "keep", "icon": "bag", "label": "收回包裹", "caption": "收回包裹",
+			"command": func() -> void: Economy.fishing.keep()},
+		{"id": "release", "icon": "fish", "label": "放生", "caption": "放生",
+			"command": func() -> void: Economy.fishing.release()},
+	]
+	var fishing = Economy.fishing
+	var id := str(fishing.hooked())
+	var label := ItemDB.label(id) if id != "" else "渔获"
+	var size := FishCatalog.weight_text(float(fishing.hooked_spec().get("weight_g", 0.0)))
+	hud.open_world_actions(_fishing_bubble_anchor(), options,
+		label if size == "—" else "%s · %s" % [label, size])
+	# `open()` 会把 back_action 清空，所以必须在它之后赋。
+	hud.world_actions.back_action = func() -> void: Economy.fishing.release()
+
+
+## 举鱼气泡的锚点：角色头顶。投影出屏时返回 null，由气泡自己夹进视口。
+func _fishing_bubble_anchor() -> Callable:
+	return func() -> Variant:
+		if not is_instance_valid(player) or not is_instance_valid(cam):
+			return null
+		var world: Vector3 = player.global_position + Vector3.UP * BodyScale.SCALE * 1.55
+		if cam.is_position_behind(world):
+			return null
+		var screen: Vector2 = cam.unproject_position(world)
+		if not get_viewport().get_visible_rect().grow(24).has_point(screen):
+			return null
+		return screen
+
+
+## 钓鱼期间是否只需要一个 E 徽标（不要文字、不要底板）。
+##
+## 2026-12-09 用户要求：「不需要提示。直接使用水花的提示……屏幕上只要有 e 快捷键提醒就好了」。
+## 2026-12-10 进一步要求「按 e 的那个对话框太大了，做成小的按钮图标即可」——
+## 徽标模式下整块面板收成一个小方块，奶油色的「纸」撤掉，屏幕上只剩一个圆角 E 键。
+## 只有「现在按 E 有意义」的阶段才亮：抛竿和提竿过程中按什么都没用，举鱼待选时 E 归气泡。
+func _fishing_badge_only() -> bool:
+	if not _fishing_engaged:
+		return false
+	return str(Economy.fishing.phase) in ["waiting", "biting"]
 
 
 ## 采集点进账：统一走背包，装不下的部分会被拦下并提示。
@@ -2820,6 +3202,14 @@ func _process(delta: float) -> void:
 	_t += delta
 	# The public CPU wave clock remains continuous even with hidden rendering.
 	if water_node != null: water_node.time = _t
+	# 云用自己的时钟慢慢漂，不跟游戏内时间走：睡觉、暂停、看面板时云照旧在动，
+	# 这比「一切静止时云也冻住」更像真的天。着色器里 `cloud_speed` 已经很慢，
+	# 这里只推进相位，不改速度。
+	if world_env != null and world_env.environment != null \
+			and world_env.environment.sky != null:
+		var sky_mat := world_env.environment.sky.sky_material as ShaderMaterial
+		if sky_mat != null:
+			sky_mat.set_shader_parameter("cloud_time", _t)
 	if weather_view != null: weather_view.advance_time(delta)
 	if _title_active:
 		if water_node.has_method("update_surface"): water_node.update_surface(_t,boat,cam.target)
@@ -2867,10 +3257,15 @@ func _process(delta: float) -> void:
 	# re-query immediately and never consume a cross-frame target cache.
 	var near_action := _near_action()
 	if prompt != null:
-		prompt.enabled = str(near_action.get("kind", "")).begins_with("coffee_")
-		prompt.shortcut = _boat_shortcut_text(near_action)
+		# 钓鱼期间只需要一个 E 徽标：不带文字、不带底板（用户 2026-12-09 要求）。
+		# 钓鱼的反馈交给水花 / 浮漂 / 鱼影这些世界里的东西。
+		# 其余时候提示条仍只服务咖啡馆（近距交互走悬停图标）。
+		prompt.enabled = _fishing_engaged or str(near_action.get("kind", "")).begins_with("coffee_")
+		prompt.badge_only = _fishing_badge_only()
+		# 钓鱼期间不给文字：shortcut 留空，badge_only 负责把 E 徽标单独亮出来。
+		prompt.shortcut = "" if _fishing_engaged else _boat_shortcut_text(near_action)
 		prompt.unavailable_hint = ""
-		if near_action.is_empty() and actor_controller.mode() in [0, 1, 2]:
+		if not _fishing_engaged and near_action.is_empty() and actor_controller.mode() in [0, 1, 2]:
 			var berth_denial := _formal_berth_result(actor_controller.mode() != 0)
 			prompt.unavailable_hint = str(berth_denial.get("reason", ""))
 		prompt.update_from(interactor)
@@ -2881,6 +3276,8 @@ func _process(delta: float) -> void:
 		water_node.update_surface(_t, boat, cam.target)
 	# 拾取：推进当前这一轮（航行→打捞→结算都在里面）。
 	_update_pickup_progress(delta)
+	# 钓鱼：规则 tick + 举鱼倒计时 + 强制收竿条件。
+	_update_fishing(delta)
 	# 没有点击、船自己停在浮木旁边：也走同一套「停下才打捞」。
 	# 顺序在推进之后：先让上一轮结算/收条，再考虑开新一轮。
 	if props != null and not dive.active:
@@ -2978,6 +3375,8 @@ func _quick_tools_context() -> Dictionary:
 	if dive != null and (dive.active or dive.switching): blocked = true
 	if room_service != null and room_service.inside: blocked = true
 	if _pick_phase != PICK_PHASE_IDLE: blocked = true
+	# 钓鱼进行中：Alt 环不抢 E（E 归提竿 / 收竿），也不能再开一轮。
+	if _fishing_engaged: blocked = true
 	var context := ""
 	var state: String = actor_controller.state_id()
 	if state in ["ashore_idle", "strolling"]: context = "land"
@@ -2999,9 +3398,10 @@ func _execute_quick_tool(action_id: String) -> void:
 			if snapshot.context == "land": building_controller.open_demolition()
 		"fish":
 			if snapshot.context != "boat": return
-			var school: Dictionary = props.nearest_school(boat.global_position, 24.0)
-			if school.is_empty(): hud.toast("附近没有鱼群 · 划到鱼群附近再试");return
-			_handle_prop_click({"type":"fish", "item":school})
+			# Alt 环「钓鱼」= 抛竿。2026-12-10 起**必须**在钓点区域内：附近没有鱼影
+			# 就只给一句原因，不抛竿（用户要求「进入这个区域，才能钓鱼」）。
+			var reason := _start_fishing()
+			if reason != "": hud.toast(reason)
 		"dive":
 			if snapshot.context == "boat": _on_dive()
 
@@ -3291,6 +3691,8 @@ func _setup_npc_systems() -> void:
 	anchor_hub.name = "NpcAnchorHub"
 	add_child(anchor_hub)
 	anchor_hub.configure([stations,
+		get_node_or_null("World/SeaStructures/tunnel_floor_01/StreetResidentStations"),
+		get_node_or_null("World/SeaStructures/tunnel_floor_01/UpperResidentStations"),
 		get_node_or_null("World/SeaStructures/floating_shop/Objects/NpcStations"),
 		get_node_or_null("World/SeaStructures/neon_garden_quarter/Visual/GardenBridge/NpcStations"),
 		# 霓虹花园屋顶：船员站在派生屋顶面上，不能复用花园桥那一个站点。
@@ -3537,6 +3939,24 @@ func _npc_career_query(action_id: String) -> Dictionary:
 				var crop: Dictionary = Economy.farm.crop_def(str(id))
 				crops.append({"display_name":crop.get("name",id), "growth_text":"%d个浇水日成熟" % crop.get("grow_days",3), "status_text":"收获 ×%d" % int(crop.get("yield",{}).values()[0])})
 			result["crops"] = crops
+		"building":
+			var construction = Economy.construction
+			var level: int = construction.site_level("home_cabin")
+			var working: bool = construction.is_building("home_cabin")
+			var maxed: bool = construction.site_maxed("home_cabin")
+			var cost: Dictionary = {} if working or maxed else construction.site_next_cost("home_cabin").duplicate()
+			var labels := {}
+			for id: String in cost: labels[id] = ItemDB.label(id)
+			var reason := ""
+			if maxed: reason = "一楼三房已建成。Lv.4 二楼与外观、Lv.5 海底房间尚未开放。"
+			elif not working: reason = construction.construction_missing_text(cost)
+			result.merge({"description": "我把一楼往后扩，原来的家具和摆件不用动。" if level == 1 else ("再接出阅读室和手作间，两扇门从主卧进去。" if level == 2 else "一楼三间房已经完工。"),
+				"home_level": level, "coins": Economy.inventory.count("coins"), "cost": cost,
+				"item_labels": labels, "seconds": construction.site_build_seconds("home_cabin"),
+				"next_room_depth": room.bedroom_depth_for_level(level + 1) if is_instance_valid(room) else 0.0,
+				"working": working, "seconds_left": construction.site_work_left("home_cabin"),
+				"can_execute": is_instance_valid(room) and not working and not maxed and reason.is_empty(),
+				"reason": reason if is_instance_valid(room) else "木屋室内暂不可扩建。"})
 		"archive":
 			var events: Array = npc_service.list_events()
 			for event in events: event["npc_id"] = str(event.npc_ids[0])
@@ -3562,6 +3982,19 @@ func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
 		"open_plant":
 			npc_career_panel.close(); hud.open_tab("plant")
 			return {"ok":true}
+		"upgrade_home":
+			var expected_level := int(command.get("expected_level", 0))
+			var view: Dictionary = npc_career_panel.panel_snapshot() if is_instance_valid(npc_career_panel) else {}
+			if action_id != "building" or command.get("npc_id") != "npc_nan_zhi" or expected_level < 1 \
+				or not view.get("open", false) or view.get("npc_id") != "npc_nan_zhi" or not view.get("busy", false):
+				return {"ok": false, "reason": "请从木头叔的报价确认开工"}
+			if not is_instance_valid(room) or get_tree().paused or save_registry.is_busy():
+				return {"ok": false, "reason": "现在不能开工，请稍后再试"}
+			var order: Dictionary = Economy.construction.begin_site_upgrade("home_cabin", expected_level)
+			if order.ok:
+				order.message = "料收齐了，我这就开工。完工后回木屋看看。"
+				if _autosave_on: save_game("", true)
+			return order
 		"open_building":
 			npc_career_panel.close(); _on_click_command("craft")
 			return {"ok":true}
@@ -3612,6 +4045,8 @@ func _setup_keepsakes() -> void:
 	keepsakes = KeepsakeService.new()
 	keepsakes.name = "Keepsakes"
 	keepsakes.room_query = func() -> bool: return room_service.inside
+	keepsakes.register_use_action("read_clock", _read_collectible_clock)
+	keepsakes.register_use_action("spin_globe", _spin_collectible_globe)
 	keepsakes.carry_query = func() -> bool: return _keepsake_controls_available() and (not is_instance_valid(room_decoration) or not room_decoration.is_open())
 	keepsakes.enabled_query = func() -> bool: return _keepsake_controls_available() and not input_blocked()
 	keepsakes.release_query = func() -> bool: return actor_controller.state_id() == "ashore_idle"
@@ -3629,6 +4064,8 @@ func _setup_keepsakes() -> void:
 	dive.keepsake_release = keepsakes.release_dive
 	dive.keepsake_drops_query = keepsakes.dive_drops
 	dive.keepsake_drops_commit = keepsakes.store_dive_drops
+	# 潜水电包的丢弃/缺氧扣减只经 Inventory 唯一写入口，不建第二份库存。
+	dive.bag_release_item = func(id: String, amount: int) -> bool: return Economy.inventory.remove(id, amount)
 
 func _setup_room_decoration() -> void:
 	if not is_instance_valid(room): return
@@ -3644,8 +4081,7 @@ func _setup_room_decoration() -> void:
 		"label": ItemDB.label, "notify": hud.toast})
 	keepsakes.room_decoration_query = func() -> bool: return room_decoration.is_open() and _room_decoration_available()
 	keepsakes.room_decoration_plan = room_decoration.placement_plan
-	keepsakes.room_use = func(function_id: String, item_id: String, body: RigidBody3D) -> Dictionary:
-		return _use_room_keepsake(function_id, item_id, body)
+	keepsakes.room_quick_place_plan = room_decoration.quick_placement_plan
 	room_decoration.active_changed.connect(_on_room_decoration_changed)
 	room_decoration.command_requested.connect(_on_click_command)
 	room_controller.exited.connect(room_decoration.close)
@@ -3669,18 +4105,35 @@ func _room_decoration_available() -> bool:
 	return room_service.inside and _keepsake_controls_available() and not hud.narrative_active() \
 		and actor_controller.state_id() in ["ashore_idle", "strolling"]
 
-func _use_room_keepsake(function_id: String, item_id: String, _body: RigidBody3D) -> Dictionary:
-	# Functional keepsakes opt into this port through item data. No current item
-	# claims a function yet; ordinary decorations therefore remain inert after close.
-	match function_id:
-		"": return {"ok": false, "reason": "这个摆件没有可用功能"}
-		_: return {"ok": false, "reason": "%s 暂无可用功能" % ItemDB.label(item_id)}
+func _read_collectible_clock(_item_id: String, _body: RigidBody3D) -> Dictionary:
+	return {"ok": true, "message": "现在是 · " + str(world_clock.query().text)}
+
+## 只转球体：底座、半环和刚体都不动，也不写存档、不碰库存。
+func _spin_collectible_globe(_item_id: String, body: RigidBody3D) -> Dictionary:
+	if not is_instance_valid(body) or not bool(body.call("has_rotor")):
+		return {"ok": false, "reason": "这个地球仪不能转动"}
+	var running: Variant = body.get_meta("rotor_tween", null)
+	if running is Tween and running.is_valid(): running.kill()
+	if not Cozy.motion_enabled:
+		body.call("spin", TAU)
+		body.call("spin", 0.0)
+		return {"ok": true, "message": "地球仪转过一圈"}
+	var turn: Tween = body.create_tween()
+	body.set_meta("rotor_tween", turn)
+	turn.tween_method(func(angle: float) -> void:
+		if is_instance_valid(body): body.call("spin", angle), 0.0, TAU, 1.25) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# 转满一圈后归零，纹理接缝不会跳；球体是球面，外观与 TAU 完全相同。
+	turn.tween_callback(func() -> void:
+		if is_instance_valid(body): body.call("spin", 0.0))
+	return {"ok": true, "message": "地球仪转过一圈"}
 
 func _on_room_decoration_changed(active: bool) -> void:
 	_world_press = false
 	_dragged = false
 	if active:
 		_cancel_pending_pick()
+		_end_fishing()
 		actor_controller.cancel()
 		interactor.active = false
 		if hover != null: hover.clear()
@@ -3690,20 +4143,33 @@ func _on_room_decoration_changed(active: bool) -> void:
 	hud.set_external_modal(hud.owned_modal_query.call() or hud.menu.external_open(), false)
 
 func _keepsake_pocket_options(id: String) -> Array:
-	if not ItemDB.is_keepsake(id): return []
-	if keepsakes.held_id() == id: return [{"id": "keepsake_stow", "label": "收起手持物"}]
-	return [{"id": "keepsake_hold", "label": "拿在手上", "disabled": not _keepsake_controls_available()}]
+	if ItemDB.collectible_mount(id) != "right_hand": return []
+	if keepsakes.held_id() != id:
+		return [{"id": "keepsake_hold", "label": "拿在手上", "disabled": not _keepsake_controls_available()}]
+	var options := []
+	var action := keepsakes.held_action(id)
+	if not action.is_empty():
+		options.append({"id": "keepsake_use", "label": action.label, "disabled": not keepsakes.can_use_held(id)})
+	options.append({"id": "keepsake_stow", "label": "收起手持物"})
+	return options
 
 func _keepsake_pocket_command(id: String, command: String) -> Dictionary:
-	if command == "keepsake_stow" and keepsakes.held_id() == id:
+	if command == "keepsake_stow" and not id.is_empty() and keepsakes.held_id() == id:
 		keepsakes.stow()
 		interactor.require_release()
-		return {"ok": true, "message": "已收起纪念品"}
+		return {"ok": true, "message": "已收起收藏品"}
+	if command == "keepsake_use":
+		var used := keepsakes.use_held(id)
+		if used.get("ok", false): interactor.require_release()
+		return used
 	if command != "keepsake_hold": return {"ok": false, "reason": "这项操作不可用"}
 	var result := keepsakes.equip(id)
 	if result.get("ok", false):
 		interactor.require_release()
-		result.message = "手持：%s · T 丢出%s" % [ItemDB.label(id), " · V 摆放" if room_service.inside else ""]
+		var message := "手持：" + ItemDB.label(id)
+		if ItemDB.collectible_can(id, "throw"): message += " · T 丢出"
+		if room_service.inside and ItemDB.collectible_can(id, "place_room"): message += " · V 摆放"
+		result.message = message
 	return result
 
 func _setup_save_registry() -> void:
@@ -3750,6 +4216,7 @@ func restore_world_state(data: Dictionary) -> void:
 	if Scope.minimal() and not Scope.zone_enabled(str(data.get("zone","zone1"))):
 		data.merge({"zone":"zone1","landing":"main","mode":1,"boat":[],"player":[]},true)
 	_cancel_pending_pick()
+	_end_fishing()
 	actor_controller.cancel()
 	GameState.far_sea_unlocked = bool(data.get("far_sea",false))
 	var zone_id := str(data.get("zone","zone1"))
@@ -3833,7 +4300,7 @@ func _after_restore() -> void:
 		room_controller.resync_inside()
 	else:
 		# 反向：在屋里读了一份「屋外存下的档」，`inside` 已经变回 false，
-		# 但场景还停在进屋那一刻（世界全隐藏、背景全黑）。这里把它还原。
+		# 室外内容仍处于进屋时的隐藏状态；在这里恢复。
 		room_controller.resync_outside()
 	hud.refresh_after_restore()
 	_sync_restored_consumers()
@@ -4023,8 +4490,7 @@ func _apply_gather_scope() -> void:
 			spot.add_to_group("interactable")
 
 func _begin_title() -> void:
-	# 从屋里回到标题（重置存档等）：先把房间那套视觉与世界显隐还回去。
-	# 不还的话，标题界面的天空会一直是黑的，再进游戏也回不来。
+	# 从屋里回到标题（重置存档等）：先恢复室外内容的显隐。
 	if room_service != null and room_controller != null:
 		if bool(room_service.inside):
 			room_controller.exit(true)
@@ -4167,8 +4633,9 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 	if spot.get_meta("coffehouse_action", false):
 		_activate_coffee_action({"kind": "coffee_spot", "node": spot})
 		return
-	# 居民对话及单动作纪念品不再额外弹菜单。
-	if spot.has_signal("npc_requested") or str(spot.id).begins_with("keepsake/"):
+	# 居民对话及收藏品的单个拾取／使用操作不另开菜单。
+	var spot_id := str(spot.id)
+	if spot.has_signal("npc_requested") or spot_id.begins_with("keepsake/") or spot_id.begins_with("keepsake_use/"):
 		_interact_here(spot)
 		return
 	actor_controller.cancel()
@@ -4310,7 +4777,6 @@ func _setup_room() -> void:
 	room_controller.busy_query = func(): return sleep_cycle.busy or _exhausted_rest or dive.active or dive.switching
 	room_controller.hud = hud
 	room_controller.state = GameState
-	room_controller.world_environment = world_root.get_node_or_null("WorldEnvironment") as WorldEnvironment
 	room_controller.outdoor_nodes = _outdoor_nodes()
 	# 出门后站回门口地毯边，面朝太阳房（-Z）。
 	var door := _sunroom_facility("RoomDoor")
@@ -4330,6 +4796,7 @@ func _setup_room() -> void:
 		if room.visible: room.apply_layout())
 	room.get_node("Furnishings/Bed").sleep_requested.connect(_rest_for_day)
 	room.set_camera(cam)
+	room.sun_source = world_root.get_node_or_null("Lights/Sun") as DirectionalLight3D
 	# 剖切要知道角色站在墙的哪一侧（SEA-ROOM-R17）：否则人还在门外，
 	# 前墙就因为「朝向镜头」被收起，走不过去就成了空气墙。
 	room.set_actor_query(func() -> Node3D: return player)
@@ -4339,10 +4806,7 @@ func _setup_room() -> void:
 
 ## 进屋要收起来的室外内容。
 ##
-## 房间是**室内**：窗和玻璃前厅外面不该有海、有天、有任何东西。所以连海面
-## 与船迹一起收，世界背景由 `room_controller` 切成纯黑（见
-## `_apply_interior_environment`）。只留下 Lights（房间的日照与灯要它们）、
-## WorldEnvironment 节点本身（背景改黑靠它）与风场。
+## 只隔离室外实物（包括海面、船迹与鸟群），保留原天空和昼夜照明。
 func _outdoor_nodes() -> Array:
 	var nodes: Array = []
 	if world_root != null:
@@ -4372,6 +4836,7 @@ func _close_owned_modals() -> void:
 func _prepare_sleep() -> void:
 	actor_controller.cancel()
 	_cancel_pending_pick()
+	_end_fishing()
 	interactor.active = false
 	# 先结束逻辑会话，再隐藏 Canvas；醒来不会复活旧确认按钮。
 	_close_owned_modals()

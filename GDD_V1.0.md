@@ -28,6 +28,20 @@
 
 ## 当前可玩版本与阶段记录
 
+**2026-12-10 · 家园海底鱼群、海草与沙层。** 阳光房下方海底的氛围三件套落地。**鱼群**用「路线 + 范围发射器」布置：8 条可在编辑器里直接拖的曲线就是鱼群路径，每群鱼绑一条，像粒子发射器一样在路线包络内随机出鱼、朝向跟着切线；单条鱼的 FBX 带 7 骨骼蒙皮与三套游动动画（巡航 / 疾冲 / 悬停），三档 LOD（647 / 219 / 69 面）按离相机距离切。旧水下装饰鱼群已下掉。**海草**用面片 + 图集贴图，不建模型：一个水下扭动着色器负责摆动与扭转，近景和中景逆光时叶片透光；只种在看得见的沙上，从沙斑内部铺到珊瑚脚下，三档每株 32 / 16 / 4 面。**沙层**是叠在地表之上、与地表一致的离线烘焙网格（不到城市三角面的 1%），着色器给沙粒感；角色贴底走过会留下压痕、扬起沙尘，压痕不消失。珊瑚只做盘点，未改。归 [SEA-DIVE](#sea-dive) R96–R104。[设计条款](docs/features/dive/spec.md#dive-sunroom-ambience-20261210) · [实施与验证](docs/features/dive/ledger.md#dive-sunroom-ambience-ledger-20261210) · [开发记录](docs/development/2026-12-10_sunroom_ambience.md)
+
+**2026-12-10 · 鱼类图鉴与 80 种鱼种表。** 钓鱼的鱼种表扩到 80 种：37 种照《集合啦!动物森友会》的海鱼 / 河口鱼 / 栈桥鱼原样收（保留动森图鉴编号与铃钱售价），43 种按真实海水鱼补足（本项目只有海水，动森 80 种里 46 种是淡水鱼）；售价压缩到 2–60 瓶盖。出没条件三个同时生效：栖息地（落水点离最近水阻挡物的距离分栈桥边 / 近岸水道 / 开阔海面三档）、月份、时段。体长按物种范围随机，克数由体长推算；咬钩前的水下鱼影与出水后的渔获都按这一竿的体长缩放，玩家靠影子大小判断这条大不大。图鉴记录只在成功那一竿写（条数、最大体长、最大克数），跑鱼 / 抛空 / 背包满 / 体力见底都不记。海岛笔记新增「鱼类」分类，80 种全部列出，未钓到的显示「？？？」并画单色剪影。鱼种图标按 9 种体型 × 物品表色程序化绘制，不画 80 张 PNG。归 [SEA-FISHING](#sea-fishing) R13、R16–R20。[设计条款](docs/features/fishing/spec.md) · [实施与验证](docs/features/fishing/ledger.md)
+
+**2026-12-09 · 收藏品设计与资料统一入口。** [SEA-KEEPSAKE 独立设计](docs/features/keepsakes/spec.md#collectible-reference) 汇总发现、品相、8 格潜水携带、返航、房间阻挡与底座、随身使用、统一尺度、存档以及单件制作规则。通过 [收藏品资料网页](../sea-work/outputs/collectibles/collectibles.html) 查询现行逐件数据，再返回设计规范与实施账本；网页由正式总表和资产登记生成，不是第二份配置。归 [SEA-KEEPSAKE](#sea-keepsake) R20–R22。
+
+**2026-12-07 · 自有房间放大、采光与出口防坠。** 卧室在原尺寸基础上再放大 50%，移除纯黑背景，保留昼夜天空并从后窗引入日光。前厅三面临空边加实体木护栏，角色在落脚区内即可按 E 出门。归 [SEA-ROOM R26–R28](docs/features/room/spec.md#room-sunlight-safe-exit)。
+
+**2026-12-07 · 海底泥土与种子。** 家园海底的外侧路面和下层街道摆了三处泥土堆、三处种子袋，各自带独立造型与嫩芽、麻袋、种子等细节；靠近按 `G` 采集，得到的是海上既有的「土壤」与「种子」，不新增背包物品。每处每天只能采一次，当天重入不再刷新，次日恢复；背包装不下时整份拒绝、模型留在原地。归 [SEA-DIVE](#sea-dive) R89。[交付与验证](docs/development/2026-12-07_seabed_materials.md)。
+
+**2026-12-07 · 房间陈设与海底同尺寸，地球仪可转。** 同一件收藏品在家园海底发现和在卧室摆出时一样大：装饰预览、确认实体和读档恢复共用海底展示尺寸，柜面按放大后的实际包络判定，放不下就提示改放地面，不缩件也不扣库存。地球仪升单件 v002，球体独立成网格，摆放后「转动地球仪」只转球体，底座、半环与刚体不动；破损款不提供该操作。保留原 ID、品相与 v4 存档。归 [SEA-KEEPSAKE](#sea-keepsake) R18–R19、[SEA-ROOM](#sea-room) R23。[交付与验证](docs/development/2026-12-07_room_scale_globe.md)。
+
+**2026-12-06 · 收藏品总表与单件制作总控。** 原海底纪念品统一称「收藏品」；陈设、手持展示、摆好后使用和随身使用是可叠加的独立能力。首批 20 件由同一总表管理，逐件标明原模型与家园海底展示的宽 × 高 × 深；完整／老旧指针闹钟已接通看时间，其余保留原能力。制作按单件、版本和用途创建候选，确认资产与实机证据后再接入；保留旧 ID 和 v4 存档。归 [SEA-KEEPSAKE](#sea-keepsake) R14–R17。[制作入口与验收](docs/development/2026-12-06_collectibles.md)。
+
 **2026-12-06 · 海上咖啡屋咖啡棕与随风挂件。** v003 用现有色盘重配船壳外板和防擦木，主面为暖可可棕，水线边和护木为深烘棕，焦糖色压边衬托浅木甲板。船头灯笼、吊灯、杯子和网兜各自轻摆，咖啡豆幡、篷边、屋顶布幔与植株只在挂点或根部之外随风动。只改设施外观，保留 v002 物理布局、原实摆及阿汐的坐席交谈。归 SEA-ASSET-R109、SEA-AMBIENT-R37、SEA-WORLD-R101。[配色与实拍](docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件)。
 
 **2026-12-05 · 海上咖啡屋店员阿汐。** 阿汐曾是渡船的修理学徒，把退役老船改成咖啡屋，习惯给路过的人留一把空凳。没人坐时，她会在吧台后往返，照游戏时间备豆、理杯或收台。有人坐下就停手转向客人，交谈可选老船的故事、当天的咖啡、海上日常，或只是歇一会儿。行为及对白在游戏内运行，不改七名持久居民、原存档格式或正式摆位。归 SEA-RESIDENT-R30、SEA-INTERACT-R36、SEA-UI-R62、SEA-SAVE-R31。[本轮交付](docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。
@@ -35,6 +49,10 @@
 **2026-12-05 · 海上咖啡屋放大与坐席交谈。** `coffehouse` v002 以局部水线为轴，将船体长、高放大 1.68 倍，短水平轴增宽到原来的 2.10 倍，保留原 Main 手摆位置。四把等距吧凳按角色尺度设计，玩家从低位码头上岸、沿新六级楼梯登甲板，走近凳外侧可坐下；坐定后与常驻咖啡师交谈，结束仍就座，起身后按原规则步行和返船。咖啡师复用现有角色，不加入七名持久居民的关系与日程；卧室和屋顶仍仅展示。坐姿和对白不写入存档，保存使用已核验的站立点。归 SEA-ASSET-R108、SEA-WORLD-R100、SEA-MOVE-R49、SEA-INTERACT-R35、SEA-RESIDENT-R29、SEA-SAVE-R30。[交付与验证](docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。
 
 **2026-12-04 · 旧档世界姿态修复。** 主场景手工搬动设施后，旧档里的人物站位可能落在已搬走的地面上。读档只对「角色不在可行走面 / 船与结构相交」两类错误做同区泊位迁移：人物回该区泊位落脚点，船停同一泊位，其余进度原样保留；修好的姿态立即写回槽位。v4 之前的旧档在空建造快照迁移时同步丢弃失去宿主的动态种植格。归 SEA-SAVE-R28、SEA-SAVE-R29。[修复与验证](docs/development/2026-12-04_save_pose_repair.md)。
+
+**2026-12-07 · 潜水电包、自动上浮与深度耗氧。** 下潜期间拾取的收藏品与采集的泥土/种子先记入固定 8 格潜水电包，HUD 可查看与丢弃；电包满时整件拒绝。氧气耗尽返航只保留不超过一半，正常上浮不扣。水下 HUD 只留“上浮”一枚按钮，右下操控提示面板撤掉；深处点击不会瞬移，角色先沿可通路线自动往水面游，正上方被平台挡住时改试横向绕开，进入约 6 米范围后自动交接真实碰撞的可见上浮，玩家重新推杆即接手。50 米起每 20 米增加一档耗氧，不显示档位文字。归 [SEA-DIVE](#sea-dive) R90–R95。[实现与验证](docs/features/dive/ledger.md#dive-bag-oxygen-ledger-20261207)。
+
+**2026-12-07 · 卧室摆件阻挡与底座。** 已摆陈设成为真实障碍，角色不能穿过；问号盒、饼干铁盒等容器类陈设可当底座，其他摆件的实际碰撞底面完全落在顶面内才可叠放，底座上有摆件时先收上层。归 [SEA-ROOM](#sea-room) R24–R25。[实现与验证](docs/features/room/ledger.md#room-decoration-block-pedestal-ledger)。
 
 **2026-12-04 · 家园海底纪念品放大。** 在不拉近潜水镜头的前提下放大家园海底的定点纪念品与自然刷新物，小件达到角色同框可辨的尺寸，问号盒、地球仪、玩具船等再大一档。三组仍在旧城街面，按新物件占地重新留出空隙。拾取、背包、手持、卧室和存档均沿用原契约。归 [SEA-KEEPSAKE](#sea-keepsake) R13；[布置与验证](docs/development/2026-12-04_home_seabed_keepsakes.md#家园海底尺寸复调)。
 
@@ -482,9 +500,8 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 ### 7–12 分钟：升级自己的木屋
 
 - 出售作物获取瓶盖。
-- 修缮住宅，增加居民或屋顶种植位。
-- 屋顶出现植物、窗灯和生活道具。
-- 玩家第一次感受到“家园开始有人住”。
+- 现行 Godot 实现：积攒瓶盖和材料，找隧道一楼的木头叔委托扩建。Lv.2 扩大一楼主卧，Lv.3 新增阅读室和手作间；Lv.4 二楼与外观、Lv.5 海底房间尚未开放。详见 [木屋五阶扩建](#sea-home-expansion)。
+- 居民入住、屋顶种植与室外生活设施不是本轮住宅扩建的到账奖励，保留在各自功能设计中。
 
 ### 12–20 分钟：升级船只并准备远航
 
@@ -598,6 +615,7 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 | <a id="sea-inventory"></a>SEA-INVENTORY | 资源与背包 | 经营 | — | [文档](docs/features/inventory/spec.md) | [账本](docs/features/inventory/ledger.md) | 部分实现 |
 | <a id="sea-warehouse"></a>SEA-WAREHOUSE | 材料仓储 | 经营 | SEA-INVENTORY, SEA-FACILITY | [文档](docs/features/warehouse/spec.md) | [账本](docs/features/warehouse/ledger.md) | 部分实现 |
 | <a id="sea-build"></a>SEA-BUILD | 建筑修缮与升级 | 经营 | SEA-INVENTORY, SEA-INTERACT | [文档](docs/features/build/spec.md) | [账本](docs/features/build/ledger.md) | 部分实现 |
+| <a id="sea-home-expansion"></a>SEA-HOME-EXPANSION | 木屋五阶扩建：扩大主卧、增加两间房、二楼与外观、海底房 | 成长 | SEA-BUILD, SEA-ROOM, SEA-RESIDENT | [文档](docs/features/home_expansion/spec.md) | [账本](docs/features/home_expansion/ledger.md) | 部分实现 |
 | <a id="sea-building"></a>SEA-BUILDING | 家园拼接建造 | 经营 | SEA-INVENTORY, SEA-INTERACT, SEA-WORLD | [文档](docs/features/building/spec.md) | [账本](docs/features/building/ledger.md) | 已实现待完整验收 |
 | <a id="sea-facility"></a>SEA-FACILITY | 设施解锁与生产 | 经营 | SEA-BUILD, SEA-INVENTORY | [文档](docs/features/facility/spec.md) | [账本](docs/features/facility/ledger.md) | 部分实现 |
 | <a id="sea-ship"></a>SEA-SHIP | 船只升级与区域解锁 | 成长 | SEA-INVENTORY, SEA-BUILD | [文档](docs/features/ship/spec.md) | [账本](docs/features/ship/ledger.md) | 部分实现 |
@@ -605,8 +623,9 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 | <a id="sea-farm"></a>SEA-FARM | 种植与日常照料 | 经营 | SEA-INVENTORY, SEA-FACILITY, SEA-WORLD, SEA-CROP | [文档](docs/features/farm/spec.md) | [账本](docs/features/farm/ledger.md) | 部分实现 |
 | <a id="sea-salvage"></a>SEA-SALVAGE | 绞盘打捞 | 探索 | SEA-INTERACT, SEA-INVENTORY | [文档](docs/features/salvage/spec.md) | [账本](docs/features/salvage/ledger.md) | 部分实现 |
 | <a id="sea-dive"></a>SEA-DIVE | 按海域切换独立地图的潜水探索与宝箱 | 探索 | SEA-WORLD, SEA-INVENTORY, SEA-SAVE, SEA-BOOT | [文档](docs/features/dive/spec.md) | [账本](docs/features/dive/ledger.md) | 部分实现 |
-| <a id="sea-keepsake"></a>SEA-KEEPSAKE | 海底纪念品：发现、带回与陈设 | 探索/生活 | SEA-DIVE, SEA-INVENTORY, SEA-ROOM, SEA-ASSET | [文档](docs/features/keepsakes/spec.md) | [账本](docs/features/keepsakes/ledger.md) | 已实现待完整验收 |
+| <a id="sea-keepsake"></a>SEA-KEEPSAKE | 收藏品：发现、陈设、使用与制作 | 探索/生活 | SEA-DIVE, SEA-INVENTORY, SEA-ROOM, SEA-ASSET | [文档](docs/features/keepsakes/spec.md) · [资料网页](../sea-work/outputs/collectibles/collectibles.html) | [账本](docs/features/keepsakes/ledger.md) | 已实现待完整验收 |
 | <a id="sea-pickup"></a>SEA-PICKUP | 海面漂流物与鱼群收取 | 探索 | SEA-NAV, SEA-INVENTORY | [文档](docs/features/pickup/spec.md) | [账本](docs/features/pickup/ledger.md) | 部分实现 |
+| <a id="sea-fishing"></a>SEA-FISHING | 钓鱼：鱼竿、抛竿动画与 80 种鱼种图鉴 | 探索 | SEA-NAV, SEA-INVENTORY, SEA-ENERGY, SEA-ORDER, SEA-PICKUP, SEA-ASSET, SEA-TIME, SEA-UI | [文档](docs/features/fishing/spec.md) | [账本](docs/features/fishing/ledger.md) | 部分实现 |
 | <a id="sea-order"></a>SEA-ORDER | 交易与订单 | 经营 | SEA-INVENTORY, SEA-BUILD, SEA-SHIP | [文档](docs/features/order/spec.md) | [账本](docs/features/order/ledger.md) | 部分实现 |
 | <a id="sea-shop"></a>SEA-SHOP | 花店与综合商店 | 经营 | SEA-INVENTORY, SEA-CROP, SEA-INTERACT | [文档](docs/features/shop/spec.md) | [账本](docs/features/shop/ledger.md) | 已实现待完整验收 |
 | <a id="sea-goal"></a>SEA-GOAL | 小目标追踪与引导 | 成长 | SEA-BUILD, SEA-SHIP | [文档](docs/features/goal/spec.md) | [账本](docs/features/goal/ledger.md) | 部分实现 |
@@ -614,7 +633,7 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 | <a id="sea-resident"></a>SEA-RESIDENT | NPC 居民、对话与关系网 | 生活 | SEA-WORLD, SEA-BUILD, SEA-MOVE, SEA-TIME, SEA-WEATHER, SEA-INTERACT, SEA-INVENTORY, SEA-AVATAR | [文档](docs/features/resident/spec.md) | [账本](docs/features/resident/ledger.md) | 已实现待完整验收 |
 | <a id="sea-time"></a>SEA-TIME | 世界时间 | 生活 | SEA-WORLD | [文档](docs/features/time/spec.md) | [账本](docs/features/time/ledger.md) | 已实现待完整验收 |
 | <a id="sea-sleep"></a>SEA-SLEEP | 睡觉与次日醒来 | 生活 | SEA-TIME、SEA-MOVE、SEA-INTERACT | [文档](docs/features/sleep/spec.md) | [账本](docs/features/sleep/ledger.md) | 已实现待完整验收 |
-| <a id="sea-room"></a>SEA-ROOM | 室内房间（卧室与前厅） | 生活 | SEA-WORLD, SEA-SLEEP, SEA-MOVE, SEA-SAVE | [文档](docs/features/room/spec.md) | [账本](docs/features/room/ledger.md) | 已实现待完整验收 |
+| <a id="sea-room"></a>SEA-ROOM | 室内房间（卧室与前厅） | 生活 | SEA-WORLD, SEA-SLEEP, SEA-MOVE, SEA-SAVE, SEA-BUILD | [文档](docs/features/room/spec.md) | [账本](docs/features/room/ledger.md) | 已实现待完整验收 |
 | <a id="sea-energy"></a>SEA-ENERGY | 体力与疲劳 | 生活 | SEA-SLEEP | [文档](docs/features/energy/spec.md) | [账本](docs/features/energy/ledger.md) | 已实现待完整验收 |
 | <a id="sea-weather"></a>SEA-WEATHER | 天气 | 生活 | SEA-TIME、SEA-WORLD | [文档](docs/features/weather/spec.md) | [账本](docs/features/weather/ledger.md) | 已实现待完整验收 |
 | <a id="sea-aqua"></a>SEA-AQUA | 浅水养殖 | 经营 | SEA-WORLD, SEA-INVENTORY | [文档](docs/features/aqua/spec.md) | [账本](docs/features/aqua/ledger.md) | 部分实现 |
@@ -1078,6 +1097,12 @@ B4 Q03槽位、D05只读闭包、A08证据协议及Q04六入口仅完成安全�
 ### 2026-11-19 水中下潜、踢蹼与近障操控
 
 家园和旧九图继续共用一套潜水控制器。圆幕退场后的可见入水及水中主动下行使用头先、腿后抬的姿态；水平前游用髋—膝—踝错相踢蹼，面朝镜头前向时可按 S 保持朝向倒游，非对齐方向仍可自由平滑转身。墙面与海床读取地图的净空：接近墙面减速收臂，保留碰撞后的切向滑移；贴底放平并收蹼，不靠弹开、伤害或震屏提示。角色和脚蹼仅表现，不改角色主碰撞、Air、切图、用户手摆与存档。归 [SEA-DIVE-R76–R81](docs/features/dive/spec.md#dive-swim-feel-design)、[SEA-MOVE-R33–R36](docs/features/move/spec.md#move-dive-swim-feel-design)，[参考、验证与未签范围](docs/development/2026-11-19_dive_swim_feel.md)。
+
+### 2026-12-07 潜水电包、上浮门禁、深度耗氧与摆件阻挡
+
+下潜期间的收藏品与材料先进入固定 8 格潜水电包，满格整件拒绝；HUD 显示每格图标、件数，可明确选中后丢弃，丢弃从同一 Inventory 扣除并把收藏品实体留在当前海域。电包只存在当前潜水，返回即清空，不写 v4 存档。氧气耗尽强制返航时按件数只保留不超过一半（向下取整），正常上浮不扣。玩家主动上浮只在水面约 6 米内可用，进入既有 `exit` 阶段播放真实碰撞的可见上浮，不在深处一键瞬移；缺氧返航、失败回滚和地图层适配端口不受此限。深度耗氧从 50 米起每 20 米一档，每档在基础消耗上叠加 30%，与原有连续深度、移动、冲刺系数相乘，HUD 不显示档位文字。归 [SEA-DIVE-R90–R94](docs/features/dive/spec.md#dive-bag-oxygen-20261207)。
+
+卧室已摆陈设占用独立阻挡层，角色不能再穿过；岸上落物和水下收藏品不变成路障。总表声明 `supports_place` 的容器类陈设可当底座，其他摆件以实际碰撞底面完全落在顶面内才可叠放；预览、提交、房间局部存档和读档共用同一姿态，底座上仍有摆件时先收上层。归 [SEA-ROOM-R24–R25](docs/features/room/spec.md#room-decoration-block-pedestal)。
 
 ### 2026-11-14 P1远征协议第一阶段实现
 

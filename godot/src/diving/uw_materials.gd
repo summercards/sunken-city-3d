@@ -26,6 +26,9 @@ static func configure_underside(mat: ShaderMaterial, profile: Dictionary = {}) -
 	if mat.get_shader_parameter("underside_sun_light") == null: mat.set_shader_parameter("underside_sun_light", 1.05)
 
 static var _cache: Dictionary = {}
+## 不走 get_material() 但同样要跟随深度 / 太阳 / 头灯的外部材质（如鱼群的 GPU 摆尾材质）。
+## 只登记引用，不改它们的着色器；状态推送时一并覆盖。
+static var _external: Array[ShaderMaterial] = []
 static var _depth := 10.0
 static var _water_level := 1.12
 static var _sun_direction := Vector3(0.5191, 0.7787, -0.3523)
@@ -79,6 +82,29 @@ static func get_material(slot: Dictionary) -> ShaderMaterial:
 	return mat
 
 
+## 登记一份外部 ShaderMaterial，让它跟随本库推送的深度 / 太阳 / 头灯状态。
+## 只认带有 uw_common 参数（dive_depth / water_level / sun_* / lamp_*）的材质。
+static func register_external(mat: ShaderMaterial) -> void:
+	if mat == null or _external.has(mat):
+		return
+	_external.append(mat)
+	_apply_state(mat)
+
+
+static func unregister_external(mat: ShaderMaterial) -> void:
+	_external.erase(mat)
+
+
+static func _apply_state(mat: ShaderMaterial) -> void:
+	mat.set_shader_parameter("dive_depth", _depth)
+	mat.set_shader_parameter("water_level", _water_level)
+	mat.set_shader_parameter("sun_direction", _sun_direction)
+	mat.set_shader_parameter("sun_color", _sun_color)
+	mat.set_shader_parameter("sun_strength", _sun_strength)
+	mat.set_shader_parameter("time_override", _time)
+	_apply_lamp(mat)
+
+
 static func _apply_lamp(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("lamp_on", bool(_lamp["on"]))
 	mat.set_shader_parameter("lamp_pos", _lamp["pos"])
@@ -96,6 +122,8 @@ static func set_lamp(on: bool, pos: Vector3, dir: Vector3) -> void:
 		sm.set_shader_parameter("lamp_on", on)
 		sm.set_shader_parameter("lamp_pos", pos)
 		sm.set_shader_parameter("lamp_dir", dir)
+	for mat in _external:
+		_apply_lamp(mat)
 
 
 ## 屏幕空间水雾的浓淡取决于相机所在深度，每帧推给所有水底材质。
@@ -103,12 +131,16 @@ static func set_depth(depth: float) -> void:
 	_depth = depth
 	for mat in _cache.values():
 		(mat as ShaderMaterial).set_shader_parameter("dive_depth", depth)
+	for mat in _external:
+		mat.set_shader_parameter("dive_depth", depth)
 
 
 static func set_water_level(level: float) -> void:
 	_water_level = level
 	for mat in _cache.values():
 		(mat as ShaderMaterial).set_shader_parameter("water_level", level)
+	for mat in _external:
+		mat.set_shader_parameter("water_level", level)
 
 
 static func set_sun(direction: Vector3, color: Color, strength: float = 1.0) -> void:
@@ -120,6 +152,10 @@ static func set_sun(direction: Vector3, color: Color, strength: float = 1.0) -> 
 		sm.set_shader_parameter("sun_direction", _sun_direction)
 		sm.set_shader_parameter("sun_color", _sun_color)
 		sm.set_shader_parameter("sun_strength", _sun_strength)
+	for mat in _external:
+		mat.set_shader_parameter("sun_direction", _sun_direction)
+		mat.set_shader_parameter("sun_color", _sun_color)
+		mat.set_shader_parameter("sun_strength", _sun_strength)
 
 
 ## 把焦散/闪光的相位冻在某一时刻（诊断闪动用；负值恢复成跟 TIME 走）。
@@ -127,6 +163,8 @@ static func freeze_time(t: float) -> void:
 	_time = t
 	for mat in _cache.values():
 		(mat as ShaderMaterial).set_shader_parameter("time_override", t)
+	for mat in _external:
+		mat.set_shader_parameter("time_override", t)
 
 
 ## 诊断：把指定区块的所有材质换成「正面绿 / 背面红」的调试材质。
@@ -171,6 +209,7 @@ static func _walk(root: Node) -> Array:
 
 static func clear_cache() -> void:
 	_cache.clear()
+	_external.clear()
 	_facing_mat = null
 	_depth = 10.0
 	_water_level = 1.12

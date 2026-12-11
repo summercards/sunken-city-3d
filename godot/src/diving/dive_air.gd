@@ -18,6 +18,11 @@ var surface_depth := SURFACE_DEPTH
 const BASE_RATE := 1.0 / 3.0
 const DEPTH_RATE := 0.15
 const DEPTH_REFERENCE := 120.0
+## 深水阶梯：50 米起，每再下 20 米加一档；每档在基础消耗上多 30%。
+## 只在数值上生效，HUD 不显示档位或文字。
+const DEEP_START := 50.0
+const DEEP_STEP_METERS := 20.0
+const DEEP_STEP_RATE := 0.30
 const MOVE_FACTOR := 1.08
 const SPRINT_FACTOR := 1.35
 ## 工具动作只在未来由内容事务显式传入；头灯是照明，不额外烧气。
@@ -61,10 +66,21 @@ func ratio() -> float:
 func drain_rate(depth: float, moving: bool, sprint: bool, tool_active := false) -> float:
 	var normalized_depth := clampf(maxf(depth, 0.0) / DEPTH_REFERENCE, 0.0, 1.0)
 	var movement_factor := SPRINT_FACTOR if (sprint and moving) else (MOVE_FACTOR if moving else 1.0)
-	var rate := BASE_RATE * (1.0 + normalized_depth * DEPTH_RATE) * movement_factor
+	var rate := BASE_RATE * (1.0 + normalized_depth * DEPTH_RATE) * depth_step_factor(depth) * movement_factor
 	if tool_active:
 		rate += TOOL_COST
 	return rate
+
+
+## 50 米以内为 0 档；50–70 米 1 档、70–90 米 2 档，依此类推。
+func depth_steps(depth: float) -> int:
+	if depth < DEEP_START: return 0
+	return 1 + int(floor((depth - DEEP_START) / DEEP_STEP_METERS))
+
+
+## 每档在基础消耗上叠加 30%，和连续深度系数相乘，不另做 HUD 提示。
+func depth_step_factor(depth: float) -> float:
+	return 1.0 + DEEP_STEP_RATE * float(depth_steps(depth))
 
 
 ## 按当前状态还能在水下待几秒。

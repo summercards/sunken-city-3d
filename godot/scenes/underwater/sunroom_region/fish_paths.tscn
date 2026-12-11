@@ -1,0 +1,573 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/diving/fish_path_emitter.gd" id="1_ctfpi"]
+
+[sub_resource type="Curve3D" id="Curve3D_6ohds"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 8, 0, 0, 7, 92.6, -9, 0, 0.4, -8, 0, -0.4, 8, 21, 93.4, 5, 8, 0, 0, -8, 0, 0, 7, 92, 19, 0, -0.4, 8, 0, 0.4, -8, -7, 92.8, 5, -8, 0, 0, 0, 0, 0, 7, 92.6, -9),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_nr4pr"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 22, 47, 91.6, 0, 22, 0, 0, -22, 0, 0, 7, 93, 40, 0, 0, 22, 0, 0, -22, -33, 91.6, 0, -22, 0, 0, 22, 0, 0, 7, 90.2, -40, 0, 0, -22, 0, 0, 0, 47, 91.6, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_17i0s"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -12, 2, 8, 58, 61.6, -38, 12, 0, -6, -12, 0, 6, 28, 64.5, -10, 12, 0, 0, -12, 0, 0, -4, 61, 12, 10, 0, 6, -10, 0, -6, -34, 58.5, -6, 6, 0, 10, 6, 0, -10, -56, 61.6, -32, -10, 0, 0, 12, 0, 0, -28, 65, -56, -12, 0, -4, 12, 0, -4, 12, 62, -50, -10, 0, 4, 0, 0, 0, 44, 60, -62),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[sub_resource type="Curve3D" id="Curve3D_wdhsj"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-9.3, 0, 0, 9.3, 0, 0, 0, 31, -40, -5, 0, -3.2, 5, 0, 3.2, 28, 31, -28, -1.5, 0, -2.5, 1.5, 0, 2.5, 30, 31, -21, -1.3, 0, -2.8, 1.3, 0, 2.8, 37, 31, -13, -0.5, 0, -2, 0.5, 0, 2, 38, 31, -4, -0.3, 0, -2.7, 0.3, 0, 2.7, 40, 31, -1, 0.3, 0, -2.7, -0.3, 0, 2.7, 40, 31, 12, 0.5, 0, -2.5, -0.5, 0, 2.5, 38, 31, 15, 1.5, 0, -3.2, -1.5, 0, 3.2, 37, 31, 27, 4, 0, -1.2, -4, 0, 1.2, 29, 31, 34, 4.7, 0, -1, -4.7, 0, 1, 13, 31, 34, 3.3, 0, -0.7, -3.3, 0, 0.7, 1, 31, 40, 4.8, 0, 2, -4.8, 0, -2, -7, 31, 38, 3.8, 0, 2.8, -3.8, 0, -2.8, -28, 31, 28, 2, 0, 4.5, -2, 0, -4.5, -30, 31, 21, 1.3, 0, 4.7, -1.3, 0, -4.7, -40, 31, 1, -2, 0, 4.8, 2, 0, -4.8, -38, 31, -7, -6.3, 0, 5.5, 6.3, 0, -5.5, -28, 31, -28, -6.3, 0, 5.5, 9.3, 0, 0, 0, 31, -40),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 19
+
+[sub_resource type="Curve3D" id="Curve3D_hc84s"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 3.3, 8, -8, -50, 2.3, 0, -5.7, -2.3, 0, 5.7, 8, -8, -30, 2.3, 0, -2.8, -2.3, 0, 2.8, -6, -8, -16, 0.7, 0, -1.3, -0.7, 0, 1.3, -6, -8, -13, 0.7, 0, -5, -0.7, 0, 5, -10, -8, -8, -0.2, 0, -5.2, 0.2, 0, 5.2, -10, -8, 17, -1.8, 0, -2.8, 1.8, 0, 2.8, -9, -8, 23, -3, 0, -4.8, 3, 0, 4.8, 1, -8, 34, -1.3, 0, -3, 0, 0, 0, 9, -8, 52),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="Curve3D" id="Curve3D_b73k6"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0.4, 8, -52, -18, -52, 0, 0, -8, 0, 0, 8, -50, -17.4, -28, 0, 0, -8, 0, 0, 8, -53, -18.8, -4, 0, 0, -8, 0, 0, 6, -51, -17.8, 18, 0, 0, -6, 0, 0, 0, -52, -18, 28),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_jvu77"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -0.5, 0, -0.3, 30, -10, -24, 5.7, 0, 0.3, -5.7, 0, -0.3, 27, -10, -26, 5.5, 0, -0.3, -5.5, 0, 0.3, -4, -10, -26, 0.3, 0, -0.3, 0, 0, 0, -6, -10, -24),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_ttcha"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-1, 0, 0, 1, 0, 0, 8, -8, 29, -2, 0, 0, 2, 0, 0, 13, -8, 31, -1.5, 0, 0, 1.5, 0, 0, 20, -8, 29, -1.7, 0, -0.3, 1.7, 0, 0.3, 22, -8, 31, -2.2, 0, 0.7, 2.2, 0, -0.7, 30, -8, 31, -1, 0, 1.2, 1, 0, -1.2, 35, -8, 27, -0.2, 0, -2.2, 0.2, 0, 2.2, 36, -8, 24, 4, 0, -2.7, -4, 0, 2.7, 36, -8, 40, 4.7, 0, -0.3, -4.7, 0, 0.3, 12, -8, 40, 2.7, 0, 1.3, -2.7, 0, -1.3, 8, -8, 42, 2.7, 0, 1.7, -2.7, 0, -1.7, -4, -8, 32, 0.7, 0, 2, -0.7, 0, -2, -8, -8, 32, 0, 0, 1.3, 0, 0, -1.3, -8, -8, 20, -0.8, 0, -1.5, 0.8, 0, 1.5, -8, -8, 24, -2.2, 0, -1.2, 2.2, 0, 1.2, -3, -8, 29, -1.7, 0, -0.3, 1.7, 0, 0.3, 5, -8, 31, -0.5, 0, 0.3, 0.5, 0, -0.3, 7, -8, 31, -0.5, 0, 0.3, 1, 0, 0, 8, -8, 29),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 18
+
+[sub_resource type="Curve3D" id="Curve3D_ebgaf"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 26, 34, 84, -6, 22, 0, 0, -22, 0, 0, 0, 86, 34, 0, 0, 22, 0, 0, -22, -34, 84, 0, -20, 0, 0, 20, 0, 0, -2, 82.4, -36, 0, 0, -26, 0, 0, 0, 34, 84, -6),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_tf3fk"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 16, -20, 79, -22, 0, 0, 18, 0, 0, -18, -44, 81, 8, -14, 0, 0, 14, 0, 0, -22, 78.4, 36, 12, 0, 10, -12, 0, -10, 6, 80.2, 20, 10, 0, 10, -10, 0, -10, -2, 79.4, -14, 0, 0, -8, 0, 0, 0, -20, 79, -22),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_334vq"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -14, 0, 12, 52, 88, -30, 12, 0, -10, -12, 0, 10, 22, 89.6, -4, 12, 0, 0, -12, 0, 0, -8, 88.4, 22, 12, 0, -6, 0, 0, 0, -38, 87, 40),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_0ghut"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -10, 0, 22, 48, 72, -44, 24, 0, 0, -24, 0, 0, 0, 73.6, -12, -6, 0, 20, 6, 0, -20, -46, 72.4, -40, -18, 0, 0, 18, 0, 0, -20, 74, -64, 14, 0, -6, -14, 0, 6, 30, 73, -62, -12, 0, 10, 0, 0, 0, 48, 72, -44),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_n88ip"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-7.7, 0, 1.3, 7.7, 0, -1.3, 0, 22, -48, -7.7, 0, -1.3, 7.7, 0, 1.3, 29, 22, -48, -2.8, 0, -6.3, 2.8, 0, 6.3, 46, 22, -40, -0.8, 0, -6.7, 0.8, 0, 6.7, 46, 22, -10, -0.7, 0, -7, 0.7, 0, 7, 51, 22, 0, 0.8, 0, -6.7, -0.8, 0, 6.7, 50, 22, 32, 5.5, 0, -1.3, -5.5, 0, 1.3, 46, 22, 40, 7.5, 0, -1.3, -7.5, 0, 1.3, 17, 22, 40, 7.7, 0, -1.3, -7.7, 0, 1.3, 1, 22, 48, 7.8, 0, 1.3, -7.8, 0, -1.3, -29, 22, 48, 2.8, 0, 5.8, -2.8, 0, -5.8, -46, 22, 40, 1, 0, 6.7, -1, 0, -6.7, -46, 22, 13, 0.7, 0, 7.5, -0.7, 0, -7.5, -52, 22, 0, -1, 0, 6.7, 1, 0, -6.7, -50, 22, -32, -5.5, 0, 1.3, 5.5, 0, -1.3, -46, 22, -40, -7.7, 0, 1.3, 7.7, 0, -1.3, -17, 22, -40, -7.7, 0, 1.3, 7.7, 0, -1.3, 0, 22, -48),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 17
+
+[sub_resource type="Curve3D" id="Curve3D_rx51l"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-4, 0, 4, 4, 0, -4, -40, 6, -50, -2.5, 0, 0.3, 2.5, 0, -0.3, -27, 6, -50, -10.5, 0, 0.3, 10.5, 0, -0.3, -25, 6, -52, -11.7, 0, -0.8, 11.7, 0, 0.8, 36, 6, -52, -2, 0, -0.8, 2, 0, 0.8, 45, 6, -47, -1, 0, -0.5, 1, 0, 0.5, 48, 6, -47, -0.7, 0, -6.2, 0.7, 0, 6.2, 51, 6, -44, 0, 0, -11.7, 0, 0, 11.7, 52, 6, -10, 1, 0, -7.7, -1, 0, 7.7, 51, 6, 26, 5, 0, -1.7, -5, 0, 1.7, 46, 6, 36, 7.7, 0, -1.7, -7.7, 0, 1.7, 21, 6, 36, 3.8, 0, -1.2, -3.8, 0, 1.2, 0, 6, 46, 0.3, 0, 1.8, -0.3, 0, -1.8, -2, 6, 43, 0.5, 0, 1.8, -0.5, 0, -1.8, -2, 6, 35, 7, 0, 0.5, -7, 0, -0.5, -5, 6, 32, 7.2, 0, 0.3, -7.2, 0, -0.3, -44, 6, 32, 0.7, 0, 5.7, -0.7, 0, -5.7, -48, 6, 30, 0.7, 0, 6.5, -0.7, 0, -6.5, -48, 6, -2, 0.5, 0, 4, -0.5, 0, -4, -52, 6, -9, -2, 0, 6.8, 2, 0, -6.8, -51, 6, -26, -4, 0, 4, 4, 0, -4, -40, 6, -50),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 21
+
+[sub_resource type="Curve3D" id="Curve3D_smr7r"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(6.8, 0, 0, -6.8, 0, 0, 48, -4, 40, 8, 0, 1.2, -8, 0, -1.2, 7, -4, 40, 1.8, 0, 1.3, -1.8, 0, -1.3, 0, -4, 33, 4.3, 0, 0, -4.3, 0, 0, -4, -4, 32, 3.7, 0, -0.2, 0, 0, 0, -26, -4, 33),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_uo5mm"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0.5, 0, 0.3, -0.5, 0, -0.3, -6, -17, 23, 0.8, 0, 1, -0.8, 0, -1, -9, -17, 21, 4.2, 0, 0.7, -4.2, 0, -0.7, -11, -17, 17, 6.3, 0, -0.8, -6.3, 0, 0.8, -34, -17, 17, 3.2, 0, -1.3, -3.2, 0, 1.3, -49, -17, 22, 0.8, 0, -1, -0.8, 0, 1, -53, -17, 25, 0.2, 0, -0.5, 0, 0, 0, -54, -17, 28),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="Curve3D" id="Curve3D_ks4tl"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(1.2, 0, 0.2, -1.2, 0, -0.2, 28, -8, -48, 1.7, 0, -0.3, -1.7, 0, 0.3, 21, -8, -49, 0.7, 0, -2.5, -0.7, 0, 2.5, 18, -8, -46, -2.2, 0, -4.7, 2.2, 0, 4.7, 17, -8, -34, -2.7, 0, -3.5, 2.7, 0, 3.5, 31, -8, -18, -0.3, 0, -0.8, 0, 0, 0, 33, -8, -13),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_jhmd0"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-0.2, 0, -3, 0.2, 0, 3, -9, -18, -37, 0.5, 0, -3.8, -0.5, 0, 3.8, -8, -18, -19, 0.7, 0, -1.8, -0.7, 0, 1.8, -12, -18, -14, 0, 0, -1, 0, 0, 0, -12, -18, -8),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_hkv6v"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 14, 40, 76, 12, 12, 0, 0, -12, 0, 0, 22, 77.2, 40, -10, 0, 6, 10, 0, -6, 46, 76.4, 46, 0, 0, 12, 0, 0, -12, 52, 75.6, 26, 8, 0, -8, 0, 0, 0, 40, 76, 12),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_thi4a"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 16, 0, 0, -30, 80, -44, 14, 0, 4, -14, 0, -4, 0, 81.4, -56, 0, 0, 10, 0, 0, -10, 30, 80.6, -46, 12, 0, -4, -12, 0, 4, 2, 81, -38, 10, 0, 6, 0, 0, 0, -30, 80, -44),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_tjaqo"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -12, 0, 14, -14, 73.6, 22, 10, 0, -12, -12, 0, 12, -44, 74.8, 36, 4, 0, -14, 8, 0, 14, -62, 73.8, 60, 14, 0, 2, -14, 0, -2, -34, 74.4, 74, 4, 0, 14, -4, 0, -14, -10, 73.2, 52, 12, 0, 6, 0, 0, 0, -14, 73.6, 22),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_lgt2c"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, -14, 0, -12, 48, 85, -44, -8, 0, 12, 10, 0, -12, 60, 86.4, -70, -10, 0, -8, -8, 0, 10, 82, 85.4, -64, 10, 0, 8, -10, 0, -8, 70, 84.4, -42, 10, 0, 6, 0, 0, 0, 48, 85, -44),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="FishPaths" type="Node3D" unique_id=1943427224]
+metadata/visual_only = true
+metadata/category = "fish_path_emitters"
+metadata/coordinate_space = "world_reference_identity_parent"
+metadata/note = "路径可在编辑器里自由拖动；重新运行 tools/build_fish_paths.gd 会覆盖手调结果"
+
+[node name="EntryRing" type="Path3D" parent="." unique_id=726726227]
+curve = SubResource("Curve3D_6ohds")
+
+[node name="Emitter" type="Node3D" parent="EntryRing" unique_id=376807046]
+script = ExtResource("1_ctfpi")
+speed = 0.9
+count = 44
+school_size = 22
+school_stretch = 1.5
+spread_width = 2.4
+spread_height = 1.2
+seed_value = 3683
+metadata/route_note = "绕入水点正下方的小环：玩家一跳下来就有一群鱼从身边游过"
+
+[node name="ShallowDrift" type="Path3D" parent="." unique_id=378229426]
+curve = SubResource("Curve3D_nr4pr")
+
+[node name="Emitter" type="Node3D" parent="ShallowDrift" unique_id=1652393742]
+script = ExtResource("1_ctfpi")
+species = "silver_fusilier"
+speed = 1.1
+count = 80
+school_size = 20
+school_radius = 1.4
+school_stretch = 2.0
+spread_height = 1.4
+spread_length = 7.0
+seed_value = 3700
+metadata/route_note = "水面下约 10 m 的大环线：浅水层里远远绕行的一群"
+
+[node name="MidwaterSway" type="Path3D" parent="." unique_id=2118622127]
+curve = SubResource("Curve3D_17i0s")
+
+[node name="Emitter" type="Node3D" parent="MidwaterSway" unique_id=611587370]
+script = ExtResource("1_ctfpi")
+species = "blue_tang"
+speed = 1.3
+count = 56
+school_size = 14
+school_radius = 1.5
+school_stretch = 2.0
+spread_width = 3.4
+spread_length = 8.0
+seed_value = 3717
+metadata/route_note = "水面下约 40 m 的 S 形长线：下潜途中段的陪伴群"
+
+[node name="DeepColumn" type="Path3D" parent="." unique_id=1503871949]
+curve = SubResource("Curve3D_wdhsj")
+
+[node name="Emitter" type="Node3D" parent="DeepColumn" unique_id=248618125]
+script = ExtResource("1_ctfpi")
+species = "midnight_barracuda"
+speed = 1.2
+count = 16
+school_size = 4
+school_radius = 2.0
+school_spacing = 1.5
+spread_width = 3.2
+spread_length = 8.0
+seed_value = 3734
+size_jitter = 0.1
+metadata/route_note = "水面下约 70 m 的大环线：绕开基座支撑柱，在城市上方那一层巡游"
+
+[node name="MainStreet" type="Path3D" parent="." unique_id=1858877904]
+curve = SubResource("Curve3D_hc84s")
+
+[node name="Emitter" type="Node3D" parent="MainStreet" unique_id=990139116]
+script = ExtResource("1_ctfpi")
+species = "ocean_angelfish"
+loop = false
+speed = 0.9
+count = 32
+school_size = 16
+school_radius = 0.9
+school_stretch = 1.5
+spread_width = 1.8
+spread_height = 1.0
+spread_length = 5.0
+seed_value = 3751
+metadata/route_note = "上层主街：从北向南穿过街心，一次性穿街（两端淡入淡出）"
+
+[node name="LowerStreet" type="Path3D" parent="." unique_id=1127979014]
+curve = SubResource("Curve3D_b73k6")
+
+[node name="Emitter" type="Node3D" parent="LowerStreet" unique_id=173718974]
+script = ExtResource("1_ctfpi")
+species = "clown_reef"
+loop = false
+speed = 0.7
+count = 30
+school_size = 15
+school_radius = 0.9
+school_stretch = 1.5
+spread_width = 1.8
+spread_height = 1.0
+spread_length = 5.0
+seed_value = 3768
+metadata/route_note = "下层街道：贴近路面的一群，在珊瑚与海草之间穿过"
+
+[node name="CrossStreet" type="Path3D" parent="." unique_id=1421167664]
+curve = SubResource("Curve3D_jvu77")
+
+[node name="Emitter" type="Node3D" parent="CrossStreet" unique_id=1432845966]
+script = ExtResource("1_ctfpi")
+species = "mint_chromis"
+loop = false
+speed = 0.6
+count = 32
+school_size = 16
+school_radius = 0.8
+school_stretch = 1.5
+spread_width = 1.6
+spread_height = 0.9
+spread_length = 4.0
+seed_value = 3785
+metadata/route_note = "横向短街：一条东西向的直街（求解器在四组航点里挑了最短的 40.7 m）"
+
+[node name="NorthLoop" type="Path3D" parent="." unique_id=722278659]
+curve = SubResource("Curve3D_ttcha")
+
+[node name="Emitter" type="Node3D" parent="NorthLoop" unique_id=111084611]
+script = ExtResource("1_ctfpi")
+species = "violet_anthias"
+speed = 0.8
+count = 36
+school_size = 18
+school_radius = 0.9
+school_stretch = 1.5
+spread_width = 1.6
+spread_height = 0.9
+spread_length = 4.0
+seed_value = 3802
+metadata/route_note = "南侧街区的小环线：绕着一栋楼转圈的一小群"
+
+[node name="SunsetShoal" type="Path3D" parent="." unique_id=957440258]
+curve = SubResource("Curve3D_ebgaf")
+
+[node name="Emitter" type="Node3D" parent="SunsetShoal" unique_id=913182765]
+script = ExtResource("1_ctfpi")
+species = "sunset_butterfly"
+speed = 0.8
+count = 96
+school_size = 16
+school_radius = 1.0
+school_stretch = 2.0
+school_spacing = 1.4
+spread_width = 3.6
+spread_height = 1.8
+spread_length = 9.0
+seed_value = 4101
+metadata/route_note = "浅层大群：落日蝶鱼结成一条长鱼流，绕着入水点外圈缓缓盘旋"
+
+[node name="RoseCloud" type="Path3D" parent="." unique_id=313869347]
+curve = SubResource("Curve3D_tf3fk")
+
+[node name="Emitter" type="Node3D" parent="RoseCloud" unique_id=902037198]
+script = ExtResource("1_ctfpi")
+species = "rose_sprite"
+speed = 0.5
+count = 120
+school_size = 8
+school_radius = 0.48
+school_spacing = 1.6
+spread_width = 5.0
+spread_height = 2.2
+spread_length = 14.0
+seed_value = 4118
+size_jitter = 0.08
+metadata/route_note = "浅层迷你群：玫红小鲷一小撮一小撮地飘，数量多、群小、群与群离得远"
+
+[node name="CrimsonPass" type="Path3D" parent="." unique_id=1839387537]
+curve = SubResource("Curve3D_334vq")
+
+[node name="Emitter" type="Node3D" parent="CrimsonPass" unique_id=872016744]
+script = ExtResource("1_ctfpi")
+species = "crimson_snapper"
+loop = false
+speed = 1.0
+count = 40
+school_size = 20
+school_radius = 1.5
+school_stretch = 2.0
+spread_width = 2.6
+spread_height = 1.4
+spread_length = 7.0
+seed_value = 4135
+metadata/route_note = "浅层深红笛鲷：从阳光房外侧斜穿而过的一群，红色在浅水里最显眼"
+
+[node name="KingfishTide" type="Path3D" parent="." unique_id=1067187296]
+curve = SubResource("Curve3D_0ghut")
+
+[node name="Emitter" type="Node3D" parent="KingfishTide" unique_id=798787097]
+script = ExtResource("1_ctfpi")
+species = "silver_kingfish"
+speed = 1.5
+count = 12
+school_size = 6
+school_radius = 2.6
+school_spacing = 1.6
+spread_width = 4.4
+spread_height = 2.2
+spread_length = 11.0
+seed_value = 4152
+size_jitter = 0.1
+metadata/route_note = "浅层最大的一群：1.16 m 的银鲹王结成大群，绕着最外圈巡游，给远景一个「大鱼」的尺度"
+
+[node name="JadeRing" type="Path3D" parent="." unique_id=1474078231]
+curve = SubResource("Curve3D_n88ip")
+
+[node name="Emitter" type="Node3D" parent="JadeRing" unique_id=841903106]
+script = ExtResource("1_ctfpi")
+species = "jade_trevally"
+speed = 1.4
+count = 48
+school_radius = 1.9
+school_stretch = 2.0
+school_spacing = 1.5
+spread_width = 2.6
+spread_length = 9.0
+seed_value = 4169
+metadata/route_note = "中层大环：0.68 m 的翠玉鲹绕开基座支撑柱，在城市上方那一层拉成一条长流"
+
+[node name="EmeraldCanopy" type="Path3D" parent="." unique_id=901521458]
+curve = SubResource("Curve3D_rx51l")
+
+[node name="Emitter" type="Node3D" parent="EmeraldCanopy" unique_id=496195425]
+script = ExtResource("1_ctfpi")
+species = "emerald_wrasse"
+speed = 1.0
+count = 48
+school_radius = 1.4
+school_stretch = 2.0
+spread_width = 2.2
+spread_height = 1.3
+spread_length = 7.0
+seed_value = 4186
+metadata/route_note = "街区上方一层：翠绿隆头鱼贴着楼顶外沿绕行，绿色在深水里最耐看"
+
+[node name="KingfishBroad" type="Path3D" parent="." unique_id=612386375]
+curve = SubResource("Curve3D_smr7r")
+
+[node name="Emitter" type="Node3D" parent="KingfishBroad" unique_id=1924749117]
+script = ExtResource("1_ctfpi")
+species = "silver_kingfish"
+loop = false
+speed = 1.2
+count = 5
+school_size = 5
+school_radius = 2.2
+school_spacing = 1.6
+spread_width = 1.8
+spread_height = 1.0
+spread_length = 5.0
+seed_value = 4203
+size_jitter = 0.1
+metadata/route_note = "街区上方的宽街：银鲹王单群穿过南侧开阔地，街区层唯一的大鱼"
+
+[node name="TetraLane" type="Path3D" parent="." unique_id=1151300226]
+curve = SubResource("Curve3D_uo5mm")
+
+[node name="Emitter" type="Node3D" parent="TetraLane" unique_id=2055096163]
+script = ExtResource("1_ctfpi")
+species = "azure_goby"
+loop = false
+speed = 0.5
+count = 60
+school_size = 15
+school_radius = 0.6
+school_stretch = 1.5
+school_spacing = 1.6
+spread_width = 0.9
+spread_height = 0.5
+spread_length = 5.0
+seed_value = 4220
+size_jitter = 0.08
+metadata/route_note = "贴近路面的一窄条：蓝纹虾虎一小撮一小撮地贴着沙面穿行"
+
+[node name="AngelfishCourt" type="Path3D" parent="." unique_id=582427244]
+curve = SubResource("Curve3D_ks4tl")
+
+[node name="Emitter" type="Node3D" parent="AngelfishCourt" unique_id=1860300092]
+script = ExtResource("1_ctfpi")
+species = "ocean_angelfish"
+loop = false
+speed = 0.7
+count = 16
+school_size = 16
+school_radius = 0.9
+school_stretch = 1.5
+spread_width = 1.4
+spread_height = 0.8
+spread_length = 4.0
+seed_value = 4237
+metadata/route_note = "上层主街北段的岔路：蓝纹神仙鱼高身宽体，和主街那一群平行但错开一层"
+
+[node name="GobyShallows" type="Path3D" parent="." unique_id=1524839745]
+curve = SubResource("Curve3D_jhmd0")
+
+[node name="Emitter" type="Node3D" parent="GobyShallows" unique_id=1304459113]
+script = ExtResource("1_ctfpi")
+species = "azure_goby"
+loop = false
+speed = 0.5
+count = 40
+school_size = 10
+school_radius = 0.5
+school_stretch = 1.5
+school_spacing = 1.6
+spread_width = 1.2
+spread_height = 0.7
+spread_length = 5.0
+seed_value = 4254
+size_jitter = 0.08
+metadata/route_note = "下层街道中段：蓝纹虾虎贴地一小群，和小丑鱼那条街错开"
+
+[node name="GoldReef" type="Path3D" parent="." unique_id=47541992]
+curve = SubResource("Curve3D_hkv6v")
+
+[node name="Emitter" type="Node3D" parent="GoldReef" unique_id=306404284]
+script = ExtResource("1_ctfpi")
+species = "gold_anthias"
+speed = 0.7
+count = 60
+school_size = 20
+school_radius = 1.0
+school_stretch = 2.0
+spread_width = 2.8
+spread_height = 1.4
+spread_length = 7.0
+seed_value = 4271
+metadata/route_note = "浅层东南角：金花鮨绕着一小圈缓缓转，黄配紫鳍在浅水里最亮"
+
+[node name="LemonDart" type="Path3D" parent="." unique_id=1743937698]
+curve = SubResource("Curve3D_thi4a")
+
+[node name="Emitter" type="Node3D" parent="LemonDart" unique_id=754889189]
+script = ExtResource("1_ctfpi")
+species = "lemon_tetra"
+speed = 0.6
+count = 90
+school_size = 15
+school_radius = 0.48
+school_stretch = 1.5
+school_spacing = 1.6
+spread_width = 3.4
+spread_length = 10.0
+seed_value = 4288
+size_jitter = 0.08
+metadata/route_note = "浅层北侧：柠檬灯鱼一小撮一小撮地快速穿过，0.13 m 的小鱼在浅水里黄得发亮"
+
+[node name="ChromisCloud" type="Path3D" parent="." unique_id=583636293]
+curve = SubResource("Curve3D_tjaqo")
+
+[node name="Emitter" type="Node3D" parent="ChromisCloud" unique_id=650398028]
+script = ExtResource("1_ctfpi")
+species = "mint_chromis"
+speed = 0.6
+count = 160
+school_size = 40
+school_radius = 0.7
+school_stretch = 2.5
+school_spacing = 1.5
+spread_width = 2.6
+spread_height = 1.5
+spread_length = 10.0
+seed_value = 4305
+size_jitter = 0.1
+metadata/route_note = "浅层西南角巨群：薄荷光鳃鱼 80 条拉成一条长鱼流，青绿色在开阔水里铺成一片"
+
+[node name="SilverRush" type="Path3D" parent="." unique_id=1031044237]
+curve = SubResource("Curve3D_lgt2c")
+
+[node name="Emitter" type="Node3D" parent="SilverRush" unique_id=1908115445]
+script = ExtResource("1_ctfpi")
+species = "silver_fusilier"
+speed = 1.2
+count = 120
+school_size = 40
+school_radius = 1.2
+school_stretch = 2.5
+school_spacing = 1.5
+spread_width = 2.4
+spread_height = 1.4
+spread_length = 9.0
+seed_value = 4322
+size_jitter = 0.1
+metadata/route_note = "浅层东北角巨群：银梅鲷 120 条结成一条银色的长流，快速掠过外圈"

@@ -1,13 +1,45 @@
 [gd_resource type="Sky" format=3 uid="uid://cs8haoj5qmr55"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
-sky_top_color = Color(0.12, 0.36, 0.62, 1)
-sky_horizon_color = Color(0.61, 0.79, 0.84, 1)
-sky_curve = 0.18
-ground_bottom_color = Color(0.025, 0.15, 0.22, 1)
-ground_horizon_color = Color(0.5, 0.7, 0.75, 1)
-sun_angle_max = 5.0
-sun_curve = 0.12
+[ext_resource type="Shader" uid="uid://8wgu4760fwy8" path="res://shaders/ocean_sky.gdshader" id="1_shader"]
+[ext_resource type="Script" uid="uid://dk18pmm0vfgrn" path="res://src/rendering/ocean_sky_material.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://cqdvkon2t456j" path="res://assets/textures/sky/cumulus_a_albedo.png" id="3_a_alb"]
+[ext_resource type="Texture2D" uid="uid://bvu0b7kjf6elo" path="res://assets/textures/sky/cumulus_a_normal.png" id="4_a_nrm"]
+[ext_resource type="Texture2D" uid="uid://cgy6n3hiiaq6i" path="res://assets/textures/sky/cumulus_a_depth.png" id="5_a_dep"]
+[ext_resource type="Texture2D" uid="uid://e2neshf2p3bt" path="res://assets/textures/sky/cumulus_b_albedo.png" id="6_b_alb"]
+[ext_resource type="Texture2D" uid="uid://b6dkde24qu717" path="res://assets/textures/sky/cumulus_b_normal.png" id="7_b_nrm"]
+[ext_resource type="Texture2D" uid="uid://dg7hb4gf8a6ao" path="res://assets/textures/sky/cumulus_b_depth.png" id="8_b_dep"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("1_shader")
+shader_parameter/sky_top_color = Color(0.02, 0.36, 0.72, 1)
+shader_parameter/sky_horizon_color = Color(0.24, 0.66, 0.86, 1)
+shader_parameter/ground_horizon_color = Color(0.32, 0.64, 0.78, 1)
+shader_parameter/ground_bottom_color = Color(0.02, 0.14, 0.28, 1)
+shader_parameter/sky_curve = 0.28
+shader_parameter/sun_curve = 0.12
+shader_parameter/sun_angle_max = 5.0
+shader_parameter/haze_color = Color(0.46, 0.72, 0.84, 1)
+shader_parameter/haze_strength = 0.3
+shader_parameter/haze_height = 0.013
+shader_parameter/cloud_a_albedo = ExtResource("3_a_alb")
+shader_parameter/cloud_a_normal = ExtResource("4_a_nrm")
+shader_parameter/cloud_a_depth = ExtResource("5_a_dep")
+shader_parameter/cloud_b_albedo = ExtResource("6_b_alb")
+shader_parameter/cloud_b_normal = ExtResource("7_b_nrm")
+shader_parameter/cloud_b_depth = ExtResource("8_b_dep")
+shader_parameter/clouds_enabled = true
+shader_parameter/cloud_coverage = 0.85
+shader_parameter/cloud_scale = 1.0
+shader_parameter/cloud_flatten = 1.0
+shader_parameter/cloud_normal_strength = 0.92
+shader_parameter/cloud_sss_strength = 0.42
+shader_parameter/cloud_lit = Color(0.95, 0.93, 0.84, 1)
+shader_parameter/cloud_mid = Color(0.52, 0.68, 0.83, 1)
+shader_parameter/cloud_shade = Color(0.3, 0.46, 0.68, 1)
+shader_parameter/star_strength = 0.0
+shader_parameter/cloud_speed = 0.0018
+shader_parameter/cloud_time = 0.0
+script = ExtResource("2_script")
 
 [resource]
 sky_material = SubResource("SkyMaterial")

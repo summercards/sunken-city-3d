@@ -66,6 +66,48 @@ class RejectingInventory extends Inventory:
 		add("parts", 1)
 		return {"ok":false, "reason":"注入目标提交失败"}
 
+func test_collectible_shipping() -> void:
+	var items = preload("res://src/inventory/item_db.gd")
+	var daily = preload("res://src/orders/daily_shipping.gd").new()
+	var bag := Inventory.new(24)
+	daily.inventory = bag
+	var bases: Array[String] = items.keepsake_ids()
+	check(not bases.is_empty(), "收藏品总表非空")
+	for base in bases:
+		var full_price: int = items.sell_price(base)
+		var worn: String = items.keepsake_id(base, "worn")
+		var broken: String = items.keepsake_id(base, "broken")
+		check(daily.accepts(base) and daily.accepts(worn) and daily.accepts(broken), "三品相均可出货 " + base)
+		check(items.sell_price(worn) == maxi(1, roundi(full_price * 0.62)) and items.sell_price(broken) == maxi(1, roundi(full_price * 0.28)) and full_price > items.sell_price(worn) and items.sell_price(worn) > items.sell_price(broken), "三品相独立售价 " + base)
+	for id in ["fish", "vegetable", "tomato", "pumpkin", "fish_mackerel"]:
+		check(daily.accepts(id), "原有货物仍可出货 " + id)
+	bag.add("wood", 1)
+	for id in ["wood", "coins", "lettuce_seed", "keepsake_nonexistent_broken"]:
+		check(not daily.accepts(id) and daily.deposit(id, 1).has("blocked"), "拒绝非出货物 " + id)
+	check(bag.count("wood") == 1 and daily.query().items.is_empty(), "拒绝不动双端")
+	var ids := ["keepsake_question_box", "keepsake_question_box_worn", "keepsake_question_box_broken"]
+	bag.add("coins", 10)
+	daily.observe({"day": 1, "hour": 8.0})
+	for id in ids:
+		bag.add(id, 2)
+		check(daily.deposit(id, 2).get("ok", false), "实际放入 " + id)
+	check(daily.query().expected == 2 * (48 + 30 + 13) and bag.count("coins") == 10, "按品相与数量预估且不即时付款")
+	check(daily.withdraw(ids[1], 1).get("ok", false) and bag.count(ids[1]) == 1, "取回保留原品相")
+	check(daily.query().expected == 152, "取回扣减对应品相单价")
+	var queued: Dictionary = daily.to_dict()
+	bag.from_dict({"capacity": 1, "counts": {"wood": 40, "coins": 10}})
+	check(daily.withdraw(ids[0], 1).has("blocked") and daily.to_dict() == queued, "满背包取回不损失收藏品")
+	daily.observe({"day": 2, "hour": 6.999})
+	check(daily.to_dict() == queued and bag.count("coins") == 10, "次日07:00前不变")
+	daily.from_dict(queued)
+	daily.observe({"day": 2, "hour": 7.0})
+	check(bag.count("coins") == 162 and daily.query().items.is_empty(), "07:00一次清货付款")
+	check(daily.query().receipt == {"day": 2, "income": 152, "items": {ids[0]: 2, ids[1]: 1, ids[2]: 2}}, "收据保留各品相及实际金额")
+	var paid: Dictionary = daily.to_dict()
+	daily.from_dict(paid)
+	daily.observe({"day": 2, "hour": 7.0})
+	check(bag.count("coins") == 162 and daily.to_dict() == paid, "已结算快照恢复后同晨不重复付款")
+
 func test_storage() -> void:
 	var storage = preload("res://src/warehouse/warehouse_service.gd").new()
 	var carried := Inventory.new(4)
@@ -274,6 +316,7 @@ func make_farm(host: Host) -> Farm:
 	return farm
 
 func run() -> void:
+	test_collectible_shipping()
 	test_storage()
 	test_npc_capture()
 	inv = Inventory.new(24)

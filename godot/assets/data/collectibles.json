@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "collectibles": [
+    {
+      "id": "keepsake_question_box", "label": "黄色问号盒", "asset_id": "SEA-ITEM-KEEPSAKE-QUESTION-BOX", "model": "question_box", "family": "容器",
+      "brief": "蜂蜜金圆角方盒、凹色边框、深棕浮雕问号及角铆钉", "prefab": "res://scenes/components/items/keepsakes/v001/question_box.tscn", "icon": "?", "color": "#e7ac40", "sell": 48, "mass": 0.8, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "supports_place": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 10, "home_span_m": 2.18, "weights": {"dive_home_seabed": 7, "dive_zone1": 8, "dive_zone2": 3, "dive_zone3": 5, "dive_zone4": 6, "dive_zone5": 5, "dive_sea_supply": 4, "dive_rooftop_ranch": 4, "dive_neon_garden_quarter": 7, "dive_resident_harbor": 3}}
+    },
+    {
+      "id": "keepsake_globe", "label": "地球仪", "asset_id": "SEA-ITEM-KEEPSAKE-GLOBE", "model": "globe", "family": "陈设",
+      "brief": "斜轴海蓝球、抽象大陆、半环及暖木台座", "prefab": "res://scenes/components/items/keepsakes/v002/globe.tscn", "icon": "球", "color": "#78aabb", "sell": 62, "mass": 0.9, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true, "room_use": {"id": "spin_globe", "label": "转动地球仪", "conditions": ["intact", "worn"]}},
+      "dive": {"rank": 20, "home_span_m": 2.25, "weights": {"dive_home_seabed": 5, "dive_zone1": 3, "dive_zone2": 4, "dive_zone3": 7, "dive_zone4": 6, "dive_zone5": 7, "dive_sea_supply": 3, "dive_rooftop_ranch": 2, "dive_neon_garden_quarter": 6, "dive_resident_harbor": 6}}
+    },
+    {
+      "id": "keepsake_vase", "label": "花瓶", "asset_id": "SEA-ITEM-KEEPSAKE-VASE", "model": "vase", "family": "陶瓷",
+      "brief": "蓝绿收颈陶瓷、真实深口、奶油与白沫束带", "prefab": "res://scenes/components/items/keepsakes/v001/vase.tscn", "icon": "瓶", "color": "#5c9e98", "sell": 42, "mass": 0.8, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 30, "home_span_m": 2.06, "weights": {"dive_home_seabed": 9, "dive_zone1": 3, "dive_zone2": 8, "dive_zone3": 10, "dive_zone4": 6, "dive_zone5": 3, "dive_sea_supply": 2, "dive_rooftop_ranch": 6, "dive_neon_garden_quarter": 6, "dive_resident_harbor": 4}}
+    },
+    {
+      "id": "keepsake_piggy_bank", "label": "小猪储钱罐", "asset_id": "SEA-ITEM-KEEPSAKE-PIGGY-BANK", "model": "piggy_bank", "family": "陈设",
+      "brief": "珊瑚粉梨形猪肚、两耳四足、鼻孔及顶部投币口", "prefab": "res://scenes/components/items/keepsakes/v001/piggy_bank.tscn", "icon": "猪", "color": "#dd8ca9", "sell": 38, "mass": 0.65, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 40, "home_span_m": 1.89, "weights": {"dive_home_seabed": 5, "dive_zone1": 7, "dive_zone2": 2, "dive_zone3": 2, "dive_zone4": 8, "dive_zone5": 2, "dive_sea_supply": 2, "dive_rooftop_ranch": 9, "dive_neon_garden_quarter": 5, "dive_resident_harbor": 3}}
+    },
+    {
+      "id": "keepsake_mp3", "label": "MP3 播放器", "asset_id": "SEA-ITEM-KEEPSAKE-MP3", "model": "mp3", "family": "电子",
+      "brief": "冰蓝框、小屏带像素声波、独立圆盘键", "prefab": "res://scenes/components/items/keepsakes/v001/mp3.tscn", "icon": "♫", "color": "#78a7c4", "sell": 76, "mass": 0.25, "stack": 1, "electronic": true,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 50, "home_span_m": 1.82, "weights": {"dive_home_seabed": 2, "dive_zone1": 3, "dive_zone2": 2, "dive_zone3": 2, "dive_zone4": 5, "dive_zone5": 2, "dive_sea_supply": 4, "dive_rooftop_ranch": 1, "dive_neon_garden_quarter": 10, "dive_resident_harbor": 3}}
+    },
+    {
+      "id": "keepsake_radio", "label": "老式收音机", "asset_id": "SEA-ITEM-KEEPSAKE-RADIO", "model": "radio", "family": "电子",
+      "brief": "暖木、单侧条栅与奶白调频刻度、旋钮和提梁", "prefab": "res://scenes/components/items/keepsakes/v001/radio.tscn", "icon": "音", "color": "#c68a5d", "sell": 92, "mass": 1.2, "stack": 1, "electronic": true,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 60, "home_span_m": 2.10, "weights": {"dive_home_seabed": 3, "dive_zone1": 2, "dive_zone2": 2, "dive_zone3": 4, "dive_zone4": 6, "dive_zone5": 5, "dive_sea_supply": 8, "dive_rooftop_ranch": 4, "dive_neon_garden_quarter": 7, "dive_resident_harbor": 6}}
+    },
+    {
+      "id": "keepsake_tea_kettle", "label": "搪瓷茶壶", "asset_id": "SEA-ITEM-KEEPSAKE-TEA-KETTLE", "model": "tea_kettle", "family": "器皿",
+      "brief": "奶白宽肩搪瓷、海蓝腰线、卷口曲嘴和拱形提把", "prefab": "res://scenes/components/items/keepsakes/v001/tea_kettle.tscn", "icon": "茶", "color": "#80adc0", "sell": 46, "mass": 0.72, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 70, "home_span_m": 2.12, "weights": {"dive_home_seabed": 7, "dive_zone1": 5, "dive_zone2": 2, "dive_zone3": 3, "dive_zone4": 6, "dive_zone5": 3, "dive_sea_supply": 7, "dive_rooftop_ranch": 8, "dive_neon_garden_quarter": 3, "dive_resident_harbor": 6}}
+    },
+    {
+      "id": "keepsake_mug", "label": "双耳杯", "asset_id": "SEA-ITEM-KEEPSAKE-MUG", "model": "mug", "family": "器皿",
+      "brief": "海绿内杯、圆身厚口、左右并列耳把和奶白浪点", "prefab": "res://scenes/components/items/keepsakes/v001/mug.tscn", "icon": "杯", "color": "#72aa96", "sell": 24, "mass": 0.42, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 80, "home_span_m": 1.73, "weights": {"dive_home_seabed": 9, "dive_zone1": 8, "dive_zone2": 4, "dive_zone3": 3, "dive_zone4": 5, "dive_zone5": 2, "dive_sea_supply": 5, "dive_rooftop_ranch": 6, "dive_neon_garden_quarter": 5, "dive_resident_harbor": 5}}
+    },
+    {
+      "id": "keepsake_bottle", "label": "软木塞玻璃瓶", "asset_id": "SEA-ITEM-KEEPSAKE-BOTTLE", "model": "bottle", "family": "器皿",
+      "brief": "蓝绿色玻璃厚底、抬肩长颈、软木塞与棉色颈环", "prefab": "res://scenes/components/items/keepsakes/v001/bottle.tscn", "icon": "瓶", "color": "#8ab8ad", "sell": 30, "mass": 0.55, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 90, "home_span_m": 1.88, "weights": {"dive_home_seabed": 4, "dive_zone1": 7, "dive_zone2": 8, "dive_zone3": 5, "dive_zone4": 4, "dive_zone5": 4, "dive_sea_supply": 9, "dive_rooftop_ranch": 7, "dive_neon_garden_quarter": 3, "dive_resident_harbor": 6}}
+    },
+    {
+      "id": "keepsake_compass", "label": "黄铜罗盘", "asset_id": "SEA-ITEM-KEEPSAKE-COMPASS", "model": "compass", "family": "航海",
+      "brief": "黄铜矮盘、奶油刻度、珊瑚双色罗盘针和挂耳", "prefab": "res://scenes/components/items/keepsakes/v001/compass.tscn", "icon": "向", "color": "#d2a05a", "sell": 65, "mass": 0.45, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 100, "home_span_m": 1.72, "weights": {"dive_home_seabed": 2, "dive_zone1": 4, "dive_zone2": 7, "dive_zone3": 7, "dive_zone4": 2, "dive_zone5": 10, "dive_sea_supply": 8, "dive_rooftop_ranch": 2, "dive_neon_garden_quarter": 2, "dive_resident_harbor": 9}}
+    },
+    {
+      "id": "keepsake_toy_boat", "label": "木玩具船", "asset_id": "SEA-ITEM-KEEPSAKE-TOY-BOAT", "model": "toy_boat", "family": "玩具",
+      "brief": "分层木船壳、珊瑚与亚麻张帆、黄铜色球帽桅顶", "prefab": "res://scenes/components/items/keepsakes/v001/toy_boat.tscn", "icon": "帆", "color": "#db9d6c", "sell": 39, "mass": 0.42, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 110, "home_span_m": 2.20, "weights": {"dive_home_seabed": 4, "dive_zone1": 5, "dive_zone2": 8, "dive_zone3": 2, "dive_zone4": 3, "dive_zone5": 6, "dive_sea_supply": 5, "dive_rooftop_ranch": 3, "dive_neon_garden_quarter": 3, "dive_resident_harbor": 10}}
+    },
+    {
+      "id": "keepsake_toy_duck", "label": "黄色小鸭", "asset_id": "SEA-ITEM-KEEPSAKE-TOY-DUCK", "model": "toy_duck", "family": "玩具",
+      "brief": "金黄捏模轮廓、翘尾、凸翅膀及橙色双唇嘴", "prefab": "res://scenes/components/items/keepsakes/v001/toy_duck.tscn", "icon": "鸭", "color": "#e5b849", "sell": 22, "mass": 0.27, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 120, "home_span_m": 1.91, "weights": {"dive_home_seabed": 3, "dive_zone1": 8, "dive_zone2": 6, "dive_zone3": 2, "dive_zone4": 2, "dive_zone5": 2, "dive_sea_supply": 2, "dive_rooftop_ranch": 9, "dive_neon_garden_quarter": 5, "dive_resident_harbor": 7}}
+    },
+    {
+      "id": "keepsake_camera", "label": "胶片相机", "asset_id": "SEA-ITEM-KEEPSAKE-CAMERA", "model": "camera", "family": "电子",
+      "brief": "海松绿包皮、暖灰顶盖、凸出的多圈镜头和取景窗", "prefab": "res://scenes/components/items/keepsakes/v001/camera.tscn", "icon": "影", "color": "#568c87", "sell": 88, "mass": 0.68, "stack": 1, "electronic": true,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 130, "home_span_m": 1.82, "weights": {"dive_home_seabed": 3, "dive_zone1": 2, "dive_zone2": 5, "dive_zone3": 5, "dive_zone4": 6, "dive_zone5": 7, "dive_sea_supply": 3, "dive_rooftop_ranch": 3, "dive_neon_garden_quarter": 8, "dive_resident_harbor": 6}}
+    },
+    {
+      "id": "keepsake_alarm_clock", "label": "指针闹钟", "asset_id": "SEA-ITEM-KEEPSAKE-ALARM-CLOCK", "model": "alarm_clock", "family": "钟表",
+      "brief": "蓝釉圆盘、双铜铃、几何刻度和珊瑚分针", "prefab": "res://scenes/components/items/keepsakes/v001/alarm_clock.tscn", "icon": "钟", "color": "#6fa1b5", "sell": 52, "mass": 0.55, "stack": 1, "electronic": false,
+      "capabilities": {
+        "place_room": true, "mount": "right_hand", "throw": true,
+        "room_use": {"id": "read_clock", "label": "看时间", "conditions": ["intact", "worn"]},
+        "held_use": {"id": "read_clock", "label": "看时间", "conditions": ["intact", "worn"]}
+      },
+      "dive": {"rank": 140, "home_span_m": 1.75, "weights": {"dive_home_seabed": 6, "dive_zone1": 4, "dive_zone2": 2, "dive_zone3": 3, "dive_zone4": 8, "dive_zone5": 4, "dive_sea_supply": 2, "dive_rooftop_ranch": 5, "dive_neon_garden_quarter": 7, "dive_resident_harbor": 5}}
+    },
+    {
+      "id": "keepsake_lantern", "label": "提灯", "asset_id": "SEA-ITEM-KEEPSAKE-LANTERN", "model": "lantern", "family": "陈设",
+      "brief": "海蓝灯帽与底座、奶油灯芯和带窗格的开架提灯", "prefab": "res://scenes/components/items/keepsakes/v001/lantern.tscn", "icon": "灯", "color": "#638ca5", "sell": 48, "mass": 0.80, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 150, "home_span_m": 1.98, "weights": {"dive_home_seabed": 3, "dive_zone1": 3, "dive_zone2": 4, "dive_zone3": 9, "dive_zone4": 4, "dive_zone5": 10, "dive_sea_supply": 7, "dive_rooftop_ranch": 5, "dive_neon_garden_quarter": 3, "dive_resident_harbor": 6}}
+    },
+    {
+      "id": "keepsake_seashell_frame", "label": "贝壳相框", "asset_id": "SEA-ITEM-KEEPSAKE-SEASHELL-FRAME", "model": "seashell_frame", "family": "陈设",
+      "brief": "斜靠木框、颗粒起伏的扇贝组、海浪剪影与背撑", "prefab": "res://scenes/components/items/keepsakes/v001/seashell_frame.tscn", "icon": "框", "color": "#c99b75", "sell": 43, "mass": 0.44, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 160, "home_span_m": 1.83, "weights": {"dive_home_seabed": 9, "dive_zone1": 6, "dive_zone2": 10, "dive_zone3": 7, "dive_zone4": 4, "dive_zone5": 3, "dive_sea_supply": 3, "dive_rooftop_ranch": 3, "dive_neon_garden_quarter": 5, "dive_resident_harbor": 7}}
+    },
+    {
+      "id": "keepsake_tin_box", "label": "饼干铁盒", "asset_id": "SEA-ITEM-KEEPSAKE-TIN-BOX", "model": "tin_box", "family": "容器",
+      "brief": "珊瑚色圆铁盒、双卷边、白沫花纹压盖", "prefab": "res://scenes/components/items/keepsakes/v001/tin_box.tscn", "icon": "盒", "color": "#d3886f", "sell": 28, "mass": 0.55, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "supports_place": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 170, "home_span_m": 1.73, "weights": {"dive_home_seabed": 5, "dive_zone1": 5, "dive_zone2": 3, "dive_zone3": 8, "dive_zone4": 4, "dive_zone5": 8, "dive_sea_supply": 10, "dive_rooftop_ranch": 5, "dive_neon_garden_quarter": 4, "dive_resident_harbor": 4}}
+    },
+    {
+      "id": "keepsake_book", "label": "航海笔记", "asset_id": "SEA-ITEM-KEEPSAKE-BOOK", "model": "book", "family": "航海",
+      "brief": "海军蓝硬壳、暖纸层、布脊、书签和无文字星图压纹", "prefab": "res://scenes/components/items/keepsakes/v001/book.tscn", "icon": "书", "color": "#588bb5", "sell": 44, "mass": 0.40, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 180, "home_span_m": 1.70, "weights": {"dive_home_seabed": 7, "dive_zone1": 3, "dive_zone2": 2, "dive_zone3": 6, "dive_zone4": 7, "dive_zone5": 5, "dive_sea_supply": 2, "dive_rooftop_ranch": 3, "dive_neon_garden_quarter": 8, "dive_resident_harbor": 4}}
+    },
+    {
+      "id": "keepsake_spool", "label": "线轴", "asset_id": "SEA-ITEM-KEEPSAKE-SPOOL", "model": "spool", "family": "手作",
+      "brief": "暖木端盘、厚珊瑚线层、贯通轴孔及曲线线头", "prefab": "res://scenes/components/items/keepsakes/v001/spool.tscn", "icon": "线", "color": "#c99a72", "sell": 18, "mass": 0.20, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 190, "home_span_m": 1.70, "weights": {"dive_home_seabed": 2, "dive_zone1": 5, "dive_zone2": 4, "dive_zone3": 3, "dive_zone4": 3, "dive_zone5": 5, "dive_sea_supply": 9, "dive_rooftop_ranch": 7, "dive_neon_garden_quarter": 3, "dive_resident_harbor": 8}}
+    },
+    {
+      "id": "keepsake_watering_can", "label": "小浇水壶", "asset_id": "SEA-ITEM-KEEPSAKE-WATERING-CAN", "model": "watering_can", "family": "器皿",
+      "brief": "鼠尾草绿鼓身、错位侧把、长嘴和花洒圆盘", "prefab": "res://scenes/components/items/keepsakes/v001/watering_can.tscn", "icon": "壶", "color": "#7b9e71", "sell": 35, "mass": 0.50, "stack": 1, "electronic": false,
+      "capabilities": {"place_room": true, "mount": "right_hand", "throw": true},
+      "dive": {"rank": 200, "home_span_m": 2.24, "weights": {"dive_home_seabed": 8, "dive_zone1": 4, "dive_zone2": 7, "dive_zone3": 4, "dive_zone4": 3, "dive_zone5": 2, "dive_sea_supply": 4, "dive_rooftop_ranch": 10, "dive_neon_garden_quarter": 6, "dive_resident_harbor": 2}}
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "asset": "SEA-UW-FISH",
+  "spine_length": 1.0,
+  "nose_y": 0.42,
+  "body_end_s": 0.76,
+  "bones": [
+    {
+      "name": "head",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "name": "spine_01",
+      "start": 0.1,
+      "end": 0.26
+    },
+    {
+      "name": "spine_02",
+      "start": 0.26,
+      "end": 0.44
+    },
+    {
+      "name": "spine_03",
+      "start": 0.44,
+      "end": 0.62
+    },
+    {
+      "name": "tail_01",
+      "start": 0.62,
+      "end": 0.78
+    },
+    {
+      "name": "tail_02",
+      "start": 0.78,
+      "end": 0.9
+    },
+    {
+      "name": "tail_fin",
+      "start": 0.9,
+      "end": 1.0
+    }
+  ],
+  "bone_centers": [
+    0.05,
+    0.18,
+    0.35,
+    0.53,
+    0.7,
+    0.8400000000000001,
+    0.95
+  ],
+  "profiles": {
+    "swim_cruise": {
+      "T": 1.0,
+      "cycles": 2.0,
+      "amp": 0.075,
+      "k": 0.85,
+      "env_power": 1.8,
+      "bob_amp": 0.012,
+      "bob_cycles": 1.0
+    },
+    "swim_dart": {
+      "T": 0.5,
+      "cycles": 3.0,
+      "amp": 0.11,
+      "k": 1.1,
+      "env_power": 1.5,
+      "bob_amp": 0.0,
+      "bob_cycles": 1.0
+    },
+    "swim_idle": {
+      "T": 2.4,
+      "cycles": 2.0,
+      "amp": 0.03,
+      "k": 0.6,
+      "env_power": 2.2,
+      "bob_amp": 0.02,
+      "bob_cycles": 1.0
+    }
+  },
+  "lods": {
+    "lod0": {
+      "vertices": 379,
+      "triangles": 647,
+      "rings": 22,
+      "segments": 14,
+      "fin_detail": 2
+    },
+    "lod1": {
+      "vertices": 165,
+      "triangles": 219,
+      "rings": 11,
+      "segments": 8,
+      "fin_detail": 1
+    },
+    "lod2": {
+      "vertices": 60,
+      "triangles": 69,
+      "rings": 6,
+      "segments": 5,
+      "fin_detail": 0
+    }
+  },
+  "zones": {
+    "body": 0.0,
+    "fin": 0.5,
+    "eye": 1.0
+  },
+  "vertex_color": {
+    "r": "ao",
+    "g": "zone",
+    "b": "reserved",
+    "a": "1"
+  },
+  "uv": {
+    "u": "spine_s",
+    "v": "around_body_0_belly_0.5_back"
+  },
+  "forward": "blender +Y (godot -Z)"
+}

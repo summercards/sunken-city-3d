@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://src/room/room_scene.gd" id="room_scene"]
 [ext_resource type="Script" uid="uid://ccxkxo7n0ye11" path="res://src/navigation/walk_area.gd" id="walk"]
@@ -35,24 +35,35 @@ size = Vector3(0.53, 0.78, 1.56)
 ;
 ; 两件事必须一起看：
 ;
-; 1. **整间房 scale 1.5**。角色 SCALE（avatar_dimensions.gd）= 1.5，身高 ~1.88 米。
-;    按 1:1 用时净空/身高 = 5/1.88 = 2.66，门洞只有身高的 1.1 倍 —— 挤得转不开身。
-;    放大 1.5 倍后是 7.5/1.88 = 3.99、门洞 3.09/1.88 = 1.64，正好回到原设计比例
-;    （原设计按 1.25 米角色：5/1.25 = 4.0、2.06/1.25 = 1.65）。
-;    几何不重建，因为 Blender 资产是干净的 1:1 源；缩放只在这一处。
-;
-; 2. **位置 (0, 200, 0) 与太阳房无关，只为隔离**。玩家进屋后看不到外面
-;    （世界全藏、背景纯黑），所以「在不在屋顶上」没有视觉意义。
-;    反过来，原先的 (2.5, 12.6, 1.0) 让房间 12.6~15.35 与海鸥飞行层
-;    14.3~17.7 重叠 —— 详见 docs/development/2026-11-06_room_scale_isolation.md。
+; 1. 从已上线的 1.5 再放大 50% 到 2.25。1:1 资产和房间局部存档坐标不变；
+;    卧室净空由 7.5 × 7.5 米变为 11.25 × 11.25 米。
+; 2. 位置不变，仍与室外几何隔离；天空和昼夜光照照常显示。
 [sub_resource type="BoxShape3D" id="RoomFloorCollision"]
 size = Vector3(5.32, 0.14, 5.32)
 
 [sub_resource type="BoxShape3D" id="PorchFloorCollision"]
-size = Vector3(3.44, 0.14, 1.81)
+size = Vector3(3.44, 0.14, 1.82)
+
+[sub_resource type="StandardMaterial3D" id="PorchRailWood"]
+albedo_color = Color(0.70, 0.52, 0.30, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="PorchFrontRail"]
+material = SubResource("PorchRailWood")
+size = Vector3(3.44, 0.36, 0.10)
+
+[sub_resource type="BoxMesh" id="PorchSideRail"]
+material = SubResource("PorchRailWood")
+size = Vector3(0.10, 0.36, 1.77)
+
+[sub_resource type="BoxShape3D" id="PorchFrontGuard"]
+size = Vector3(3.44, 0.36, 0.10)
+
+[sub_resource type="BoxShape3D" id="PorchSideGuard"]
+size = Vector3(0.10, 0.36, 1.77)
 
 [node name="Bedroom" type="Node3D"]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 200, 0)
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 0, 0, 0, 2.25, 0, 200, 0)
 script = ExtResource("room_scene")
 zone_id = "room"
 zone_label = "房间"
@@ -155,16 +166,23 @@ omni_range = 7.5
 omni_attenuation = 1.0
 
 ; 剖切：相机在房顶以上时收起天花，在南侧时收起前墙。
+[node name="WindowSun" type="SpotLight3D" parent="Lights"]
+position = Vector3(1.05, 1.55, -2.47)
+rotation_degrees = Vector3(-33, 180, 0)
+light_color = Color(1, 0.955, 0.8, 1)
+light_energy = 1.51
+light_specular = 0.15
+shadow_enabled = true
+spot_range = 12.0
+spot_angle = 36.0
+spot_angle_attenuation = 1.2
+
 [node name="Cutaway" type="Node3D" parent="."]
 script = ExtResource("cutaway_script")
 
-; 出门点（SEA-ROOM-R16）：前厅正面门洞上的纯逻辑交互点，没有几何 ——
-; 靠近后出「[E] 离开房间」与近距图标，和屋外门口那颗「进入房间」对称。
-; 摆在门外一侧（局部 z 4.25，前厅可走到 4.32），因为玩家走到房间最外沿
-; 就已经想出去了；半径 1.6 米让刚进屋站在前厅里也能立刻看见。
-; 只发信号，过场仍由 room_controller 走那一条；不新增任何进出通道。
+; 在有支撑的前厅内按 E 离开；不能靠踏出边缘触发。
 [node name="ExitPoint" type="Node3D" parent="."]
-position = Vector3(0, 0, 4.25)
+position = Vector3(0, 0, 3.90)
 script = ExtResource("exit_script")
 
 [node name="WallCollision" parent="Shell" instance=ExtResource("room_wall_collision")]
@@ -178,9 +196,35 @@ collision_mask = 0
 shape = SubResource("RoomFloorCollision")
 
 [node name="PorchFloorCollision" type="StaticBody3D" parent="Shell/Porch"]
-position = Vector3(0, -0.07, 3.555)
+position = Vector3(0, -0.07, 3.55)
 collision_layer = 8192
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Shell/Porch/PorchFloorCollision"]
 shape = SubResource("PorchFloorCollision")
+
+; The low wood curb stays visible and solid even when the glass is cut away.
+[node name="PorchGuard" type="StaticBody3D" parent="Shell"]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Front" type="CollisionShape3D" parent="Shell/PorchGuard"]
+position = Vector3(0, 0.18, 4.40)
+shape = SubResource("PorchFrontGuard")
+
+[node name="East" type="CollisionShape3D" parent="Shell/PorchGuard"]
+position = Vector3(1.67, 0.18, 3.535)
+shape = SubResource("PorchSideGuard")
+
+[node name="West" type="CollisionShape3D" parent="Shell/PorchGuard"]
+position = Vector3(-1.67, 0.18, 3.535)
+shape = SubResource("PorchSideGuard")
+
+[node name="RailFront" type="MeshInstance3D" parent="Shell/PorchGuard/Front"]
+mesh = SubResource("PorchFrontRail")
+
+[node name="RailEast" type="MeshInstance3D" parent="Shell/PorchGuard/East"]
+mesh = SubResource("PorchSideRail")
+
+[node name="RailWest" type="MeshInstance3D" parent="Shell/PorchGuard/West"]
+mesh = SubResource("PorchSideRail")

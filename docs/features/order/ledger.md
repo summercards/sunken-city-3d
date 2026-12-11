@@ -128,3 +128,12 @@ SEA-ORDER-R09/R10：稳定出货箱模型与交互同锚点；当前实体点击
 ### B2 最终状态（2026-11-14）· [主记录](../../development/2026-11-13_engine_deep_audit.md#b2-最后复测与签署范围2026-11-14)
 - 005436 transactions103/0、005741 framework52/0均PASS/exit0；仅承接订单整笔提交、事件发布期异命令重入及恢复的已覆盖链路。
 - 不扩大长期订单开放范围，不把声明端口计作正式接线；全库契约仍失败，全selftest及并发写未签，登记头partial不变，冻结证据见主记录。
+
+## 2026-12-09 收藏品出货承接
+
+| 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-ORDER-R13 | 已接入既有 DailyShipping：三品相独立出货、原 ID 存取与快照，单价取 ItemDB，07:00 结算逻辑和 v1 wire 不变。HUD 复用资格，服务气泡显示出货单价；不引入商店。 | `b2-transactions` 165/0、`save-boundaries` 190/0、`pocket-services` 57/0，均 exit 0；真实渲染未执行，`minimum-loop` 被现有场景接口缺失阻断，详见下方。 |
+
+- 隔离证据：`sea-work/verification/20261209-171014-collectible-shipping-3c10ce/report.json`（交易、存档）；`sea-work/verification/20261209-171139-collectible-shipping-integration-367cfd/report.json`（界面复测）。覆盖全部已登记收藏品三品相的资格及倍率、代表物品放入/取回/包满拒绝、06:59 前不付款、07:00 清货与历史收据、恢复后同晨不重复付款、合法与非法出货档；界面专项通过选择/按钮事件验证品相单价、待收金额和存取。
+- 首次新增界面鼠标断言 54/10、exit 1；改用明确格选择与按钮事件后 57/0、exit 0。未签收藏品真实鼠标命中与视觉布局；原有鱼/作物/仓储鼠标断言继续通过。`minimum-loop` 在 `test_minimum_loop.gd:45` 调用不存在的 `main.plan_route_to` 后超时，exit 124；不属于本条已通过的证据，也未修改其他功能。无预期故障豁免。登记头 partial 不变；只读 `check_feature_contracts.py` exit 1（23 issues，运行资源哈希漂移及派生索引待同步，无新增条款承接报错）；主文档/派生索引、资源哈希由主线程统一处理。

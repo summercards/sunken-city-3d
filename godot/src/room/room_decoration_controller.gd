@@ -56,6 +56,7 @@ func allows_camera() -> bool:
 func open() -> void:
 	if _open or not _available(): return
 	_open = true
+	_placement.refresh_surfaces()
 	_room.set_decoration_view(true)
 	_show_catalog()
 	set_physics_process(true)
@@ -126,9 +127,9 @@ func select(id: String) -> void:
 		_ports.notify.call(problem)
 		_show_catalog()
 		return
-	var source := ItemBody.make(id, false)
+	var source := ItemBody.make(id, false, ItemBody.display_span(id))
 	if source == null:
-		_ports.notify.call("无法预览这件纪念品，物品仍在背包")
+		_ports.notify.call("无法预览这件收藏品，物品仍在背包")
 		return
 	_reset_candidate()
 	_source = source
@@ -139,8 +140,11 @@ func select(id: String) -> void:
 	_view.show_placement(str(_ports.label.call(id)))
 	_make_preview()
 
-func placement_plan(body: RigidBody3D, surface: String, point: Vector2, yaw: float) -> Dictionary:
-	return _placement.at(body, surface, point, yaw)
+func placement_plan(body: RigidBody3D, surface: String, point: Vector2, yaw: float, pedestal: RigidBody3D = null) -> Dictionary:
+	return _placement.at(body, surface, point, yaw, pedestal)
+
+func quick_placement_plan(body: RigidBody3D, aim: Vector3, facing: Basis) -> Dictionary:
+	return _placement.quick_at(body, aim, facing)
 
 func presentation() -> Dictionary:
 	var state := _candidate.duplicate()
@@ -192,7 +196,10 @@ func handle_key(event: InputEvent) -> bool:
 	elif key in MOVE_KEYS:
 		_nudge(MOVE_KEYS[key], 0.03 if event.shift_pressed else 0.12)
 	elif key == KEY_U:
-		_surface = "shelf" if _surface == "floor" else "floor"
+		_placement.refresh_surfaces()
+		var ids := _placement.surface_ids()
+		var current := ids.find(_surface)
+		_surface = ids[(current + 1) % ids.size()] if not ids.is_empty() else "floor"
 		_point = (_placement.surfaces[_surface].area as Rect2).get_center()
 		_screen = Vector2.INF
 	elif key in [KEY_ENTER, KEY_KP_ENTER]:
@@ -210,6 +217,10 @@ func _nudge(axis: Vector2, step: float) -> void:
 	if _screen.is_finite() and _candidate.has("surface"):
 		_surface = _candidate.surface
 		_point = _candidate.point
+	# 底座顶面靠鼠标指向；方向键微调回到地面，避免在没有底座上下文时假装还在上面。
+	if _surface not in _placement.surfaces:
+		_surface = "floor"
+		_point = (_placement.surfaces.floor.area as Rect2).get_center()
 	_screen = Vector2.INF
 	var room_inverse := _room.global_basis.orthonormalized().inverse()
 	var right := room_inverse * _camera.global_basis.x
@@ -220,7 +231,8 @@ func _nudge(axis: Vector2, step: float) -> void:
 
 func _request_confirm() -> void:
 	if not allows_camera() or not _pending.is_empty(): return
-	_pending = {"ray": _placement.screen_ray(_screen), "surface": _surface, "point": _point, "yaw": _yaw}
+	_pending = {"ray": _placement.screen_ray(_screen), "surface": _surface, "point": _point, "yaw": _yaw,
+		"pedestal_uid": int(_candidate.get("pedestal_uid", 0))}
 
 func _physics_process(_delta: float) -> void:
 	if not _available():
@@ -232,7 +244,8 @@ func _physics_process(_delta: float) -> void:
 	var ray: PackedVector3Array = request.ray if not request.is_empty() else _placement.screen_ray(_screen)
 	var plan := _evaluate(ray, request.get("surface", _surface), request.get("point", _point), request.get("yaw", _yaw))
 	if not request.is_empty() and plan.valid:
-		var result: Dictionary = _ports.commit.call(_item_id, plan.surface, plan.point, request.yaw)
+		var result: Dictionary = _ports.commit.call(_item_id, plan.surface, plan.point, request.yaw,
+			int(request.get("pedestal_uid", 0)))
 		if result.get("ok", false):
 			close()
 			return
@@ -242,8 +255,14 @@ func _physics_process(_delta: float) -> void:
 	_present(plan)
 
 func _evaluate(ray: PackedVector3Array, surface: String, point: Vector2, yaw: float) -> Dictionary:
-	var plan: Dictionary = _placement.mouse_candidate(_source, ray, yaw) if not ray.is_empty() \
-		else _placement.at(_source, surface, point, yaw)
+	var plan: Dictionary
+	if not ray.is_empty():
+		plan = _placement.mouse_candidate(_source, ray, yaw)
+	elif surface == "pedestal":
+		# 没有指针时不能凭 uid 假装还在底座上；回到地面重新指。
+		plan = _placement.at(_source, "floor", (_placement.surfaces.floor.area as Rect2).get_center(), yaw)
+	else:
+		plan = _placement.at(_source, surface, point, yaw)
 	var problem: String = _ports.problem.call(_item_id)
 	if not problem.is_empty():
 		plan.valid = false

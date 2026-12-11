@@ -2,6 +2,7 @@ extends SceneTree
 ## SEA-ROOM-R18–R21：正式 Main、视口输入、物理帧、背包事务与 v4 磁盘往返。
 
 const Items = preload("res://src/inventory/item_db.gd")
+const Body = preload("res://src/keepsakes/keepsake_body.gd")
 const Save = preload("res://src/save/save_game.gd")
 const Snapshot = preload("res://src/keepsakes/keepsake_snapshot.gd")
 const SAVE_PATH := "user://room-decoration-fixture.json"
@@ -301,6 +302,11 @@ func verify_room(launcher: BaseButton, exit_button: BaseButton, save_path: Strin
 		"地板提交采用指到的局部坐标和预览角度，不另寻位置：%s" % rows[0])
 	var body: RigidBody3D = room_bodies()[0]
 	check(body.freeze and body.is_visible_in_tree() and body_matches(body, worn, floor_pose), "提交生成稳定且可见的正式实体")
+	# 房间陈设与家园海底共用同一展示尺寸，不另缩一件。
+	var span := Items.collectible_display_span(worn)
+	var shown: Vector3 = body.call("visual_bounds").size
+	check(span >= 1.699 and absf(maxf(shown.x, maxf(shown.y, shown.z)) - span) <= 0.002,
+		"房间实体使用家园海底的展示尺寸：悬空 %.3f m / 配置 %.3f m" % [maxf(shown.x, maxf(shown.y, shown.z)), span])
 
 	# 若提交后仍保留候选，以 Esc 回到入口；不规定产品提交后的列表关闭策略。
 	if is_open():
@@ -308,23 +314,30 @@ func verify_room(launcher: BaseButton, exit_button: BaseButton, save_path: Strin
 	if not await select_item(intact, launcher):
 		return
 	await reject_at(FLOOR_POINT, "已摆纪念品占位")
+	# 放大到海底尺寸后，矮柜台面装不下整件摆件；不静默缩小，改为提示改放地面。
 	var cabinet_state := await aim(CABINET_POINT)
-	if not check(cabinet_state.get("valid", false), "矮柜空台面可预览：%s" % cabinet_state):
+	check(not cabinet_state.get("valid", true) and str(cabinet_state.get("reason", "")).contains("矮柜台面"),
+		"海底尺寸的摆件不再挤上矮柜台面并说明原因：%s" % cabinet_state)
+	await click_at(pointer)
+	check(land_records().size() == 1 and bag.count(intact) == 1, "柜面无效点不扣库存、不生成实体")
+	var second_point := Vector3(1.2, 0, 0.9)
+	var second_state := await aim(second_point)
+	if not check(second_state.get("valid", false), "空地板仍可放下第二件同尺寸摆件：%s" % second_state):
 		return
 	await click_at(pointer)
 	rows = land_records()
 	if not check(rows.size() == 2 and room_bodies().size() == 2 and bag.count(worn) == 1 and bag.count(intact) == 0,
-		"柜面提交增加一个完整品相实体，只扣同品相一件：%s" % str(rows)):
+		"第二块地板提交增加一个完整品相实体，只扣同品相一件：%s" % str(rows)):
 		return
 	var cabinet_pose := Snapshot.unpack_pose(rows[1].pose)
-	check(cabinet_pose.origin.y > 0.78 and Vector2(cabinet_pose.origin.x, cabinet_pose.origin.z).distance_to(Vector2(CABINET_POINT.x, CABINET_POINT.z)) < 0.0001,
-		"柜面实体处于台面而不是地板或附近：%s" % cabinet_pose)
+	check(Vector2(cabinet_pose.origin.x, cabinet_pose.origin.z).distance_to(Vector2(second_point.x, second_point.z)) < 0.0001,
+		"第二件实体落在地板指定点，而不是另寻位置：%s" % cabinet_pose)
 
 	if is_open():
 		await tap(KEY_ESCAPE)
 	if not await select_item(worn, launcher):
 		return
-	var candidate := await aim(Vector3(0.8, 0, 0.55))
+	var candidate := await aim(Vector3(-0.4, 0, 0.3))
 	check(candidate.get("valid", false), "另留一个有效的未确认候选用于存档排除：%s" % candidate)
 	await tap(KEY_F5)
 	check(is_open() and FileAccess.file_exists(save_path), "装饰候选打开时，真实 F5 走正式存档而不关闭预览")
@@ -346,13 +359,113 @@ func verify_room(launcher: BaseButton, exit_button: BaseButton, save_path: Strin
 	await steps()
 	check(body.is_visible_in_tree() and body_matches(body, worn, floor_pose) and room_bodies().size() == 2, "重进房间原位显示已提交实体")
 	await verify_reload_and_pickup(launcher, save_path, disk_rows, floor_pose, cabinet_pose)
+	await verify_pedestal_and_block(launcher)
+
+
+## 已摆陈设阻挡角色；容器类摆件当底座，其他摆件可以放在它的顶面上。
+func verify_pedestal_and_block(launcher: BaseButton) -> void:
+	await restore_actor(Vector3(-0.35, 0, 1.45))
+	if is_open(): await tap(KEY_ESCAPE)
+	var pedestal_id := Items.keepsake_id("keepsake_question_box", "intact")
+	var top_id := Items.keepsake_id("keepsake_compass", "intact")
+	check(Items.collectible_supports(pedestal_id) and not Items.collectible_supports(worn),
+		"总表只把容器类摆件登记成底座")
+	if not check(bag.add(pedestal_id, 1).ok and bag.add(top_id, 1).ok, "夹具种入底座与上层摆件"):
+		return
+	var base_spot := Vector3.INF
+	if not await select_item(pedestal_id, launcher):
+		return
+	for candidate: Vector3 in [Vector3(-1.5, 0, 1.0), Vector3(-1.2, 0, 0.2), Vector3(1.5, 0, -0.6),
+			Vector3(0.2, 0, -1.4), Vector3(-1.9, 0, 1.8)]:
+		var state := await aim(candidate)
+		if state.get("valid", false) and str(state.get("surface", "")) == "floor":
+			base_spot = candidate
+			break
+	if not check(base_spot.is_finite(), "找到可放底座的开阔地面"):
+		return
+	var before := room_bodies().size()
+	await click_at(pointer)
+	var bases := room_bodies()
+	var pedestal: RigidBody3D = null
+	for candidate in bases:
+		if str(candidate.get("item_id")) == pedestal_id: pedestal = candidate
+	if not check(bases.size() == before + 1 and is_instance_valid(pedestal), "底座已作为正式陈设生成"):
+		return
+	check((pedestal.collision_layer & (1 << 19)) != 0, "已摆底座进入角色阻挡层")
+	var motor: CharacterBody3D = main.actor_controller.actor
+	check((motor.collision_mask & (1 << 19)) != 0, "角色移动掩码包含陈设阻挡层")
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.35
+	capsule.height = 1.6
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = capsule
+	query.collision_mask = motor.collision_mask
+	query.transform = Transform3D(Basis.IDENTITY, pedestal.global_position + Vector3.UP * 0.8)
+	check(not room.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty(),
+		"角色胶囊与已摆摆件真实相交，不能再穿过去")
+
+	if not await select_item(top_id, launcher):
+		return
+	var envelope: Dictionary = pedestal.placement_envelope()
+	var bounds: AABB = envelope.bounds
+	var top_point: Vector3 = pedestal.global_transform * Vector3(bounds.get_center().x, bounds.end.y, bounds.get_center().z)
+	var on_top := await aim(room.to_local(top_point + Vector3.UP * 0.01))
+	check(on_top.get("valid", false) and str(on_top.get("surface", "")) == "pedestal"
+		and str(on_top.get("target", "")).contains("顶面"), "指向底座顶面得到可叠放的候选：%s" % on_top)
+	await click_at(pointer)
+	var rows := land_records()
+	var stacked: Dictionary = {}
+	var stacked_body: RigidBody3D = null
+	for row: Dictionary in rows:
+		if str(row.item_id) == top_id: stacked = row
+	for candidate in room_bodies():
+		if str(candidate.get("item_id")) == top_id: stacked_body = candidate
+	if not check(not stacked.is_empty() and rows.size() == before + 2 and is_instance_valid(stacked_body),
+		"上层摆件独立提交为第二件陈设：%d" % rows.size()):
+		return
+	var sb: AABB = stacked_body.placement_envelope().bounds
+	var pedestal_top := (pedestal.global_transform * Vector3(bounds.get_center().x, bounds.end.y, bounds.get_center().z)).y
+	var shown_bottom := (stacked_body.global_transform * Vector3(sb.get_center().x, sb.position.y, sb.get_center().z)).y
+	check(absf(shown_bottom - pedestal_top) < 0.05, "上层摆件底面落在底座顶面：%.3f vs %.3f" % [shown_bottom, pedestal_top])
+	await capture("04-pedestal")
+
+	# 有摆件压着时不能收回底座；先收上层，再收底座。
+	await restore_actor(Vector3(0.0, 0, 1.95))
+	if is_open(): await tap(KEY_ESCAPE)
+	await click_button(launcher)
+	var pedestal_screen := camera.unproject_position(pedestal.call("focus_point"))
+	await click_at(pedestal_screen)
+	var reclaim_button := main.find_child("ReclaimDecoration", true, false) as BaseButton
+	var body_count := room_bodies().size()
+	if check(reclaim_button != null and reclaim_button.is_visible_in_tree(), "装饰模式可以选中底座"):
+		await click_button(reclaim_button)
+		check(room_bodies().size() == body_count and is_instance_valid(pedestal), "底座上有摆件时拒绝收回")
+	# 收回上层后再收底座。
+	if is_instance_valid(stacked_body):
+		if is_open(): await tap(KEY_ESCAPE)
+		await click_button(launcher)
+		var stacked_before := room_bodies().size()
+		var stacked_screen := camera.unproject_position(stacked_body.call("focus_point"))
+		await click_at(stacked_screen)
+		var again := main.find_child("ReclaimDecoration", true, false) as BaseButton
+		if again != null and again.is_visible_in_tree(): await click_button(again)
+		check(room_bodies().size() == stacked_before - 1 and not is_instance_valid(stacked_body),
+			"上层摆件可以单独收回")
+	if is_instance_valid(pedestal):
+		if is_open(): await tap(KEY_ESCAPE)
+		await click_button(launcher)
+		await click_at(camera.unproject_position(pedestal.call("focus_point")))
+		var final_button := main.find_child("ReclaimDecoration", true, false) as BaseButton
+		if final_button != null and final_button.is_visible_in_tree(): await click_button(final_button)
+	check(room_bodies().size() == before and not is_instance_valid(pedestal), "上层收走后底座可以正常收回")
+	if is_open(): await tap(KEY_ESCAPE)
 
 
 func verify_reload_and_pickup(launcher: BaseButton, save_path: String, disk_rows: Array, floor_pose: Transform3D, cabinet_pose: Transform3D) -> void:
 	await restore_actor(Vector3(-0.35, 0, 1.45))
 	if not await select_item(worn, launcher):
 		return
-	await aim(Vector3(0.8, 0, 0.55))
+	await aim(Vector3(-0.4, 0, 0.3))
 	var restored: Dictionary = main.load_game(save_path)
 	await steps()
 	if not check(restored.get("ok", false) and not is_open() and main.room_service.inside and room_bodies().size() == 2,
@@ -408,7 +521,7 @@ func verify_reload_and_pickup(launcher: BaseButton, save_path: String, disk_rows
 	check(bag.count(worn) == 2 and room_bodies().size() == 1 and not is_instance_valid(target),
 		"装饰模式按钮收回正确品相并移除实体：bag=%s bodies=%d target=%s reclaim=%s" % [bag.to_dict(), room_bodies().size(), is_instance_valid(target), reclaim_button.visible])
 	var shelf_item: RigidBody3D = room_bodies()[0]
-	await restore_actor(Vector3(cabinet_pose.origin.x - 0.64, 0, cabinet_pose.origin.z))
+	await restore_actor(Vector3(cabinet_pose.origin.x - 1.30, 0, cabinet_pose.origin.z))
 	main.player.set_preview_yaw(PI * 0.5)
 	await steps()
 	check(shelf_item.get_node_or_null("PickupTrigger") == null, "柜面摆件关闭后也不注册普通拾取")
@@ -469,7 +582,7 @@ func run() -> void:
 			main.queue_free()
 			await process_frame
 	if DisplayServer.get_name() != "headless":
-		check(png_count == 3, "必须有列表、有效虚影、恢复后的房间三张实拍")
+		check(png_count == 4, "必须有列表、有效虚影、恢复后的房间、底座叠放四张实拍")
 		print("[room-decoration] %d PNG" % png_count)
 	print("[room-decoration] %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)

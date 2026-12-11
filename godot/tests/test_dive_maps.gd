@@ -34,12 +34,15 @@ func check_grid(host: Node) -> void:
 
 func finish_map() -> void:
 	var runtime = main.dive.runtime
-	runtime.surface()
+	# 夹具验证地图生命周期，不受玩家水面门禁限制。
+	var controller = runtime.get("dive_controller")
+	if controller != null: controller.request_surface(true)
+	else: runtime.surface()
 	runtime.phase_machine.tick(runtime.ENTER_TIME)
 	for i in 3: await process_frame
 func finish_home() -> void:
 	if not main.dive.active: return
-	main.dive.runtime.surface()
+	main.dive.debug_surface()
 	for i in 240:
 		await process_frame
 		if not main.dive.active: break
@@ -106,7 +109,7 @@ func run() -> void:
 		check(runtime.phase=="swim" and not runtime.blocked(runtime.diver_pos),"safe enter path and swim "+id)
 		check(is_equal_approx(runtime.air.surface_depth,6.0),"legacy maps restore the shared 6m compatibility breathing band "+id)
 		if id=="zone1":
-			var overlay = runtime.get_child(runtime.get_child_count()-1)
+			var overlay = runtime.get_node_or_null("DiveMapHUD")
 			var escape := InputEventKey.new()
 			escape.keycode=KEY_ESCAPE;escape.pressed=true
 			overlay._input(escape)
@@ -243,7 +246,7 @@ func run() -> void:
 		var oxygen: float = region.air.ratio()
 		for i in 90: await process_frame
 		check(region.air.ratio()<oxygen,"home dive consumes oxygen")
-		var home_hud = region.get_child(region.get_child_count()-1)
+		var home_hud = region.get_node_or_null("DiveMapHUD")
 		check(home_hud.presentation_snapshot().text.contains("家园海底"),"local HUD names 家园海底")
 		if DisplayServer.get_name()!="headless":
 			# 不覆盖朝向：玩家入水看到的就是地图自己选的方向。
@@ -279,7 +282,7 @@ func run() -> void:
 	var full_state: Dictionary = bag.to_dict()
 	session.runtime._open_chest(chest)
 	check(not chest.opened and bag.to_dict()==full_state,"full backpack rejects whole chest with no lost reward")
-	var local_hud = session.runtime.get_child(session.runtime.get_child_count()-1)
+	var local_hud = session.runtime.get_node_or_null("DiveMapHUD")
 	check(local_hud._notice.text.contains("背包"),"full reward rejection is visible in local map HUD")
 	bag.from_dict(bag_state)
 	session.runtime._open_chest(chest)
@@ -371,7 +374,7 @@ func run() -> void:
 		await process_frame
 	check(not session.switching and session.active and session.source_id==expected_source,"production command selects source and switches")
 	if session.active and not session.switching:
-		session.surface()
+		session.debug_surface()
 		production_deadline = Time.get_ticks_msec()+45000
 		while session.switching and Time.get_ticks_msec()<production_deadline:
 			await process_frame

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/seabed_materials/v001/soil_pile.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_item"]
+size = Vector3(1.084238, 0.480817, 0.829882)
+
+[node name="ItemRoot" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="PhysicsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.000000, 0.240408, 0.000000)
+shape = SubResource("Shape_item")

@@ -1,86 +1,77 @@
 extends Node3D
-## 海面可捕捞鱼群的外观：模型与游动动画直接移植网页版 fish-schools.js。
+## 钓点区域的水下黑影：玩家能在这里钓到鱼，钓走一条之后这一群就空了。
 ##
-## 网页版一条鱼 = 椭球身体 + 锥形尾鳍 + 一颗深色眼珠（buildFish）。
-## 动画 = 每条鱼绕群心做椭圆巡游，半径 / 速度 / 深度各自随机，
-## 朝向取轨道切线，尾鳍按 9 rad/s 摆（update）。
-## 这里不另起一套模型：形状取自 animal_mesh.gd，和装饰鱼群共用同一份网格。
+## 2026-12-10 用户要求「采集鱼的区域，做成水下的鱼的黑影游动，高低不一样，
+## 大小随机（会根据能钓上的鱼的大小进行设计），取消现在的彩色鱼群和波纹的效果」。
+## 同日用户再要求：「钓鱼点的这个鱼，换成海底的做的那个鱼的模型，这个鱼的模型不好看。
+## 然后不要凑这么挤在一起，现在还是在海面的位置，要往下挪一些，只少 3–5 米。」
 ##
-## 与网页版的三处刻意差异（都是 Godot 这一侧的水面/后处理造成的，改回去会退化）：
-##   1. 整条鱼沉在浪面之下（SUBMERGE）。旧版抬到浪峰之上，俯视读成「贴在水膜上的一张纸」；
-##      现在按「最高点离浪面多少米」压到水下，浪峰浪谷都不会把背脊顶出水面。
-##   2. 每条鱼带自己的群内偏移（SPREAD）。网页版 6 条鱼共心、只靠相位错开，
-##      俯视就是一个旋转木马圈——这是「单群太拥挤」的根源。
-##   3. 颜色提纯并加少量自发光。环境后处理把对比度压到 0.75，albedo 直接吃光会闷成土黄。
+## 三件事在这里落地：
+##   · **换网格** —— 从 animal_mesh.gd 的「椭球 + 三角扇尾鳍」换成家园海底鱼群用的
+##     sea_fish.fbx（`fish_mesh_library.gd` 烘焙好的近景 LOD，647 面）。那一套有真正的
+##     背鳍 / 臀鳍 / 胸鳍与尾柄，读起来是鱼，不是一根香肠。
+##   · **拉开间距** —— 旧版 SPREAD / MIN_GAP 是写死的米数（1.35 / 1.15），不随体型变：
+##     480 cm 的鲸鲨影子体长 1.38 m，却只给 1.15 m 的最小间距，鱼身真的会叠在一起 ——
+##     这就是用户看到的「凑这么挤」。现在间距由**体长反推**（见 `_layout()`），
+##     任何体型都保证「鱼身 + 两条鱼各自的巡游半径」不相交。
+##   · **下沉 3–5 m** —— 旧版整群贴在浪面下 0.42–1.35 m，俯视就是一层贴纸；现在沉到
+##     3–5 m，水面吸收（water.tres `absorption` 0.106 / 0.065 / 0.038，5 m 处逐通道透过率
+##     R 0.59 / G 0.72 / B 0.83）会把深的那几条压得更淡，「高低不一样」靠深度差 + 水色
+##     共同读出来 —— 只改深度不改颜色是读不出的。
+##     沉深已在**真实碰撞体**上验过：`tools/_probe_school_depth.gd` 对 16 个钓点逐个打
+##     正下方 1–6 m 与半径 5 m 环带的 3 / 4 / 5 m 射线，全部 0 命中，不会穿进建筑 / 栈桥 / 海床。
+##
+## 颜色全去掉（`shaders/fish_silhouette.gdshader`）：不透明剪影 + GPU 摆尾。
+## 摆尾由着色器按 UV.x 脊椎参数做，所以这里**不再有 Tail 节点**，也不再有 profile meta。
+const FishMeshes = preload("res://src/diving/fish_mesh_library.gd")
 const Geometry = preload("res://src/ambient/animal_mesh.gd")
+const SILHOUETTE_SHADER := preload("res://shaders/fish_silhouette.gdshader")
 
-## 网页版 6 色（fish-schools.js 是 5 色薄荷系，这 6 色沿用更早的彩色定版）。
-## 关键不是"压深"，而是"提纯"：旧版把颜色压在 #e8603f 这类偏褐的橙上，
-## 又让 albedo 直接吃满阳光衰减，出水后读起来就是土黄/橄榄——这才是"脏"的来源。
-## 现在每个色相都往纯色推一档，靠一点自发光把明度顶住，屏幕色才干净。
-const COLORS = [
-	"#ff5f3d", # 珊瑚鲜橙
-	"#ffc21a", # 明亮金黄
-	"#ff6fae", # 樱桃粉红
-	"#2fe3c8", # 荧光薄荷青
-	"#2fb8ff", # 晴空亮蓝
-	"#97df3c", # 鲜嫩青柠绿
-]
-## 个体体型。这里**保持网页版原尺寸**：可捕捞鱼群是玩家要靠近、要点的目标，
-## 缩小之后变得难辨认也难点中。装饰群才需要缩小（见 decorative_fish_school.gd）。
-const SIZE := 1.0
-## 鱼群沉深：整条鱼的**最高点**在浪面之下的米数。
-##
-## 旧版是「浪峰 0.29 + 半高 0.11 + 0.02」抬到水面之上（+0.42），俯视看像贴在水膜上的一张纸。
-## 现在改成按最高点算沉深：取该点真实浪高，再减去「沉深 + 该条鱼自己的半高」，
-## 浪峰浪谷都不会把背脊顶出水面，整群读起来是真的在水里游。
-## 0.40 m 是「还看得清颜色」的浅档（装饰群用 0.5–1.5 m）；可捕捞群是交互目标，
-## 取靠水面的一档，俯视仍能一眼认出鱼形、也点得中。
-const SUBMERGE := 0.40
-## 群内散开半径。网页版 6 条鱼共用同一个圆心、只靠相位错开，
-## 俯视看就是一个旋转木马环——这就是「单群太拥挤」的根源。
-## 现在每条鱼有自己的地盘（黄金角铺开），只在自家小圈里打转。
-## 鱼恢复到网页版原尺寸后，地盘半径也要跟着放大，否则间距相对体型缩水一半、又挤回去。
-const SPREAD := 1.35
-## 个体地盘的最小间距（米）。鱼长 0.6 m，1.3 m 约等于 2.2 个身长。
-const MIN_GAP := 1.15
-## 单条鱼的巡游半径。旧值 0.46–0.92 会让相邻两条鱼绕到同一点撞在一起，
-## 收小到 0.30–0.58，鱼就在自己的位置上慢慢晃，群看起来更松散。
-const ORBIT_MIN := 0.30
-const ORBIT_MAX := 0.58
-## 涟漪圈节点半径 —— 由鱼群外沿反推，不手填。
-## `surface_ripple.gdshader` 画的是这条半径的 55% 和 72%（最外扩散弧到 95%），
-## 所以想让 72% 那圈刚好包住「地盘外沿 + 巡游半径」，节点半径要除以 0.72。
-## 拿鱼群半径直接当节点半径，鱼就会压在圈线上。
-## 外沿 = SPREAD × 1.16（布局抖动上限）+ ORBIT_MAX。
-const RING_INNER_RATIO := 0.72
-const RING_RADIUS := (SPREAD * 1.16 + ORBIT_MAX) / RING_INNER_RATIO
-## 一点自发光：抵掉水面高光压下来的暗部，颜色才不会闷成土色。
-## 给到 0.3 以上会整体漂白，0.16 刚好保住色相。
-const BODY_GLOW := 0.16
-## 涟漪：只留一圈开环 + 一道外扩脉冲，透明度和圈本身亮度都压下去。
-## 旧版是双圈 + 两道错相脉冲、透明度 0.56、圈色近白 —— 俯视是四条同心亮环，比鱼还抢眼。
-## 鱼沉到水下之后对比更强（水下没有鱼身压着，圈就成画面主体），所以两个旋钮一起收：
-## 只降 alpha 不够，实测 0.28 时圈峰值仍是 (225,227,215)，水面只有 (143,177,189)，
-## 差的 80 级全在「近白 × 高 alpha」上，所以圈色改成本身就偏水的青灰。
-## 这几项只作用于鱼群：漂流物资的圈走 make_ripple 的默认值，仍是旧观感。
-const RIPPLE_OPACITY := 0.20
-const RIPPLE_TINT := Color(0.34, 0.58, 0.58)
-const RIPPLE_RINGS := 1.0
-const RIPPLE_WAVES := 1.0
+## 剪影色。与 fishing_shadow.SHADOW_COLOR 同值：两处影子必须是同一种东西。
+const SHADOW_COLOR := Color("#0a2731")
+## 整群缩放的基数。`Geometry.shadow_scale()` 返回的是「相对 animal_mesh 扁胖型原长
+## 0.6 m 的倍数」—— 钓点里游的黑影和咬钩时游来的那条影子（fishing_shadow.gd 仍用
+## animal_mesh）必须**一样大**，否则玩家会读成两种不同的东西。
+const SIZE_SCALE := 1.55
+## 海底鱼模型烘焙后的体长是 1.0 m，animal_mesh 的扁胖型原长是 0.6 m。
+## 实例缩放要乘这个换算，把体长拉回旧口径 —— 上面那条「两处影子一样大」才成立。
+const MODEL_LENGTH_REF := 0.60
+## 个体抖动（见 `_fish_scale`）的上限：间距按最大那条鱼算，小一号的那几条才有余量。
+const FISH_JITTER_MAX := 1.06
+
+## 鱼**最高点**离浪面的沉深范围（米）。用户 2026-12-10 要求「往下挪一些，只少 3–5 米」。
+const SUBMERGE_MIN := 3.0
+const SUBMERGE_MAX := 5.0
+
+## 单条鱼的巡游半径按体型缩放的基数（中等鱼 = 1.0 档），以及上下限（米）。
+const ORBIT_BASE := 0.38
+const ORBIT_FLOOR := 0.28
+const ORBIT_MAX := 0.70
+## 每条鱼的轨道半径取 `orbit × [ORBIT_SPREAD_MIN, 1.0]` —— 全给满会读成「同一圈上排队」。
+const ORBIT_SPREAD_MIN := 0.55
+## 两条鱼之间额外留的空隙（米）：鱼身不相交之外的余量，俯视才读得出「分开」。
+const GAP_MARGIN := 0.30
+## 群半径相对最小间距的倍数。6 条鱼要铺进一个压扁的椭圆：
+## π·R²·0.78 ≥ 6·π·(gap/2)² → R ≥ 1.39·gap，取 1.45 给互斥迭代留一点余量。
+const SPREAD_PER_GAP := 1.45
+## 群半径下限（米）：再小的鱼也不能挤成一个点。
+const SPREAD_FLOOR := 2.0
+## 中等鱼的影子体长（米），摆尾速率以它为 1.0 档。
+const BODY_REF_LEN := SIZE_SCALE * MODEL_LENGTH_REF
 
 var fish: Array[Node3D] = []
-## x = 相位, y = 轨道半径, z = 速度, w = 深度；每条鱼另有 offsets[i] 的群内偏移。
+## x = 相位, y = 轨道半径, z = 速度, w = 沉深（米）；每条鱼另有 offsets[i] 的群内偏移。
 var motions: Array[Vector4] = []
 var offsets: Array[Vector3] = []
-## 每条鱼的身体 / 尾鳍节点，避免每帧 get_node。
-var bodies: Array = []
-var tails: Array = []
+## 鱼群自己不再建涟漪圈；保留字段是为了让还在读它的旧工具 / 旧档兼容路径不炸。
 var ripple: MeshInstance3D
 
+static var _shared_material: ShaderMaterial
+static var _top_cache := -1.0
 
-## 涟漪圈。opacity / rings / waves 的默认值等于旧观感（双圈 + 两道脉冲、0.56），
-## 只有鱼群显式传更淡更少的参数 —— 漂流物资继续用默认值，不被鱼群的调参牵连。
+
+## 涟漪圈。opacity / rings / waves 的默认值等于旧观感（双圈 + 两道脉冲、0.56）。
+## 漂流物资继续用默认值 —— 2026-12-10 只取消**鱼群**的波纹，物资的圈不许跟着变。
 static func make_ripple(radius: float, phase: float, opacity := 0.56, rings := 2.0, waves := 2.0,
 		tint := Color(0.76, 0.98, 0.95)) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
@@ -104,50 +95,145 @@ static func make_ripple(radius: float, phase: float, opacity := 0.56, rings := 2
 
 
 static func sync_ripple(node: MeshInstance3D, water: MeshInstance3D, time: float) -> void:
+	if node == null:
+		return
 	var mat := node.material_override as ShaderMaterial
+	if mat == null:
+		return
 	mat.set_shader_parameter("u_time", water.time if water != null else time)
 	if water != null:
 		mat.set_shader_parameter("ocean_waves", water.ocean_waves)
 		mat.set_shader_parameter("wave_scale", water.wave_scale)
 
 
-func build(rng: RandomNumberGenerator, count: int, phase: float) -> void:
-	var color_offset := int(round(phase * 3.0))
+## 点击锚点相对本节点原点（水面）的竖直下沉量（米）：整群黑影的几何中心。
+##
+## `sea_props.pick()` 按它投影屏幕坐标去判定「点没点中这群鱼」。旧版是写死的 0.45
+## （当时整群贴在浪面下约 0.5 m），沉到 3–5 m 之后仍按水面取锚点会偏出大半个身位 ——
+## 口径放在这里，pick() 只读不算，两边不会各写各的。
+static func anchor_drop() -> float:
+	return (SUBMERGE_MIN + SUBMERGE_MAX) * 0.5 + 0.30
+
+
+## 这一群黑影按什么鱼缩放。返回整群共用的倍数（相对 0.6 m 原长）。
+##
+## `species` / `length_cm` 是这个钓点区域预锁的那条鱼（每个区域只产一条）：
+## 玩家看影子大小就能判断这一竿值不值得抛 —— 用户要求「大小会根据能钓上的鱼的大小设计」。
+## 传空串 / 0 表示区域还没锁鱼（旧档），按中等鱼给。
+func _size_for(_species: String, length_cm: float) -> float:
+	return Geometry.shadow_scale(length_cm, SIZE_SCALE)
+
+
+## 整群共用一个倍数，但每条鱼再叠一点个体抖动 —— 全群同大读起来像复制粘贴。
+func _fish_scale(group_size: float, index: int) -> float:
+	return group_size * (0.90 + float(index % 3) * 0.08)
+
+
+## 按体型反推群内布局：巡游半径、最小间距、群半径。
+##
+## 旧版这三项是写死的米数，体型一变就露馅：鲸鲨影子体长 1.38 m 却只给 1.15 m 的最小间距，
+## 鱼身叠在一起（用户看到的「凑这么挤」）。现在从体长反推 —— 两条鱼要不相交，
+## 中心距必须 ≥ 体长 + 两条鱼各自的巡游半径 + 余量。
+func _layout(group_size: float) -> Dictionary:
+	# 间距按最大那条鱼（个体抖动上限）算，小一号的那几条才有余量。
+	var body_len := group_size * FISH_JITTER_MAX * MODEL_LENGTH_REF
+	var orbit := clampf(ORBIT_BASE * group_size, ORBIT_FLOOR, ORBIT_MAX)
+	var min_gap := body_len + orbit * 2.0 + GAP_MARGIN
+	return {
+		"orbit": orbit,
+		"min_gap": min_gap,
+		"spread": maxf(SPREAD_FLOOR, min_gap * SPREAD_PER_GAP),
+	}
+
+
+## 摆尾速率倍率：小鱼摆得快、大鱼摆得慢（`fish_species.swim_rate` 同一拟合，锚点换成
+## 中等影子体长）。着色器只改播放速度，曲线仍是 build_fish.py 那一条。
+static func _swim_rate(body_len: float) -> float:
+	return clampf(pow(BODY_REF_LEN / maxf(body_len, 0.01), 0.6), 0.35, 1.6)
+
+
+## 网格最高点相对原点的 y（米，体长 1 m 口径）。
+##
+## ⚠️ **不在原点**：烘焙后的帧只保证吻端 -Z / 背 +Y / 体长 1 m，几何中心实测偏在
+## (0, 0.0218, 0.08)。把鱼压到「最高点离浪面 X 米」时必须从实测包围盒读，不能想当然。
+static func _top_y() -> float:
+	if _top_cache < 0.0:
+		var bounds := FishMeshes.body_bounds()
+		var center: Vector3 = bounds[0]
+		var half: Vector3 = bounds[1]
+		_top_cache = center.y + half.y
+	return _top_cache
+
+
+## 全群共用一份剪影材质：逐条不同的只有相位与速率，走 instance uniform（见着色器注释），
+## 不为每条鱼建一份材质。
+static func _material() -> ShaderMaterial:
+	if _shared_material == null:
+		_shared_material = ShaderMaterial.new()
+		_shared_material.shader = SILHOUETTE_SHADER
+		_shared_material.set_shader_parameter("silhouette_color", SHADOW_COLOR)
+	return _shared_material
+
+
+## 建一群黑影。`species` / `length_cm` 是这一竿钓点预锁的渔获（见 sea_props._spawn_school）。
+##
+## `count` 是这一群显示几条影子。区域只产一条鱼，但黑影不能只有一条 ——
+## 一条孤零零的影子读成「那里有一条鱼」而不是「这里是个钓点」，和咬钩时游来的那条
+## 影子也分不清。3–6 条的规模与旧版一致。
+func build(rng: RandomNumberGenerator, count: int, phase: float, species := "", length_cm := 0.0) -> void:
 	fish.clear()
-	bodies.clear()
-	tails.clear()
 	motions.clear()
 	offsets.clear()
+	# 旧档 / 工具可能已经建过一圈涟漪：重建时先收掉，鱼群不再有波纹。
+	for child in get_children():
+		if String(child.name).begins_with("SurfaceRipple"):
+			child.queue_free()
+	ripple = null
+	var group_size := _size_for(species, length_cm)
+	var layout := _layout(group_size)
+	var spread: float = layout["spread"]
+	var min_gap: float = layout["min_gap"]
+	var orbit: float = layout["orbit"]
+	var mesh := FishMeshes.mesh(0)
+	var material := _material()
 	# 地盘布局先算好：抖过的螺旋 + 互斥，保证 3–6 条鱼散开且不重叠。
-	# 网页版共心只靠相位错开，俯视就是一个旋转木马环。
-	var placements := Geometry.school_offsets(count, SPREAD, 0.78, MIN_GAP, rng)
+	var placements := Geometry.school_offsets(count, spread, 0.78, min_gap, rng)
 	for i in count:
-		var col := Color(COLORS[(i + color_offset) % COLORS.size()])
-		var f := _fish(col)
+		var f := MeshInstance3D.new()
 		f.name = "Fish%02d" % i
-		# 个体体型差：网页版是随机 size，这里保持可复现的确定性抖动。
-		f.scale = Vector3.ONE * SIZE * (0.92 + float(i % 3) * 0.07)
+		f.mesh = mesh
+		f.material_override = material
+		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var size := _fish_scale(group_size, i) * MODEL_LENGTH_REF
+		f.scale = Vector3.ONE * size
 		add_child(f)
 		fish.append(f) # Do not rediscover duplicates by auto-renamed node names.
-		bodies.append(f.get_node_or_null("Body"))
-		tails.append(f.get_node_or_null("Tail"))
 		# 群内地盘由 Geometry.school_offsets 统一算（抖过的螺旋 + 互斥），
 		# 保证散得开又不叠在一起。
 		offsets.append(placements[i])
 		# Keep rng call count (4 per fish) identical for deterministic seeding.
 		var p0 := rng.randf() * TAU
-		var r0 := rng.randf_range(ORBIT_MIN, ORBIT_MAX)
+		var r0 := rng.randf_range(orbit * ORBIT_SPREAD_MIN, orbit)
 		var spd := rng.randf_range(0.55, 1.05)
-		var depth_off := rng.randf_range(0.015, 0.045)
-		motions.append(Vector4(p0, r0, spd, depth_off))
-	ripple = make_ripple(RING_RADIUS, phase, RIPPLE_OPACITY, RIPPLE_RINGS, RIPPLE_WAVES, RIPPLE_TINT)
-	add_child(ripple)
+		var jitter := rng.randf()
+		# 沉深**按条分档**铺开，不是纯随机取样。
+		#
+		# 纯随机的实测（60 个种子 × 5 条）：15 个种子整群挤在 1 m 以内 —— 用户明确要
+		# 「高低不一样」，随机取样做不到。改成把 [MIN, MAX] 切成 count 档，第 i 条鱼落在
+		# 自己的那一档里（档内再抖），任何条数都保证整群跨度铺满整个沉深范围。
+		var band := (SUBMERGE_MAX - SUBMERGE_MIN) / float(maxi(count, 1))
+		var depth := SUBMERGE_MIN + (float(i) + jitter) * band
+		motions.append(Vector4(p0, r0, spd, depth))
+		# 相位从 p0 导出（不额外消耗 rng），速率按这条鱼自己的体长给。
+		f.set_instance_shader_parameter("phase", p0 / TAU)
+		f.set_instance_shader_parameter("rate", _swim_rate(size))
 
 
 func animate(time: float, water: MeshInstance3D) -> void:
 	if fish.is_empty():
 		return
 	var origin := global_position
+	var top := _top_y()
 	for i in fish.size():
 		var f := fish[i]
 		var m := motions[i]
@@ -157,49 +243,20 @@ func animate(time: float, water: MeshInstance3D) -> void:
 		var axis_ratio := 0.72 + 0.20 * sin(m.x * 1.7)
 		var px := o.x + cos(a) * m.y
 		var pz := o.z + sin(a) * m.y * axis_ratio
-		# 网页版：y = 0.03 + sin(a*1.7)*0.02 + depth；网页版把鱼放在水面 +0.04 m。
-		# 这里改成「最高点 = 浪面 - 沉深」：半高必须乘该条鱼自己的实例缩放
-		# （0.92–1.06 浮动），否则大一号的那条会把背脊顶出水面。
-		var half := Geometry.fish_half_height("flat") * f.scale.y
-		var surface := 0.0
+		# 浪面高度（**本地** y）。⚠️ `sample_surface().x` 返回的是波高**位移**，不是绝对水高
+		# （见 test_scenic_fish_distribution.gd 的同名注释），所以要先加水面节点的世界 y
+		# 再换算到本节点的本地坐标。旧版直接把位移当本地浪面高用，等于隐含依赖
+		# 「水面节点 y == 鱼群 root y」—— 两者一旦不等，沉深就整体偏掉一个水位。
+		var surface_local := 0.0
 		if water != null:
-			surface = water.sample_surface(Vector2(origin.x + px, origin.z + pz)).x
-		# m.w 是每条鱼的深度微差（0.015–0.045），叠在沉深上，整群才有纵向层次。
-		var py := surface - (SUBMERGE + half + m.w) + sin(a * 1.7) * 0.02
+			surface_local = water.global_position.y + water.sample_surface(Vector2(origin.x + px, origin.z + pz)).x - origin.y
+		# 口径 = 「最高点 = 浪面 - 沉深」：最高点必须乘该条鱼自己的实例缩放，
+		# 否则大一号的那条会把背脊顶出水面。
+		var py := surface_local - (m.w + top * f.scale.y)
 		f.position = Vector3(px, py, pz)
-		# 朝向 = 轨道切线（网格鼻尖朝 +Z）。
+		# 朝向 = 轨道切线。海底鱼模型**吻端在 -Z**（animal_mesh 是 +Z），所以要加半圈。
+		# 摆尾交给着色器按脊椎参数做，身体整体不再叠一层抖动。
 		var vx := -sin(a) * m.y
 		var vz := cos(a) * m.y * axis_ratio
-		var swish := sin(time * 9.0 + m.x * 3.0)
-		f.rotation.y = atan2(vx, vz) + swish * 0.05
-		f.rotation.z = -swish * 0.10
-		f.rotation.x = cos(time * 1.6 + m.x) * 0.05
-		var tail: Node3D = tails[i]
-		if tail != null:
-			tail.rotation.y = swish * 0.5
+		f.rotation.y = atan2(vx, vz) + PI
 	sync_ripple(ripple, water, time)
-
-
-func _part(parent: Node3D, mesh: Mesh, color: Color, glow: float) -> MeshInstance3D:
-	var part := MeshInstance3D.new()
-	part.mesh = mesh
-	part.material_override = Geometry.fish_material(color, glow)
-	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	parent.add_child(part)
-	return part
-
-
-## 一条鱼：扁胖身体（含背脊高光）、双眼、可摆动的尾鳍。鼻尖朝 +Z。
-func _fish(color: Color) -> Node3D:
-	var f := Node3D.new()
-	var body := _part(f, Geometry.fish_hull("flat"), color, BODY_GLOW)
-	body.name = "Body"
-	_part(body, Geometry.fish_eyes("flat"), Color("#112e35"), 0.0)
-	var tail := Node3D.new()
-	tail.name = "Tail"
-	tail.position = Geometry.tail_pivot("flat")
-	f.add_child(tail)
-	var fin := _part(tail, Geometry.fish_fin("flat"), color.lightened(0.12), BODY_GLOW)
-	# 薄扇形尾鳍没有背面，不双面渲会从下方看穿。
-	(fin.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
-	return f

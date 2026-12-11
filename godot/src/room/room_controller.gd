@@ -29,19 +29,12 @@ var hud: Node
 var state: Node
 ## 进屋时要收起来的世界节点（室外内容），出去时按原样恢复。
 var outdoor_nodes: Array = []
-## 世界环境节点。进屋后把背景切成纯黑 —— 房间是室内，窗和玻璃前厅外面
-## 不该有天空盒（那是「站在屋外看天」的读法）。环境光仍然取自天空辐照，
-## 所以只换背景、不换光照，房间的明暗与昼夜曲线一点不动。
-var world_environment: WorldEnvironment
 ## 出门后站回的位置（太阳房入口前的地毯边）。
 var exit_position := Vector3.ZERO
 var exit_yaw := 0.0
 
 var _hidden: Array = []
 var _outdoor_camera := {}
-## 室外背景的原始设置。用 -1 表示「没接管过」，避免出门时把值写回去当成改动。
-var _outdoor_background_mode := -1
-var _outdoor_background_color := Color.BLACK
 var _bed_wiring_ready := false
 
 
@@ -89,16 +82,13 @@ func resync_inside() -> void:
 ## 读档 / 回标题：世界已经由别处恢复好，这里只把**视觉**拉回室外 ——
 ## 不挪角色、不发信号、不改区块。和 `exit()` 的区别是它不负责「人怎么出去」。
 ##
-## 存在的理由：`inside` 是存档里的一个字段，读一份「在屋外存下的档」时它会变成
-## false，但场景里还留着进屋那一刻的状态 —— 世界节点全隐藏、背景全黑。
-## 没有这一步，读档后就站在一片漆黑里，而且再也恢复不了。
+## 读到屋外档时 `inside` 已经是 false，但室外节点仍须解除室内抑制。
 func resync_outside() -> void:
 	cancel_transition()
 	if service == null:
 		return
 	room.set_active(false)
 	_hide_outdoor(false)
-	_restore_outdoor_environment()
 	if cam.orbit_only: _restore_outdoor_camera()
 	if hud != null:
 		hud.set_room_mode(false)
@@ -136,7 +126,6 @@ func _begin_inside() -> void:
 	_ensure_bedside_wiring()
 	if not cam.orbit_only: _store_outdoor_camera()
 	if _hidden.is_empty(): _hide_outdoor(true)
-	_apply_interior_environment()
 	room.set_active(true)
 	room.set_camera(cam)
 	room.service = service
@@ -153,7 +142,6 @@ func _begin_inside() -> void:
 func _begin_outside() -> void:
 	room.set_active(false)
 	_hide_outdoor(false)
-	_restore_outdoor_environment()
 	state.enter_zone("zone1")
 	var at := exit_position
 	actor_controller.restore_pose({"mode": 0, "player": [at.x, at.y, at.z]})
@@ -178,7 +166,7 @@ func _apply_room_camera() -> void:
 	cam.pose_lock = false
 	cam.orbit_only = true
 	# 环绕的缩放区间是**世界米**，房间整体放大后要跟着放大 ——
-	# 否则 1.5 倍的房间里，玩家一滚轮就能把镜头塞进床里。
+	# 否则放大房间后，玩家一滚轮就能把镜头塞进床里。
 	var zoom: Vector2 = room.orbit_zoom_range()
 	cam.orbit_zoom_min = zoom.x
 	cam.orbit_zoom_max = zoom.y
@@ -267,32 +255,6 @@ func _refresh_bedside_points() -> void:
 		for index in route.size():
 			route[index] = room.to_global(route[index])
 		return route
-
-
-## 室内背景：不画天空盒，画面里没有天空的地方就是纯黑。
-##
-## 只动 `background_mode` / `background_color` 两项：`ambient_light_source` 仍是
-## 天空（房间照旧被日照与环境光点亮），fog 密度本来就是 0。天空盒资源的辐照
-## 还在，所以屋里的白天/傍晚/夜里和外面同步 —— 变的只有「窗外看不看得见东西」。
-func _apply_interior_environment() -> void:
-	if not is_instance_valid(world_environment) or world_environment.environment == null:
-		return
-	var env: Environment = world_environment.environment
-	if _outdoor_background_mode < 0:
-		_outdoor_background_mode = env.background_mode
-		_outdoor_background_color = env.background_color
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.0, 0.0, 0.0, 1.0)
-
-
-func _restore_outdoor_environment() -> void:
-	if _outdoor_background_mode < 0:
-		return
-	if is_instance_valid(world_environment) and world_environment.environment != null:
-		var env: Environment = world_environment.environment
-		env.background_mode = _outdoor_background_mode
-		env.background_color = _outdoor_background_color
-	_outdoor_background_mode = -1
 
 
 func _hide_outdoor(hidden: bool) -> void:

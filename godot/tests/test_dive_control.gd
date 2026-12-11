@@ -188,7 +188,8 @@ func finish_map(map, id: String) -> void:
 	var runtime = map.dive_controller
 	var events := []
 	map.exited.connect(func(): events.append("end"))
-	runtime.request_surface()
+	# 状态机夹具验证 transition 本身；玩家 5 米上浮门禁另有断言。
+	runtime.request_surface(true)
 	check(runtime.machine.current == "exit", id + "：合法 swim→exit")
 	check(not runtime.machine.change("swim") and runtime.machine.current == "exit", id + "：拒绝 exit→swim")
 	for _i in 240:
@@ -578,6 +579,41 @@ func test_oxygen(runtime, origin: Vector3, id: String, values: Dictionary) -> vo
 		check(not sample.move or speed(runtime) > 0.2, id + "：移动耗氧样本确实在游动")
 		measurements.append({"sample": sample, "actual_loss": loss, "expected_loss": expected_loss,
 			"actual_speed": speed(runtime), "depth": runtime.map.depth, "camera_depth": 2.0})
+	# 深水阶梯：50 米起每 20 米一档；数值写死，不拿 drain_rate 反推 drain_rate。
+	for row: Array in [[49.9, 0], [50.0, 1], [69.9, 1], [70.0, 2], [90.0, 3], [110.0, 4]]:
+		check(runtime.air.depth_steps(float(row[0])) == int(row[1]), id + "：深度阶梯 %s" % str(row))
+	var deep_50: float = runtime.air.drain_rate(50.0, false, false)
+	var deep_70: float = runtime.air.drain_rate(70.0, false, false)
+	var deep_90: float = runtime.air.drain_rate(90.0, false, false)
+	check(absf(deep_50 - 0.4604167) < 0.00001 and absf(deep_70 - 0.58) < 0.00001
+		and absf(deep_90 - 0.7045833) < 0.00001,
+		id + "：50/70/90 米每秒耗氧阶梯值 %.7f/%.7f/%.7f" % [deep_50, deep_70, deep_90])
+	# 上浮门禁：20 米处拒绝直接上浮，水面附近才进入可见上浮。
+	reset(runtime, Vector3(origin.x, float(runtime.map.dive_water_level()) - 20.0, origin.z))
+	var blocked: bool = runtime.request_surface()
+	check(not blocked and runtime.machine.current == "swim", id + "：20 米深处拒绝直接上浮")
+	runtime.debug_teleport(Vector3(origin.x, float(runtime.map.dive_water_level()) - 5.5, origin.z))
+	var gate_ok: bool = runtime.can_request_surface() and runtime.request_surface() and runtime.machine.current == "exit"
+	if not gate_ok:
+		print("[dive-control] gate probe ", id, " depth=", runtime.surfacing_depth(), " phase=", runtime.machine.current,
+			" water=", runtime.map.dive_water_level(), " pos=", position(runtime))
+	check(gate_ok, id + "：水面附近允许上浮并进入可见上浮阶段")
+	# 自动上浮：深处点「上浮」不瞬移，先自己往水面游，进入范围后自动交接 exit。
+	reset(runtime, Vector3(origin.x, float(runtime.map.dive_water_level()) - 20.0, origin.z))
+	var auto_ok: bool = runtime.request_auto_surface()
+	check(auto_ok and runtime.auto_surfacing() and runtime.machine.current == "swim",
+		id + "：20 米处点「上浮」改为自动向水面游，不瞬移")
+	var climbed := 0.0
+	var auto_frames := 0
+	while runtime.auto_surfacing() and auto_frames < 900:
+		var depth_before: float = runtime.surfacing_depth()
+		step(runtime)
+		auto_frames += 1
+		climbed += maxf(0.0, depth_before - runtime.surfacing_depth())
+	check(auto_frames < 900 and not runtime.auto_surfacing() and runtime.machine.current == "exit",
+		id + "：自动上浮进入水面附近后自动交接 exit（%d 帧）" % auto_frames)
+	check(climbed > 8.0 and runtime.surfacing_depth() <= runtime.SURFACE_RANGE,
+		id + "：自动上浮真的往上走了 %.1f 米，停在可上浮范围" % climbed)
 	# 关闭自动物理后，真实物理帧等待不应另扣一次氧气。
 	values.oxygen = measurements
 	runtime.clear_motion_input()

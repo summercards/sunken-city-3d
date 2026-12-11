@@ -1,0 +1,57 @@
+{
+  "asset_id": "SEA-ITEM-SEABED-SEED-CACHE",
+  "name": "海底种子袋",
+  "asset_key": "seed_cache",
+  "domain": "items",
+  "category": "seabed_material",
+  "category_label": "海底采集物",
+  "stage": "source_ready",
+  "version": "v001",
+  "source": "art_source/items/seabed_materials/v001/seed_cache.blend",
+  "source_sha256": "b0246683b9518cf80c322ff5eac2a31bceec8e2cb4b85cf6bfb61b33c686156e",
+  "manifest": "art_source/items/seabed_materials/v001/seed_cache.manifest.json",
+  "runtime_path": "godot/assets/models/items/seabed_materials/v001/seed_cache.glb",
+  "runtime_sha256": "04d2897f1513bc174b1c86035bd46f5f46269bf6c4b90da12c5c28c4b8b0dd5c",
+  "prefab": "godot/scenes/components/items/seabed_materials/v001/seed_cache.tscn",
+  "prefab_sha256": "3d48f75abfde457180c9578edc60cda0b5187be9b208fa302a439913b61b156c",
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "brief": "敞口麻袋、溢出的种子与两枚种荚；拾取后得到既有「种子」",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-SEABED-SEED-CACHE",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://scenes/components/items/seabed_materials/v001/seed_cache.tscn",
+  "collision": {
+    "type": "BoxShape3D",
+    "position_m": [
+      0.0,
+      0.156682,
+      0.0
+    ],
+    "size_m": [
+      0.825404,
+      0.313364,
+      0.604984
+    ]
+  },
+  "parts": 39,
+  "polygons": 3340,
+  "triangles": 3340,
+  "godot_bounds": [
+    [
+      -0.408975,
+      0.0,
+      -0.310017
+    ],
+    [
+      0.416429,
+      0.313364,
+      0.294967
+    ]
+  ],
+  "roles": [
+    "SEA_Matte"
+  ],
+  "geometry_sha256": "f92e52d4c7644300cdfc4858a2b5a8950a7ad8e075d3eb42ee00cef6ce0473df"
+}

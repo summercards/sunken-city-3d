@@ -41,7 +41,9 @@ var _authored_zoom_max: float
 @export var max_distance := 35.14
 @export var cam_fov := 31.0
 @export var cam_near := 0.5
-@export var cam_far := 600.0
+## 远裁面 1600 m（原 600 m）：水面网格半径约 2048 m，600 m 会在画面上缘把远海
+## 过早截断成近岸海平线。1600 m 让远海自然延展到地平线并被清新雾带柔和收口。
+@export var cam_far := 1600.0
 ## 平移范围（x 起点, z 起点, 宽, 高），防止把镜头拖到虚空里。
 ## 必须包住 SEA-NAV 的 150m 可航区（x/z 各 -75..75），再各留 2m，
 ## 否则船贴着航区边界时会「船在动、镜头被卡住」。

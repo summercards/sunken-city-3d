@@ -4,6 +4,11 @@ signal changed
 signal settled(receipt: Dictionary)
 const Items = preload("res://src/inventory/item_db.gd")
 const Transfer = preload("res://src/inventory/inventory_transfer.gd")
+const FishCatalog = preload("res://src/fishing/fish_catalog.gd")
+## 出货箱收的东西 = 农产品 + 鱼种表里标了 shippable 的鱼 + ItemDB 登记的各品相收藏品。
+## 鱼种白名单只从 FishCatalog 派生（SEA-FISHING），不再在这里硬编码 —— 之前
+## 硬编码 `["fish","vegetable","tomato","pumpkin"]`，加新鱼种漏改这里就出不了货。
+const PRODUCE := ["vegetable","tomato","pumpkin"]
 var cargo = preload("res://src/inventory/inventory.gd").new(48)
 var inventory: RefCounted
 var grow: Callable
@@ -13,11 +18,15 @@ var _receipt: Dictionary = {}
 var _busy := false
 
 func accepts(id: String) -> bool:
-	return id in ["fish","vegetable","tomato","pumpkin"]
+	return accepts_id(id)
+
+## 静态版本：存档校验只需要查一个 ID，不该为此实例化整个出货模块（连带一个 48 格货箱）。
+static func accepts_id(id: String) -> bool:
+	return id in PRODUCE or FishCatalog.has(id) or Items.is_keepsake(id)
 
 func deposit(id: String, amount: int) -> Dictionary:
 	if _busy: return {"blocked":"正在结算"}
-	if not accepts(id): return {"blocked":"出货箱只收鱼和农产品"}
+	if not accepts(id): return {"blocked":"出货箱只收鱼、农产品和收藏品"}
 	var result := Transfer.move(inventory,cargo,id,amount)
 	changed.emit()
 	return result

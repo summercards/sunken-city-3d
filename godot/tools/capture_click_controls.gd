@@ -77,13 +77,16 @@ func run() -> void:
 	await settle(3)
 	check(session.active and uw.phase == "swim","独立地图完成下潜")
 	var initial_lamp: bool = uw.air.lamp
-	await map_click(map_hud.command_buttons.lamp)
-	check(uw.air.lamp != initial_lamp and map_hud.presentation_snapshot().lamp_on == uw.air.lamp,"本地鼠标控件切换头灯并显示真实状态")
-	await map_click(map_hud.command_buttons.descend)
-	check(not uw._route.is_empty(),"本地鼠标下游深度导航")
+	await key(KEY_F)
+	check(uw.air.lamp != initial_lamp and map_hud.presentation_snapshot().lamp_on == uw.air.lamp,"水下头灯走键盘仍可用并显示真实状态")
+	# 水下命令栏只保留上浮：不再并排上游/下潜/头灯/取消游动。
+	var labels: Array = []
+	var bar := map_hud.find_child("DiveCommandPanel", true, false)
+	if bar != null:
+		for node in bar.find_children("*", "Button", true, false): labels.append(str(node.text))
+	check(labels == ["上浮"] or labels == ["上浮中"],"水下命令栏只剩上浮按钮：" + str(labels))
+	check(map_hud.find_children("DiveBagSlot*", "Button", true, false).size() == 8,"潜水电包 8 格仍随 HUD 显示")
 	await shot("click-controls-underwater")
-	await map_click(map_hud.command_buttons.cancel)
-	check(uw._route.is_empty() and uw._search.is_empty(),"本地鼠标取消游动与搜索")
 	var status: Dictionary = map_hud.presentation_snapshot()
 	check(is_equal_approx(status.oxygen,uw.air.ratio()) and is_equal_approx(status.depth,uw.depth),"新机制本地状态栏消费真实氧气和深度")
 	var drain: float = uw.air.drain_rate(uw.depth,false,false)
@@ -107,7 +110,12 @@ func run() -> void:
 	await settle(10)
 	check(uw.air.ratio() < air_before,"恢复探索后氧气继续消耗")
 	await map_click(map_hud.command_buttons.surface)
-	check(uw.phase == "exit","本地鼠标上浮进入退出阶段")
+	# 深处点「上浮」先自动往水面游，进入约 6 米范围再自动交接 exit，不是瞬移。
+	var waited := 0
+	while uw.phase == "swim" and waited < 900:
+		await process_frame
+		waited += 1
+	check(uw.phase == "exit","本地鼠标上浮：深处自动游向水面后进入退出阶段")
 	uw.phase_machine.tick(uw.ENTER_TIME)
 	await settle(2)
 	check(main.is_inside_tree() and current_scene == main and root.get_camera_3d() == main.cam,"上浮返回原 Main 和海面相机")

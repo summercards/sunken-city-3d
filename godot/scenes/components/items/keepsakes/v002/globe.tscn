@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/keepsakes/v002/globe.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_item"]
+size = Vector3(0.228036, 0.355612, 0.244)
+
+[node name="ItemRoot" type="Node3D"]
+metadata/rotor_node = "globe_Rotor_Matte"
+metadata/rotor_center_m = Vector3(0.0121901, 0.228, 0)
+metadata/rotor_axis = Vector3(0.314566560616, 0.949235418082, 0)
+
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="HoldAnchor" type="Marker3D" parent="."]
+position = Vector3(-0.066, 0.074, 0.004)
+
+[node name="PhysicsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.177806, 0)
+shape = SubResource("Shape_item")

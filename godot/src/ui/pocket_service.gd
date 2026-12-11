@@ -326,10 +326,12 @@ func show_actions() -> void:
 	var verb: String="放入" if selected_pool==0 else ("购买" if mode=="shop" else "取回")
 	var blocked: bool=selected_pool==0 and ((mode=="shipping" and not id in snapshot.accepts) or mode=="shop")
 	if blocked:
-		var info:=_label("出货箱只收鱼和农产品" if mode=="shipping" else ("在下方商品区选择购买" if detailed_shop else "在下方选择种子购买"),22,Cozy.INK);action_body.add_child(info)
+		var info:=_label("出货箱只收鱼、农产品和收藏品" if mode=="shipping" else ("在下方商品区选择购买" if detailed_shop else "在下方选择种子购买"),22,Cozy.INK);action_body.add_child(info)
 	elif action=="buy":
 		_buy_picker()
 	else:
+		if mode=="shipping":
+			action_body.add_child(_label("出货单价 %d 瓶盖" % Items.sell_price(id),20,Cozy.INK))
 		for amount in ([1,int(selected_data.count)] if int(selected_data.count)>1 else [1]):
 			var button:=_button("%s %d%s" % [verb,amount,"（整叠）" if amount>1 else ""]);button.custom_minimum_size=Vector2(190,45)
 			button.set_meta("service_action",action);button.set_meta("amount",amount)

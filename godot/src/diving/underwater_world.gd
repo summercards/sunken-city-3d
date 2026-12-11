@@ -229,9 +229,11 @@ func _mapped_column_clear(point: Vector2) -> bool:
 		if blocked(Vector3(point.x, y, point.y)): return false
 	return true
 
-func surface() -> void:
+## 地图层适配端口：强制进入 exit；玩家上浮门禁只在 DiveSession 公开命令里执行。
+func surface() -> bool:
 	if active and dive_controller != null:
-		dive_controller.request_surface()
+		return bool(dive_controller.request_surface(true))
+	return false
 
 
 func _finish_exit() -> void:

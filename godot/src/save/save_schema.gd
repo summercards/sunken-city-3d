@@ -55,7 +55,14 @@ static func schemas() -> Dictionary:
 				"observed_hour":number(-1,1.0e12),"next_hour":number(-1,1.0e12)},["version","unlocked"]),
 			# SEA-SUNROOM：旧 v4 档缺少时按「破损、尚未修缮」恢复；出现时严格校验阶段与兼容布尔值。
 			"sunroom":object({"version":integer(1,1),"stage":{"type":"string","enum":["ruined","ladder_fixed","restored"]},
-				"ladder_repaired":boolean,"upper_restored":boolean,"seasonal_care":integer(0,100)},["version","stage","ladder_repaired","upper_restored","seasonal_care"])},
+				"ladder_repaired":boolean,"upper_restored":boolean,"seasonal_care":integer(0,100)},["version","stage","ladder_repaired","upper_restored","seasonal_care"]),
+			# SEA-FISHING：钓鱼只存随机流状态与图鉴记录（一次抛竿不跨存档续跑）。
+			# 同样不进 required，旧档缺这一段时读进来按全新随机流与空图鉴起步。
+			# `records` 是 v2 之后才有的（v1 只有 rng）：也不进 required，旧档按空图鉴读。
+			# values 里三个字段都不进 required —— 单条脏记录不该让整档拒绝加载，
+			# from_dict 会跳过不合法的那几条。
+			"fishing":object({"version":integer(1,2),"rng":string,
+				"records":map(object({"count":integer(0),"best_length_cm":number(0,1.0e6),"best_weight_g":number(0,1.0e9)}))},["version"])},
 			["inventory","warehouse","ship_level","tracked_goal","site_levels","facilities","site_work","farm","orders","daily_loop"]),
 		"game":object({"zone":string,"landing":string,"mode":integer(0,3),"far_sea":boolean,"boat":boat,"player":vector},["zone","landing","mode","far_sea","boat","player"]),
 		# SEA-ROOM：床铺摆放（房间局部坐标）与「人在不在屋里」。2026-11-05 新增模块，
@@ -64,7 +71,10 @@ static func schemas() -> Dictionary:
 			"bed":object({"position":vector,"yaw":number(-100.0,100.0)},["position","yaw"]),
 			"inside":boolean},["version","bed","inside"]),
 		"pickups":object({"reset":boolean,"crates":list_of(object({"id":integer(1),"slot":string,"kind":{"type":"string","enum":["crate","planks","barrel"]},"wood_amount":integer(2,16),"base":{"type":"array","sizes":[3],"items":number(-1.0e9,1.0e9)},"phase":number(),"yaw":number()},["id","kind","base","phase","yaw"]),128),
-			"schools":list_of(object({"id":integer(1),"slot":string,"base":{"type":"array","sizes":[3],"items":number(-1.0e9,1.0e9)},"phase":number(),"count":integer(1,12)},["id","base","phase","count"]),128),
+			# `species` / `length_cm` 是钓点预锁的渔获（SEA-FISHING：每个区域只产一条鱼，
+			# 黑影按它缩放）。两者都**可选** —— 旧档没有，按中等体型给、抛竿时现 roll。
+			# 字段名刻意避开 `kind`：下面 190 行附近用「有没有 kind」区分漂流物资与鱼群槽位。
+			"schools":list_of(object({"id":integer(1),"slot":string,"base":{"type":"array","sizes":[3],"items":number(-1.0e9,1.0e9)},"phase":number(),"count":integer(1,12),"species":string,"length_cm":number(0,1.0e4)},["id","base","phase","count"]),128),
 			"pending":list_of(number(0,60),32),"pending_fish":list_of(number(0,60),32),"rng":string,"fish_rng":string,"next_id":integer(1),"anchor":integer(),"elapsed":number(),
 			"ocean":object({"version":integer(1,1),"cycle":integer(),"now":number(0,1.0e12),"missing":map(number(0,1.0e12)),"harvested":map(integer(1,1000000)),"wood_yields":map(integer(2,16))},["version","cycle","now","missing"])}),
 		"gather":map(number()),"dive":object({"found":list_of(integer()),"opened":list_of(integer()),
@@ -196,7 +206,8 @@ static func validate(data: Dictionary) -> String:
 		var morning := int(data.time.day) if float(data.time.seconds)>=preload("res://src/time/day_schedule.gd").MORNING_SECONDS else int(data.time.day)-1
 		if int(loop.last_morning)>morning: return "Future shipping watermark"
 		for id in loop.cargo.counts:
-			if id not in ["fish","vegetable","tomato","pumpkin"]: return "Invalid shipment item"
+			# 出货箱白名单与 daily_shipping.accepts() 共用同一份来源，避免两处漂移。
+			if not preload("res://src/orders/daily_shipping.gd").accepts_id(id): return "Invalid shipment item"
 		if not loop.receipt.is_empty():
 			for key in ["day","income","items"]:
 				if not loop.receipt.has(key): return "Incomplete shipping receipt"
@@ -212,5 +223,10 @@ static func validate(data: Dictionary) -> String:
 			offer_ids[offer.uid]=true
 	for work in data.economy.get("site_work",{}).values():
 		if work.left > work.total: return "Invalid construction timer"
+	var home_level := int(data.economy.get("site_levels", {}).get("home_cabin", 1))
+	var home_plan = preload("res://src/home_expansion/plan.gd")
+	if not home_plan.released(home_level): return "Unsupported home expansion level"
+	if data.economy.get("site_work", {}).has("home_cabin") and not home_plan.released(home_level + 1):
+		return "Unreleased home expansion work"
 	if data.weather.remaining > data.weather.duration: return "Invalid weather timer"
 	return ""

@@ -34,6 +34,7 @@
 | SEA-QUICKTOOLS-R06 | 已加会话 token，旧回调在关闭动作前拒绝，不得关闭新菜单；取消退场中/后不执行；有效选中立即撤 modal 后复验上下文；读档立即 `close(true)` 并 invalidate | 当前116/0、266/0：同类重开、跨菜单替换、取消退场中/后旧命令、同类land读档立即失效、失焦旧回调及重复确认通过；不外推所有读档时序/设备组合 |
 | SEA-QUICKTOOLS-R07 | 已转发既有建造/拆除入口；建造资格确认、退款与保护仍归 SEA-BUILDING | 当前116/0覆盖真实craft开book、remove选物、不提前扣费/退款；`keyboard-building`40/0回归通过，不把入口通过扩写为所有建造资格/退款/保护组合重新验收 |
 | SEA-QUICKTOOLS-R08 | 已接最近 24m 鱼群与既有 1.6s 采集链；无鱼提示；无鱼竿小游戏实现声明 | 当前116/0覆盖24m外无鱼、近木头不抢鱼、原航行→采集计时→结算与重复推进不重奖；`ocean-pickups`48/0回归通过。满包鱼、重复目标等依赖边界未新增专项，不据回归计数虚构覆盖 |
+| SEA-QUICKTOOLS-R08 | **2026-12-09 修订（SEA-FISHING）**：「无鱼竿小游戏实现声明」已作废 —— 钓鱼已实现。Alt 环「钓鱼」现在锁定最近 24m 鱼群后进入真钓鱼（抛竿→等咬钩→提竿→举鱼），不再排航线+1.6s 采集；24m 内无鱼群也能钓（只是这一竿不消耗鱼群）。旧链路的 `fishing_case()` / `no_fish_case()` 断言已失效待重写 | `fishing`88/0 覆盖 Alt 环入口进真钓鱼、锁定鱼群、结算后钓走；`tools/capture_fishing_poses.gd` 68/0 姿势零穿模。旧 116/0 计数不再代表当前链路 |
 | SEA-QUICKTOOLS-R09 | 已转发既有潜水入口；沿既有先停船语义，不复制 Dive FSM | 当前116/0覆盖航行中先停船提示及不切图、停船后先撤modal再一次request_dive/即时switching；`dive-transition`501/0回归通过，完整往返/失败回滚归依赖回归，不称快捷专项独立全验 |
 | SEA-QUICKTOOLS-R10 | 不改用户手摆 TSCN/场景资源或存档字段；Main 通过代码真实创建并挂载运行时 `QuickTools` 节点，只做薄装配 | 当前116/0；`save-corrupt-seed`/`save-protection`均PASS（无数值计数），架构25/0另据主线程结果；隔离user://不改原save数据或main.tscn，不以“未新增节点”描述运行时事实，不外推所有坏档/存档边界 |
 

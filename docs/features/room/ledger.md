@@ -168,3 +168,45 @@
 | SEA-ROOM-R22 | 目录改为三列方形 `AcIcon` 物品格，件数留在角标；未来声明 `room_function` / `room_verb` 的物品通过 `KeepsakeRoomUse` 接入 Main 使用端口，当前纪念品均未声明功能。 | `visual-room-decoration` 99/0、3 张 PNG；`room-decoration-restart` 9/0；普通摆件不生成使用入口。 |
 
 本次仍沿用 `keepsakes.land`、v4 存档和原 Inventory 所有权，不新增房间物品清单或自动拾取旁路。
+
+## 2026-12-06 · 消费收藏品总表
+
+- R18/R20/R22：目录从 `place_room` 得到可摆收藏品。旧 `room_function` 预留改由总表 `room_use` 与已注册功能共同决定；完好或老旧的指针闹钟走近可看时间，破损款及普通陈设无使用入口。结束装饰后的收回和日常拾取界线不变。
+- `room-decoration` 95/0、冷启动 9/0、实窗 99/0；闹钟场景输入见[收藏品交付记录](../../development/2026-12-06_collectibles.md)。
+
+## 2026-12-07 · 陈设按海底尺寸
+
+| 对应设计条款 | 当前实施状态 | 验证 |
+|---|---|---|
+| SEA-ROOM-R23 | 装饰预览、提交实体与读档恢复统一使用家园海底展示尺寸；承托与门口判定按放大包络，矮柜台面放不下时提示改放地面，不缩件也不挪用库存。 | `room-decoration` 99/0 覆盖实体实测最长边等于配置值、柜面拒绝却保留库存、第二件落在地板指定点、读档同尺寸同姿态；`room-decoration-restart` 9/0 冷启动恢复两件。旧档按当前尺寸重建，位置与朝向不变。 |
+
+<a id="room-decoration-block-pedestal-ledger"></a>
+## 2026-12-07 摆件阻挡与底座实施承接
+
+承接 [SEA-ROOM-R24/R25](spec.md#room-decoration-block-pedestal)。不改 `keepsakes.land` 结构、件数上限、扣减事务或 R18–R23。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-ROOM-R24 | `keepsake_body.DECOR_LAYER` + `KeepsakeService._space_layer()` 让房间已摆陈设占 `ITEM_LAYER`+`DECOR_LAYER`；`CharacterMotor` 地面掩码加入 `DECOR_LAYER`。岸上落物仍只占 `ITEM_LAYER`。 | `room-decoration` 直接检查陈设层、角色掩码并让角色胶囊与已摆摆件真实相交；未做全房间逐角度卡角测试。 |
+| SEA-ROOM-R25 | 总表给问号盒与饼干铁盒登记 `supports_place`；`ItemDB.collectible_supports()` 查询。`room_decoration_placement` 在鼠标候选里识别底座顶面，以实际碰撞底面做 OBB 包含判定后给出 `surface=pedestal` 候选；提交按 `pedestal_uid` 解析同一实体，`KeepsakeService` 在底座上仍有摆件时拒绝收回。 | `room-decoration` 真实验证底座放置、顶面叠放、底面高度、阻挡、底座占用时拒绝收回、先收上层再收底座；读档沿用同一 `keepsakes.land` 姿态。 |
+
+未覆盖：底座叠放超过一层、倾斜顶面、非容器摆件临时充当底座、全房间所有摆位组合与真实渲染终审。
+
+<a id="room-sunlight-safe-exit-ledger"></a>
+## 2026-12-07 · 卧室放大、窗光与安全出口
+
+| 对应设计条款 | 实施状态与证据 |
+|---|---|
+| SEA-ROOM-R26 | 去掉 RoomController 的纯黑背景覆盖，后窗和前厅改浅色透明玻璃，`WindowSun` 跟随世界太阳色彩和能量。`room` 实测昼夜开关、室外显隐和读档；`visual-room` 8 张日夜与进出口实拍。 |
+| SEA-ROOM-R27 | `bedroom.tscn` 全房运行尺度 2.25，床、家具及收藏品的局部存档口径不变；默认取景稍留前厅边距，实际相机距离、环绕区间与净空使用房间尺度。`room`、`visual-room-orbit`（8 张）及 `room-decoration` 通过。 |
+| SEA-ROOM-R28 | `Shell/PorchGuard` 的三个可见木护栏与地面同属正式碰撞层，室内剖切不关护栏。出口交互点退到前厅内。`room` 让角色从卧室持续朝外小跑、再测侧边与斜角；按 E 经原过场离房，角色回到有支撑的太阳房门口。 |
+
+完整退出码和未覆盖项见[开发记录](../../development/2026-11-06_room_scale_isolation.md#room-sunlight-safe-exit-verification)。
+
+## 2026-12-08 · 木屋竣工后扩建卧室
+
+| 条款 ID | 实施与验证 |
+|---|---|
+| SEA-ROOM-R29 | `room_scene.gd` 以原壳体为基准调整后部空间，修正实体、可走面、摆件地面与取景，不动根和家具。`visual-home-upgrade` 实测两档的楼板承托、后墙碰撞、角色胶囊进入和读档可逆；`room` 768/0、`room-decoration` 119/0，均退出 0。[记录](../../development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery)。 |
+
+本条上表为「三级只扩深」的历史证据；现行 Lv.3 保留该主卧净深，并在原后沿外接双房间。新版接线、陈设兼容及实测见 [SEA-HOME-EXPANSION 独立账本](../home_expansion/ledger.md)。

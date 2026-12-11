@@ -162,3 +162,13 @@ b2-transactions103/0、b2-pickup-transactions191/0、真实会话51/0均PASS/exi
 ## 2026-11-14 B3 ItemDB 查询边界承接
 
 `ItemDB.get_item`现返回递归副本；物品表内部加载、顺序、容量、标签、堆叠和售价权威不变。`b3-query-copy`覆盖修改返回字典及嵌套数组后再次查询不污染内部定义，exit0；该项不解决D01统一内容schema、D02超容旧档政策或全局资产门禁，登记头partial保持。
+
+## 2026-12-06 · 收藏品定义分源、背包统一查询
+
+承接 R01/R03：普通物品仍从 `items.json` 读；收藏品由 [SEA-KEEPSAKE 总表](../../../godot/assets/data/collectibles.json) 唯一定义，`ItemDB` 聚合并派生品相。保留既有库存 ID、标签、占格、售价及赠礼基 ID 查询，Inventory 继续是数量唯一写入者，不另造收藏背包。见[兼容验收](../../development/2026-12-06_collectibles.md)。
+
+## 2026-12-09 品相售价承接
+
+| 对应设计条款 | 当前实施状态 | 证据 |
+|---|---|---|
+| SEA-INVENTORY-R13 | 复用 ItemDB 既有 1.0 / 0.62 / 0.28 品相售价及原品相库存 ID，无新价格表或存档字段。出货预估及收入使用相同售价端口。 | `b2-transactions` 165/0、`save-boundaries` 190/0、`pocket-services` 57/0，均 exit 0；范围与未验边界见 [SEA-ORDER-R13 账本](../order/ledger.md#2026-12-09-收藏品出货承接)。登记头 partial 保持。 |

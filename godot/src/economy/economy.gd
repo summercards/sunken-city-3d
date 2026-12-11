@@ -52,7 +52,7 @@ var _transaction_busy := false
 func is_busy() -> bool:
 	if _transaction_busy: return true
 	if inventory != null and inventory.has_method("is_busy") and inventory.is_busy(): return true
-	for service in [storage, construction, facility, ship, salvage, fishery, sunroom]:
+	for service in [storage, construction, facility, ship, salvage, fishery, sunroom, fishing]:
 		if service != null and service.has_method("is_busy") and service.is_busy(): return true
 	if farm != null and farm.has_method("is_busy") and farm.is_busy(): return true
 	if orders != null and orders.has_method("is_busy") and orders.is_busy(): return true
@@ -64,6 +64,8 @@ var energy = preload("res://src/energy/energy_service.gd").new()
 var fishery = preload("res://src/aqua/fishery_service.gd").new()
 ## 阳光房修缮进度：设施拆分、梯子攀爬与二楼休整的唯一状态所有者。
 var sunroom = preload("res://src/facilities/sunroom_service.gd").new()
+## 钓鱼（SEA-FISHING）：一次抛竿的流程与收获结算。规则在 FishingModel，本门面只装配端口。
+var fishing = preload("res://src/fishing/fishing_service.gd").new()
 ## 种植规则与状态（Node 子节点，天然跟场景树同生共死）。
 ## 故意不加静态类型：FarmModel 的方法（plant/tick/to_dict）在 Node 基类上不存在，
 ## 标成 Node 会让编译器拒绝调用。
@@ -128,12 +130,17 @@ var seed: int:
 
 
 func _process(delta: float) -> void:
-	if ticking and not Scope.minimal():
-		tick_sites(delta)
-		if farm != null:
-			farm.tick(delta)
-		if orders != null:
-			orders.tick(delta)
+	if not ticking:
+		return
+	if Scope.minimal():
+		# 木头叔的木屋工程在默认玩法范围也能竣工；不解禁其余旧工程。
+		construction.tick_sites(delta, "home_cabin")
+		return
+	tick_sites(delta)
+	if farm != null:
+		farm.tick(delta)
+	if orders != null:
+		orders.tick(delta)
 
 
 func _ready() -> void:
@@ -176,10 +183,15 @@ func _ready() -> void:
 
 
 ## 采集类资源的展示信息从物品表生成：货币与成品不在采集表里。
+##
+## 鱼种不逐个硬编码：出货白名单与鱼种表（fish.json）是同一份来源，这里跟着它派生，
+## 新增鱼种只需改表，不用回来改这一行。旧「鱼」在表里标了 legacy，所以照样在列。
 func _build_collections() -> void:
 	COLLECTIONS = {}
-	for id in ["wood", "parts", "fish", "shell", "rope", "glass", "seed"]:
-		var it := ItemDBLib.get_item(id)
+	var ids: Array = ["wood", "parts", "shell", "rope", "glass", "seed"]
+	ids.append_array(preload("res://src/fishing/fish_catalog.gd").shippable_ids())
+	for id in ids:
+		var it := ItemDBLib.get_item(str(id))
 		if it.is_empty():
 			continue
 		COLLECTIONS[id] = {
@@ -363,12 +375,12 @@ func upgrade_ship() -> Dictionary:
 ## ---- 存档 -------------------------------------------------------------------
 
 func to_dict() -> Dictionary:
-	var data := {"inventory":inventory.to_dict(),"warehouse":storage.to_dict(),"farm":farm.to_dict(),"orders":orders.to_dict(),"daily_loop":daily.to_dict(),"energy":energy.to_dict(),"fishery":fishery.to_dict(),"sunroom":sunroom.to_dict()}
+	var data := {"inventory":inventory.to_dict(),"warehouse":storage.to_dict(),"farm":farm.to_dict(),"orders":orders.to_dict(),"daily_loop":daily.to_dict(),"energy":energy.to_dict(),"fishery":fishery.to_dict(),"sunroom":sunroom.to_dict(),"fishing":fishing.to_dict()}
 	for owner in [construction,facility,ship,goals]: data.merge(owner.to_dict())
 	return data
 
 func snapshot_event_sources() -> Array:
-	return [self,inventory,daily,daily.cargo,storage,storage.warehouse,construction,facility,ship,goals,farm,orders,energy,fishery,sunroom]
+	return [self,inventory,daily,daily.cargo,storage,storage.warehouse,construction,facility,ship,goals,farm,orders,energy,fishery,sunroom,fishing]
 
 func publish_restored() -> void:
 	# State is already complete across every feature; these are refreshes, not rewards.
@@ -383,6 +395,7 @@ func publish_restored() -> void:
 	energy.changed.emit(energy.current,energy.maximum)
 	fishery.changed.emit()
 	sunroom.changed.emit()
+	fishing.changed.emit()
 
 func from_dict(data: Dictionary) -> void:
 	inventory.from_dict(data.get("inventory",{}))
@@ -392,6 +405,8 @@ func from_dict(data: Dictionary) -> void:
 	energy.from_dict(data.get("energy",{}))
 	fishery.from_dict(data.get("fishery",{}))
 	sunroom.from_dict(data.get("sunroom",{}))
+	# 钓鱼是可选模块：旧档没有这一段时按全新随机流起步（schema 里也不进 required）。
+	fishing.from_dict(data.get("fishing",{}))
 	orders.from_dict(data.get("orders",{}))
 	daily.from_dict(data.get("daily_loop",{}))
 	resources_changed.emit()
@@ -478,6 +493,24 @@ func _configure_services() -> void:
 	sunroom.configure({"construction_pay":storage.construction_pay,
 		"construction_has":storage.construction_has,
 		"construction_missing_text":storage.construction_missing_text})
+	# 钓鱼与打捞同一条口径：整条鱼原子入账（装不下就零入账），体力只在成功那条路上扣。
+	#
+	# `can_receive` 必须是零参的「任意一条鱼能不能进包」：抛竿时还不知道会钓到什么，
+	# 没法像渔场那样预检具体物品。inventory.can_add 要 (id, amount) 两参，直接接过来
+	# 会让 fishing_service 的无参调用抛参数数量错误。这里按鱼种表逐个问一遍 room_for
+	#（纯查询、无副作用），任一条进得去就算能抛 —— 真正的原子保证仍在 receive_all。
+	fishing.configure({"receive_all":inventory.add_all,
+		"can_receive":func() -> bool:
+			for id in preload("res://src/fishing/fish_catalog.gd").shippable_ids():
+				if inventory.room_for(id) >= 1:
+					return true
+			return false,
+		"energy_reason":energy.reason,
+		"energy_spend":energy.spend,
+		# 图鉴记录：FishingService 自己已经写进 `records`，这里只是把「图鉴变了」广播出去，
+		# 让海岛笔记这类读者能刷新。钓鱼服务不在架构门禁的 RULES 名单里，但端口约定与
+		# 其余服务一致 —— 门面只装配，不替它存状态。
+		"record":func(_id: String, _record: Dictionary) -> void: resources_changed.emit()})
 	fishery.changed.connect(func(): resources_changed.emit())
 	sunroom.changed.connect(func(): sites_changed.emit())
 	construction.sites_changed.connect(func(): sites_changed.emit())
@@ -491,5 +524,5 @@ func _configure_services() -> void:
 func _exit_tree() -> void:
 	daily.grow = Callable()
 	daily.sync_day = Callable()
-	for service in [storage,construction,facility,ship,goals,salvage]:
+	for service in [storage,construction,facility,ship,goals,salvage,fishing]:
 		service.ports.clear()

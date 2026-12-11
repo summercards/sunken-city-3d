@@ -489,7 +489,7 @@ func _refresh_panel() -> void:
 			var info := _label(str(ItemDBLib.get_item(_tab).get("desc","")),16)
 			info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART;info.custom_minimum_size.x = 560;_tab_body.add_child(info)
 			var owned_text := "持有 ×%d" % economy.count(_tab)
-			if not ItemDBLib.is_keepsake(_tab): owned_text += " · 单价 %d 瓶盖" % ItemDBLib.sell_price(_tab)
+			owned_text += " · 单价 %d 瓶盖" % ItemDBLib.sell_price(_tab)
 			_tab_body.add_child(_label(owned_text,15))
 			if Scope.minimal():
 				var store := _plain_button("存入保管仓库")

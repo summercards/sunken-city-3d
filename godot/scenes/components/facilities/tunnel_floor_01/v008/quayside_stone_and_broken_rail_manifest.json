@@ -1,0 +1,58 @@
+{
+  "asset_id": "SEA-SCENE-TFL1-QUAYSIDE-ART-V002",
+  "asset_kind": "scene_local_manual_boxes_and_programmatic_debris",
+  "runtime_scene": "godot/scenes/components/facilities/tunnel_floor_01/v008/quayside_stone_and_broken_rail.tscn",
+  "source": "quayside_stone_and_broken_rail.tscn (manual box accents), quayside_surface_builder.gd (existing rails and debris)",
+  "parent_asset": "SEA-SCENE-TFL1-ASSEMBLY",
+  "building_class": "above_water",
+  "water_layer": "amphibious",
+  "water_layer_role": "part",
+  "visual_only": true,
+  "collision": "none",
+  "navigation": "unchanged",
+  "dock_contract": "unchanged",
+  "palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "material_roles": ["SEA_Matte", "SEA_Metal"],
+  "local_coordinate_contract": {
+    "origin": "tunnel_floor_01 local origin",
+    "axis": "+Y up; +Z toward water-side end",
+    "floor_slab_top_y": 5.89,
+    "stone_platform_bounds": {
+      "x": [3.90, 11.29],
+      "y": [5.884, 5.978],
+      "z": [5.38, 12.18]
+    },
+    "stone_platform_focus": "five manually spaced box accents on the east platform, leaving most of the original surface and the dock approach visible",
+    "broken_rail_bounds": {
+      "x": [-0.68, 0.68],
+      "y": [5.2, 5.95],
+      "z": [22.44, 25.7]
+    }
+  },
+  "integration": {
+    "host_scene": "godot/scenes/facilities/tunnel_floor_01.tscn",
+    "host_scene_edit": "add the local visual subtree; no existing transform changed",
+    "required_ext_resource": {
+      "type": "PackedScene",
+      "path": "res://scenes/components/facilities/tunnel_floor_01/v008/quayside_stone_and_broken_rail.tscn",
+      "suggested_id": "quayside_art"
+    },
+    "suggested_instance": {
+      "name": "QuaysideStoneAndBrokenRailArt",
+      "parent": "StreetAndRail",
+      "position": [0.0, 0.0, 0.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0]
+    }
+  },
+  "acceptance": [
+    "five simple boxes sit supported on the existing y=5.89 slab and stand proud by 0.051..0.088 m",
+    "the five annotations are interpreted as separate spots with varied sizes, unequal gaps and no rows; the original ground remains dominant",
+    "box accents use flat colors from the neighboring sand/plaster/stone swatches; the west edge and rail debris keep their previous forms",
+    "broken rail starts after the existing endpoint z=22.39 and leaves a visible gap between two groups with sleepers",
+    "rail segments run along local +Z; raised cold-color rail heads remain visible and the final group uses positive X rotation to slope +Z downward toward water",
+    "debris stays at rail gaps and the stone sea edge, outside the timber dock boat walking line",
+    "all geometry remains visual-only and does not change walk, boat, berth, blocker, or navigation data",
+    "existing dock_117, tram_186, and all host transforms remain unchanged"
+  ]
+}

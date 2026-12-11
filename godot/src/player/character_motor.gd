@@ -7,6 +7,8 @@ const BODY_HEIGHT := BodyDimensions.BODY_HEIGHT
 const GROUND_LAYER := 256
 const SCENE_GROUND_LAYER := 8192
 const ACTOR_LAYER := 512
+## 房间里已摆好的收藏品是真实障碍：单独一层，避免把岸上小落物也变成路障。
+const DECOR_LAYER := 1 << 19
 const GRAVITY := 18.0
 const SNAP := 0.16
 var grounded_motion_enabled := false
@@ -43,7 +45,7 @@ func set_grounded_motion(enabled: bool) -> void:
 
 func _apply_motion_layers() -> void:
 	collision_layer = ACTOR_LAYER if grounded_motion_enabled else 0
-	var ground_mask := SCENE_GROUND_LAYER if scene_ground else GROUND_LAYER | SCENE_GROUND_LAYER
+	var ground_mask := (SCENE_GROUND_LAYER if scene_ground else GROUND_LAYER | SCENE_GROUND_LAYER) | DECOR_LAYER
 	collision_mask = ground_mask if grounded_motion_enabled else 0
 	platform_floor_layers = SCENE_GROUND_LAYER if scene_ground else 0
 

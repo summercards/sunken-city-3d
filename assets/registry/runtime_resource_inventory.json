@@ -314,14 +314,47 @@
         }
       ],
       "accepted_results": {
-        "asset-import": {"exit_code": 0, "errors": 0},
-        "coffehouse-import": {"exit_code": 0, "errors": 0, "components": 50, "instances": 64, "recolored_hull_meshes": 15},
-        "coffehouse-scene": {"exit_code": 0, "checks": 210, "failures": 0},
-        "coffehouse-blocking": {"exit_code": 0, "checks": 94, "failures": 0},
-        "coffehouse-main": {"exit_code": 0, "checks": 33, "failures": 0},
-        "coffehouse-gameplay": {"exit_code": 0, "checks": 165, "failures": 0},
-        "formal-facility-berths": {"exit_code": 0, "checks": 106, "failures": 0},
-        "visual-coffehouse": {"exit_code": 0, "checks": 59, "failures": 0}
+        "asset-import": {
+          "exit_code": 0,
+          "errors": 0
+        },
+        "coffehouse-import": {
+          "exit_code": 0,
+          "errors": 0,
+          "components": 50,
+          "instances": 64,
+          "recolored_hull_meshes": 15
+        },
+        "coffehouse-scene": {
+          "exit_code": 0,
+          "checks": 210,
+          "failures": 0
+        },
+        "coffehouse-blocking": {
+          "exit_code": 0,
+          "checks": 94,
+          "failures": 0
+        },
+        "coffehouse-main": {
+          "exit_code": 0,
+          "checks": 33,
+          "failures": 0
+        },
+        "coffehouse-gameplay": {
+          "exit_code": 0,
+          "checks": 165,
+          "failures": 0
+        },
+        "formal-facility-berths": {
+          "exit_code": 0,
+          "checks": 106,
+          "failures": 0
+        },
+        "visual-coffehouse": {
+          "exit_code": 0,
+          "checks": 59,
+          "failures": 0
+        }
       },
       "visual_evidence": {
         "directory": "/Users/zyq/work/sea-work/verification/20261206-153013-cfh-v003-visual-e2e360/project/outputs/coffehouse",
@@ -518,13 +551,13 @@
     {
       "path": "scripts/run_verification.py",
       "asset_id": null,
-      "sha256": "ad5b395efc5ba5087d1f8be3ef320c04c4ececc3db35461d79b5e707df4e4628",
-      "bytes": 100310,
+      "sha256": "3dd762a76615f3bd5c1c0bb7e45306dd363b60d2bd824852753903c705ffd97b",
+      "bytes": 100574,
       "status": "runtime_verified_coffehouse_v002",
       "owner": "SEA-QUALITY",
       "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
       "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-      "previous_sha256": "044a2e7d93dc794d3e7864a8035591d2a88fedc019b7b538be09afdcf3c9a156",
+      "previous_sha256": "ad5b395efc5ba5087d1f8be3ef320c04c4ececc3db35461d79b5e707df4e4628",
       "hash_history": [
         {
           "sha256": "044a2e7d93dc794d3e7864a8035591d2a88fedc019b7b538be09afdcf3c9a156",
@@ -535,7 +568,9 @@
           "review": "本次登记前的已提交基线 74db6a9f"
         }
       ],
-      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88",
+      "note": "统一 runner：注册 seabed-materials 与 visual-seabed-materials。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
     },
     {
       "path": "godot/src/plant_authoring/trunk_path.gd",
@@ -996,11 +1031,11 @@
     {
       "path": "godot/scenes/npc/rooftop_npc_stations.tscn",
       "asset_id": null,
-      "sha256": "ad771f2e6636c01859815d8cbb27752c6221b6330929fd8a4ac2e1cdd0a27b7d",
-      "bytes": 3647,
-      "status": "runtime_verified_rooftop_ranch_v010",
-      "runtime_verification": "docs/development/2026-11-23_rooftop_ranch_full.md",
-      "audit_note": "2026-11-08 船老大站点迁到霓虹花园屋顶 RoofNpcStations，此处移除重复站点避免同一 npc_id 双处登记。"
+      "sha256": "2cfddd1b6682a298cdb094b97d51b814e240ecd37172dd9f3c970ae804bc1c90",
+      "bytes": 2302,
+      "status": "runtime_verified_tunnel_residents",
+      "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md",
+      "audit_note": "船老大保留在霓虹花园屋顶；木头叔和小花已移至隧道区 01。"
     },
     {
       "path": "godot/scenes/facilities/rooftop_ranch.tscn",
@@ -1243,20 +1278,34 @@
     },
     {
       "path": "godot/assets/data/items.json",
-      "bytes": 9519,
-      "sha256": "510d71ac2dd49d44432a61af0468b4fac4e8b7e7147c29585623f7e0bf2df90b",
+      "bytes": 6313,
+      "sha256": "3204e2a23658a39117f90b105ec5ba61c16031f60cfccd2c37a2747c83b34c4f",
       "asset_id": null,
-      "status": "registered_keepsake_catalog_v001",
-      "previous_sha256": "251662b1a7e85d0ecd1eab746f49ee57730a77cf23e5af458c1aefad11a53a1e",
-      "note": "2026-12-03：比对本轮前身与 HEAD 一致，原 24 项字段逐值不动，追加 20 个 SEA-KEEPSAKE 基 ID；旧登记 b422add6ae8ba7be422f73e8d4ac0be9f682acfb5a1158f1cff91d5df7d3fc31 保留作历史。"
+      "status": "registered_ordinary_items",
+      "previous_sha256": "510d71ac2dd49d44432a61af0468b4fac4e8b7e7147c29585623f7e0bf2df90b",
+      "note": "2026-12-06：20 个收藏品基项迁入独立总表，原 24 项普通物品字段及顺序逐值不动。",
+      "verification": "docs/development/2026-12-06_collectibles.md"
+    },
+    {
+      "path": "godot/assets/data/collectibles.json",
+      "bytes": 15407,
+      "sha256": "d8e92eea6a9d37ecd22f9e2bda4a23f976e9ca0d65514bd10c478dc0e5ebd321",
+      "asset_id": null,
+      "owner": "SEA-KEEPSAKE",
+      "status": "runtime_verified_collectible_catalog",
+      "note": "收藏品总表：基 ID、用途、造型重点、正式包装、潜水权重与转动动作。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "previous_sha256": "c9c5924375cad6c780eb2aa975c035a1a1072656d2f233b5206db7b822c45eff"
     },
     {
       "path": "godot/assets/data/npc/dialogues.json",
       "asset_id": null,
-      "sha256": "df5313d7467756192126f1bdc33eba7f32a9af6f96e66c7aef8addb694ac998a",
-      "bytes": 14785,
-      "status": "registered_npc_round_runtime_verification_pending",
-      "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+      "sha256": "ace1709b5060834a65769031a5d69c1c518291c585e5d2d15498d459241a9d33",
+      "bytes": 35306,
+      "status": "runtime_integrated_verified",
+      "previous_sha256": "df5313d7467756192126f1bdc33eba7f32a9af6f96e66c7aef8addb694ac998a",
+      "note": "仅签木头叔的介绍与造房子对话入口，不扩大为全量对白验收。",
+      "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery"
     },
     {
       "path": "godot/assets/data/npc/events.json",
@@ -1597,17 +1646,17 @@
     {
       "path": "godot/assets/materials/room/room_glass.tres",
       "asset_id": null,
-      "sha256": "4bfc96a713a74f971a502ca3b800c4cf6717dce69708b61e1f8724795007cb67",
-      "bytes": 1200,
-      "note": "SEA-ROOM bedroom v001 runtime"
+      "sha256": "93008fbff8613ed36cf5e50e7d6094a2eca84ddf0987ccbed0019ead82352219",
+      "bytes": 744,
+      "note": "SEA-ROOM R26：后窗改为浅色透明玻璃。"
     },
     {
       "path": "godot/assets/materials/room/room_porch_glass.tres",
       "asset_id": null,
-      "sha256": "86446e3dc1abcf7b22fb24ce86b77db3e3ea269a88ca1bae2dd7cdf3d804e391",
-      "bytes": 1588,
-      "note": "SEA-ROOM bedroom v001 runtime",
-      "previous_sha256": "e7765d7ab7be6cd507d93606b0b6214487b1a8e8fe05180beba85d25ac590fce"
+      "sha256": "b9f92a20176da282b8be9b20eed3cc87607c35cbfeec192404c44aeb654c40b7",
+      "bytes": 738,
+      "note": "SEA-ROOM R26：前厅改为浅色透明玻璃。",
+      "previous_sha256": "86446e3dc1abcf7b22fb24ce86b77db3e3ea269a88ca1bae2dd7cdf3d804e391"
     },
     {
       "path": "godot/assets/materials/solar_cabin/sunny_emission.tres",
@@ -9906,11 +9955,11 @@
     {
       "path": "godot/scenes/rooms/bedroom.tscn",
       "asset_id": "SEA-SCENE-BDR-000",
-      "sha256": "efb7217e7e0d5b7afdd7f8465d96cc261223d8b618f2b77591eaed02e35fdccc",
-      "bytes": 8775,
-      "note": "SEA-ROOM：登记矮柜空台面的装饰支撑范围，碰撞顶对齐原模型；不改室内根及家具摆位。",
-      "previous_sha256": "e6782e393e58d629ede241ea6985c86a53e370ce809c12e7efea437dcc0dde20",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "80bb3e0628a58b3d19946fe7b2b4814171fb25e0f650a54ed5dc2e1f38db1771",
+      "bytes": 9581,
+      "note": "SEA-ROOM R26–R28：房间放大 50%，后窗日光，前厅实体护栏与安全出门热区。",
+      "previous_sha256": "efb7217e7e0d5b7afdd7f8465d96cc261223d8b618f2b77591eaed02e35fdccc",
+      "verification": "docs/features/room/ledger.md#room-sunlight-safe-exit-ledger"
     },
     {
       "path": "godot/scenes/vegetation_authoring/proton_rooftop_preview.tscn",
@@ -10181,11 +10230,11 @@
     {
       "path": "godot/src/bootstrap/main.gd",
       "asset_id": null,
-      "status": "runtime_verified_coffehouse_axi",
-      "bytes": 207539,
-      "sha256": "2348d7521aa007be6d0e2741ffd6685a670af8483f69d71df5c68f7637cdace9",
-      "previous_sha256": "ca347f40d85f322f1eb4e8cbb4b9d3ce8c3a00123aba623b3a84fb5d74a39739",
-      "note": "SEA-ROOM：正式装饰入口注入方形物品目录、装饰模式收回和关闭后功能物品端口。",
+      "status": "runtime_verified_collectible_wiring",
+      "bytes": 208963,
+      "sha256": "08e37454a026c71e8216d901528cd3cc46111b61cb2a1d1230ce5eb7ad89a965",
+      "previous_sha256": "61c850914f13af7404105116182cd0cd9822712f70f3d4a504dcd3328bbf99a4",
+      "note": "SEA-KEEPSAKE：收藏品能力装配、口袋使用分派、闹钟连接 WorldClock、地球仪转动。以上仅签本轮接线。",
       "hash_history": [
         {
           "sha256": "1273a08f5f8724da9f07bb23da802bd036feb797c45f8a3b7ee0a7d932a8047e",
@@ -10238,13 +10287,20 @@
           "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
           "audit_note": "2026-12-03 注入现有移动模式以分离室内与船后透视，追加纪念品装配；2026-12-04 追加卧室装饰会话。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
           "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+        },
+        {
+          "sha256": "2348d7521aa007be6d0e2741ffd6685a670af8483f69d71df5c68f7637cdace9",
+          "previous_sha256": "ca347f40d85f322f1eb4e8cbb4b9d3ce8c3a00123aba623b3a84fb5d74a39739",
+          "status": "runtime_verified_coffehouse_axi",
+          "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+          "audit_note": "2026-12-05 阿汐：核对已提交字节，仅签咖啡屋时钟和天气注入、输入及恢复接线。",
+          "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
         }
       ],
-      "audit_note": "2026-12-05 阿汐：以隔离玩法与回归副本核对已提交字节，仅签咖啡屋时钟和天气注入、输入及恢复接线。",
-      "verification": "docs/development/2026-11-23_workshop_dock.md",
-      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
-      "owner": "SEA-WORLD",
-      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+      "audit_note": "2026-12-06：只重签审核过的收藏品装配差异；前身与 HEAD 登记一致，现行字节与隔离验收副本一致。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "runtime_verification": "docs/development/2026-12-06_collectibles.md",
+      "owner": "SEA-WORLD"
     },
     {
       "path": "godot/src/building/assembly_rules.gd",
@@ -10709,10 +10765,11 @@
     {
       "path": "godot/src/npc/npc_career_panel.gd",
       "asset_id": null,
-      "sha256": "fbcee6c70b3515c66ae2ed8ff04b2ba95513767a2fbca76f1636cc93a009d274",
-      "bytes": 12171,
-      "status": "registered_npc_round_runtime_verification_pending",
-      "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+      "sha256": "dee8c52df525dfc990c55435c71ed29c89af9ca4b7a923b4ecef1d47ff148f05",
+      "bytes": 14232,
+      "status": "runtime_integrated_verified",
+      "previous_sha256": "d039f2aa6e7a71cff2c3ad5a6631695a01e0002ceac190a21a8c50a71859ffd1",
+      "runtime_verification": "docs/features/home_expansion/ledger.md"
     },
     {
       "path": "godot/src/npc/npc_career_panel.gd.uid",
@@ -10725,10 +10782,12 @@
     {
       "path": "godot/src/npc/npc_catalog.gd",
       "asset_id": null,
-      "sha256": "b02e12e8ba9fb8148666ed7426c9328dca254501dac103e51157f5e43748065d",
-      "bytes": 15202,
+      "sha256": "b45fc56c0e9dafb1fab6642ea6055c9d3f8349ac0d78c69347d7bc722f2c6534",
+      "bytes": 19438,
       "status": "registered_npc_round_runtime_verification_pending",
-      "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+      "previous_sha256": "b02e12e8ba9fb8148666ed7426c9328dca254501dac103e51157f5e43748065d",
+      "note": "2026-12-06：礼物与请求的基 ID 查询交还 ItemDB，原定义集合不变。仅核查本轮兼容改动。",
+      "verification": "docs/development/2026-12-06_collectibles.md"
     },
     {
       "path": "godot/src/npc/npc_catalog.gd.uid",
@@ -10853,10 +10912,13 @@
     {
       "path": "godot/src/npc/npc_session.gd",
       "asset_id": null,
-      "sha256": "e6c69b384fdd3e9f47a32601e5a506eda9cd08e406d00212046a0a880a1afb06",
-      "bytes": 5901,
-      "status": "registered_npc_round_runtime_verification_pending",
-      "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+      "sha256": "1942ffe400bc5fe34c5250dbe895cded606a36bef18ac775ef15262a8a931bc9",
+      "bytes": 7554,
+      "status": "runtime_integrated_verified",
+      "previous_sha256": "ab59ecb74d44b0a4c91a59f4ccea3fff7a8ff912fc6be7521c2727f446363cfc",
+      "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery",
+      "note": "2026-12-06：目录标签从 ItemDB 查询基名称，不再重复读取物品数据。仅核查本轮兼容改动。",
+      "verification": "docs/development/2026-12-06_collectibles.md"
     },
     {
       "path": "godot/src/npc/npc_session.gd.uid",
@@ -11045,35 +11107,37 @@
     {
       "path": "godot/src/room/room_controller.gd",
       "asset_id": null,
-      "sha256": "90c3411ab44fda50f69838d035a3720c4659c6e2547af50df564d3df8cf7f948",
-      "bytes": 8997,
-      "note": "SEA-ROOM bedroom v001 runtime",
-      "previous_sha256": "f2fb36857a59782ec7d0d7e09f9f8817951caab54de9b32ea706f638f8252cc8"
+      "sha256": "e42d6181ab392ba5aa5ad1549d05c2b9b56df3deec5b0df6ab986e0339dd4b40",
+      "bytes": 9509,
+      "note": "SEA-ROOM R26：进出房只切换室外实物，不再接管天空背景。",
+      "previous_sha256": "90c3411ab44fda50f69838d035a3720c4659c6e2547af50df564d3df8cf7f948"
     },
     {
       "path": "godot/src/room/room_cutaway.gd",
       "asset_id": null,
-      "sha256": "82849e31909fda97807a59f544f55d1e01a84c5e8629e75551e9cb419cc43407",
-      "bytes": 5124,
-      "note": "SEA-ROOM bedroom v001 runtime",
-      "previous_sha256": "0133a8eab5e152e0e7b392120b1e0bcbef9141e483a555004d9ea6c9f912b507"
+      "sha256": "6e3a4797d7b3f58554d6ae5c76d125ccfa4245d1a059dd4a2e650e7f80df50b8",
+      "bytes": 8648,
+      "note": "SEA-ROOM：保持局部空间剖切阈值；Lv.3 门楣和隔墙剖切不改变碰撞。",
+      "previous_sha256": "af635b4a220673f5f9c932d8b889140326a24bae617f128fb23fa80a39477e54",
+      "verification": "docs/features/home_expansion/ledger.md"
     },
     {
       "path": "godot/src/room/room_decoration_controller.gd",
       "asset_id": null,
-      "sha256": "d6e05fe396f8b5b28e34998eeea3116605e468fc0e193be6e479949d28af9c13",
-      "bytes": 12281,
-      "previous_sha256": "9f6d12426f32c5c6238debfab1f6293c7b99f5b71d787cebd0cf5fea6215991b",
-      "note": "SEA-ROOM：卧室装饰预览、方形目录点击与装饰模式收回会话。",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "5d836705ff41d32ef4a517414cd6d142f90a11657aaf5d0705faf49de041e686",
+      "bytes": 13218,
+      "previous_sha256": "fc9f2560486d93d61739c147ac1ea6b64630932c40ba909c9f53664d60fc8722",
+      "note": "SEA-ROOM：按实际承托面切换布置，保留展示尺寸、底座和快捷放置查询。",
+      "verification": "docs/features/home_expansion/ledger.md"
     },
     {
       "path": "godot/src/room/room_decoration_placement.gd",
       "asset_id": null,
-      "sha256": "c94aed38ae972761b337f1154dcbc9f062515a120ff90c2c550afb6a47f87e24",
-      "bytes": 5398,
-      "note": "SEA-ROOM：同口径房间支撑、轮廓、门道及净空查询。",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "bb4e025ce2a5aa7376b760f7faed2e57e10376fae64246096ce050fad4eaf8fc",
+      "bytes": 11384,
+      "note": "SEA-ROOM：扩建承托面、底座和门道净空共用实体校验，适用于编辑及 V。",
+      "verification": "docs/features/home_expansion/ledger.md",
+      "previous_sha256": "6a1c700ac00885aafaaf60f8f2b634175d23e53f5544bffb2d383a727992d3f1"
     },
     {
       "path": "godot/src/room/room_door.gd",
@@ -11085,18 +11149,88 @@
     {
       "path": "godot/src/room/room_scene.gd",
       "asset_id": null,
-      "sha256": "e5f825a047c60622f6c23bcfb0cc40d0bffce51e721439e6ebbc12aa674c2a9a",
-      "bytes": 10907,
-      "note": "SEA-ROOM：暴露正式房间装饰承托与地毯表面；不写布局。",
-      "previous_sha256": "06cffa62a6acb78f13bdafb136174b22f677db48f465fa75be401e84553c3e2a",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "57053cee5f59f99b6787da6fcd8956b1e90b3975c73a1333941642e1ff6716d6",
+      "bytes": 17351,
+      "note": "SEA-ROOM：按完工等级投影旧主卧与新后翼，保持原房根和陈设坐标。",
+      "previous_sha256": "f4f617dbe442b0431dcb9e74a1d1c3b369c33333470f3e350236ff9becc8c9e3",
+      "verification": "docs/features/home_expansion/ledger.md"
+    },
+    {
+      "path": "godot/src/construction/construction_service.gd",
+      "asset_id": null,
+      "owner": "SEA-BUILD",
+      "previous_sha256": "21dacb9e0b508436e2bb0e4902b2ca9fb965ddcb0bcb8fc6f64addc23d6d689d",
+      "sha256": "4b342991451c8ac93d38eb0a653c97acb90c330cf54a90392aa483c3983aba6c",
+      "bytes": 4576,
+      "status": "runtime_integrated_verified",
+      "runtime_verification": "docs/features/home_expansion/ledger.md"
+    },
+    {
+      "path": "godot/src/economy/economy.gd",
+      "asset_id": null,
+      "owner": "SEA-BUILD",
+      "sha256": "f0c7961f0bb970fabb3df15c3c33de8f99ce9dede9dfbf89aebf51104a05a103",
+      "bytes": 18276,
+      "status": "runtime_integrated_verified",
+      "note": "本轮仅签默认范围内的木屋工程计时。",
+      "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery"
+    },
+    {
+      "path": "godot/src/home_expansion/plan.gd",
+      "asset_id": null,
+      "owner": "SEA-HOME-EXPANSION",
+      "sha256": "38cbfcbec7fd8f6e664e24dd0a6ae197cc386dd19e6589be97ef1e7bc54dc274",
+      "bytes": 1602,
+      "status": "runtime_integrated_verified",
+      "runtime_verification": "docs/features/home_expansion/ledger.md"
+    },
+    {
+      "path": "godot/src/home_expansion/plan.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-HOME-EXPANSION",
+      "sha256": "11d22d4e2bb7e37ccc45ed12eaea9c3e008e4c0181f7414c95d46c9afd99c1b2",
+      "bytes": 20
+    },
+    {
+      "path": "godot/src/home_expansion/rear_wing.gd",
+      "asset_id": null,
+      "owner": "SEA-HOME-EXPANSION",
+      "sha256": "5bdd83f86226daf36a77a7b488557e501eed8afa4fae893950228ccbc3bd80e1",
+      "bytes": 13698,
+      "status": "runtime_integrated_verified",
+      "note": "Lv.3 后翼的运行时房间组件；复用已有模型，不新增源资产。",
+      "runtime_verification": "docs/features/home_expansion/ledger.md"
+    },
+    {
+      "path": "godot/src/home_expansion/rear_wing.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-HOME-EXPANSION",
+      "sha256": "0f194c3f8b9ef26be31280dc0a9814c32f9203b91b20df11426232aaae1a3e8e",
+      "bytes": 20
+    },
+    {
+      "path": "godot/tests/test_home_upgrade.gd",
+      "asset_id": null,
+      "owner": "SEA-HOME-EXPANSION",
+      "previous_sha256": "093a2d63264c3702f9457adf2828b6376e2cf821ae6de31c3527fa76910f5f0d",
+      "sha256": "1a3bf71c8cb4df8a71aeaea7ff54d4cd86fecb26c8c468741eada2ca6115a561",
+      "bytes": 32874,
+      "status": "runtime_integrated_verified",
+      "runtime_verification": "docs/features/home_expansion/ledger.md"
+    },
+    {
+      "path": "godot/tests/test_home_upgrade.gd.uid",
+      "asset_id": null,
+      "owner": "SEA-HOME-EXPANSION",
+      "sha256": "a6f6b9b771f79375595e40b88c950d24e5124e6e17a5faa686f53b142dcff0e3",
+      "bytes": 19
     },
     {
       "path": "godot/src/room/room_service.gd",
       "asset_id": null,
-      "sha256": "597fd35f784b79ac8577a2f0cdaf9ab4445bcc4ae4d82e3a4a0b75999f9a266f",
-      "bytes": 6872,
-      "note": "SEA-ROOM bedroom v001 runtime"
+      "sha256": "038d36a45862dee59a3466f03614442c8e4a57982e6798ce46dd3b90a7b17255",
+      "bytes": 15292,
+      "note": "SEA-ROOM R27：无场景装配时的默认尺度与正式房间一致。"
     },
     {
       "path": "godot/src/save/save_game.gd",
@@ -11110,11 +11244,11 @@
     {
       "path": "godot/src/save/save_schema.gd",
       "asset_id": null,
-      "sha256": "7518b82331618d5ca2338ccc398625b6e0dabfbb447b536f5afce333e4cd5bc0",
-      "bytes": 16063,
-      "note": "SEA-ROOM bedroom v001 runtime；SEA-KEEPSAKE 可选快照结构及采集日期校验，前身与登记一致。",
-      "previous_sha256": "e9036f077f812e7a91137d12f0cdb7b5dbe99916878809c05b4468913683030a",
-      "verification": "docs/development/2026-12-03_seabed_keepsakes.md"
+      "sha256": "7e5c91ea85b6332580834247096c05688d96e3561cfc687c9e5cd34e5a7877b6",
+      "bytes": 16429,
+      "note": "保留 v4 与可选收藏品快照；住宅未开放等级和工单在应用前拒绝。",
+      "previous_sha256": "7518b82331618d5ca2338ccc398625b6e0dabfbb447b536f5afce333e4cd5bc0",
+      "verification": "docs/features/home_expansion/ledger.md"
     },
     {
       "path": "godot/src/shop/shop_catalog.gd",
@@ -11236,35 +11370,73 @@
     {
       "path": "godot/src/ui/room_decoration_panel.gd",
       "asset_id": null,
-      "sha256": "5792274b6b41b1880a9e341852c038fc16aef7c77f7d9b0a1c5a586303493b6b",
-      "bytes": 8004,
-      "previous_sha256": "8cbdcddc4483fd95360999a48663dc1a672979028ccee723c167633610cca5ff",
-      "note": "SEA-ROOM：方形物品图标目录、摆放、装饰模式收回与拒绝反馈。",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "7a4a3069ddbf7843e0d60046d3511841410651e348d654f4df9e79ee4ee7a729",
+      "bytes": 8091,
+      "previous_sha256": "b0507651204bdb9b64d52ec73fefb1804cbdc9ba241f6312b3adf29af29ee73a",
+      "note": "SEA-ROOM：目录说明陈设按海底尺寸显示。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
     },
     {
       "path": "godot/src/keepsakes/keepsake_service.gd",
       "asset_id": null,
-      "sha256": "d6712f327ff32d07e7abff8d830c2cb6cac974ba292c59ca2dd1e6d511c0b62d",
-      "bytes": 22265,
-      "note": "SEA-KEEPSAKE/SEA-ROOM：房间陈设收回、普通摆件关闭后禁拾取及可选功能交互端口。",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "125c4364c2224c826226c9992246d87561585d637d7f9085db95feeec2517ee4",
+      "bytes": 24534,
+      "previous_sha256": "39ef05f88b91e6aeb02be10ebec22955dfcc4f6faaca8e77d3a13a0c78781f12",
+      "note": "SEA-KEEPSAKE：房间陈设与读档恢复按展示尺寸重建，能力与已注册动作仲裁。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
     },
     {
       "path": "godot/src/keepsakes/keepsake_room_use.gd",
       "asset_id": null,
-      "sha256": "596f9daf4394609d301a337394823c6df064f721ca24ee1b3ea2ab112619ae92",
-      "bytes": 585,
-      "note": "SEA-ROOM：已摆功能物品的可选使用交互包装；普通摆件不生成该入口。",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "f60be8abae7342b9cfc49558387c60ecffd4f910be627b3478abdd87ab22b269",
+      "bytes": 634,
+      "previous_sha256": "596f9daf4394609d301a337394823c6df064f721ca24ee1b3ea2ab112619ae92",
+      "note": "SEA-ROOM：已摆功能物品复用真实视觉命中及统一交互完成／拒绝协议。",
+      "verification": "docs/development/2026-12-06_collectibles.md"
+    },
+    {
+      "path": "godot/src/inventory/item_db.gd",
+      "asset_id": null,
+      "sha256": "bb28f81e8409aacc5e5ea32e6612fd1347e086179f9f430edf34b43b2b2f846b",
+      "bytes": 6725,
+      "note": "SEA-INVENTORY/SEA-KEEPSAKE：普通物品与收藏品聚合查询、稳定品相派生、海底与房间共用展示尺寸。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "previous_sha256": "a9cea1c4488c452ce55ba54aa43a2a52dd89ef44bf0686bd102c41f440a49f9a"
+    },
+    {
+      "path": "godot/src/keepsakes/dive_keepsakes.gd",
+      "asset_id": null,
+      "sha256": "d21f79f8ae894232872eb8c83e49332f98bef2494d3656420885a95772bfb4aa",
+      "bytes": 28299,
+      "note": "SEA-KEEPSAKE：家园海底与房间共用同一展示尺寸入口。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "previous_sha256": "64c354fb737e1fe575524c524acc54eda99a0ae75c45340cfc376b1a4bf6450e"
+    },
+    {
+      "path": "godot/src/keepsakes/keepsake_body.gd",
+      "asset_id": null,
+      "sha256": "797fa8c07ca4fddeb72e554058f11648d394b40385dd3783db483824533c233f",
+      "bytes": 9428,
+      "note": "SEA-KEEPSAKE：按单件正式包装路径加载、展示尺寸等比放大、转子元数据与球体旋转。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "previous_sha256": "9597da8837b226112b6b19b1d9cc9250b415f6b693dacb8486d0127ebba0a40a"
+    },
+    {
+      "path": "godot/src/keepsakes/keepsake_snapshot.gd",
+      "asset_id": null,
+      "sha256": "6e53c7dc578fb7b569fcca69f78a58947cc3914d31452723960622782123524f",
+      "bytes": 3903,
+      "note": "SEA-KEEPSAKE：保留原快照字段，拓宽定点收藏品数量门禁，不改变过去的记录。",
+      "verification": "docs/development/2026-12-06_collectibles.md"
     },
     {
       "path": "godot/tests/test_room_decoration.gd",
       "asset_id": null,
-      "sha256": "d36cd35daa45a9068eb1779f0be3543b5e1ad18894aa1267876d1ace362a8805",
-      "bytes": 23183,
-      "note": "SEA-ROOM：方形物品图标、装饰模式收回、关闭后不拾取与重启读档验收。",
-      "verification": "docs/development/2026-12-04_room_decoration.md"
+      "sha256": "fae432e00b9d36e1fd217b4fedf86f030ea38df51ff59da9f9541ada55182c87",
+      "bytes": 24118,
+      "note": "SEA-ROOM：陈设实测最长边等于展示尺寸、柜面拒绝保留库存、读档同尺寸。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "previous_sha256": "d36cd35daa45a9068eb1779f0be3543b5e1ad18894aa1267876d1ace362a8805"
     },
     {
       "path": "godot/src/ui/launcher_icon.gd",
@@ -11629,10 +11801,13 @@
     },
     {
       "path": "godot/scenes/underwater/sunroom_region.tscn",
-      "bytes": 8227,
-      "sha256": "f499e533e9c6ef9460702e07407cf7d761c2a26886844b380024a8ef6fe8231f",
+      "bytes": 10681,
+      "sha256": "2cd77b6a1a4cfa1e95e5ab1feeb3bab5561ef05eee0054c1a825f5d9d10190cb",
       "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-      "status": "standalone_verified_production_and_rights_pending"
+      "status": "standalone_verified_production_and_rights_pending",
+      "previous_sha256": "f499e533e9c6ef9460702e07407cf7d761c2a26886844b380024a8ef6fe8231f",
+      "note": "SEA-DIVE：家园海底装入 MaterialLayout。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
     },
     {
       "path": "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn",
@@ -18192,8 +18367,8 @@
     {
       "path": "godot/src/facilities/rooftop_ranch_zone.gd",
       "asset_id": null,
-      "sha256": "765b7947603cb889b985f7173c5642924bff41b74c7d912b63c98d1816930cc9",
-      "bytes": 7197,
+      "sha256": "aa176898a00526ecfd34d4ec94eb239d0503ef8254d990130c8047c5392ebbf7",
+      "bytes": 10396,
       "status": "runtime_verified_rooftop_ranch_v014",
       "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md"
     },
@@ -19344,8 +19519,8 @@
     {
       "path": "godot/tests/test_rooftop_ranch.gd",
       "asset_id": null,
-      "sha256": "dfb154034932ec3701ac90eaa4709a6c3e8ea207cf993e09f89cc9a14ac191b8",
-      "bytes": 16356,
+      "sha256": "e6e05f3b0fece10c244cd6e3fe6a6e2b2164ccb2b3895c419abfafa855c4454f",
+      "bytes": 16388,
       "status": "runtime_verified_rooftop_ranch_v014",
       "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md"
     },
@@ -19857,12 +20032,50 @@
       "path": "godot/scenes/facilities/tunnel_floor_01.tscn",
       "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
       "owner": "SEA-ASSET",
-      "sha256": "07477f77ce790c9f2384ca7a553d2c62924edf25f8f935ac3d7f72a92d4f40ab",
-      "bytes": 301229,
+      "sha256": "b5b619e374610de20fea248973be266037f784fdd6a47b9da2372b45551dfa01",
+      "bytes": 304679,
       "status": "runtime_integrated_verified",
       "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md",
-      "previous_sha256": "0227d494ad4584329ce52638afa57b7060e2914abe4a19ff88a4662f1b4c2188",
-      "audit_note": "Remove marked guard, bind v008 paving variants and local night lighting."
+      "previous_sha256": "07477f77ce790c9f2384ca7a553d2c62924edf25f8f935ac3d7f72a92d4f40ab",
+      "audit_note": "Bind decorative quay paving and rail fragments; connect the west stair and two resident station providers."
+    },
+    {
+      "path": "godot/scenes/components/facilities/tunnel_floor_01/v008/quayside_stone_and_broken_rail.tscn",
+      "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
+      "owner": "SEA-ASSET",
+      "sha256": "c438cd435648cff755d0ff4d100b76348de5c953094db5df7c18313ddead3ee4",
+      "bytes": 4803,
+      "previous_sha256": "21e96c336f5ddeb8aed5ac9d51f2fe063c5d8dfeedf071d782c25a8b62f0d852",
+      "status": "runtime_integrated_verified",
+      "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
+    },
+    {
+      "path": "godot/scenes/components/facilities/tunnel_floor_01/v008/quayside_surface_builder.gd",
+      "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
+      "owner": "SEA-ASSET",
+      "sha256": "b1f23e3ee647fab10e8db98148be68c188a06e0cd9be95ca34fe6905fc54a230",
+      "bytes": 6145,
+      "previous_sha256": "04a94eb95ff4bd1d2b5d99b7f5041360c7a7a06f58379c0e8fc2ce3b33ad4a9e",
+      "status": "runtime_integrated_verified",
+      "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
+    },
+    {
+      "path": "godot/scenes/components/facilities/tunnel_floor_01/v008/stair_core_walk_patch.tscn",
+      "asset_id": "SEA-SCENE-TFL1-ASSEMBLY",
+      "owner": "SEA-WORLD",
+      "sha256": "a02c875c59435e280bd54e61025a64085cc6d87e694a10c9b00da068c16b8f0b",
+      "bytes": 3569,
+      "status": "runtime_integrated_verified",
+      "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
+    },
+    {
+      "path": "godot/src/npc/npc_anchor_hub.gd",
+      "asset_id": null,
+      "owner": "SEA-RESIDENT",
+      "sha256": "6d06781c59dbf71dff100dcb5ad3f79b440ebf55fce3fbab5a4c598c905d5b0a",
+      "bytes": 2196,
+      "status": "runtime_verified_tunnel_residents",
+      "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
     },
     {
       "path": "godot/scenes/town/town_harbor.tscn",
@@ -19877,12 +20090,12 @@
       "path": "godot/tests/test_town_tunnel.gd",
       "asset_id": null,
       "owner": "SEA-ASSET",
-      "sha256": "aecfd5d36373264c1700161af11e89126b84b2ebac1c173316378581283c7615",
-      "bytes": 13189,
+      "sha256": "ee54e1260ab986e2bc06d8f4a04c89ee186902dff2e576191e0d68e4e19010a1",
+      "bytes": 22299,
       "status": "runtime_integrated_verified",
       "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md",
-      "previous_sha256": "5424606a958ec414d442454988d7136c5b4cf88b3ae2ffb760a52b6d4b56e3e0",
-      "audit_note": "Add railing, surface clearance, physical fixture and night-hour assertions."
+      "previous_sha256": "2c731d14afccb2d4595d87a30973b3e5589799d98f21fe75b60a4104d846006f",
+      "audit_note": "Check the five sparse quay boxes and retain the berth, stair, resident and flower shop regression."
     },
     {
       "path": "godot/assets/models/facilities/tunnel_floor_01/v007/rail_access_stair.glb",
@@ -26829,6 +27042,217 @@
       "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
       "audit_note": "2026-12-06：标识来自隔离重新导入。",
       "commit": "087f336719cbb7ce9ad0d2e5c1bcab39727c9166"
+    },
+    {
+      "path": "godot/tests/test_keepsakes.gd",
+      "asset_id": null,
+      "sha256": "2639be71df6884dc51cf31ae3ace61021c487d6ac150b88b01c06aa5655c1bfe",
+      "bytes": 41243,
+      "note": "SEA-KEEPSAKE：转子网格独立、球体绕登记球心转动、破损无入口及既有交互回归。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "scripts/collectibles.py",
+      "asset_id": null,
+      "sha256": "1d47de86af4375d8828a256bbe94d3fa182c62a22344481d3684fefcbea2f929",
+      "bytes": 50676,
+      "note": "SEA-KEEPSAKE：单件制作总控；新增转子契约、扫掠包络与实测尺寸输出。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "scripts/collectible_dashboard.py",
+      "asset_id": null,
+      "sha256": "516e220b219b71fffb76f9f89632c481cf3716bc14063f689124716dbc206fef",
+      "bytes": 31723,
+      "previous_sha256": "50d63e912fd4bfd9de419ea4f1aa286828c5ed6cdffe3f7a1b4185ba938c48ad",
+      "note": "SEA-KEEPSAKE：离线总览；尺寸列、设计资料反链、底座能力筛选和独立转子登记。",
+      "verification": "docs/development/2026-12-06_collectibles.md#collectibles-reference-update"
+    },
+    {
+      "path": "tools/blender/export_collectible.py",
+      "asset_id": null,
+      "sha256": "5331a3fa81068b68336d3b5aae8152f4005e7578016fe8d0bae6b64f31e3319b",
+      "bytes": 5967,
+      "note": "SEA-KEEPSAKE：单件 Blender 导出；支持独立旋转网格并核对球心。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "art_source/items/seabed_keepsakes/v002/globe.blend",
+      "asset_id": null,
+      "sha256": "f6426e8ff27964361915e1f5e99b8a077e1c14443ce82f1ade95aa424626bc57",
+      "bytes": 89322,
+      "note": "SEA-KEEPSAKE：地球仪单件 v002 源；球体单独成组。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "art_source/items/seabed_keepsakes/v002/globe.manifest.json",
+      "asset_id": null,
+      "sha256": "cff46cf04b361e1daec0bc45f97ad48934c85d37466b4fe42b32dc8807dd8c80",
+      "bytes": 2840,
+      "note": "SEA-KEEPSAKE：地球仪 v002 manifest；登记转子节点、球心与倾轴。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "godot/assets/models/items/keepsakes/v002/globe.glb",
+      "asset_id": null,
+      "sha256": "de179cca42161ccab515779d368e5e0b732bb57b480335aca4f0cb5070f4a480",
+      "bytes": 135020,
+      "note": "SEA-KEEPSAKE：地球仪 v002 运行模型；球体为独立网格。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "godot/assets/models/items/keepsakes/v002/globe.glb.import",
+      "asset_id": null,
+      "sha256": "718768ded461e56827d8f032e1de0bee5285f0fb8f2a661434371c5a2f5da9fb",
+      "bytes": 1240,
+      "note": "SEA-KEEPSAKE：v002 共享色板导入设置。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md",
+      "previous_sha256": "1456ee8e79e2d6042f90730271522192144c4785801c103222f789cd196a22bc"
+    },
+    {
+      "path": "godot/scenes/components/items/keepsakes/v002/globe.tscn",
+      "asset_id": null,
+      "sha256": "6113a3b04140e89e1a557a34d666c78276b37129a70db137a3f439505e7f544d",
+      "bytes": 729,
+      "note": "SEA-KEEPSAKE：地球仪 v002 包装；含转子元数据与碰撞。",
+      "verification": "docs/development/2026-12-07_room_scale_globe.md"
+    },
+    {
+      "path": "godot/src/diving/seabed_materials.gd",
+      "asset_id": null,
+      "sha256": "c520cbfaa93ed1ee3efdaaf6b534b16fc02f57e4415e05bace3378b4aa9d96ab",
+      "bytes": 6359,
+      "note": "SEA-DIVE：家园海底泥土堆与种子袋的时间、提示与 G 采集入口。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/src/diving/dive_session.gd",
+      "asset_id": null,
+      "sha256": "fe9487c4fcd8c035317b6baecec3830a801cce8e74ff7672ddfdfc01ab497adf",
+      "bytes": 54204,
+      "note": "SEA-DIVE：海底定点采集的原子奖励事务、每日 key 记录与快照校验。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/src/diving/dive_map_hud.gd",
+      "asset_id": null,
+      "sha256": "a149b6e5c70339e4589c48bd06c81f7bc876192c18e408296541812e4231d046",
+      "bytes": 14629,
+      "note": "SEA-DIVE：采集提示复用同一行 HUD。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/scenes/underwater/sunroom_region/material_layout.tscn",
+      "asset_id": null,
+      "sha256": "2b8869dbd2ae6d8e16d11b2da769c3eab0f2b10a2b3097a0d4087f80b74772b0",
+      "bytes": 1700,
+      "note": "SEA-DIVE：六处泥土与种子定点。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/tests/test_seabed_materials.gd",
+      "asset_id": null,
+      "sha256": "5e22f567057f2a6595aa69bcdde12e7b55a542f1ac9018e24c00ad3aa6ec3c44",
+      "bytes": 12250,
+      "note": "SEA-DIVE：采集成败、每日一次、快照校验与实窗取景。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md",
+      "previous_sha256": "21d1fbce436aa346da5ced091e1cf6d4441fa8014f0b95f4f845a224353e41f1"
+    },
+    {
+      "path": "art_source/items/seabed_materials/v001/build_seabed_materials.py",
+      "asset_id": null,
+      "sha256": "ecec64ee82c1ffb363cac5587324050c22bee2665dc7cad10cae5dc483fac30b",
+      "bytes": 26194,
+      "note": "海底采集物单件生成器；拒绝覆盖正式文件。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "art_source/items/seabed_materials/v001/component_plan.json",
+      "asset_id": null,
+      "sha256": "3b0c5cf73031e3448050bf2a7ee4d2b78de74804ffc7ee1a503036e2770bf0bf",
+      "bytes": 912,
+      "note": "海底采集物两件的造型与产出说明。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "art_source/items/seabed_materials/v001/soil_pile.blend",
+      "asset_id": null,
+      "sha256": "f5f00cd8f54035b427b1a4741577bfe94a661e28df046204a957f6b25e02abee",
+      "bytes": 112941,
+      "note": "泥土堆 v001 源。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "art_source/items/seabed_materials/v001/soil_pile.manifest.json",
+      "asset_id": null,
+      "sha256": "c7c6faf38b7c19b57f7614e76612ae154fc7495bccf02ef4b9912ee5716d6a8b",
+      "bytes": 1846,
+      "note": "泥土堆 v001 manifest。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "art_source/items/seabed_materials/v001/seed_cache.blend",
+      "asset_id": null,
+      "sha256": "b0246683b9518cf80c322ff5eac2a31bceec8e2cb4b85cf6bfb61b33c686156e",
+      "bytes": 131303,
+      "note": "种子袋 v001 源。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "art_source/items/seabed_materials/v001/seed_cache.manifest.json",
+      "asset_id": null,
+      "sha256": "5d50af774d5154b42d05b0b4cc1da2988e97eac8201a874bbbcdabba9465a428",
+      "bytes": 1865,
+      "note": "种子袋 v001 manifest。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/assets/models/items/seabed_materials/v001/soil_pile.glb",
+      "asset_id": null,
+      "sha256": "854ebdd2d9618699294b0094343a3b9e4ac54b9412652f86ddfd2440ca1a5f25",
+      "bytes": 140064,
+      "note": "泥土堆 v001 运行模型。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/assets/models/items/seabed_materials/v001/soil_pile.glb.import",
+      "asset_id": null,
+      "sha256": "eaa2c6f859e2dd0d52eecc6ffcdd1ad7b1004df9e2d994da9a70c35616d0b79b",
+      "bytes": 1259,
+      "note": "泥土堆共享色板导入设置。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/assets/models/items/seabed_materials/v001/seed_cache.glb",
+      "asset_id": null,
+      "sha256": "04d2897f1513bc174b1c86035bd46f5f46269bf6c4b90da12c5c28c4b8b0dd5c",
+      "bytes": 241312,
+      "note": "种子袋 v001 运行模型。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/assets/models/items/seabed_materials/v001/seed_cache.glb.import",
+      "asset_id": null,
+      "sha256": "e6bede3a1ebed69db26245aa7638a0c78786191bad9ce434e4b5bd151c140620",
+      "bytes": 1262,
+      "note": "种子袋共享色板导入设置。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/scenes/components/items/seabed_materials/v001/soil_pile.tscn",
+      "asset_id": null,
+      "sha256": "1322fbe731976fd34e28fcfb451e348c8bcc03755c972b5af7b4c14f88c7f68e",
+      "bytes": 500,
+      "note": "泥土堆包装：视觉与盒碰撞。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
+    },
+    {
+      "path": "godot/scenes/components/items/seabed_materials/v001/seed_cache.tscn",
+      "asset_id": null,
+      "sha256": "3d48f75abfde457180c9578edc60cda0b5187be9b208fa302a439913b61b156c",
+      "bytes": 501,
+      "note": "种子袋包装：视觉与盒碰撞。",
+      "verification": "docs/development/2026-12-07_seabed_materials.md"
     }
   ]
 }

@@ -15,7 +15,7 @@
 
 | 条款 ID | 目标规则 / 应验证的行为 |
 |---|---|
-| SEA-INVENTORY-R01 | 物品定义由 items.json 唯一拥有，货币不占背包格，其余物品按堆叠上限占格。 |
+| SEA-INVENTORY-R01 | `ItemDB` 是统一查询入口；普通物品定义在 `items.json`，收藏品定义在 `collectibles.json`，基础 ID 与其派生品相不得重号或重复登记。货币不占背包格，其他物品按堆叠上限占格。 |
 | SEA-INVENTORY-R02 | 不足资源时整笔扣除失败且数量不变，增加时明确返回溢出。 |
 | SEA-INVENTORY-R03 | 背包数量由 Inventory 唯一写入；物品 ID、容量和数量有存档契约。 |
 | SEA-INVENTORY-R04 | 存储数据必须含容量和计数字典，负容量/负数量/错误类型在进入 Inventory 前拒绝；背包与仓库分别拥有实例。 |
@@ -28,7 +28,7 @@
 状态/交付所有者：**Inventory / ItemDB**。正式代码和资源入口：
 
 - [godot/src/inventory](../../../godot/src/inventory)
-- [godot/assets/data/items.json](../../../godot/assets/data/items.json)
+- [普通物品定义](../../../godot/assets/data/items.json) · [收藏品总表](../../../godot/assets/data/collectibles.json)（能力由 [SEA-KEEPSAKE](../keepsakes/spec.md) 管理）
 
 读取上述所有者的公开查询，修改通过其命令或交互入口；事件由拥有该状态的对象发出。具体公开方法、信号和持久化字段见本账本的接口清单。原有稳定 ContentID、场景 ID 和存档键保持不变，重命名须另做迁移。
 
@@ -169,3 +169,9 @@ Inventory.to_dict/from_dict；save_schema.inventory 为容量和计数契约；E
 已注册的 `shop-rules` 使用 fake 原子库存验证商店规则与输入，不单独证明真实 Inventory 原子性；正式 `npc-integration` / `npc-save` 及跨进程恢复证据另列于[账本追加记录](ledger.md#2026-11-07-原子交换接口承接)。已有运行结果仅签其实际覆盖链路，不宣称本条每个数值边界都已独立实测，更不提升本功能整体 `partial` 状态。
 
 关联设计：[SEA-SHOP](../shop/spec.md) · [SEA-RESIDENT](../resident/spec.md)；[当前天台交付记录](../../development/2026-11-07_npc_module_framework.md#14-最终天台交付范围签署)。
+
+## 2026-12-09 收藏品品相售价（追加）
+
+| 条款 ID | 规则 |
+|---|---|
+| SEA-INVENTORY-R13 | 收藏品基 ID（完好）、`_worn`（老旧）、`_broken`（破损）为不同库存 ID；`ItemDB` 从总表的基准 `sell` 按既有 1.0 / 0.62 / 0.28 倍率计算 `maxi(1, roundi(基准价 × 倍率))`。出货预估、界面单价和实际结算只读取 `ItemDB.sell_price`，不另建售价表、不按基 ID 合并品相；转移仍保留原 ID 和数量，承接 [SEA-ORDER-R13](../order/spec.md)。 |

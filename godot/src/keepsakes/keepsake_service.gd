@@ -20,10 +20,12 @@ var enabled_query: Callable
 var release_query: Callable
 var room_decoration_query: Callable
 var room_decoration_plan: Callable
+var room_quick_place_plan: Callable
 var day_query: Callable
 var notify: Callable
-var room_use: Callable
 var sea_level := 1.12
+
+var _use_actions: Dictionary = {}
 
 var _selected := ""
 var _shown := ""
@@ -57,11 +59,46 @@ func held_id() -> String:
 
 func equip(id: String) -> Dictionary:
 	if _busy or inventory == null or not Items.is_keepsake(id) or inventory.count(id) <= 0:
-		return _rejected("这件纪念品不在背包里")
+		return _rejected("这件收藏品不在背包里")
+	if Items.collectible_mount(id) != "right_hand": return _rejected("这件收藏品不能拿在手上")
 	if not carry_query.is_valid() or not bool(carry_query.call()):
-		return _rejected("请站在岸上或房间里再拿出纪念品")
+		return _rejected("请站在岸上或房间里再拿出收藏品")
 	_selected = id
 	return {"ok": true}
+
+## Main 注入真正的功能所有者；总表不能凭字符串执行命令。
+func register_use_action(action_id: String, execute: Callable) -> bool:
+	if action_id.is_empty() or not execute.is_valid() or _use_actions.has(action_id): return false
+	_use_actions[action_id] = execute
+	return true
+
+func _registered_action(id: String, context: String) -> Dictionary:
+	var action := Items.collectible_action(id, context)
+	if action.is_empty(): return {}
+	var execute: Callable = _use_actions.get(action.id, Callable())
+	return action if execute.is_valid() else {}
+
+func held_action(id: String) -> Dictionary:
+	return _registered_action(id, "held_use")
+
+func has_use_action(id: String) -> bool:
+	return not held_action(id).is_empty()
+
+func can_use_held(id: String) -> bool:
+	return not _busy and not id.is_empty() and id == held_id() and _shown == id \
+		and is_instance_valid(_held_visual) and _held_visual.is_visible_in_tree() \
+		and str(actor.call("animation_state")) in ["idle", "walking"] \
+		and carry_query.is_valid() and bool(carry_query.call()) and has_use_action(id)
+
+func use_held(id: String) -> Dictionary:
+	if not can_use_held(id): return _rejected("需在岸上或房间手持可用的收藏品")
+	return _execute_use(held_action(id), id, null)
+
+func _execute_use(action: Dictionary, id: String, body: RigidBody3D) -> Dictionary:
+	var execute: Callable = _use_actions.get(action.get("id", ""), Callable())
+	if not execute.is_valid(): return _rejected("这件收藏品没有可用功能")
+	var result: Variant = execute.call(id, body)
+	return result if result is Dictionary else _rejected("这件收藏品当前不能使用")
 
 func stow() -> void:
 	_selected = ""
@@ -97,7 +134,7 @@ func _physics_process(delta: float) -> void:
 			body.angular_velocity = Vector3.ZERO
 			body.reset_physics_interpolation()
 			body.sleeping = false
-		if check_near: body.call("set_near", enabled and _can_reach(body))
+		if check_near: body.call("set_near", enabled and not row.placed and _can_reach(body))
 
 func _sync_context(indoors: bool) -> void:
 	shore_root.visible = not indoors
@@ -105,14 +142,22 @@ func _sync_context(indoors: bool) -> void:
 		var body: RigidBody3D = row.body
 		if not is_instance_valid(body): continue
 		var active: bool = (row.space == "room") == indoors
-		if body.collision_layer == (Body.ITEM_LAYER if active else 0): continue
-		body.collision_layer = Body.ITEM_LAYER if active else 0
+		var wanted := _space_layer(str(row.space), active)
+		if body.collision_layer == wanted: continue
+		body.collision_layer = wanted
 		body.collision_mask = Body.LAND_MASK if active else 0
 		body.freeze = bool(row.placed) or not active
 		if not active: body.call("set_near", false)
 
+
+## 房间里的已摆陈设额外占用角色阻挡层；岸上落物仍只是可拾取物品，不挡路。
+func _space_layer(space: String, active: bool) -> int:
+	if not active: return 0
+	return (Body.ITEM_LAYER | Body.DECOR_LAYER) if space == "room" else Body.ITEM_LAYER
+
 func _update_hand() -> void:
 	var id := held_id() if carry_query.is_valid() and bool(carry_query.call()) else ""
+	if Items.collectible_mount(id) != "right_hand": id = ""
 	if id == _shown:
 		if is_instance_valid(_held_visual): _held_visual.visible = str(actor.call("animation_state")) in ["idle", "walking"]
 		return
@@ -161,7 +206,7 @@ func _by_body(body: RigidBody3D) -> Dictionary:
 
 func _land_available(body: RigidBody3D) -> bool:
 	var row := _by_body(body)
-	return not _busy and not row.is_empty() and body.is_inside_tree() and body.is_visible_in_tree() \
+	return not _busy and not row.is_empty() and not row.placed and body.is_inside_tree() and body.is_visible_in_tree() \
 		and (row.space == "room") == _inside_room() and carry_query.is_valid() and bool(carry_query.call())
 
 func collect_land(body: RigidBody3D) -> Dictionary:
@@ -185,8 +230,10 @@ func collect_land(body: RigidBody3D) -> Dictionary:
 func reclaim_room_decoration(body: RigidBody3D) -> Dictionary:
 	var row := _by_body(body)
 	if _busy or row.is_empty() or row.space != "room" or not _inside_room() \
-			or not is_instance_valid(body) or not body.is_visible_in_tree():
+			or not body.is_visible_in_tree() or not room_decoration_query.is_valid() or not room_decoration_query.call():
 		return _rejected("这件摆件当前不能收回")
+	if Items.collectible_supports(str(body.item_id)) and _pedestal_occupied(body):
+		return _rejected("底座上还有摆件，先收回上面的")
 	var id: String = body.item_id
 	_busy = true
 	var reserve: Dictionary = inventory.begin_add_all({id: 1})
@@ -199,6 +246,19 @@ func reclaim_room_decoration(body: RigidBody3D) -> Dictionary:
 	_busy = false
 	_say("已收回：" + Items.label(id))
 	return {"ok": true}
+
+
+## 底座上是否还压着别的房间陈设：从对方实际底部向下打一条短射线。
+func _pedestal_occupied(pedestal: RigidBody3D) -> bool:
+	for row: Dictionary in _land.values():
+		var other := row.get("body") as RigidBody3D
+		if not is_instance_valid(other) or other == pedestal or str(row.get("space", "")) != "room": continue
+		var bounds: AABB = other.placement_envelope().bounds
+		var bottom: Vector3 = other.global_transform * Vector3(bounds.get_center().x, bounds.position.y + 0.01, bounds.get_center().z)
+		var hit := _space_state().intersect_ray(
+			PhysicsRayQueryParameters3D.create(bottom + Vector3.UP * 0.03, bottom - Vector3.UP * 0.12, Body.ITEM_LAYER))
+		if hit.get("collider") == pedestal: return true
+	return false
 
 
 func _pose_clear(body: RigidBody3D, pose: Transform3D) -> bool:
@@ -224,16 +284,19 @@ func _launch_plan(body: RigidBody3D, place: bool, indoors: bool) -> Dictionary:
 		var direction := forward.rotated(Vector3.UP, angle)
 		for distance: float in ([1.18, 0.93, 0.72] if place else [1.60, 1.28, 0.94]):
 			var aim := from + direction * distance
-			var support := _ray(aim + Vector3.UP * 1.32, aim - Vector3.UP * (0.38 if place else 1.8))
+			if place:
+				if not room_quick_place_plan.is_valid(): return {}
+				var candidate: Dictionary = room_quick_place_plan.call(body, aim, facing)
+				if not candidate.get("valid", false): continue
+				var resting: Transform3D = candidate.pose
+				if not _ray(shoulder, resting.origin + Vector3.UP * 0.10).is_empty(): continue
+				return {"pose": resting, "safe": resting.origin, "velocity": Vector3.ZERO}
+			var support := _ray(aim + Vector3.UP * 1.32, aim - Vector3.UP * 1.8)
 			if support.is_empty() or support.normal.y < 0.74: continue
 			var floor_point: Vector3 = support.position
 			if not indoors and floor_point.y < sea_level - 0.05: continue
-			var safe := floor_point + Vector3.UP * (0.020 if place else 0.034)
-			var fallback := Transform3D(facing, safe)
-			if not _pose_clear(body, fallback): continue
-			if place:
-				if not _ray(shoulder, safe + Vector3.UP * 0.10).is_empty(): continue
-				return {"pose": fallback, "safe": safe, "velocity": Vector3.ZERO}
+			var safe := floor_point + Vector3.UP * 0.034
+			if not _pose_clear(body, Transform3D(facing, safe)): continue
 			var start := from + direction * 0.57 + Vector3.UP * 0.92
 			var pose := Transform3D(facing, start)
 			if not _pose_clear(body, pose) or not _ray(shoulder, start).is_empty(): continue
@@ -246,26 +309,35 @@ func decoration_items() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if inventory == null: return result
 	for id: String in inventory.ordered_ids():
-		if Items.is_keepsake(id) and not str(Items.get_item(id).get("model", "")).is_empty():
+		if Items.collectible_can(id, "place_room"):
 			result.append({"id": id, "label": Items.label(id), "count": inventory.count(id)})
 	return result
 
 func decoration_problem(id: String) -> String:
 	if _busy: return "正在整理物品，请稍后再试"
-	if inventory == null or not Items.is_keepsake(id) or inventory.count(id) <= 0: return "这件纪念品已不在随身背包"
-	if _land.size() >= Snapshot.MAX_LAND or _next_uid >= 1000000000: return "场景里放了太多纪念品，请先拾回几件"
+	if inventory == null or not Items.is_keepsake(id) or inventory.count(id) <= 0: return "这件收藏品已不在随身背包"
+	if not Items.collectible_can(id, "place_room"): return "这件收藏品不支持房间摆放"
+	if _land.size() >= Snapshot.MAX_LAND or _next_uid >= 1000000000: return "场景里放了太多收藏品，请先拾回几件"
 	return ""
 
 ## Commit accepts a semantic point, not a pose asserted by the UI. Called in the physics step.
-func place_room_decoration(id: String, surface: String, point: Vector2, yaw: float) -> Dictionary:
+func place_room_decoration(id: String, surface: String, point: Vector2, yaw: float, pedestal_uid := 0) -> Dictionary:
 	if not _inside_room() or not room_decoration_query.is_valid() or not room_decoration_query.call():
 		return _rejected("只可在卧室装饰时摆放")
 	var problem := decoration_problem(id)
 	if not problem.is_empty(): return _rejected(problem)
 	if not room_decoration_plan.is_valid(): return _rejected("找不到房间的装饰承托面")
-	var body := Body.make(id, false)
+	var pedestal: RigidBody3D = null
+	if surface == "pedestal":
+		var row: Dictionary = _land.get(pedestal_uid, {})
+		pedestal = row.get("body") as RigidBody3D
+		if not is_instance_valid(pedestal) or str(row.get("space", "")) != "room" \
+				or not pedestal.has_meta("keepsake_uid") or not Items.collectible_supports(str(pedestal.item_id)):
+			return _rejected("底座已经不在房间里，物品仍在背包")
+	# 房间陈设与家园海底用同一展示尺寸；手持和其它海域仍是原模型。
+	var body := Body.make(id, false, Body.display_span(id))
 	if body == null: return _rejected("无法载入摆件，仍留在背包")
-	var plan: Dictionary = room_decoration_plan.call(body, surface, point, yaw)
+	var plan: Dictionary = room_decoration_plan.call(body, surface, point, yaw, pedestal)
 	if not plan.get("valid", false):
 		body.free()
 		return _rejected(str(plan.get("reason", "这个位置不能摆放")))
@@ -276,17 +348,19 @@ func place_room_decoration(id: String, surface: String, point: Vector2, yaw: flo
 
 func _release_on_land(place: bool) -> Dictionary:
 	var id := held_id()
-	if _busy or id.is_empty(): return _rejected("请先在背包里选一件纪念品拿在手上")
-	if not release_query.is_valid() or not bool(release_query.call()): return _rejected("请站稳后再放下纪念品")
+	if _busy or id.is_empty(): return _rejected("请先在背包里选一件收藏品拿在手上")
+	if not release_query.is_valid() or not bool(release_query.call()): return _rejected("请站稳后再放下收藏品")
 	var indoors := _inside_room()
-	if place and not indoors: return _rejected("在房间里可以摆放纪念品，岸上按 T 丢出")
-	if _land.size() >= Snapshot.MAX_LAND or _next_uid >= 1000000000: return _rejected("场景里放了太多纪念品，请先拾回几件")
-	var body := Body.make(id, false)
-	if body == null: return _rejected("无法载入这件纪念品，仍留在背包")
+	if place and not indoors: return _rejected("在房间里可以摆放收藏品，岸上按 T 丢出")
+	if not Items.collectible_can(id, "place_room" if place else "throw"):
+		return _rejected("这件收藏品不支持这项操作")
+	if _land.size() >= Snapshot.MAX_LAND or _next_uid >= 1000000000: return _rejected("场景里放了太多收藏品，请先拾回几件")
+	var body := Body.make(id, false, Body.display_span(id) if indoors else 0.0)
+	if body == null: return _rejected("无法载入这件收藏品，仍留在背包")
 	var plan := _launch_plan(body, place, indoors)
 	if plan.is_empty():
 		body.free()
-		return _rejected("前方没有安全的支撑面，纪念品仍在背包")
+		return _rejected("前方没有安全的支撑面，收藏品仍在背包")
 	var result := _commit_land(body, "room" if indoors else "shore", plan.pose, plan.safe, place, plan.velocity)
 	if result.ok: _say(("已摆放：" if place else "已丢出：") + Items.label(id))
 	return result
@@ -329,9 +403,7 @@ func _install(body: RigidBody3D, uid: int, space: String, pose: Transform3D, saf
 	parent.add_child(body)
 	body.global_transform = pose
 	body.reset_physics_interpolation()
-	# A placed room decoration is not a pickup after the editor closes. It can only
-	# be reclaimed from the decoration session, unless its data explicitly exposes
-	# a room_function for a separate use interaction.
+	# 已摆物只能在装饰中收回；能否在日常近距使用由登记的能力和品相决定。
 	if space != "room" or not placed:
 		var trigger := Pickup.new()
 		trigger.name = "PickupTrigger"
@@ -350,40 +422,41 @@ func _install(body: RigidBody3D, uid: int, space: String, pose: Transform3D, saf
 		_install_room_use(body, uid)
 	_land[uid] = {"uid": uid, "body": body, "space": space, "safe": safe, "placed": placed}
 	var active := (space == "room") == _inside_room()
-	body.collision_layer = Body.ITEM_LAYER if active else 0
+	body.collision_layer = _space_layer(space, active)
 	body.collision_mask = Body.LAND_MASK if active else 0
 	body.freeze = placed or not active
 	if not body.freeze: body.sleeping = false
 
 func _install_room_use(body: RigidBody3D, uid: int) -> void:
-	var item := Items.get_item(str(body.item_id))
-	var function_id := str(item.get("room_function", ""))
-	if function_id.is_empty(): return
+	var item_id := str(body.item_id)
+	var action := _registered_action(item_id, "room_use")
+	if action.is_empty(): return
 	var trigger := RoomUse.new()
 	trigger.name = "UseTrigger"
 	trigger.id = "keepsake_use/%d" % uid
-	trigger.label = Items.label(str(body.item_id))
-	trigger.verb = str(item.get("room_verb", "使用"))
+	trigger.label = Items.label(item_id)
+	trigger.verb = str(action.get("label", "使用"))
 	trigger.interaction_context = "room"
 	trigger.focus_anchor = "node"
 	trigger.focus_offset = Vector3.UP * float(body.call("height")) * 0.33
 	trigger.focus_radius = REACH
 	trigger.auto_radius = false
-	trigger.function_id = function_id
-	trigger.available = func() -> bool: return _room_use_available(body)
-	trigger.use = func(id: String) -> Dictionary: return _use_room_item(body, id)
+	trigger.available = _room_use_available.bind(body)
+	trigger.use = _use_room_item.bind(body)
 	body.add_child(trigger)
 
 func _room_use_available(body: RigidBody3D) -> bool:
 	var row := _by_body(body)
-	return not _busy and not row.is_empty() and row.space == "room" and _inside_room() \
-		and is_instance_valid(body) and body.is_visible_in_tree() and room_use.is_valid() \
-		and carry_query.is_valid() and bool(carry_query.call())
+	return not _busy and not row.is_empty() and row.space == "room" and row.placed and _inside_room() \
+		and body.is_visible_in_tree() and enabled_query.is_valid() and bool(enabled_query.call()) \
+		and not _registered_action(str(body.item_id), "room_use").is_empty() and _can_reach(body)
 
-func _use_room_item(body: RigidBody3D, function_id: String) -> Dictionary:
-	if not _room_use_available(body): return _rejected("这个物品当前不能使用")
-	var result: Variant = room_use.call(function_id, str(body.item_id), body)
-	return result if result is Dictionary else _rejected("这个物品当前没有可用功能")
+func _use_room_item(body: RigidBody3D) -> Dictionary:
+	if not _room_use_available(body): return _rejected("请关闭装饰并靠近可用的收藏品")
+	var id := str(body.item_id)
+	var result := _execute_use(_registered_action(id, "room_use"), id, body)
+	if result.get("ok", false): _say(str(result.get("message", "")))
+	return result
 
 func _day() -> int:
 	return maxi(1, int(day_query.call())) if day_query.is_valid() else 1
@@ -397,14 +470,14 @@ func dive_taken(map_id: String, slot: int, home_key := "") -> bool:
 func collect_dive(map_id: String, slot: int, item_id: String, home_key := "") -> Dictionary:
 	if _busy or not Items.is_keepsake(item_id) or slot < Snapshot.AUTHORED_SLOT or slot >= Snapshot.SLOTS \
 			or dive_taken(map_id, slot, home_key):
-		return _rejected("无法拾取这件纪念品")
+		return _rejected("无法拾取这件收藏品")
 	if slot == Snapshot.AUTHORED_SLOT:
 		var item := Items.get_item(item_id)
 		if map_id != Snapshot.HOME_MAP_ID or home_key != item.base_id or _home_taken.size() >= Snapshot.MAX_HOME_AUTHORED \
 				or (item.electronic and item.condition == "intact"):
-			return _rejected("家园海底的定点纪念品无效")
+			return _rejected("家园海底的定点收藏品无效")
 	elif not home_key.is_empty():
-		return _rejected("纪念品出处无效")
+		return _rejected("收藏品出处无效")
 	_busy = true
 	var reserve: Dictionary = inventory.begin_add_all({item_id: 1})
 	if not reserve.get("ok", false):
@@ -417,13 +490,13 @@ func collect_dive(map_id: String, slot: int, item_id: String, home_key := "") ->
 		_taken[map_id] = {"day": day, "mask": bits | (1 << slot)}
 	elif slot == Snapshot.AUTHORED_SLOT:
 		_home_taken[home_key] = true
-	if held_id().is_empty(): _selected = item_id
+	if held_id().is_empty() and Items.collectible_mount(item_id) == "right_hand": _selected = item_id
 	inventory.commit_add_all(reserve)
 	_busy = false
 	return {"ok": true}
 
 func release_dive(id: String) -> bool:
-	if _busy or id.is_empty() or id != held_id(): return false
+	if _busy or id.is_empty() or id != held_id() or not Items.collectible_can(id, "throw"): return false
 	_busy = true
 	_selected = ""
 	var ok: bool = inventory.exchange({id: 1}, {}).ok
@@ -480,7 +553,9 @@ func from_dict(data: Dictionary) -> bool:
 	# Resolve all candidate visuals before discarding any live bodies.
 	var prepared: Array[RigidBody3D] = []
 	for row: Dictionary in data.land:
-		var body := Body.make(str(row.item_id), false) if row.space != "room" or is_instance_valid(room_root) else null
+		var spans_room: bool = row.space == "room"
+		var body := Body.make(str(row.item_id), false, Body.display_span(str(row.item_id)) if spans_room else 0.0) \
+			if not spans_room or is_instance_valid(room_root) else null
 		if body == null:
 			for candidate in prepared: candidate.free()
 			return false

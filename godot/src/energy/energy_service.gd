@@ -32,6 +32,7 @@ const COSTS := {
 	"move": 3.0,      # 搬移
 	"gather": 3.0,    # 岸边采集
 	"pickup": 3.0,    # 海上打捞浮木/鱼群
+	"fishing": 3.0,   # 钓上一条鱼（抛空/跑鱼不扣，见 FishingModel._settle）
 }
 
 var base_max := BASE_MAX

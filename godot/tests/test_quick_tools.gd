@@ -427,26 +427,26 @@ func no_fish_case() -> void:
 	main._cancel_action()
 	prepare_props()
 	boat_pose(Vector3(800, 1.12, 800))
-	check(main.props.schools.size() == 1 and main.props.nearest_school(main.boat.global_position, 24.0).is_empty()
-		and not main.boat.starts_sailing(), "无鱼夹具保留真实鱼群，但船已移到 24m 范围外且停稳")
+	# 2026-12-10 起入口收窄到 props.FISH_PICKUP_RADIUS：不在鱼影范围内根本抛不了竿。
+	var reach: float = main.props.FISH_PICKUP_RADIUS
+	check(main.props.schools.size() == 1 and main.props.nearest_school(main.boat.global_position, reach).is_empty()
+		and not main.boat.starts_sailing(),
+		"无鱼夹具保留真实鱼群，但船已在 %d m 钓点范围外且停稳" % int(reach))
 	if not await expect_open("boat"): return
+	check(not main._quick_tools_context().blocked, "船环上下文未被挡住（否则下面测不到拒绝原因）")
 	var before := commands.size()
 	var fish_before: int = economy.count("fish")
 	var props_before: Dictionary = main.props.to_dict().duplicate(true)
-	var route_before: Array = main.boat.route.duplicate()
-	var received: Array[String] = []
-	var observed := func(label: String): received.append(label)
-	main.props.fish_collected.connect(observed)
+	var drive_before: Vector2 = main.boat.drive_dir
 	await key(KEY_1)
-	main._update_pickup_progress(3.0)
 	check(commands.size() == before + 1 and commands.back() == "fish" and not menu.is_open(),
 		"无鱼时船环 fish 仍经正式 Main 命令入口消费一次并收起")
-	check(not main.boat.starts_sailing() and main.boat.route == route_before
+	check(not main._fishing_engaged and str(economy.fishing.phase) == "idle"
+		and main.boat.drive_dir == drive_before and not main.boat.starts_sailing()
 		and main._pick_phase == main.PICK_PHASE_IDLE and main._pending_pick.is_empty()
-		and economy.count("fish") == fish_before and received.is_empty() and main.props.to_dict() == props_before,
-		"24m 内无鱼：不启动航行、不排拾取、不发鱼、不改变真实鱼群")
-	check(str(main.hud.toast_snapshot().get("text", "")).contains("附近没有鱼群"), "无鱼沿正式 HUD 提示原因")
-	main.props.fish_collected.disconnect(observed)
+		and economy.count("fish") == fish_before and main.props.to_dict() == props_before,
+		"范围内无鱼影：不抛竿、不开船、不排打捞、不发鱼、不改变真实鱼群")
+	check(str(main.hud.toast_snapshot().get("text", "")).contains("附近没有鱼影"), "无鱼沿正式 HUD 提示原因")
 
 func sailing_dive_case() -> void:
 	main._cancel_action()
@@ -476,46 +476,58 @@ func sailing_dive_case() -> void:
 func fishing_case() -> void:
 	boat_pose()
 	var school: Dictionary = prepare_props()
+	var reach: float = main.props.FISH_PICKUP_RADIUS
 	check(not main.props.nearest_crate(main.boat.position, 24.0).is_empty()
-		and main.props.nearest_school(main.boat.position, 24.0) == school,
-		"近处真实木头和稍远鱼群并存，nearest_school 仍选择鱼群")
+		and main.props.nearest_school(main.boat.position, reach) == school,
+		"近处真实木头与 %d m 内的鱼影并存，nearest_school 仍锁定鱼影" % int(reach))
+	check(main._fishing_anchor() != Vector3.INF, "落水点在开阔水面（抛竿前置条件）")
 	if not await expect_open("boat"): return
 	check_glyphs()
-	var fish_before: int = economy.count("fish")
+	check(not main._quick_tools_context().blocked, "抛竿前上下文未被挡住")
 	var wood_before: int = economy.count("wood")
-	var received: Array[String] = []
-	var observed := func(label: String): received.append(label)
-	main.props.fish_collected.connect(observed)
 	var before := commands.size()
 	send(KEY_1, true)
 	send(KEY_1, true, true)
 	send(KEY_ENTER, true)
 	send(KEY_1, false)
 	send(KEY_ENTER, false)
-	check(commands.size() == before + 1 and commands.back() == "fish" and main._pick_phase == main.PICK_PHASE_SAILING
-		and main._pending_pick.get("type", "") == "fish" and main._pending_pick.get("item", {}) == school
-		and main.boat.starts_sailing(), "钓鱼经原 _handle_prop_click 排真实航线，近木头不抢目标，同帧确认不重发")
-	check(economy.count("fish") == fish_before and economy.count("wood") == wood_before,
-		"排航行时不直接奖励鱼或木头")
-	var gathering := false
-	# Main 的全局时间保持停用，只确定性推进原船和原拾取时序，不直接 finish/collect。
-	for _step in 2400:
-		main.boat._process(1.0 / 60.0)
-		main.actor_controller.tick(1.0 / 60.0)
-		main._update_pickup_progress(1.0 / 60.0)
-		if main._pick_phase == main.PICK_PHASE_GATHERING:
-			gathering = true
-			if economy.count("fish") != fish_before:
-				check(false, "打捞计时完成前不得提前奖励")
-				break
-		if main._pick_phase == main.PICK_PHASE_IDLE: break
-	check(gathering and main._pick_phase == main.PICK_PHASE_IDLE and received == ["鱼群"]
-		and economy.count("fish") == fish_before + 1 and economy.count("wood") == wood_before
-		and not main.props.schools.has(school) and main.props.crates.size() == 1,
-		"原航行→范围校验→计时→props 结算链只收一条鱼，木头保留")
-	main._update_pickup_progress(3.0)
-	check(received.size() == 1 and economy.count("fish") == fish_before + 1, "原拾取链重复推进不重复奖励")
-	main.props.fish_collected.disconnect(observed)
+	check(commands.size() == before + 1 and commands.back() == "fish" and not menu.is_open()
+		and main._fishing_engaged and str(economy.fishing.phase) == "casting"
+		and main._pick_phase == main.PICK_PHASE_IDLE and main._pending_pick.is_empty()
+		and not main.boat.starts_sailing(),
+		"船环 fish 进入真钓鱼：只抛一次竿，同帧确认不重发，不开船也不排打捞")
+	check(economy.count("wood") == wood_before and main.props.crates.size() == 1,
+		"抛竿不碰旁边的木头")
+	# 鱼情四段：游过 → 探饵 → 咬饵。**只有咬饵期按 E 才算提竿成功**。
+	var rod = economy.fishing
+	var guard := 0
+	while str(rod.phase) != "biting" and guard < 3000:
+		rod.tick(1.0 / 60.0)
+		guard += 1
+	check(str(rod.phase) == "biting" and str(rod.mood()) == "bite", "推进到咬饵（游过与探饵之后）")
+	check(str(rod.strike()) == "landing" and rod.last_strike() == "hooked", "咬饵期按键提竿成功")
+	guard = 0
+	while str(rod.phase) != "hold" and guard < 600:
+		rod.tick(1.0 / 60.0)
+		guard += 1
+	check(str(rod.phase) == "hold" and rod.hooked() != "", "出水后进入举鱼待选（规则层不自动超时）")
+	check(not main._fishing_press(), "举鱼期 E 归气泡，不替玩家决定收不收")
+	# 头顶两枚圆按钮：收回包裹 / 放生（ESC 兜底为放生）。
+	main._open_fishing_choice()
+	var choice_ids: Array = []
+	for entry in menu.entries: choice_ids.append(str(entry.get("id", "")))
+	check(choice_ids == ["keep", "release"] and menu.presentation == "world" and menu.back_action.is_valid(),
+		"举鱼气泡恰好两枚：收回包裹 / 放生，ESC 兜底为放生")
+	var caught: String = str(rod.hooked())
+	var caught_before: int = economy.count(caught)
+	# `activate()` 有同帧防重入（上面那串同步按键已经在本帧激活过一次船环），
+	# 不先过帧这一下会被静默吞掉。
+	await process_frame
+	menu.activate(0)
+	check(economy.count(caught) == caught_before + 1 and main.props.crates.size() == 1
+		and not main.props.schools.has(school) and not main._fishing_engaged,
+		"选「收回包裹」：整条鱼入账、这一片鱼影整群消失、木头保留")
+	check(main._start_fishing() != "", "鱼影已消失的区域不能再抛第二竿")
 	main._cancel_action()
 
 func save_frame(stage: String) -> void:

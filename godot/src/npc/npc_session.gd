@@ -3,11 +3,12 @@ extends RefCounted
 signal changed
 signal modal_changed(active: bool)
 signal action_requested(npc_id: String, action_id: String)
+const Items = preload("res://src/inventory/item_db.gd")
 const FUNCTIONS := {
 	"npc_luo_yan": ["ship", "船只与航行"],
 	"npc_mu_he": ["cultivation", "种植与种子"],
 	"npc_ji_chen": ["salvage", "打捞与记录"],
-	"npc_nan_zhi": ["building", "建造与修缮"],
+	"npc_nan_zhi": ["building", "造房子"],
 	"npc_bai_shi": ["archive", "灯火与档案"]
 }
 var service
@@ -16,17 +17,12 @@ var section := "home"
 var feedback := ""
 var confirmation: Dictionary = {}
 var _home_labels: Dictionary = {}
-var _items: Dictionary = {}
 var _executing := false
 
 func configure(npc_service, home_labels: Dictionary = {}) -> void:
 	cancel()
 	service = npc_service
 	_home_labels = home_labels.duplicate(true)
-	_items.clear()
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/items.json"))
-	if data is Dictionary:
-		for row in data.get("items", []): _items[str(row.id)] = str(row.get("label", row.id))
 
 func open(id: String) -> Dictionary:
 	if service == null: return {"ok": false, "reason": "NPC服务尚未接入"}
@@ -73,7 +69,7 @@ func back() -> void:
 	changed.emit()
 
 func item_label(id: String) -> String:
-	return str(_items.get(id, id))
+	return Items.definition_label(id)
 
 func snapshot() -> Dictionary:
 	if not is_modal() or service == null: return {"open": false}
@@ -96,7 +92,7 @@ func greeting() -> String:
 	if npc.has("shop_id"):
 		return "今天的花种和花材都在这里，慢慢看看吧。" if npc.shop_id == "shop_flower" else "今天的库存还有这些，看看吧。"
 	return {"npc_luo_yan":"船的事有什么要问的？咱们慢慢说。", "npc_mu_he":"想种点什么？我陪你看看。",
-		"npc_ji_chen":"东西都理好了，有什么需要我帮忙的？", "npc_nan_zhi":"想给家里添点什么？坐下来商量商量。",
+		"npc_ji_chen":"东西都理好了，有什么需要我帮忙的？", "npc_nan_zhi":"木屋住得挤了？我能帮你把卧室往后扩。先看看报价，点头了我再开工。",
 		"npc_bai_shi":"灯还亮着呢。想听故事，还是翻翻旧记录？"}.get(npc_id, "你好呀，要一起聊会儿吗？")
 
 ## 命令表是UI的唯一入口，旧按钮携带的npc/session戳不得作用到新会话。

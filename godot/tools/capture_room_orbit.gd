@@ -34,7 +34,6 @@ func run() -> void:
 	await process_frame
 	main.hud.hide()
 	main.markers.hide()
-	main.ribbon.hide()
 	# 拆除（锤子）钮不挂在 hud 下，`hud.hide()` 管不到它；它的可见性由
 	# `launcher_visibility_query` 每帧算，而那个 query 里有一条 `hud.is_modal()` ——
 	# 截图工具把 hud 整个藏了，这条判据就失真。这里显式关掉，
@@ -43,6 +42,10 @@ func run() -> void:
 		main.building_controller.demolition.launcher.hide()
 	# 默认距离与俯角从房间自己的 `camera_pose()` 取，不在这里另写一份 ——
 	# 否则调了正式机位，验收图还停在旧数值上，等于没验。
+	main.daylight_rig.apply(9.0)
+	main.set_process(false)
+	var inside: Vector3 = main.room.inner_position()
+	main.actor_controller.restore_pose({"mode": 0, "player": [inside.x, inside.y, inside.z]})
 	var pose: Dictionary = main.room.camera_pose()
 	var dist: float = float(pose.distance)
 	# 方位角也从 `pose.dir` 反解，不能写死 —— 写死 41° 时房间会被推偏到画面一侧，

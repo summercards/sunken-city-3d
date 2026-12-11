@@ -2,10 +2,11 @@ extends RigidBody3D
 ## One physical item. Condition never alters the visual or collision shape.
 const Items = preload("res://src/inventory/item_db.gd")
 const ActorMotor = preload("res://src/player/character_motor.gd")
-const ROOT := "res://scenes/components/items/keepsakes/v001/"
 const LAND_MASK := ActorMotor.SCENE_GROUND_LAYER | ActorMotor.GROUND_LAYER
 const WET_MASK := 1
 const ITEM_LAYER := 1 << 18
+## 已摆房间陈设额外占用的阻挡层：只让角色停下来，不把普通掉在岸上的小物件变成路障。
+const DECOR_LAYER := 1 << 19
 
 static var _prefabs: Dictionary = {}
 static var _star_mesh: ArrayMesh
@@ -24,12 +25,11 @@ var _time := 0.0
 
 static func _wrapper(id: String) -> Node3D:
 	if not Items.is_keepsake(id): return null
-	var key := str(Items.get_item(id).get("model", ""))
-	if not _prefabs.has(key):
-		var path := ROOT + key + ".tscn"
-		if not ResourceLoader.exists(path, "PackedScene"): return null
-		_prefabs[key] = load(path)
-	var scene: PackedScene = _prefabs[key]
+	var path := str(Items.get_item(id).get("prefab", ""))
+	if not _prefabs.has(path):
+		if path.is_empty() or not ResourceLoader.exists(path, "PackedScene"): return null
+		_prefabs[path] = load(path)
+	var scene: PackedScene = _prefabs[path]
 	return scene.instantiate() as Node3D
 
 ## A nonzero visible span opts into a scene-only presentation; the shared wrapper and grip stay unchanged.
@@ -82,8 +82,42 @@ static func make(id: String, underwater: bool, visible_span := 0.0) -> RigidBody
 	template.remove_child(shape)
 	body.add_child(visual)
 	body.add_child(shape)
+	# 可转动部件的元数据随包装走；复制到刚体，才能在被拾取／放下后仍然转动。
+	for key: String in ["rotor_node", "rotor_center_m", "rotor_axis"]:
+		if template.has_meta(key): body.set_meta(key, template.get_meta(key))
 	template.free()
 	return body
+
+## 家园海底与房间陈设共用的展示最长边（米）；0 表示只用原模型尺寸。
+static func display_span(id: String) -> float:
+	return Items.collectible_display_span(id)
+
+## 包装声明了可转动球体时返回该网格节点，否则 null。
+static func rotor_node(body: RigidBody3D) -> MeshInstance3D:
+	if not is_instance_valid(body) or not body.has_meta("rotor_node"): return null
+	var visual := body.get_node_or_null("Visual") as Node3D
+	if visual == null: return null
+	return visual.get_node_or_null(str(body.get_meta("rotor_node"))) as MeshInstance3D
+
+## 绕球心与真实倾轴转动，球心保持不动；底座和半环不在这个节点里。
+static func rotor_pose(body: RigidBody3D, angle: float) -> Transform3D:
+	var axis: Vector3 = body.get_meta("rotor_axis", Vector3.UP)
+	var center: Vector3 = body.get_meta("rotor_center_m", Vector3.ZERO)
+	if not axis.is_normalized() or axis.is_zero_approx(): axis = Vector3.UP
+	var basis := Basis(axis, angle)
+	return Transform3D(basis, center - basis * center)
+
+static func spin_rotor(body: RigidBody3D, angle: float) -> bool:
+	var mesh := rotor_node(body)
+	if mesh == null: return false
+	mesh.transform = rotor_pose(body, angle)
+	return true
+
+func has_rotor() -> bool:
+	return rotor_node(self) != null
+
+func spin(angle: float) -> bool:
+	return spin_rotor(self, angle)
 
 ## Resize the owned shape resource, never a collision node or the RigidBody3D basis.
 static func _resize_instance(collider: CollisionShape3D, visual: Node3D, factor: float) -> bool:
@@ -111,6 +145,7 @@ static func _mesh_bounds(node: Node3D, parent_pose: Transform3D, bounds: AABB) -
 
 ## Attach the visual alone. The item's authored grip position coincides with the socket origin.
 static func make_held(id: String) -> Node3D:
+	if Items.collectible_mount(id) != "right_hand": return null
 	var template := _wrapper(id)
 	if template == null: return null
 	var visual := template.get_node_or_null("Visual") as Node3D

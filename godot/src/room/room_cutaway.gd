@@ -72,7 +72,7 @@ func refresh() -> void:
 		return
 	# 相机在**房间局部空间**里的位置。
 	#
-	# 必须用 to_local 而不是世界位置差：房间整体 scale 1.5（见 bedroom.tscn 头注释），
+	# 必须用 to_local 而不是世界位置差：房间整体有缩放（见 bedroom.tscn 头注释），
 	# 而下面所有阈值（墙到中心的距离、前厅 face、天花高度、PORCH_FRONT_Z）
 	# 都是建模时的局部尺寸。在世界空间里比，就得给每个常量乘一次 scale ——
 	# 漏乘一个就是「转到侧面缺两面墙」这种只有看渲染才发现的问题。
@@ -92,10 +92,24 @@ func refresh() -> void:
 		var node: Node3D = entry.get("node")
 		if not is_instance_valid(node):
 			continue
+		if entry.get("disabled", false):
+			node.hide()
+			continue
 		var outward: Vector3 = entry.get("normal", Vector3.ZERO)
 		var face: float = entry.get("offset", WALL_OFFSET)
 		var margin: float = entry.get("margin", FACING_MARGIN)
 		var visible := flat.dot(outward) < face + margin
+		if entry.get("overhead_hide", false) and local_cam.y > ceiling_height + CEILING_MARGIN:
+			node.hide()
+			continue
+		if entry.get("interior_partition", false):
+			# Keep a readable wall footprint and doorway in overhead views; do not remove physics.
+			node.visible = true
+			if node.has_meta("full_height_scale"):
+				node.scale.y = float(node.get_meta("full_height_scale")) * (0.28 if local_cam.y > ceiling_height + CEILING_MARGIN else 1.0)
+				var base_y: float = node.get_meta("full_height_center")
+				node.position.y = base_y * (0.28 if local_cam.y > ceiling_height + CEILING_MARGIN else 1.0)
+			continue
 		# **角色闸门**：他还站在这面墙的外侧，这面墙就是他眼前的实体边界。
 		# 2026-11-11 用户报「房屋内的这面墙，还没走进屋子的时候就看不见，
 		# 会导致感觉被空气墙挡住」—— 就是这一条缺了。屋外看到的应该是房子外壳，

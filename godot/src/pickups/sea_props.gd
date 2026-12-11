@@ -25,7 +25,6 @@ var zones: Node
 ## 顺路划过不收 —— 这是网页版刻意的设计，别看漏。
 
 signal collected(kind: String, label: String, reward: Dictionary)
-signal fish_collected(label: String)
 
 const WATER_LEVEL := 1.12
 
@@ -38,8 +37,19 @@ const CRATE_KINDS := {
 # 水道里能漂东西的范围（避开五个区块的陆地）
 const SPAWN := {"min_x": -54.0, "max_x": 54.0, "min_z": -64.0, "max_z": 26.0}
 const PICKUP_RADIUS := 1.7
-const FISH_PICKUP_RADIUS := 3.2
-const FISH_NEAR := 7.0
+## 钓点区域的半径（米）：船心离鱼群中心不超过它才算「进入这个区域」。
+##
+## 2026-12-10 用户要求「钓鱼只能在原来的采集鱼的地方进行钓鱼，范围可以大一点」：
+## 旧值 3.2 m 是「停船 1.6 秒捞一条」的捕捞半径，船几乎要压到鱼群上；
+## 现在放宽到 9 m —— 船停在鱼影旁边就能抛竿，不必把船头怼进鱼群里。
+const FISH_PICKUP_RADIUS := 9.0
+## 注入端口：这个钓点区域能钓到的那一条鱼（用户要求「每个鱼的区域只能钓到一只鱼」）。
+##
+## `func(point: Vector2, slot: String) -> Dictionary` → `{"species": String, "length_cm": float}`。
+## 主场景实现：栖息地看该点离岸多远，月份与时段取世界时钟。
+## 为什么是注入而不是自己 roll：本文件不知道世界时钟，也不知道「离岸多远」怎么算
+## （`water_point_clear` 只给「是不是开阔水面」）——与 `zones` / `water_point_clear` 同一原则。
+var catch_for: Callable
 
 var crates: Array = []
 var schools: Array = []
@@ -201,6 +211,12 @@ func _build_small_wood_bundle(box: BoxMesh, cyl: CylinderMesh) -> Node3D:
 
 # ---------------------------------------------------------------- 鱼群
 
+## 一个钓点区域。2026-12-10 起鱼群不再是「停船 1.6 秒捞一条」的采集物，
+## 而是**钓点**：水下有一群黑影游动，区域里只能钓起一条鱼，钓走这一群就空了。
+##
+## 每群在生成时就经 `catch_for` 端口把「这一竿能钓到的那一条」定下来（鱼种 + 体长），
+## 存在 `species` / `length_cm` 里：黑影要按它缩放（用户要求「大小会根据能钓上的鱼的大小设计」），
+## 所以这条鱼必须在抛竿之前就定，不能等咬钩时才 roll。
 func _spawn_school(point := Vector2.INF, slot := "") -> void:
 	var p := _school_point() if point == Vector2.INF else point
 	if p == Vector2.INF:
@@ -210,10 +226,22 @@ func _spawn_school(point := Vector2.INF, slot := "") -> void:
 	root.position = Vector3(p.x, WATER_LEVEL, p.y)
 	add_child(root)
 	var phase := _fish_rng.randf() * TAU
-	root.build(_fish_rng, _fish_rng.randi_range(3, 6), phase)
-	schools.append({"id":_next_id,"slot":slot,"root": root, "base": root.position, "phase": phase, "fish": root.fish})
+	var count := _fish_rng.randi_range(3, 6)
+	var pre := _roll_catch(p, slot)
+	root.build(_fish_rng, count, phase, str(pre.get("species", "")), float(pre.get("length_cm", 0.0)))
+	schools.append({"id":_next_id,"slot":slot,"root": root, "base": root.position, "phase": phase,
+		"fish": root.fish, "species": str(pre.get("species", "")), "length_cm": float(pre.get("length_cm", 0.0))})
 
 	_next_id += 1
+
+
+## 这个钓点能钓到的那一条。端口没接或返回空时给空字典 —— 规则层会退回按抛竿时刻现 roll，
+## 黑影则按中等体型给（只是少了一层「看影子猜大小」，不会出错）。
+func _roll_catch(point: Vector2, slot: String) -> Dictionary:
+	if not catch_for.is_valid():
+		return {}
+	var out: Variant = catch_for.call(point, slot)
+	return out if out is Dictionary else {}
 
 func _school_bounds() -> Rect2:
 	if spawn_area.has_area(): return spawn_area
@@ -373,7 +401,7 @@ func _animate_population(delta: float) -> void:
 ##
 ## 注意：`try_pickup`（停船一碰就瞬收）已随「停下才打捞」的规则调整删掉。
 ## 现在停船只代表「可以开始捞」，捞多久由场景侧的拾取阶段计时负责，
-## 结算仍走 collect_crate / collect_fish。要判断「船边有没有货」用
+## 结算走 collect_crate（鱼群那条链已随钓鱼功能整体移除）。要判断「船边有没有货」用
 ## `nearest_crate(pos, PICKUP_RADIUS)`，它只查不结算。
 func collect_crate(crate: Dictionary) -> Dictionary:
 	if is_busy() or not crates.has(crate): return {}
@@ -417,21 +445,26 @@ static func crate_reach(crate: Dictionary) -> float:
 	return float(WoodBundle.profile(int(crate.get("wood_amount", 3))).reach) if str(crate.kind) == "planks" else 2.2
 
 
-func collect_fish(school: Dictionary) -> bool:
+## 钓走一个钓点区域的鱼：**不入账、也不发任何信号**（SEA-FISHING）。
+##
+## 2026-12-10 用户要求「每个鱼的区域只能钓到一只鱼」：这一竿结算完成后，这一片黑影
+## 就整群消失 —— 玩家看得到的「这里还能不能钓」和规则层「这条鱼还在不在」始终一致。
+##
+## 入账走 FishingService 的原子端口（鱼种是区域预锁的那一条，可能是 `fish_snapper` 这类新鱼种），
+## 反馈（头顶浮层 / toast）由主场景 `_on_fishing_resolved` 按真实鱼种发一次，这里一概不发。
+##
+## 调用顺序由主场景保证：**先**由 FishingService 完成结算（入账 / 体力），**成功后**才调这里。
+## 结算失败（背包满、体力见底）时不能调用 —— 鱼群必须留在水里，玩家可以再试。
+func deplete_school(school: Dictionary) -> bool:
 	if is_busy() or not schools.has(school): return false
 	_collection_busy = true
 	var root: Node3D = school.root
 	var slot := str(school.get("slot", ""))
-	if not _receive_reward({"fish": 1}):
-		blocked.emit("背包已满，先把物品存入仓库")
-		_collection_busy = false
-		return false
 	schools.erase(school)
-	root.queue_free()
-	# 先提交完整目标状态，再发布成功；监听器不能保存半笔收获。
+	if is_instance_valid(root): root.queue_free()
+	# 补货口径：鱼群当天不再生（次日清晨随整片海域刷新）。
 	if ocean_enabled: ocean.collect(slot, true, _rng)
 	else: _pending_fish.append(_rng.randf_range(14.0,30.0))
-	fish_collected.emit("鱼群")
 	_collection_busy = false
 	return true
 
@@ -464,10 +497,27 @@ func pick(screen_pos: Vector2, cam: Camera3D, radius := 26.0) -> Dictionary:
 		var root: Node3D = s.root
 		if cam.is_position_behind(root.global_position):
 			continue
-		# 鱼群整条沉在浪面之下（fish_school_visual.SUBMERGE + 半高 ≈ 0.5 m），
-		# 点击锚点跟着挪到鱼身上；仍按水面位置取锚点会偏出小半米。
-		var sp2: Vector2 = cam.unproject_position(root.global_position - Vector3.UP * 0.45)
-		var d2: float = sp2.distance_to(screen_pos)
+		# 逐条鱼投影取最近，而不是只按群中心判。
+		#
+		# 2026-12-10 间距按体长拉开后群半径到 4.7 m（29 m 机位下约 235 像素），
+		# 仍只按群中心取锚点，点边缘那条鱼会落空 —— 玩家明明点在水里的黑影上却没反应。
+		# 逐条投影同时解决两件事：沉深 3–5 m 的纵向偏移自动跟着鱼走（每条鱼自己的高度），
+		# 也不再需要「群中心下沉多少」这个写死的偏移量。
+		var d2 := INF
+		var sp2 := Vector2.ZERO
+		for f in root.fish:
+			var node := f as Node3D
+			if node == null or cam.is_position_behind(node.global_position):
+				continue
+			var fp: Vector2 = cam.unproject_position(node.global_position)
+			var fd: float = fp.distance_to(screen_pos)
+			if fd < d2:
+				d2 = fd
+				sp2 = fp
+		if d2 == INF:
+			# 鱼还没建出来（读档 / 补货的同一帧）：退回群中心，至少点得中这一片。
+			sp2 = cam.unproject_position(root.global_position - Vector3.UP * FishVisual.anchor_drop())
+			d2 = sp2.distance_to(screen_pos)
 		if d2 < best_d:
 			best_d = d2
 			best = {"type": "fish", "item": s, "screen": sp2}
@@ -505,7 +555,15 @@ func to_dict() -> Dictionary:
 		var item := {"id":c.id,"slot":c.get("slot",""),"kind":c.kind,"base":[c.base.x,c.base.y,c.base.z],"phase":c.phase,"yaw":c.yaw}
 		if c.kind == "planks": item.wood_amount = int(c.get("wood_amount", 3))
 		cargo.append(item)
-	for c in schools: fish.append({"id":c.id,"slot":c.get("slot",""),"base":[c.base.x,c.base.y,c.base.z],"phase":c.phase,"count":c.fish.size()})
+	# `species` / `length_cm` 是这个钓点预锁的渔获：黑影按它缩放，抛竿时原样交给规则层。
+	# 字段名刻意避开 `kind` —— save_schema 用「有没有 kind」区分漂流物资与鱼群槽位。
+	for c in schools:
+		var entry := {"id":c.id,"slot":c.get("slot",""),"base":[c.base.x,c.base.y,c.base.z],"phase":c.phase,"count":c.fish.size()}
+		var species := str(c.get("species", ""))
+		if species != "":
+			entry.species = species
+			entry.length_cm = float(c.get("length_cm", 0.0))
+		fish.append(entry)
 	var result := {"crates":cargo,"schools":fish,"pending":_pending.duplicate(),"pending_fish":_pending_fish.duplicate(),"rng":str(_rng.state),"fish_rng":str(_fish_rng.state),"next_id":_next_id,"anchor":_anchor_index,"elapsed":_t}
 	if ocean_enabled: result.ocean = ocean.to_dict()
 	return result
@@ -536,8 +594,12 @@ func from_dict(data: Dictionary) -> void:
 		var base := Vector3(c.base[0],c.base[1],c.base[2])
 		mesh.position=base
 		add_child(mesh)
-		mesh.build(_fish_rng,int(c.count),float(c.phase))
-		schools.append({"id":int(c.id),"slot":str(c.get("slot","")),"root":mesh,"base":base,"phase":float(c.phase),"fish":mesh.fish})
+		# 旧档没有 species / length_cm：build 收到空串按中等体型给，规则层抛竿时现 roll。
+		var species := str(c.get("species", ""))
+		var length_cm := float(c.get("length_cm", 0.0))
+		mesh.build(_fish_rng,int(c.count),float(c.phase),species,length_cm)
+		schools.append({"id":int(c.id),"slot":str(c.get("slot","")),"root":mesh,"base":base,"phase":float(c.phase),
+			"fish":mesh.fish,"species":species,"length_cm":length_cm})
 	_pending.assign(data.get("pending",[]));_pending_fish.assign(data.get("pending_fish",[]))
 	_rng.state=int(data.rng);_fish_rng.state=int(data.fish_rng)
 	_next_id=int(data.next_id);_anchor_index=int(data.anchor);_t=float(data.elapsed)

@@ -23,6 +23,15 @@ var _camera_label: Label
 var _notice: Label
 var _keepsake_panel: PanelContainer
 var _keepsake_hint: Label
+var _bag_panel: PanelContainer
+var _left_column: VBoxContainer
+var _bag_title: Label
+var _bag_buttons: Array[Button] = []
+var _bag_discard: Button
+var _bag_selected := -1
+var _bag_signature := ""
+var _bag_locked := false
+var _surface_button: Button
 var _notice_left := 0.0
 var _oxygen := -1.0
 var _depth := 0.0
@@ -36,6 +45,9 @@ func _ready() -> void:
 	_build_hud()
 	if is_instance_valid(session) and session.has_signal("message"):
 		session.message.connect(_on_message)
+	if is_instance_valid(session) and session.has_signal("bag_changed"):
+		session.bag_changed.connect(_refresh_bag)
+	_refresh_bag()
 
 func _build_hud() -> void:
 	var root := Control.new()
@@ -45,8 +57,14 @@ func _build_hud() -> void:
 	add_child(root)
 
 	var map_panel := _panel(PANEL, Vector2(360, 148))
-	map_panel.position = Vector2(24, 22)
-	root.add_child(map_panel)
+	# 状态与电包共用左侧一列，随内容自然增高，不靠写死坐标互相压住。
+	_left_column = VBoxContainer.new()
+	_left_column.name = "LeftColumn"
+	_left_column.position = Vector2(24, 22)
+	_left_column.add_theme_constant_override("separation", 10)
+	_left_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_left_column)
+	_left_column.add_child(map_panel)
 	var map_body := VBoxContainer.new()
 	map_body.add_theme_constant_override("separation", 3)
 	map_panel.add_child(map_body)
@@ -69,9 +87,12 @@ func _build_hud() -> void:
 	_notice.visible = false
 	map_body.add_child(_notice)
 
-	var command_panel := _panel(PANEL_SOFT, Vector2(568, 78))
+	# 水下只留「上浮」一枚入口：其余游动/头灯仍走键盘，不再并排占屏。
+	# 深处点击不会瞬移，会先自动往水面游，到可上浮范围再自动交接可见上浮。
+	var command_panel := _panel(PANEL_SOFT, Vector2(150, 78))
+	command_panel.name = "DiveCommandPanel"
 	command_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	command_panel.offset_left = -592.0
+	command_panel.offset_left = -174.0
 	command_panel.offset_top = 22.0
 	command_panel.offset_right = -24.0
 	command_panel.offset_bottom = 100.0
@@ -79,13 +100,18 @@ func _build_hud() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 7)
 	command_panel.add_child(top)
-	for entry in [["surface", "上浮", _surface], ["rise", "上游", _rise], ["descend", "下潜", _descend], ["lamp", "头灯", _lamp], ["cancel", "取消游动", _cancel]]:
-		var button := _button(entry[1], Vector2(103, 50))
-		# 游动热键不可被上次点击留下的按钮焦点吞掉/重复触发。
-		button.focus_mode = Control.FOCUS_NONE
-		button.pressed.connect(entry[2])
-		command_buttons[entry[0]] = button
-		top.add_child(button)
+	var surface_button := _button("上浮", Vector2(0, 50))
+	surface_button.name = "DiveSurfaceButton"
+	# 游动热键不可被上次点击留下的按钮焦点吞掉/重复触发。
+	surface_button.focus_mode = Control.FOCUS_NONE
+	surface_button.add_theme_font_size_override("font_size", 19)
+	surface_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	surface_button.pressed.connect(_surface)
+	command_buttons["surface"] = surface_button
+	_surface_button = surface_button
+	top.add_child(surface_button)
+
+	_build_bag_panel()
 
 	var oxygen_panel := _panel(PANEL, Vector2(326, 88))
 	oxygen_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
@@ -117,21 +143,6 @@ func _build_hud() -> void:
 	_oxygen_bar.add_theme_stylebox_override("background", _bar_style(TRACK, 7))
 	_oxygen_bar.add_theme_stylebox_override("fill", _bar_style(Cozy.TEAL, 7))
 	oxygen_body.add_child(_oxygen_bar)
-
-	var hint_panel := _panel(PANEL_SOFT, Vector2(350, 148))
-	hint_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	hint_panel.offset_left = -374.0
-	hint_panel.offset_top = -172.0
-	hint_panel.offset_right = -24.0
-	hint_panel.offset_bottom = -24.0
-	root.add_child(hint_panel)
-	var hint_body := VBoxContainer.new()
-	hint_body.add_theme_constant_override("separation", 3)
-	hint_panel.add_child(hint_body)
-	hint_body.add_child(_label("操控提示", 16, Cozy.GOLD))
-	var hints := _label("WASD 游动 / E 或空格 上游\nQ 或 Ctrl 下潜 / Shift 加速\n右键 环视 / 滚轮 远近 / F 头灯\n左键短点自动游", 16, CREAM)
-	hints.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_body.add_child(hints)
 
 	_keepsake_panel = _panel(PANEL, Vector2(324, 44))
 	_keepsake_panel.name = "KeepsakePickupCue"
@@ -172,6 +183,98 @@ func _build_hud() -> void:
 			_return_button = button
 	_menu.hide()
 
+## 潜水电包：8 格固定槽位，显示本次下潜捞到的物品与丢弃操作。
+func _build_bag_panel() -> void:
+	_bag_panel = _panel(PANEL_SOFT, Vector2(360, 190))
+	_bag_panel.name = "DiveBagPanel"
+	# 与上方状态面板同宽，左列不出现一宽一窄的错位。
+	_bag_panel.size_flags_horizontal = Control.SIZE_FILL
+	_left_column.add_child(_bag_panel)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 5)
+	_bag_panel.add_child(body)
+	var head := HBoxContainer.new()
+	body.add_child(head)
+	_bag_title = _label("潜水电包 0/8", 16, CREAM)
+	_bag_title.name = "DiveBagTitle"
+	head.add_child(_bag_title)
+	var grid := GridContainer.new()
+	grid.name = "DiveBagSlots"
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 5)
+	grid.add_theme_constant_override("v_separation", 5)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	body.add_child(grid)
+	var capacity := 8
+	if is_instance_valid(session) and session.has_method("dive_bag_capacity"):
+		capacity = int(session.dive_bag_capacity())
+	for i in capacity:
+		var slot := _button("", Vector2(66, 54))
+		slot.name = "DiveBagSlot%d" % i
+		slot.focus_mode = Control.FOCUS_NONE
+		slot.toggle_mode = true
+		slot.disabled = true
+		slot.add_theme_font_size_override("font_size", 19)
+		slot.add_theme_color_override("font_disabled_color", MUTED)
+		slot.add_theme_color_override("font_pressed_color", Cozy.INK)
+		# 空格与不可操作态保持同款暗色凹槽，不退回引擎默认主题。
+		slot.add_theme_stylebox_override("disabled", _slot_style(TRACK))
+		slot.pressed.connect(_select_bag.bind(i))
+		grid.add_child(slot)
+		_bag_buttons.append(slot)
+	_bag_discard = _button("丢弃选中", Vector2(0, 34))
+	_bag_discard.name = "DiveBagDiscard"
+	_bag_discard.focus_mode = Control.FOCUS_NONE
+	_bag_discard.disabled = true
+	_bag_discard.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bag_discard.add_theme_font_size_override("font_size", 15)
+	# 没有选中物品时按钮仍要看清文字：给暗底而不是整块近黑。
+	var idle := Cozy.surface(Color(0.72, 0.80, 0.78, 0.9), 16)
+	idle.shadow_size = 0
+	_bag_discard.add_theme_stylebox_override("disabled", idle)
+	_bag_discard.add_theme_color_override("font_disabled_color", Color(0.14, 0.24, 0.24, 0.72))
+	_bag_discard.pressed.connect(_discard_bag)
+	body.add_child(_bag_discard)
+
+
+func _select_bag(index: int) -> void:
+	if not is_instance_valid(session) or get_tree().paused or bool(session.switching): return
+	_bag_selected = -1 if _bag_selected == index else index
+	_refresh_bag()
+
+
+func _discard_bag() -> void:
+	if not is_instance_valid(session) or get_tree().paused or bool(session.switching) or _bag_selected < 0: return
+	var result: Dictionary = session.discard_bag_entry(_bag_selected)
+	if not result.get("ok", false):
+		_on_message(str(result.get("reason", "这格物品不能丢弃")))
+	_bag_selected = -1
+	_refresh_bag()
+
+
+func _refresh_bag() -> void:
+	if not is_instance_valid(session) or not session.has_method("dive_bag_entries"): return
+	var entries: Array = session.dive_bag_entries()
+	_bag_signature = str(session.dive_bag_signature())
+	_bag_title.text = "潜水电包 %d/%d" % [int(session.dive_bag_slots()), int(session.dive_bag_capacity())]
+	if _bag_selected >= entries.size(): _bag_selected = -1
+	for i in _bag_buttons.size():
+		var slot := _bag_buttons[i]
+		if i < entries.size():
+			var row: Dictionary = entries[i]
+			var count := int(row.count)
+			slot.text = str(row.icon) + (("\n×%d" % count) if count > 1 else "")
+			slot.tooltip_text = str(row.label)
+			slot.disabled = _bag_locked
+			slot.button_pressed = i == _bag_selected
+		else:
+			slot.text = ""
+			slot.tooltip_text = ""
+			slot.disabled = true
+			slot.button_pressed = false
+	_bag_discard.disabled = _bag_locked or _bag_selected < 0
+
+
 func _panel(color: Color, minimum: Vector2) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = minimum
@@ -195,6 +298,11 @@ func _button(text: String, minimum: Vector2) -> Button:
 	button.add_theme_stylebox_override("normal", Cozy.surface(CREAM, 16))
 	button.add_theme_stylebox_override("hover", Cozy.surface(Cozy.GOLD, 16))
 	button.add_theme_stylebox_override("pressed", Cozy.surface(Cozy.MINT, 16))
+	# 冻结/空槽时用同款暗底，不退回引擎默认灰块。
+	var dim := Cozy.surface(Color(0.10, 0.22, 0.24, 0.72), 16)
+	dim.shadow_size = 0
+	button.add_theme_stylebox_override("disabled", dim)
+	button.add_theme_color_override("font_disabled_color", Color(0.72, 0.82, 0.80, 0.75))
 	var focus := Cozy.surface(Color.TRANSPARENT, 16)
 	focus.border_color = Cozy.TEAL
 	focus.set_border_width_all(2)
@@ -221,6 +329,13 @@ func _bar_style(color: Color, radius: int) -> StyleBoxFlat:
 	style.anti_aliasing = true
 	return style
 
+
+## 电包格子：有货是奶油底，空格是暗色凹槽，选中时描青边。
+func _slot_style(color: Color) -> StyleBoxFlat:
+	var style := Cozy.surface(color, 12)
+	style.shadow_size = 0
+	return style
+
 func _on_message(text: String) -> void:
 	_notice.text = text
 	_notice_left = 3.0
@@ -231,6 +346,18 @@ func _process(delta: float) -> void:
 	for button in command_buttons.values(): button.disabled = frozen
 	for button in menu_buttons.values(): button.disabled = frozen
 	if frozen and _menu.visible: _resume()
+	# 上浮入口始终可点：深处只是先自动往水面游，不再把按钮调暗成不可用。
+	var surfacing := session.has_method("auto_surfacing") and bool(session.auto_surfacing())
+	if _surface_button != null:
+		var wanted := "上浮中" if surfacing else "上浮"
+		if _surface_button.text != wanted: _surface_button.text = wanted
+	var bag_locked := frozen or get_tree().paused
+	if bag_locked != _bag_locked:
+		_bag_locked = bag_locked
+		_refresh_bag()
+	elif not bag_locked and session.has_method("dive_bag_signature") \
+			and str(session.dive_bag_signature()) != _bag_signature:
+		_refresh_bag()
 	_update_keepsake_hint(frozen or get_tree().paused)
 	if not is_instance_valid(session.runtime):
 		return
@@ -247,6 +374,9 @@ func _update_keepsake_hint(blocked: bool) -> void:
 	if not blocked and session.has_method("keepsake_runtime"):
 		var keepsakes: Node = session.keepsake_runtime()
 		if is_instance_valid(keepsakes): text = keepsakes.pickup_hint()
+	if text.is_empty() and not blocked and session.has_method("material_runtime"):
+		var materials: Node = session.material_runtime()
+		if is_instance_valid(materials): text = materials.pickup_hint()
 	if _keepsake_hint.text != text: _keepsake_hint.text = text
 	_keepsake_panel.visible = not text.is_empty()
 
@@ -343,19 +473,3 @@ func _surface() -> void:
 	_resume()
 	if is_instance_valid(session):
 		session.surface()
-
-func _rise() -> void:
-	if not get_tree().paused and is_instance_valid(session) and is_instance_valid(session.runtime):
-		session.swim_to(session.runtime.diver_pos + Vector3.UP * 3.0)
-
-func _descend() -> void:
-	if not get_tree().paused and is_instance_valid(session) and is_instance_valid(session.runtime):
-		session.swim_to(session.runtime.diver_pos + Vector3.DOWN * 3.0)
-
-func _lamp() -> void:
-	if not get_tree().paused and is_instance_valid(session):
-		session.toggle_lamp()
-
-func _cancel() -> void:
-	if not get_tree().paused and is_instance_valid(session):
-		session.cancel_navigation()

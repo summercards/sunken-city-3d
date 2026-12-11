@@ -6,6 +6,9 @@ const ConstructionAnimation := preload("res://src/building/construction_animatio
 const CONSTRUCTION := &"construction"
 const ACTOR_SOLID := 8192
 const FPS := 30.0
+const SAFETY_GUARD_HEIGHT := 1.10
+const SAFETY_GUARD_THICKNESS := 0.16
+const SAFETY_GUARD_BELOW := 0.40 # Reach the lower side of the raised west terrace.
 
 @onready var _player: AnimationPlayer = $BuildingAnimation
 @onready var _ground: Node3D = $WalkAreas/Walk_rooftop_ranch_access
@@ -13,6 +16,7 @@ var _done := {}
 var _running := &""
 var _parts: Dictionary = {}
 var _floors: Array[CollisionShape3D] = []
+var _guards_by_area: Dictionary = {}
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -21,6 +25,7 @@ func _ready() -> void:
 	for floor in $Models.find_children("Floor", "CollisionShape3D", true, false):
 		if floor.get_meta("walk_surface", false):
 			_floors.append(floor)
+	_make_safety_guards()
 	var library := AnimationLibrary.new()
 	for area: String in LAYOUT.data.clips:
 		var window: Array = LAYOUT.data.clips[area].frames
@@ -93,6 +98,71 @@ func restored_footing(saved_point: Vector3, actor: CharacterBody3D) -> Vector3:
 func _ruin_growth(area: StringName) -> Node3D:
 	return get_node_or_null(NodePath("Models/RuinVegetation/Regions/" + area)) as Node3D
 
+## Damaged roof tiles are visible but have no floor collider until repaired. Keep a
+## low-profile perimeter guard at their authored final footprint so the capsule
+## cannot step into the missing tile and fall through the roof. The guard is
+## removed only when that tile's repair clip finishes; it never fills the hole or
+## changes the authored walk surface.
+func _make_safety_guards() -> void:
+	var holder := Node3D.new()
+	holder.name = "DamagedRoofSafetyGuards"
+	# Use Models coordinates without putting the guards in the water-blocker scan.
+	holder.transform = $Models.transform
+	add_child(holder)
+	for part: Dictionary in LAYOUT.data.placements:
+		var settled: Array = part.states.back()
+		if not str(part.key).begins_with("deck_tile_") or not settled[4]:
+			continue
+		var floor := $Models.get_node(NodePath(str(part.node) + "/Solid/Floor")) as CollisionShape3D
+		var solid := floor.get_parent() as StaticBody3D
+		if solid.collision_layer != 0:
+			continue
+		var p: Array = settled[1]
+		var q: Array = settled[2]
+		var s: Array = settled[3]
+		var pose := Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized())
+			.scaled_local(Vector3(s[0], s[1], s[2])), Vector3(p[0], p[1], p[2]))
+		pose = pose * solid.transform * floor.transform
+		var faces := (floor.shape as ConcavePolygonShape3D).get_faces()
+		var bounds := AABB(pose * faces[0], Vector3.ZERO)
+		for vertex in faces:
+			bounds = bounds.expand(pose * vertex)
+		var guard := StaticBody3D.new()
+		guard.name = str(part.node)
+		guard.collision_layer = ACTOR_SOLID
+		guard.collision_mask = 0
+		guard.set_meta("repair_area", StringName(part.area))
+		guard.position = bounds.get_center()
+		guard.position.y += (SAFETY_GUARD_HEIGHT - SAFETY_GUARD_BELOW) * 0.5
+		holder.add_child(guard)
+		var thickness := SAFETY_GUARD_THICKNESS
+		var height := SAFETY_GUARD_HEIGHT + SAFETY_GUARD_BELOW
+		var along_x := Vector3(bounds.size.x + thickness, height, thickness)
+		var along_z := Vector3(thickness, height, bounds.size.z)
+		_add_guard_shape(guard, "PositiveZ", along_x, Vector3.BACK * bounds.size.z * 0.5)
+		_add_guard_shape(guard, "NegativeZ", along_x, Vector3.FORWARD * bounds.size.z * 0.5)
+		_add_guard_shape(guard, "PositiveX", along_z, Vector3.RIGHT * bounds.size.x * 0.5)
+		_add_guard_shape(guard, "NegativeX", along_z, Vector3.LEFT * bounds.size.x * 0.5)
+		var area := StringName(part.area)
+		if not _guards_by_area.has(area):
+			_guards_by_area[area] = []
+		_guards_by_area[area].append(guard)
+
+func _add_guard_shape(body: StaticBody3D, name: String, size: Vector3, offset: Vector3) -> void:
+	var shape_node := CollisionShape3D.new()
+	shape_node.name = name
+	var shape := BoxShape3D.new()
+	shape.size = size
+	shape_node.shape = shape
+	shape_node.position = offset
+	body.add_child(shape_node)
+
+func _disable_safety_guards(area: StringName) -> void:
+	for guard: StaticBody3D in _guards_by_area.get(area, []):
+		guard.collision_layer = 0
+		guard.queue_free()
+	_guards_by_area.erase(area)
+
 func _add_construction(clip: Animation, node: Node3D, states: Array, start: int) -> void:
 	var first: Array = states.front()
 	var final: Array = states.back()
@@ -119,6 +189,7 @@ func _finish_repair(area: StringName) -> void:
 		var solid := node.get_node_or_null("Solid") as StaticBody3D
 		if solid != null:
 			solid.collision_layer = ACTOR_SOLID if node.visible else 0
+	_disable_safety_guards(area)
 	_done[area] = true
 	_update_walk_surface()
 	rebuild_ground(_ground)

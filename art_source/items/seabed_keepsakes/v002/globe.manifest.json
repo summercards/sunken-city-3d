@@ -1,0 +1,108 @@
+{
+  "asset_id": "SEA-ITEM-KEEPSAKE-GLOBE",
+  "name": "地球仪",
+  "asset_key": "globe",
+  "domain": "items",
+  "category": "keepsake",
+  "category_label": "收藏品",
+  "stage": "runtime_asset_verified",
+  "version": "v002",
+  "source": "art_source/items/seabed_keepsakes/v002/globe.blend",
+  "source_sha256": "f6426e8ff27964361915e1f5e99b8a077e1c14443ce82f1ade95aa424626bc57",
+  "manifest": "art_source/items/seabed_keepsakes/v002/globe.manifest.json",
+  "runtime_path": "godot/assets/models/items/keepsakes/v002/globe.glb",
+  "runtime_sha256": "de179cca42161ccab515779d368e5e0b732bb57b480335aca4f0cb5070f4a480",
+  "prefab": "godot/scenes/components/items/keepsakes/v002/globe.tscn",
+  "prefab_sha256": "6113a3b04140e89e1a557a34d666c78276b37129a70db137a3f439505e7f544d",
+  "license": "project_authored_original_geometry_shared_project_palette",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "包装提供形状模板；运行服务将其转挂刚体",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-KEEPSAKE"
+  ],
+  "gameplay_integration": "main_and_dive_v002",
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-KEEPSAKE-GLOBE",
+  "master": "art_source/items/seabed_keepsakes/v001/seabed_keepsakes.blend",
+  "plan": "art_source/items/seabed_keepsakes/v001/component_plan.json",
+  "source_palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "runtime_palette": "res://assets/textures/shared/sea_cozy_8x8_512.png",
+  "godot_scene": "res://scenes/components/items/keepsakes/v002/globe.tscn",
+  "hold_position_m": [
+    -0.066,
+    0.074,
+    0.004
+  ],
+  "collision": {
+    "type": "BoxShape3D",
+    "position_m": [
+      0,
+      0.177806,
+      0
+    ],
+    "size_m": [
+      0.228036,
+      0.355612,
+      0.244
+    ]
+  },
+  "parts": 7,
+  "polygons": 940,
+  "triangles": 1944,
+  "blender_bounds": [
+    [
+      -0.13413861393928528,
+      -0.12200000137090683,
+      0.0
+    ],
+    [
+      0.13413861393928528,
+      0.12200000137090683,
+      0.37432876229286194
+    ]
+  ],
+  "godot_bounds": [
+    [
+      -0.13413861393928528,
+      0.0,
+      -0.12200000137090683
+    ],
+    [
+      0.13413861393928528,
+      0.37432876229286194,
+      0.12200000137090683
+    ]
+  ],
+  "roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "geometry_sha256": "de179cca42161ccab515779d368e5e0b732bb57b480335aca4f0cb5070f4a480",
+  "rotor": {
+    "object": "海洋与大陆拼格",
+    "node": "globe_Rotor_Matte",
+    "center_m": [
+      0.0121901,
+      0.228,
+      0.0
+    ],
+    "axis_m": [
+      0.31456656061611776,
+      0.9492354180824408,
+      0.0
+    ],
+    "base_bounds_m": [
+      [
+        -0.13413861393928528,
+        0.0,
+        -0.12200000137090683
+      ],
+      [
+        0.13413861393928528,
+        0.37432876229286194,
+        0.12200000137090683
+      ]
+    ]
+  }
+}

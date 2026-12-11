@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+; SEA-SCENE-SUNROOM-UNDERWATER-REGION：家园海底海草的种植点。
+;
+; 三类丛（各自用不同的选点探针，**全部直接用生产种植器试种**，不自己复刻判据）：
+;   · 街面沙地丛（8 个，sand_only = true）—— tools/_probe_seaweed_sites.gd
+;   · 屋顶 / 露台丛（11 个，sand_only = false）—— tools/_probe_roof_sites.gd
+;   · 墙面附着丛（6 个，wall_attach = true）—— tools/_probe_wall_patch_sites.gd
+; 改城市布局 / 沙层 / 种植器筛选逻辑后重跑对应探针。
+;
+; —— 街面沙地丛的判据 ——
+;   · 试种 60 株全部种上，且被筛掉的株位不超过试种数的 1.2 倍
+;     （筛太多 = 沙斑远小于圆盘，真正种满时草丛会缩成一小撮）
+;   · 实际株位里最近的一株离珊瑚 2.0–4.5 m —— 草铺到珊瑚脚下，两种东西读成同一片礁区
+;   · 两丛之间至少隔 16 m，铺开成几片而不是连成一条绿带
+;   · 只在街面那一层（沙面 y ≤ -14）；上方 5 m 无遮挡
+;   · |x|、|z| ≤ 84 —— 围挡把玩家挡在 85–96 m，城外种了也看不到
+;
+; ⚠️ 种植器会筛掉三类株位（sand_only = true 时）：
+;     1. 不在沙斑里（沙斑深度 < sand_min_depth）
+;     2. 沙面低于株位地面 —— 沙层是纯视觉、不建碰撞，被铺装顶穿就是看不见，
+;        草会读成「直接长在绿色铺装上」
+;     3. 沙面高出株位地面太多 —— 株位在下层、沙在上层平台，草被埋进沙里
+;   所以「草站在沙里」和「草贴着珊瑚」不冲突：半径可以放得比沙斑大，边缘跟着沙斑毛边走。
+;
+; —— 屋顶 / 露台丛的判据（sand_only = false）——
+; ⚠️ 「屋顶 / 露台」和「街面」的真正区别**不是高度，是有没有沙**：
+;   沙层只铺在街面那一层（实测沙面 y ≈ -22.5 / -17.7），屋顶 / 露台 / 桥面是干的铺装。
+;   所以判据是「株位脚下没有沙层网格」—— 用沙层烘焙产物直接问，不靠高度阈值猜。
+;   （第一次用 y > -14 当屋顶判据，结果 176 个候选全是街面 —— 街面就在 -22 ~ -14 之间。）
+;   · 试种 60 株取 ≥ 54，且 ≥ 90% 株位与中心同层、≥ 90% 脚下无沙
+;   · 顶面上方 4 m 无遮挡（不种进骑楼 / 桥下 / 屋檐下）
+;   · 两丛之间至少隔 12 m
+; ⚠️ 布置时必须开 require_same_level = true：屋顶探针只把「≥ 90% 同层」当**统计量**，
+;   实测正式丛里仍有 4 / 612 株从屋顶外沿掉到十几米下的街面沙里。
+;   开着这一项它才是**硬约束**，否则屋顶上会莫名多出一撮读不出归属的草。
+;
+; —— 墙面附着丛的判据（wall_attach = true）——
+; ⚠️ 沉没城市的碰撞体是 ConcavePolygonShape3D + backface_collision = true，
+;   射线会打到背面，而引擎把背面命中的法线翻向射线来向
+;   （tools/_probe_wall_normals.gd 实测 427/427 恒迎着射线）—— **法线分不出外墙和内墙**。
+;   街区网格又是单面 underwater_culled.gdshader，从建筑内部往外看墙是透的，
+;   所以「种在屋里」的草会透过墙被玩家看见。种植器靠**三道外侧净空判据**挡住：
+;     A 命中点外侧球体净空（wall_clearance = 0.24，球心 0.26 → 覆盖 [0.02, 0.50]）
+;       —— 挡掉薄片 / 建筑内部构件
+;     B 外侧水平 2 m 净空 —— 挡掉墙角 / 柱子背面
+;     C 外侧 45° 上行 60 m 净空 —— **挡掉「屋里」，是主力判据**
+;   tools/_probe_wall_sites.gd 实测：29051 次命中里只有 5078 次（17.5%）过得了三道判据。
+;   ⚠️ 上一轮（2026-12-10）A 之外还多一枪「贴墙球」，球心 = 半径与墙面**相切** ——
+;     tools/_probe_wall_clearance.gd 实测平整外墙假阳性 60.2%（3604 / 5989），
+;     _wall_ready() 的 32 次尝试每次 40% 存活 → 0.4³² ≈ 0，6 丛里整丛打空 3 丛；
+;     留缝之后它又被 A 球内切包住（[0.02, 0.50] ⊃ [0.02, 0.22]），恒冗余、一枪不多打。
+;     那一枪已删除。贴着墙面 0–2 cm 那一层任何不碰墙自身的球都查不到，几何上做不到。
+;   · 株位必须落在种植圆盘内（否则水平射线会一路吸到 40 m 外的墙上）
+;   · 株位离墙根 0.6–9.0 m（贴地太近会和街面的丛叠成一坨）
+;   · ≥ 90% 株位的外法线水平分量 > 0.5（不是打在天花板 / 屋檐底）
+;   · 试种 40 株取 ≥ 30；两丛之间至少隔 18 m
+;
+; 方位口径（与 tests/test_sunroom_underwater_region.gd 的 far-fog 机位一致）：
+;   北 = -Z，西 = -X，东 = +X，南 = +Z。y ≈ -22.5 是下层街面，y ≈ -17.7 是上层街道。
+;
+; ⚠️ 节点 y 只是「从哪儿开始往下找地面」，不要求摆准：
+;   地面丛先在中心点探一次拿 floor_y，之后每株都从 floor_y + probe_up 往下打真实碰撞。
+;   墙面丛的株位高度是「中心点下方地面 + wall_min_height ~ wall_max_height」。
+; ⚠️ 接地打的是**物理碰撞**（玩家踩的城市铺装），不是 Terrain3D：
+;   实测城市 220×220 m 内 Terrain3D 沙面露出 0 处。沙层是纯视觉、不建碰撞，
+;   所以草根会埋在沙面下 9–14 cm（沙厚）—— 草从沙里长出来，这是对的。
+;
+; sand_min_depth = 2.0 显式写出（不靠脚本默认值）：
+;   对齐 shaders/seabed_sand.gdshader 的 discard 条件
+;   `dist < 1.0 || dist + jitter * edge_noise < edge_width`（默认 edge_width=2.0、edge_noise=1.1，
+;   jitter 幅度约 ±1.0 m）—— dist 在 1.0–2.0 之间是「概率出沙」带，
+;   设 1.2 会让 3–17% 的株位站在着色器其实会丢掉的边缘上。
+;
+; 株数按试种通过率反推：试种全过 → 按 1.1 株/m² × 圆盘内可种面积取整。
+; min_spacing 0.34 m、面片宽 = 株高 × 0.36，再密就读成一片绿墙。
+;
+; 位置以用户手动摆放为准：直接拖这些节点即可，center 保持 ZERO。
+
+[ext_resource type="Script" path="res://src/diving/seaweed_patch.gd" id="1_weed"]
+
+[node name="SeaweedLayout" type="Node3D"]
+metadata/visual_only = true
+metadata/category = "seaweed_patches"
+metadata/coordinate_space = "world_reference_identity_parent"
+metadata/grounding_owner = "self_physics_ray"
+metadata/collision = false
+metadata/interactive = false
+metadata/blocks_water = false
+metadata/note = "每丛一个 SeaweedPatch：运行时按物理射线接地并切三档 LOD；三类丛分别由 tools/_probe_seaweed_sites.gd（街面沙地）、_probe_roof_sites.gd（屋顶）、_probe_wall_patch_sites.gd（墙面）选出；改城市布局或沙层后重跑"
+
+; ———————————————————————————————————————————— 街面沙地丛（8）
+
+[node name="NorthEastGateTuft" type="Node3D" parent="."]
+position = Vector3(56, -17.69, -84)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 90
+seed_value = 5134
+height_min = 1.4
+height_max = 2.4
+forms = PackedInt32Array(2, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "上层东北街口：矮一些的宽叶 + 鹿角草"
+metadata/site_measure = "试种 60/60，筛沙外 15 / 筛沙埋 24，最近株离珊瑚 3.6 m"
+
+[node name="NorthWestMeadow" type="Node3D" parent="."]
+position = Vector3(-40, -22.30, -72)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 88
+seed_value = 5182
+height_min = 2.0
+height_max = 3.4
+forms = PackedInt32Array(0, 1)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "下层西北街面：长带大叶藻 + 细长丝带草，成片的高草"
+metadata/site_measure = "试种 60/60，筛沙外 62 / 筛沙埋 0，最近株离珊瑚 2.6 m"
+
+[node name="NorthPlazaMeadow" type="Node3D" parent="."]
+position = Vector3(-8, -22.30, -64)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 104
+seed_value = 5101
+height_min = 2.2
+height_max = 3.6
+forms = PackedInt32Array(0, 1)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "下层北侧最大的整片沙斑（试种零拒绝）：长带 + 丝带草"
+metadata/site_measure = "试种 60/60，筛沙外 0 / 筛沙埋 0，最近株离珊瑚 4.0 m"
+
+[node name="NorthEastDrift" type="Node3D" parent="."]
+position = Vector3(84, -17.72, -60)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 92
+seed_value = 5145
+height_min = 1.8
+height_max = 3.0
+forms = PackedInt32Array(0, 1)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "上层东北角：长带 + 丝带草"
+metadata/site_measure = "试种 60/60，筛沙外 14 / 筛沙埋 13，最近株离珊瑚 4.4 m"
+
+[node name="CentreNorthGrove" type="Node3D" parent="."]
+position = Vector3(-8, -22.53, -28)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 96
+seed_value = 5193
+height_min = 1.9
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "下层中心偏北（玩家下潜的终点附近）：长带 + 丝带 + 宽叶"
+metadata/site_measure = "试种 60/60，筛沙外 21 / 筛沙埋 0，最近株离珊瑚 4.1 m"
+
+[node name="BaseFootingGrove" type="Node3D" parent="."]
+position = Vector3(20, -22.53, -12)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 98
+seed_value = 5123
+height_min = 1.8
+height_max = 3.2
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "下层基座附近：四种形态全开"
+metadata/site_measure = "试种 60/60，筛沙外 16 / 筛沙埋 0，最近株离珊瑚 2.5 m"
+
+[node name="EastStreetKelp" type="Node3D" parent="."]
+position = Vector3(60, -17.50, -4)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 100
+seed_value = 5112
+height_min = 1.6
+height_max = 2.8
+forms = PackedInt32Array(0, 2, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "上层东侧街道：宽叶海带幼株和分叉鹿角草与珊瑚混长"
+metadata/site_measure = "试种 60/60，筛沙外 7 / 筛沙埋 2，最近株离珊瑚 3.1 m"
+
+[node name="WestRoadEdge" type="Node3D" parent="."]
+position = Vector3(-84, -17.72, 12)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 90
+seed_value = 5156
+height_min = 1.6
+height_max = 2.8
+forms = PackedInt32Array(0, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "上层西侧路边：长带 + 鹿角草"
+metadata/site_measure = "试种 60/60，筛沙外 16 / 筛沙埋 15，最近株离珊瑚 4.1 m"
+
+; ———————————————————————————————————————————— 屋顶 / 露台丛（11）
+; 位置由 tools/_probe_roof_sites.gd 选出：试种 60 株取 ≥ 54，且 ≥ 90% 株位与中心同层、
+; ≥ 90% 脚下无沙层网格（屋顶是干铺装，沙只铺在街面那一层）。
+; ⚠️ sand_only = false：屋顶上没有沙，开了会整丛被筛光。
+; 株高比街面丛矮一档：屋顶草是**天际线上的剪影**，太高会读成「屋顶长了棵树」。
+
+[node name="RoofNorthWest" type="Node3D" parent="."]
+position = Vector3(-40, -1.99, -84)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6101
+height_min = 1.2
+height_max = 2.4
+forms = PackedInt32Array(0, 1)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "北缘高屋顶（y≈-2，街区最高的屋顶之一）：长带 + 丝带草，在天际线上拉出一道草边"
+metadata/site_measure = "试种 60/60，同层 56，无沙 60"
+
+[node name="RoofNorthCentre" type="Node3D" parent="."]
+position = Vector3(-8, -1.99, -84)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6102
+height_min = 1.2
+height_max = 2.2
+forms = PackedInt32Array(1, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "北缘高屋顶中段：细长丝带草 + 分叉鹿角草"
+metadata/site_measure = "试种 60/60，同层 56，无沙 59"
+
+[node name="RoofNorthEast" type="Node3D" parent="."]
+position = Vector3(28, -2.0, -84)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6103
+height_min = 1.3
+height_max = 2.5
+forms = PackedInt32Array(0, 2)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "北缘高屋顶东段：长带 + 宽叶海带幼株"
+metadata/site_measure = "试种 60/60，同层 54，无沙 60"
+
+[node name="RoofWestEdge" type="Node3D" parent="."]
+position = Vector3(-84, -6.79, -56)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 54
+seed_value = 6104
+height_min = 1.2
+height_max = 2.4
+forms = PackedInt32Array(0, 1, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "西缘屋顶（y≈-6.8）：三种形态混种"
+metadata/site_measure = "试种 60/60，同层 60，无沙 60"
+
+[node name="RoofNorthCourt" type="Node3D" parent="."]
+position = Vector3(-40, -1.39, -48)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6105
+height_min = 1.2
+height_max = 2.4
+forms = PackedInt32Array(0, 1)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "北侧内院高屋顶（y≈-1.4，全城最高的一档）"
+metadata/site_measure = "试种 60/60，同层 54，无沙 60"
+
+[node name="RoofEastEdge" type="Node3D" parent="."]
+position = Vector3(68, -7.39, -48)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 54
+seed_value = 6106
+height_min = 1.2
+height_max = 2.4
+forms = PackedInt32Array(2, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "东缘屋顶（y≈-7.4）：宽叶 + 鹿角草"
+metadata/site_measure = "试种 60/60，同层 55，无沙 59"
+
+[node name="RoofCentre" type="Node3D" parent="."]
+position = Vector3(4, -13.43, -16)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 58
+seed_value = 6107
+height_min = 1.4
+height_max = 2.6
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "中心区中低屋顶（y≈-13.4，离玩家下潜终点最近的一档屋顶丛）"
+metadata/site_measure = "试种 60/60，同层 59，无沙 60"
+
+[node name="RoofWestCourt" type="Node3D" parent="."]
+position = Vector3(-40, -9.68, -8)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6108
+height_min = 1.3
+height_max = 2.5
+forms = PackedInt32Array(0, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "西侧内院屋顶（y≈-9.7）"
+metadata/site_measure = "试种 60/60，同层 57，无沙 57"
+
+[node name="RoofEastCourt" type="Node3D" parent="."]
+position = Vector3(48, -10.43, -4)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6109
+height_min = 1.3
+height_max = 2.5
+forms = PackedInt32Array(1, 2)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "东侧内院屋顶（y≈-10.4）"
+metadata/site_measure = "试种 60/60，同层 58，无沙 58"
+
+[node name="RoofSouthHigh" type="Node3D" parent="."]
+position = Vector3(16, -2.36, 12)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 56
+seed_value = 6110
+height_min = 1.2
+height_max = 2.4
+forms = PackedInt32Array(0, 1)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "南侧高屋顶（y≈-2.4）"
+metadata/site_measure = "试种 60/60，同层 60，无沙 60"
+
+[node name="RoofSouthWest" type="Node3D" parent="."]
+position = Vector3(-72, -7.4, 48)
+script = ExtResource("1_weed")
+radius = 4.5
+count = 54
+seed_value = 6112
+height_min = 1.2
+height_max = 2.4
+forms = PackedInt32Array(0, 2, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "西南屋顶（y≈-7.4）"
+metadata/site_measure = "试种 60/60，同层 58，无沙 59"
+
+; ———————————————————————————————————————————— 墙面附着丛（6）
+; 位置由 tools/_probe_wall_patch_sites.gd 选出：试种 40 株取 ≥ 30，
+; ≥ 90% 株位的外法线水平分量 > 0.5（不是打在天花板 / 屋檐底）。
+; ⚠️ wall_attach = true 时 sand_only 自动失效（墙面上本来就没有沙层）。
+; ⚠️ wall_max_tilt / wall_min_tilt / wall_min_height / wall_max_height / wall_sky_reach /
+;   wall_side_reach / wall_clearance / wall_lean 全部显式写出，不靠脚本默认值
+;   （默认值漂移时布置会静默走样）。
+; ⚠️ wall_min_tilt = 35 拒绝朝上的面：水平射线打到窗台 / 屋檐沿的棱边时法线接近 +Y，
+;   收下就变成「堆在窗台上的草」（实拍 WallNorthHigh 底部那一排），读起来不是从墙里长出来的。
+;   实测（tools/_probe_wall_clearance.gd）6 丛种满后株位最小倾角 45°~90°，< 35° 一株都没有。
+; ⚠️ wall_clearance = 0.24：A 判据的外侧净空球（球心 0.26 → 覆盖外侧 [0.02, 0.50]）。
+;   上一轮（2026-12-10）这里还多一枪「贴墙球」，球心 = 半径与墙面**相切** ——
+;   实测平整外墙假阳性 60.2%，_wall_ready() 32 次尝试每次 40% 存活 → 0.4³² ≈ 0，
+;   6 丛里整丛打空 3 丛；留缝后又被 A 球内切包住恒冗余。那一枪已删除，只留这一颗。
+; 株高比街面丛矮：墙面草是从墙缝里斜着探出来的，矮一点才读成「墙上长的」而不是「墙边立着的」。
+
+[node name="WallCentre" type="Node3D" parent="."]
+position = Vector3(6, -22.62, -24)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 54
+seed_value = 7105
+height_min = 0.9
+height_max = 1.8
+forms = PackedInt32Array(1, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.6
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+wall_lean = 0.55
+metadata/site_note = "中心区街面（离玩家下潜终点最近）：丝带草 + 鹿角草从立面探出来"
+metadata/site_measure = "试种 40/40，筛掉 147，朝外 40，离墙根 1.6~8.6 m"
+
+[node name="WallWest" type="Node3D" parent="."]
+position = Vector3(-54, -21.41, -18)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 52
+seed_value = 7107
+height_min = 0.9
+height_max = 1.8
+forms = PackedInt32Array(0, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.6
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+wall_lean = 0.55
+metadata/site_note = "西侧下层街面：长带 + 鹿角草"
+metadata/site_measure = "试种 40/40，筛掉 820，朝外 39，离墙根 3.4~9.0 m"
+
+[node name="WallEast" type="Node3D" parent="."]
+position = Vector3(48, -17.81, -24)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 52
+seed_value = 7106
+height_min = 0.9
+height_max = 1.7
+forms = PackedInt32Array(1, 2)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.6
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+wall_lean = 0.55
+metadata/site_note = "东侧上层街道：丝带草 + 宽叶"
+metadata/site_measure = "试种 40/40，筛掉 861，朝外 40，离墙根 0.7~8.8 m"
+
+[node name="WallSouth" type="Node3D" parent="."]
+position = Vector3(18, -22.61, 30)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 52
+seed_value = 7109
+height_min = 0.9
+height_max = 1.8
+forms = PackedInt32Array(0, 1, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.6
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+wall_lean = 0.55
+metadata/site_note = "南侧下层街面：三种形态混种"
+metadata/site_measure = "试种 40/40，筛掉 331，朝外 40，离墙根 1.3~8.8 m"
+
+[node name="WallNorthHigh" type="Node3D" parent="."]
+position = Vector3(-24, -1.39, -54)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 52
+seed_value = 7103
+height_min = 0.9
+height_max = 1.8
+forms = PackedInt32Array(0, 1)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.6
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+wall_lean = 0.55
+metadata/site_note = "北侧高处的立面（y≈-1.4 起）：高墙上挂下来的长带草"
+metadata/site_measure = "试种 40/40，筛掉 733，朝外 40，离墙根 0.8~8.9 m"
+
+[node name="WallSouthWest" type="Node3D" parent="."]
+position = Vector3(-48, -22.61, 48)
+script = ExtResource("1_weed")
+radius = 5.5
+count = 52
+seed_value = 7110
+height_min = 0.9
+height_max = 1.8
+forms = PackedInt32Array(2, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.6
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+wall_lean = 0.55
+metadata/site_note = "西南下层街面：宽叶 + 鹿角草"
+metadata/site_measure = "试种 40/40，筛掉 448，朝外 39，离墙根 0.7~8.8 m"

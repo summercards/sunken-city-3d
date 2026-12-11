@@ -28,8 +28,18 @@ func canonical_anchor_for_npc(anchor_id: String, npc: Dictionary) -> String:
 	if home == "residence_sunroom_greenhouse":
 		if anchor_id == "anchor_planter":
 			return "residence_garden_bridge_work"
+		# Shared flower activities stay on the garden bridge for Dou Dou.
+		if anchor_id == "anchor_flower_shop":
+			return "residence_garden_bridge_social"
 		if anchor_id.begins_with(home):
 			return "residence_garden_bridge" + anchor_id.trim_prefix(home)
+	# Keep these residents' shared schedule aliases on their own tunnel floor.
+	if home == "residence_builder_loft":
+		if anchor_id in ["anchor_building", "anchor_old_rail"]: return home + "_work"
+		if anchor_id in ["anchor_home_dock", "anchor_solar_room"]: return home + "_social"
+	if home == "residence_flower_shop":
+		if anchor_id == "anchor_planter": return "anchor_flower_shop"
+		if anchor_id == "anchor_solar_room": return home + "_social"
 	if home == "residence_general_store":
 		if anchor_id == "anchor_home_dock": return home + "_social"
 		if anchor_id == "anchor_general_store": return "anchor_general_store"

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_import_script": "res://assets/models/items/keepsakes/v001/keepsake_palette_import.gd",
+  "note": "手持装备：原点在右手握点；钓线、浮漂与渔获由运行时生成，不进模型。",
+  "components": [
+    {
+      "key": "fishing_rod",
+      "asset_id": "SEA-ITEM-FISHING-ROD",
+      "name": "手作钓鱼竿",
+      "category": "fishing_gear",
+      "category_label": "钓鱼装备",
+      "brief": "加长加粗的软木握把、竹色竿身与青蓝绕线轮；右手握点在原点，上半段可绕关节弯竿"
+    }
+  ]
+}

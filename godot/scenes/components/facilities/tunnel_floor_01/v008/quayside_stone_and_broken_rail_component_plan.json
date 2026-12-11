@@ -1,0 +1,72 @@
+{
+  "schema": "sea.component_plan",
+  "asset_id": "SEA-SCENE-TFL1-QUAYSIDE-ART-V002",
+  "version": "v002",
+  "source_reference": "2026-12-08 annotated dock screenshot, five red outlines; host scene transforms read-only",
+  "source_reference_sha256": "cbbd22aa74914ff60f8c45c8d6dae311ad1f4f9835df31d8755ef3756e975a91",
+  "building_class": "above_water",
+  "form_style": "Simple rectangular boxes as specified for the five new dock accents; no decorative bevels or regular rows. Existing west edge and broken-rail pieces retain their original forms.",
+  "coordinate_contract": {
+    "host_local_axes": "+Y up, +Z toward water-side end",
+    "root_origin": "tunnel_floor_01 local origin",
+    "host_instance_transform": "identity; add under StreetAndRail",
+    "floor_slab_top_y": 5.89
+  },
+  "components": [
+    {
+      "id": "quayside_stone_platform",
+      "semantic_family": "scene_local_surface_scenery",
+      "kind": "stone_box_accents",
+      "count": 5,
+      "bounds": "x 3.90..11.29, y top 5.941..5.978, z 5.38..12.18",
+      "focus": "east platform; one each at the rail-side, dock-side, middle, sea-side and planter-side marks, clear of the center line of the dock approach",
+      "collision": "none",
+      "palette_cells": ["sand", "plaster", "stone"],
+      "geometry": "five simple, independently placed BoxMesh instances of varied size, total footprint about 3.55 m², bottom inset 0.006 m below the slab top to prevent floating or coplanar faces"
+    },
+    {
+      "id": "west_edge_stone_accents",
+      "semantic_family": "scene_local_surface_scenery",
+      "kind": "small_edge_paver_pair",
+      "count": 2,
+      "bounds": "x -4.7..-1.8, y top 5.90..5.925, z 11.7..13.6",
+      "collision": "none",
+      "palette_cells": ["sand", "pale ochre"],
+      "geometry": "shortened narrow chamfered rectangular bricks; sparse edge accents only"
+    },
+    {
+      "id": "broken_rail_segments",
+      "semantic_family": "scene_local_rail_scenery",
+      "kind": "decorative_short_rail_pair",
+      "count": 2,
+      "bounds": "x -0.62..0.62, y 5.20..5.95, z 22.44..25.7",
+      "collision": "none",
+      "palette_cells": ["slate", "steel", "wood_mid"],
+      "geometry": "short BoxMesh rail and sleeper segments",
+      "pose": "two separated +Z-aligned groups after the existing z=22.39 endpoint; the second group has positive X rotation and slopes +Z downward toward water"
+    },
+    {
+      "id": "rail_gap_and_sea_edge_debris",
+      "semantic_family": "scene_local_surface_scenery",
+      "kind": "small_broken_brick_scatter",
+      "count": 6,
+      "bounds": "rail gaps x -1.4..1.4, y 5.3..5.85, z 13.0..25.0",
+      "collision": "none",
+      "palette_cells": ["sand", "plaster", "pale ochre"],
+      "geometry": "small chamfered rectangular brick fragments with frozen micro-rotation",
+      "placement": "three at stone sea edge and three in rail gaps; clear of timber dock boat walking line"
+    }
+  ],
+  "budget": {
+    "mesh_instances": 23,
+    "collision_shapes": 0,
+    "navigation_changes": 0,
+    "animation_tracks": 0
+  },
+  "interfaces": {
+    "water_surface": "unchanged",
+    "boat_space": "unchanged",
+    "berth": "unchanged",
+    "existing_transforms": "unchanged"
+  }
+}

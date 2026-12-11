@@ -37,12 +37,12 @@
 [ext_resource type="PackedScene" path="res://scenes/workshop_plants/camphor-02/revision_0002/plant_wind.tscn" id="camphor_02"]
 [ext_resource type="PackedScene" path="res://scenes/workshop_plants/camphor-03/revision_0002/plant_wind.tscn" id="camphor_03"]
 [ext_resource type="PackedScene" path="res://scenes/workshop_plants/camphor-05/revision_0002/plant_wind.tscn" id="camphor_05"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/coffehouse.tscn" id="coffehouse"]
 [ext_resource type="PackedScene" path="res://scenes/facilities/pastel_flower_harbor.tscn" id="pastel_flower_harbor"]
 [ext_resource type="Resource" path="res://src/camera/surface_camera_close.tres" id="surface_lens"]
 [ext_resource type="PackedScene" path="res://scenes/facilities/tropical_flower_house.tscn" id="tropical_flower_house"]
 [ext_resource type="Script" uid="uid://bnlpdixomk08r" path="res://src/ambient/vegetation/wind_controller.gd" id="vegetation_wind"]
 [ext_resource type="PackedScene" path="res://scenes/facilities/water_building_005.tscn" id="water_building_005"]
-[ext_resource type="PackedScene" path="res://scenes/facilities/coffehouse.tscn" id="coffehouse"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_chjal"]
 _surfaces = [{
@@ -367,13 +367,13 @@ transform = Transform3D(0.9999236, 0, -0.012358993, 0, 1, 0, 0.012358993, 0, 0.9
 transform = Transform3D(2.343747, 0, -1.1932095, 0, 2.63, 0, 1.1932095, 0, 2.343747, 54.942665, -10.404726, 50.509365)
 
 [node name="water_building_005" parent="World/SeaStructures" unique_id=1506246714 instance=ExtResource("water_building_005")]
-transform = Transform3D(1.2039902, 0, -0.0048402767, 0, 1.204, 0, 0.0048402767, 0, 1.2039902, 204.91469, -0.83715713, -16.886978)
+transform = Transform3D(1.0555173, 0, -0.9706899, 0, 1.434, 0, 0.9706899, 0, 1.0555173, 204.91469, -1.6626157, -16.886978)
 
 [node name="tropical_flower_house" parent="World/SeaStructures" unique_id=1307716665 instance=ExtResource("tropical_flower_house")]
 transform = Transform3D(2.0731485, 0, 0.08764003, 0, 2.075, 0, -0.08764003, 0, 2.0731485, 62.143036, -11.493005, 67.375084)
 
 [node name="coffehouse" parent="World/SeaStructures" unique_id=2026120401 instance=ExtResource("coffehouse")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 1.12, 60)
+transform = Transform3D(-0.056340575, 0, -1.4338936, 0, 1.4350002, 0, 1.4338936, 0, -0.056340575, 158.23425, 1.12, 99.39543)
 
 [node name="Interior" parent="World" unique_id=1830010001 instance=ExtResource("37_bedroom")]
 

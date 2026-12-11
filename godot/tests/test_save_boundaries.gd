@@ -11,6 +11,26 @@ static func put(path: String, text: String) -> void:
 static func run(host: Node, check: Callable) -> void:
 	var good := Save.encode(host)
 	var live: Dictionary = host.save_registry.capture()
+	# Cargo and receipt retain the exact variant IDs in the existing v1 daily_loop.
+	var queued := good.duplicate(true)
+	var counts := {"keepsake_question_box": 2, "keepsake_question_box_worn": 1, "keepsake_question_box_broken": 2}
+	queued.economy.daily_loop.cargo.counts = counts.duplicate()
+	var decoded_cargo := Save.decode(JSON.stringify(queued))
+	check.call(decoded_cargo.ok and Save.restore(host, queued).ok, "三品相待出货存档通过完整校验与恢复")
+	var economy: Node = host.get_node("/root/Economy")
+	check.call(economy.daily.query().items == counts and economy.daily.query().expected == 152, "读档保留品相数量和待收金额")
+	check.call(Save.write("user://collectible-shipping.json", host).ok and Save.read("user://collectible-shipping.json", host.save_registry).ok, "待出货档实际磁盘往返")
+	var malformed := queued.duplicate(true)
+	for id in ["wood", "keepsake_nonexistent_worn"]:
+		malformed.economy.daily_loop.cargo.counts = {id: 1}
+		check.call(not Save.decode(JSON.stringify(malformed)).ok and not Save.restore(host, malformed).ok, "拒绝非法出货存档 " + id)
+		check.call(economy.daily.query().items == counts, "坏档不改已排队收藏品")
+	var paid := good.duplicate(true)
+	paid.economy.daily_loop.receipt = {"day": int(good.time.day), "income": 152, "items": counts.duplicate()}
+	check.call(Save.decode(JSON.stringify(paid)).ok and Save.restore(host, paid).ok, "含收藏品历史收据的存档可恢复")
+	check.call(economy.daily.query().receipt.items == counts and economy.daily.query().receipt.income == 152, "读档保留各品相历史收据")
+	check.call(Save.restore(host, good).ok, "恢复原测试基线")
+	live = host.save_registry.capture()
 	for version in [2, 3, 4]:
 		var absent := Save.decode(JSON.stringify({"version":version}))
 		check.call(not absent.ok and absent.reason != "", "缺 economy 返回结构化拒绝 v%d" % version)

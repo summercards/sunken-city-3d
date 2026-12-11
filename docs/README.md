@@ -5,6 +5,8 @@
 - [工程管理规范](standards/工程管理规范.md)：文档、账本、目录与验收职责。
 - 海上建筑的新制、替换、分区修复与上下船规则见[海上建筑与设施交互规范](standards/海上建筑与设施交互规范.md)。
 - [资产账本](../assets/registry/README.md)：制作生产登记。
+- 收藏品（SEA-KEEPSAKE）：[正式独立设计](features/keepsakes/spec.md) · [实施账本](features/keepsakes/ledger.md) · [资料网页](../../sea-work/outputs/collectibles/collectibles.html) · [制作总控操作](development/2026-12-06_collectibles.md)。日常按网页查单件，规则与扩展以独立设计为准。
+- [潜水电包与房间摆件阻挡](development/2026-12-07_dive_bag_and_room_pedestal.md)：8 格电包、上浮门禁、深度耗氧阶梯与摆件底座。
 - [本次工程拆分记录](development/2026-10-23_feature_split.md)：备份、迁移、测试与未完成项。
 - [历史资料](archive/pre_split_20261023/GDD_V1.0.md)：原文保留，不作为现行实现状态。
 

@@ -100,8 +100,9 @@ const VALUE_W := 48
 
 var _env: Environment
 ## 天空盒材质（`Environment.sky.sky_material`）。天空盒六项不在 `_env` 的属性上，
-## 而在这一层，所以单独解析一份。
-var _sky: ProceduralSkyMaterial
+## 而在这一层，所以单独解析一份。声明成 `Material`：`ProceduralSkyMaterial` 与
+## 带云的 `OceanSkyMaterial` 共用这一个变量，两者都实现了同名属性。
+var _sky: Material
 var _defaults := {}
 var _rows := {}
 
@@ -445,6 +446,10 @@ func _ensure_sky() -> void:
 	var material := _env.sky.sky_material
 	if material is ProceduralSkyMaterial:
 		_sky = material as ProceduralSkyMaterial
+	elif material is OceanSkyMaterial:
+		# 带云的天空。它用同名属性桥接 uniform，`get_indexed`/`set_indexed`
+		# 照旧可用，所以「天空盒」那一组滑杆对它同样有效。
+		_sky = material as OceanSkyMaterial
 
 
 

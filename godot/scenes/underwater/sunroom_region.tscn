@@ -6,7 +6,10 @@
 [ext_resource type="Script" uid="uid://dwcg3ftw4kv3m" path="res://src/diving/sunroom_diver_visual.gd" id="diver_visual"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/ecology.tscn" id="ecology"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/keepsake_layout.tscn" id="keepsake_layout"]
-[ext_resource type="PackedScene" path="res://scenes/decorations/animals/fish_school.tscn" id="fish"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/material_layout.tscn" id="material_layout"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/fish_paths.tscn" id="fish_paths"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/seaweed_layout.tscn" id="seaweed_layout"]
+[ext_resource type="Script" path="res://src/diving/seabed_sand.gd" id="seabed_sand"]
 [ext_resource type="Script" uid="uid://ctrgq6wp1ooml" path="res://src/diving/sunroom_region.gd" id="region"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/sunken_seabed_layout.tscn" id="seabed_layout"]
 [ext_resource type="Shader" uid="uid://bs7s55kjedw8c" path="res://shaders/sunroom_underwater_surface.gdshader" id="water_shader"]
@@ -122,148 +125,19 @@ metadata/role = "same_water_level_local_underwater_view_surface"
 
 [node name="KeepsakeLayout" parent="." instance=ExtResource("keepsake_layout")]
 
-[node name="FishSchools" type="Node3D" parent="." unique_id=791962318]
+[node name="MaterialLayout" parent="." instance=ExtResource("material_layout")]
 
-[node name="HomeShoal" parent="FishSchools" unique_id=220258694 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -8, 19)
-count = 14
-orbit_radius = Vector2(4, 2.4)
-spread_radius = 3.5
-swim_speed = 0.1
-seed_value = 3700
-size_scale = 0.65
-instance_id = "sunroom_underwater/fish/00"
-water_layer = "submerged"
-water_layer_role = "none"
+[node name="FishPaths" parent="." instance=ExtResource("fish_paths")]
 
-[node name="CoralShoal" parent="FishSchools" unique_id=1730591115 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -14, 25)
-palette_index = 2
-orbit_radius = Vector2(5, 3)
-spread_radius = 4
-swim_speed = 0.106
-phase = 0.73
-seed_value = 3717
-size_scale = 0.8
-instance_id = "sunroom_underwater/fish/01"
-water_layer = "submerged"
-water_layer_role = "none"
+[node name="SeaweedLayout" parent="." instance=ExtResource("seaweed_layout")]
 
-[node name="StreetShoal" parent="FishSchools" unique_id=2022167224 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, -12, 65)
-palette_index = 1
-count = 16
-orbit_radius = Vector2(6, 3.2)
-spread_radius = 4.5
-swim_speed = 0.112
-phase = 1.46
-seed_value = 3734
-size_scale = 0.8
-instance_id = "sunroom_underwater/fish/02"
-water_layer = "submerged"
-water_layer_role = "none"
-
-[node name="BridgeShoal" parent="FishSchools" unique_id=153245017 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -12, 33)
-palette_index = 3
-count = 20
-orbit_radius = Vector2(7, 3.5)
-spread_radius = 5
-swim_speed = 0.118
-phase = 2.19
-seed_value = 3751
-size_scale = 0.8
-instance_id = "sunroom_underwater/fish/03"
-water_layer = "submerged"
-water_layer_role = "none"
-
-[node name="CanalShoal" parent="FishSchools" unique_id=138492230 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, -20, -28)
-palette_index = 2
-orbit_radius = Vector2(5, 2.8)
-spread_radius = 4
-swim_speed = 0.124
-phase = 2.92
-seed_value = 3768
-size_scale = 0.7
-instance_id = "sunroom_underwater/fish/04"
-water_layer = "submerged"
-water_layer_role = "none"
-
-[node name="NorthShoal" parent="FishSchools" unique_id=523430337 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, -13, -71)
-count = 14
-orbit_radius = Vector2(5.5, 3)
-spread_radius = 4
-phase = 3.65
-seed_value = 3785
-size_scale = 0.8
-instance_id = "sunroom_underwater/fish/05"
-water_layer = "submerged"
-water_layer_role = "none"
-
-[node name="EastShoal" parent="FishSchools" unique_id=1177881001 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, -12, 60)
-palette_index = 3
-spread_radius = 4.5
-swim_speed = 0.136
-phase = 4.38
-seed_value = 3802
-size_scale = 0.8
-instance_id = "sunroom_underwater/fish/06"
-water_layer = "submerged"
-water_layer_role = "none"
-
-[node name="DeepShoal" parent="FishSchools" unique_id=1256730542 instance=ExtResource("fish")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, -32, 45)
-palette_index = 2
-count = 20
-orbit_radius = Vector2(8, 4)
-spread_radius = 5.5
-swim_speed = 0.142
-phase = 5.11
-seed_value = 3819
-instance_id = "sunroom_underwater/fish/07"
-water_layer = "submerged"
-water_layer_role = "none"
-
-[node name="ShallowShoal" parent="FishSchools" instance=ExtResource("fish")]
-position = Vector3(7, 91.587442, 0)
-palette = "dive"
-profile = "slim"
-palette_index = 0
-count = 18
-orbit_radius = Vector2(3.4, 2.0)
-spread_radius = 3.2
-swim_speed = 0.108
-phase = 5.84
-seed_value = 3836
-size_scale = 0.65
-ride_water = false
-instance_id = "sunroom_underwater/fish/08"
-water_layer = "submerged"
-water_layer_role = "none"
-metadata/depth_below_surface_m = 10.0
-metadata/clearance_radius_m = 6.5
-
-[node name="MidwaterShoal" parent="FishSchools" instance=ExtResource("fish")]
-position = Vector3(26, 61.587442, -24)
-palette = "dive"
-profile = "slim"
-palette_index = 2
-count = 22
-orbit_radius = Vector2(3.8, 2.3)
-spread_radius = 3.5
-swim_speed = 0.12
-phase = 6.57
-seed_value = 3853
-size_scale = 0.7
-ride_water = false
-instance_id = "sunroom_underwater/fish/09"
-water_layer = "submerged"
-water_layer_role = "none"
-metadata/depth_below_surface_m = 40.0
-metadata/clearance_radius_m = 7.5
+[node name="SeabedSand" type="Node3D" parent="."]
+script = ExtResource("seabed_sand")
+metadata/visual_only = true
+metadata/collision = false
+metadata/baked_source = "res://assets/baked/seabed_sand.bin"
+metadata/bake_tool = "res://tools/build_seabed_sand.gd"
+metadata/note = "沙层网格离线烘焙；改城市布局或沙厚后重跑烘焙工具"
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1175308597]
 transform = Transform3D(0.95105654, -0.05366024, 0.30432233, 0, 0.9848077, 0.17364818, -0.309017, -0.16514924, 0.93660784, 18, -8, 40)

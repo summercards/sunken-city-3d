@@ -3,7 +3,8 @@ extends CanvasLayer
 signal closed
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const ACTIONS := ["ship", "cultivation", "salvage", "building", "archive"]
-const TITLES := {"ship": "船只与航行", "cultivation": "种植与种子", "salvage": "打捞与记录", "building": "建造与修缮", "archive": "灯火与档案"}
+const TITLES := {"ship": "船只与航行", "cultivation": "种植与种子", "salvage": "打捞与记录", "building": "造房子", "archive": "灯火与档案"}
+const CONFIRM_COMMAND := {"ship": "upgrade_ship", "salvage": "do_salvage", "building": "upgrade_home"}
 
 var _query: Callable
 var _perform: Callable
@@ -27,6 +28,8 @@ var _identity: Label
 var _body: VBoxContainer
 var _scroll: ScrollContainer
 var _buttons: Array[Button] = []
+var _work_label: Label
+var _work_refresh := 0.0
 
 ## query(action:String)->Dictionary：公共 display_name/role/description/ok/reason。
 ## ship：ship_level/cost:Dictionary/item_labels:Dictionary/can_execute:bool。
@@ -115,6 +118,19 @@ func _read_view() -> void:
 func _can_execute() -> bool:
 	return bool(_view.get("ok", true)) and bool(_view.get("can_execute", false)) and _perform.is_valid()
 
+func _process(delta: float) -> void:
+	if not _open or not is_instance_valid(_work_label) or get_tree().paused: return
+	_work_refresh -= delta
+	if _work_refresh > 0.0: return
+	_work_refresh = 0.25
+	_read_view()
+	if bool(_view.get("working", false)):
+		_work_label.text = _home_progress_text()
+	else:
+		_submitted = false
+		_feedback = "木工做完了，回家看看吧。"
+		_render()
+
 func _input(event: InputEvent) -> void:
 	if handle_input(event): get_viewport().set_input_as_handled()
 
@@ -188,10 +204,11 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 			_feedback = ""
 			_render()
 		"confirm":
-			if not _confirming or _submitted or not _can_execute(): return
+			var command_id := str(CONFIRM_COMMAND.get(_action_id, ""))
+			if command_id.is_empty() or not _confirming or _submitted or not _can_execute(): return
 			_confirming = false
 			_submitted = true
-			_execute("upgrade_ship" if _action_id == "ship" else "do_salvage")
+			_execute(command_id)
 		_:
 			if not _confirming and bool(_view.get("ok", true)):
 				_execute(id, event)
@@ -201,6 +218,8 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	_serial += 1
 	var stamp := _serial
 	var command := {"id": id, "npc_id": _npc_id}
+	if id == "upgrade_home":
+		command["expected_level"] = int(_view.get("home_level", 0))
 	if id == "replay_event":
 		command["event_id"] = str(event.get("id", ""))
 		command["event_npc_id"] = str(event.get("npc_id", _npc_id))
@@ -292,6 +311,7 @@ func _render() -> void:
 	_ensure_ui()
 	_serial += 1
 	_buttons.clear()
+	_work_label = null
 	for child in _body.get_children():
 		_body.remove_child(child)
 		child.queue_free()
@@ -313,7 +333,17 @@ func _render() -> void:
 				_label(_body, "%s\n成长：%s\n%s" % [crop.get("display_name", "作物"), crop.get("growth_text", "—"), crop.get("status_text", "")])
 			_route_button("看看种子", "shop_general")
 			_route_button("去照料作物", "open_plant")
-		"building": _route_button("打开建造", "open_building")
+		"building":
+			if _view.has("home_level"):
+				_label(_body, "太阳能木屋 · Lv.%d   |   持有 %d 瓶盖" % [_view.home_level, _view.get("coins", 0)])
+				if bool(_view.get("working", false)):
+					_work_label = _label(_body, _home_progress_text())
+					_work_refresh = 0.25
+				elif not _cost_text().is_empty():
+					_label(_body, "扩建至 Lv.%d · 主卧预计净深 %.2f 米%s" % [int(_view.home_level) + 1, _view.get("next_room_depth", 0.0), " · 新增两间房" if int(_view.home_level) == 2 else ""])
+					_label(_body, "费用：%s\n工期：%d 秒" % [_cost_text(), _view.get("seconds", 0)])
+					_render_confirmation("请木头叔扩建", "按以上报价付费开工？竣工后才能使用新空间。", "确认付费开工")
+			if not _confirming: _route_button("打开自建平台手册", "open_building")
 		"archive":
 			var completed := 0
 			for event in _view.get("events", []):
@@ -331,6 +361,9 @@ func _render() -> void:
 		if not button.disabled:
 			button.grab_focus()
 			break
+
+func _home_progress_text() -> String:
+	return "正在扩建到 Lv.%d · 还剩 %d 秒\n可以先去忙别的，关掉对话不会停工。" % [int(_view.home_level) + 1, ceili(float(_view.get("seconds_left", 0.0)))]
 
 func _render_confirmation(prepare_text: String, question: String, confirm_text: String) -> void:
 	if _confirming:

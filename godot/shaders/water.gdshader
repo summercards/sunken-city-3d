@@ -203,6 +203,36 @@ uniform float glint_zone_inner : hint_range(0.5, 20.0, 0.1) = 2.2;
 uniform float glint_zone_outer : hint_range(2.0, 40.0, 0.1) = 11.8;
 group_uniforms;
 
+group_uniforms atmosphere;
+// ---- 外海深蓝海域（以世界中心往外半径 200m 外渐变为参考图深蓝色）---------
+uniform bool outer_sea_enabled = true;
+// 世界中心 XZ（默认原点 0,0，即家园所在世界中心）。
+uniform vec2 outer_sea_center = vec2(0.0, 0.0);
+// 超过该半径（米）开始往外海深蓝色渐变。200m 以内保持原家园近海水色不动。
+uniform float outer_sea_radius : hint_range(0.0, 1000.0, 5.0) = 200.0;
+// 渐变带宽（米）：从 200m 平滑过渡到深邃外海深蓝（约 320m 完全进入深海蓝）。
+uniform float outer_sea_transition : hint_range(10.0, 600.0, 5.0) = 120.0;
+// 外海深蓝色（对标 Marble 参考图浓郁深海钴蓝 #02376b–#002f65）。
+// 注意：world_env.tres 的 brightness=1.11 + contrast=0.75 会大幅抬高低暗部电平，
+// 因此线性体色需要压到深邃的深海洋蓝，最终成色才饱满沉稳不发灰浅。
+uniform vec3 outer_sea_color = vec3(0.001, 0.048, 0.210);
+// 外海深蓝强度（0 = 关闭，1 = 完全转为外海深蓝）。
+uniform float outer_sea_strength : hint_range(0.0, 1.0, 0.01) = 1.0;
+
+// ---- 远海海平线清透微光雾带（2026-12-11 对标 Marble 参考图重调）-----------
+// 参考图的海平面极其清澈干净：大面积保持饱和的深蓝大海，只在最贴近海平线的
+// 极远处收出一丝清亮微光，自然衔接天空底缘的晴朗浅青白，不发灰、不提前白糊。
+uniform bool haze_enabled = true;
+// 雾色。与 `shaders/ocean_sky.gdshader` 的 `haze_color` 保持同步。
+uniform vec3 haze_color : source_color = vec3(0.46, 0.72, 0.84);
+// 起雾距离推远到 640m，让 200m 外的深蓝外海有大片浓郁饱和的深海蓝展示带。
+uniform float haze_start : hint_range(0.0, 1200.0, 5.0) = 640.0;
+// 衰减跨度：只在真正贴近海平线远处才轻柔收口到天际线亮雾。
+uniform float haze_falloff : hint_range(1.0, 1600.0, 5.0) = 720.0;
+// 总强度。
+uniform float haze_strength : hint_range(0.0, 1.0, 0.01) = 0.68;
+group_uniforms;
+
 group_uniforms output;
 // The project renders at a different exposure than the package's demo, and ACES
 // is what turns a linear colour into the final pixel, so the composed colour is
@@ -496,8 +526,17 @@ void fragment() {
 	}
 
 	vec3 bed = submerged * exp(-vertical_depth * absorption);
+	// 以世界中心（outer_sea_center）往外半径 outer_sea_radius（200m）之外，
+	// 深水体色平滑过渡为参考图的深海钴蓝（内圈 200m 保持原家园清透水色不变）。
+	float outer_sea_mask = 0.0;
+	vec3 deep_body = body_deep;
+	if (outer_sea_enabled && outer_sea_strength > 0.0) {
+		float radial_dist = length(p - outer_sea_center);
+		outer_sea_mask = smoothstep(outer_sea_radius, outer_sea_radius + max(outer_sea_transition, 1.0), radial_dist) * outer_sea_strength;
+		deep_body = mix(body_deep, outer_sea_color, outer_sea_mask);
+	}
 	vec3 color = bed * (bottom_visibility + shallow_tint * transmission * shallow_visibility)
-		+ body_deep * (transmission * (1.0 - shallow_visibility));
+		+ deep_body * (transmission * (1.0 - shallow_visibility));
 	color = clamp(color, vec3(0.0), vec3(1.0));
 
 	// A soft light contribution after absorption, anchored to the submerged
@@ -509,8 +548,10 @@ void fragment() {
 	}
 
 	// ---- sky and sun, screen-blended so they cannot wash the body out -------
+	// 外海深蓝区适度收敛浅青掠射反射，防止深海蓝被 screen-blend 洗浅发灰。
+	float outer_refl_atten = mix(1.0, 0.42, outer_sea_mask);
 	vec3 reflected_surface = sky_at(reflect(-to_eye, normal))
-		* (pow(grazing, fresnel_power) * reflection_strength);
+		* (pow(grazing, fresnel_power) * reflection_strength * outer_refl_atten);
 	if (sun_highlight_strength > 0.0) {
 		reflected_surface += sun_color * sun_lobe(normal, to_eye, normal_view) * sun_highlight_strength;
 	}
@@ -631,6 +672,29 @@ void fragment() {
 	float vessel_mask=max(vessel_foam.x,vessel_foam.y);
 	foam=max(foam,vessel_mask);
 	color = mix(color, foam_color, clamp(foam, 0.0, 0.96));
+
+	// ---- 远海海平线清透微光雾带 ---------------------------------------------
+	// 参考图风格：200m 外的大海整体保持浓郁深邃的海洋深蓝，只在极远处贴近海平线
+	// 的掠射窄带里柔和泛起一层清亮的水天青蓝微光，与天空底缘精准收口，不提前洗白。
+	if (haze_enabled) {
+		float haze_amount = 1.0 - exp(-max(view_dist - haze_start, 0.0) / max(haze_falloff, 0.01));
+		// 按掠射角加权：平视/低角看远海平线时柔化收口；高角俯视深海时保留深蓝不泛白
+		float grazing_gate = smoothstep(0.55, 0.96, grazing);
+		haze_amount = clamp(haze_amount * haze_strength * mix(0.28, 1.0, grazing_gate), 0.0, 1.0);
+		// 极远端贴近相机远裁面（1250m..1580m）处温柔收口到海平线微光，避免硬截断
+		float horizon_seal = smoothstep(1250.0, 1580.0, view_dist);
+		haze_amount = mix(haze_amount, 0.88, horizon_seal * 0.90);
+		// 将天空 haze_color 换算到水面的 color 亮度域（抵消后段 exposure_comp 缩放）
+		vec3 sky_matched_haze = min(haze_color / max(exposure_comp, 0.35), vec3(1.05));
+		// 白天偏冷蓝时，中远海先带参考图海平线下方那抹清亮青蓝（#1487b6），极远才融进天际光；
+		// 清晨/黄昏暖霞时直接衔接暖色晚霞海平线。
+		float cool_sky = clamp((haze_color.b - haze_color.r) * 2.5, 0.0, 1.0);
+		vec3 horizon_aqua = mix(sky_matched_haze, sky_matched_haze * vec3(0.24, 0.72, 1.04), cool_sky);
+		vec3 fresh_far_tint = mix(horizon_aqua, sky_matched_haze, smoothstep(0.52, 0.98, haze_amount));
+		// 夜里的霾跟着夜色压暗，否则月光下远海会留一圈亮雾。
+		vec3 haze_target = mix(fresh_far_tint, night_deep_albedo, world_night);
+		color = mix(color, haze_target, haze_amount);
+	}
 
 	// Keep the approved daytime emission. At night the actual scene lights
 	// illuminate the water albedo and its world-space optical normal.

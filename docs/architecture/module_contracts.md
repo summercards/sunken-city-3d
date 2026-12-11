@@ -28,6 +28,8 @@ SEA-WORLD装配GroundSpace，读取WalkArea表面声明；它只持有派生物�
 | 打捞奖励 | SalvageRewards | commit_salvage | can_salvage / salvage_ready | salvage.left |
 | 采集 | GatherField / GatherSpot | interact / from_dict | seconds_left / collected | gather，稳定采集点 ID |
 | 漂流物与鱼群 | SeaProps | collect_crate / collect_fish | collected / fish_collected | pickups，目标 ID、位置、补货计时、随机流 |
+| 钓鱼 | FishingService（`Economy.fishing`） | cast / strike / tick / cancel / reset | phase / progress / bob_depth / hooked / hooked_spec / result / is_recorded / record_of / recorded_count / changed / resolved | 可选模块 `economy.fishing`：version、rng、records（图鉴） |
+| 鱼种表 | FishCatalog（无状态，只读 `fish.json`） | reload（仅供工具/测试） | all / ids / entry / shippable_ids / rarity_label / habitat_label / shadow_of / habitat_at / is_available / available_ids / roll_length_cm / weight_grams / roll_specimen / weight_text / length_text / roll | 无（鱼种是内容，不是状态） |
 | 角色 | ActorController | start_walk / approach / depart / cancel / request_mode | state_id / snapshot / state_changed | game，稳定姿态；不续接旧行动 |
 | 航行 | Boat / WaterNavigation | sail_to / plan_route_to / invalidate | is_open_water / valid_route / segment_clear / remaining_route / arrived / navigation_blocked | game.boat |
 | 镜头 | OrbitCam | resume_follow / suspend_follow / restore_follow | follow_enabled | 不恢复瞬态拖拽，读档重新跟随 |
@@ -498,7 +500,7 @@ B3本批只确认上述接口边界与治理检查；全局资产登记、产品
 
 - HUD 转发「装饰」给 Main，通过既有 `owned_modal_query/close/input/camera_query` 仲裁。`RoomDecorationController` 只拥有临时会话、指针和预览，接收注入的物品目录、确认与生命周期端口；不访问全局库存、不注册存档模块。
 - `RoomScene.decoration_surfaces()` 暴露正式承托范围与实体，`RoomDecorationPlacement.at` 用同一局部坐标和包络验证预览与结算。`RoomService` 仍唯一拥有床与屋内状态，并提供原有门口净空定义；剖切只动视觉。
-- `KeepsakeService.place_room_decoration` 重验房间、库存和承托，在同一个忙碌窗口用既有落物与 `Inventory.exchange` 创建一件陈设；失败撤销实体和 UID。已摆房间物不再自动挂普通 `PickupTrigger`，`reclaim_room_decoration` 只接受装饰会话明确选中的实体并通过同一背包事务收回；`KeepsakeRoomUse` 只为数据声明 `room_function` 的物品挂使用入口，具体功能由 Main 注入。`SnapshotRegistry` 仍保存 `room` 与可选 `keepsakes`；未确认的预览不进入快照，成功恢复后关闭。
+- `KeepsakeService.place_room_decoration` 重验房间、库存和承托，在同一个忙碌窗口用既有落物与 `Inventory.exchange` 创建一件陈设；失败撤销实体和 UID。已摆房间物不再自动挂普通 `PickupTrigger`，`reclaim_room_decoration` 只接受装饰会话明确选中的实体并通过同一背包事务收回；`KeepsakeRoomUse` 只为 `room_use` 品相匹配、功能已注册的物品挂使用入口，近距与遮挡由服务复核；具体功能由 Main 注入。`SnapshotRegistry` 仍保存 `room` 与可选 `keepsakes`；未确认的预览不进入快照，成功恢复后关闭。
 - `RoomDecorationPanel` 的目录是三列方形 `AcIcon` 物品格，数量通过角标显示，不重复绘制物品文字；关闭装饰后普通摆件只有视觉和碰撞，不占用 E 拾取交互。
 
 ## 2026-12-04 家园海底定点纪念品
@@ -506,3 +508,25 @@ B3本批只确认上述接口边界与治理检查；全局资产登记、产品
 - `KeepsakeLayout` 仅声明点位和物品品相；只由 `DiveSession` 装配的 `DiveKeepsakes` 在正式家园海底消费。真实街面、净空、光学与航向仍由潜水场景提供，不增加角色碰撞、AOI 或地图入口。
 - `dive_taken`／`collect_dive` 继续区分日槽、玩家落物和家园定点物；只有定点项需要稳定基础 ID。`KeepsakeService` 在成功保留背包容量后提交 `home_taken` 并发出库存通知；原 `SnapshotRegistry` 在海面写回 v4。定点物与 `taken` 日位掩码、`submerged` 暂存落物互不转换。
 - 家园定点物和自然日槽的水下尺寸只由 `DiveKeepsakes` 选择。`KeepsakeBody` 在创建时等比放大该实例的 `Visual`，复制并调节自身的物理形状资源，根保持单位缩放。承托、净空和对焦使用该实例的模型及碰撞尺寸；共享模板、手持挂点、玩家落物与快照不携带潜水展示倍率。
+
+## 2026-12-06 收藏品总表与使用能力
+
+- `ItemDB` 聚合普通物品和 `collectibles.json`；玩法、制作工作单和离线总览读取同一基项。AssetID 和包装路径与 items 分账本互校，不能从总表复制一套资产主记录。`DiveKeepsakes` 按总表的稳定 rank 与海域权重编池，正式房间摆位与水下定点仍由场景持有。
+- Main 注入 `register_use_action(id, execute)`；`KeepsakeService` 重验场景／随身权限、已注册动作与品相之后只转发命令。当前读时动作只查询 WorldClock；不把使用混入拾取或装备事务，不写新的快照字段。新动作若需要持久状态，先指定原业务所有者与独立存档规则。
+
+## 2026-12-08 住宅五阶扩建（SEA-HOME-EXPANSION）
+
+[独立设计与阶段边界](../features/home_expansion/spec.md)。`HomeExpansionPlan` 定义阶段、发售上限与报价，不拥有玩家状态。木头叔的职业面板通过 Main 装配的命令提交 `expected_level`；ConstructionService 负责重验、整笔支付、计时及竣工等级。读取仍用 v4 `economy.site_levels/site_work`，正式存档在应用前拒绝未开放等级或工单。恢复完成后由 Main 统一投影，不重发竣工业务。
+
+`RoomScene.set_home_upgrade_level` 只投影已竣工阶段，后翼负责两个新增房间的实体、可走面及独立承托。普通装饰与 `room_quick_place_plan` 是注入的只读物理查询，库存增减、UID 与局部姿态仍由原收藏品／Inventory 事务提交；不另建住宅背包、房间坐标系或存档模块。
+
+## 2026-12-10 钓鱼与鱼类图鉴（SEA-FISHING）
+
+[独立设计](../features/fishing/spec.md) · [实施与验证](../features/fishing/ledger.md)。
+
+- **分层**：`FishingService` 独占阶段流转、咬钩窗口、原子入账、体力与图鉴记录；`FishCatalog` 是 `fish.json` 的只读静态查询（规则与表现都只读它，不各自解析表）；表现（手臂 IK、竿、线、浮漂、渔获、鱼影、水花）归 `fishing_action.gd` + `fishing_rig.gd`；主场景只接线。动作层经 `state_query: Callable` 读玩法状态，**不 import 玩法模块**。
+- **结算口径与打捞同构**：整条鱼经 `Inventory.add_all` 原子入账（装不下就零入账），体力只在成功那条路上扣。`can_receive` 必须是零参的「任意一条鱼能不能进包」—— 抛竿时还不知道会钓到什么，不能直接接两参的 `inventory.can_add`。
+- **出没条件由主场景在抛竿前填好**：`spot_context = {habitat, month, hour}`。栖息地由 `FishCatalog.habitat_at` 沿「背离船」方向单侧探测 `WaterNavigation.is_open_water` 得到（栈桥边 < 4 m / 近岸水道 4–14 m / 开阔海面 ≥ 14 m）；月份与时段读 `WorldClock.query()`。
+- **鱼种与体长在进入等待期时锁定**，不在咬钩那一刻：咬钩前的水下鱼影要按这一竿的体型与体长缩放，而影子在等待期一开始就要出现。`hooked()` / `hooked_spec()` 因此在 `waiting` 起就返回值；玩家在等待期看不到任何暴露鱼种的东西（影子是剪影），不构成剧透。
+- **图鉴记录只在成功那一竿写**：`records` 由 `FishingService` 自己持有，`Economy` 门面只把「图鉴变了」广播成 `resources_changed`，不替它存状态。存档走可选模块 `economy.fishing`（version 2 + rng + records），不进 `required`；旧档（version 1）按空图鉴起步，`from_dict` 跳过脏记录而不是拒绝整档。
+- **鱼图标程序化绘制**：`FishSymbol.draw / draw_silhouette` 是独立于控件的 `static func draw(canvas, ...)`，背包格子（`ac_icon.gd`）与图鉴格子 / 详情页（`notebook.gd`，宿主是 `IconTile`）共用同一份。手绘贴图只覆盖通用图标；具体鱼种按物品表的 `fish_shape`（9 种体型）与 `color` 现画。

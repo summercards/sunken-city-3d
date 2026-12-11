@@ -44,25 +44,6 @@ position = Vector3(0, 0, 0.6)
 [node name="Door" type="Marker3D" parent="residence_salvage_cabin"]
 position = Vector3(0, 0, -0.3)
 
-[node name="residence_builder_loft" type="Node3D" parent="."]
-position = Vector3(3.5, 62.24, 5.64)
-metadata/npc_id = "npc_nan_zhi"
-metadata/home_label = "天台草地 · 木头叔暂驻"
-
-[node name="Home" type="Marker3D" parent="residence_builder_loft"]
-
-[node name="Work" type="Marker3D" parent="residence_builder_loft"]
-position = Vector3(0, 0, -0.6)
-
-[node name="Social" type="Marker3D" parent="residence_builder_loft"]
-position = Vector3(-0.8, 0, 0)
-
-[node name="Rest" type="Marker3D" parent="residence_builder_loft"]
-position = Vector3(0, 0, 0.6)
-
-[node name="Door" type="Marker3D" parent="residence_builder_loft"]
-position = Vector3(0, 0, -0.3)
-
 [node name="residence_lantern_archive" type="Node3D" parent="."]
 position = Vector3(7.5, 62.24, 5.64)
 metadata/npc_id = "npc_bai_shi"
@@ -81,24 +62,3 @@ position = Vector3(0, 0, 0.6)
 
 [node name="Door" type="Marker3D" parent="residence_lantern_archive"]
 position = Vector3(0, 0, -0.3)
-
-[node name="residence_flower_shop" type="Node3D" parent="."]
-position = Vector3(12.5, 62.24, 5.64)
-metadata/npc_id = "npc_hua_yi"
-metadata/home_label = "天台草地 · 小花暂驻"
-metadata/work_anchor_id = "anchor_flower_shop"
-
-[node name="Home" type="Marker3D" parent="residence_flower_shop"]
-
-[node name="Work" type="Marker3D" parent="residence_flower_shop"]
-position = Vector3(0, 0, -0.6)
-
-[node name="Social" type="Marker3D" parent="residence_flower_shop"]
-position = Vector3(-0.8, 0, 0)
-
-[node name="Rest" type="Marker3D" parent="residence_flower_shop"]
-position = Vector3(0, 0, 0.6)
-
-[node name="Door" type="Marker3D" parent="residence_flower_shop"]
-position = Vector3(0, 0, -0.3)
-

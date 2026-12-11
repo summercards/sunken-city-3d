@@ -288,3 +288,17 @@ G03职业打捞取SalvageRewards整笔实际added/overflow/reason，无原子端
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-RESIDENT-R30 | `coffehouse_barista.gd` 在原 `BaristaStand` 组装阿汐，复用外观和表演骨架。实测原站至工作点约 0.45 m 往返、三时段动作、障碍停步及让开后回站；玩家入座时打断工作并朝四席各自方向，交谈时保持位置，起身后续回工作。四条话题写入修理学徒和旧渡船背景、早晚咖啡、雨天及短暂回访。`coffehouse-gameplay` 165/0、`visual-coffehouse` 36/0、`npc-rules` 655/0，均退出 0。对话及工作仅作本地演出，不增加七人关系、工作、存档或经营结算。旧居民集成夹具不在本项签署范围。[角色设定与验收](../../development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。 |
+
+## 2026-12-07 木头叔和小花移居隧道区 01
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-RESIDENT-R31 | 移走牧场的两组旧站位，区 01 注册岸上一楼木头叔和岸上二楼小花，各五个锚点，聚合仍为 40。目录、住所 ID、花店和快照格式不改；别名按各自场地解释。正式隧道专项 117/0、实窗 125/0，覆盖落位、站位实体、每条日程、夜休及花店入口。全居民 `npc-integration`、`npc-shop-site` 旧夹具未收尾，退出 124，不签通过。[证据和边界](../../development/2026-12-03_tunnel_floor_01_polish.md#2026-12-07-立体铺砖入水断轨与两层居民)。 |
+
+## 2026-12-08 · 木头叔的「造房子」
+
+| 条款 ID | 实施与验证 |
+|---|---|
+| SEA-RESIDENT-R32 | 正式隧道木头叔交谈、问候和右侧选项接到 `NpcCareerPanel` 报价。界面仅发确认意图，沿 `building` 路由成交；没有另设商店或 NPC 持久状态。`visual-home-upgrade` 49/0、`npc-careers` 87/0，均退出 0。[记录](../../development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery)。 |
+
+五阶扩建继续通过同一职业入口，Lv.3 报价增加两间房的提示；更高阶段不可购买。新版详细证据见 [SEA-HOME-EXPANSION 独立账本](../home_expansion/ledger.md)。

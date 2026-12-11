@@ -126,7 +126,11 @@ func _run() -> void:
 	animation.stop(true)
 	await _check_rail_escape(main, tunnel)
 	await _check_night_lights(main, tunnel)
+	_check_quayside_accents(tunnel, space)
+	await _check_resident_floors(main, tunnel)
 	if DisplayServer.get_name() != "headless":
+		await _shot(tunnel, "brick_quay_and_broken_tracks", Vector3(3.3, 5.7, 16), Vector3(21, 23, 32), 29.0)
+		await _shot(tunnel, "quay_box_accents", Vector3(7.45, 5.97, 11.0), Vector3(21, 23, 32), 15.5)
 		await _shot(tunnel, "rail_access_stairs", Vector3(0, 5.9, 12.28), Vector3(4, 7, 10), 13.0)
 		await _shot(tunnel, "tunnel", Vector3(0, 11, 4), Vector3(38, 30, 56), 51.0)
 		await _shot(tunnel, "rail_and_dock", Vector3(0, 9.1, 12), Vector3(19, 8, 40), 30.0)
@@ -135,6 +139,146 @@ func _run() -> void:
 	await process_frame
 	print("[town-tunnel] %d checks, %d failures" % [checks, failures])
 	quit(0 if failures == 0 else 1)
+
+func _check_quayside_accents(tunnel: Node3D, space: PhysicsDirectSpaceState3D) -> void:
+	var art := tunnel.get_node("StreetAndRail/QuaysideStoneAndBrokenRailArt")
+	var platform := art.get_node("StonePlatform")
+	var floor_y: float = tunnel.get_node("SecondFloor").surface_y
+	_check(platform.get_child_count() == 5, "quay has five independent accents rather than a paving grid")
+	_check(art.find_children("*", "CollisionObject3D", true, false).is_empty(), "scattered boxes and sea debris stay visual-only")
+	var footprint := 0.0
+	for child in platform.get_children():
+		var brick := child as MeshInstance3D
+		var box := brick.mesh as BoxMesh if brick != null else null
+		_check(box != null, "simple box: " + child.name)
+		if box == null:
+			continue
+		var material := brick.get_active_material(0) as StandardMaterial3D
+		_check(material != null and material.albedo_texture == null, "single stone swatch on each box: " + child.name)
+		footprint += box.size.x * box.size.z
+		var top: float = brick.position.y + box.size.y * 0.5
+		_check(top - floor_y >= 0.04 and top - floor_y <= 0.10, "slight relief above the quay: " + child.name)
+		var supported := true
+		for corner: Vector2 in [Vector2(-1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(1, 1)]:
+			var point := tunnel.to_local(brick.to_global(Vector3(corner.x * box.size.x * 0.48, 0, corner.y * box.size.z * 0.48)))
+			point.y = floor_y
+			var ray := PhysicsRayQueryParameters3D.create(tunnel.to_global(point + Vector3.UP * 0.10),
+				tunnel.to_global(point - Vector3.UP * 0.10), 8192)
+			var hit := space.intersect_ray(ray)
+			supported = supported and hit.get("normal", Vector3.ZERO).y > 0.95
+		_check(supported, "all four corners sit on the existing slab: " + child.name)
+	_check(footprint < 4.0, "original quay surface remains dominant")
+
+func _check_resident_floors(main: Node, tunnel: Node3D) -> void:
+	var hub := main.get_node("NpcAnchorHub")
+	var anchors: Dictionary = hub.anchor_snapshot()
+	var lower: Dictionary = anchors.get("residence_builder_loft", {})
+	var upper: Dictionary = anchors.get("residence_flower_shop", {})
+	_check(not lower.is_empty() and not upper.is_empty(), "both relocated homes resolve")
+	if lower.is_empty() or upper.is_empty():
+		return
+	_check(anchors.size() == 40, "the two moves preserve the aggregate station count")
+	var art := tunnel.get_node("StreetAndRail/QuaysideStoneAndBrokenRailArt")
+	_check(art.find_children("*", "CollisionObject3D", true, false).is_empty(), "paving and sea debris add no collision or interaction")
+	var player: CharacterBody3D = main.player
+	var physics := player.get_world_3d().direct_space_state
+	for entry: Dictionary in anchors.values():
+		if entry.get("npc_id") not in ["npc_nan_zhi", "npc_hua_yi"]:
+			continue
+		var expected: Node3D = lower.ground if entry.npc_id == "npc_nan_zhi" else upper.ground
+		var position: Vector3 = entry.position
+		var hit := physics.intersect_ray(PhysicsRayQueryParameters3D.create(position + Vector3.UP * .07, position - Vector3.UP * .09, 8192))
+		_check(entry.zone_id == tunnel.zone_id and entry.ground == expected and hit.get("normal", Vector3.ZERO).y > .95,
+			"physical support on the assigned floor: " + str(entry.anchor_id))
+	var nursery := main.get_node("World/SeaStructures/rooftop_ranch/NpcStations")
+	_check(not nursery.has_node("residence_builder_loft") and not nursery.has_node("residence_flower_shop"),
+		"old ranch station groups retired")
+	var presenter = main.npc_world_presenter
+	presenter.sync_world({"day": 1, "hour": 8.0, "weather": "clear"}, true)
+	var residents: Dictionary = presenter.world_snapshot().residents
+	for home: Dictionary in [lower, upper]:
+		var resident: Dictionary = residents.get(home.npc_id, {})
+		_check(resident.get("spawned", false) and not resident.get("fallback", true)
+			and absf(float(resident.position.y) - float(home.position.y)) < .15,
+			"formal resident on its assigned floor: " + str(home.npc_id))
+	var ports := preload("res://src/npc/npc_world_ports.gd").new()
+	ports.configure(hub, Callable(), Callable())
+	ports.begin_batch()
+	var catalog := preload("res://src/npc/npc_catalog.gd")
+	for home: Dictionary in [lower, upper]:
+		var npc := catalog.get_npc(home.npc_id)
+		for rule: Dictionary in npc.schedule:
+			var target := ports.resolve(rule.anchor, npc, {"hour": rule.from}, rule.action)
+			_check(target.get("ground") == home.ground, "schedule stays on its own storey: " + rule.action)
+		var night := ports.resolve(npc.home_anchor, npc, {"hour": 23.0}, "rest")
+		_check(night.get("ground") == home.ground and night.get("kind") == "rest", "night rest stays on the assigned storey")
+	var dou := ports.resolve("anchor_flower_shop", catalog.get_npc("npc_mu_he"), {"hour": 12.0}, "exchange_cuttings")
+	_check(dou.get("residence_id") == "residence_garden_bridge", "shared flower schedule does not move Dou Dou off her bridge")
+	var flower_actor: Node3D = presenter.actor("npc_hua_yi")
+	var flower_spot := flower_actor.get_node("NpcInteractable")
+	_check(flower_spot.get("shop_id") == "shop_flower" and flower_spot.can_interact(), "relocated flower shop keeps its interaction")
+	main._on_npc_vendor_requested("npc_hua_yi", "shop_flower")
+	_check(main.shop_panel.is_open() and main.shop_panel.get("_shop_id") == "shop_flower", "relocated vendor opens the original flower shop")
+	main.shop_panel.close()
+	var space: Node3D = tunnel.ground_space
+	var from: Vector3 = tunnel.to_global(Vector3(-7.0, 5.89, 14.7))
+	var to: Vector3 = tunnel.to_global(Vector3(-4.96, 10.99, 14.7))
+	var up: Array = space.native_route(from, to)
+	var down: Array = space.native_route(to, from)
+	print("[tunnel-floor-diagnostic] from_area=", space.area_at(from, 0.5), "to_area=", space.area_at(to, 0.5),
+		" from_surface=", space.surface_point(from), "to_surface=", space.surface_point(to),
+		" closest_from=", NavigationServer3D.map_get_closest_point(space._map, from),
+		" closest_to=", NavigationServer3D.map_get_closest_point(space._map, to),
+		" polygons=", space.navigation_polygons)
+	print("[tunnel-floor-routes] up=", up.map(func(p): return tunnel.to_local(p)), " down=", down.map(func(p): return tunnel.to_local(p)))
+	if up.is_empty() or down.is_empty():
+		var patch := tunnel.get_node_or_null("StreetAndRail/StairCoreWalkPatch") as Node3D
+		if patch != null:
+			for sample: Vector3 in [Vector3(-.82, 1.44, .5), Vector3(-.82, 2.79, -1.55), Vector3(0, 2.79, -1.55), Vector3(.82, 2.79, -1.55), Vector3(.82, 4.15, .5), Vector3(.82, 5.22, 1.9), Vector3(.82, 5.34, 2.25)]:
+				var point := patch.to_global(sample)
+				var mapped := NavigationServer3D.map_get_closest_point(space._map, point)
+				print("[west-stairs-nav] ", sample, " mapped=", patch.to_local(mapped), " route_from=", space.native_route(from, point).size(), " route_to=", space.native_route(point, to).size())
+	_check(not up.is_empty() and not down.is_empty(), "two-way navigation via west stairs")
+	if not up.is_empty() and not down.is_empty():
+		await _walk_west_stairs(main.actor_controller, player, tunnel, up, "up")
+		await _walk_west_stairs(main.actor_controller, player, tunnel, down, "down")
+	else:
+		print("[west-stairs-walk] 未执行：双向导航未连通")
+	if DisplayServer.get_name() != "headless":
+		await _shot(tunnel, "resident_west_wing", Vector3(-7.1, 9, 14.6), Vector3(-13, 10, 23), 15.0)
+
+func _walk_west_stairs(controller, actor: CharacterBody3D, tunnel: Node3D, route: Array, direction: String) -> void:
+	var start: Vector3 = route.front()
+	var goal: Vector3 = route.back()
+	controller.restore_pose({"mode": 0, "player": [start.x, start.y, start.z]})
+	await physics_frame
+	var delta := 1.0 / Engine.physics_ticks_per_second
+	var index := 1
+	var passed_turn := false
+	for frame in 900:
+		var offset: Vector3 = route[index] - actor.global_position
+		var horizontal := Vector3(offset.x, 0.0, offset.z)
+		# 烘焙航点是转向参考，不是必须停住的落脚点。
+		if horizontal.length() < .11 and absf(offset.y) < .23:
+			if index == route.size() - 1:
+				break
+			index += 1
+			continue
+		controller.set_move_intent(horizontal)
+		controller.tick(delta)
+		var local := tunnel.to_local(actor.global_position)
+		if actor.ground_contact and absf(local.y - 8.44) < .18 and absf(local.x + 5.9) < .26 and local.z < 10.36:
+			passed_turn = true
+		if frame % 8 == 0:
+			await physics_frame
+	controller.set_move_intent(Vector3.ZERO)
+	for frame in 12:
+		controller.tick(delta)
+	var error := actor.global_position.distance_to(goal)
+	print("[west-stairs-walk] ", direction, " waypoint=", index + 1, "/", route.size(), " turn=", passed_turn,
+		" final=", tunnel.to_local(actor.global_position), " error=", error, " grounded=", actor.ground_contact)
+	_check(index == route.size() - 1 and passed_turn, "physical capsule walks the west stair turn: " + direction)
+	_check(error < .23 and actor.ground_contact, "physical capsule reaches the other storey: " + direction)
 
 func _visual_top(piece: Node3D) -> float:
 	var highest := -INF

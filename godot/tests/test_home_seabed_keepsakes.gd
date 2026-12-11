@@ -17,10 +17,10 @@ const HOME_ENTRY := Vector3(13.0, 1.12, 22.0)
 const LEGACY_ENTRY := Vector3(13.0, 1.12, 125.0)
 const QUESTION := "keepsake_question_box_worn"
 const GROUPS := {"StreetCorner": 6, "Neighborhood": 6, "LowerPlaza": 8}
-const ELECTRONICS := ["keepsake_mp3", "keepsake_radio", "keepsake_camera"]
 const STATIC_MASK := 1
 const REACH := 2.6
-const BUDGET_SWIM_SPEED := 2.0
+## 深海有耗氧阶梯后，整段来回按真实巡航速度估算；耗氧仍取冲刺最坏值。
+const BUDGET_SWIM_SPEED := 4.2
 # The reference box is about 39 px on a 400 px tall image. Measure the model, not its sparkles.
 const READABLE_VIEW_FRACTION := 0.096
 
@@ -82,21 +82,22 @@ func enter(point: Vector3, source: String, map_id: String) -> bool:
 		if runtime.fixture_state().ready:
 			break
 		await physics_frame
-	return check(runtime.fixture_state().ready and bag.to_dict() == before, "装配完成且未先发道具：" + source)
+	return check(runtime.fixture_state().ready and bag.to_dict() == before, "装配完成且未先发收藏品：" + source)
 
 
 func surface() -> bool:
 	var previous: Node3D = map
 	var mover: Node = map.dive_controller
 	mover.set_process(true)
-	session.surface()
+	# 夹具可停在任何深度，仍走同一返回事务；玩家命令另有 5 米门禁。
+	session.debug_surface()
 	var deadline := Time.get_ticks_msec() + 30000
 	while (session.active or session.switching) and Time.get_ticks_msec() < deadline:
 		await process_frame
 	await process_frame
 	var ok := check(not session.active and not session.switching and main.is_inside_tree() and current_scene == main
 		and session.runtime == null and not is_instance_valid(previous) and not is_instance_valid(runtime),
-		"正式上浮恢复同一个 Main，并卸载水下地图和道具节点")
+		"正式上浮恢复同一个 Main，并卸载水下地图和收藏品节点")
 	map = null
 	runtime = null
 	return ok
@@ -209,7 +210,7 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 			if not check(marker is Marker3D and marker.has_meta("item_id"), group_name + " 包含有物品 ID 的 Marker3D：" + str(marker.name)):
 				continue
 			var id := str(marker.get_meta("item_id"))
-			check(not markers.has(id), "手摆品相 ID 唯一：" + id)
+			check(Items.is_keepsake(id) and not markers.has(id), "手摆标记引用唯一有效的收藏品品相：" + id)
 			markers[id] = {"node": marker, "group": group_name}
 			count += 1
 		check(count == int(GROUPS[group_name]) and group_rows(rows, group_name).size() == count,
@@ -219,7 +220,7 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 		"家园加载手摆的三组 6/6/8，复用真地形而非代用支撑")
 	verify_daily(HOME, int(runtime.fixture_state().day))
 	var keys := {}
-	var bases := {}
+	var verified_markers := {}
 	var viewer: CharacterBody3D = map.collision_runtime.viewer
 	var air: DiveAir = map.air
 	var water: float = map.dive_water_level()
@@ -234,12 +235,11 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 		var condition := str(definition.get("condition", ""))
 		var authored: Dictionary = markers.get(id, {})
 		var label := "%s/%s [%s]" % [row.get("group", ""), key, id]
-		check(not key.is_empty() and not keys.has(key) and not base.is_empty() and not bases.has(base)
+		var matches_marker := check(not base.is_empty() and key == base and not keys.has(key)
 			and not authored.is_empty() and authored.get("group") == str(row.get("group", ""))
-			and Items.keepsake_id(base, condition) == id, label + " 唯一 key、基 ID、确切组及品相")
+			and Items.keepsake_id(base, condition) == id, label + " 唯一布局键、确切组及收藏品品相")
 		keys[key] = true
-		bases[base] = true
-		if ELECTRONICS.has(base) or bool(definition.get("electronic", false)):
+		if bool(definition.get("electronic", false)):
 			check(condition in ["worn", "broken"], label + " 水下电子件不完好")
 		var body := row.get("body") as RigidBody3D
 		if not check(is_instance_valid(body) and body.is_visible_in_tree() and str(body.get("item_id")) == id, label + " 存在可见的确切品相实体"):
@@ -250,7 +250,8 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 		if not authored.is_empty():
 			var marker: Marker3D = authored.node
 			var delta := body.global_position - marker.global_position
-			check(Vector2(delta.x, delta.z).length() <= 0.06, label + " 实例 XZ 随手摆 Marker，而非随机落点")
+			if check(Vector2(delta.x, delta.z).length() <= 0.06, label + " 实例 XZ 随手摆 Marker，而非随机落点") and matches_marker:
+				verified_markers[id] = true
 		if verify_size(body, label) >= 2.05: focal_pieces += 1
 		var envelope: Dictionary = body.call("placement_envelope")
 		var bounds: AABB = envelope.bounds
@@ -283,8 +284,9 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 			"%s 入水至 stand 有真实胶囊路线且来回留氧（单程 %.2fm，氧气预算 %.1fs，stand=%s）" % [label, length, safe_seconds, stand])
 	check(focal_pieces >= 6 and focal_pieces <= 10, "大件形成层次，其余小件保持统一可读下限")
 	print(TAG, " stand routes: max %.2f m one way; conservative full-leg budget %.1f s" % [farthest, safe_seconds])
-	for base: String in Items.keepsake_ids():
-		check(bases.has(base), "固定布局覆盖目录基 ID：" + base)
+	# 布局只负责自己的手摆标记；经济目录可独立增加收藏品。
+	for id: String in markers:
+		check(verified_markers.has(id), "正式手摆标记有原组、原位、原品相的实体：" + id)
 	var before := fixture_signature(rows)
 	await frames(24)
 	check(fixture_signature(authored_rows()) == before, "24 个物理帧后 20 件刚体姿态仍不漂移")
@@ -293,6 +295,14 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 func visible_span(body: RigidBody3D) -> float:
 	var bounds: AABB = body.call("visual_bounds")
 	return bounds.size[bounds.get_longest_axis_index()]
+
+
+func uses_original_span(body: RigidBody3D) -> bool:
+	var original := Body.make(str(body.get("item_id")), false)
+	if original == null: return false
+	var same := is_equal_approx(visible_span(body), visible_span(original))
+	original.free()
+	return same
 
 
 func verify_size(body: RigidBody3D, label: String) -> float:
@@ -306,10 +316,12 @@ func verify_size(body: RigidBody3D, label: String) -> float:
 	var original_visual := original.get_node("Visual") as Node3D
 	var shape := body.get_node_or_null("PhysicsCollision") as CollisionShape3D
 	var base_shape := original.get_node("PhysicsCollision") as CollisionShape3D
-	var factor := span / raw
-	check(span >= 1.699 and span <= 2.251 and raw < 0.52 and factor > 3.5
+	var dive: Dictionary = Items.get_item(id).get("dive", {})
+	var expected := maxf(1.70, float(dive.get("home_span_m", 1.70)))
+	var factor := span / maxf(raw, 0.001)
+	check(raw > 0.001 and factor > 1.0 and absf(span - expected) < 0.001
 		and instance_visual.scale.is_equal_approx(original_visual.scale * factor),
-		"%s 实际模型放大，最长边 %.2fm（陆上 %.2fm）" % [label, span, raw])
+		"%s 实际模型等比放大，配置 %.2fm，实测 %.2fm（陆上 %.2fm）" % [label, expected, span, raw])
 	check(shape != null and not shape.disabled and shape.shape != base_shape.shape
 		and body.global_basis.get_scale().is_equal_approx(Vector3.ONE) and shape.scale.is_equal_approx(Vector3.ONE)
 		and shape.shape.get_debug_mesh().get_aabb().size.is_equal_approx(base_shape.shape.get_debug_mesh().get_aabb().size * factor),
@@ -401,7 +413,7 @@ func throw_question(stand: Vector3) -> bool:
 			break
 	var drops := rows_with_slot(-1)
 	return check(drops.size() == 1 and drops[0].item_id == QUESTION and bag.count(QUESTION) == 0
-		and not drops[0].body.freeze and visible_span(drops[0].body) < 0.32 and str(drops[0].get("authored_key", "")).is_empty(),
+		and not drops[0].body.freeze and uses_original_span(drops[0].body) and str(drops[0].get("authored_key", "")).is_empty(),
 		"真实 T 把原品相变成独立、原尺寸、可动的玩家落物（slot=-1，不是新的手摆物）")
 
 
@@ -553,9 +565,9 @@ func capture_swim_view(name: String, row: Dictionary) -> bool:
 
 func verify_game() -> void:
 	for id: String in bag.all():
-		check(not Items.is_keepsake(id), "初始随身包不先发纪念品：" + id)
+		check(not Items.is_keepsake(id), "初始随身包不先发收藏品：" + id)
 	check(main.keepsakes.held_id().is_empty() and main.find_child("KeepsakeLayout", true, false) == null,
-		"海面 Main 没有手摆布局或选中的纪念品")
+		"海面 Main 没有手摆布局或选中的收藏品")
 	if not await enter(HOME_ENTRY, "home_seabed", HOME):
 		return
 	var entry: Vector3 = map.dive_position()
@@ -627,7 +639,7 @@ func verify_game() -> void:
 	for row: Dictionary in daily:
 		var slot := int(row.slot)
 		check(slot >= 0 and slot < 10 and not occupied.has(slot) and str(row.item_id) == DiveKeepsakes.slot_item("dive_zone1", day, slot)
-			and visible_span(row.body) < 0.52 and str(row.get("authored_key", "")).is_empty(),
+			and uses_original_span(row.body) and str(row.get("authored_key", "")).is_empty(),
 			"旧图 slot=%d 仍按当日随机流生成且保持原大小" % slot)
 		occupied[slot] = true
 	var legacy_pick := {}
@@ -683,7 +695,7 @@ func run() -> void:
 			bag = economy.inventory
 			session = main.dive
 			await frames(5)
-			if check(is_instance_valid(session) and is_instance_valid(main.keepsakes) and bag != null, "Main 已装配 DiveSession、道具服务和真实背包"):
+			if check(is_instance_valid(session) and is_instance_valid(main.keepsakes) and bag != null, "Main 已装配 DiveSession、收藏品服务和真实背包"):
 				await verify_game()
 			if is_instance_valid(session):
 				session.dispose()

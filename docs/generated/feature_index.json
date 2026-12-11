@@ -674,7 +674,7 @@
     },
     {
       "feature_id": "SEA-KEEPSAKE",
-      "name": "海底纪念品：发现、带回与陈设",
+      "name": "收藏品：发现、陈设、使用与制作",
       "group": "探索/生活",
       "dependencies": [
         "SEA-DIVE",
@@ -685,12 +685,16 @@
       "spec": "docs/features/keepsakes/spec.md",
       "ledger": "docs/features/keepsakes/ledger.md",
       "status": "implemented",
-      "owner": "Keepsakes / Main 与 DiveSession 装配 / Inventory 结算",
+      "owner": "KeepsakeService / 收藏品总表与制作总控 / Main 装配 / Inventory 结算",
       "code_paths": [
         "godot/src/keepsakes",
         "godot/src/inventory/item_db.gd",
-        "godot/assets/data/items.json",
-        "godot/scenes/components/items/keepsakes/v001",
+        "godot/assets/data/collectibles.json",
+        "godot/scenes/components/items/keepsakes",
+        "scripts/collectibles.py",
+        "scripts/collectible_dashboard.py",
+        "tools/blender/export_collectible.py",
+        "tests/tooling/test_collectibles.py",
         "godot/tests/test_keepsakes.gd",
         "godot/scenes/underwater/sunroom_region.tscn",
         "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn",

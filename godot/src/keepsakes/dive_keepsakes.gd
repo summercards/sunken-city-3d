@@ -14,28 +14,6 @@ const REACH := 2.6
 const HOME_AIM_RADIUS := 0.15
 const AUTHORED_GAP := 0.025
 const AUTHORED_EXCLUSION_SQUARED := 3.0 * 3.0
-# Metres across the longest visible axis, not multipliers of the tiny held meshes.
-const HOME_FIND_SPANS := {
-	"alarm_clock": 1.75, "book": 1.70, "bottle": 1.88, "camera": 1.82, "compass": 1.72,
-	"globe": 2.25, "lantern": 1.98, "mp3": 1.82, "mug": 1.73, "piggy_bank": 1.89,
-	"question_box": 2.18, "radio": 2.10, "seashell_frame": 1.83, "spool": 1.70,
-	"tea_kettle": 2.12, "tin_box": 1.73, "toy_boat": 2.20, "toy_duck": 1.91,
-	"vase": 2.06, "watering_can": 2.24,
-}
-const BASES := ["question_box", "globe", "vase", "piggy_bank", "mp3", "radio", "tea_kettle", "mug", "bottle", "compass", "toy_boat", "toy_duck", "camera", "alarm_clock", "lantern", "seashell_frame", "tin_box", "book", "spool", "watering_can"]
-# 所有海域都允许低权重的稀有种；索引与 BASES 一一对应。
-const POOLS := {
-	"dive_home_seabed": [7, 5, 9, 5, 2, 3, 7, 9, 4, 2, 4, 3, 3, 6, 3, 9, 5, 7, 2, 8],
-	"dive_zone1": [8, 3, 3, 7, 3, 2, 5, 8, 7, 4, 5, 8, 2, 4, 3, 6, 5, 3, 5, 4],
-	"dive_zone2": [3, 4, 8, 2, 2, 2, 2, 4, 8, 7, 8, 6, 5, 2, 4, 10, 3, 2, 4, 7],
-	"dive_zone3": [5, 7, 10, 2, 2, 4, 3, 3, 5, 7, 2, 2, 5, 3, 9, 7, 8, 6, 3, 4],
-	"dive_zone4": [6, 6, 6, 8, 5, 6, 6, 5, 4, 2, 3, 2, 6, 8, 4, 4, 4, 7, 3, 3],
-	"dive_zone5": [5, 7, 3, 2, 2, 5, 3, 2, 4, 10, 6, 2, 7, 4, 10, 3, 8, 5, 5, 2],
-	"dive_sea_supply": [4, 3, 2, 2, 4, 8, 7, 5, 9, 8, 5, 2, 3, 2, 7, 3, 10, 2, 9, 4],
-	"dive_rooftop_ranch": [4, 2, 6, 9, 1, 4, 8, 6, 7, 2, 3, 9, 3, 5, 5, 3, 5, 3, 7, 10],
-	"dive_neon_garden_quarter": [7, 6, 6, 5, 10, 7, 3, 5, 3, 2, 3, 5, 8, 7, 3, 5, 4, 8, 3, 6],
-	"dive_resident_harbor": [3, 6, 4, 3, 3, 6, 6, 5, 6, 9, 10, 7, 6, 5, 6, 7, 4, 4, 8, 2],
-}
 # 破损 / 完整百分点。电子件在抽取时直接排除完整。
 const CONDITION_CHANCES := {
 	"dive_home_seabed": Vector2i(33, 20), "dive_zone1": Vector2i(29, 26),
@@ -50,6 +28,8 @@ const BASIN_ANCHORS := [Vector2(-12, 2), Vector2(13, -7), Vector2(-12, -20), Vec
 const HOME_ANCHORS := [Vector2(-32, 18), Vector2(0, 18), Vector2(32, 18), Vector2(-32, 46), Vector2(0, 46), Vector2(32, 46), Vector2(-32, 74), Vector2(0, 74), Vector2(32, 74), Vector2(0, 92)]
 
 static var _mesh_shapes: Dictionary = {}
+static var _pools: Dictionary = {}
+static var _pools_ready := false
 
 var _map: Node3D
 var _controller: Node
@@ -143,28 +123,46 @@ static func _rng(map_id: String, day: int, slot: int, stream: String) -> RandomN
 	rng.seed = ("dive-keepsake-v1:%s:%d:%d:%s" % [map_id, day, slot, stream]).hash()
 	return rng
 
-## 测试可直接查询地图、日和槽对应的物品，不依赖场景或物理。
+static func _load_pools() -> void:
+	if _pools_ready: return
+	_pools_ready = true
+	for base: String in Items.keepsake_ids():
+		var item := Items.get_item(base)
+		var dive: Dictionary = item.get("dive", {})
+		var weights: Dictionary = dive.get("weights", {})
+		for map_id: String in weights:
+			var weight := int(weights[map_id])
+			if weight <= 0 or not CONDITION_CHANCES.has(map_id): continue
+			if not _pools.has(map_id): _pools[map_id] = {"rows": [], "total": 0}
+			var pool: Dictionary = _pools[map_id]
+			pool.rows.append({"base": base, "rank": int(dive.rank), "weight": weight, "electronic": item.electronic})
+			pool.total += weight
+	# rank 固定原抽样顺序；重排总表、改名称或换包装不会重摇同一天的槽。
+	for pool: Dictionary in _pools.values():
+		pool.rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return a.base < b.base if a.rank == b.rank else a.rank < b.rank)
+
+static func has_pool(map_id: String) -> bool:
+	_load_pools()
+	return _pools.has(map_id)
+
+## 可直接查询地图、日、槽的收藏品，不依赖场景或物理。
 static func slot_item(map_id: String, day: int, slot: int) -> String:
-	if not POOLS.has(map_id) or slot < 0 or slot >= SLOT_COUNT: return ""
-	var weights: Array = POOLS[map_id]
+	if slot < 0 or slot >= SLOT_COUNT or not has_pool(map_id): return ""
+	var pool: Dictionary = _pools[map_id]
 	var rng := _rng(map_id, day, slot, "item")
-	var total := 0
-	for weight: int in weights: total += weight
-	var roll := rng.randi_range(1, total)
-	var i := 0
-	while roll > int(weights[i]):
-		roll -= int(weights[i])
-		i += 1
-	var base_id := "keepsake_" + str(BASES[i])
-	var definition := Items.get_item(base_id)
-	if definition.is_empty(): return ""
-	var chances: Vector2i = CONDITION_CHANCES[map_id]
-	var condition_roll := rng.randi_range(1, 100)
-	var condition := "worn"
-	if condition_roll <= chances.x: condition = "broken"
-	elif not bool(definition.get("electronic", false)) and condition_roll > 100 - chances.y:
-		condition = "intact"
-	return Items.keepsake_id(base_id, condition)
+	var roll := rng.randi_range(1, pool.total)
+	for item: Dictionary in pool.rows:
+		if roll > int(item.weight):
+			roll -= int(item.weight)
+			continue
+		var chances: Vector2i = CONDITION_CHANCES[map_id]
+		var condition_roll := rng.randi_range(1, 100)
+		var condition := "worn"
+		if condition_roll <= chances.x: condition = "broken"
+		elif not item.electronic and condition_roll > 100 - chances.y: condition = "intact"
+		return Items.keepsake_id(item.base, condition)
+	return ""
 
 func _can_interact() -> bool:
 	return not get_tree().paused and _enabled.is_valid() and bool(_enabled.call()) \
@@ -186,10 +184,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if queue_key(code): get_viewport().set_input_as_handled()
 
 ## 测试可排入与真实键盘相同的命令；选择目标和物理查询均在下一物理帧重验。
+## 附近没有可拾取物时不吃掉 G，避免抢走同一帧的泥土/种子采集。
 func queue_key(code: int) -> bool:
 	if code != KEY_G and code != KEY_T: return false
 	if not _can_interact(): return false
 	if code == KEY_T and (not _held.is_valid() or not _release.is_valid()): return false
+	if code == KEY_G and not is_instance_valid(_near): return false
 	_action = code
 	return true
 
@@ -246,8 +246,7 @@ func _queue_authored_sites() -> void:
 
 func _make_find(item_id: String) -> RigidBody3D:
 	if not _home or _map_id != Snapshot.HOME_MAP_ID: return Body.make(item_id, true)
-	var model := str(Items.get_item(item_id).get("model", ""))
-	return Body.make(item_id, true, float(HOME_FIND_SPANS.get(model, 1.70)))
+	return Body.make(item_id, true, Items.collectible_display_span(item_id))
 
 func _spawn_authored(marker: Marker3D) -> void:
 	if not is_instance_valid(marker): return
@@ -528,7 +527,7 @@ func _pick_near() -> void:
 
 func _throw_held() -> void:
 	var item_id := str(_held.call())
-	if not item_id.begins_with("keepsake_") or not Items.has(item_id):
+	if not Items.collectible_can(item_id, "throw"):
 		_notify.call("没有装备可丢出的道具")
 		return
 	var count := _restore_drops.size()
@@ -576,6 +575,25 @@ func _throw_plan(body: RigidBody3D, origin: Vector3, forward: Vector3) -> Dictio
 			if fallback.origin.y > point.y or not _static_ray(point, fallback.origin + Vector3.UP * 0.08).is_empty(): continue
 			return {"pose": pose, "fallback": fallback, "direction": direction}
 	return {}
+
+## 电包丢弃：把收藏品实体留在当前海域，随上浮保存成同一图的临时落物。
+## 材料不是收藏品，没有水下包装，由调用方只做背包扣除。
+func spawn_discard(item_id: String) -> bool:
+	if not Items.is_keepsake(item_id) or not is_instance_valid(_map): return false
+	var existing := _restore_drops.size()
+	for body in _bodies:
+		if is_instance_valid(body) and int(body.get_meta("keepsake_slot", 0)) == -1: existing += 1
+	if existing >= MAX_DROPS: return false
+	var body: RigidBody3D = Body.make(item_id, true)
+	if body == null: return false
+	var point: Vector3 = _map.call("dive_position") + Vector3.DOWN * 0.35
+	if not _swim_center_in_bounds(point): point = _map.call("dive_position")
+	var ground := _ground_pose(body, Vector2(point.x, point.z), Basis.IDENTITY, false, point.y + 0.05)
+	var fallback: Transform3D = ground.get("pose", Transform3D(Basis.IDENTITY, point))
+	body.set_meta("keepsake_fallback", fallback)
+	_add_body(body, Transform3D(Basis.IDENTITY, point), -1)
+	body.linear_velocity = Vector3(0.0, -0.4, 0.0)
+	return true
 
 func _recover_strayed_drops() -> void:
 	var limit := float(_map.get("viewer_min_y")) if _home else OldMap.MOVE_MIN_Y

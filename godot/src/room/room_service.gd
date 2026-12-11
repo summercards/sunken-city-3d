@@ -37,7 +37,7 @@ const FIXED_FOOTPRINTS := [
 
 ## G07：起床点必须让正式 CharacterMotor 胶囊停在床 OBB、固定家具和墙边之外。
 ## 该半径与 CharacterMotor / GroundSpace 共用同一 BodyScale，不按视觉 SCALE 猜一个新值。
-const ROOM_SCALE := 1.5
+const ROOM_SCALE := 2.25
 ## RoomService 的位置是未缩放房间局部米；碰撞胶囊是世界米，先换算到同一坐标系。
 const BEDSIDE_WALL_GAP := 0.05
 const BEDSIDE_FURNITURE_GAP := 0.05

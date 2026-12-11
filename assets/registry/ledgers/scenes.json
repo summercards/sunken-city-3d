@@ -70882,7 +70882,7 @@
       "version": "v003",
       "stage": "standalone_runtime_verified_provenance_and_production_pending",
       "source": "godot/scenes/underwater/sunroom_region.tscn",
-      "source_sha256": "f499e533e9c6ef9460702e07407cf7d761c2a26886844b380024a8ef6fe8231f",
+      "source_sha256": "2cd77b6a1a4cfa1e95e5ab1feeb3bab5561ef05eee0054c1a825f5d9d10190cb",
       "source_paths": [
         "godot/scenes/underwater/sunroom_region.tscn",
         "godot/scenes/underwater/sunroom_region/ecology.tscn",
@@ -71093,7 +71093,7 @@
         "evidence_consistency": "pending",
         "round_02b_signed": false
       },
-      "note": "独立运行证据与生产接入分开；9来源不变、未接生产；既有源hash/优化许可均不重签。 v002仅独立区域艺术深化与本地阻挡；无新Blender源；来源/权属/02b/性能保持pending；历史hash与旧证据完整保留。 2026-11-08 第二轮：水面 101.587442（上街面到水面 120m）、target_depth 120、viewer_min_y −18.412558、入水点水面下 1m；Water/atmosphere 水面常量与雾密度上限同步。",
+      "note": "独立运行证据与生产接入分开；9来源不变、未接生产；既有源hash/优化许可均不重签。 v002仅独立区域艺术深化与本地阻挡；无新Blender源；来源/权属/02b/性能保持pending；历史hash与旧证据完整保留。 2026-11-08 第二轮：水面 101.587442（上街面到水面 120m）、target_depth 120、viewer_min_y −18.412558、入水点水面下 1m；Water/atmosphere 水面常量与雾密度上限同步。 2026-12-07：新增 MaterialLayout 挂载（海底泥土与种子采集），几何、碰撞与灯光未改。",
       "standalone_verification_report": "D:\\projects\\sea-work\\verification\\20261107-232826-sunroom-art-r2-signed-5f3e30\\report.json",
       "runtime_scope": "standalone_region_local_only",
       "collision_scope": "standalone_region_only_not_surface_prefabs",
@@ -100007,8 +100007,22 @@
         "verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md",
         "scope": "runtime-only assembly revision; v006 master retained; v008 floor variants",
         "removed_instance": "StreetAndRail/guard_126",
-        "character_collision": ["StreetAndRail/awning_blue_281", "StreetAndRail/cafe_counter_282"],
-        "lighting": "InteriorNightLights"
+        "character_collision": [
+          "StreetAndRail/awning_blue_281",
+          "StreetAndRail/cafe_counter_282"
+        ],
+        "lighting": "InteriorNightLights",
+        "local_additions_20261207": {
+          "scope": "Runtime-only shore pavers, broken rail profile, west stair support and resident anchors; v006 source remains unchanged.",
+          "visual_component": "godot/scenes/components/facilities/tunnel_floor_01/v008/quayside_stone_and_broken_rail.tscn",
+          "visual_manifest": "godot/scenes/components/facilities/tunnel_floor_01/v008/quayside_stone_and_broken_rail_manifest.json",
+          "stair_component": "godot/scenes/components/facilities/tunnel_floor_01/v008/stair_core_walk_patch.tscn",
+          "verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
+        },
+        "quayside_paving_20261208": {
+          "scope": "The five hand-placed low stone boxes replace the 48-piece east paving grid in the existing visual component; rails, fragments and host geometry are unchanged.",
+          "verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
+        }
       }
     },
     {

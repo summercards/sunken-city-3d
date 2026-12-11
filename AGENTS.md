@@ -17,3 +17,4 @@
     - 参考位与实测不一致属正常状态，不因此报错；但**必须在台账里留一行**（`docs/features/world/placed_positions.md`），写清参考位、实测位、偏差与时间。没有台账行才报错。
     - 文档不得把参考坐标写成硬规则（如「锚点必须是 (156.15, 1.12, 2.47)」）。取消坐标断言，改为断言「与 TSCN 一致」。
     - 校验：`python3 scripts/check_placed_positions.py`。台账漏行、台账数值与 TSCN 不符、或文档里出现被钉死的绝对坐标，均失败。
+13. **收藏品新增、重制或扩能力，先走一张总表与一个制作入口。** 用 `godot/assets/data/collectibles.json` 查物品 ID、用途、造型和版本引用；用 `python3 scripts/collectibles.py` 查单件、创建候选、构建和检查。资产版本／来源按原 AssetID 登记 `items` 分账本，不复制玩法数据。不重跑首批全量生成器，不覆盖正式模型，不为没接通的功能加入口。[制作流程](docs/development/2026-12-06_collectibles.md)。

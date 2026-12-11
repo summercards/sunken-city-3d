@@ -39,7 +39,11 @@ func _process(_delta: float) -> void:
 	var grow := Vector2(outset,outset)
 	position=owner_panel.position-grow;size=owner_panel.size+grow*2
 	scale=owner_panel.scale;pivot_offset=owner_panel.pivot_offset+grow
-	visible=owner_panel.visible;modulate=owner_panel.modulate
+	# 属主可以临时撤掉这张纸（`paper_hidden`）：交互提示在「只画一个 E 徽标」时
+	# 面板本身是全透明的占位容器，纸跟着画出来就是一条横贯屏幕的奶油大横条 ——
+	# 2026-12-10 用户反馈「按 E 的那个对话框太大了，做成小的按钮图标即可」。
+	visible=owner_panel.visible and not bool(owner_panel.get_meta("paper_hidden", false))
+	modulate=owner_panel.modulate
 
 ## 属主面板的内容边距 —— 纸的圆角最多只能吃到这里。
 func _content_margin() -> Vector2:

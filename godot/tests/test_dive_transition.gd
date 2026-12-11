@@ -642,7 +642,11 @@ func round_trip(id: String, production := false) -> void:
 	await wait_until(func(): return Time.get_ticks_msec() >= trail_until, "入水尾迹自然结束")
 	check(controller.entry_effect.snapshot().active_count == 0, id + "：swim继续更新入水尾迹并自然回收至0")
 	var runtime_id: int = runtime.get_instance_id()
-	var hud = runtime.get_child(runtime.get_child_count() - 1)
+	var hud = runtime.get_node_or_null("DiveMapHUD")
+	# 玩家上浮只在水面附近可用；把角色放回浅水再走真实 Esc/菜单命令。
+	var here: Vector3 = runtime.dive_position()
+	runtime.dive_controller.debug_teleport(Vector3(here.x, float(runtime.dive_water_level()) - 3.0, here.z))
+	for i in 3: await process_frame
 	var escape := InputEventKey.new()
 	escape.keycode = KEY_ESCAPE
 	escape.pressed = true

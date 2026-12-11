@@ -8,7 +8,8 @@ const MAX_PER_DIVE := 24
 const SLOTS := 10
 const HOME_MAP_ID: String = Catalog.HOME_SEABED["map_id"]
 const AUTHORED_SLOT := -2
-const MAX_HOME_AUTHORED := 20
+# 首批 20 件是内容数量，不是存档上限；仍限制输入规模并验证基 ID 去重。
+const MAX_HOME_AUTHORED := 256
 
 static func empty() -> Dictionary:
 	return {"version": 1, "next_uid": 1, "land": [], "taken": {}, "submerged": {}}
@@ -38,23 +39,23 @@ static func validate(data: Dictionary, latest_day := 1000000000) -> String:
 	var ids := {}
 	for row: Dictionary in data.land:
 		if ids.has(int(row.uid)) or int(row.uid) >= int(data.next_uid) or not Items.is_keepsake(str(row.item_id)):
-			return "纪念品落物 ID 无效或重复"
+			return "收藏品落物 ID 无效或重复"
 		if not _rotation_valid(row.pose) or (row.placed and row.space != "room"):
-			return "纪念品地面姿态无效"
+			return "收藏品地面姿态无效"
 		ids[int(row.uid)] = true
 	var home := {}
 	var bases := Items.keepsake_ids()
 	for base: String in data.get("home_taken", []):
-		if home.has(base) or not bases.has(base): return "家园海底纪念品收取记录无效或重复"
+		if home.has(base) or not bases.has(base): return "家园海底收藏品收取记录无效或重复"
 		home[base] = true
 	var maps := {HOME_MAP_ID: true}
 	for key in Catalog.source_ids(): maps[str(Catalog.get_map(key).map_id)] = true
 	for key in data.taken:
-		if not maps.has(key) or int(data.taken[key].day) > latest_day: return "纪念品海域日期无效"
+		if not maps.has(key) or int(data.taken[key].day) > latest_day: return "收藏品海域日期无效"
 	for key in data.submerged:
-		if not maps.has(key): return "纪念品海域 ID 无效"
+		if not maps.has(key): return "收藏品海域 ID 无效"
 		for row: Dictionary in data.submerged[key]:
-			if not Items.is_keepsake(str(row.item_id)) or not _rotation_valid(row.fallback): return "纪念品水下落物无效"
+			if not Items.is_keepsake(str(row.item_id)) or not _rotation_valid(row.fallback): return "收藏品水下落物无效"
 	return ""
 
 static func _rotation_valid(row: Array) -> bool:

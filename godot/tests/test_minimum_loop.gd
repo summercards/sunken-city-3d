@@ -60,8 +60,24 @@ func run() -> void:
 		if not main._walking: break
 		main._update_walk(1.0/60.0)
 	check(not main._walking and root.get_node("GameState").mode==0,"ashore ready for farming and supplies")
+	# 2026-12-10 起鱼不再是「停船捞一条」，只有钓鱼才能得到鱼。这里直接走规则层
+	# （Economy.fishing 的真实端口）：抛竿 → 等咬饵 → 咬饵期按 E → 举鱼 → 收回包裹。
+	# 走主场景入口需要人在船上并停在钓点 9 m 内，这里只验证经济闭环，不重复那条接线。
 	var fish_before: int = economy.count("fish")
-	check(main.props.collect_fish(main.props.schools[0]),"collect nearby fish")
+	var rod = economy.fishing
+	rod.lock_catch("fish")
+	check(rod.cast()=="","cast a rod at a fish spot")
+	var rod_guard := 0
+	while str(rod.phase)!="biting" and rod_guard<3000:
+		rod.tick(1.0/60.0)
+		rod_guard += 1
+	check(str(rod.phase)=="biting" and str(rod.mood())=="bite","fish bites after passing and nibbling")
+	check(str(rod.strike())=="landing","striking during the bite hooks the fish")
+	rod_guard = 0
+	while str(rod.phase)!="hold" and rod_guard<600:
+		rod.tick(1.0/60.0)
+		rod_guard += 1
+	check(str(rod.phase)=="hold" and rod.keep(),"holding the catch and choosing keep")
 	check(economy.count("fish")==fish_before+1,"fish goes into bag")
 	check(daily.deposit("fish",1).get("ok",false),"fish can ship")
 	var start_coins: int = economy.coins
@@ -137,8 +153,10 @@ func run() -> void:
 	check(saves.restore(main,saves.read("user://loop.json").snapshot).ok,"disk round trip")
 	# Full bag must preserve fish, produce and queued shipments.
 	economy.inventory.from_dict({"capacity":1,"counts":{"wood":999}})
+	# 满包时连竿都抛不出去（零参 can_receive 预检），鱼影自然还留在水里。
 	var schools_before: int = main.props.schools.size()
-	check(not main.props.collect_fish(main.props.schools[0]) and main.props.schools.size()==schools_before,"full bag retains fish")
+	var rod_blocked: String = str(economy.fishing.cast_reason())
+	check(not economy.fishing.is_active() and rod_blocked!="" and main.props.schools.size()==schools_before,"full bag retains fish: "+rod_blocked)
 	check(economy.storage.withdraw("vegetable",1).has("blocked") and economy.warehouse.count("vegetable")==1,"full bag retains stored crop")
 	check(farm.buy_seed("lettuce").has("blocked"),"full bag purchase rejected")
 	saves.restore(main,good)

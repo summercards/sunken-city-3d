@@ -77,3 +77,11 @@ b2-transactions103/0中实际支付/释放锁及modules101/0、framework-modules
 ### B2 最终状态（2026-11-14）· [主记录](../../development/2026-11-13_engine_deep_audit.md#b2-最后复测与签署范围2026-11-14)
 - 005436 transactions103/0、005741 framework52/0均PASS/exit0；012647 management按当前安装内容区分zone3退役与修缮资格规则后37/0、exit0，不恢复生产，旧36/1保留。
 - 仅签实际施工支付/锁释放及当前内容资格断言，不扩为动态布局或退役建筑复开；全库契约仍失败，登记头partial不变，冻结证据与未签范围见主记录。
+
+## 2026-12-08 · 木头叔承接木屋扩建
+
+| 条款 ID | 实施与验证 |
+|---|---|
+| SEA-BUILD-R05 | 沿用 `ConstructionService` 与既有价格、支付端口和 v4 工程快照；确认携带报价等级，默认范围只新增木屋工程的计时。实窗 49/0：不足、取消、确认重查、重复、过期报价、关闭后计时、两次真实扣费、满级及施工中读档；`framework-modules` 51/0，均退出 0。[记录](../../development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery)。 |
+
+五阶方案不改本条支付与工单职责；发售上限、三级新增房间和本轮回归统一见 [SEA-HOME-EXPANSION 独立账本](../home_expansion/ledger.md)。

@@ -94,7 +94,7 @@ func _run() -> void:
 			break
 	var stations := ranch.get_node("NpcStations")
 	var anchors: Dictionary = stations.anchor_snapshot()
-	_check(anchors.size() == 25, "25 resident markers resolve on persistent paving")
+	_check(anchors.size() == 15, "15 markers from the three retained rooftop stations resolve on persistent paving")
 	for key: String in anchors:
 		var at: Vector3 = anchors[key].position
 		# Resident capsules can occupy their own markers. Check the building
