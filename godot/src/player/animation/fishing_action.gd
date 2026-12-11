@@ -94,7 +94,12 @@ const CAST_FLIGHT := 0.62
 ## 刚出水时鱼贴着竿梢，线长固定 0.30 m。
 const HANG_DROP := 0.30
 ## 渔获被线拎着时的姿态（鼻尖朝上）。举到手里之后改用 `HELD_BASIS`。
-const HANG_BASIS := Basis(Vector3.RIGHT, -PI * 0.5)
+##
+## ⚠️ 右乘 `Basis(UP, PI)` 是**换模型**带来的：2026-12-11 起渔获换成海底鱼模型，
+## 它的吻端在 **-Z**（旧 animal_mesh 是 +Z）。在旧基准的右侧补半圈，正好把新模型的
+## 帧转回旧帧 —— 下面两张姿势表在屏幕上的朝向与旧版完全一致，不用逐格重调。
+const MODEL_FRAME := Basis(Vector3.UP, PI)
+const HANG_BASIS := Basis(Vector3.RIGHT, -PI * 0.5) * MODEL_FRAME
 
 ## landing 阶段的时间轴（占 landing 进度的比例）。
 ##   · 0 → EMERGE：鱼在水下被往水面提（**实体渔获**已经在钩上，线从竿尖垂进水里）；
@@ -116,7 +121,7 @@ const LANDING_RISE := 0.66
 const HELD_AT := Vector3(-0.34, 0.78, 0.30)
 ## 举在手里时鱼身相对手的朝向：嘴朝上（被拎着），再朝外（左侧）斜出去，
 ## 鱼身才落在身体轮廓之外 —— 俯视机位下贴着身体会被 1.9 m 高的躯干挡掉。
-const HELD_BASIS := Basis(Vector3.BACK, -0.35) * Basis(Vector3.RIGHT, -PI * 0.36)
+const HELD_BASIS := Basis(Vector3.BACK, -0.35) * Basis(Vector3.RIGHT, -PI * 0.36) * MODEL_FRAME
 ## 空着的那只手垂在身侧的位置（body_pivot 局部；x / z 绝对米，y 是髋↔肩的 0..1 插值）。
 const REST_AT := Vector3(0.24, 0.16, 0.08)
 ## 收竿动作用多久把竿收起来（秒，纯表现）：竿压回身前的同时鱼从线上换到手上。
@@ -228,7 +233,9 @@ func sample(a, delta: float) -> void:
 	rod_dir.y = 0.0
 	if rod_dir.length_squared() > 0.001:
 		away = rod_dir.normalized()
-	rig.sync_geometry(delta, _anchor, sink, _bob_visible(phase, progress), phase, progress, away, mood, thrash)
+	var temper: Variant = state.get("temper", {})
+	rig.sync_geometry(delta, _anchor, sink, _bob_visible(phase, progress), phase, progress, away, mood,
+		thrash, temper if temper is Dictionary else {}, int(state.get("nibbles_left", 0)))
 
 
 ## 举鱼时捏着鱼嘴的那只手的世界位置。跟随体型走髋↔肩插值，再按身体朝向换到世界。

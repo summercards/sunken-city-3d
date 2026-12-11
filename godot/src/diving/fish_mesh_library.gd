@@ -13,9 +13,31 @@ const SOURCE := "res://assets/models/underwater/fish/sea_fish.fbx"
 const LOD_NODE_NAMES: Array[String] = ["fish_lod0", "fish_lod1", "fish_lod2"]
 const LOD_LABELS: Array[String] = ["近", "中", "远"]
 
+## 水下黑影的剪影色与着色器。
+##
+## 为什么放在网格库而不是各自一份：钓点区域的黑影（`fish_school_visual.gd`）与咬钩前
+## 游来的那条影子（`fishing_shadow.gd`）**必须是同一种东西** —— 之前两边各写一个
+## `#0a2731` 常量、靠注释「同值」互相约束，谁改一边另一边就悄悄分叉。
+## 现在颜色、着色器、材质实例都只有这一处，两处影子拿到的就是同一个对象。
+const SILHOUETTE_SHADER := preload("res://shaders/fish_silhouette.gdshader")
+const SILHOUETTE_COLOR := Color("#0a2731")
+
 static var _cache: Dictionary = {}
 static var _stats: Dictionary = {}
 static var _bounds: Array = []
+static var _silhouette: ShaderMaterial
+
+
+## 全项目唯一的一份黑影剪影材质。
+##
+## 必须是**不透明**（着色器不写 ALPHA + depth_draw_opaque）：水面 shader 读屏幕与
+## 深度纹理做折射与吸收，透明物体不写深度会被当「水下空白」整片抹掉。
+static func silhouette_material() -> ShaderMaterial:
+	if _silhouette == null:
+		_silhouette = ShaderMaterial.new()
+		_silhouette.shader = SILHOUETTE_SHADER
+		_silhouette.set_shader_parameter("silhouette_color", SILHOUETTE_COLOR)
+	return _silhouette
 
 
 static func mesh(index: int) -> ArrayMesh:
@@ -58,6 +80,7 @@ static func triangle_counts() -> Dictionary:
 static func clear_cache() -> void:
 	_cache.clear()
 	_stats.clear()
+	_silhouette = null
 
 
 ## 沿父链累乘到场景根，得到 mesh 局部 → 场景根的变换。

@@ -2758,9 +2758,13 @@ func _fishing_state() -> Dictionary:
 		# 体长与克数：鱼影大小与举鱼时的渔获模型都按它缩放（咬钩后才有值）。
 		"length_cm": float(fishing.hooked_spec().get("length_cm", 0.0)),
 		"weight_g": float(fishing.hooked_spec().get("weight_g", 0.0)),
-		# 鱼情四段（游过 / 探饵 / 咬饵 / 挣扎）与挣扎强度：鱼影、钓线甩动、甩尾都读它们。
+		# 鱼情五段（潜伏 / 游过 / 探饵 / 咬饵 / 挣扎）与挣扎强度：鱼影、钓线甩动、甩尾都读它们。
 		"mood": str(fishing.mood()),
 		"thrash": float(fishing.thrash()),
+		# 鱼情档案（力气 / 各项反馈强度）与还剩几次探饵：表现层按它们做差异化反馈
+		# —— 小鱼轻点、大鱼把漂拽下去；每次探饵都发一下水花。键都不进存档。
+		"temper": fishing.temper(),
+		"nibbles_left": int(fishing.nibbles_left()),
 	}
 
 
@@ -2943,6 +2947,12 @@ func _on_fishing_resolved(result: Dictionary) -> void:
 	# **教学性**文案全部去掉，咬钩与出水的水花、浮漂下沉本身就是反馈。
 	# 只有玩家真的被规则挡住（背包满 / 体力不够）才说一句 —— 那是拒绝原因，不是提示。
 	_end_fishing()
+	# 鱼逃走的水花必须在收竿**之后**发：`_end_fishing()` → `retire()` → `clear_effects()`
+	# 会把还在播的水花清掉，先发后收等于白发。水花节点挂在主场景下（不是 rig 下），
+	# 所以竿与线收起来之后它还在水面播完 —— 玩家看到的是「漂没了，水面留一圈动静」。
+	# 只有「鱼自己跑了」与「探饵时把鱼吓跑」两种才发；玩家自己收竿（cancelled）没有。
+	if reason in ["escaped", "early"] and fishing_rig != null:
+		fishing_rig.escape_splash()
 
 
 ## 每帧推进钓鱼：规则 tick、举鱼待选气泡、强制收竿条件。
@@ -3028,6 +3038,16 @@ func _fishing_badge_only() -> bool:
 	if not _fishing_engaged:
 		return false
 	return str(Economy.fishing.phase) in ["waiting", "biting"]
+
+
+## 屏幕上的 E 徽标此刻该不该亮。
+##
+## 2026-12-11 起多了潜伏段：浮漂落水后水里**还没有鱼**，此时按 E 没反应，亮着徽标会
+## 骗玩家去按。只有鱼真的到了漂边（探饵 / 咬饵）才亮 —— 潜伏与游过期靠水面读。
+func _fishing_badge_visible() -> bool:
+	if not _fishing_badge_only():
+		return false
+	return str(Economy.fishing.mood()) in ["nibble", "bite"]
 
 
 ## 采集点进账：统一走背包，装不下的部分会被拦下并提示。
@@ -3261,7 +3281,7 @@ func _process(delta: float) -> void:
 		# 钓鱼的反馈交给水花 / 浮漂 / 鱼影这些世界里的东西。
 		# 其余时候提示条仍只服务咖啡馆（近距交互走悬停图标）。
 		prompt.enabled = _fishing_engaged or str(near_action.get("kind", "")).begins_with("coffee_")
-		prompt.badge_only = _fishing_badge_only()
+		prompt.badge_only = _fishing_badge_visible()
 		# 钓鱼期间不给文字：shortcut 留空，badge_only 负责把 E 徽标单独亮出来。
 		prompt.shortcut = "" if _fishing_engaged else _boat_shortcut_text(near_action)
 		prompt.unavailable_hint = ""

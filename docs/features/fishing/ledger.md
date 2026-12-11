@@ -14,6 +14,9 @@
   "code_paths": [
     "godot/src/fishing",
     "godot/src/player/animation/fishing_action.gd",
+    "godot/shaders/fish_catch.gdshader",
+    "godot/shaders/fish_silhouette.gdshader",
+    "godot/src/pickups/fish_school_visual.gd",
     "godot/assets/data/fish.json",
     "godot/assets/models/items/fishing_rod/v002",
     "godot/src/ui/fish_symbol.gd",
@@ -42,8 +45,8 @@
 |---|---|---|
 | SEA-FISHING-R01 | v002 加长加粗（竿尖沿握点 1.86 → 2.44 m，含握把下端整竿 2.60 m、竿身半径约 ×1.75，握点位置不动以保手臂 IK），按 PaletteUV 共享色板管线导入 `fishing_rod.glb`，挂右手；rig 不吃非共享材质 | `godot/assets/models/items/fishing_rod/v002`；已登记 `assets/registry/ledgers/items.json` 与 `current_source_index.json`；`fishing` 162/0 断言竿尖沿握点 > 2.2 m、左手握点仍 0.28 m |
 | SEA-FISHING-R02 | 九段姿势（收竿待机 / 蓄力 / 满弓 / 甩出 / 压竿 / 持竿等口 / 咬钩 / 提竿出水 / 举鱼）× 三朝向零穿模；抛竿由三段改五段（新增满弓「憋住」与压竿「甩过头」），`CAST_RELEASE` 0.46→0.52；竿不擦头靠 `_clear_head` 自动净空求解器 | `visual-fishing-poses` 68/0，`arm_shirt=0 arm_head=0 deepest=0.000`；`visual-fishing-scene` 11/0 逐帧目检抛竿四帧 |
-| SEA-FISHING-R03 | 阶段流转由 `FishingService` 独占；动作层经 `state_query: Callable` 只读，不 import 玩法模块 | `fishing` 162/0；`check_architecture.py` 25 services / 0 issues |
-| SEA-FISHING-R04 | 窗口 2.4s、等待 2.7–8.25s 随机（节奏放慢约 50%）；跑鱼与提前收竿均不给物、不扣体力 | `fishing` 162/0 覆盖 early / escaped / 正常提竿三条路径，并断言 `BITE_WINDOW >= 2.0` |
+| SEA-FISHING-R03 | 阶段流转由 `FishingService` 独占（`idle/casting/waiting/biting/landing/hold/done`，r5 起 `waiting` 与 `landing` 内部再按鱼情细分）；动作层经 `state_query: Callable` 只读，不 import 玩法模块 | `fishing` 319/0；`check_architecture.py` 25 services / 0 issues |
+| SEA-FISHING-R04 | 窗口基准 2.4s（实际按这一竿的力气缩短，硬下限 1.2s）；跑鱼与提前收竿均不给物、不扣体力。r5 起等待时长改由 R22 的五段鱼情 + 30 秒硬上限决定，旧的「2.7–8.25s 随机」已作废 | `fishing` 319/0 覆盖 early / escaped / 正常提竿三条路径，并断言 `BITE_WINDOW >= 2.0`、窗口硬下限 1.2s |
 | SEA-FISHING-R05 | 结算走 `receive_all` 原子入账；体力只在成功那条路上扣；背包满与体力见底都不入账 | `fishing` 162/0 覆盖 full / tired / 抛竿前预检 |
 | SEA-FISHING-R06 | 鱼种表 `fish.json` 是唯一来源；`daily_shipping.accepts_id` 与存档校验都由 `FishCatalog.shippable_ids()` 派生；`assets/registry/content_index.json` 登记 `items` 与 `fish` 两张表 | `fishing` 162/0 逐条核对鱼种在物品表里有定义、全部可出货 |
 | SEA-FISHING-R07 | 三个入口（Alt 环 / E 键 / 点击）都进真钓鱼；钓鱼期间 E 归 `_fishing_press()`，方向键与再抛被挡 | `fishing` 162/0；`test_quick_tools.gd` 的旧链路断言已失效待重写（见遗留） |
@@ -61,6 +64,11 @@
 | SEA-FISHING-R19 | 图鉴记录只在 `_settle()` 成功那条路上写；条数 +1，体长与克数各取历史最大（体长更短但更肥也算破纪录）；`from_dict` 跳过脏记录而不是拒绝整档 | `fishing` 162/0 断言 early / escaped / full / tired 四条失败路径 `recorded_count() == 0`，成功那条 `record` 端口只收到一次；图鉴往返与脏记录容忍 |
 | SEA-FISHING-R20 | `fish_symbol.gd` 提供独立于控件的 `draw(canvas, ...)` / `draw_silhouette(canvas, ...)`（9 种体型 × 物品表色），`icon_tile.gd`（TextureRect 子类）作图标宿主；背包格子（`ac_icon.gd`）与图鉴格子 / 详情页（`notebook.gd`）共用同一份 | `visual-fish-codex` 91/0 逐格读图标宿主状态（贴图与自绘二选一，80 格全非空）；`visual-fishing-scene` 近景目检渔获模型 |
 | SEA-FISHING-R21 | `fish_school_visual.gd` 整体重写：黑影改用海底鱼模型 `FishMeshes.mesh(0)`（`sea_fish.fbx` 近景 LOD，647 面）配 `fish_silhouette.gdshader` 单色剪影，旧的 `Body` / `Tail` 两节点与六色 `COLORS` 全部删除；间距按体长反推（`_layout()`：最小间距 = 体长 + 两条鱼各自的巡游半径 + 0.30 m 余量，群半径 = 间距 × 1.45），取代写死的 1.35 / 1.15 m；沉深 `SUBMERGE_MIN/MAX` 3–5 m 且按条分档（第 i 条落在自己那一档，档内再抖），`pick()` 改成逐条鱼投影取最近 | `fishing` 266/0（新增网格身份、剪影材质不透明、逐条相位、沉深 3–5 m 与跨度 > 1 m、吻端 −Z 朝游动方向、间距 ≥ 体长 + 余量）；`visual-fish-schools` 139 checks：正式机位（38° 俯视 / 29 m）逐钓点量「变暗像素」并**扣掉对照组噪声底**，实测 **17 / 18 个钓点达标**（signal 144–862 像素；唯一为 0 的那个 `blocked=6` 是被建筑整个挡住，属正常场景遮挡），29 m 实拍 `fish-schools-catch-play.png` 肉眼看得到 6 条有头有尾鳍的鱼形剪影、彼此分开、全在水下；一次性探针 `_probe_school_verify.gd` 24/0、`_probe_school_depth.gd` 16 个钓点从浪面到最深鱼底 0 命中 |
+| SEA-FISHING-R22 | 规则层在游过之前补 `MOOD_LURK` 潜伏段（`_begin_wait()` 落水即进潜伏，影子与徽标都不出现），鱼情由四段变五段；`tick()` 累计 `_waited`，满 `ARRIVAL_BUDGET = 30.0` 秒不管走到哪一段都直接 `_begin_bite()`；潜伏 / 游过阶段 `strike()` 返回 `"ignored"`（这一竿继续），探饵阶段返回 `"scared"` | `fishing` 319/0：等待期先是潜伏、潜伏期按 E 没反应、潜伏之后进入游过；60 竿实测潜伏最快 ≥ `lurk_min - 0.06`、咬钩最慢 ≤ 30 s；把各段时长拉到 100 秒以上仍到点咬钩；`arrival_budget` / `ARRIVAL_BUDGET` 键写不进 `set_rod`；`visual-fishing-scene` 23/0 目检「落水后先是潜伏，水里没有鱼影」与「潜伏结束：鱼影出现并游向浮漂」 |
+| SEA-FISHING-R23 | `fishing_rig.set_catch()` 与 `fishing_shadow.gd` 都改用 `FishMeshes.mesh(0)`（与钓点黑影同一个网格）；鱼影配 `FishMeshes.silhouette_material()`，渔获配新写的 `fish_catch.gdshader`（不透明、`depth_draw_opaque`、不 include `uw_common`、GPU 摆尾）；挂点按 `body_bounds()` 把模型原点挪到鱼嘴（吻端 −Z），`MODEL_FRAME` 右乘半圈把新模型的帧转回旧帧；四色由 `FishingRig.catch_palette()` 派生（体侧 = 物品色，背压暗 0.52、鳍加饱和 1.35 再压暗 0.72、腹提亮 0.50），鳍条频率 70 / 幅度 12% | `fishing` 319/0：渔获与钓点黑影同一个网格、无 `Tail` 节点、着色器不透明且不套水下雾、网格原点 == −(包围盒推算的嘴位)、三档展示尺寸有序；新增配色断言 —— 体侧色就是物品色、背比体侧暗 / 腹比体侧亮、腹部不到顶、**80 种鱼的鳍色都与体侧和背分得开**；一次性探针 `_probe_catch_zones.gd` 实测网格分区（躯干 296 / 鳍 57 / 眼 18 个顶点，UV 全覆盖）；`visual-fishing-scene` 23/0 的 13–15 三张近景（斜后 + 左右正侧面）目检 |
+| SEA-FISHING-R24 | `_roll_temper()` 按「稀有度基值 + 体长在物种范围内的位置 × 0.28」算力气，再派生探饵次数（1–6）、探饵下沉幅度（0.20–0.52，恒 < 咬饵的 1.0）、咬钩窗口（基准 × 1.15–0.70，硬下限 1.2 s）、水花（0.70–1.60）、浮漂抖动（0.50–1.00）、出水甩尾（0.45–1.00）；表现层逐项读 `_temper` | `fishing` 319/0：`fish_salmon`(common) vs `fish_whale_shark`(legend) 的 power / nibbles / nibble_depth / bite_window / splash / wag / shake 单调；`nibble_depth < 1.0` 硬约束；窗口 1.2 s 硬下限；`to_dict()` 不含 `rod` / `temper` |
+| SEA-FISHING-R25 | 每次探饵轻点各发一下水花（`_emit_mood_events` 按 `nibbles` 计数）；新增 `escape_splash()` —— 鱼逃走或探饵吓跑后由主场景在 `_end_fishing()` **之后**显式调用（水花节点挂在 rig 的**父节点**下，因为 `top_level` 不脱离可见性继承，挂在 rig 下会被收竿一起藏掉）；鱼影入场带涟漪，距离按 `ShadowScript.APPROACH_DISTANCE` 而非写死米数；徽标改用 `_fishing_badge_visible()`（只在探饵 / 咬饵期亮） | `fishing` 319/0：潜伏期无鱼影 / 不亮徽标 / 鱼影在游过阶段出现 / 探饵水花数 == 轻点次数 / 咬饵期亮徽标 / 水花不挂在 rig 下 / 吓跑与跑鱼后水面留水花且鱼群留在水里；`visual-fishing-scene` 23/0 目检 08-nibble / 09-bite 两帧 |
+| SEA-FISHING-R26 | 所有可被钓竿改写的数收进 `ROD_BASE`（潜伏 / 游过 / 探饵时长、探饵次数加减、咬钩窗口倍率、探饵是否吓跑、抛竿与提竿时长），规则层内部一律读 `_rod`；`set_rod(profile)` 只覆盖给了的键，未知键与类型不符的键忽略，**数值键允许 int / float 互转**（`nibble_count_bonus` 在表里是 int，从 JSON 读进来是 float，死卡 `typeof` 会让整档被静默忽略），时长类强制保序；`ARRIVAL_BUDGET` 不在表里也写不进去 | `fishing` 319/0：潜伏 / 游过压到 0.05 s 照样走到探饵；`nibble_scare: false` 的「钝口不跑」竿探饵期按 E 不吓跑；类型不对的键被忽略而其余键生效；`set_rod({"nibble_count_bonus": 2.0})` 之后该键是 int 2；各段拉到 100 s 以上仍受 30 s 上限约束 |
 
 ## 资源与调用入口
 
@@ -86,7 +94,12 @@
 
 `FishingRig`：`grip_target_right/left` / `tip_position` / `surface_height` / `set_bend` / `launch_bobber` /
 `hide_bobber` / `bobber_float_position` / `sync_geometry` / `set_catch` / `catch_item` / `place_catch` /
-`hide_catch` / `catch_position` / `crank` / `clear_effects`。
+`hide_catch` / `catch_position` / `crank` / `clear_effects` / `set_held` / `set_stow` / `is_held` /
+`set_catch_wag` / `escape_splash`；静态 `catch_palette(color)` / `_display_span(length_cm)`。
+
+`FishingService`（r5 新增）：`mood` / `temper` / `rod` / `set_rod(profile)` / `nibbles_left` / `last_strike` /
+`lock_catch(id, length_cm)` / `keep` / `release`；常量 `ARRIVAL_BUDGET` / `ROD_BASE` / `RARITY_POWER` /
+`SIZE_POWER_SWING` / `MOOD_LURK`。
 
 `FishingAction`：`sample(character, delta)` / `retire()` / `resume()`；宿主注入 `rig` 与 `state_query`。
 

@@ -63,25 +63,10 @@ static func fish_material(color: Color, glow := 0.0) -> StandardMaterial3D:
 	return mat
 
 
-## 水下**剪影**材质：不透明 + 不吃光照。鱼影（钓点区域的黑影、咬钩前游来的影子）共用这一份。
-##
-## 为什么必须不透明：水面 shader（shaders/water.gdshader）是 `blend_mix` + `depth_draw_never`
-## + `render_priority 2`，读 `hint_screen_texture` / `hint_depth_texture` 做折射与逐通道吸收。
-## 透明物体不写深度 → 水面读到的深度图里没有它 → 当成「水下空白」整片抹掉。
-## 不透明后影子先写深度，再被水面的折射与吸收按真实深度压成「水下的深色」——
-## 沉得越深越淡，「高低不一样」自然就出来了，比自己在材质里调色可靠。
-static func silhouette_material(color: Color, two_sided := false) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-	if two_sided:
-		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return mat
-
-
 ## 水下黑影的体型倍数（按体长，对数映射）。**钓点区域的黑影**与**咬钩前游来的影子**
 ## 共用这一份 —— 两处必须一样大，否则玩家会读成两种不同的东西。
+## （剪影材质本身在 `fish_mesh_library.gd`：2026-12-11 起两处影子都换成海底鱼模型，
+## 材质必须跟着模型走，`silhouette_material()` 也一并挪到了那里。）
 ##
 ## 为什么是对数：3 cm 的海蝴蝶与 5 m 的鲸鲨不能差 160 倍（那就只剩一个点），
 ## 也不能都画成一样大（玩家就失去「看影子判断这条大不大」的能力）。

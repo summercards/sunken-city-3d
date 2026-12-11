@@ -25,10 +25,7 @@ extends Node3D
 ## 摆尾由着色器按 UV.x 脊椎参数做，所以这里**不再有 Tail 节点**，也不再有 profile meta。
 const FishMeshes = preload("res://src/diving/fish_mesh_library.gd")
 const Geometry = preload("res://src/ambient/animal_mesh.gd")
-const SILHOUETTE_SHADER := preload("res://shaders/fish_silhouette.gdshader")
 
-## 剪影色。与 fishing_shadow.SHADOW_COLOR 同值：两处影子必须是同一种东西。
-const SHADOW_COLOR := Color("#0a2731")
 ## 整群缩放的基数。`Geometry.shadow_scale()` 返回的是「相对 animal_mesh 扁胖型原长
 ## 0.6 m 的倍数」—— 钓点里游的黑影和咬钩时游来的那条影子（fishing_shadow.gd 仍用
 ## animal_mesh）必须**一样大**，否则玩家会读成两种不同的东西。
@@ -66,7 +63,6 @@ var offsets: Array[Vector3] = []
 ## 鱼群自己不再建涟漪圈；保留字段是为了让还在读它的旧工具 / 旧档兼容路径不炸。
 var ripple: MeshInstance3D
 
-static var _shared_material: ShaderMaterial
 static var _top_cache := -1.0
 
 
@@ -166,13 +162,10 @@ static func _top_y() -> float:
 
 
 ## 全群共用一份剪影材质：逐条不同的只有相位与速率，走 instance uniform（见着色器注释），
-## 不为每条鱼建一份材质。
-static func _material() -> ShaderMaterial:
-	if _shared_material == null:
-		_shared_material = ShaderMaterial.new()
-		_shared_material.shader = SILHOUETTE_SHADER
-		_shared_material.set_shader_parameter("silhouette_color", SHADOW_COLOR)
-	return _shared_material
+## 不为每条鱼建一份材质。材质本身来自 `FishMeshes.silhouette_material()` ——
+## 咬钩前游来的那条影子拿的是**同一个对象**，两处影子不会各改各的。
+func _material() -> ShaderMaterial:
+	return FishMeshes.silhouette_material()
 
 
 ## 建一群黑影。`species` / `length_cm` 是这一竿钓点预锁的渔获（见 sea_props._spawn_school）。

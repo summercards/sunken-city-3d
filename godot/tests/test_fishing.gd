@@ -2,9 +2,11 @@ extends SceneTree
 ## SEA-FISHING：钓鱼玩法专项。
 ##
 ## 分两段，各自回答不同的问题：
-##   A. 规则层（fishing_service + fish_catalog，不起场景）—— 四段鱼情（游过 / 探饵 /
-##      咬饵 / 挣扎）、只有咬饵期提竿才算数、举鱼待选两选项（收回包裹 / 放生）、
-##      原子入账、体力只在收回包裹那条路上扣、图鉴、存档往返。
+##   A. 规则层（fishing_service + fish_catalog，不起场景）—— 五段鱼情（潜伏 / 游过 /
+##      探饵 / 咬饵 / 挣扎）、只有咬饵期提竿才算数、落水到咬钩 30 秒硬上限、
+##      鱼情档案（稀有度 + 体长位置 → 力气 → 各项反馈强度）、钓竿参数档、
+##      举鱼待选两选项（收回包裹 / 放生）、原子入账、体力只在收回包裹那条路上扣、
+##      图鉴、存档往返。
 ##   B. 主场景接线（真实 main.tscn）—— 入口收窄到钓点区域、钓鱼期间 E 归钓鱼、
 ##      举鱼气泡两枚圆按钮、强制收竿四路径、结算后这一片黑影整群消失。
 ##
@@ -15,6 +17,7 @@ const SchoolVisual = preload("res://src/pickups/fish_school_visual.gd")
 const SchoolMeshes = preload("res://src/diving/fish_mesh_library.gd")
 const Geometry = preload("res://src/ambient/animal_mesh.gd")
 const RigScript = preload("res://src/fishing/fishing_rig.gd")
+const ShadowScript = preload("res://src/fishing/fishing_shadow.gd")
 const Service = preload("res://src/fishing/fishing_service.gd")
 const Catalog = preload("res://src/fishing/fish_catalog.gd")
 
@@ -304,8 +307,16 @@ func rules_case() -> void:
 	var waiting_length := float(waiting_spec.get("length_cm", 0.0))
 	check(waiting_length > 0.0 and float(waiting_spec.get("weight_g", 0.0)) > 0.0,
 		"等待期已定下体长与克数（%.1f cm）" % waiting_length)
-	# 鱼情 1 游过：鱼影还在路上。此时按 E 没反应 —— 这一竿**不结束**（不能白抛）。
-	check(str(service.mood()) == Service.MOOD_PASS, "等待期先是游过（鱼影从远处游来）")
+	# 鱼情 0 潜伏：落水后水里**还没有鱼**（用户 2026-12-11 要求「不要一下杆就有鱼跑过来」）。
+	# 这一段按 E 没反应 —— 鱼还没看到饵，这一竿不结束（不能白抛）。
+	check(str(service.mood()) == Service.MOOD_LURK, "等待期先是潜伏（水里什么都没有）")
+	check(service.strike() == Service.WAITING and service.last_strike() == "ignored"
+		and results.is_empty() and str(service.phase) == Service.WAITING,
+		"潜伏期按 E = 没反应，这一竿继续（鱼还没看到饵）")
+	# 鱼情 1 游过：鱼影从远处游来，还在路上。按 E 同样没反应。
+	check(advance_to_mood(service, Service.MOOD_PASS), "潜伏之后进入游过")
+	check(str(service.mood()) == Service.MOOD_PASS and str(service.phase) == Service.WAITING,
+		"游过期鱼情是游过（鱼影从远处游来）")
 	check(service.strike() == Service.WAITING and service.last_strike() == "ignored"
 		and results.is_empty() and str(service.phase) == Service.WAITING,
 		"游过期按 E = 没反应，这一竿继续（鱼还没看到饵）")
@@ -319,8 +330,9 @@ func rules_case() -> void:
 		if str(service.mood()) != Service.MOOD_NIBBLE:
 			break
 		nibble_peak = maxf(nibble_peak, service.bob_depth())
-	# 0.42 是规则层的脉冲幅度上限；留 0.03 的浮点余量，免得 sin(π/2)=1.0000001 把断言打红。
-	check(nibble_peak > 0.05 and nibble_peak <= 0.45,
+	# 探饵幅度按这一竿的力气给（`nibble_depth` = 0.20–0.52），所以上限从旧的 0.42 抬到 0.52；
+	# 再留 0.03 的浮点余量，免得 sin(π/2)=1.0000001 把断言打红。**恒小于咬饵的 1.0** 是硬约束。
+	check(nibble_peak > 0.05 and nibble_peak <= 0.55,
 		"探饵期浮漂只轻点（实测峰值 %.2f，咬饵才是 1.0）" % nibble_peak)
 	# 鱼情 3 咬饵：浮漂整个沉下去，**只有这一段按 E 才算提竿成功**。
 	check(advance_to(service, Service.BITING), "探饵结束进入咬钩期")
@@ -473,6 +485,126 @@ func rules_case() -> void:
 	check(str(tired_late.result().get("reason", "")) == "tired", "结算时体力见底 = 这一竿不带上来")
 	check(late_purse.bag.is_empty(), "体力见底这一竿不入账")
 	check(tired_late.recorded_count() == 0, "体力见底这一竿不写图鉴")
+
+	# ---- 2026-12-11：潜伏段 / 30 秒硬上限 / 鱼情档案 / 钓竿参数档 ----
+	# 用户要求：「不要一下杆就有鱼跑过来，模拟一下真实的钓鱼感受。也不要太久，最慢 30 秒也要来鱼」
+	# 「根据鱼的不同情况也要做不同反馈」「给后续的升级钓竿做空间」。
+	#
+	# (a) 节奏：落水到鱼影出现至少 lurk_min；落水到咬钩最慢也不超过 30 秒硬上限。
+	var lurk_fastest := INF
+	var bite_slowest := 0.0
+	for _i in 60:
+		var probe = make_service()
+		probe.cast()
+		advance_to(probe, Service.WAITING, 0.02, 400)
+		var lurk := 0.0
+		while str(probe.mood()) == Service.MOOD_LURK and lurk < 40.0:
+			probe.tick(0.02)
+			lurk += 0.02
+		lurk_fastest = minf(lurk_fastest, lurk)
+		var total := lurk
+		while str(probe.phase) != Service.BITING and str(probe.phase) != Service.DONE and total < 40.0:
+			probe.tick(0.02)
+			total += 0.02
+		bite_slowest = maxf(bite_slowest, total)
+	check(lurk_fastest >= float(Service.ROD_BASE.lurk_min) - 0.06,
+		"落水到鱼影出现至少 %.1f 秒（不要一下杆就有鱼跑过来；60 竿实测最快 %.2f 秒）"
+		% [float(Service.ROD_BASE.lurk_min), lurk_fastest])
+	check(bite_slowest > 6.0 and bite_slowest <= Service.ARRIVAL_BUDGET,
+		"落水到咬钩最慢 %.2f 秒，不超过 30 秒硬上限（60 竿实测）" % bite_slowest)
+
+	# (b) 30 秒硬上限**不是可调数值**：把各段拉得再长也照样到点咬钩。
+	var capped = make_service()
+	capped.set_rod({"lurk_min": 100.0, "lurk_max": 200.0, "pass_min": 100.0, "pass_max": 200.0,
+		"nibble_min": 100.0, "nibble_max": 200.0})
+	capped.cast()
+	advance_to(capped, Service.WAITING, 0.02, 400)
+	var capped_waited := 0.0
+	while str(capped.phase) != Service.BITING and capped_waited < 40.0:
+		capped.tick(0.02)
+		capped_waited += 0.02
+	check(str(capped.phase) == Service.BITING and capped_waited <= Service.ARRIVAL_BUDGET + 0.05,
+		"升级钓竿把各段拉到 100 秒以上，30 秒硬上限照样到点咬钩（实测 %.2f 秒）" % capped_waited)
+	# 写不进去：未知键忽略，类型不对的键也忽略（脏档不该让整竿抛不出去）。
+	capped.set_rod({"arrival_budget": 1.0, "ARRIVAL_BUDGET": 1.0})
+	var capped_rod: Dictionary = capped.rod()
+	check(not capped_rod.has("arrival_budget") and not capped_rod.has("ARRIVAL_BUDGET"),
+		"30 秒上限写不进钓竿档（它是给玩家的承诺，不是可调数值）")
+	# 类型不符必须用**新**夹具判：capped 的 lurk_min 上一轮已经被设成 100，
+	# 在它上面断言「等于 ROD_BASE」会因为它本来就该是 100 而假红。
+	var dirty_rod = make_service()
+	dirty_rod.set_rod({"lurk_min": "不是数字", "nibble_scare": 1, "bite_window_scale": 2.0})
+	var dirty_profile: Dictionary = dirty_rod.rod()
+	check(is_equal_approx(float(dirty_profile.lurk_min), float(Service.ROD_BASE.lurk_min))
+		and bool(dirty_profile.nibble_scare) and is_equal_approx(float(dirty_profile.bite_window_scale), 2.0),
+		"类型不对的键被忽略、其余键照常生效（lurk_min 保持 %.1f、nibble_scare 保持 true、窗口倍率改成 2.0）"
+		% float(dirty_profile.lurk_min))
+	# 数值键必须允许 int / float 互转：将来钓竿档若从 JSON 读进来，数字一律是 float，
+	# 死卡 typeof 会让 `nibble_count_bonus`（ROD_BASE 里是 int）整档被静默忽略。
+	var json_like = make_service()
+	json_like.set_rod({"nibble_count_bonus": 2.0, "lurk_min": 4.0})
+	var json_profile: Dictionary = json_like.rod()
+	check(int(json_profile.nibble_count_bonus) == 2 and json_profile.nibble_count_bonus is int
+		and is_equal_approx(float(json_profile.lurk_min), 4.0),
+		"JSON 来的 float 能写进 int 键（nibble_count_bonus = 2，不会被静默忽略）")
+	# 时长类强制保序：min > max 会让 randf_range 返回范围外的值。
+	capped.set_rod({"lurk_min": 9.0, "lurk_max": 1.0})
+	check(float(capped.rod().lurk_max) >= float(capped.rod().lurk_min),
+		"钓竿档的时长类强制保序（min ≤ max）")
+
+	# (c) 钓竿档真的改变行为：潜伏 / 游过压到 0.05 秒后照样走到探饵；
+	#     「钝口不跑」的竿在探饵期按 E 不吓跑。
+	var quick = make_service()
+	quick.set_rod({"lurk_min": 0.05, "lurk_max": 0.05, "pass_min": 0.05, "pass_max": 0.05})
+	quick.cast()
+	advance_to(quick, Service.WAITING, 0.02, 400)
+	check(advance_to_mood(quick, Service.MOOD_NIBBLE, 0.02, 60),
+		"升级钓竿把潜伏与游过压到 0.05 秒后照样走到探饵（规则层读的是 _rod 不是常量）")
+	var blunt = make_service()
+	blunt.set_rod({"nibble_scare": false})
+	blunt.cast()
+	advance_to(blunt, Service.WAITING, 0.02, 400)
+	advance_to_mood(blunt, Service.MOOD_NIBBLE, 0.02, 2000)
+	blunt.strike()
+	check(str(blunt.mood()) == Service.MOOD_NIBBLE and blunt.last_strike() == "ignored" and blunt.is_active(),
+		"「钝口不跑」的升级竿：探饵期按 E 不吓跑，这一竿继续")
+
+	# (d) 鱼情档案：稀有度 + 体长在物种范围内的位置 → 力气 → 各项反馈强度。
+	#     只按稀有度分档，同一鱼种里破纪录的那条和最小的那条手感会完全一样。
+	var temper_of := func(id: String, length: float) -> Dictionary:
+		return make_service()._roll_temper(id, {"length_cm": length})
+	var common_mid: Dictionary = temper_of.call("fish_salmon", 77.5)
+	var common_small: Dictionary = temper_of.call("fish_salmon", 55.0)
+	var common_big: Dictionary = temper_of.call("fish_salmon", 100.0)
+	var legend_mid: Dictionary = temper_of.call("fish_whale_shark", 450.0)
+	check(float(legend_mid.power) > float(common_mid.power) + 0.3,
+		"稀有度越高力气越大（常见 %.2f → 传说 %.2f）" % [float(common_mid.power), float(legend_mid.power)])
+	check(float(common_big.power) > float(common_mid.power) and float(common_mid.power) > float(common_small.power),
+		"同一鱼种里体长越大力气越大（%.2f < %.2f < %.2f）"
+		% [float(common_small.power), float(common_mid.power), float(common_big.power)])
+	check(int(legend_mid.nibbles) > int(common_small.nibbles),
+		"大鱼试探得更久（常见小鱼 %d 次 → 传说 %d 次）" % [int(common_small.nibbles), int(legend_mid.nibbles)])
+	check(float(legend_mid.nibble_depth) > float(common_small.nibble_depth)
+		and float(legend_mid.nibble_depth) < 1.0,
+		"探饵幅度随力气变大但**恒小于咬饵的 1.0**（%.2f → %.2f）"
+		% [float(common_small.nibble_depth), float(legend_mid.nibble_depth)])
+	check(float(legend_mid.bite_window) < float(common_small.bite_window),
+		"力气越大咬钩窗口越短（%.2f → %.2f 秒）" % [float(common_small.bite_window), float(legend_mid.bite_window)])
+	check(float(legend_mid.splash) > float(common_small.splash) and float(legend_mid.wag) > float(common_small.wag)
+		and float(legend_mid.shake) > float(common_small.shake),
+		"水花 / 甩尾 / 浮漂抖动都随力气变大")
+	# 窗口再短也有硬下限 1.2 秒 —— 再短就变成「根本没机会按」。
+	var tight = make_service()
+	tight.set_rod({"bite_window_scale": 0.01})
+	tight.lock_catch("fish_whale_shark", 550.0)
+	tight.cast()
+	advance_to(tight, Service.BITING, 0.02, 2000)
+	check(is_equal_approx(tight.remaining(), 1.2),
+		"咬钩窗口有 1.2 秒硬下限（竿把倍率压到 0.01 也一样；实测 %.2f）" % tight.remaining())
+	# 进行中的一竿不跨存档：钓竿档与鱼情档案都不进快照。
+	var snap_keys: Array = make_service().to_dict().keys()
+	check(not snap_keys.has("rod") and not snap_keys.has("temper"),
+		"钓竿档与鱼情档案都不进存档（进行中的一竿不跨存档）")
 
 	# 取消：任何阶段都能收，且收完能重新抛。
 	var cancelled = make_service()
@@ -655,7 +787,8 @@ func play_to_hold(school: Dictionary = {}) -> Dictionary:
 		economy.fishing.resolved.disconnect(watcher)
 		return {}
 	var moods := {}
-	for _i in 600:
+	# 800 × 0.05 = 40 秒：基准竿最慢约 23 秒来鱼，留足余量。
+	for _i in 800:
 		var mood := str(economy.fishing.mood())
 		if mood != "":
 			moods[mood] = true
@@ -663,8 +796,8 @@ func play_to_hold(school: Dictionary = {}) -> Dictionary:
 			break
 		economy.fishing.tick(0.05)
 	check(str(economy.fishing.phase) == "biting", "主场景推进到咬饵")
-	check(moods.has("pass") and moods.has("nibble"),
-		"咬饵之前依次经过游过与探饵（实测 %s）" % str(moods.keys()))
+	check(moods.has("lurk") and moods.has("pass") and moods.has("nibble"),
+		"咬饵之前依次经过潜伏 / 游过 / 探饵（实测 %s）" % str(moods.keys()))
 	check(str(economy.fishing.strike()) == "landing" and economy.fishing.last_strike() == "hooked",
 		"咬饵期按 E 才提竿成功")
 	check(str(economy.fishing.mood()) == "thrash", "提竿后进入挣扎")
@@ -812,10 +945,10 @@ func scene_case() -> void:
 	check(str(economy.fishing.phase) != "idle", "Alt 环真的抛了竿")
 	# 提示条状态由 main 每帧 _process 喂入，而本测试把 main 的 _process 关了，
 	# 所以这里测仲裁函数本身（它决定那几帧该怎么喂），组件行为在下面单独测。
-	check(not main._fishing_badge_only(), "抛竿过程中不亮徽标（此时按 E 没意义）")
+	check(not main._fishing_badge_visible(), "抛竿过程中不亮徽标（此时按 E 没意义）")
 	main._end_fishing()
 	check(not main._fishing_engaged and str(economy.fishing.phase) in ["idle", "done"], "收竿回到空闲")
-	check(not main._fishing_badge_only(), "收竿后退出只画徽标")
+	check(not main._fishing_badge_visible(), "收竿后退出只画徽标")
 
 	# ---- 游过期按 E 没反应；探饵期按 E 把鱼吓跑 ----
 	var school_pass: Dictionary = seed_school()
@@ -848,7 +981,7 @@ func scene_case() -> void:
 	var caught := str(economy.fishing.hooked())
 	check(caught != "" and Catalog.has(caught), "举在手上的就是这一竿锁定的表内鱼种（%s）" % caught)
 	check(not main._fishing_press(), "举鱼期 E 归气泡，不替玩家决定收不收")
-	check(not main._fishing_badge_only(), "举鱼期不再只亮 E 徽标（按键已归气泡）")
+	check(not main._fishing_badge_visible(), "举鱼期不再只亮 E 徽标（按键已归气泡）")
 	check(main._fishing_engaged, "举鱼期间仍占用钓鱼状态（挡住方向键与再抛）")
 	check(economy.fishing.phase == "hold" and economy.fishing.hooked() != "",
 		"举鱼待选不自动超时（规则层 hold 不推进）")
@@ -957,6 +1090,96 @@ func scene_case() -> void:
 	check(main.fishing_rig.visible, "重新抛竿后钓具重新出现")
 	main._end_fishing()
 
+	# ---- 2026-12-11 用户要求：过程里的鱼模型换掉 / 不要一下杆就有鱼 / 反馈多一些 ----
+	#
+	# 一竿连续实跑（规则 tick + 表现采样），沿途记四件事：
+	#   · 潜伏期水里有没有鱼影（必须**没有**）；
+	#   · 鱼影第一次出现是在哪一段鱼情（必须是游过）；
+	#   · 探饵期发过几朵水花（必须等于轻点次数）；
+	#   · 徽标什么时候亮（只有探饵 / 咬饵才亮）。
+	var school_lurk: Dictionary = seed_school()
+	check(main._start_fishing(school_lurk) == "", "潜伏夹具抛竿成功")
+	var shadow_during_lurk := false
+	var first_shadow_mood := ""
+	var badge_during_lurk := false
+	var nibble_bursts := 0
+	var nibbles_expected := 0
+	var last_age := -1.0
+	for _i in 1600:
+		var phase_now := str(economy.fishing.phase)
+		if phase_now != "casting" and phase_now != "waiting":
+			break
+		economy.fishing.tick(0.05)
+		main.fishing_action.sample(main.player, 0.05)
+		var mood_now := str(economy.fishing.mood())
+		if mood_now == "lurk":
+			shadow_during_lurk = shadow_during_lurk or main.fishing_rig.shadow.visible
+			badge_during_lurk = badge_during_lurk or main._fishing_badge_visible()
+		if first_shadow_mood == "" and main.fishing_rig.shadow.visible:
+			first_shadow_mood = mood_now
+		if mood_now == "nibble":
+			nibbles_expected = maxi(nibbles_expected, economy.fishing.nibbles_left())
+		# 水花是「重新发过」才算一次 —— burst() 把 `_age` 归零，所以拿它回退当判据。
+		# 必须在推进 `_process` **之前**读，否则新发的水花读出来已经和上一帧同岁了。
+		var age := float(main.fishing_rig.splash.get("_age"))
+		if mood_now == "nibble" and age >= 0.0 and (last_age < 0.0 or age < last_age - 0.001):
+			nibble_bursts += 1
+		last_age = age
+		main.fishing_rig.splash._process(0.05)
+	check(not shadow_during_lurk, "潜伏期水里没有鱼影（不要一下杆就有鱼跑过来）")
+	check(not badge_during_lurk, "潜伏期不亮 E 徽标（此时按 E 没反应，亮着会骗玩家去按）")
+	check(first_shadow_mood == "pass", "鱼影在游过阶段出现（实测 %s）" % first_shadow_mood)
+	check(nibbles_expected >= 1 and nibble_bursts == nibbles_expected,
+		"每次探饵轻点都发一朵水花（%d 次轻点 → %d 朵）" % [nibbles_expected, nibble_bursts])
+	check(str(economy.fishing.phase) == "biting", "潜伏夹具走到咬饵")
+	check(main._fishing_badge_visible(), "咬饵期亮 E 徽标（只有这一段按 E 才算提竿成功）")
+	# 鱼影与渔获是**同一个网格 + 同一份剪影材质**：两处影子不会各改各的。
+	var shadow_body: Node3D = main.fishing_rig.shadow.get_node("Body")
+	var shadow_fish: MeshInstance3D = shadow_body.get_node_or_null("Fish") as MeshInstance3D
+	var school_first: MeshInstance3D = school_lurk.get("root").fish[0] as MeshInstance3D
+	var shadow_meshes := shadow_body.find_children("*", "MeshInstance3D", true, false)
+	check(shadow_fish != null and shadow_meshes.size() == 1 and shadow_fish.mesh == SchoolMeshes.mesh(0),
+		"咬钩前的鱼影用海底鱼模型（sea_fish.fbx 近景 LOD），不再是 animal_mesh 的椭球拼件")
+	check(shadow_fish != null and shadow_fish.material_override == school_first.material_override
+		and shadow_fish.material_override == SchoolMeshes.silhouette_material(),
+		"咬钩鱼影与钓点黑影拿的是**同一个材质对象**（颜色 / 着色器只有一处）")
+	# 鱼影入场距离比旧版远（4.4 m → 6.5 m）：鱼是「远远出现再游过来」。
+	check(ShadowScript.APPROACH_DISTANCE >= 6.0,
+		"鱼影从 %.1f m 外游来（旧版 4.4 m，配合潜伏段拉远）" % ShadowScript.APPROACH_DISTANCE)
+	main._end_fishing()
+	await process_frame
+
+	# 探饵时把鱼吓跑 → 收竿之后水面留一朵水花（旧版跑鱼 / 吓跑完全没有反馈）。
+	# ⚠️ 场景里 `_finish()` 同步发 resolved → 主场景当场收竿并 reset，
+	# 所以判「这一竿结束」不能看 phase（已经是 idle），要看 `last_strike()` 与 `is_active()`。
+	var school_scare: Dictionary = seed_school()
+	check(main._start_fishing(school_scare) == "", "吓跑夹具抛竿成功")
+	check(advance_to_mood(economy.fishing, "nibble", 0.05, 600), "吓跑夹具推进到探饵")
+	economy.fishing.strike()
+	check(economy.fishing.last_strike() == "scared" and not economy.fishing.is_active(),
+		"探饵期按 E 把鱼吓跑")
+	check(main.fishing_rig.splash.is_bursting() and main.fishing_rig.splash.visible,
+		"鱼被吓跑之后水面留一朵水花（收竿后仍可见）")
+	check(main.fishing_rig.splash.get_parent() != main.fishing_rig,
+		"水花不挂在 rig 下（rig 收竿隐藏会连带把它藏掉）")
+	check(main.props.schools.has(school_scare), "吓跑的那一竿鱼没离水：鱼影留在水里")
+	main.fishing_rig.splash.clear()
+	await process_frame
+
+	# 咬钩窗口内不提竿 → 鱼跑了，同样留一朵水花。
+	var school_escape: Dictionary = seed_school()
+	check(main._start_fishing(school_escape) == "", "跑鱼夹具抛竿成功")
+	check(advance_to(economy.fishing, "biting", 0.05, 800), "跑鱼夹具推进到咬饵")
+	for _i in 200:
+		if not economy.fishing.is_active():
+			break
+		economy.fishing.tick(0.05)
+	check(not economy.fishing.is_active(), "咬钩窗口内不提竿：鱼跑了")
+	check(main.fishing_rig.splash.is_bursting(), "鱼跑了之后水面留一朵水花")
+	check(main.props.schools.has(school_escape), "跑鱼那一竿鱼没离水：鱼影留在水里")
+	main.fishing_rig.splash.clear()
+	await process_frame
+
 	# ---- 2026-12-09 / 2026-12-10 用户反馈的表现修改 ----
 	# 鱼竿加长加粗：v002 竿长 2.44 m，握点位置不动（手臂 IK 依赖 0.28 m 握距）。
 	var rod: Node3D = main.fishing_rig.rod
@@ -1009,6 +1232,82 @@ func scene_case() -> void:
 	check(main.fishing_rig.catch != null and main.fishing_rig.catch.visible
 		and main.fishing_rig.catch_item() != "",
 		"从提竿那一刻起钩上就是实体鱼的模型")
+	# 2026-12-11 用户要求「钓鱼的过程中的那个鱼的模型也要换掉」：渔获与鱼影同一套模型。
+	var catch_mesh: MeshInstance3D = main.fishing_rig.catch.get_node("Fish") as MeshInstance3D
+	var catch_mat := catch_mesh.material_override as ShaderMaterial if catch_mesh != null else null
+	check(catch_mesh != null and catch_mesh.mesh == SchoolMeshes.mesh(0)
+		and main.fishing_rig.catch.get_node_or_null("Tail") == null,
+		"渔获用海底鱼模型（sea_fish.fbx 近景 LOD），摆尾走着色器所以没有 Tail 节点")
+	check(catch_mat != null and catch_mat.shader != null
+		and catch_mat.shader.resource_path.ends_with("fish_catch.gdshader"),
+		"渔获用专用着色器（彩色 + 眼睛 + GPU 摆尾）")
+	# 渔获必须**不透明**：提竿时有一截在水下被往水面拎，透明会被水面 shader 整片抹掉。
+	var catch_code := catch_mat.shader.code if catch_mat != null and catch_mat.shader != null else ""
+	var catch_stripped := ""
+	for line in catch_code.split("\n"):
+		var cut := line.find("//")
+		catch_stripped += (line.substr(0, cut) if cut >= 0 else line) + "\n"
+	check(not catch_stripped.contains("ALPHA") and catch_stripped.contains("depth_draw_opaque"),
+		"渔获着色器不透明（透明会被水面 shader 整片抹掉）")
+	check(not catch_stripped.contains("uw_common"),
+		"渔获着色器不套水下雾（举在空气里的鱼不能再被染成水下青灰）")
+	# 挂点：模型原点被挪到鱼嘴，动作层 place_catch 直接给「嘴在哪」。
+	var bounds := SchoolMeshes.body_bounds()
+	var bounds_center: Vector3 = bounds[0]
+	var bounds_half: Vector3 = bounds[1]
+	var expect_mouth := -Vector3(0.0, bounds_center.y, bounds_center.z - bounds_half.z)
+	check(catch_mesh != null and catch_mesh.position.is_equal_approx(expect_mouth),
+		"渔获网格原点挪到鱼嘴（按实测包围盒，吻端 -Z）")
+	# 展示尺寸：新模型体长归一 1.0 m（旧 animal_mesh 是 0.6 m），三档跟着换算。
+	check(is_equal_approx(RigScript.CATCH_MODEL_LENGTH, 1.0)
+		and RigScript.CATCH_SPAN_MIN < RigScript.CATCH_DISPLAY_SPAN
+		and RigScript.CATCH_DISPLAY_SPAN < RigScript.CATCH_SPAN_MAX,
+		"展示尺寸按新模型体长 1 m 口径（%.2f–%.2f m，中档 %.2f）"
+		% [RigScript.CATCH_SPAN_MIN, RigScript.CATCH_SPAN_MAX, RigScript.CATCH_DISPLAY_SPAN])
+	check(is_equal_approx(RigScript._display_span(0.0), RigScript.CATCH_SPAN_FALLBACK)
+		and is_equal_approx(RigScript._display_span(40.0), RigScript.CATCH_DISPLAY_SPAN)
+		and RigScript._display_span(500.0) > RigScript._display_span(5.0),
+		"体长 → 展示尺寸对数映射：未知按中档、40 cm 居中、大鱼明显更大")
+	# 2026-12-11 目检近景发现第一版配色读不出分区（背 / 体侧 / 腹 / 鳍 / 眼全糊成一片纯色），
+	# 根因是「全部 lighten」把 80 种偏亮的物品色一起推成近白。配色派生规则必须被测住，
+	# 否则下一次还会被改回去 —— 这里直接验四色两两分得开，而不是只验「参数填了」。
+	var item_db = load("res://src/inventory/item_db.gd")
+	var hooked_id := str(main.fishing_rig.catch_item())
+	var palette := RigScript.catch_palette(item_db.color(hooked_id))
+	var p_body: Color = palette["body"]
+	var p_back: Color = palette["back"]
+	var p_belly: Color = palette["belly"]
+	var p_fin: Color = palette["fin"]
+	check(p_body.is_equal_approx(item_db.color(hooked_id)),
+		"体侧色就是物品色（玩家靠它认出这是哪条鱼，派生色不改色相）")
+	check(p_back.get_luminance() < p_body.get_luminance() * 0.75
+		and p_body.get_luminance() < p_belly.get_luminance(),
+		"背比体侧暗、腹比体侧亮（背 %.2f / 体侧 %.2f / 腹 %.2f）"
+		% [p_back.get_luminance(), p_body.get_luminance(), p_belly.get_luminance()])
+	check(absf(p_fin.get_luminance() - p_body.get_luminance()) > 0.04
+		and absf(p_fin.get_luminance() - p_back.get_luminance()) > 0.04,
+		"鳍色与体侧、背都分得开（鳍 %.2f / 体侧 %.2f / 背 %.2f）"
+		% [p_fin.get_luminance(), p_body.get_luminance(), p_back.get_luminance()])
+	check(p_belly.get_luminance() < 0.97,
+		"腹部提亮不到顶（%.2f；再亮就连体侧一起冲成近白）" % p_belly.get_luminance())
+	# 全部 80 种鱼都要过一遍：物品色亮度跨度大（实测 140–222），只测当前这一条不够。
+	var all_separated := true
+	var worst := ""
+	var worst_gap := INF
+	for row in Catalog.all():
+		var pal := RigScript.catch_palette(item_db.color(str(row.item)))
+		var b: Color = pal["body"]
+		var k: Color = pal["back"]
+		var f: Color = pal["fin"]
+		var gap := minf(absf(f.get_luminance() - b.get_luminance()),
+			absf(f.get_luminance() - k.get_luminance()))
+		if gap < worst_gap:
+			worst_gap = gap
+			worst = str(row.item)
+		if gap <= 0.02 or k.get_luminance() >= b.get_luminance() * 0.9:
+			all_separated = false
+	check(all_separated,
+		"80 种鱼的鳍色都与体侧 / 背分得开（最接近的是 %s，差 %.3f）" % [worst, worst_gap])
 	check(main.fishing_rig.line.visible, "提竿全程钓线都在（线的那一头是水里的鱼）")
 	check(float(main.fishing_rig.get("_whip")) > 0.0, "挣扎把钓线甩起来（甩动能量 %.2f）"
 		% float(main.fishing_rig.get("_whip")))
