@@ -1,0 +1,282 @@
+{
+ "side_bun": {
+  "label": "单侧丸子",
+  "source_group": 0,
+  "frame": "fit",
+  "head_center": [
+   0.00167,
+   -0.183604,
+   0.083124
+  ],
+  "head_radius": 0.067067,
+  "scale": [
+   1.1103,
+   1.08867,
+   0.98266
+  ],
+  "axis_scale": [
+   4.27123,
+   4.05816,
+   3.70693
+  ],
+  "offset": [
+   0.00999,
+   0.03946,
+   -0.00962
+  ],
+  "vertices": 461,
+  "triangles": 862,
+  "source": {
+   "unique_positions": 461,
+   "position_sum": [
+    -3.7131,
+    -85.4181,
+    50.7624
+   ]
+  },
+  "min_q_squared": 0.9809,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 0.971
+ },
+ "low_braid": {
+  "label": "低束垂辫",
+  "source_group": 1,
+  "frame": "fit",
+  "head_center": [
+   0.003236,
+   -0.183776,
+   0.306381
+  ],
+  "head_radius": 0.066878,
+  "scale": [
+   1.09551,
+   0.87443,
+   1.0684
+  ],
+  "axis_scale": [
+   4.22624,
+   3.26874,
+   4.04177
+  ],
+  "offset": [
+   -0.00026,
+   0.04318,
+   -0.01908
+  ],
+  "vertices": 497,
+  "triangles": 957,
+  "source": {
+   "unique_positions": 497,
+   "position_sum": [
+    -5.3003,
+    -98.3664,
+    152.9062
+   ]
+  },
+  "min_q_squared": 0.9784,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 0.941
+ },
+ "twin_buns": {
+  "label": "双丸发髻",
+  "source_group": 3,
+  "frame": "fit",
+  "head_center": [
+   0.0138,
+   -0.183257,
+   0.69316
+  ],
+  "head_radius": 0.06608,
+  "scale": [
+   1.03616,
+   1.02352,
+   1.00528
+  ],
+  "axis_scale": [
+   4.04554,
+   3.87229,
+   3.84891
+  ],
+  "offset": [
+   -0.00018,
+   -0.00638,
+   0.00029
+  ],
+  "vertices": 607,
+  "triangles": 1176,
+  "source": {
+   "unique_positions": 607,
+   "position_sum": [
+    -1.8567,
+    -111.2874,
+    450.3913
+   ]
+  },
+  "min_q_squared": 0.9705,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 0.926
+ },
+ "top_braid": {
+  "label": "冲天编辫",
+  "source_group": 5,
+  "frame": "cavity",
+  "head_center": [
+   -0.00467,
+   0.19174,
+   0.05995
+  ],
+  "head_radius": 0.06644,
+  "scale": [
+   1.01045,
+   1.01623,
+   0.98511
+  ],
+  "axis_scale": [
+   3.92379,
+   3.82387,
+   3.75126
+  ],
+  "offset": [
+   0.00321,
+   0.00296,
+   -0.00355
+  ],
+  "vertices": 651,
+  "triangles": 1217,
+  "source": {
+   "unique_positions": 651,
+   "position_sum": [
+    -9.1987,
+    123.2548,
+    55.0905
+   ]
+  },
+  "min_q_squared": 0.9918,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 1.0
+ },
+ "side_part": {
+  "label": "侧分中长",
+  "source_group": 6,
+  "frame": "fit",
+  "head_center": [
+   0.013294,
+   0.192151,
+   0.28704
+  ],
+  "head_radius": 0.06504,
+  "scale": [
+   1.16043,
+   1.05933,
+   1.05633
+  ],
+  "axis_scale": [
+   4.60317,
+   4.07184,
+   4.10901
+  ],
+  "offset": [
+   0.01132,
+   0.10072,
+   -0.05824
+  ],
+  "vertices": 645,
+  "triangles": 1257,
+  "source": {
+   "unique_positions": 645,
+   "position_sum": [
+    3.4985,
+    124.6789,
+    196.0254
+   ]
+  },
+  "min_q_squared": 0.9843,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 0.941
+ },
+ "bob": {
+  "label": "齐刘海波波",
+  "source_group": 7,
+  "frame": "cavity",
+  "head_center": [
+   -0.00783,
+   0.19199,
+   0.49341
+  ],
+  "head_radius": 0.07487,
+  "scale": [
+   1.06212,
+   1.00895,
+   0.9404
+  ],
+  "axis_scale": [
+   3.66004,
+   3.369,
+   3.1778
+  ],
+  "offset": [
+   3e-05,
+   -0.00518,
+   -0.00478
+  ],
+  "vertices": 347,
+  "triangles": 650,
+  "source": {
+   "unique_positions": 347,
+   "position_sum": [
+    0.7979,
+    66.7412,
+    178.5205
+   ]
+  },
+  "min_q_squared": 0.9984,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 1.0
+ },
+ "spiky": {
+  "label": "刺猬短发",
+  "source_group": 8,
+  "frame": "fit",
+  "head_center": [
+   -0.000514,
+   0.191842,
+   0.694052
+  ],
+  "head_radius": 0.066285,
+  "scale": [
+   1.06595,
+   1.03439,
+   1.02107
+  ],
+  "axis_scale": [
+   4.14896,
+   3.90128,
+   3.89728
+  ],
+  "offset": [
+   0.00056,
+   -0.00239,
+   0.01434
+  ],
+  "vertices": 475,
+  "triangles": 914,
+  "source": {
+   "unique_positions": 475,
+   "position_sum": [
+    -1.0659,
+    90.2977,
+    346.4643
+   ]
+  },
+  "min_q_squared": 0.9808,
+  "eye_narrow": 0,
+  "eye_wide": 0,
+  "scalp_cover": 1.0
+ }
+}

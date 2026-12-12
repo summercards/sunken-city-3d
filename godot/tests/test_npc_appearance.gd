@@ -213,7 +213,7 @@ func run() -> void:
 	var player = new_character(Base)
 	player.build()
 	var player_profile := Profile.fresh(true)
-	player_profile.appearance.merge({"skin":"deep","hair_style":"curly","hat":"none"},true)
+	player_profile.appearance.merge({"skin":"deep","hair_style":"bob","hat":"none"},true)
 	player.apply_avatar(player_profile)
 	player._reset_action_pose()
 	var player_before := mesh_signature(player)

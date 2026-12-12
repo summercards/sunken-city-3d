@@ -4,7 +4,7 @@ const ID := "coffehouse/barista"
 const DISPLAY_NAME := "阿汐"
 const ROLE := "咖啡师"
 const PROFILE := {"id": ID, "display_name": DISPLAY_NAME, "appearance": {
-	"hair_style": "bun", "hair_color": "cocoa", "top": "vest", "top_color": "cream",
+	"hair_style": "low_braid", "hair_color": "cocoa", "top": "vest", "top_color": "cream",
 	"bottom": "trousers", "bottom_color": "navy", "hat": "none"}}
 # +X runs along the service counter. Both points are on the same supported deck strip.
 const WORK_OFFSET := Vector3(0.45, 0.0, 0.0)

@@ -143,3 +143,71 @@ NPC当前无物理住房、UI“暂驻天台”，住房source封存且deferred�
 | 对应设计条款 | 当前实施状态 | 证据 |
 |---|---|---|
 | SEA-AVATAR-R30 | 14 款已接入更新的发束造型。真实三视图、斜前及斜后、梳向两端与捏人操作通过，动作净空、存档和居民共享外观回归通过。 | [本轮对照和验证](../../development/2026-11-20_avatar_hair_flow.md) |
+
+## 2026-12-11 导入发型模型替换程序化头发
+
+在 R30 后追加 [SEA-AVATAR-R31](spec.md#2026-12-11-导入发型模型替换程序化头发)，保留旧 header/JSON 顺序、R01–R30 与历史，status 维持 `implemented`，不升级 verified。导入发型及其验证通过不等于玩家外观全系统或全产品验收。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-AVATAR-R31 | 已实现：14 款程序化头发退役，7 款导入模型按六自由度（零旋转）落座，网格顶点未改；换色机制、滑杆、帽子行为与居民复用全部承接。七款逐款正侧背实拍已目检 | 213252 六项逻辑全 PASS；212551 / 213930 三项实拍全 PASS；见下 |
+
+### 当前消费接口与表现所有权
+
+- [avatar_hair_models.gd](../../../godot/src/avatar/avatar_hair_models.gd) 拥有拟合参数读取与落座变换：`seat_for()` 只做「绕模型空间头心缩放 + 平移」，`transform_for()` 在其上叠加 ≥ 1 的滑杆拉伸。全部数值来自 [hair_fit.json](../../../godot/assets/models/avatar/hair/hair_fit.json)，运行时不再生成任何头发几何。
+- [avatar_hair.gd](../../../godot/src/avatar/avatar_hair.gd) 拥有材质与挂点：每网格一个材质，`albedo_color` 取目录发色并保留顶点色乘算；戴帽时换成 [avatar_hair.gdshader](../../../godot/shaders/avatar_hair.gdshader)，同 `base_color` 参数名、同顶点色乘算，目录发色对两条路径一致。
+- 帽子裁剪阈值取自挂载后实测的帽檐下沿（头部空间 fedora 0.1742 / bucket 0.1607 / beanie 0.1095），与 `head_size` 和体型无关。这恢复旧程序化头发「压平发顶、取消丸子与辫子」的行为，且同样不动顶点。
+- 三项滑杆改为整体拉伸：长度拉竖直方向，蓬松度与梳向拉左右方向，**前后方向不拉伸**。因子恒 ≥ 1 且绕头心缩放，`q² = Σ(kᵢpᵢ/Rᵢ)²` 每项只增不减，所以拉伸后不可能比拟合座位更靠近颅骨。
+- 居民侧仍由 [NpcActor](../../../godot/src/npc/npc_actor.gd) 经 `Character.apply_avatar` 复用同一套模型与材质；[npcs.json](../../../godot/assets/data/npc/npcs.json) 七人款式重排且互不相同，咖啡师改用 `low_braid`。
+
+### 已执行证据与人工审阅边界
+
+| 证据 / 日志 | 实测结果 | 覆盖与限制 |
+|---|---|---|
+| [213252 报告](../../../../sea-work/verification/20261211-213252-hair-final-3-83a903/report.json) | avatar-customization 3558/0、npc-appearance 2469/0、avatar 185/0、avatar-restart 8/0、avatar-graphic 389/0、onboarding 38/0，六项全 PASS/exit 0，unexpected_errors 空 | 穿颅、两套眼区判据、进衣、7 款 × 9 组滑杆极值、源指纹、存档跨进程恢复；headless，不替代真实图审 |
+| [212551 捏人实拍](../../../../sea-work/verification/20261211-212551-hair-hatclip4-e9da9c/report.json) | visual-avatar-customization 354/0，exit 0 | 七款三视图、帽檐净空、捏人真实输入；本轮已逐款目检 |
+| [213930 居民与角色实拍](../../../../sea-work/verification/20261211-213930-hair-visual-final-e8c1ba/report.json) | visual-npc-appearance 241 PNG / 0 失败、visual-avatar 49/0，均 exit 0 | 七人正侧背合照与单人图；已目检正面与背面合照 |
+
+### 未验与已知缺口
+
+- **帽檐外侧露发**：这些发型在帽檐高度本身比帽檐宽（实测半径 0.39–0.515，帽檐外沿 0.31 / 0.34），裁剪只能去掉帽檐以上部分。要消除必须改网格或改戴法，两者都超出「只允许轴向拉伸、不改网格点」的约束，本轮不做。NPC 伞线与花序最明显。
+- **`fringe` 槽位失效**：字段与存档保留（删掉会破坏既有存档），但编辑器中该组按钮已无效果。
+- **三款实心模型未接入**：g2 碎发 / g4 蓬松短碎发 / g9 波浪长发内部实心，只靠轴向缩放加平移无法正常戴上。
+- 全部发色 × 配件 × 帽子组合未逐一目检；发行包与其他设备未执行。
+
+本条不借上述 PASS 签全产品验收，也不改变既有设备/触摸/手柄/断电/发行包与未来 DIY 的未验状态。登记完成后复跑全量契约检查：头发相关条目全部转绿 —— `SEA-CHAR-HAIR-001: source hash drift`、`runtime hash drift: godot/src/avatar/avatar_hair.gd` / `godot/assets/data/avatar_catalog.json` / `godot/assets/data/npc/npcs.json` 四项消失，`source index differs from asset ledger` 未出现。问题总数 37 → 33，运行时资源 3145 → 3155。剩余 33 项全为既有基线（`SEA-SCENE-SUNROOM-UNDERWATER-REGION`、`UI-NOTEBOOK-001` 与约 30 项其他运行时哈希漂移），本轮不动。
+
+## 2026-12-12 发型贴合颅骨
+
+在 R31 之内追加实施记录，不新增条款 ID：落座只解决「摆到头上」，源模型是在比本项目更圆的头型上做的，贴住处只有几处、其余全部浮空（实测最薄 q = 1.00、最厚 q = 2.25），开口壳下缘还会从侧面露出内壁。R31 要求视觉上贴合，故补一层逐顶点位移。status 仍维持 `implemented`，不升级 verified。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-AVATAR-R31 | 已实现：新增 [avatar_hair_conform.gd](../../../godot/src/avatar/avatar_hair_conform.gd) 离线求解逐顶点位移，由 [avatar_hair.gdshader](../../../godot/shaders/avatar_hair.gdshader) 施加；源 GLB 顶点坐标未动，源指纹继续成立。七款贴合后逐款正侧背实拍已目检 | 000340 六项逻辑全 PASS；000043 / 000605 三项实拍全 PASS；见下 |
+
+### 当前消费接口与表现所有权
+
+- [avatar_hair_conform.gd](../../../godot/src/avatar/avatar_hair_conform.gd) 拥有贴合位移：`deltas()` 按款求解并缓存，`mesh_for()` 返回**顶点坐标逐字复制自源 GLB**、仅在 UV / UV2 里带上位移的网格。着色器里的 `conform_strength` 设为 0 即完全还原拟合座位。
+- 位移只走平滑包络：每个顶点保留自己相对拉普拉斯平滑包络的偏移，发刺、辫节与丸子形状随主体移动而不被压扁。下缘收得更紧以闭合开口壳；颈部以下不处理（垂过头骨的辫子不是浮空头发，径向拉回会把它拽进头里）。
+- **独立部件跟随主壳做刚体平移**：丸子与辫尾取它所接触主壳局部位移的平均值，整体平移、形状不变。实测把它们直接拉向颅骨会让 `side_bun` 的丸子陷进包住它的主壳里消失（q 被拉到 1.03）。
+- 每个顶点事后过护栏：不入颅（q ≥ 1.03）、不进两套眼区判据、不越脸部净空线；无法同时满足时退回拟合座位（求解器已证明该位置合法）。
+- [avatar_hair.gd](../../../godot/src/avatar/avatar_hair.gd) 现在**恒用**着色器材质（不再按帽子切换两条路径），裁剪面在无帽时停放在头外；`base_color` 参数名与顶点色乘算不变，目录发色照旧驱动。
+
+### 已执行证据与人工审阅边界
+
+| 证据 / 日志 | 实测结果 | 覆盖与限制 |
+|---|---|---|
+| [000340 报告](../../../../sea-work/verification/20261212-000340-hair-conform-final-15f9e7/report.json) | avatar-customization 3558/0、npc-appearance 2469/0、avatar 185/0、avatar-restart 8/0、avatar-graphic 389/0、onboarding 38/0，六项全 PASS/exit 0 | 穿颅、两套眼区判据、进衣、7 款 × 9 组滑杆极值、源指纹、拓扑、存档跨进程恢复；headless，不替代真实图审 |
+| [000043 捏人实拍](../../../../sea-work/verification/20261212-000043-hair-conform-4-7bbc6f/report.json) | visual-avatar-customization 354/0，exit 0 | 七款三视图；本轮已逐款目检，丸子饱满、辫子完整 |
+| [000605 居民与角色实拍](../../../../sea-work/verification/20261212-000605-hair-conform-visual-ed78e7/report.json) | visual-npc-appearance 241 PNG / 0 失败、visual-avatar 49/0，均 exit 0 | 七人正侧背合照与单人图；已目检正面合照 |
+| 位移审计（`_probe_conform_where.gd`） | 源顶点坐标逐字相同（worst = 0.000000000）；`side_bun` 丸子随主壳平移 5.5 cm 保持形状，`twin_buns` 两丸子不再被压扁 | 逐连通部件报告位移量与最差顶点；一次性探针，未登记进账本 |
+
+### 未验与已知缺口
+
+- **帽檐外侧露发仍在**：贴合把主体收到颅骨，但发型在帽檐高度仍比帽檐宽，裁剪只去掉帽檐以上部分。NPC 伞线与花序最明显。
+- **`fringe` 槽位仍失效**：字段与存档保留，编辑器中该组按钮无效果。
+- **三款实心模型仍未接入**：g2 / g4 / g9 内部实心，只靠轴向缩放加平移无法正常戴上。
+- `spiky` 背面下缘仍有一道折痕，`top_braid` 的辫子与主壳相连、被径向收缩后略细；两者都未再调。
+- 全部发色 × 配件 × 帽子组合未逐一目检；发行包与其他设备未执行。
+
+本条不借上述 PASS 签全产品验收。登记到 v006 后复跑全量契约检查：头发相关条目仍全部转绿，问题总数保持 33（既有基线），运行时资源 3155 → 3156。

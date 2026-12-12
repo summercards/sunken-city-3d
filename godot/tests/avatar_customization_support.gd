@@ -25,7 +25,7 @@ static func cases() -> Array[Dictionary]:
 		for j in MORPHS.size(): morphs[MORPHS[j]] = float((i>>(j%6))&1)
 		result.append({"id":"mix-%02d"%i,"profile":profile(appearance,morphs)})
 	for i in 32:
-		result.append({"id":"shape-new-%02d"%i,"profile":profile({"hair_style":"high_ponytail","hat":["none","bucket","beanie","fedora"][i%4],"beard":"full","body_type":["balanced","pear","athletic","soft"][i%4]},{"body_build":float((i>>3)&1),"head_size":float((i>>4)&1),"head_width":float(i&1),"arm_girth":float((i>>1)&1),"leg_length":float((i>>2)&1)})})
+		result.append({"id":"shape-new-%02d"%i,"profile":profile({"hair_style":"twin_buns","hat":["none","bucket","beanie","fedora"][i%4],"beard":"full","body_type":["balanced","pear","athletic","soft"][i%4]},{"body_build":float((i>>3)&1),"head_size":float((i>>4)&1),"head_width":float(i&1),"arm_girth":float((i>>1)&1),"leg_length":float((i>>2)&1)})})
 	# Include the default reference, plus long hair with all dimensional maxima.
 	result.append({"id":"reference","profile":profile()})
 	for style in styles:

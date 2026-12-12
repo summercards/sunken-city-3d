@@ -36,7 +36,7 @@ func save_sheet(name: String, entries: Array, columns: int, face: bool) -> void:
 	for i in entries.size():
 		var entry: Dictionary=entries[i]
 		actor.cancel_action("graphic-sheet"); actor.set_diving(false); actor._reset_action_pose()
-		actor.apply_avatar(entry.get("profile",Support.profile({"hair_style":"undercut","fringe":"open","blush":"none"})))
+		actor.apply_avatar(entry.get("profile",Support.profile({"hair_style":"spiky","fringe":"open","blush":"none"})))
 		actor.set_preview_yaw(float(entry.get("yaw",0.0)))
 		var expression: String=entry.get("expression","neutral")
 		actor.preview_expression(expression,10.0)
@@ -130,7 +130,7 @@ func body_contract() -> void:
 
 func expression_contract() -> void:
 	for option in Catalog.options("eyes"):
-		actor.apply_avatar(Support.profile({"eyes":option.id,"hair_style":"undercut","fringe":"open"}))
+		actor.apply_avatar(Support.profile({"eyes":option.id,"hair_style":"spiky","fringe":"open"}))
 		var eyes:=Support.meshes(actor,"eye")
 		check(eyes.size()==2,"one graphic texture per eye, no layered gloss "+str(option.id))
 		for eye in eyes:
@@ -166,7 +166,7 @@ func expression_contract() -> void:
 func carry_contract() -> void:
 	for hat in ["none","bucket","beanie","fedora"]:
 		for head_size in [0.0,1.0]:
-			actor.apply_avatar(Support.profile({"hat":hat,"hair_style":"high_ponytail"},{"head_size":head_size,"body_build":1.0-head_size}))
+			actor.apply_avatar(Support.profile({"hat":hat,"hair_style":"twin_buns"},{"head_size":head_size,"body_build":1.0-head_size}))
 			for frame in 26:
 				var failed_head:=0; var failed_hat:=0
 				for crop in ["lettuce","tomato","pumpkin"]:
@@ -179,7 +179,7 @@ func carry_contract() -> void:
 func expression_clip() -> void:
 	if not visual: return
 	actor.cancel_action("expression-clip"); actor._reset_action_pose()
-	actor.apply_avatar(Support.profile({"hair_style":"side","blush":"none","eyes":"almond"}))
+	actor.apply_avatar(Support.profile({"hair_style":"side_part","blush":"none","eyes":"almond"}))
 	camera.size=.80; var center: Vector3=actor.head_pivot.global_position+Vector3(0,-.04,0)
 	camera.position=center+Vector3(0,.02,4); camera.look_at(center)
 	DirAccess.make_dir_recursive_absolute("res://outputs/avatar-expression-clip")
@@ -203,10 +203,10 @@ func run() -> void:
 	var layer:=CanvasLayer.new(); root.add_child(layer); caption=Label.new(); caption.position=Vector2(10,8); caption.add_theme_font_size_override("font_size",18); caption.add_theme_color_override("font_color",Color("#554a42")); layer.add_child(caption)
 	body_contract(); expression_contract(); await carry_contract()
 	var entries: Array=[]
-	for eye in Catalog.options("eyes"): entries.append({"label":str(eye.id),"profile":Support.profile({"eyes":eye.id,"hair_style":"undercut","fringe":"open","blush":"none"})})
+	for eye in Catalog.options("eyes"): entries.append({"label":str(eye.id),"profile":Support.profile({"eyes":eye.id,"hair_style":"spiky","fringe":"open","blush":"none"})})
 	await save_sheet("eyes",entries,4,true)
 	entries=[]
-	for mouth in Catalog.options("mouth"): entries.append({"label":str(mouth.id),"profile":Support.profile({"mouth":mouth.id,"hair_style":"undercut","fringe":"open","blush":"none"})})
+	for mouth in Catalog.options("mouth"): entries.append({"label":str(mouth.id),"profile":Support.profile({"mouth":mouth.id,"hair_style":"spiky","fringe":"open","blush":"none"})})
 	await save_sheet("mouths",entries,4,true)
 	entries=[]
 	for mode in ["neutral","happy","focused","surprised","concerned","calm"]: entries.append({"label":mode,"expression":mode})

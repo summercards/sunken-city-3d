@@ -1,20 +1,65 @@
 {
-  "asset_id": "SEA-CHAR-HAIR-001",
-  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-HAIR-001",
-  "version": "v004",
-  "source": "godot/src/avatar/avatar_hair.gd",
-  "runtime_path": "godot/src/avatar/avatar_hair.gd",
-  "authored_files": [
-    {
-      "path": "godot/src/avatar/avatar_hair.gd",
-      "sha256": "4f6158c8f12277d3d7c8594002a4cf992aafbb376bd394f8446199c4bbec0acc",
-      "previous_sha256": "b6e3f8ab13c609fa59393d0cde54781ccfa8aa5789eee703b452f586e1d7edd6"
-    }
-  ],
-  "verification": "docs/development/2026-11-20_avatar_hair_flow.md",
-  "source_type": "original Godot procedural indexed mesh",
-  "units": "head-local metres / +Y up / +Z forward / Hair root scale 1",
-  "external_game_assets_used": false,
-  "self_verification": "connected topology, sampled motion clearance, native front/side/back and elevated three-quarter renders, sweep extremes and real UI input",
-  "note": "发束弧线同时控制模型起伏和明暗。头部继承 AvatarHead 原局部缩放。"
+ "asset_id": "SEA-CHAR-HAIR-001",
+ "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-HAIR-001",
+ "version": "v006",
+ "source": "godot/src/avatar/avatar_hair.gd",
+ "runtime_path": "godot/src/avatar/avatar_hair.gd",
+ "authored_files": [
+  {
+   "path": "godot/src/avatar/avatar_hair.gd",
+   "sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+   "previous_sha256": "939e0d18bf2a68ec5f950a694b81a150fbe8ed81354d3d9153e6b0c9d394bde3"
+  },
+  {
+   "path": "godot/src/avatar/avatar_hair_models.gd",
+   "sha256": "5708cec3d3ec2b5bf964c54c9113c38b0b307ae06670f1e5db32ab97d60719ec"
+  },
+  {
+   "path": "godot/src/avatar/avatar_hair_conform.gd",
+   "sha256": "00a119a561296da3f3639bbcb6537a21916b100df40606a8292108b6bfcc1395"
+  },
+  {
+   "path": "godot/shaders/avatar_hair.gdshader",
+   "sha256": "c095a5ed976fbe1141c976dbf9a981d6a6f49e4ceff49fe87ab40a06ff433693",
+   "previous_sha256": "50c118c562e8c6a85721b40c3901dd9974c7aa34de948a5ff171239149dd5a94"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/hair_fit.json",
+   "sha256": "4b090ccaaf76ab1f6f187c568d740d86b0d70876114c229786931bd9f82827a7"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/side_bun.glb",
+   "sha256": "8a5e699d65cd8e8362eb2eb3fe1f30e2adf8932a5db227f3dd01e09c08703e80"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/low_braid.glb",
+   "sha256": "1d0a66615e357b52b81320b7dc04981557bf850413a1e16ed2a6770aac47da68"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/twin_buns.glb",
+   "sha256": "078ac60e1c8a15ac14f8476268885fc5178c9a7eb00b1495664007b29c4339f6"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/top_braid.glb",
+   "sha256": "5deabde789a60367c4969da71e14f1bdf4595ff5ea503dbe2b758d646409f934"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/side_part.glb",
+   "sha256": "ab99b18fcdb097f708cbb79c20723023ad1c4d4baa8104f074ceb2c94b51bacf"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/bob.glb",
+   "sha256": "bd0ae9f6125fa4066219b04abf1e9ef9c20a59800af91df588b18cbca80df420"
+  },
+  {
+   "path": "godot/assets/models/avatar/hair/spiky.glb",
+   "sha256": "f36592cd2b707e021c79ebfdf70f08e19ecba436dc36d13444c4397dd798104c"
+  }
+ ],
+ "verification": "docs/development/2026-12-11_imported_hair_models.md",
+ "source_type": "imported GLB meshes seated by an axis scale and a translation, conformed to the skull by a per-vertex displacement applied in the shader",
+ "units": "model axes are Blender Z-up / face +X; seated into head-local metres, +Y up / +Z forward",
+ "external_game_assets_used": false,
+ "self_verification": "source fingerprint equality on the vertex positions, skull and dual eye-band clearance over 7 styles x 9 slider extremes, native front/side/back renders, hat brim clearance, conform displacement audited per connected component",
+ "note": "顶点坐标保持源 FBX 原值，只由 hair_fit.json 落座；贴合位移由 avatar_hair_conform.gd 离线求解，经 UV / UV2 传给着色器施加，不写回网格。源 FBX 十个主体中 g2/g4/g9 内部实心未接入。"
 }

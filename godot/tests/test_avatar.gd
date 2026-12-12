@@ -47,7 +47,7 @@ func run() -> void:
 	var position: Vector3=main.player.global_position
 	main._begin_avatar_edit(); await wait_phase("editing")
 	var editor=main.avatar_session.editor
-	editor.draft.name="海风小满"; editor.draft.appearance.hair_style="twin"; editor.draft.appearance.skin="honey"; editor.draft.appearance.glasses="round"
+	editor.draft.name="海风小满"; editor.draft.appearance.hair_style="twin_buns"; editor.draft.appearance.skin="honey"; editor.draft.appearance.glasses="round"
 	editor.draft.design_refs={"top":"design:future/sea-001"}; editor.draft.extensions={"diy":{"revision":7,"tags":["sea"]}}
 	main.player.apply_appearance(editor.draft.appearance)
 	check(profile.query().name=="旅人","preview leaves profile uncommitted")
@@ -57,7 +57,7 @@ func run() -> void:
 	check(main.player.global_position.is_equal_approx(position) and not main._title_active,"cancel restores world and releases input")
 	main._begin_avatar_edit(); await wait_phase("editing")
 	editor=main.avatar_session.editor
-	editor.draft.name="海风小满"; editor.draft.appearance.hair_style="twin"; editor.draft.appearance.skin="honey"; editor.draft.appearance.glasses="round"
+	editor.draft.name="海风小满"; editor.draft.appearance.hair_style="twin_buns"; editor.draft.appearance.skin="honey"; editor.draft.appearance.glasses="round"
 	editor.draft.morphs.merge({"body_build":0.8,"head_size":0.7,"eye_spacing":0.3,"hair_length":1.0,"hair_volume":0.6,"hair_sweep":0.2},true)
 	editor.draft.appearance.fringe="side"; editor.draft.appearance.beard="moustache"; editor.draft.appearance.hair_accessory="ribbon"
 	editor.draft.design_refs={"top":"design:future/sea-001"}; editor.draft.extensions={"diy":{"revision":7,"tags":["sea"]}}

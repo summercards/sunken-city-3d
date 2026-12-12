@@ -114,44 +114,44 @@ func gallery() -> void:
 		{"id":"front three-quarter","yaw":-.54,"elevation":1.7},
 		{"id":"rear three-quarter","yaw":PI+.46,"elevation":1.7}
 	]
-	for style in ["side","bob","long","high_ponytail","braid"]:
+	for style in ["side_bun","bob","side_part","twin_buns","low_braid"]:
 		entries.append({"id":style,"profile":Support.profile({"hair_style":style,"hat":"none"})})
 	await contact_sheet("flow-crown",entries,crown_views,false,true)
 	entries=[]
 	for sweep in [0.0,1.0]:
-		entries.append({"id":"sweep %.0f"%sweep,"profile":Support.profile({"hair_style":"side","hat":"none"},{"hair_sweep":sweep})})
+		entries.append({"id":"sweep %.0f"%sweep,"profile":Support.profile({"hair_style":"side_part","hat":"none"},{"hair_sweep":sweep})})
 	await contact_sheet("flow-sweep",entries,crown_views,false,true)
 	entries=[]
 	for option in Catalog.options("eyes"):
-		entries.append({"id":"eyes/"+str(option.id),"profile":Support.profile({"hair_style":"pixie","fringe":"open","eyes":option.id,"blush":"peach"},{"eye_spacing":1.0})})
+		entries.append({"id":"eyes/"+str(option.id),"profile":Support.profile({"hair_style":"spiky","fringe":"open","eyes":option.id,"blush":"peach"},{"eye_spacing":1.0})})
 		if entries.size()==4: await contact_sheet("eyes-"+str(sheets.size()+1),entries,[views[0]],true); entries=[]
 	entries=[]
 	for option in Catalog.options("beard"):
-		entries.append({"id":"beard/"+str(option.id),"profile":Support.profile({"hair_style":"undercut","fringe":"open","beard":option.id,"blush":"freckles","glasses":"round"},{"head_size":1.0,"eye_spacing":0.0})})
+		entries.append({"id":"beard/"+str(option.id),"profile":Support.profile({"hair_style":"spiky","fringe":"open","beard":option.id,"blush":"freckles","glasses":"round"},{"head_size":1.0,"eye_spacing":0.0})})
 	await contact_sheet("beards-textures",entries,[views[0],views[1]],true)
 	entries=[]
 	for hat in ["fedora","bucket","beanie"]:
-		entries.append({"id":"hat/"+hat+" max-volume","profile":Support.profile({"hair_style":"high_ponytail","fringe":"straight","hat":hat,"beard":"goatee","glasses":"round"},{"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0})})
+		entries.append({"id":"hat/"+hat+" max-volume","profile":Support.profile({"hair_style":"twin_buns","fringe":"straight","hat":hat,"beard":"goatee","glasses":"round"},{"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0})})
 	await contact_sheet("hat-clearance",entries,views,false,true)
 	entries=[]
 	for shape in Catalog.options("body_type"):
 		for build in [0.0,1.0]:
-			entries.append({"id":str(shape.id)+" / build="+str(build),"profile":Support.profile({"body_type":shape.id,"hair_style":"low_ponytail","hat":"bucket","top":"vest","beard":"full"},{"body_build":build,"head_size":1.0-build,"hair_length":1.0,"hair_volume":1.0})})
+			entries.append({"id":str(shape.id)+" / build="+str(build),"profile":Support.profile({"body_type":shape.id,"hair_style":"low_braid","hat":"bucket","top":"vest","beard":"full"},{"body_build":build,"head_size":1.0-build,"hair_length":1.0,"hair_volume":1.0})})
 		if entries.size()==4: await contact_sheet("body-"+str(sheets.size()+1),entries,views); entries=[]
 	entries=[]
 	for action in ["walking","rowing","planting","watering","harvesting","swimming"]:
-		entries.append({"id":action+" / maximal","action":action,"profile":Support.profile({"body_type":"soft","hair_style":"long","hat":"fedora","beard":"full","glasses":"round"},{"body_build":1.0,"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0})})
+		entries.append({"id":action+" / maximal","action":action,"profile":Support.profile({"body_type":"soft","hair_style":"side_part","hat":"fedora","beard":"full","glasses":"round"},{"body_build":1.0,"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0})})
 		if entries.size()==3: await contact_sheet("actions-"+str(sheets.size()+1),entries,views); entries=[]
 	for build in [0.0,1.0]:
-		entries.append({"id":"harvest-tuck / build="+str(build),"action":"harvesting","progress":.8,"profile":Support.profile({"hair_style":"long","top":"vest","hat":"bucket","beard":"full"},{"body_build":build,"head_size":1.0,"hair_length":1.0,"hair_volume":1.0})})
+		entries.append({"id":"harvest-tuck / build="+str(build),"action":"harvesting","progress":.8,"profile":Support.profile({"hair_style":"side_part","top":"vest","hat":"bucket","beard":"full"},{"body_build":build,"head_size":1.0,"hair_length":1.0,"hair_volume":1.0})})
 	await contact_sheet("harvest-tuck",entries,views)
 	for dimensions in [Vector2(0,1),Vector2(1,1),Vector2(.5,.5)]:
 		entries=[]
 		for progress in [.32,.36,.60,.68]:
 			var crop: String="lettuce" if progress==.32 else ("tomato" if progress==.36 else "pumpkin")
-			entries.append({"id":"%s %.2f / body%.1f head%.1f"%[crop,progress,dimensions.x,dimensions.y],"action":"harvesting","crop":crop,"progress":progress,"profile":Support.profile({"hair_style":"long","top":"vest","hat":"bucket","beard":"full"},{"body_build":dimensions.x,"head_size":dimensions.y,"hair_length":1.0,"hair_volume":1.0})})
+			entries.append({"id":"%s %.2f / body%.1f head%.1f"%[crop,progress,dimensions.x,dimensions.y],"action":"harvesting","crop":crop,"progress":progress,"profile":Support.profile({"hair_style":"side_part","top":"vest","hat":"bucket","beard":"full"},{"body_build":dimensions.x,"head_size":dimensions.y,"hair_length":1.0,"hair_volume":1.0})})
 		await contact_sheet("harvest-risk-body%.1f-head%.1f"%[dimensions.x,dimensions.y],entries,views)
-	entries=[{"id":"dive-mask / max head + glasses","action":"swimming","profile":Support.profile({"hair_style":"long","beard":"full","glasses":"round","blush":"peach"},{"head_size":1.0,"eye_spacing":1.0,"hair_length":1.0,"hair_volume":1.0})}]
+	entries=[{"id":"dive-mask / max head + glasses","action":"swimming","profile":Support.profile({"hair_style":"side_part","beard":"full","glasses":"round","blush":"peach"},{"head_size":1.0,"eye_spacing":1.0,"hair_length":1.0,"hair_volume":1.0})}]
 	await contact_sheet("dive-mask",entries,[views[0],views[1]],true)
 	preview.queue_free(); await process_frame
 
@@ -189,8 +189,8 @@ func ui_flow() -> void:
 		await click(editor.buttons["sub/head"])
 		await click(editor.morph_sliders.head_width,Vector2(.7,.5))
 		check(editor.draft.morphs.head_width>.6,"real horizontal head slider "+str(resolution))
-		await click(editor.buttons["group/hair"]); await click(editor.buttons["hair_style/high_ponytail"])
-		check(main.player.get_meta("avatar_appearance").hair_style=="high_ponytail","real choice previews ponytail "+str(resolution))
+		await click(editor.buttons["group/hair"]); await click(editor.buttons["hair_style/twin_buns"])
+		check(main.player.get_meta("avatar_appearance").hair_style=="twin_buns","real choice previews ponytail "+str(resolution))
 		await wheel(editor.options_scroll,8)
 		var ribbon: Control=editor.buttons["hair_accessory/ribbon"]; await reveal(editor,ribbon)
 		var retained: int=editor.options_scroll.scroll_vertical; await click(ribbon)

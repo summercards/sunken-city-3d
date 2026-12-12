@@ -171,7 +171,7 @@ func run() -> void:
 	lifecycle()
 	if DisplayServer.get_name()!="headless":
 		preload("res://tools/lighting_capture_profile.gd").prepare();setup_render()
-		actor.apply_avatar(Support.profile({"hair_style":"curly","hair_color":"sage","hat":"none","top":"vest"}))
+		actor.apply_avatar(Support.profile({"hair_style":"bob","hair_color":"sage","hat":"none","top":"vest"}))
 		boat.model.transform=Transform3D.IDENTITY
 		stroke(0.0,1.0,0.0,1.0/60.0);await shot("pull",Vector3(-.65,.90,.80))
 		stroke(PI,1.0,0.0,1.0/60.0);await shot("recovery",Vector3(-.65,.90,.80))

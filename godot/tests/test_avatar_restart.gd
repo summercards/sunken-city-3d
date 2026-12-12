@@ -9,9 +9,16 @@ func check(ok: bool,label: String) -> void:
 func run() -> void:
 	var main=load("res://scenes/main.tscn").instantiate(); root.add_child(main)
 	main._autosave_on=false
+	# main._ready publishes scene bodies to PhysicsServer before it loads the
+	# save, so the load only happens after a physics frame and a process frame.
+	# Querying straight away reads a fresh default profile and makes every
+	# restore assertion fail for reasons that have nothing to do with what is
+	# being restored. Wait for the load to land, then assert.
+	await physics_frame
+	await process_frame
 	var p: Dictionary=main.avatar_profile.query()
 	check(p.completed and p.name=="海风小满","cold startup restores completed Chinese name")
-	check(p.appearance.hair_style=="twin" and p.appearance.skin=="honey" and p.appearance.glasses=="round","cold startup restores selected appearance")
+	check(p.appearance.hair_style=="twin_buns" and p.appearance.skin=="honey" and p.appearance.glasses=="round","cold startup restores selected appearance")
 	var expected: Dictionary=preload("res://src/avatar/avatar_catalog.gd").morph_defaults()
 	expected.merge({"body_build":0.8,"head_size":0.7,"eye_spacing":0.3,"hair_length":1.0,"hair_volume":0.6,"hair_sweep":0.2},true)
 	check(p.morphs==expected,"cold startup restores every non-default morph and new defaults")

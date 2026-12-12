@@ -1387,3 +1387,9 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 |---|---|
 | SEA-ASSET-R111 | 东侧码头 48 块旧密铺替换为 5 块手摆的低矮单色方砖，前后错开、大小不一，各有真实楼板支撑且不占船岸实体。原断轨和碎砖维持既有实现。实窗 149/0、水层 2844/0，均退出 0。[实拍与验证](../../development/2026-12-03_tunnel_floor_01_polish.md#2026-12-08-东侧码头砖块留白)。 |
 
+
+## 2026-12-11 导入发型资产换版
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-ASSET-R112 | `SEA-CHAR-HAIR-001` 升 v005：源由程序化网格改为 `godot/src/avatar/avatar_hair.gd` + `godot/src/avatar/avatar_hair_models.gd` + `godot/assets/models/avatar/hair/`，7 个 GLB 顶点保持源 FBX 原值，只由 `hair_fit.json` 的三轴缩放与平移落座，零旋转、不改网格点。运行时源指纹 7 款全部匹配。源 FBX 10 个主体中 g2 / g4 / g9 内部实心未接入，已在账本如实登记。avatar-customization 3558/0、npc-appearance 2469/0、avatar 185/0、avatar-restart 8/0、avatar-graphic 389/0、onboarding 38/0，visual-avatar-customization 354/0、visual-avatar 49/0、visual-npc-appearance 241 PNG，均 exit 0。[交付与实测](../../development/2026-12-11_imported_hair_models.md)。 |

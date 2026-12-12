@@ -1,562 +1,562 @@
 {
-  "schema_version": 1,
-  "domain": "characters",
-  "status": "pending",
-  "note": "已登记本次新增程序动作与挎包；旧角色整体源、授权和生产AssetID仍pending，不由本次条目替代。",
-  "assets": [
-    {
-      "asset_id": "SEA-CHAR-RECEIVE-001",
-      "name": "主角获得物品 · 举高展示与挎包收纳",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/player/animation/item_receive.gd",
-      "source_sha256": "66287c99a85e1d9829ecd721c3480cc70a57512ec5de795333adcb197f37e1a7",
-      "manifest": "assets/registry/manifests/sea-char-receive-001.json",
-      "version": "v009",
-      "runtime_path": "godot/src/player/animation/item_receive.gd",
-      "license": "project_authored_procedural_motion_and_satchel",
-      "consumer_features": [
-        "SEA-MOVE",
-        "SEA-FARM"
-      ],
-      "classification": {
-        "category": "character_animation",
-        "subcategory": "receive_item"
-      },
-      "verification": "docs/development/2026-11-08_harvest_gesture.md",
-      "note": "2026-11-05 整体放大 1.5×：举物路径、挎包、背带、肩部抬起与腕部偏移全部乘 SCALE；动作时长、信号与表现唯一写入者不变。；2026-11-08：收成改固定臂长的胸前屈肘示意，肩根不移动，不强求触碰作物或包口；当前动作与真实蒙皮专项见本轮记录。",
-      "previous_source_sha256": "6da04912c9b099b193b11785521ae5b6768afaa0397f25fae498c6f92f29ef9d",
-      "scale_contract": {
-        "scale": 1.5,
-        "source": "godot/src/avatar/avatar_dimensions.gd"
-      }
-    },
-    {
-      "asset_id": "SEA-CHAR-AVATAR-001",
-      "name": "原创模块化海上旅人",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/avatar/avatar_visual.gd",
-      "source_sha256": "dad86cf61240ba2e5b753d9925dab16189611e2327c5f29a07629b86e398cb60",
-      "manifest": "assets/registry/manifests/sea-char-avatar-001.json",
-      "version": "v008",
-      "runtime_path": "godot/src/avatar/avatar_visual.gd",
-      "license": "project_authored_original_procedural_geometry_and_UI",
-      "consumer_features": [
-        "SEA-AVATAR",
-        "SEA-ONBOARDING"
-      ],
-      "verification": "docs/development/2026-11-05_character_scale_150.md",
-      "note": "2026-11-05 整体放大 1.5×：头部/礼帽/躯干球与衣领按 SCALE 缩放，头像与潜水装备同步；站立发顶 1.869m、礼帽 2.050m，选项 ID 与存档格式不变。",
-      "previous_source_sha256": "25facf3925329d7a77acab163a2aac15dbc3d49b68917babf248014ad5f11beb",
-      "scale_contract": {
-        "scale": 1.5,
-        "source": "godot/src/avatar/avatar_dimensions.gd"
-      }
-    },
-    {
-      "asset_id": "SEA-CHAR-RIG-001",
-      "name": "旅人连续四肢蒙皮骨骼",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/avatar/avatar_limb_skinning.gd",
-      "source_sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
-      "manifest": "assets/registry/manifests/sea-char-rig-001.json",
-      "version": "v007",
-      "runtime_path": "godot/src/avatar/avatar_limb_skinning.gd",
-      "license": "project_authored_procedural_skeleton_mesh_skin_and_shader",
-      "consumer_features": [
-        "SEA-AVATAR",
-        "SEA-MOVE"
-      ],
-      "verification": "docs/development/2026-11-05_character_scale_150.md",
-      "note": "2026-11-05 整体放大 1.5×：蒙皮剖面、关节过渡带与 UV 随 SCALE 缩放，21 骨层级与骨名不变；胶囊 0.22/1.30 有意保持参考尺寸。",
-      "previous_source_sha256": "43550b216d752f190658f4b2a4ebd2fb03d947ab4714269a649392b70308f5ca",
-      "rowing_verification": {
-        "contract": "docs/development/2026-11-04_rowing_seat_and_grips.md",
-        "report": "D:\\projects\\sea-work\\rowing-fit-20261104\\verification.json",
-        "scope": "pose sampling only; skeleton bindings, geometry, source hash and license unchanged"
-      },
-      "scale_contract": {
-        "scale": 1.5,
-        "source": "godot/src/avatar/avatar_dimensions.gd"
-      }
-    },
-    {
-      "asset_id": "SEA-CHAR-FACE-001",
-      "name": "曲面五官与透明脸颊贴图",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/avatar/avatar_face.gd",
-      "source_sha256": "77ebe8ccaadf782eedaa3a712ea57af76029f7a236e04331decfd4bc60fba9f0",
-      "manifest": "assets/registry/manifests/sea-char-face-001.json",
-      "version": "v003",
-      "runtime_path": "godot/src/avatar/avatar_face.gd",
-      "license": "project_authored_procedural_mesh_and_texture",
-      "consumer_features": [
-        "SEA-AVATAR"
-      ],
-      "verification": "docs/development/2026-11-03_avatar_shape_and_mouth.md",
-      "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。",
-      "previous_source_sha256": "2a859b3b881bb93f5c629f2943b753904b4549c7340fad5a73aee53c1e9e9bba"
-    },
-    {
-      "asset_id": "SEA-CHAR-HAIR-001",
-      "name": "旅人发型与参数DIY",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/avatar/avatar_hair.gd",
-      "source_sha256": "4f6158c8f12277d3d7c8594002a4cf992aafbb376bd394f8446199c4bbec0acc",
-      "manifest": "assets/registry/manifests/sea-char-hair-001.json",
-      "version": "v004",
-      "runtime_path": "godot/src/avatar/avatar_hair.gd",
-      "license": "project_authored_procedural_mesh",
-      "consumer_features": [
-        "SEA-AVATAR"
-      ],
-      "verification": "docs/development/2026-11-20_avatar_hair_flow.md",
-      "note": "十四款按发束走向重塑，沿用外观 ID、滑杆和头部挂点。主体为一张网格，发饰独立。",
-      "previous_source_sha256": "b6e3f8ab13c609fa59393d0cde54781ccfa8aa5789eee703b452f586e1d7edd6"
-    },
-    {
-      "asset_id": "SEA-CHAR-SHAPE-001",
-      "name": "旅人有界形体适配",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/avatar/avatar_morphology.gd",
-      "source_sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6",
-      "manifest": "assets/registry/manifests/sea-char-shape-001.json",
-      "version": "v005",
-      "runtime_path": "godot/src/avatar/avatar_morphology.gd",
-      "license": "project_authored_procedural_mesh_and_texture",
-      "consumer_features": [
-        "SEA-AVATAR"
-      ],
-      "verification": "docs/development/2026-11-05_character_scale_150.md",
-      "note": "2026-11-05 整体放大 1.5×：形体因子派生量随 SCALE 缩放，9 项参数取值范围与默认值不变。",
-      "previous_source_sha256": "d6410d69084c48825560178b6ad01158c2411b3804fe885fea59faf91c390c44",
-      "scale_contract": {
-        "scale": 1.5,
-        "source": "godot/src/avatar/avatar_dimensions.gd"
-      }
-    },
-    {
-      "asset_id": "SEA-CHAR-EXPRESSION-001",
-      "name": "旅人图形表情与自然眨眼",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/src/avatar/avatar_expression.gd",
-      "source_sha256": "cc9ef5700aac6a9872e20194ae9108ee9a1c2db5e360a5b5f9f17c38c254f662",
-      "manifest": "assets/registry/manifests/sea-char-expression-001.json",
-      "version": "v002",
-      "runtime_path": "godot/src/avatar/avatar_expression.gd",
-      "license": "project_authored_animation_adapter_and_generated_graphic_texture",
-      "consumer_features": [
-        "SEA-AVATAR",
-        "SEA-MOVE"
-      ],
-      "verification": "docs/development/2026-11-03_avatar_shape_and_mouth.md",
-      "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。",
-      "previous_source_sha256": "07431739074e6914bd3fe76294b521f34f9b0d8fc40bfb807fb3aec8ba787a5d"
-    },
-    {
-      "asset_id": "SEA-CHAR-MOUTH-001",
-      "name": "旅人16款图形嘴型贴图",
-      "domain": "characters",
-      "stage": "runtime_component_verified",
-      "source": "godot/assets/textures/avatar/graphic_mouths.png",
-      "source_sha256": "da4242204e4f010fa790f67bba54d1afc96289e4934207952f48711a9a3b7966",
-      "manifest": "assets/registry/manifests/sea-char-mouth-001.json",
-      "version": "v001",
-      "runtime_path": "godot/assets/textures/avatar/graphic_mouths.png",
-      "license": "original_generated_artwork_and_project_authored_atlas_shader",
-      "consumer_features": [
-        "SEA-AVATAR"
-      ],
-      "verification": "docs/development/2026-11-03_avatar_shape_and_mouth.md",
-      "note": "原4嘴型ID保留，16款大块图形嘴型；透明曲面贴片，情绪切帧与开合，不复制参考游戏像素。"
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-ACTOR-001",
-      "source_id": "SRC-SEA-CHAR-NPC-ACTOR-001",
-      "name": "NPC 共用 AvatarRig 表现装配",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-actor-001.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_assembly"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "reused_asset_ids": [
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-ACCESSORIES-001",
-      "source_id": "SRC-SEA-CHAR-NPC-ACCESSORIES-001",
-      "name": "七职业双配件程序源库",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_accessories.gd",
-      "source_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
-      "manifest": "assets/registry/manifests/sea-char-npc-accessories-001.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_accessories.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_accessory_library"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "accessory_parts": {
-        "signal_spool": [
-          "RopeCoil",
-          "RouteClasp"
-        ],
-        "seed_pouch": [
-          "SeedPouch",
-          "LeafBrooch"
-        ],
-        "diving_goggle": [
-          "ForeheadGoggles",
-          "SealedRecordTube"
-        ],
-        "joint_pencil": [
-          "EarPencil",
-          "ToolBelt"
-        ],
-        "lantern_badge": [
-          "LampBadge",
-          "ArchiveBook"
-        ],
-        "petal_visor": [
-          "PetalVisor",
-          "PruningShears"
-        ],
-        "stock_clip": [
-          "CargoTagClip",
-          "WaistPack"
-        ]
-      }
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-LUO-YAN",
-      "source_id": "SRC-SEA-CHAR-NPC-LUO-YAN",
-      "name": "牵线 · 船匠与领航员",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-luo-yan.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_luo_yan"
-      },
-      "accessory_parts": [
-        "RopeCoil",
-        "RouteClasp"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-MU-HE",
-      "source_id": "SRC-SEA-CHAR-NPC-MU-HE",
-      "name": "叶脉 · 种植者与种子保管人",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-mu-he.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_mu_he"
-      },
-      "accessory_parts": [
-        "SeedPouch",
-        "LeafBrooch"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-JI-CHEN",
-      "source_id": "SRC-SEA-CHAR-NPC-JI-CHEN",
-      "name": "回声 · 打捞者与旧城记录员",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-ji-chen.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_ji_chen"
-      },
-      "accessory_parts": [
-        "ForeheadGoggles",
-        "SealedRecordTube"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-NAN-ZHI",
-      "source_id": "SRC-SEA-CHAR-NPC-NAN-ZHI",
-      "name": "榫口 · 木工与屋顶修缮师",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-nan-zhi.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_nan_zhi"
-      },
-      "accessory_parts": [
-        "EarPencil",
-        "ToolBelt"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-BAI-SHI",
-      "source_id": "SRC-SEA-CHAR-NPC-BAI-SHI",
-      "name": "灯芯 · 灯火守望者与档案管理员",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-bai-shi.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_bai_shi"
-      },
-      "accessory_parts": [
-        "LampBadge",
-        "ArchiveBook"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-HUA-YI",
-      "source_id": "SRC-SEA-CHAR-NPC-HUA-YI",
-      "name": "花序 · 花店经营者与花材培育师",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-hua-yi.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_hua_yi"
-      },
-      "accessory_parts": [
-        "PetalVisor",
-        "PruningShears"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    },
-    {
-      "asset_id": "SEA-CHAR-NPC-BAO-HE",
-      "source_id": "SRC-SEA-CHAR-NPC-BAO-HE",
-      "name": "货架 · 综合商店经营者与补给整理员",
-      "domain": "characters",
-      "stage": "source_registered_runtime_visual_pending",
-      "source": "godot/src/npc/npc_actor.gd",
-      "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
-      "manifest": "assets/registry/manifests/sea-char-npc-bao-he.json",
-      "version": "v001",
-      "runtime_path": "godot/src/npc/npc_actor.gd",
-      "license": "project_authored_procedural_source",
-      "consumer_features": [
-        "SEA-RESIDENT"
-      ],
-      "classification": {
-        "category": "character_career_variant"
-      },
-      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
-      "validation": {
-        "source": "registered_and_hash_checked",
-        "runtime": "pending",
-        "visual": "pending",
-        "user_art_acceptance": "pending"
-      },
-      "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
-      "content_selector": {
-        "path": "godot/assets/data/npc/npcs.json",
-        "collection": "npcs",
-        "id": "npc_bao_he"
-      },
-      "accessory_parts": [
-        "CargoTagClip",
-        "WaistPack"
-      ],
-      "reused_asset_ids": [
-        "SEA-CHAR-NPC-ACTOR-001",
-        "SEA-CHAR-NPC-ACCESSORIES-001",
-        "SEA-CHAR-AVATAR-001",
-        "SEA-CHAR-RIG-001"
-      ]
-    }
-  ]
+ "schema_version": 1,
+ "domain": "characters",
+ "status": "pending",
+ "note": "已登记本次新增程序动作与挎包；旧角色整体源、授权和生产AssetID仍pending，不由本次条目替代。",
+ "assets": [
+  {
+   "asset_id": "SEA-CHAR-RECEIVE-001",
+   "name": "主角获得物品 · 举高展示与挎包收纳",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/player/animation/item_receive.gd",
+   "source_sha256": "66287c99a85e1d9829ecd721c3480cc70a57512ec5de795333adcb197f37e1a7",
+   "manifest": "assets/registry/manifests/sea-char-receive-001.json",
+   "version": "v009",
+   "runtime_path": "godot/src/player/animation/item_receive.gd",
+   "license": "project_authored_procedural_motion_and_satchel",
+   "consumer_features": [
+    "SEA-MOVE",
+    "SEA-FARM"
+   ],
+   "classification": {
+    "category": "character_animation",
+    "subcategory": "receive_item"
+   },
+   "verification": "docs/development/2026-11-08_harvest_gesture.md",
+   "note": "2026-11-05 整体放大 1.5×：举物路径、挎包、背带、肩部抬起与腕部偏移全部乘 SCALE；动作时长、信号与表现唯一写入者不变。；2026-11-08：收成改固定臂长的胸前屈肘示意，肩根不移动，不强求触碰作物或包口；当前动作与真实蒙皮专项见本轮记录。",
+   "previous_source_sha256": "6da04912c9b099b193b11785521ae5b6768afaa0397f25fae498c6f92f29ef9d",
+   "scale_contract": {
+    "scale": 1.5,
+    "source": "godot/src/avatar/avatar_dimensions.gd"
+   }
+  },
+  {
+   "asset_id": "SEA-CHAR-AVATAR-001",
+   "name": "原创模块化海上旅人",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/avatar/avatar_visual.gd",
+   "source_sha256": "dad86cf61240ba2e5b753d9925dab16189611e2327c5f29a07629b86e398cb60",
+   "manifest": "assets/registry/manifests/sea-char-avatar-001.json",
+   "version": "v008",
+   "runtime_path": "godot/src/avatar/avatar_visual.gd",
+   "license": "project_authored_original_procedural_geometry_and_UI",
+   "consumer_features": [
+    "SEA-AVATAR",
+    "SEA-ONBOARDING"
+   ],
+   "verification": "docs/development/2026-11-05_character_scale_150.md",
+   "note": "2026-11-05 整体放大 1.5×：头部/礼帽/躯干球与衣领按 SCALE 缩放，头像与潜水装备同步；站立发顶 1.869m、礼帽 2.050m，选项 ID 与存档格式不变。",
+   "previous_source_sha256": "25facf3925329d7a77acab163a2aac15dbc3d49b68917babf248014ad5f11beb",
+   "scale_contract": {
+    "scale": 1.5,
+    "source": "godot/src/avatar/avatar_dimensions.gd"
+   }
+  },
+  {
+   "asset_id": "SEA-CHAR-RIG-001",
+   "name": "旅人连续四肢蒙皮骨骼",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/avatar/avatar_limb_skinning.gd",
+   "source_sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+   "manifest": "assets/registry/manifests/sea-char-rig-001.json",
+   "version": "v007",
+   "runtime_path": "godot/src/avatar/avatar_limb_skinning.gd",
+   "license": "project_authored_procedural_skeleton_mesh_skin_and_shader",
+   "consumer_features": [
+    "SEA-AVATAR",
+    "SEA-MOVE"
+   ],
+   "verification": "docs/development/2026-11-05_character_scale_150.md",
+   "note": "2026-11-05 整体放大 1.5×：蒙皮剖面、关节过渡带与 UV 随 SCALE 缩放，21 骨层级与骨名不变；胶囊 0.22/1.30 有意保持参考尺寸。",
+   "previous_source_sha256": "43550b216d752f190658f4b2a4ebd2fb03d947ab4714269a649392b70308f5ca",
+   "rowing_verification": {
+    "contract": "docs/development/2026-11-04_rowing_seat_and_grips.md",
+    "report": "D:\\projects\\sea-work\\rowing-fit-20261104\\verification.json",
+    "scope": "pose sampling only; skeleton bindings, geometry, source hash and license unchanged"
+   },
+   "scale_contract": {
+    "scale": 1.5,
+    "source": "godot/src/avatar/avatar_dimensions.gd"
+   }
+  },
+  {
+   "asset_id": "SEA-CHAR-FACE-001",
+   "name": "曲面五官与透明脸颊贴图",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/avatar/avatar_face.gd",
+   "source_sha256": "77ebe8ccaadf782eedaa3a712ea57af76029f7a236e04331decfd4bc60fba9f0",
+   "manifest": "assets/registry/manifests/sea-char-face-001.json",
+   "version": "v003",
+   "runtime_path": "godot/src/avatar/avatar_face.gd",
+   "license": "project_authored_procedural_mesh_and_texture",
+   "consumer_features": [
+    "SEA-AVATAR"
+   ],
+   "verification": "docs/development/2026-11-03_avatar_shape_and_mouth.md",
+   "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。",
+   "previous_source_sha256": "2a859b3b881bb93f5c629f2943b753904b4549c7340fad5a73aee53c1e9e9bba"
+  },
+  {
+   "asset_id": "SEA-CHAR-HAIR-001",
+   "name": "旅人发型与参数DIY",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/avatar/avatar_hair.gd",
+   "source_sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+   "manifest": "assets/registry/manifests/sea-char-hair-001.json",
+   "version": "v006",
+   "runtime_path": "godot/src/avatar/avatar_hair.gd",
+   "license": "project_authored_imported_mesh",
+   "consumer_features": [
+    "SEA-AVATAR"
+   ],
+   "verification": "docs/development/2026-12-11_imported_hair_models.md",
+   "note": "七款导入模型按三轴缩放与平移落座，零旋转、不改网格点；贴合颅骨的逐顶点位移在着色器里施加，网格顶点坐标仍为源 FBX 原值。换色沿用目录发色，戴帽裁掉帽檐以上。源 FBX 十款中三款内部实心未接入，fringe 槽位失效，帽檐外侧仍露发。",
+   "previous_source_sha256": "939e0d18bf2a68ec5f950a694b81a150fbe8ed81354d3d9153e6b0c9d394bde3"
+  },
+  {
+   "asset_id": "SEA-CHAR-SHAPE-001",
+   "name": "旅人有界形体适配",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/avatar/avatar_morphology.gd",
+   "source_sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6",
+   "manifest": "assets/registry/manifests/sea-char-shape-001.json",
+   "version": "v005",
+   "runtime_path": "godot/src/avatar/avatar_morphology.gd",
+   "license": "project_authored_procedural_mesh_and_texture",
+   "consumer_features": [
+    "SEA-AVATAR"
+   ],
+   "verification": "docs/development/2026-11-05_character_scale_150.md",
+   "note": "2026-11-05 整体放大 1.5×：形体因子派生量随 SCALE 缩放，9 项参数取值范围与默认值不变。",
+   "previous_source_sha256": "d6410d69084c48825560178b6ad01158c2411b3804fe885fea59faf91c390c44",
+   "scale_contract": {
+    "scale": 1.5,
+    "source": "godot/src/avatar/avatar_dimensions.gd"
+   }
+  },
+  {
+   "asset_id": "SEA-CHAR-EXPRESSION-001",
+   "name": "旅人图形表情与自然眨眼",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/src/avatar/avatar_expression.gd",
+   "source_sha256": "cc9ef5700aac6a9872e20194ae9108ee9a1c2db5e360a5b5f9f17c38c254f662",
+   "manifest": "assets/registry/manifests/sea-char-expression-001.json",
+   "version": "v002",
+   "runtime_path": "godot/src/avatar/avatar_expression.gd",
+   "license": "project_authored_animation_adapter_and_generated_graphic_texture",
+   "consumer_features": [
+    "SEA-AVATAR",
+    "SEA-MOVE"
+   ],
+   "verification": "docs/development/2026-11-03_avatar_shape_and_mouth.md",
+   "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。",
+   "previous_source_sha256": "07431739074e6914bd3fe76294b521f34f9b0d8fc40bfb807fb3aec8ba787a5d"
+  },
+  {
+   "asset_id": "SEA-CHAR-MOUTH-001",
+   "name": "旅人16款图形嘴型贴图",
+   "domain": "characters",
+   "stage": "runtime_component_verified",
+   "source": "godot/assets/textures/avatar/graphic_mouths.png",
+   "source_sha256": "da4242204e4f010fa790f67bba54d1afc96289e4934207952f48711a9a3b7966",
+   "manifest": "assets/registry/manifests/sea-char-mouth-001.json",
+   "version": "v001",
+   "runtime_path": "godot/assets/textures/avatar/graphic_mouths.png",
+   "license": "original_generated_artwork_and_project_authored_atlas_shader",
+   "consumer_features": [
+    "SEA-AVATAR"
+   ],
+   "verification": "docs/development/2026-11-03_avatar_shape_and_mouth.md",
+   "note": "原4嘴型ID保留，16款大块图形嘴型；透明曲面贴片，情绪切帧与开合，不复制参考游戏像素。"
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-ACTOR-001",
+   "source_id": "SRC-SEA-CHAR-NPC-ACTOR-001",
+   "name": "NPC 共用 AvatarRig 表现装配",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-actor-001.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_assembly"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "reused_asset_ids": [
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-ACCESSORIES-001",
+   "source_id": "SRC-SEA-CHAR-NPC-ACCESSORIES-001",
+   "name": "七职业双配件程序源库",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_accessories.gd",
+   "source_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
+   "manifest": "assets/registry/manifests/sea-char-npc-accessories-001.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_accessories.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_accessory_library"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "accessory_parts": {
+    "signal_spool": [
+     "RopeCoil",
+     "RouteClasp"
+    ],
+    "seed_pouch": [
+     "SeedPouch",
+     "LeafBrooch"
+    ],
+    "diving_goggle": [
+     "ForeheadGoggles",
+     "SealedRecordTube"
+    ],
+    "joint_pencil": [
+     "EarPencil",
+     "ToolBelt"
+    ],
+    "lantern_badge": [
+     "LampBadge",
+     "ArchiveBook"
+    ],
+    "petal_visor": [
+     "PetalVisor",
+     "PruningShears"
+    ],
+    "stock_clip": [
+     "CargoTagClip",
+     "WaistPack"
+    ]
+   }
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-LUO-YAN",
+   "source_id": "SRC-SEA-CHAR-NPC-LUO-YAN",
+   "name": "牵线 · 船匠与领航员",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-luo-yan.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_luo_yan"
+   },
+   "accessory_parts": [
+    "RopeCoil",
+    "RouteClasp"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-MU-HE",
+   "source_id": "SRC-SEA-CHAR-NPC-MU-HE",
+   "name": "叶脉 · 种植者与种子保管人",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-mu-he.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_mu_he"
+   },
+   "accessory_parts": [
+    "SeedPouch",
+    "LeafBrooch"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-JI-CHEN",
+   "source_id": "SRC-SEA-CHAR-NPC-JI-CHEN",
+   "name": "回声 · 打捞者与旧城记录员",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-ji-chen.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_ji_chen"
+   },
+   "accessory_parts": [
+    "ForeheadGoggles",
+    "SealedRecordTube"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-NAN-ZHI",
+   "source_id": "SRC-SEA-CHAR-NPC-NAN-ZHI",
+   "name": "榫口 · 木工与屋顶修缮师",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-nan-zhi.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_nan_zhi"
+   },
+   "accessory_parts": [
+    "EarPencil",
+    "ToolBelt"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-BAI-SHI",
+   "source_id": "SRC-SEA-CHAR-NPC-BAI-SHI",
+   "name": "灯芯 · 灯火守望者与档案管理员",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-bai-shi.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_bai_shi"
+   },
+   "accessory_parts": [
+    "LampBadge",
+    "ArchiveBook"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-HUA-YI",
+   "source_id": "SRC-SEA-CHAR-NPC-HUA-YI",
+   "name": "花序 · 花店经营者与花材培育师",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-hua-yi.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_hua_yi"
+   },
+   "accessory_parts": [
+    "PetalVisor",
+    "PruningShears"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-BAO-HE",
+   "source_id": "SRC-SEA-CHAR-NPC-BAO-HE",
+   "name": "货架 · 综合商店经营者与补给整理员",
+   "domain": "characters",
+   "stage": "source_registered_runtime_visual_pending",
+   "source": "godot/src/npc/npc_actor.gd",
+   "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
+   "manifest": "assets/registry/manifests/sea-char-npc-bao-he.json",
+   "version": "v001",
+   "runtime_path": "godot/src/npc/npc_actor.gd",
+   "license": "project_authored_procedural_source",
+   "consumer_features": [
+    "SEA-RESIDENT"
+   ],
+   "classification": {
+    "category": "character_career_variant"
+   },
+   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "validation": {
+    "source": "registered_and_hash_checked",
+    "runtime": "pending",
+    "visual": "pending",
+    "user_art_acceptance": "pending"
+   },
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "content_selector": {
+    "path": "godot/assets/data/npc/npcs.json",
+    "collection": "npcs",
+    "id": "npc_bao_he"
+   },
+   "accessory_parts": [
+    "CargoTagClip",
+    "WaistPack"
+   ],
+   "reused_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001",
+    "SEA-CHAR-AVATAR-001",
+    "SEA-CHAR-RIG-001"
+   ]
+  }
+ ]
 }

@@ -1,0 +1,338 @@
+extends RefCounted
+## Conform imported hair to the skull.
+##
+## The imported styles were authored on a rounder head than this project's
+## skull, so the fitted seat only touches at a few points and balloons
+## everywhere else: measured thickness runs from q = 1.00 at the closest point
+## up to 2.25 at the far side, and the open shells show their insides through
+## hems that hang off the head. That is what reads as a helmet.
+##
+## The fix is a smooth displacement field computed here, once per style, and
+## applied in the vertex shader. Nothing is baked into the source GLB: the
+## runtime mesh still carries the exported vertex positions (the source digest
+## keeps proving it), and the displacement rides along in two spare UV channels.
+## Undoing the conform is deleting one line in the shader.
+##
+## Three rules keep the styles recognisable while they stop floating:
+##   - only the smooth envelope moves. Each vertex keeps its offset from a
+##     Laplacian-smoothed copy of the mesh, so spikes, braid segments and bun
+##     shapes travel with the bulk instead of being flattened.
+##   - the hem is pulled in harder than the body, which closes the open shells
+##     against the head instead of leaving a visible rim.
+##   - nothing below the neck line is touched. A braid that hangs past the skull
+##     is not floating hair; pulling it radially would drag it into the head.
+##
+## Every vertex is guarded afterwards: none may end up inside the skull, none
+## may be pushed into either eye band, and none may cross the face-clearance
+## line the fitted seat already solved for. Where the guards cannot all be met
+## at once, the vertex falls back to its fitted seat, which is known good.
+const Models = preload("res://src/avatar/avatar_hair_models.gd")
+
+const SKULL := Vector3(0.258, 0.25, 0.253)
+
+## Laplacian passes used to separate the bulk envelope from the detail.
+const SMOOTH_PASSES := 24
+## Fraction of the envelope thickness that survives. Lower hugs harder.
+const BULK_KEEP := 0.34
+## Fraction of thickness left at the hem itself, so the shell closes on the head.
+const HEM_KEEP := 0.04
+## How far from the hem the stronger pull fades out, in head-space metres.
+const HEM_REACH := 0.16
+## No vertex may end up closer to the skull than this, in skull-normalised units.
+const Q_FLOOR := 1.03
+## Extra clearance kept around both eye bands, in head-space metres.
+const EYE_MARGIN := 0.005
+## Below this height the conform fades out: a braid hanging past the skull is not
+## floating hair, and a radial pull there would drag it into the head.
+const NECK_FADE_LO := -0.30
+const NECK_FADE_HI := -0.12
+## Above this radius the conform fades out, so bun tops and spike tips keep
+## their authored silhouette instead of collapsing towards the skull. The
+## measured worst offenders sit at q = 2.0-2.25, so this has to start above
+## them or the floats the conform exists to remove are the ones it skips.
+const FAR_FADE_LO := 2.30
+const FAR_FADE_HI := 3.00
+## A loose component (bun, braid tail) rides on the shell it sits on: it takes
+## the average displacement of the shell patch it touches and moves as a rigid
+## body, so it keeps its shape and stays attached. Radius of that patch, in
+## head-space metres.
+const RIGID_PATCH := 0.09
+
+static var _deltas: Dictionary = {}
+static var _meshes: Dictionary = {}
+
+## Per-vertex displacement in model space, aligned with the source mesh.
+static func deltas(style: String) -> PackedVector3Array:
+	if _deltas.has(style):
+		return _deltas[style]
+	var result := _solve(style)
+	_deltas[style] = result
+	return result
+
+## The source mesh with the displacement carried in UV / UV2. Positions,
+## normals and indices are copied verbatim, so every topology and digest
+## assertion still describes the imported geometry.
+static func mesh_for(style: String) -> Mesh:
+	if _meshes.has(style):
+		return _meshes[style]
+	var source: Mesh = Models.mesh_for(style)
+	if source == null:
+		return null
+	var data: Array = source.surface_get_arrays(0)
+	var offset := deltas(style)
+	var count: int = (data[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
+	uv.resize(count)
+	uv2.resize(count)
+	for i in count:
+		uv[i] = Vector2(offset[i].x, offset[i].y)
+		uv2[i] = Vector2(offset[i].z, 0.0)
+	data[Mesh.ARRAY_TEX_UV] = uv
+	data[Mesh.ARRAY_TEX_UV2] = uv2
+	var result := ArrayMesh.new()
+	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+	_meshes[style] = result
+	return result
+
+## Head-space positions after the conform, for probes and tests.
+static func conformed(style: String) -> PackedVector3Array:
+	var entry: Dictionary = Models.fit()[style]
+	var source: Mesh = Models.mesh_for(style)
+	var seat: Transform3D = Models.seat_for(entry)
+	var vertices: PackedVector3Array = source.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var offset := deltas(style)
+	var result := PackedVector3Array()
+	for i in vertices.size():
+		result.append(seat * (vertices[i] + offset[i]))
+	return result
+
+## Head-space triangle centroids after the conform. A triangle whose three
+## corners clear the skull can still dip inside it, so the guards are checked
+## on centroids too.
+static func conformed_centroids(style: String) -> PackedVector3Array:
+	var entry: Dictionary = Models.fit()[style]
+	var source: Mesh = Models.mesh_for(style)
+	var seat: Transform3D = Models.seat_for(entry)
+	var data: Array = source.surface_get_arrays(0)
+	var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+	var offset := deltas(style)
+	var result := PackedVector3Array()
+	for i in range(0, indices.size(), 3):
+		var a := seat * (vertices[indices[i]] + offset[indices[i]])
+		var b := seat * (vertices[indices[i + 1]] + offset[indices[i + 1]])
+		var c := seat * (vertices[indices[i + 2]] + offset[indices[i + 2]])
+		result.append((a + b + c) / 3.0)
+	return result
+
+static func _solve(style: String) -> PackedVector3Array:
+	var entry: Dictionary = Models.fit()[style]
+	var source: Mesh = Models.mesh_for(style)
+	var result := PackedVector3Array()
+	if source == null:
+		return result
+	var seat: Transform3D = Models.seat_for(entry)
+	var to_model: Basis = seat.basis.inverse()
+	var data: Array = source.surface_get_arrays(0)
+	var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+	var count := vertices.size()
+	var head := PackedVector3Array()
+	head.resize(count)
+	for i in count:
+		head[i] = seat * vertices[i]
+
+	# Adjacency plus the hem, found from edges used by exactly one triangle.
+	var adjacency: Array = []
+	adjacency.resize(count)
+	for i in count:
+		adjacency[i] = PackedInt32Array()
+	var edges := {}
+	for i in range(0, indices.size(), 3):
+		for j in 3:
+			var a := indices[i + j]
+			var b := indices[i + (j + 1) % 3]
+			adjacency[a].append(b)
+			adjacency[b].append(a)
+			var key := Vector2i(mini(a, b), maxi(a, b))
+			edges[key] = int(edges.get(key, 0)) + 1
+	# Distance from the hem along the surface, so the stronger pull follows the
+	# rim rather than cutting straight through the shell.
+	var distance := PackedFloat32Array()
+	distance.resize(count)
+	distance.fill(INF)
+	for key in edges:
+		if int(edges[key]) == 1:
+			distance[key.x] = 0.0
+			distance[key.y] = 0.0
+	var changed := true
+	while changed:
+		changed = false
+		for key: Vector2i in edges:
+			var a: int = key.x
+			var b: int = key.y
+			var length: float = head[a].distance_to(head[b])
+			if distance[b] + length < distance[a] - 1e-7:
+				distance[a] = distance[b] + length
+				changed = true
+			if distance[a] + length < distance[b] - 1e-7:
+				distance[b] = distance[a] + length
+				changed = true
+
+	# Connected components. The largest is the scalp shell; the rest are buns
+	# and braid tails, which are authored features and must keep their shape.
+	var label := PackedInt32Array()
+	label.resize(count)
+	label.fill(-1)
+	var sizes: Array[int] = []
+	for start in count:
+		if label[start] != -1:
+			continue
+		var component := sizes.size()
+		sizes.append(0)
+		var pending := [start]
+		label[start] = component
+		while not pending.is_empty():
+			var vertex: int = pending.pop_back()
+			sizes[component] += 1
+			for neighbour: int in adjacency[vertex]:
+				if label[neighbour] == -1:
+					label[neighbour] = component
+					pending.append(neighbour)
+	var shell := 0
+	for c in sizes.size():
+		if sizes[c] > sizes[shell]:
+			shell = c
+
+	# Smoothed envelope: the bulk, without the locks. Only the shell is
+	# smoothed: an isolated bun smooths to itself, so shrinking its envelope
+	# would shrink the bun and squash the very feature that makes the style.
+	var envelope := head.duplicate()
+	for _pass in SMOOTH_PASSES:
+		var next := PackedVector3Array()
+		next.resize(count)
+		for i in count:
+			var neighbours: PackedInt32Array = adjacency[i]
+			if neighbours.is_empty() or label[i] != shell:
+				next[i] = envelope[i]
+				continue
+			var total := Vector3.ZERO
+			for j in neighbours:
+				total += envelope[j]
+			next[i] = envelope[i].lerp(total / neighbours.size(), 0.5)
+		envelope = next
+
+	# Shell vertices first: the bulk hugs the skull, the hem closes.
+	var moved_all := PackedVector3Array()
+	moved_all.resize(count)
+	for i in count:
+		var p := head[i]
+		var moved := p
+		if label[i] == shell:
+			var bulk := envelope[i]
+			var bulk_q := _q(bulk)
+			if bulk_q > 1e-6:
+				var target_q := 1.0 + (bulk_q - 1.0) * BULK_KEEP
+				# The envelope moves radially; the vertex keeps its offset from it.
+				moved = bulk * (target_q / bulk_q) + (p - bulk)
+			# The hem is pulled in harder, which closes the open shells.
+			var hem := 1.0 - smoothstep(0.0, HEM_REACH, distance[i])
+			if hem > 0.0:
+				var q := _q(moved)
+				if q > 1e-6:
+					var keep := lerpf(1.0, HEM_KEEP, hem)
+					moved = moved * ((1.0 + (q - 1.0) * keep) / q)
+		moved_all[i] = moved
+
+	# A loose component (bun, braid tail) rides on the shell it sits on: it
+	# takes the average displacement of the shell vertices nearest to it and
+	# moves as a rigid body, so it keeps its shape and stays attached. Pulling
+	# it to the skull instead would sink it inside the shell that surrounds it.
+	for c in sizes.size():
+		if c == shell:
+			continue
+		var nearest_shell := -1
+		var nearest_gap := INF
+		for i in count:
+			if label[i] != c:
+				continue
+			for j in count:
+				if label[j] != shell:
+					continue
+				var gap := head[i].distance_squared_to(head[j])
+				if gap < nearest_gap:
+					nearest_gap = gap
+					nearest_shell = j
+		if nearest_shell < 0:
+			continue
+		# Average the displacement of the shell patch around that contact point.
+		var contact := head[nearest_shell]
+		var total := Vector3.ZERO
+		var members := 0
+		for j in count:
+			if label[j] != shell:
+				continue
+			if head[j].distance_squared_to(contact) < RIGID_PATCH * RIGID_PATCH:
+				total += moved_all[j] - head[j]
+				members += 1
+		if members == 0:
+			total = moved_all[nearest_shell] - head[nearest_shell]
+			members = 1
+		var slide := total / members
+		for i in count:
+			if label[i] == c:
+				moved_all[i] = head[i] + slide
+
+	result.resize(count)
+	for i in count:
+		var p := head[i]
+		var moved := moved_all[i]
+		# Fade the whole move out where it would destroy the style: below the
+		# neck line, and out at the spike tips.
+		var zone := smoothstep(NECK_FADE_LO, NECK_FADE_HI, p.y) \
+			* (1.0 - smoothstep(FAR_FADE_LO, FAR_FADE_HI, _q(p)))
+		moved = p.lerp(moved, zone)
+		# Hard guards. Where they cannot all be met, fall back to the fitted
+		# seat, which the solver already proved clear of skull and eye bands.
+		var guarded := _guard(p, moved)
+		result[i] = to_model * (guarded - p)
+	return result
+
+## Project a candidate onto the first legal position between the fitted seat
+## and the conformed point. Both guards have to hold at the same time, so this
+## searches the segment rather than applying them in sequence.
+static func _guard(from: Vector3, to: Vector3) -> Vector3:
+	if _legal(to):
+		return to
+	var low := 0.0
+	var high := 1.0
+	for _step in 14:
+		var middle := (low + high) * 0.5
+		if _legal(from.lerp(to, middle)):
+			low = middle
+		else:
+			high = middle
+	return from.lerp(to, low)
+
+static func _legal(p: Vector3) -> bool:
+	return _q(p) >= Q_FLOOR and not _in_eye_band(p)
+
+static func _q(p: Vector3) -> float:
+	return Vector3(p.x / SKULL.x, p.y / SKULL.y, p.z / SKULL.z).length()
+
+## Both eye bands, as the player and NPC probes define them, with a margin.
+## The narrow band is anchored on the eye centres, which move with eye_spacing,
+## so the whole slider range is covered rather than the default only.
+static func _in_eye_band(p: Vector3) -> bool:
+	if p.y <= -0.043 - EYE_MARGIN or p.y >= 0.060 + EYE_MARGIN:
+		return false
+	if absf(p.x) < 0.215 + EYE_MARGIN and p.z > 0.18 - EYE_MARGIN:
+		return true
+	var front := SKULL.z * sqrt(maxf(0.0, 1.0 - pow(p.x / SKULL.x, 2.0) - pow(p.y / SKULL.y, 2.0)))
+	for step in 8:
+		var spacing := lerpf(0.070, 0.105, step / 7.0)
+		for side in [-1.0, 1.0]:
+			if absf(p.x - side * spacing) < 0.034 + EYE_MARGIN and p.z >= front - 0.001 - EYE_MARGIN:
+				return true
+	return false

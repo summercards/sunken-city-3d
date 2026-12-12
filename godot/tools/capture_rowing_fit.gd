@@ -32,7 +32,7 @@ func run() -> void:
 	main.boat.model.transform=Transform3D.IDENTITY
 	main.actor_controller.restore_pose({"mode":1})
 	check(main.player.rowing_pose_query.is_valid() and main.player._boat_seated,"production controller and pose query connected")
-	main.player.apply_avatar(preload("res://tests/avatar_customization_support.gd").profile({"hat":"none","hair_style":"curly","hair_color":"sage","top":"vest"}))
+	main.player.apply_avatar(preload("res://tests/avatar_customization_support.gd").profile({"hat":"none","hair_style":"bob","hair_color":"sage","top":"vest"}))
 	main.cam.follow_enabled=false;main.cam.target=main.boat.global_position+Vector3(0,.45,0)
 	main.cam.distance=10.5;main.cam.orbit_dir=Vector3(.65,.90,.80);main.cam.refresh();main.daylight_rig.apply(9.0)
 	pose(0.0,1.0);await shot("pull")

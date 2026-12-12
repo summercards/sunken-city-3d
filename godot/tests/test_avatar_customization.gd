@@ -43,13 +43,13 @@ func profile_contract() -> void:
 	var decoded: Dictionary=JSON.parse_string(JSON.stringify(model.to_dict()))
 	check(Profile.validate_snapshot(decoded)=="" and decoded==JSON.parse_string(JSON.stringify(model.query())),"all shape and DIY fields survive independent JSON serialization")
 	for slot in ["eyes","hair_style","beard","body_type"]:
-		check(Catalog.options(slot).size()>={"eyes":12,"hair_style":14,"beard":5,"body_type":4}[slot],"catalogue richness "+slot)
+		check(Catalog.options(slot).size()>={"eyes":12,"hair_style":7,"beard":5,"body_type":4}[slot],"catalogue richness "+slot)
 
 func width(path: String) -> float:
 	return Support.bounds(Support.points(actor.get_node(path),actor)).size.x
 
 func morphology() -> void:
-	var p := Support.profile({"hair_style":"ponytail","hat":"none"})
+	var p := Support.profile({"hair_style":"bob","hat":"none"})
 	actor.apply_avatar(p)
 	var narrow_face := 0.0; var wide_face := 0.0; var thin := 0.0; var heavy := 0.0
 	for value in [0.0,1.0]:
@@ -133,7 +133,13 @@ func detector_contract() -> void:
 				notch=true; break
 	check(notch,"detector regression fixture contains a real waist gap inside outer bounds")
 
+## Hair styles are imported meshes now, so the assertions describe the real
+## authored asset instead of the retired procedural cap. The source FBX splits
+## a few styles into a shell plus its bun/bead, so a style may be more than one
+## connected body; what must hold is that every body is a clean closed-loop
+## surface and that the mesh is the untouched source geometry.
 func hair_topology() -> void:
+	var fit: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/models/avatar/hair/hair_fit.json"))
 	for option in Catalog.options("hair_style"):
 		var style: String = option.id
 		for volume in [0.0,1.0]:
@@ -165,14 +171,21 @@ func hair_topology() -> void:
 					adjacency[second].append(first)
 					var edge := Vector2i(mini(first,second),maxi(first,second))
 					edges[edge] = int(edges.get(edge,0))+1
-			var reached := {0:true}
-			var pending := [0]
-			while not pending.is_empty():
-				var vertex: int = pending.pop_back()
-				for neighbor in adjacency[vertex]:
-					if not reached.has(neighbor):
-						reached[neighbor] = true
-						pending.append(neighbor)
+			# Count connected bodies; each must be reached from its own seed.
+			var reached := {}
+			var bodies := 0
+			for start in points.size():
+				if reached.has(start):
+					continue
+				bodies += 1
+				var pending := [start]
+				reached[start] = true
+				while not pending.is_empty():
+					var vertex: int = pending.pop_back()
+					for neighbor in adjacency[vertex]:
+						if not reached.has(neighbor):
+							reached[neighbor] = true
+							pending.append(neighbor)
 			var boundary := {}
 			var manifold := true
 			for edge in edges:
@@ -180,12 +193,28 @@ func hair_topology() -> void:
 				if edges[edge]==1:
 					boundary[edge.x] = int(boundary.get(edge.x,0))+1
 					boundary[edge.y] = int(boundary.get(edge.y,0))+1
-			# A connected cap with one hem and no extra holes is a topological disk.
+			# Every open edge must belong to a closed hem loop: no dangling strips.
 			check(reached.size()==points.size() and degenerate==0 and manifold and not boundary.is_empty()
-				and boundary.values().all(func(degree): return degree==2)
-				and points.size()-edges.size()+indices.size()/3==1,
-				"continuous indexed hair, including any ties "+label)
-			check(indices.size()/3<=3700,"hair triangle budget %s: %d"%[label,indices.size()/3])
+				and boundary.values().all(func(degree): return degree==2),
+				"watertight-hem indexed hair with %d body/bodies "%bodies+label)
+			check(bodies<=3,"hair style stays within the authored shell plus ties "+label+" bodies="+str(bodies))
+			# Proof that the runtime mesh is the untouched source geometry: the
+			# unique-position count and position sum must match the export digest.
+			var unique := {}
+			var sum := Vector3.ZERO
+			for point in points:
+				var key := Vector3(snappedf(point.x,0.0001),snappedf(point.y,0.0001),snappedf(point.z,0.0001))
+				if unique.has(key):
+					continue
+				unique[key] = true
+				sum += key
+			var expected: Dictionary = fit.get(style,{}).get("source",{})
+			var digest_ok := not expected.is_empty() and unique.size()==int(expected.unique_positions) \
+				and absf(sum.x-float(expected.position_sum[0]))<.01 \
+				and absf(sum.y-float(expected.position_sum[1]))<.01 \
+				and absf(sum.z-float(expected.position_sum[2]))<.01
+			check(digest_ok,"runtime hair vertices equal the exported source digest "+label)
+			check(indices.size()/3<=1300,"hair triangle budget %s: %d"%[label,indices.size()/3])
 
 func geometry_case(id: String) -> void:
 	var result := Support.geometry(actor)
@@ -196,7 +225,7 @@ func geometry_case(id: String) -> void:
 
 func persistence() -> void:
 	var main=load("res://scenes/main.tscn").instantiate(); root.add_child(main); main._autosave_on=false
-	var expected:=Support.profile({"body_type":"pear","hair_style":"high_ponytail","eyes":"sparkle","beard":"goatee","blush":"freckles","fringe":"open","hair_accessory":"ribbon"},{"body_build":.91,"head_size":.18,"eye_spacing":.87,"hair_length":.93,"hair_volume":.76,"hair_sweep":.13})
+	var expected:=Support.profile({"body_type":"pear","hair_style":"top_braid","eyes":"sparkle","beard":"goatee","blush":"freckles","fringe":"open","hair_accessory":"ribbon"},{"body_build":.91,"head_size":.18,"eye_spacing":.87,"hair_length":.93,"hair_volume":.76,"hair_sweep":.13})
 	expected.name="海风捏人"; expected.design_refs={"top":"design:qa/custom-07"}; expected.extensions={"diy":{"revision":7,"palette":["sea","sand"]}}
 	check(main.avatar_profile.commit(expected).ok,"save fixture commits new rich appearance and all six morphs")
 	main.player.apply_avatar(expected)
@@ -217,7 +246,7 @@ func run() -> void:
 	actor=preload("res://src/player/character.gd").new(); world.add_child(actor); actor.build(); actor.set_process(false); actor.set_physics_process(false); actor._reset_action_pose()
 	if OS.get_environment("SEA_AVATAR_PROBE")=="produce":
 		for dimensions in [Vector2(0,0),Vector2(0,1),Vector2(1,0),Vector2(1,1),Vector2(.5,.5)]:
-			actor.apply_avatar(Support.profile({"hair_style":"long","beard":"full","hat":"bucket","top":"vest"},{"body_build":dimensions.x,"head_size":dimensions.y,"hair_length":1.0,"hair_volume":1.0}))
+			actor.apply_avatar(Support.profile({"hair_style":"side_part","beard":"full","hat":"bucket","top":"vest"},{"body_build":dimensions.x,"head_size":dimensions.y,"hair_length":1.0,"hair_volume":1.0}))
 			for frame in 26:
 				for crop in ["lettuce","tomato","pumpkin"]:
 					Support.sample_action(actor,"harvesting",frame/25.0,crop)
@@ -228,7 +257,7 @@ func run() -> void:
 		quit(0); return
 	if OS.get_environment("SEA_AVATAR_PROBE")=="dense":
 		for dimensions in [Vector2(0,0),Vector2(0,1),Vector2(1,0),Vector2(1,1),Vector2(.5,.5)]:
-			actor.apply_avatar(Support.profile({"hair_style":"long","beard":"full","hat":"bucket","top":"vest"},{"body_build":dimensions.x,"head_size":dimensions.y,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0,"hair_length":1.0,"hair_volume":1.0}))
+			actor.apply_avatar(Support.profile({"hair_style":"side_part","beard":"full","hat":"bucket","top":"vest"},{"body_build":dimensions.x,"head_size":dimensions.y,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0,"hair_length":1.0,"hair_volume":1.0}))
 			for progress in [.32,.36,.60,.64,.68]:
 				Support.sample_action(actor,"harvesting",progress)
 				print("[avatar-customization-probe] body/head=",dimensions," progress=",progress," ",JSON.stringify(Support.head_penetration_detail(actor)))
@@ -237,7 +266,7 @@ func run() -> void:
 		quit(0); return
 	if OS.get_environment("SEA_AVATAR_PROBE")=="1":
 		for head_size in [0.0,1.0]:
-			actor.apply_avatar(Support.profile({"hair_style":"long","hat":"bucket","top":"vest"},{"body_build":1.0,"head_size":head_size,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0}))
+			actor.apply_avatar(Support.profile({"hair_style":"side_part","hat":"bucket","top":"vest"},{"body_build":1.0,"head_size":head_size,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0}))
 			Support.sample_action(actor,"harvesting",.12)
 			print("[avatar-customization-probe] initial reach / head=",head_size," ",JSON.stringify(Support.penetration_detail(actor)))
 		for entry in Support.cases():
@@ -249,7 +278,7 @@ func run() -> void:
 			actor.apply_avatar(Support.profile({"body_type":kind},{"body_build":1.0})); Support.sample_action(actor,"idle",0)
 			print("[avatar-customization-probe] idle/",kind," ",JSON.stringify(Support.penetration_detail(actor)))
 		for build in [0.0,1.0]:
-			actor.apply_avatar(Support.profile({"hair_style":"long","beard":"full","hat":"bucket","glasses":"round","top":"vest"},{"body_build":build,"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0}))
+			actor.apply_avatar(Support.profile({"hair_style":"side_part","beard":"full","hat":"bucket","glasses":"round","top":"vest"},{"body_build":build,"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0}))
 			Support.sample_action(actor,"harvesting",.8)
 			print("[avatar-customization-probe] build=",build," ",JSON.stringify(Support.penetration_detail(actor)))
 		world.queue_free(); await process_frame
@@ -267,7 +296,7 @@ func run() -> void:
 		Support.sample_action(actor,"idle",0); actor.apply_avatar(entry.profile); geometry_case(entry.id)
 		check(actor.transform==original and actor.scale.is_equal_approx(Vector3.ONE) and collision.shape==shape and is_equal_approx(shape.radius,.22) and is_equal_approx(shape.height,1.3) and actor.limb_skinning==skeleton,"cosmetic matrix preserves actor, collision and rig "+entry.id)
 		await process_frame
-	for style in ["long","high_ponytail","braid"]:
+	for style in ["side_part","twin_buns","low_braid"]:
 		for build in [0.0,1.0]:
 			actor.apply_avatar(Support.profile({"hair_style":style,"beard":"full","hat":"bucket","glasses":"round","top":"vest"},{"body_build":build,"head_size":1.0,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0}))
 			for action in ["walking","rowing","planting","watering","harvesting","swimming"]:
@@ -277,7 +306,7 @@ func run() -> void:
 	# The tuck/return curve can cross the abdomen between broad action samples.
 	# Densely sample actual arm skin at all four body/head extrema plus reference.
 	for dimensions in [Vector2(0,0),Vector2(0,1),Vector2(1,0),Vector2(1,1),Vector2(.5,.5)]:
-		actor.apply_avatar(Support.profile({"hair_style":"long","beard":"full","hat":"bucket","top":"vest"},{"body_build":dimensions.x,"head_size":dimensions.y,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0,"hair_length":1.0,"hair_volume":1.0}))
+		actor.apply_avatar(Support.profile({"hair_style":"side_part","beard":"full","hat":"bucket","top":"vest"},{"body_build":dimensions.x,"head_size":dimensions.y,"head_width":1.0,"arm_girth":1.0,"leg_length":0.0,"hair_length":1.0,"hair_volume":1.0}))
 		for frame in 26:
 			var progress:=frame/25.0
 			Support.sample_action(actor,"harvesting",progress)

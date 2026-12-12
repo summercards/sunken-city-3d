@@ -22,7 +22,9 @@ def add(key, label, values, default=None):
 
 add('skin', '海风与日光的肤色', [('porcelain','白瓷','#fce4cf'),('peach','暖杏','#f2c6a2'),('honey','浅麦','#dca474'),('tan','海盐琥珀','#b87f58'),('umber','深焙可可','#865740'),('deep','礁石深棕','#563b32')], 'peach')
 add('body_type', '身形比例', [('balanced','匀称'),('pear','松弛梨形'),('athletic','挺拔健朗'),('soft','温润柔和')])
-add('hair_style', '发型款式', [('crop','清爽利落短发'),('side','海风侧分'),('bob','内扣波波'),('wave','微卷中发'),('bun','随性丸子头'),('twin','双丸发髻'),('ponytail','轻快马尾'),('high_ponytail','高束马尾'),('low_ponytail','低束马尾'),('long','垂肩长发'),('curly','蓬松自然卷'),('braid','编织麻花辫'),('undercut','干净利落铲青'),('pixie','精灵碎发')], 'bob')
+## Hair styles are imported meshes under godot/assets/models/avatar/hair. The
+## IDs are save contracts: replacing the set replaces every style at once.
+add('hair_style', '发型款式', [('side_bun','单侧丸子'),('low_braid','低束垂辫'),('twin_buns','双丸发髻'),('top_braid','冲天编辫'),('side_part','侧分中长'),('bob','齐刘海波波'),('spiky','刺猬短发')], 'bob')
 hair = [('chestnut','焦糖栗棕','#5e3e2e'),('black','乌木墨黑','#2c2930'),('cocoa','暖焙可可','#84593f'),('gold','日晒麦金','#cfa95c'),('silver','海雾银灰','#b9bcb6'),('rose','落日灰粉','#c27c87'),('ocean','深海石青','#547c96'),('mint','海苔灰绿','#7ea388')]
 add('hair_color','发色',hair)
 add('fringe','额前刘海',[('auto','随发型自然垂落'),('side','斜分微扫'),('straight','整齐平刘海'),('open','清爽露额')])
