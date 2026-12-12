@@ -946,6 +946,17 @@ func _write_haze(haze: Color) -> void:
 		_water.set_shader_parameter("haze_color", haze)
 
 
+## 水面颜色 uniform 的读回载体有两种：带 `source_color` 的 `vec3` 读回 `Color`，
+## 不带该 hint 的 `vec3` 读回 `Vector3`。`get_shader_parameter()` 的结果统一从这里过，
+## 免得下游每一处都写一次 `as Color` 然后被类型转换抛错。
+static func _as_colour(value: Variant) -> Color:
+	if value is Color:
+		return value
+	if value is Vector3:
+		return Color(value.x, value.y, value.z, 1.0)
+	return Color(1.0, 1.0, 1.0)
+
+
 func _apply_water(f: Dictionary) -> void:
 	if not is_instance_valid(_water):
 		return
@@ -986,7 +997,12 @@ func _apply_water(f: Dictionary) -> void:
 				#
 				# 深水只吃一半暖色：夕阳染金的是浅滩和浪尖，深海在傍晚依然是蓝的。
 				# 两处一样染，整片海会变成一片橙糊（浅滩的绿也会被染成橄榄）。
-				var body: Color = value
+				# 同一个分支里两个键的读回类型不一样：`body_*` 带 `source_color`，
+				# 读回是 `Color`；`outer_sea_color` 不能带那个 hint（会把深蓝再转一次
+				# 线性、压成墨黑），读回是 `Vector3`。以前这里写死 `var body: Color = value`，
+				# 读档首帧和标题层各抛一次「assign Vector3 to Color」，把整段水体色写入
+				# 连同后面的偏移一起中断 —— 表现就是开游戏一片红字、水色不对。
+				var body := _as_colour(value)
 				# 夕阳染金是**色相**变化，不是往绿底上掺橙。
 				# 浅水体色的绿分量本来就到 0.95，直接 lerp 暖色，绿依然主导 ——
 				# 出来是一片灰橄榄，不是金色（第三版就是这样，18:00 的水看着发灰绿）。

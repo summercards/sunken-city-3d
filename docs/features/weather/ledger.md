@@ -95,3 +95,23 @@
   该函数随 `36f9803c` 的管线替换被删，见[退役接口分诊](../../development/2026-12-05_verified_readiness.md)。
 
 因此登记头保持 `implemented`，不升 `verified`；要件见分诊记录「签署前置条件」。
+
+## 2026-12-11 外海色读回类型中断 `_apply_water`（修复）
+
+承接 SEA-WEATHER-R06 的渲染消费端。`99b696b2` 给水面着色器新增
+`uniform vec3 outer_sea_color`（不带 `source_color`）并把它接进 `_apply_water` 的
+体色分支，而该分支写死 `var body: Color = value` —— 无 hint 的 `vec3` 读回是
+`Vector3`，标题层与读档各抛一次 `assign Vector3 to Color`，整段体色染色连同
+`_apply_offsets` 被中断（进程仍 exit 0，表现为「开游戏一片红字、水色不对」）。
+改为经 `_as_colour()` 收口后，真实渲染启动 0 处脚本错误。
+
+| 对应设计条款 | 当前实施状态 | 证据 |
+|---|---|---|
+| SEA-WEATHER-R06 | 已修复；`body_*`（`Color`）与 `outer_sea_color`（`Vector3`）统一按 RGB 收口，写回方向不变 | `daylight` PASS + `water-layer` PASS + 真实渲染启动 `--quit-after 150` 0 `SCRIPT ERROR` |
+
+遗留（不计入本次修复）：`water-params` 17 条「着色器里有、清单里没有」在未改动的
+HEAD 上同样失败，属 `99b696b2` 新增 `outer_sea_*` / `haze_*` 未登记进面板清单；
+`lighting-panel` 66 项 1 失败与 2026-12-05 分诊记录同源。两者均已 stash 基线对照确认。
+
+[本轮记录](../../development/2026-12-11_outer_sea_color_type_crash.md)。
+
