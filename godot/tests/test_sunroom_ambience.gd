@@ -14,6 +14,23 @@ const FISH_FBX := "res://assets/models/underwater/fish/sea_fish.fbx"
 ## 判「鱼朝自己面对的方向前进」时，往前推多少秒。游速最慢的路线 0.6 m/s，
 ## 0.25 秒走 0.15 m —— 远大于 1e-6 的浮点噪声，又小到不会跨过路线接缝。
 const HEADING_STEP := 0.25
+## 墙面丛的株位外侧净空半径（米），与 seaweed_patch.gd 的 `wall_clearance` 默认值同口径。
+## ⚠️ 种植器的球（半径 0.24 / 球心 0.26 → 覆盖 [0.02, 0.50]）必须**严格包住**这一枪，
+## 否则这里红的是测试比种植器严，不是种植器漏了。
+const WALL_CLEARANCE := 0.24
+const WALL_CLEAR_GAP := 0.02
+## 墙面草的生长仰角低于它算「偏横」（度）。45° 以上才读成「往上长」。
+## ⚠️ 量的是**实例基的 Y 轴**（`plant_up_dirs`），不是命中面法线 ——
+## 实测 wall_lean = 0.55 时全部 314 株仰角只有 39°（实拍读成「躺在平台上」），
+## 而那些株位的命中面倾角全部 ≥ 45°，只量命中面查不出这类问题。
+## ⚠️ 只对**立生海草**生效。贴地苔藓（`kind == 2`）本来就该平躺在面上，仰角必然接近 0°，
+## 拿这条去量它就是把正确的东西判红（实测 3 丛墙面苔藓 178 / 180 株被判偏横）。
+## 苔藓改查「完全贴着面」（生长方向·命中面法线 ≥ MOSS_FLUSH_DOT）。
+const WALL_MIN_ELEVATION := 45.0
+## 贴地苔藓的贴面判据：生长方向与命中面法线的夹角余弦必须 ≥ 这个值。
+const MOSS_FLUSH_DOT := 0.999
+## 巨藻的株高下限（米）。用户口径「高的海草至少 20 米起步，不然感受不出来」。
+const KELP_MIN_HEIGHT := 20.0
 
 var checks := 0
 var failures := 0
@@ -282,41 +299,157 @@ func _check_seaweed() -> void:
 	var patches: Array = layout.get_children()
 	check(patches.size() >= 4, "至少四丛海草（实际 %d）" % patches.size())
 
+	# ⚠️ 断言必须按丛的类型分流：屋顶丛（sand_only = false）与墙面丛（wall_attach = true）
+	# 脚下本来就没有沙层，拿「每一株脚下都有看得见的沙」去要求它们会把 17 丛新丛全判红。
+	# 沙相关的累计量也只算沙地丛，否则屋顶 / 墙面丛会污染它们。
 	var total := 0
 	var chunks := 0
+	var sand_total := 0
 	var visible_all := 0
 	var worst_gap := 999.0
 	var worst_bury := 0.0
-	for patch in patches:
+	var roof_total := 0
+	var roof_off_sand := 0
+	var wall_total := 0
+	var wall_clear := 0
+	var wall_in_radius := 0
+	var wall_flat := 0
+	var moss_wall_total := 0
+	var moss_wall_flush := 0
+	var moss_total := 0
+	var kelp_total := 0
+	var kelp_short := 0
+	var kelp_headroom_ok := 0
+	var space := scene.get_world_3d().direct_space_state
+	var sphere := SphereShape3D.new()
+	sphere.radius = WALL_CLEARANCE
+	for patch: Node3D in patches:
 		var stats: Dictionary = patch.statistics()
 		var placed := int(stats["placed"])
 		check(placed > 0, "%s 种上了 %d 株" % [patch.name, placed])
 		total += placed
 		chunks += int(stats["chunks"])
 		var positions: PackedVector3Array = stats["plant_positions"]
+		var normals: PackedVector3Array = stats["plant_normals"]
+		var up_dirs: PackedVector3Array = stats["plant_up_dirs"]
 		check(positions.size() == placed, "%s 株位记录与株数一致（%d / %d）" % [patch.name, positions.size(), placed])
-		# 决定性判据：沙层是纯视觉、不建碰撞，沙面必须浮在株位地面之上且不被着色器丢掉，
-		# 否则草读成「直接长在铺装上」。
-		for point in positions:
-			var sand_y := _sand_y(point.x, point.z)
-			if is_nan(sand_y):
-				continue
-			var gap := sand_y - point.y
-			worst_gap = minf(worst_gap, gap)
-			worst_bury = maxf(worst_bury, gap)
-			if gap >= -0.02 and gap <= 0.40 and not _sand_discarded(point.x, point.z):
-				visible_all += 1
-		# 每一丛都必须开了 sand_only，否则会种到铺装上。
-		check(bool(stats["sand_only"]), "%s 只种在沙斑里" % patch.name)
+		check(up_dirs.size() == placed, "%s 生长方向记录与株数一致（%d / %d）" % [patch.name, up_dirs.size(), placed])
+		var is_wall := bool(stats["wall_attach"])
+		var is_sand := bool(stats["sand_only"])
+		# ⚠️ 分类**先看 kind**：苔藓丛既有沙地的（sand_only = true）也有屋顶的（sand_only = false）
+		# 和墙面的（wall_attach = true），只按这两个开关分会把苔藓塞进三组里，
+		# 然后「每一株脚下都有看得见的沙」会把屋顶苔藓判红、
+		# 「生长仰角 ≥ 45°」会把墙面苔藓判红（它本来就该平躺）。
+		var patch_kind := int(stats["kind"])
+		var is_moss := patch_kind == 2
+		var is_kelp := patch_kind == 1
+		if is_moss:
+			moss_total += placed
+		if is_kelp:
+			kelp_total += placed
+			if float(patch.get("height_min")) < KELP_MIN_HEIGHT:
+				kelp_short += 1
+			# 巨藻的株高要 20–32 m，必须**逐株实测头顶净空**够株高。
+			# （种植器的 `headroom` 判据之外再实测一遍 —— 街面上方常有骑楼 / 桥面 /
+			# 阳台底板，巨藻会直接穿进去，实拍读成「草从天花板里长出来」。）
+			var kelp_need := float(patch.get("height_max"))
+			for point in positions:
+				var reach := _reach_up(point + Vector3(0.0, 0.2, 0.0), 60.0)
+				if reach >= kelp_need:
+					kelp_headroom_ok += 1
+		if is_sand:
+			# 决定性判据：沙层是纯视觉、不建碰撞，沙面必须浮在株位地面之上且不被着色器丢掉，
+			# 否则草读成「直接长在铺装上」。
+			sand_total += placed
+			for point in positions:
+				var sand_y := _sand_y(point.x, point.z)
+				if is_nan(sand_y):
+					continue
+				var gap := sand_y - point.y
+				worst_gap = minf(worst_gap, gap)
+				worst_bury = maxf(worst_bury, gap)
+				if gap >= -0.02 and gap <= 0.40 and not _sand_discarded(point.x, point.z):
+					visible_all += 1
+		elif is_wall:
+			# 墙面丛：每一株外侧都要有净空（没种进屋里 —— 单面网格下「屋里」是透的），
+			# 落在种植圆盘内（没吸到远处墙面）。
+			wall_total += placed
+			var center: Vector3 = patch.global_transform * patch.center
+			for index in positions.size():
+				var point := positions[index]
+				var outward: Vector3 = normals[index]
+				var probe := PhysicsShapeQueryParameters3D.new()
+				probe.shape = sphere
+				probe.collision_mask = 1
+				probe.transform = Transform3D(Basis.IDENTITY, point + outward * (WALL_CLEARANCE + WALL_CLEAR_GAP))
+				if space.intersect_shape(probe, 1).is_empty():
+					wall_clear += 1
+				if Vector2(point.x - center.x, point.z - center.z).length() <= float(patch.get("radius")) + 0.05:
+					wall_in_radius += 1
+				# ⚠️ 生长方向判据按形态分流：
+				#   · 立生海草 —— 仰角必须 ≥ 45°，否则实拍读成「躺在平台上」；
+				#   · 贴地苔藓 —— 本来就该平躺，仰角接近 0°，改查**完全贴着面**
+				#     （生长方向·命中面法线 ≥ MOSS_FLUSH_DOT）。
+				# 混用一条判据会把墙面苔藓 178 / 180 株判成「偏横」。
+				if is_moss:
+					moss_wall_total += 1
+					if up_dirs[index].dot(outward) >= MOSS_FLUSH_DOT:
+						moss_wall_flush += 1
+				else:
+					var elevation := rad_to_deg(asin(clampf(up_dirs[index].y, -1.0, 1.0)))
+					if elevation < WALL_MIN_ELEVATION:
+						wall_flat += 1
+		elif not is_kelp:
+			# 屋顶 / 露台丛：每一株脚下都**没有**沙层 —— 混进沙里就是选点选回了街面。
+			#
+			# ⚠️ 巨藻丛（kind == 1）**不能进这一组**：它 `sand_only = false` 只是因为
+			# 「长在街面沙斑上但不做沙面判据」，脚下本来就有沙 —— 拿屋顶的判据去量它
+			# 会把巨藻 52 株全判红（实测「屋顶丛每一株脚下都没有沙层（849 / 874）」）。
+			roof_total += placed
+			for point in positions:
+				var sand_y := _sand_y(point.x, point.z)
+				if is_nan(sand_y) or absf(sand_y - point.y) > 0.6:
+					roof_off_sand += 1
 
 	check(total >= 300, "海草总株数够铺开（%d 株 / %d 块）" % [total, chunks])
-	check(visible_all == total, "每一株脚下都有看得见的沙（%d / %d）" % [visible_all, total])
+	check(sand_total > 0, "街面沙地丛合计 %d 株" % sand_total)
+	check(visible_all == sand_total, "街面沙地丛每一株脚下都有看得见的沙（%d / %d）" % [visible_all, sand_total])
 	check(worst_gap >= -0.02, "沙面从未低于株位地面（最低 %.3f m）" % worst_gap)
 	check(worst_bury <= 0.40, "沙面从未高出太多（最高 %.3f m，草根没埋进沙里）" % worst_bury)
+	if roof_total > 0:
+		check(roof_off_sand == roof_total,
+			"屋顶丛每一株脚下都没有沙层（%d / %d）" % [roof_off_sand, roof_total])
+	if wall_total > 0:
+		check(wall_clear == wall_total,
+			"墙面丛每一株外侧都有净空（%d / %d）" % [wall_clear, wall_total])
+		check(wall_in_radius == wall_total,
+			"墙面丛每一株都落在种植圆盘内（%d / %d）" % [wall_in_radius, wall_total])
+		check(wall_flat == 0,
+			"立生墙面丛没有偏横的株位（仰角 < %.0f° 的 %d / %d）" % [WALL_MIN_ELEVATION, wall_flat, wall_total])
+	if moss_wall_total > 0:
+		check(moss_wall_flush == moss_wall_total,
+			"墙面苔藓每一株都完全贴着面（生长方向·命中面法线 ≥ %.3f 的 %d / %d）"
+			% [MOSS_FLUSH_DOT, moss_wall_flush, moss_wall_total])
+	if moss_total > 0:
+		check(moss_total > 0, "贴地苔藓合计 %d 株" % moss_total)
+	if kelp_total > 0:
+		check(kelp_total > 0, "宽叶巨藻合计 %d 株" % kelp_total)
+		check(kelp_short == 0,
+			"巨藻丛的株高下限都 ≥ %.0f m（用户口径「至少 20 米起步」，不合规 %d 丛）"
+			% [KELP_MIN_HEIGHT, kelp_short])
+		check(kelp_headroom_ok == kelp_total,
+			"巨藻每一株头顶净空都够株高上限（%d / %d）" % [kelp_headroom_ok, kelp_total])
 
 	# 三档 LOD 真的按相机距离切。
+	# ⚠️ 样本丛必须挑**立生海草**（长海带 / 巨藻）：苔藓三档三角面恒为 2 / 2 / 2
+	# （平躺四边形不随距离减面），拿它当样本会把「三角面递减」判红。
+	# 长海带与巨藻都递减（8/4/1 段 vs 24/12/4 段），两者都能当样本。
 	var camera := scene.get_node("Camera") as Camera3D
 	var sample_patch: Node3D = patches[0]
+	for patch: Node3D in patches:
+		if int(patch.get("kind")) != 2:
+			sample_patch = patch
+			break
 	var center: Vector3 = sample_patch.global_transform * sample_patch.center
 	var seen := [false, false, false]
 	for pair: Array in [[8.0, 0], [30.0, 1], [120.0, 2]]:
@@ -327,6 +460,10 @@ func _check_seaweed() -> void:
 			patch.set_process(true)
 		for i in 20:
 			await process_frame
+		# ⚠️ 必须显式刷新：生产代码的 `_process` 有 0.3 s 节流（25 丛 × 3 档一起切太贵），
+		# 这里只等 20 帧刚好卡在节流边界上 —— 实测「30 m 该判中景」读到的是上一轮的近景档。
+		# 验收要验的是「距离 → 档位」的映射，不是节流时序。
+		sample_patch.call("_update_lod", true)
 		var distribution: Array = sample_patch.statistics()["lod_visible"]
 		if int(distribution[int(pair[1])]) > 0:
 			seen[int(pair[1])] = true
@@ -413,6 +550,18 @@ func _ensure_sand_data() -> void:
 	_cells = header[2]
 	_half = float(_cells) * 0.5
 	_mask = bytes.slice(12).to_float32_array()
+
+
+## 从 `from` 垂直往上打，返回打中前的距离；打不到返回 `length`。
+## 巨藻用它逐株实测头顶净空（街面上方常有骑楼 / 桥面 / 阳台底板）。
+func _reach_up(from: Vector3, length: float) -> float:
+	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.UP * length, 1)
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	var hit := scene.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return length
+	return from.distance_to(hit["position"])
 
 
 func _sand_y(x: float, z: float) -> float:

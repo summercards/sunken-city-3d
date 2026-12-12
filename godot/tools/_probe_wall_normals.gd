@@ -11,7 +11,9 @@ extends SceneTree
 ##   · 再从命中点沿「来向的反方向」退 0.3 m，用一个小球查净空 —— 退回去有空 = 外面，
 ##     退回去就撞 = 里面。两件事一起看就能确定约定。
 ##
-## 用完即删。
+## ⚠️ **留档，不删**。结论（427/427 恒迎着射线，**法线分不出外墙和内墙**）被
+## `seaweed_patch.gd`、`seaweed_layout.tscn`、spec 与 `_probe_wall_sites.gd` 引用 ——
+## 删掉会把这些注释变成死引用。改碰撞体设置后要重跑它复核。
 
 const PATH := "res://scenes/underwater/sunroom_region.tscn"
 

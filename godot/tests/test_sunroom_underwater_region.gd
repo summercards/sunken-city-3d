@@ -202,8 +202,13 @@ func run() -> void:
 			heading_ok = heading_ok and best > 0.8
 			var size := pose.basis.get_scale().z
 			scale_ok = scale_ok and absf(size - body_length) <= body_length * (jitter + 0.001)
-	check(emitters.size() == 22 and total_fish == 1241 and fish_changed == 22,
-		"二十二条路径发射器、1241 条鱼，全部随时间移动（实测 schools=%d fish=%d animated=%d）"
+	# 第四轮（2026-12-11）：1241 → 1407（浅层五条改成小群 + 群数翻倍 + 沿路径铺开）。
+	# 第五轮（2026-12-11）：1407 → 1967，22 → 25 条（补三条中段水柱散兵层）。
+	# 第六轮（2026-12-11）：1967 → 2339（六条街道路线同样改「小群 + 沿路径铺开」，
+	# 让玩家身边 10–20 m 的鱼从「读得出 0–39 条」涨上来）。
+	# ⚠️ 这条断言在第四轮之后就该跟着改，漏改过一次（实拍探针先红了才补）。
+	check(emitters.size() == 25 and total_fish == 2339 and fish_changed == 25,
+		"二十五条路径发射器、2339 条鱼，全部随时间移动（实测 schools=%d fish=%d animated=%d）"
 		% [emitters.size(), total_fish, fish_changed])
 	check(emitters_ok, "每个发射器都绑在一条真实曲线上（长度 > 10 m）")
 	check(in_water, "所有路径全程在水面以下")

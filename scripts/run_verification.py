@@ -48,6 +48,20 @@ TESTS = {
     # 鱼身固有色实拍量化：结构断言全绿时暖色鱼其实被水色洗成了暗褐（12/11 实拍抓到），
     # 所以色彩必须单独用像素量，不能靠肉眼。
     'visual-sunroom-fish-color': ('tools/_probe_fish_color.gd', r'\[fish-color\] \d+ checks, 0 failures'),
+    # 墙面海草丛可见性：像素差 + 穿模 + 生长仰角三层判据。
+    # ⚠️ 不能复用 `_probe_seaweed_layout.gd` 的机位（那支要求 target 四周视线都通，
+    # 而墙面丛的 target 就在墙上，必然全组合被挡）—— 必须沿株位外法线退后正对墙看。
+    # 上一轮（2026-12-10）整丛打空 3 丛就是这支探针抓到的。
+    'visual-sunroom-seaweed-wall': ('tools/_probe_wall_visible.gd', r'\[wv\] \d+ checks, 0 failures'),
+    # 三种植被形态（长海带 / 宽叶巨藻 / 贴地苔藓）的实拍 A/B：证明巨藻与苔藓真的被渲染、
+    # 真的读得出形态。形态改造（换图集 / 换网格 / 换着色器开关）最容易出「断言全绿但屏幕上
+    # 什么都没有」，所以必须拍。
+    # ⚠️ 必须 visual- 前缀 —— headless 是 dummy renderer，`frame_post_draw` 永远等不到 → exit 137。
+    'visual-sunroom-seaweed-kinds': ('tools/_probe_kinds.gd', r'\[kinds\] \d+ checks, 0 failures'),
+    # 正式布置的逐丛验收：五类丛（沙地 / 屋顶 / 墙面 / 巨藻 / 苔藓）的数量、株数、
+    # 头顶净空、贴面、沙面落根，加逐丛抓图 + 巨藻仰视 + 苔藓沿法线 / 俯拍。
+    # ⚠️ 必须 visual- 前缀（要抓图）。
+    'visual-sunroom-seaweed-layout': ('tools/_probe_seaweed_layout.gd', r'\[wl\] \d+ checks, 0 failures'),
     'visual-frame-diagnosis': ('tools/profile_frame_diagnosis.gd', r'\[frame-diagnosis\] complete'),
     'visual-frame-process': ('tools/profile_frame_process.gd', r'\[frame-process\] complete'),
     'visual-frame-subsystems': ('tools/profile_frame_subsystems.gd', r'\[frame-subsystems\] complete'),

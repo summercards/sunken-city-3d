@@ -178,16 +178,40 @@ _data = {
 }
 point_count = 5
 
-[node name="FishPaths" type="Node3D" unique_id=1943427224]
+[sub_resource type="Curve3D" id="Curve3D_tbvyv"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-7.3, 0, 1.3, 7.3, 0, -1.3, 0, 13, -44, -7.3, 0, -1.3, 7.3, 0, 1.3, 27, 13, -44, -3.2, 0, -12.7, 3.2, 0, 12.7, 44, 13, -36, 0, 0, -12, 0, 0, 12, 46, 13, 32, 4.8, 0, -0.7, -4.8, 0, 0.7, 44, 13, 36, 7.2, 0, -1.3, -7.2, 0, 1.3, 17, 13, 36, 7.3, 0, -1.3, -7.3, 0, 1.3, 1, 13, 44, 7.5, 0, 1.3, -7.5, 0, -1.3, -27, 13, 44, 3.2, 0, 12.7, -3.2, 0, -12.7, -44, 13, 36, 0, 0, 12, 0, 0, -12, -46, 13, -32, -4.8, 0, 0.7, 4.8, 0, -0.7, -44, 13, -36, -7.3, 0, 1.3, 7.3, 0, -1.3, -17, 13, -36, -7.3, 0, 1.3, 7.3, 0, -1.3, 0, 13, -44),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 13
+
+[sub_resource type="Curve3D" id="Curve3D_ulcgu"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-9.5, 0, -3.8, 9.5, 0, 3.8, 17, 40, -40, -3.8, 0, -9.5, 3.8, 0, 9.5, 40, 40, -17, 0.5, 0, -6.5, -0.5, 0, 6.5, 40, 40, 17, 0.7, 0, -1.8, -0.7, 0, 1.8, 37, 40, 22, 1.3, 0, -2.2, -1.3, 0, 2.2, 36, 40, 28, 3, 0, -2, -3, 0, 2, 29, 40, 35, 7.7, 0, -0.8, -7.7, 0, 0.8, 18, 40, 40, 9.7, 0, 3.8, -9.7, 0, -3.8, -17, 40, 40, 3.8, 0, 9.5, -3.8, 0, -9.5, -40, 40, 17, -3.8, 0, 9.5, 3.8, 0, -9.5, -40, 40, -17, -9.5, 0, 3.8, 9.5, 0, -3.8, -17, 40, -40, -9.5, 0, -3.8, 9.5, 0, 3.8, 17, 40, -40),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
+[sub_resource type="Curve3D" id="Curve3D_dseru"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(-5.7, 0, 2.3, 5.7, 0, -2.3, 0, 50, -48, -5.7, 0, -2.3, 5.7, 0, 2.3, 4, 50, -48, -5, 0, -3, 5, 0, 3, 34, 50, -34, -2.3, 0, -5.5, 2.3, 0, 5.5, 34, 50, -30, -2.3, 0, -5.7, 2.3, 0, 5.7, 48, 50, -1, 2.3, 0, -5.8, -2.3, 0, 5.8, 48, 50, 4, 3, 0, -5, -3, 0, 5, 34, 50, 34, 5.5, 0, -2.3, -5.5, 0, 2.3, 30, 50, 34, 5.7, 0, -2.3, -5.7, 0, 2.3, 1, 50, 48, 5.8, 0, 2.3, -5.8, 0, -2.3, -4, 50, 48, 5, 0, 3, -5, 0, -3, -34, 50, 34, 2.3, 0, 5.5, -2.3, 0, -5.5, -34, 50, 30, 2.3, 0, 5.7, -2.3, 0, -5.7, -48, 50, 1, -2.3, 0, 5.8, 2.3, 0, -5.8, -48, 50, -4, -3, 0, 5, 3, 0, -5, -34, 50, -34, -5.7, 0, 2.3, 5.7, 0, -2.3, -30, 50, -34, -5.7, 0, 2.3, 5.7, 0, -2.3, 0, 50, -48),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 17
+
+[node name="FishPaths" type="Node3D" unique_id=939936245]
 metadata/visual_only = true
 metadata/category = "fish_path_emitters"
 metadata/coordinate_space = "world_reference_identity_parent"
 metadata/note = "路径可在编辑器里自由拖动；重新运行 tools/build_fish_paths.gd 会覆盖手调结果"
 
-[node name="EntryRing" type="Path3D" parent="." unique_id=726726227]
+[node name="EntryRing" type="Path3D" parent="." unique_id=1964050386]
 curve = SubResource("Curve3D_6ohds")
 
-[node name="Emitter" type="Node3D" parent="EntryRing" unique_id=376807046]
+[node name="Emitter" type="Node3D" parent="EntryRing" unique_id=183297762]
 script = ExtResource("1_ctfpi")
 speed = 0.9
 count = 44
@@ -198,10 +222,10 @@ spread_height = 1.2
 seed_value = 3683
 metadata/route_note = "绕入水点正下方的小环：玩家一跳下来就有一群鱼从身边游过"
 
-[node name="ShallowDrift" type="Path3D" parent="." unique_id=378229426]
+[node name="ShallowDrift" type="Path3D" parent="." unique_id=1201536546]
 curve = SubResource("Curve3D_nr4pr")
 
-[node name="Emitter" type="Node3D" parent="ShallowDrift" unique_id=1652393742]
+[node name="Emitter" type="Node3D" parent="ShallowDrift" unique_id=7854476]
 script = ExtResource("1_ctfpi")
 species = "silver_fusilier"
 speed = 1.1
@@ -214,10 +238,10 @@ spread_length = 7.0
 seed_value = 3700
 metadata/route_note = "水面下约 10 m 的大环线：浅水层里远远绕行的一群"
 
-[node name="MidwaterSway" type="Path3D" parent="." unique_id=2118622127]
+[node name="MidwaterSway" type="Path3D" parent="." unique_id=1341342370]
 curve = SubResource("Curve3D_17i0s")
 
-[node name="Emitter" type="Node3D" parent="MidwaterSway" unique_id=611587370]
+[node name="Emitter" type="Node3D" parent="MidwaterSway" unique_id=1669397954]
 script = ExtResource("1_ctfpi")
 species = "blue_tang"
 speed = 1.3
@@ -230,10 +254,10 @@ spread_length = 8.0
 seed_value = 3717
 metadata/route_note = "水面下约 40 m 的 S 形长线：下潜途中段的陪伴群"
 
-[node name="DeepColumn" type="Path3D" parent="." unique_id=1503871949]
+[node name="DeepColumn" type="Path3D" parent="." unique_id=1910546218]
 curve = SubResource("Curve3D_wdhsj")
 
-[node name="Emitter" type="Node3D" parent="DeepColumn" unique_id=248618125]
+[node name="Emitter" type="Node3D" parent="DeepColumn" unique_id=2034184941]
 script = ExtResource("1_ctfpi")
 species = "midnight_barracuda"
 speed = 1.2
@@ -247,16 +271,17 @@ seed_value = 3734
 size_jitter = 0.1
 metadata/route_note = "水面下约 70 m 的大环线：绕开基座支撑柱，在城市上方那一层巡游"
 
-[node name="MainStreet" type="Path3D" parent="." unique_id=1858877904]
+[node name="MainStreet" type="Path3D" parent="." unique_id=248046520]
 curve = SubResource("Curve3D_hc84s")
 
-[node name="Emitter" type="Node3D" parent="MainStreet" unique_id=990139116]
+[node name="Emitter" type="Node3D" parent="MainStreet" unique_id=951661290]
 script = ExtResource("1_ctfpi")
 species = "ocean_angelfish"
 loop = false
 speed = 0.9
-count = 32
-school_size = 16
+count = 96
+school_size = 6
+school_layout = 1
 school_radius = 0.9
 school_stretch = 1.5
 spread_width = 1.8
@@ -265,16 +290,17 @@ spread_length = 5.0
 seed_value = 3751
 metadata/route_note = "上层主街：从北向南穿过街心，一次性穿街（两端淡入淡出）"
 
-[node name="LowerStreet" type="Path3D" parent="." unique_id=1127979014]
+[node name="LowerStreet" type="Path3D" parent="." unique_id=2040008054]
 curve = SubResource("Curve3D_b73k6")
 
-[node name="Emitter" type="Node3D" parent="LowerStreet" unique_id=173718974]
+[node name="Emitter" type="Node3D" parent="LowerStreet" unique_id=1855134039]
 script = ExtResource("1_ctfpi")
 species = "clown_reef"
 loop = false
 speed = 0.7
-count = 30
-school_size = 15
+count = 90
+school_size = 6
+school_layout = 1
 school_radius = 0.9
 school_stretch = 1.5
 spread_width = 1.8
@@ -283,17 +309,18 @@ spread_length = 5.0
 seed_value = 3768
 metadata/route_note = "下层街道：贴近路面的一群，在珊瑚与海草之间穿过"
 
-[node name="CrossStreet" type="Path3D" parent="." unique_id=1421167664]
+[node name="CrossStreet" type="Path3D" parent="." unique_id=1413782477]
 curve = SubResource("Curve3D_jvu77")
 
-[node name="Emitter" type="Node3D" parent="CrossStreet" unique_id=1432845966]
+[node name="Emitter" type="Node3D" parent="CrossStreet" unique_id=336218284]
 script = ExtResource("1_ctfpi")
 species = "mint_chromis"
 loop = false
 speed = 0.6
-count = 32
-school_size = 16
-school_radius = 0.8
+count = 64
+school_size = 6
+school_layout = 1
+school_radius = 0.7
 school_stretch = 1.5
 spread_width = 1.6
 spread_height = 0.9
@@ -301,15 +328,16 @@ spread_length = 4.0
 seed_value = 3785
 metadata/route_note = "横向短街：一条东西向的直街（求解器在四组航点里挑了最短的 40.7 m）"
 
-[node name="NorthLoop" type="Path3D" parent="." unique_id=722278659]
+[node name="NorthLoop" type="Path3D" parent="." unique_id=127148456]
 curve = SubResource("Curve3D_ttcha")
 
-[node name="Emitter" type="Node3D" parent="NorthLoop" unique_id=111084611]
+[node name="Emitter" type="Node3D" parent="NorthLoop" unique_id=254773770]
 script = ExtResource("1_ctfpi")
 species = "violet_anthias"
 speed = 0.8
-count = 36
-school_size = 18
+count = 120
+school_size = 6
+school_layout = 1
 school_radius = 0.9
 school_stretch = 1.5
 spread_width = 1.6
@@ -318,46 +346,47 @@ spread_length = 4.0
 seed_value = 3802
 metadata/route_note = "南侧街区的小环线：绕着一栋楼转圈的一小群"
 
-[node name="SunsetShoal" type="Path3D" parent="." unique_id=957440258]
+[node name="SunsetShoal" type="Path3D" parent="." unique_id=1927620717]
 curve = SubResource("Curve3D_ebgaf")
 
-[node name="Emitter" type="Node3D" parent="SunsetShoal" unique_id=913182765]
+[node name="Emitter" type="Node3D" parent="SunsetShoal" unique_id=828287786]
 script = ExtResource("1_ctfpi")
 species = "sunset_butterfly"
 speed = 0.8
-count = 96
-school_size = 16
-school_radius = 1.0
-school_stretch = 2.0
+count = 128
+school_size = 8
+school_layout = 1
+school_radius = 0.9
 school_spacing = 1.4
-spread_width = 3.6
-spread_height = 1.8
+spread_width = 6.0
+spread_height = 6.0
 spread_length = 9.0
 seed_value = 4101
 metadata/route_note = "浅层大群：落日蝶鱼结成一条长鱼流，绕着入水点外圈缓缓盘旋"
 
-[node name="RoseCloud" type="Path3D" parent="." unique_id=313869347]
+[node name="RoseCloud" type="Path3D" parent="." unique_id=1529755442]
 curve = SubResource("Curve3D_tf3fk")
 
-[node name="Emitter" type="Node3D" parent="RoseCloud" unique_id=902037198]
+[node name="Emitter" type="Node3D" parent="RoseCloud" unique_id=1001186607]
 script = ExtResource("1_ctfpi")
 species = "rose_sprite"
 speed = 0.5
-count = 120
+count = 168
 school_size = 8
-school_radius = 0.48
+school_layout = 1
+school_radius = 0.7
 school_spacing = 1.6
-spread_width = 5.0
-spread_height = 2.2
+spread_width = 7.0
+spread_height = 6.0
 spread_length = 14.0
 seed_value = 4118
 size_jitter = 0.08
 metadata/route_note = "浅层迷你群：玫红小鲷一小撮一小撮地飘，数量多、群小、群与群离得远"
 
-[node name="CrimsonPass" type="Path3D" parent="." unique_id=1839387537]
+[node name="CrimsonPass" type="Path3D" parent="." unique_id=1321695736]
 curve = SubResource("Curve3D_334vq")
 
-[node name="Emitter" type="Node3D" parent="CrimsonPass" unique_id=872016744]
+[node name="Emitter" type="Node3D" parent="CrimsonPass" unique_id=1437308389]
 script = ExtResource("1_ctfpi")
 species = "crimson_snapper"
 loop = false
@@ -372,10 +401,10 @@ spread_length = 7.0
 seed_value = 4135
 metadata/route_note = "浅层深红笛鲷：从阳光房外侧斜穿而过的一群，红色在浅水里最显眼"
 
-[node name="KingfishTide" type="Path3D" parent="." unique_id=1067187296]
+[node name="KingfishTide" type="Path3D" parent="." unique_id=1922442216]
 curve = SubResource("Curve3D_0ghut")
 
-[node name="Emitter" type="Node3D" parent="KingfishTide" unique_id=798787097]
+[node name="Emitter" type="Node3D" parent="KingfishTide" unique_id=1927074312]
 script = ExtResource("1_ctfpi")
 species = "silver_kingfish"
 speed = 1.5
@@ -390,10 +419,10 @@ seed_value = 4152
 size_jitter = 0.1
 metadata/route_note = "浅层最大的一群：1.16 m 的银鲹王结成大群，绕着最外圈巡游，给远景一个「大鱼」的尺度"
 
-[node name="JadeRing" type="Path3D" parent="." unique_id=1474078231]
+[node name="JadeRing" type="Path3D" parent="." unique_id=1886586040]
 curve = SubResource("Curve3D_n88ip")
 
-[node name="Emitter" type="Node3D" parent="JadeRing" unique_id=841903106]
+[node name="Emitter" type="Node3D" parent="JadeRing" unique_id=1937617016]
 script = ExtResource("1_ctfpi")
 species = "jade_trevally"
 speed = 1.4
@@ -406,10 +435,10 @@ spread_length = 9.0
 seed_value = 4169
 metadata/route_note = "中层大环：0.68 m 的翠玉鲹绕开基座支撑柱，在城市上方那一层拉成一条长流"
 
-[node name="EmeraldCanopy" type="Path3D" parent="." unique_id=901521458]
+[node name="EmeraldCanopy" type="Path3D" parent="." unique_id=635834039]
 curve = SubResource("Curve3D_rx51l")
 
-[node name="Emitter" type="Node3D" parent="EmeraldCanopy" unique_id=496195425]
+[node name="Emitter" type="Node3D" parent="EmeraldCanopy" unique_id=631268546]
 script = ExtResource("1_ctfpi")
 species = "emerald_wrasse"
 speed = 1.0
@@ -422,10 +451,10 @@ spread_length = 7.0
 seed_value = 4186
 metadata/route_note = "街区上方一层：翠绿隆头鱼贴着楼顶外沿绕行，绿色在深水里最耐看"
 
-[node name="KingfishBroad" type="Path3D" parent="." unique_id=612386375]
+[node name="KingfishBroad" type="Path3D" parent="." unique_id=267337891]
 curve = SubResource("Curve3D_smr7r")
 
-[node name="Emitter" type="Node3D" parent="KingfishBroad" unique_id=1924749117]
+[node name="Emitter" type="Node3D" parent="KingfishBroad" unique_id=825498661]
 script = ExtResource("1_ctfpi")
 species = "silver_kingfish"
 loop = false
@@ -441,17 +470,18 @@ seed_value = 4203
 size_jitter = 0.1
 metadata/route_note = "街区上方的宽街：银鲹王单群穿过南侧开阔地，街区层唯一的大鱼"
 
-[node name="TetraLane" type="Path3D" parent="." unique_id=1151300226]
+[node name="TetraLane" type="Path3D" parent="." unique_id=674926017]
 curve = SubResource("Curve3D_uo5mm")
 
-[node name="Emitter" type="Node3D" parent="TetraLane" unique_id=2055096163]
+[node name="Emitter" type="Node3D" parent="TetraLane" unique_id=221524944]
 script = ExtResource("1_ctfpi")
 species = "azure_goby"
 loop = false
 speed = 0.5
-count = 60
-school_size = 15
-school_radius = 0.6
+count = 120
+school_size = 6
+school_layout = 1
+school_radius = 0.45
 school_stretch = 1.5
 school_spacing = 1.6
 spread_width = 0.9
@@ -461,16 +491,17 @@ seed_value = 4220
 size_jitter = 0.08
 metadata/route_note = "贴近路面的一窄条：蓝纹虾虎一小撮一小撮地贴着沙面穿行"
 
-[node name="AngelfishCourt" type="Path3D" parent="." unique_id=582427244]
+[node name="AngelfishCourt" type="Path3D" parent="." unique_id=455506296]
 curve = SubResource("Curve3D_ks4tl")
 
-[node name="Emitter" type="Node3D" parent="AngelfishCourt" unique_id=1860300092]
+[node name="Emitter" type="Node3D" parent="AngelfishCourt" unique_id=299333921]
 script = ExtResource("1_ctfpi")
 species = "ocean_angelfish"
 loop = false
 speed = 0.7
-count = 16
-school_size = 16
+count = 48
+school_size = 6
+school_layout = 1
 school_radius = 0.9
 school_stretch = 1.5
 spread_width = 1.4
@@ -479,16 +510,17 @@ spread_length = 4.0
 seed_value = 4237
 metadata/route_note = "上层主街北段的岔路：蓝纹神仙鱼高身宽体，和主街那一群平行但错开一层"
 
-[node name="GobyShallows" type="Path3D" parent="." unique_id=1524839745]
+[node name="GobyShallows" type="Path3D" parent="." unique_id=1060581090]
 curve = SubResource("Curve3D_jhmd0")
 
-[node name="Emitter" type="Node3D" parent="GobyShallows" unique_id=1304459113]
+[node name="Emitter" type="Node3D" parent="GobyShallows" unique_id=167685061]
 script = ExtResource("1_ctfpi")
 species = "azure_goby"
 loop = false
 speed = 0.5
-count = 40
-school_size = 10
+count = 80
+school_size = 6
+school_layout = 1
 school_radius = 0.5
 school_stretch = 1.5
 school_spacing = 1.6
@@ -499,10 +531,10 @@ seed_value = 4254
 size_jitter = 0.08
 metadata/route_note = "下层街道中段：蓝纹虾虎贴地一小群，和小丑鱼那条街错开"
 
-[node name="GoldReef" type="Path3D" parent="." unique_id=47541992]
+[node name="GoldReef" type="Path3D" parent="." unique_id=1942602020]
 curve = SubResource("Curve3D_hkv6v")
 
-[node name="Emitter" type="Node3D" parent="GoldReef" unique_id=306404284]
+[node name="Emitter" type="Node3D" parent="GoldReef" unique_id=128610036]
 script = ExtResource("1_ctfpi")
 species = "gold_anthias"
 speed = 0.7
@@ -516,58 +548,114 @@ spread_length = 7.0
 seed_value = 4271
 metadata/route_note = "浅层东南角：金花鮨绕着一小圈缓缓转，黄配紫鳍在浅水里最亮"
 
-[node name="LemonDart" type="Path3D" parent="." unique_id=1743937698]
+[node name="LemonDart" type="Path3D" parent="." unique_id=351368046]
 curve = SubResource("Curve3D_thi4a")
 
-[node name="Emitter" type="Node3D" parent="LemonDart" unique_id=754889189]
+[node name="Emitter" type="Node3D" parent="LemonDart" unique_id=12990620]
 script = ExtResource("1_ctfpi")
 species = "lemon_tetra"
 speed = 0.6
-count = 90
-school_size = 15
-school_radius = 0.48
-school_stretch = 1.5
+count = 120
+school_size = 8
+school_layout = 1
+school_radius = 0.6
 school_spacing = 1.6
-spread_width = 3.4
+spread_width = 6.0
+spread_height = 6.0
 spread_length = 10.0
 seed_value = 4288
 size_jitter = 0.08
 metadata/route_note = "浅层北侧：柠檬灯鱼一小撮一小撮地快速穿过，0.13 m 的小鱼在浅水里黄得发亮"
 
-[node name="ChromisCloud" type="Path3D" parent="." unique_id=583636293]
+[node name="ChromisCloud" type="Path3D" parent="." unique_id=229603097]
 curve = SubResource("Curve3D_tjaqo")
 
-[node name="Emitter" type="Node3D" parent="ChromisCloud" unique_id=650398028]
+[node name="Emitter" type="Node3D" parent="ChromisCloud" unique_id=946686582]
 script = ExtResource("1_ctfpi")
 species = "mint_chromis"
 speed = 0.6
-count = 160
-school_size = 40
-school_radius = 0.7
-school_stretch = 2.5
+count = 192
+school_size = 8
+school_layout = 1
+school_radius = 1.0
 school_spacing = 1.5
-spread_width = 2.6
-spread_height = 1.5
+spread_width = 5.0
+spread_height = 5.0
 spread_length = 10.0
 seed_value = 4305
 size_jitter = 0.1
 metadata/route_note = "浅层西南角巨群：薄荷光鳃鱼 80 条拉成一条长鱼流，青绿色在开阔水里铺成一片"
 
-[node name="SilverRush" type="Path3D" parent="." unique_id=1031044237]
+[node name="SilverRush" type="Path3D" parent="." unique_id=531555664]
 curve = SubResource("Curve3D_lgt2c")
 
-[node name="Emitter" type="Node3D" parent="SilverRush" unique_id=1908115445]
+[node name="Emitter" type="Node3D" parent="SilverRush" unique_id=559991907]
 script = ExtResource("1_ctfpi")
 species = "silver_fusilier"
 speed = 1.2
-count = 120
-school_size = 40
-school_radius = 1.2
-school_stretch = 2.5
+count = 144
+school_size = 8
+school_layout = 1
+school_radius = 1.0
+school_stretch = 1.5
 school_spacing = 1.5
-spread_width = 2.4
-spread_height = 1.4
+spread_width = 6.0
+spread_height = 6.0
 spread_length = 9.0
 seed_value = 4322
 size_jitter = 0.1
 metadata/route_note = "浅层东北角巨群：银梅鲷 120 条结成一条银色的长流，快速掠过外圈"
+
+[node name="MidwaterShoal" type="Path3D" parent="." unique_id=14225006]
+curve = SubResource("Curve3D_tbvyv")
+
+[node name="Emitter" type="Node3D" parent="MidwaterShoal" unique_id=710172251]
+script = ExtResource("1_ctfpi")
+species = "mint_chromis"
+speed = 0.6
+count = 224
+school_size = 8
+school_layout = 1
+school_radius = 1.0
+spread_width = 4.0
+spread_height = 4.0
+spread_length = 9.0
+seed_value = 4339
+size_jitter = 0.1
+metadata/route_note = "街区正上方 31 m：薄荷光鳃鱼一小撮一小撮地飘满整圈，抬头就有一层"
+
+[node name="CanopyDrift" type="Path3D" parent="." unique_id=1237272246]
+curve = SubResource("Curve3D_ulcgu")
+
+[node name="Emitter" type="Node3D" parent="CanopyDrift" unique_id=416242244]
+script = ExtResource("1_ctfpi")
+species = "emerald_wrasse"
+speed = 0.8
+count = 160
+school_size = 8
+school_layout = 1
+school_radius = 1.3
+spread_width = 3.6
+spread_height = 3.4
+spread_length = 9.0
+seed_value = 4356
+size_jitter = 0.1
+metadata/route_note = "城市上方 58 m：翠绿隆头鱼一小撮一小撮地绕行，仰视时与下面那层错开"
+
+[node name="UpperColumn" type="Path3D" parent="." unique_id=1389048162]
+curve = SubResource("Curve3D_dseru")
+
+[node name="Emitter" type="Node3D" parent="UpperColumn" unique_id=407203773]
+script = ExtResource("1_ctfpi")
+species = "blue_tang"
+speed = 0.9
+count = 176
+school_size = 8
+school_layout = 1
+school_radius = 1.3
+spread_width = 4.2
+spread_height = 4.2
+spread_length = 9.0
+seed_value = 4373
+size_jitter = 0.1
+metadata/route_note = "城市上方 68 m：蓝吊一小撮一小撮地盘旋，与浅层那几条隔着一段空水"

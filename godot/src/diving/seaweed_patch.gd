@@ -1,8 +1,20 @@
 extends Node3D
-## 家园海底海草：面片 + 图集贴图 + GPU 扭动，按相机距离切三档 LOD。
+## 家园海底植被：面片 + 图集贴图 + GPU 扭动，按相机距离切三档 LOD。
+##
+## 三种形态共用这一个种植器（`kind` 决定图集 / 网格 / 生长方向）：
+##   · 0 长海带（ribbon）—— 立着的交叉面片，1.4–3.6 m；原先只有这一种。
+##   · 1 宽叶巨藻（kelp）—— 同一套交叉面片，换 512×2048 格的图集，**20–32 m 高**
+##     （用户口径：「高的海草至少 20 米起步，不然感受不出来」），24 段网格。
+##   · 2 贴地苔藓（moss）—— 平躺在命中面上的四边形，不摆动、法线跟面走。
+##
+## ⚠️ 巨藻与长海带**不是同一量级**，下面这几项都按形态分流过：
+##   · 网格分段（8 / 4 / 1 vs 24 / 12 / 4）—— 20 m 的株用 8 段会折成硬折线；
+##   · 摆幅（按株高等比放大）—— 着色器摆幅是世界空间的米数，0.34 m 对 20 m 只有 1.7%；
+##   · 压低系数（除回 scale²）—— 着色器的压低量是摆幅的平方，不除会一摆就缩水；
+##   · 上方净空（`headroom`）—— 街面上方有骑楼 / 桥面 / 阳台底板，巨藻会穿进去。
+## 改了其中任何一项都要问一句「另一种形态会不会被连累」。
 ##
 ## 口径：
-##  · 一株 = 一对交叉面片（X 形），贴图取自 `seaweed_atlas.png` 的四列形态之一。
 ##  · 接地用**物理射线**打真实碰撞（玩家踩到的城市铺装），不用 Terrain3D 高度：
 ##    实测城市 220×220 m 内 Terrain3D 沙面露出 0 处，12321 个 2 m 采样全被城市网格盖住。
 ##  · LOD 按「块」切：每块三档各一个 MultiMesh，按块心到相机的距离只显示一档。
@@ -13,11 +25,16 @@ extends Node3D
 ## 参数在检查器里改，运行游戏或跑抓图工具时生效。
 
 const SHADER := preload("res://shaders/seaweed_card.gdshader")
-const ATLAS := preload("res://assets/textures/vegetation/seaweed_atlas.png")
+const RIBBON_ATLAS := preload("res://assets/textures/vegetation/seaweed_atlas.png")
+const KELP_ATLAS := preload("res://assets/textures/vegetation/kelp_atlas.png")
+const MOSS_ATLAS := preload("res://assets/textures/vegetation/moss_atlas.png")
 const MaterialLib = preload("res://src/diving/uw_materials.gd")
 
 const SAND_JSON := "res://assets/baked/seabed_sand.json"
 const SAND_BIN := "res://assets/baked/seabed_sand.bin"
+
+## 形态枚举。改图集 / 网格的分支必须同步改这里和 `statistics()`。
+enum Kind { RIBBON, KELP, MOSS }
 
 ## 沙面允许低于株位地面多少（米）。
 ## 沙厚 9–14 cm，沙面本该浮在铺装之上；低于就说明这格沙被铺装埋了 ——
@@ -34,11 +51,34 @@ const SAND_EDGE_WIDTH := 2.0
 const SAND_EDGE_NOISE := 1.1
 
 ## 面片竖向分段：分段越多扭动越顺滑，远景一档不需要分段。
-const LOD_SEGMENTS: Array[int] = [8, 4, 1]
+##
+## ⚠️ 分段必须**按形态**给，不能三态共用一组：巨藻 20–32 m 高，8 段就是每段 2.5–4 m，
+## 摆动会折成几截硬折线（实拍读成「塑料片」）。巨藻按株高给 24 / 12 / 4。
+const RIBBON_SEGMENTS: Array[int] = [8, 4, 1]
+const KELP_SEGMENTS: Array[int] = [24, 12, 4]
 ## 每株的交叉面片对数（2 = X 形）。
 const CARD_PAIRS := 2
-## 图集列数（形态数）。改图集布局要同步改这里和着色器的 ATLAS_COLUMNS。
+## 图集列数（形态数）。三张图集都是 4 列 × 3 行。
+## ⚠️ 着色器里对应的 `atlas_columns` / `atlas_rows` 是 **uniform**，由这里推过去，
+## 不要在着色器里写死 —— 写死就得两处同步，而不同步的症状是「采到隔壁格」且不报错。
 const ATLAS_COLUMNS := 4
+const ATLAS_ROWS := 3
+## 苔藓网格：一张贴面的四边形，UV 铺满整格。
+## ⚠️ 不分段（2 个三角面）：它不摆动，分段纯浪费。
+const MOSS_SEGMENTS := 1
+## 巨藻摆幅换算的参考株高（米）。`sway_amplitude` 的默认值 0.34 是在这个量级的
+## 长海带（1.4–3.6 m）上实拍标定的，巨藻按「株高 / 本值」等比放大摆幅。
+const SWAY_REFERENCE_HEIGHT := 2.6
+## 着色器 `sway_drop` 的默认值（长海带实拍标定值）。
+const SWAY_DROP := 0.35
+## 逆光透射色。长海带沿用着色器默认值（亮绿）。
+const RIBBON_TRANSLUCENCY_TINT := Color(0.62, 1.0, 0.36)
+## 巨藻的逆光透射色：褐藻门的橄榄褐黄。
+##
+## ⚠️ 不能沿用长海带的亮绿：巨藻图集本身画的是橄榄褐黄，被亮绿透射一乘，
+## 实拍读成亮黄绿 —— 与参考图（褐藻门的橄榄褐）和现有长海带都拉不开色相。
+## 绿色通道压到 0.86、红蓝往上提，透光时是「黄褐透亮」而不是「黄绿发光」。
+const KELP_TRANSLUCENCY_TINT := Color(0.90, 0.86, 0.42)
 
 @export_group("范围")
 ## 种植中心（本节点局部坐标）。y 只决定「从哪儿开始往下找地面」，
@@ -114,12 +154,30 @@ const ATLAS_COLUMNS := 4
 		_mark_dirty()
 
 @export_group("形态")
+## 形态：0 长海带 / 1 宽叶巨藻 / 2 贴地苔藓。
+##
+## ⚠️ 换成非 0 时 `forms` 仍按图集列索引（4 列），但**网格 / 生长方向 / 着色器参数**都跟着换：
+##   · 长海带 / 巨藻：立着的交叉面片，按 `height_min/max` 与 `width_ratio` 缩放，摆动。
+##   · 苔藓：贴命中面的四边形，尺寸按 `height_min/max`（当直径用）与 `width_ratio`（宽高比），
+##     **不摆动、法线跟面走、根部不压暗**。
+##
+## ⚠️ 苔藓**仍然要做墙面三道净空判据**：种在屋里内墙上的苔藓和种在屋里内墙上的草一样，
+## 会被游进空心建筑的玩家看见（街区网格单面、背面剔除，从屋里往外看墙是透的）。
+## 苔藓免掉的只是「生长仰角 ≥ 45°」这一条 —— 它本来就该完全贴着面。
+@export_enum("长海带", "宽叶巨藻", "贴地苔藓") var kind := 0:
+	set(value):
+		kind = value
+		_mark_dirty()
 ## 株高范围（米）。海草要「很长」才压得住场面。
-@export_range(0.2, 12.0, 0.05) var height_min := 1.7:
+## 苔藓丛里这一项当**斑块直径**用（宽 = 直径 × `width_ratio`）。
+##
+## ⚠️ 上限 40 是为巨藻留的（用户口径「至少 20 米起步，不然感受不出来」）。
+## 改成 16 的时候巨藻丛根本填不进 20 m。
+@export_range(0.2, 40.0, 0.05) var height_min := 1.7:
 	set(value):
 		height_min = value
 		_mark_dirty()
-@export_range(0.2, 12.0, 0.05) var height_max := 3.4:
+@export_range(0.2, 40.0, 0.05) var height_max := 3.4:
 	set(value):
 		height_max = value
 		_mark_dirty()
@@ -128,7 +186,9 @@ const ATLAS_COLUMNS := 4
 	set(value):
 		width_ratio = value
 		_mark_dirty()
-## 允许使用的图集形态列（0 长带状大叶藻 / 1 细长丝带草 / 2 宽叶海带幼株 / 3 分叉鹿角草）。
+## 允许使用的图集形态列（海带图集：0 长带状大叶藻 / 1 细长丝带草 / 2 宽叶海带幼株 / 3 分叉鹿角草；
+## 巨藻图集：0 单茎大叶 / 1 高茎多叶 / 2 宽叶丛 / 3 幼株；苔藓图集：0 圆团块 / 1 长条裂缝斑 /
+## 2 多团连片 / 3 稀疏散点）。
 @export var forms: PackedInt32Array = PackedInt32Array([0, 1, 2, 3]):
 	set(value):
 		forms = value
@@ -189,6 +249,17 @@ const ATLAS_COLUMNS := 4
 	set(value):
 		wall_max_height = value
 		_mark_dirty()
+## 株位上方要求的净空（米）。0 = 不查。
+##
+## ⚠️ 巨藻丛必开（20–32 m 高）：街面上方常有骑楼 / 桥面 / 阳台底板，
+## 巨藻会直接穿进去 —— 实拍里读成「草从天花板里长出来」。
+## ⚠️ 值要**不小于株高上限**（例如 32 m 的株开 34）：开小了叶片照样穿进头顶的楼板。
+## 现有长海带丛（1.4–3.6 m）保持 0：它们的株位已经过了沙斑判据，
+## 突然加这一条会把现有 25 丛的株数全部改掉。
+@export_range(0.0, 60.0, 0.5) var headroom := 0.0:
+	set(value):
+		headroom = value
+		_mark_dirty()
 ## 墙面株位外侧要求的水平净空（米）。
 ##
 ## ⚠️ 这是区分「临街外墙」和「空心建筑内墙」的关键判据，**不是**可选的保险。
@@ -227,8 +298,16 @@ const ATLAS_COLUMNS := 4
 		wall_clearance = value
 		_mark_dirty()
 ## 墙面株位的倾斜：0 = 完全竖直向上长（看不出是从墙里出来的），
-## 1 = 完全顺着墙面法线横着长（像挂在墙上）。0.55 读成「从墙缝里斜着长出来」。
-@export_range(0.0, 1.0, 0.01) var wall_lean := 0.55:
+## 1 = 完全顺着墙面法线横着长（像挂在墙上）。
+##
+## ⚠️ 0.35 是实拍 A/B 标定的（`tools/_probe_wall_growth.gd`，同一机位三档对比）：
+##   · 0.55（初版）→ 生长仰角只有 39°，**全部 314 株都比墙还横**，实拍读成「躺在平台上」；
+##   · 0.35 → 仰角 62°，偏横（< 45°）0 株，实拍读成「从墙缝里斜着探出来」；
+##   · 0.18 → 仰角 78°，几乎竖直，顶部几株被窗楣挡掉，反而读成「墙边立着的」。
+## ⚠️ 仰角不是命中面倾角：`up_dir = UP.lerp(outward, lean)`，纯竖直墙上
+## 仰角 = atan((1 − lean) / lean)。所以验收必须量**实例基的 Y 轴**（`plant_up_dirs`），
+## 只量命中面法线查不出这类问题 —— 实测那些「躺在平台上」的株位命中面倾角全部 ≥ 45°。
+@export_range(0.0, 1.0, 0.01) var wall_lean := 0.35:
 	set(value):
 		wall_lean = value
 		_mark_dirty()
@@ -287,6 +366,8 @@ var _rejected_wall := 0
 var _wall_reasons := {}
 ## 因「与中心点不同层」被拒绝的株数（屋顶丛专用）。
 var _rejected_off_level := 0
+## 因「上方净空不足」被拒绝的株数（巨藻丛专用）。
+var _rejected_no_headroom := 0
 ## 本轮实际种下的株位（世界坐标）。验收用：
 ## headless 下 MultiMesh.get_instance_transform() 读回恒为恒等变换（dummy renderer），
 ## 所以不能靠读实例反查株位，得种植器自己记一份。
@@ -294,6 +375,16 @@ var _plant_positions := PackedVector3Array()
 ## 与 `_plant_positions` 一一对应的株位外法线（地面丛恒为 +Y；墙面丛是命中面法线）。
 ## 验收用：墙面丛要能证明「株位外侧真的没有遮挡」而不是长在屋里。
 var _plant_normals := PackedVector3Array()
+## 与 `_plant_positions` 一一对应的**实际生长方向**（实例基的 Y 轴，世界坐标）。
+## 验收用：墙面草读成「从墙里斜着探出来」还是「躺在平台上」，取决于它而不是命中面法线 ——
+## 实拍（tools/_probe_wall_visible.gd 的 WallNorthHigh）底部那排草，命中面倾角 ≥ 45°（没有一株
+## 打在朝上的面上），却仍然读成躺在平台上 —— 只量命中面法线查不出这类问题。
+var _plant_up_dirs := PackedVector3Array()
+## 与 `_plant_positions` 一一对应的**实例根位置**（世界坐标）。
+##
+## ⚠️ 沙地苔藓的根在**沙面**上而不在株位地面上（沙层浮在铺装之上 0.08–0.29 m），
+## 所以验收不能拿 `_plant_positions` 当根 —— 查「根有没有被沙埋」必须读这一份。
+var _plant_roots := PackedVector3Array()
 
 
 func _ready() -> void:
@@ -301,12 +392,29 @@ func _ready() -> void:
 		return
 	_material = ShaderMaterial.new()
 	_material.shader = SHADER
-	_material.set_shader_parameter("atlas", ATLAS)
+	_apply_kind()
 	_apply_tint()
 	_apply_motion()
 	_load_sand_mask()
 	# 区域在父节点 _ready 里建碰撞体，物理形状要再等几帧才提交到空间。
 	_build_when_ready()
+
+
+## 按 `kind` 换图集与着色器形态开关。`_ready()` 与 `rebuild()` 都要走一遍：
+## 检查器里改 `kind` 只置 `_dirty`，材质参数得在重建时跟上。
+func _apply_kind() -> void:
+	if _material == null:
+		return
+	var atlas: Texture2D = RIBBON_ATLAS
+	if kind == Kind.KELP:
+		atlas = KELP_ATLAS
+	elif kind == Kind.MOSS:
+		atlas = MOSS_ATLAS
+	_material.set_shader_parameter("atlas", atlas)
+	_material.set_shader_parameter("atlas_columns", float(ATLAS_COLUMNS))
+	_material.set_shader_parameter("atlas_rows", float(ATLAS_ROWS))
+	# 苔藓贴着面：法线跟面走、不摆动、根部不压暗。
+	_material.set_shader_parameter("upright", 0.0 if kind == Kind.MOSS else 1.0)
 
 
 ## 读沙层产物：1 m 遮罩（到非平坦区的距离）+ 2 m 网格顶点高度。
@@ -487,18 +595,49 @@ func _apply_tint() -> void:
 func _apply_motion() -> void:
 	if _material == null:
 		return
-	_material.set_shader_parameter("sway_amplitude", sway_amplitude)
+	var sway := sway_amplitude
+	var twist := twist_amplitude
+	var drop := SWAY_DROP
+	var through_tint := RIBBON_TRANSLUCENCY_TINT
+	if kind == Kind.KELP:
+		# ⚠️ 着色器的摆幅是**世界空间的米数**，不是相对株高的比例。
+		# 0.34 m 摆幅对 1.4–3.6 m 的长海带正好（相对 10–24%），
+		# 对 20–32 m 的巨藻只有 1–2%，实拍读成一根不动的柱子。
+		# 所以巨藻按株高放大到与长海带同样的相对摆幅。
+		#
+		# ⚠️ 只对 KELP 生效：现有 25 丛长海带已经过了实拍验收
+		# （`visual-sunroom-seaweed-wall` 合计像素差 92086），
+		# 动它们的摆幅会作废那批截图。
+		var mean_height := (minf(height_min, height_max) + maxf(height_min, height_max)) * 0.5
+		var scale := maxf(1.0, mean_height / SWAY_REFERENCE_HEIGHT)
+		sway *= scale
+		twist *= scale
+		# ⚠️ 压低量是摆幅的**平方**（着色器 `drop = |bend|² × sway_drop`），
+		# 摆幅放大 scale 倍时必须把系数除回 scale²，否则巨藻一摆就缩短一截。
+		drop = SWAY_DROP / (scale * scale)
+		# ⚠️ 透射色必须按形态给：着色器默认的亮绿 (0.62, 1.0, 0.36) 是长海带标定的，
+		# 巨藻图集本身是橄榄褐黄，被亮绿透射一乘，实拍读成亮黄绿 —— 与参考图
+		# （褐藻门的橄榄褐）和现有长海带都拉不开色相。
+		through_tint = KELP_TRANSLUCENCY_TINT
+	_material.set_shader_parameter("sway_amplitude", sway)
 	_material.set_shader_parameter("sway_speed", sway_speed)
-	_material.set_shader_parameter("twist_amplitude", twist_amplitude)
+	_material.set_shader_parameter("twist_amplitude", twist)
+	_material.set_shader_parameter("sway_drop", drop)
 	_material.set_shader_parameter("translucency", translucency)
+	_material.set_shader_parameter("translucency_tint", through_tint)
 
 
 ## 交叉面片网格。UV.x 横跨面片宽度，UV.y 是「高度参数」（0 根 → 1 尖），
 ## **不是**图像 UV —— 着色器拿它算摆动权重，再自己换算图集 V。
+##
+## ⚠️ 缓存 key 必须带 `kind`：海带与巨藻的分段数不同（8 vs 24），
+## 共用一个 key 的话第二种形态会拿到第一种的分段（实拍读成「巨藻被折成硬折线」）。
 func _card_mesh(lod: int) -> ArrayMesh:
-	if _cards.has(lod):
-		return _cards[lod]
-	var segments: int = LOD_SEGMENTS[lod]
+	# ⚠️ 类型必须显式给：三元表达式两支分别是 String 和 int，`:=` 会推断成 Variant 报错。
+	var cache_key: String = "kelp%d" % lod if kind == Kind.KELP else "ribbon%d" % lod
+	if _cards.has(cache_key):
+		return _cards[cache_key]
+	var segments: int = (KELP_SEGMENTS if kind == Kind.KELP else RIBBON_SEGMENTS)[lod]
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var uvs := PackedVector2Array()
@@ -528,7 +667,38 @@ func _card_mesh(lod: int) -> ArrayMesh:
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	_cards[lod] = mesh
+	_cards[cache_key] = mesh
+	return mesh
+
+
+## 贴地苔藓网格：一张躺在局部 XZ 平面上的四边形，法线 = +Y，UV 铺满整格。
+##
+## ⚠️ 三档共用同一个网格（`_cards` 的 key 加 `moss` 前缀），因为苔藓不摆动、不需要分段；
+## LOD 只换图集行（贴图的远景档更简），几何不变。
+## 这样苔藓每株只要 2 个三角面。
+func _moss_mesh() -> ArrayMesh:
+	if _cards.has("moss"):
+		return _cards["moss"]
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	# 单位正方形（-0.5..0.5），实例变换负责缩放成实际尺寸。
+	for corner: Vector2 in [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(-0.5, 0.5), Vector2(0.5, 0.5)]:
+		vertices.append(Vector3(corner.x, 0.0, corner.y))
+		normals.append(Vector3.UP)
+		uvs.append(corner + Vector2(0.5, 0.5))
+	# 双面材质（cull_disabled），绕序不影响可见性。
+	indices.append_array(PackedInt32Array([0, 1, 2, 1, 3, 2]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_cards["moss"] = mesh
 	return mesh
 
 
@@ -703,13 +873,20 @@ func rebuild() -> void:
 	_last_lod = -1
 	_plant_positions.clear()
 	_plant_normals.clear()
+	_plant_up_dirs.clear()
+	_plant_roots.clear()
 	_rejected_off_sand = 0
 	_rejected_buried = 0
 	_rejected_wall = 0
 	_rejected_off_level = 0
+	_rejected_no_headroom = 0
 	_wall_reasons.clear()
 	if _material == null or not is_inside_tree():
 		return
+	_apply_kind()
+	# ⚠️ 摆幅与 `height_min/max` 相关（巨藻按株高放大），改株高后必须重算 ——
+	# 只调 `_apply_kind()` 的话检查器里改株高不会生效。
+	_apply_motion()
 
 	var space := get_world_3d().direct_space_state
 	var rng := RandomNumberGenerator.new()
@@ -767,7 +944,8 @@ func rebuild() -> void:
 			var multimesh := MultiMesh.new()
 			multimesh.transform_format = MultiMesh.TRANSFORM_3D
 			multimesh.use_custom_data = true
-			multimesh.mesh = _card_mesh(lod)
+			# 苔藓三档共用一张 2 三角面的网格（它不摆动、不需要分段），只换图集行。
+			multimesh.mesh = _moss_mesh() if kind == Kind.MOSS else _card_mesh(lod)
 			multimesh.instance_count = chunk_rows.size()
 			var chunk_bounds := AABB()
 			for i in chunk_rows.size():
@@ -840,17 +1018,38 @@ func _collect_ground_rows(space: PhysicsDirectSpaceState3D, rng: RandomNumberGen
 		if require_same_level and absf(position.y - floor_y) > level_tolerance:
 			_rejected_off_level += 1
 			continue
+		# 上方净空：巨藻 5–10 m 高，头顶有骑楼 / 桥面 / 阳台底板就会穿进去。
+		if headroom > 0.0 and not _ray_clear(space, position + Vector3(0.0, 0.2, 0.0), Vector3.UP, headroom):
+			_rejected_no_headroom += 1
+			continue
 		var key := Vector3i(floori(position.x / cell), floori(position.y / 2.0), floori(position.z / cell))
 		if occupied.has(key):
 			continue
 		occupied[key] = true
 
-		var height := rng.randf_range(minf(height_min, height_max), maxf(height_min, height_max))
+		var size := rng.randf_range(minf(height_min, height_max), maxf(height_min, height_max))
 		var yaw := rng.randf() * TAU
-		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(height * width_ratio, height, height * width_ratio))
+		var basis: Basis
+		var root := position
+		if kind == Kind.MOSS:
+			# 苔藓：平躺在命中面上。局部 Y = 面法线，局部 XZ = 面内。
+			basis = _lean_basis(Vector3.UP, yaw, Vector3(size * width_ratio, 1.0, size))
+			# ⚠️⚠️ 沙地苔藓的根必须落在**沙面**上，不是铺装上：
+			# 沙层浮在铺装之上 0.08–0.29 m（实测中位 0.09 m），而着色器的防 z-fight 抬升
+			# 近处只有 0.03 m —— 贴在铺装上的苔藓会被沙整片埋掉。
+			# 实测（tools/_probe_moss_bury.gd）：4 丛 360 株里 357 株近处被埋，
+			# 表现是「实拍里大片沙斑上没有苔藓，只有沙斑边缘的铺装上有几块」。
+			# ⚠️ 验收探针查不出这个：它查的是「脚下有没有看得见的沙」（gap ≥ -0.02），
+			# 苔藓贴着铺装、沙在它头顶 0.09 m 时那一项是绿的。
+			if sand_only:
+				var sand_y := _sand_height_at(position.x, position.z)
+				if not is_nan(sand_y) and sand_y > position.y:
+					root = Vector3(position.x, sand_y, position.z)
+		else:
+			basis = Basis(Vector3.UP, yaw).scaled(Vector3(size * width_ratio, size, size * width_ratio))
 		var to_self := global_transform.affine_inverse()
 		rows.append({
-			"pose": to_self * Transform3D(basis, position),
+			"pose": to_self * Transform3D(basis, root),
 			"position": position,
 			"normal": Vector3.UP,
 			"column": float(usable[rng.randi() % usable.size()]),
@@ -859,6 +1058,8 @@ func _collect_ground_rows(space: PhysicsDirectSpaceState3D, rng: RandomNumberGen
 		})
 		_plant_positions.append(position)
 		_plant_normals.append(Vector3.UP)
+		_plant_up_dirs.append(basis.y.normalized())
+		_plant_roots.append(root)
 		placed += 1
 	return placed
 
@@ -920,13 +1121,22 @@ func _collect_wall_rows(space: PhysicsDirectSpaceState3D, rng: RandomNumberGener
 			continue
 		occupied[key] = true
 
-		var height := rng.randf_range(minf(height_min, height_max), maxf(height_min, height_max))
-		# 面片朝「上 + 外侧」倾斜：0 = 竖直长（看不出从墙里出来），1 = 顺着墙面横着长。
-		var up_dir := Vector3.UP.lerp(outward, wall_lean).normalized()
-		var basis := _lean_basis(up_dir, rng.randf() * TAU,
-			Vector3(height * width_ratio, height, height * width_ratio))
-		# 草根往墙里埋一点，否则从侧面看是「贴在墙上的一块牌子」。
-		var root := position - outward * WALL_ROOT_SINK
+		var size := rng.randf_range(minf(height_min, height_max), maxf(height_min, height_max))
+		var basis: Basis
+		var root: Vector3
+		if kind == Kind.MOSS:
+			# 苔藓：贴在命中面上。局部 Y = 命中面法线，局部 XZ = 面内。
+			# ⚠️ 墙面上的苔藓**不能**按 wall_lean 倾斜 —— 它本来就该完全贴着墙，
+			# 斜着翘起来反而会穿进墙里或者像一块挂着的牌子。
+			basis = _lean_basis(outward, rng.randf() * TAU, Vector3(size * width_ratio, 1.0, size))
+			root = position
+		else:
+			# 面片朝「上 + 外侧」倾斜：0 = 竖直长（看不出从墙里出来），1 = 顺着墙面横着长。
+			var up_dir := Vector3.UP.lerp(outward, wall_lean).normalized()
+			basis = _lean_basis(up_dir, rng.randf() * TAU,
+				Vector3(size * width_ratio, size, size * width_ratio))
+			# 草根往墙里埋一点，否则从侧面看是「贴在墙上的一块牌子」。
+			root = position - outward * WALL_ROOT_SINK
 		rows.append({
 			"pose": to_self * Transform3D(basis, root),
 			"position": position,
@@ -937,6 +1147,8 @@ func _collect_wall_rows(space: PhysicsDirectSpaceState3D, rng: RandomNumberGener
 		})
 		_plant_positions.append(position)
 		_plant_normals.append(outward)
+		_plant_up_dirs.append(basis.y.normalized())
+		_plant_roots.append(root)
 		placed += 1
 	return placed
 
@@ -1030,13 +1242,14 @@ func statistics() -> Dictionary:
 				visible_nodes += 1
 	var triangles := []
 	for lod in 3:
-		var mesh := _card_mesh(lod)
+		var mesh := _moss_mesh() if kind == Kind.MOSS else _card_mesh(lod)
 		triangles.append(mesh.surface_get_array_index_len(0) / 3)
 	return {
 		"requested": count,
 		"placed": _placed,
 		"chunks": _chunks.size(),
 		"floor_y": _floor_y,
+		"kind": kind,
 		"lod_visible": distribution,
 		"draw_calls": visible_nodes,
 		"triangles_per_plant": triangles,
@@ -1050,6 +1263,8 @@ func statistics() -> Dictionary:
 		"require_same_level": require_same_level,
 		"level_tolerance": level_tolerance,
 		"rejected_off_level": _rejected_off_level,
+		"headroom": headroom,
+		"rejected_no_headroom": _rejected_no_headroom,
 		"wall_attach": wall_attach,
 		"wall_max_tilt": wall_max_tilt,
 		"wall_min_tilt": wall_min_tilt,
@@ -1062,4 +1277,6 @@ func statistics() -> Dictionary:
 		"wall_reasons": _wall_reasons,
 		"plant_positions": _plant_positions,
 		"plant_normals": _plant_normals,
+		"plant_up_dirs": _plant_up_dirs,
+		"plant_roots": _plant_roots,
 	}

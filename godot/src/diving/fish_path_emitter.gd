@@ -76,6 +76,22 @@ var species := "amber_damselfish":
 	set(value):
 		school_size = maxi(1, value)
 		_rebuild_if_ready()
+## 群心布局（沿行进方向）。
+##
+## ⚠️ 纯随机（0）会让群心扎堆：20 群挤在 14 m 里时，实测群间最小间距只有
+## **1.0–1.7 体长**（`tools/_probe_fish_scatter.gd`）—— 画面上就是几个孤立的鱼球，
+## 群内密、群外全是空水（用户 2026-12-11：「不会现在这么密度高」）。
+## 沿路径铺开（1）把沿行进方向切成 `school_count` 个槽位，每群占一格，
+## 横向 / 竖向仍然随机 —— 群内保持紧凑（保住成群度），宏观上铺满整条路线。
+@export_enum("随机", "沿路径铺开") var school_layout := 0:
+	set(value):
+		school_layout = value
+		_rebuild_if_ready()
+## 沿路径铺开时槽位的抖动（0 = 严格等距，1 = 完全随机）。给一点抖动才不像排队。
+@export_range(0.0, 1.0, 0.01) var school_layout_jitter := 0.35:
+	set(value):
+		school_layout_jitter = clampf(value, 0.0, 1.0)
+		_rebuild_if_ready()
 ## 群内散布半径（米）：一条鱼相对自己那群的重心能偏多远。
 ## 群心的可用范围会扣掉这个半径（`spread_width - school_radius`），
 ## 所以整群仍然落在路线包络里，不会顶出去钻进墙里。
@@ -282,14 +298,47 @@ func _rebuild_agents() -> void:
 	var center_length := maxf(0.0, spread_length - school_radius * school_stretch)
 	for s in school_count:
 		# ⚠️ 同群成员共用游速与出发点：个体游速差 ±18% 时，60 秒后同群两条鱼会拉开 20 m 以上。
+		#
+		# ⚠️⚠️ 下面五次抽取的**顺序不能改**：`start` / `speed` / `lane.x` / `lane.y` / `lane.z`
+		# 共用同一个 rng，改顺序会让现有 22 条已验收路线的随机结果**全部变样**
+		# （群心位置变 → 交叠 / 穿模 / 实拍全部要重验）。铺开布局只**改写**已抽出的值，
+		# 绝不额外插入抽取 —— 这样默认模式（随机布局）逐位不变。
+		var start := rng.randf()
+		var school_speed := swim_speed * rng.randf_range(0.88, 1.12)
+		var lane := Vector3(
+			rng.randf_range(-1.0, 1.0),
+			rng.randf_range(-1.0, 1.0),
+			rng.randf_range(-1.0, 1.0))
+		var wobble := rng.randf() * TAU
+		if school_layout == 1 and school_count > 1:
+			# 沿路径铺开：群心按槽位等距 + 抖动分布在整条路线上，而不是纯随机扎堆
+			# （`school_layout` 的说明里量过纯随机的群间间距只有 1.0–1.7 体长）。
+			#
+			# ⚠️⚠️ 抖动与包络内前后偏移的**总量必须由几何反算**，不能给固定比例：
+			#   实测 SilverRush（18 群铺在 117.5 m 上 → 槽位间距 6.5 m，群沿路径占 ±1.5 m）
+			#   在「抖动 0.35 槽位 + 包络偏移 ±4.9 m」下相邻两群互相穿插，
+			#   `tools/_probe_fish_overlap.gd` 报出跨群交叠。
+			#   预算 = 半个槽位 − 群自身沿路径的占位 − 两条鱼的身位余量。
+			var span := _length * spawn_span
+			var slot_span := span / float(school_count)
+			var group_half := school_radius * school_stretch + body_length
+			var budget := maxf(0.0, slot_span * 0.5 - group_half)
+			var jitter_m := budget * school_layout_jitter
+			var slot := (float(s) + 0.5) / float(school_count)
+			start = clampf(
+				slot + rng.randf_range(-1.0, 1.0) * jitter_m / maxf(span, 0.01), 0.0, 1.0)
+			# 包络内的前后偏移同样不能超出余量，否则相邻群会互相穿插。
+			lane.z = 0.0
+			if center_length > 0.0:
+				lane.z = clampf(lane.z * (budget - jitter_m) / center_length, -1.0, 1.0)
+			# 铺开布局下所有群**共用游速**：游速差 ±12% 时 60 秒后相邻群会互相穿过
+			# （跨群交叠），而铺开的意义正是让群间相对位置稳定。
+			school_speed = swim_speed
 		_schools.append({
-			"start": rng.randf(),
-			"speed": swim_speed * rng.randf_range(0.88, 1.12),
-			"lane": Vector3(
-				rng.randf_range(-1.0, 1.0),
-				rng.randf_range(-1.0, 1.0),
-				rng.randf_range(-1.0, 1.0)),
-			"wobble": rng.randf() * TAU,
+			"start": start,
+			"speed": school_speed,
+			"lane": lane,
+			"wobble": wobble,
 		})
 		_school_members.append([])
 	for i in count:
@@ -422,11 +471,19 @@ func _drift_scale() -> float:
 	return clampf(body_length / 0.34, 0.35, 3.5)
 
 
-func _agent_transform(agent: Dictionary, time: float) -> Transform3D:
-	## 返回「路径局部空间」里的实例变换（曲线点所在的坐标系）。
-	if _curve == null or _length <= 0.01:
-		return Transform3D.IDENTITY
-	var school: Dictionary = _schools[int(agent["school"])]
+## 一群鱼**共用**的「群帧」：曲线采样 + 群心漂移 + 朝向基。
+##
+## ⚠️⭐⭐ `sample()` 原本对**每条鱼**各调一次 `Curve3D.sample_baked_with_rotation()`，
+## 但下面这些量**只依赖 school，同群成员完全相同**：`ahead` / 帧 / `basis` /
+## `center_local` / `look`。1407 条鱼每帧做 1407 次曲线采样，实际只需要约 176 次（群数）。
+## 曲线采样是 `sample()` 里最贵的一步，所以这是最大的一笔浪费 ——
+## 优化后省下来的预算才能拿去「把鱼变多」（用户 2026-12-11：「多，然后范围大」）。
+##
+## ⚠️ 数值必须与重构前**逐位一致**：这里只是把共用部分提出来，算式与顺序都没动。
+## `tools/_probe_fish_schools_density.gd` 的输出就是这条约束的回归测试
+## （改完逐行 diff 应为空）。
+func _school_frame(school_index: int, time: float) -> Dictionary:
+	var school: Dictionary = _schools[school_index]
 	var travel := _travel(school, time)
 	var along := fposmod(travel, _length) if loop else clampf(travel, 0.0, _length)
 	var lane := _section(school["lane"], boxiness)
@@ -434,8 +491,8 @@ func _agent_transform(agent: Dictionary, time: float) -> Transform3D:
 	var ahead := fposmod(along + lane.z * _school_extent.z, _length) if loop \
 		else clampf(along + lane.z * _school_extent.z, 0.0, _length)
 	# sample_baked_with_rotation 的 -Z 就是曲线切线方向。
-	var frame := _curve.sample_baked_with_rotation(ahead, true, true)
-	var basis := frame.basis.orthonormalized()
+	var baked := _curve.sample_baked_with_rotation(ahead, true, true)
+	var basis := baked.basis.orthonormalized()
 	# 群心自己也在缓慢游走，让几个群之间不是死板地保持初始间距。
 	var wobble := float(school["wobble"])
 	var center_drift := Vector3(
@@ -446,26 +503,52 @@ func _agent_transform(agent: Dictionary, time: float) -> Transform3D:
 		lane.x * _school_extent.x,
 		lane.y * _school_extent.y,
 		0.0) + center_drift
-	# 群内个体小幅游走：让群里的鱼不是死板地保持初始偏移。
-	# 幅度随体长缩放（`_drift_scale`），否则小鱼晃得比自己的身位还远。
-	var agent_wobble := float(agent["wobble"])
-	var drift := Vector3(
-		sin(time * 0.61 + agent_wobble) * 0.16,
-		sin(time * 0.47 + agent_wobble * 1.7) * 0.11,
-		sin(time * 0.39 + agent_wobble * 2.3) * 0.16) \
-		* minf(1.0, school_radius * 0.35) * _drift_scale()
-	var local: Vector3 = center_local + (agent["local"] as Vector3) + drift
-	var position := frame.origin + basis * local + center_offset
 	# 朝向：沿切线（帧的 -Z），叠加一个由横向偏移带来的轻微偏航，鱼群才会「跟着弯道散开」。
 	# Basis.looking_at(h) 的 -Z 轴就等于 h（不是 -h），所以直接传行进方向。
 	var heading := (basis * Vector3(lane.x * 0.10, 0.0, -1.0)).normalized()
 	var up := (basis * Vector3.UP).normalized()
+	return {
+		"origin": baked.origin,
+		"basis": basis,
+		"center_local": center_local,
+		"look": Basis.looking_at(heading, up),
+	}
+
+
+## 群内个体游走幅度的倍率（**全群相同**，只依赖鱼种与 `school_radius`）。
+## 幅度随体长缩放（`_drift_scale`），否则小鱼晃得比自己的身位还远。
+func _drift_gain() -> float:
+	return minf(1.0, school_radius * 0.35) * _drift_scale()
+
+
+## 用**已算好的群帧**摆一条鱼（`sample()` 的快路径）。
+## `frame` 来自 `_school_frame`，`drift_gain` 来自 `_drift_gain`。
+func _agent_transform_in(agent: Dictionary, frame: Dictionary, drift_gain: float, time: float) -> Transform3D:
+	# 群内个体小幅游走：让群里的鱼不是死板地保持初始偏移。
+	var agent_wobble := float(agent["wobble"])
+	var drift := Vector3(
+		sin(time * 0.61 + agent_wobble) * 0.16,
+		sin(time * 0.47 + agent_wobble * 1.7) * 0.11,
+		sin(time * 0.39 + agent_wobble * 2.3) * 0.16) * drift_gain
+	var local: Vector3 = (frame["center_local"] as Vector3) + (agent["local"] as Vector3) + drift
+	var position: Vector3 = (frame["origin"] as Vector3) + (frame["basis"] as Basis) * local + center_offset
 	var scale := float(agent["scale"])
-	var look := Basis.looking_at(heading, up)
 	# ⚠️ 体型是**局部**非等比缩放（`look * Basis.from_scale`），不是 `look.scaled(...)`：
 	# `Basis.scaled` 是全局缩放（缩放行 = 按父空间轴向），非等比时会把鱼身扭成斜的；
 	# 只有右乘对角阵才是「沿鱼自己的体侧 / 背腹 / 体长轴」缩放。
-	return Transform3D(look * Basis.from_scale(_shape * scale), position)
+	return Transform3D((frame["look"] as Basis) * Basis.from_scale(_shape * scale), position)
+
+
+func _agent_transform(agent: Dictionary, time: float) -> Transform3D:
+	## 返回「路径局部空间」里的实例变换（曲线点所在的坐标系）。
+	##
+	## ⚠️ 这是**验收接口**的慢路径（`agent_transforms` / `agent_world_positions` /
+	## `agent_lods`），每条鱼各算一次群帧 —— 简单但贵。`sample()` 走
+	## `_agent_transform_in` + 按群缓存的群帧，两条路径算式相同。
+	if _curve == null or _length <= 0.01:
+		return Transform3D.IDENTITY
+	var frame := _school_frame(int(agent["school"]), time)
+	return _agent_transform_in(agent, frame, _drift_gain(), time)
 
 
 ## 一群鱼从出发起已经游过的弧长（米）。
@@ -478,13 +561,19 @@ func _travel(school: Dictionary, time: float) -> float:
 	return start + fposmod(float(school["speed"]) * time, _length)
 
 
-func _fade(agent: Dictionary, time: float) -> float:
+## 一群鱼的淡出系数。**只依赖群**（`_travel` 也只看群的 start / speed），
+## 所以 `sample()` 按群缓存它；`_fade` 是同一算式的单条包装。
+func _school_fade(school_index: int, time: float) -> float:
 	if loop or _curve == null or _length <= 0.01:
 		return 1.0
-	var school: Dictionary = _schools[int(agent["school"])]
+	var school: Dictionary = _schools[school_index]
 	var travel := _travel(school, time)
 	var edge := minf(travel, _length - travel)
 	return clampf(edge / 3.0, 0.0, 1.0)
+
+
+func _fade(agent: Dictionary, time: float) -> float:
+	return _school_fade(int(agent["school"]), time)
 
 
 ## 冻结时钟的入口：不推进时间，按当前时间摆好三档实例。
@@ -503,11 +592,28 @@ func sample(time: float) -> void:
 	if path != null and is_inside_tree():
 		to_self = global_transform.affine_inverse() * path.global_transform
 
+	# ⚠️⭐⭐ 群帧按群缓存：`ahead` / 曲线采样 / 群心漂移 / 朝向基 / 淡出**全部只依赖群**，
+	# 同群成员算的是同一个值。重构前每条鱼各算一遍（1407 次曲线采样），
+	# 现在每群只算一次（约 176 次）—— 曲线采样是这里最贵的一步。
+	# `_school_frame` 与 `_fade` 保持原算式，逐位不变。
+	var frames: Array = []
+	var fades: Array = []
+	if _curve != null and _length > 0.01:
+		frames.resize(_schools.size())
+		fades.resize(_schools.size())
+		for s in _schools.size():
+			frames[s] = _school_frame(s, _clock)
+			fades[s] = _school_fade(s, _clock)
+	var drift_gain := _drift_gain()
+
 	for agent in _agents:
-		var fade := _fade(agent, _clock)
+		var school_index := int(agent["school"])
+		var fade := 1.0
+		if not frames.is_empty():
+			fade = fades[school_index]
 		if fade <= 0.0:
 			continue
-		var xform := to_self * _agent_transform(agent, _clock)
+		var xform := to_self * _agent_transform_in(agent, frames[school_index], drift_gain, _clock)
 		var lod := 0
 		if force_lod >= 0:
 			lod = force_lod

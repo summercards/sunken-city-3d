@@ -35,6 +35,19 @@
     "godot/tools/_probe_fish_overlap.gd",
     "godot/tools/_probe_fish_schools_density.gd",
     "godot/tools/_probe_fish_solve_routes.gd",
+    "godot/assets/textures/vegetation/kelp_atlas.png",
+    "godot/assets/textures/vegetation/moss_atlas.png",
+    "tools/blender/underwater_seaweed/make_kelp_atlas.py",
+    "tools/blender/underwater_seaweed/make_moss_atlas.py",
+    "godot/scenes/underwater/sunroom_region/seaweed_layout.tscn",
+    "godot/tools/_probe_kinds.gd",
+    "godot/tools/_probe_seaweed_layout.gd",
+    "godot/tools/_probe_wall_visible.gd",
+    "godot/tools/_probe_kelp_sites.gd",
+    "godot/tools/_probe_kelp_trial.gd",
+    "godot/tools/_probe_moss_bury.gd",
+    "godot/tools/_probe_wall_growth.gd",
+    "godot/tools/_probe_wall_clearance.gd",
     "godot/tests/test_sunroom_ambience.gd"
   ],
   "verification": [
@@ -46,6 +59,9 @@
     "sunroom-ambience",
     "visual-sunroom-fish-schools",
     "visual-sunroom-fish-color",
+    "visual-sunroom-seaweed-wall",
+    "visual-sunroom-seaweed-kinds",
+    "visual-sunroom-seaweed-layout",
     "dive-maps",
     "visual-dive-maps",
     "sunroom-underwater",
@@ -566,3 +582,44 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 - **暖色鱼放进深水层会整只读不出来**：柠檬灯鱼放 y=-17 时色相漂移 120°（黄读成青）、金花鮨放 y=-8 时饱和度只剩 5%（读成灰）。这违反了鱼种表里自己写的「暖色鱼放浅层」。→ 改路线鱼种分配 + 补两条浅层路线（R111）。
 
 未完成边界：同上一节全部保留（未接旧九图、不参与捕鱼/图鉴/存档、无性能实测、沙斑内部 609 个点、跨群鱼偶发擦身而过）。新增一条：跨群擦身而过在扩充后仍是 1 对（ShallowDrift t=4），跨群间距约束未做。
+
+<a id="dive-mega-schools-seaweed-expand-ledger-20261210"></a>
+## 2026-12-10 巨群档与海草扩种实施承接（同日第三轮）
+
+承接 [SEA-DIVE-R114–R119](spec.md#dive-sunroom-ambience-20261210)。用户要求「海底的鱼群，可以有一部分是非常多的那种，可以更加大胆一些。海草也可以种植进去，从建筑、海底都可以出来。可以多一些，让海底生态更加鲜活生动」。只加观赏内容，功能总体仍为 `partial`。实施细节与证据见[开发记录](../../development/2026-12-10_mega_schools_and_seaweed_expand.md)。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-DIVE-R114 | 路线 20 → **22 条**、鱼 421 → **1241 条**，规模上限放宽到单条 160 条 / 群 40 条。实做 ChromisCloud 160 / RoseCloud 120 / SilverRush 120 / SunsetShoal 96 / LemonDart 90 / ShallowDrift 80。巨群仍走 R105 的同群间距拒绝采样，规模放宽不等于可以穿插。 | `_probe_fish_overlap.gd`：同群交叠 0 对、采样未满足约束 0 条；`_probe_fish_sweep.gd`：22 条路线在真实碰撞体上全部全程通畅。 |
+| SEA-DIVE-R115 | 海草从 8 丛扩到 **25 丛 1684 株**（街面沙地 8 丛 758 株 + 屋顶 11 丛 612 株 + 墙面 6 丛 314 株）。屋顶丛的选点判据是「株位脚下没有沙层网格」而不是高度阈值，并开 `require_same_level` 同层硬约束。 | `_probe_seaweed_layout.gd`：沙地 758/758 脚下有沙、屋顶 612/612 脚下无沙、墙面 314/314 外侧有净空。 |
+| SEA-DIVE-R116 | 墙面丛三道外侧净空判据（`wall_clearance` 球 / 水平 `wall_side_reach` / 45° 上行 `wall_sky_reach`）全开，株位必须落在种植圆盘内。 | `_probe_wall_patch_sites.gd` 选点；`_probe_seaweed_layout.gd` 墙面 314/314 外侧有净空、全部落在圆盘内。 |
+| SEA-DIVE-R117 | 删掉与墙面相切的净空球，球心必须比半径离墙更远。上一轮墙面丛整丛打空 3 丛就是相切球造成的（平整外墙上假阳性 60.2%，8 方向 × 4 高度各试一次等于 32 次 40% 存活率）。 | `_probe_wall_clearance.gd` 实测相切球假阳性率；改后墙面丛全部种满。 |
+| SEA-DIVE-R118 | 墙面草的生长方向走 `up_dir = UP.lerp(outward, wall_lean)`，`wall_lean` 由 0.55 改成 0.35（仰角 39° → 62°）。验收量**实例基的 Y 轴**而不是命中面法线。 | `_probe_wall_growth.gd` 的 A/B 实拍；`visual-sunroom-seaweed-wall` 墙面丛最小仰角 62°、偏横 0 株。 |
+| SEA-DIVE-R119 | 新建 `godot/tools/_probe_wall_visible.gd` 并注册进 runner（`visual-sunroom-seaweed-wall`）：沿株位外法线退后正对墙拍，三层判据（开 / 关像素差、逐株穿模球体查询、逐株生长仰角）。 | `visual-sunroom-seaweed-wall` 33 checks 0 failures（上一轮口径，含墙面苔藓分流）。 |
+
+本轮回归口径：`_probe_fish_overlap.gd` 同群交叠 0 对、`_probe_fish_sweep.gd` 22 条全通畅、`_probe_seaweed_layout.gd` 五类丛逐丛判据全绿、`visual-sunroom-seaweed-wall` 33 checks 0 failures。上一节遗留的基线红（`sunroom-underwater` 的 `every retained instance still points at the same packed component`）与本轮无关。
+
+未完成边界：同上一节全部保留（未接旧九图、不参与捕鱼/图鉴/存档、无性能实测、沙斑内部 609 个点、跨群鱼偶发擦身而过）。
+
+<a id="dive-kelp-moss-ledger-20261211"></a>
+## 2026-12-11 宽叶巨藻与贴地苔藓实施承接
+
+承接 [SEA-DIVE-R120–R125](spec.md#dive-kelp-moss-20261211)。用户要求「海草是那种长的海带一样的海草……这个也可以保留，但是我需要的是那种」「高的海草至少 20 米起步，不然感受不出来」「海带林参考这个感受，尽量叶子向上飘，不要往两边炸开」。原有 25 丛长海带保留不动，新增两种形态共用同一个种植器（`kind` 决定图集 / 网格 / 生长方向 / 着色器参数），海草丛 25 → **41 丛**、1684 → **2486 株**。只加观赏内容，功能总体仍为 `partial`。实施细节与证据见[开发记录](../../development/2026-12-11_kelp_and_moss.md)。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 待核验 |
+|---|---|---|
+| SEA-DIVE-R120 | 6 丛宽叶巨藻 52 株，株高 **20–32 m**（`height_min = 20 / height_max = 32`，`headroom = 34`）。种植器导出上限从 16 m 放到 40 m、`headroom` 上限放到 60 m。丛位由 `_probe_kelp_sites.gd` 实测选定：街面 2511 个采样点里头顶净空 ≥ 34 m 的 462 个（18.4%）、四周水平净空也 ≥ 4.5 m 的 232 个，取格内某个**实测合格点**而不是合格点的重心，离现有丛 ≥ 9 m、丛间 ≥ 24 m。 | `_probe_seaweed_layout.gd`：巨藻 52/52 头顶净空够株高、株高下限全部 ≥ 20 m；`sunroom-ambience` 同两项断言。 |
+| SEA-DIVE-R121 | 图集 `kelp_atlas.png`（512×2048 一格，2048×6144 整张）由 `make_kelp_atlas.py` 重写为「中线弧线 + 逐像素最近距离」画法：切线角从初始仰角 28°–36° 按 `curve_pow` 渐变到末端角 78°–86°，`CURVE_STEPS = 56`。气囊在叶柄基部（`base_x + side * 14`），叶片按随机深度排序后叠印，叶柄基部半宽系数 0.30。 | `visual-sunroom-seaweed-kinds` 11 checks 0 failures：巨藻开/关像素差 36604、仰视 131447。人眼看图确认读成「叶片向上飘的窄高海带柱」。 |
+| SEA-DIVE-R122 | 巨藻与长海带的五项按 `kind` 分流：网格分段 24 / 12 / 4（vs 8 / 4 / 1）、摆幅按 `mean_height / SWAY_REFERENCE_HEIGHT(2.6)` 等比放大、压低系数除回 `scale²`（着色器新增 `sway_drop` uniform）、透射色 `KELP_TRANSLUCENCY_TINT = Color(0.90, 0.86, 0.42)`（vs 长海带亮绿）、上方净空 `headroom`。 | `visual-sunroom-seaweed-kinds`：巨藻近景档 96 三角面/株（24 段）断言；`_probe_seaweed_layout.gd` 巨藻近景档同为 96。 |
+| SEA-DIVE-R123 | 贴地苔藓（`kind = 2`）三档恒为 2 个三角面，生长方向 == 命中面法线，法线跟面走、不摆动、根部压暗、四边透明毛边。验收侧苔藓**豁免**「生长仰角 ≥ 45°」并改查「完全贴着面」（余弦 ≥ 0.999），`sunroom-ambience` 的「三档三角面递减」样本丛改挑立生海草。 | `visual-sunroom-seaweed-wall` 33 checks 0 failures：墙面苔藓 180/180 完全贴着面（最小余弦 1.0000）；`sunroom-ambience` 356 checks 1 failure（唯一那条是既有基线红）。 |
+| SEA-DIVE-R124 | 沙地苔藓（`sand_only = true`）的根改为落在**沙面**上（`_sand_height_at()`），新增 `_plant_roots` 数组供验收读（与 `_plant_positions` 一一对应）。根因是沙层浮在铺装之上 0.08–0.29 m（实测中位 0.090 m），而着色器近处只抬 0.03 m。 | `_probe_moss_bury.gd` 实测：修前 4 丛 360 株里 357 株近处被沙埋；修后 `_probe_seaweed_layout.gd` 沙地苔藓 360/360 根不低于沙面。 |
+| SEA-DIVE-R125 | 苔藓验收机位按形态分流：沙地苔藓从上往下**俯拍**（`moss_sand_top_*`）、屋顶 / 墙面苔藓**沿株位自己的法线退开**（`moss_face_*`），墙面取离丛心最近的那一株而不是株位重心。 | `visual-sunroom-seaweed-layout` 69 checks 0 failures：沙地苔藓俯拍 4 张、屋顶 / 墙面沿法线 6 张。人眼看图确认苔藓贴面、毛边、成片、无浮空无被埋。 |
+
+本轮回归口径：`sunroom-ambience` **356 checks 1 failure**（唯一那条 `GobyShallows 每条鱼都朝自己面对的方向前进（34 / 40，最差方向余弦 -0.274）` 是上一轮就有的基线红，与本轮无关）、`visual-sunroom-seaweed-kinds` 11 checks 0 failures、`visual-sunroom-seaweed-layout` 69 checks 0 failures、`visual-sunroom-seaweed-wall` 33 checks 0 failures。三支带渲染的验收均已注册进 `scripts/run_verification.py`。
+
+实拍抓到结构断言查不出的三件事：
+- **巨藻图集前六版读成「一根茎上挂着一串橡树叶」**：根因不是参数而是画法 —— 用「直线方向投影估 `s` 再按 `s` 加下垂量修正」时，`s` 的等值线永远垂直于初始方向，叠加下垂后叶片被压短成卵形（实测 3:1）。→ 改成先积分出中线弧线、再逐像素求到中线的最近距离（R121）。
+- **叶片方向反了**：第一版按「下垂」做（末端角 -55°~-75°），用户参考图（海带林）要求的是**向上飘**。→ 末端角改正值 78°–86°，整株读成窄而高的柱子（R121）。
+- **沙地苔藓 357 / 360 株被沙埋掉**：「脚下有没有看得见的沙」那一项查不出这个（苔藓贴着铺装、沙在它头顶 0.09 m 时那一项是绿的）。→ 根落沙面 + 新增「根不低于沙面」断言（R124）。
+
+未完成边界：同上一节全部保留（未接旧九图、不参与捕鱼/图鉴/存档、无性能实测、沙斑内部 609 个点、跨群鱼偶发擦身而过）。新增两条：巨藻与苔藓只有 6 丛 / 10 丛，是否需要再加要等玩家实际观感；巨藻 20–32 m 的摆幅是按长海带相对摆幅等比放大的，没有单独做流体手感标定。

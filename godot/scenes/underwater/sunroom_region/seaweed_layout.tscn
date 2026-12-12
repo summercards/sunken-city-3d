@@ -2,11 +2,16 @@
 
 ; SEA-SCENE-SUNROOM-UNDERWATER-REGION：家园海底海草的种植点。
 ;
-; 三类丛（各自用不同的选点探针，**全部直接用生产种植器试种**，不自己复刻判据）：
+; 五类丛（各自用不同的选点探针，**全部直接用生产种植器试种**，不自己复刻判据）：
 ;   · 街面沙地丛（8 个，sand_only = true）—— tools/_probe_seaweed_sites.gd
 ;   · 屋顶 / 露台丛（11 个，sand_only = false）—— tools/_probe_roof_sites.gd
 ;   · 墙面附着丛（6 个，wall_attach = true）—— tools/_probe_wall_patch_sites.gd
+;   · 宽叶巨藻丛（6 个，kind = 1，20–32 m）—— tools/_probe_kelp_sites.gd
+;   · 贴地苔藓丛（10 个，kind = 2）—— 直接叠在现有丛位上，不另开新地
 ; 改城市布局 / 沙层 / 种植器筛选逻辑后重跑对应探针。
+;
+; ⚠️ 验收探针 tools/_probe_seaweed_layout.gd 的 EXPECT_* 数量必须与本文件同步改，
+;   否则它只检查「数量对不对」而不会发现新增的丛。
 ;
 ; —— 街面沙地丛的判据 ——
 ;   · 试种 60 株全部种上，且被筛掉的株位不超过试种数的 1.2 倍
@@ -388,6 +393,13 @@ metadata/site_measure = "试种 60/60，同层 58，无沙 59"
 ;   实测平整外墙假阳性 60.2%，_wall_ready() 32 次尝试每次 40% 存活 → 0.4³² ≈ 0，
 ;   6 丛里整丛打空 3 丛；留缝后又被 A 球内切包住恒冗余。那一枪已删除，只留这一颗。
 ; 株高比街面丛矮：墙面草是从墙缝里斜着探出来的，矮一点才读成「墙上长的」而不是「墙边立着的」。
+; ⚠️ wall_lean = 0.35 是实拍 A/B 标定的（tools/_probe_wall_growth.gd，同一机位三档）：
+;   0.55（初版）→ 生长仰角只有 39°，全部 314 株都比墙还横，实拍读成「躺在平台上」；
+;   0.35 → 仰角 62°，偏横（< 45°）0 株，读成「从墙缝里斜着探出来」；
+;   0.18 → 仰角 78°，几乎竖直，顶部几株被窗楣挡掉，读成「墙边立着的」。
+;   ⚠️ 仰角 ≠ 命中面倾角：`up_dir = UP.lerp(outward, lean)`，纯竖直墙上仰角 = atan((1−lean)/lean)。
+;   验收必须量**实例基的 Y 轴**（种植器的 `plant_up_dirs`）—— 只量命中面法线查不出这类问题，
+;   实测那些「躺在平台上」的株位命中面倾角全部 ≥ 45°。
 
 [node name="WallCentre" type="Node3D" parent="."]
 position = Vector3(6, -22.62, -24)
@@ -407,7 +419,7 @@ wall_max_height = 9.0
 wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
-wall_lean = 0.55
+wall_lean = 0.35
 metadata/site_note = "中心区街面（离玩家下潜终点最近）：丝带草 + 鹿角草从立面探出来"
 metadata/site_measure = "试种 40/40，筛掉 147，朝外 40，离墙根 1.6~8.6 m"
 
@@ -429,7 +441,7 @@ wall_max_height = 9.0
 wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
-wall_lean = 0.55
+wall_lean = 0.35
 metadata/site_note = "西侧下层街面：长带 + 鹿角草"
 metadata/site_measure = "试种 40/40，筛掉 820，朝外 39，离墙根 3.4~9.0 m"
 
@@ -451,7 +463,7 @@ wall_max_height = 9.0
 wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
-wall_lean = 0.55
+wall_lean = 0.35
 metadata/site_note = "东侧上层街道：丝带草 + 宽叶"
 metadata/site_measure = "试种 40/40，筛掉 861，朝外 40，离墙根 0.7~8.8 m"
 
@@ -473,7 +485,7 @@ wall_max_height = 9.0
 wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
-wall_lean = 0.55
+wall_lean = 0.35
 metadata/site_note = "南侧下层街面：三种形态混种"
 metadata/site_measure = "试种 40/40，筛掉 331，朝外 40，离墙根 1.3~8.8 m"
 
@@ -495,7 +507,7 @@ wall_max_height = 9.0
 wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
-wall_lean = 0.55
+wall_lean = 0.35
 metadata/site_note = "北侧高处的立面（y≈-1.4 起）：高墙上挂下来的长带草"
 metadata/site_measure = "试种 40/40，筛掉 733，朝外 40，离墙根 0.8~8.9 m"
 
@@ -517,6 +529,325 @@ wall_max_height = 9.0
 wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
-wall_lean = 0.55
+wall_lean = 0.35
 metadata/site_note = "西南下层街面：宽叶 + 鹿角草"
 metadata/site_measure = "试种 40/40，筛掉 448，朝外 39，离墙根 0.7~8.8 m"
+
+; ———————————————————————————————————————————— 宽叶巨藻丛（6，kind = 1）
+;
+; 用户口径：「高的海草至少 20 米起步，不然感受不出来」+ 参考图（海带林：叶片向上飘、
+; 层层叠叠、整体窄而高）。所以株高 20–32 m —— 比沉没城市里大部分楼还高。
+;
+; ⚠️ 巨藻丛必须开 headroom = 34（≥ 株高上限 + 2）：街面上方常有骑楼 / 桥面 / 阳台底板，
+;   不查就穿进去，实拍读成「草从天花板里长出来」。
+; ⚠️ 丛位由 tools/_probe_kelp_sites.gd 实测选出：街面 2511 个采样点里头顶净空 ≥ 34 m 的
+;   462 个（18.4%），四周水平净空也 ≥ 4.5 m 的 232 个；本组 6 个全部头顶净空 60 m、
+;   离最近现有海草丛 ≥ 9 m、丛与丛之间 ≥ 24 m。
+; ⚠️ 丛位取的是**格内实测合格点**（不是聚类重心）—— 重心可能落在头顶有骑楼的位置上。
+; ⚠️ 巨藻与长海带**不是同一量级**，网格分段（24/12/4）、摆幅（按株高等比放大）、
+;   压低系数（除回 scale²）、透射色（橄榄褐黄）都按 kind 分流，改一项要问另一种形态会不会被连累。
+
+[node name="KelpNorthPlaza" type="Node3D" parent="."]
+position = Vector3(8, -22.62, -40)
+script = ExtResource("1_weed")
+kind = 1
+radius = 7.0
+count = 9
+seed_value = 8101
+min_spacing = 3.2
+height_min = 20.0
+height_max = 32.0
+width_ratio = 0.26
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "下层北侧广场：家园海底最大的一片露天开阔地，巨藻的主景丛"
+metadata/site_measure = "试种 9/9，筛净空 0；头顶净空 60 m，离最近现有丛 11.3 m"
+
+[node name="KelpSouthEast" type="Node3D" parent="."]
+position = Vector3(36, -20.21, 40)
+script = ExtResource("1_weed")
+kind = 1
+radius = 7.0
+count = 9
+seed_value = 8102
+min_spacing = 3.2
+height_min = 20.0
+height_max = 32.0
+width_ratio = 0.26
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "东南上层街口：巨藻从上层街道拔起来"
+metadata/site_measure = "试种 9/9，筛净空 2；头顶净空 60 m，离最近现有丛 14.1 m"
+
+[node name="KelpSouthWest" type="Node3D" parent="."]
+position = Vector3(-28, -22.62, 32)
+script = ExtResource("1_weed")
+kind = 1
+radius = 7.0
+count = 9
+seed_value = 8103
+min_spacing = 3.2
+height_min = 20.0
+height_max = 32.0
+width_ratio = 0.26
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "西南下层街面：与东南丛隔街相对，两丛巨藻把南区撑起来"
+metadata/site_measure = "试种 9/9，筛净空 6；头顶净空 60 m，离最近现有丛 20.0 m"
+
+[node name="KelpCentre" type="Node3D" parent="."]
+position = Vector3(-12, -22.62, -12)
+script = ExtResource("1_weed")
+kind = 1
+radius = 7.0
+count = 9
+seed_value = 8104
+min_spacing = 3.2
+height_min = 20.0
+height_max = 32.0
+width_ratio = 0.26
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "中心区（离玩家下潜终点最近）：玩家一出阳光房就能看到的那一丛"
+metadata/site_measure = "试种 9/9，筛净空 11；头顶净空 60 m，离最近现有丛 12.6 m"
+
+[node name="KelpWestEdge" type="Node3D" parent="."]
+position = Vector3(-52, -21.71, 4)
+script = ExtResource("1_weed")
+kind = 1
+radius = 7.0
+count = 9
+seed_value = 8105
+min_spacing = 3.2
+height_min = 20.0
+height_max = 32.0
+width_ratio = 0.26
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "西侧下层街面：把西缘的视野也撑起来"
+metadata/site_measure = "试种 9/9，筛净空 2；头顶净空 60 m，离最近现有丛 14.4 m"
+
+[node name="KelpNorthEast" type="Node3D" parent="."]
+position = Vector3(36, -20.21, -48)
+script = ExtResource("1_weed")
+kind = 1
+radius = 7.0
+count = 9
+seed_value = 8106
+min_spacing = 3.2
+height_min = 20.0
+height_max = 32.0
+width_ratio = 0.26
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "东北上层街口：与北广场丛遥相呼应"
+metadata/site_measure = "试种 7/9，筛净空 36；头顶净空 60 m，离最近现有丛 26.8 m"
+
+; ———————————————————————————————————————————— 贴地苔藓丛（10，kind = 2）
+;
+; ⚠️ 苔藓丛**直接叠在现有海草丛的同一片区域上**（沙地 4 / 屋顶 3 / 墙面 3），
+;   不另开新地：苔藓贴地、草立着，叠在一起才读成「礁区地表 + 草丛」，
+;   各占一块反而像两样互不相干的东西。
+; ⚠️ 苔藓不摆动、法线跟面走、根部不压暗（着色器 upright = 0）；
+;   墙面苔藓**仍然要做三道净空判据**（种在屋里内墙上的苔藓和草一样会被游进空心建筑的玩家看见），
+;   免掉的只是「生长仰角 ≥ 45°」—— 它本来就该完全贴着面。
+
+[node name="MossSandNorthPlaza" type="Node3D" parent="."]
+position = Vector3(-8, -22.30, -64)
+script = ExtResource("1_weed")
+kind = 2
+radius = 7.0
+count = 90
+seed_value = 8201
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.4
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "叠在 NorthPlazaMeadow 同一片沙斑上：苔藓铺在草根之间"
+metadata/site_measure = "试种 90/90，筛沙 12"
+
+[node name="MossSandNorthWest" type="Node3D" parent="."]
+position = Vector3(-40, -22.30, -72)
+script = ExtResource("1_weed")
+kind = 2
+radius = 7.0
+count = 90
+seed_value = 8202
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.4
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "叠在 NorthWestMeadow 同一片沙斑上"
+metadata/site_measure = "试种 90/90，筛沙 263"
+
+[node name="MossSandBaseFooting" type="Node3D" parent="."]
+position = Vector3(20, -22.53, -12)
+script = ExtResource("1_weed")
+kind = 2
+radius = 7.0
+count = 90
+seed_value = 8203
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.4
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "叠在 BaseFootingGrove 同一片沙斑上（阳光房基座脚下）"
+metadata/site_measure = "试种 90/90，筛沙 142"
+
+[node name="MossSandNorthEastGate" type="Node3D" parent="."]
+position = Vector3(56, -17.69, -84)
+script = ExtResource("1_weed")
+kind = 2
+radius = 7.0
+count = 90
+seed_value = 8204
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.4
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = true
+sand_min_depth = 2.0
+metadata/site_note = "叠在 NorthEastGateTuft 同一片沙斑上（上层街口）"
+metadata/site_measure = "试种 90/90，筛沙 263"
+
+[node name="MossRoofCentre" type="Node3D" parent="."]
+position = Vector3(4, -13.43, -16)
+script = ExtResource("1_weed")
+kind = 2
+radius = 5.0
+count = 70
+seed_value = 8301
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "叠在 RoofCentre 同一片屋顶上：苔藓长在屋顶的草根之间"
+metadata/site_measure = "试种 70/70，同层"
+
+[node name="MossRoofNorthWest" type="Node3D" parent="."]
+position = Vector3(-40, -1.99, -84)
+script = ExtResource("1_weed")
+kind = 2
+radius = 5.0
+count = 70
+seed_value = 8302
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "叠在 RoofNorthWest 同一片高屋顶上"
+metadata/site_measure = "试种 70/70，同层"
+
+[node name="MossRoofSouthHigh" type="Node3D" parent="."]
+position = Vector3(16, -2.36, 12)
+script = ExtResource("1_weed")
+kind = 2
+radius = 5.0
+count = 70
+seed_value = 8303
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = true
+level_tolerance = 0.6
+metadata/site_note = "叠在 RoofSouthHigh 同一片高屋顶上"
+metadata/site_measure = "试种 70/70，同层"
+
+[node name="MossWallCentre" type="Node3D" parent="."]
+position = Vector3(6, -22.62, -24)
+script = ExtResource("1_weed")
+kind = 2
+radius = 5.5
+count = 60
+seed_value = 8401
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.4
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+metadata/site_note = "叠在 WallCentre 同一面墙上：苔藓贴在草根周围的立面上"
+metadata/site_measure = "试种 60/60，筛墙 417；实测 26/26 完全贴面、外侧净空最小 30.2 m"
+
+[node name="MossWallSouth" type="Node3D" parent="."]
+position = Vector3(18, -22.61, 30)
+script = ExtResource("1_weed")
+kind = 2
+radius = 5.5
+count = 60
+seed_value = 8402
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.4
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+metadata/site_note = "叠在 WallSouth 同一面墙上"
+metadata/site_measure = "试种 60/60，筛墙 502"
+
+[node name="MossWallSouthWest" type="Node3D" parent="."]
+position = Vector3(-48, -22.61, 48)
+script = ExtResource("1_weed")
+kind = 2
+radius = 5.5
+count = 60
+seed_value = 8403
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+wall_attach = true
+wall_max_tilt = 90.0
+wall_min_tilt = 35.0
+wall_min_height = 0.4
+wall_max_height = 9.0
+wall_sky_reach = 60.0
+wall_side_reach = 2.0
+wall_clearance = 0.24
+metadata/site_note = "叠在 WallSouthWest 同一面墙上"
+metadata/site_measure = "试种 60/60，筛墙 521"

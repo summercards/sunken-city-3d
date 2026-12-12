@@ -89,6 +89,32 @@ const SPECS := [
 		"name": "GobyShallows", "y": -18.0, "spread_width": 1.2, "closed": false,
 		"waypoints": [Vector2(-34, -40), Vector2(-34, 8)],
 	},
+	# ---- 12-11 第五轮：中段水柱散兵层 ----
+	# ⚠️ 为什么加：`tools/_probe_fish_column.gd` 实测从海床仰视时，视野里的鱼是
+	#   0–10 m 8 条 / **10–30 m 0 条** / 30–60 m 14 条 / 60–120 m 934 条。
+	#   鱼在垂直方向上分成互不相连的两团：玩家身边的街区层 251 条、90 m 外的浅层 996 条，
+	#   **中间 64 m 的水柱只有 168 条**（EmeraldCanopy / JadeRing / DeepColumn / MidwaterSway
+	#   四张薄片）。参考图 C 是「从海藻林里向上仰视，鱼在各个深度层叠交错」，缺的就是这一段。
+	#
+	# ⚠️ 高度必须与已有四条错开 ≥ 6 m（各自的 `spread_height` 约 1.3–1.6）：
+	#   已有 y = 6 / 22 / 31 / 58.5–65 → 空档只有 13 / 40 / 50。
+	# ⚠️ 只用**冷色**鱼：红光在水里被吸收得最狠，暖色下到 60 m 以下会被洗成暗褐
+	#   （`fish_species.gd`）。所以中段放青 / 绿 / 蓝。
+	{
+		"name": "MidwaterShoal", "y": 13.0, "spread_width": 2.6, "closed": true,
+		"waypoints": [Vector2(0, -44), Vector2(44, -36), Vector2(46, 0), Vector2(44, 36),
+			Vector2(0, 44), Vector2(-44, 36), Vector2(-46, 0), Vector2(-44, -36)],
+	},
+	{
+		"name": "CanopyDrift", "y": 40.0, "spread_width": 2.6, "closed": true,
+		"waypoints": [Vector2(17, -40), Vector2(40, -17), Vector2(40, 17), Vector2(17, 40),
+			Vector2(-17, 40), Vector2(-40, 17), Vector2(-40, -17), Vector2(-17, -40)],
+	},
+	{
+		"name": "UpperColumn", "y": 50.0, "spread_width": 2.6, "closed": true,
+		"waypoints": [Vector2(0, -48), Vector2(34, -34), Vector2(48, 0), Vector2(34, 34),
+			Vector2(0, 48), Vector2(-34, 34), Vector2(-48, 0), Vector2(-34, -34)],
+	},
 ]
 
 var _space: PhysicsDirectSpaceState3D

@@ -53,6 +53,24 @@ const EMITTER := "res://src/diving/fish_path_emitter.gd"
 ##
 ## **暖色鱼只放浅层**：红光在水里被吸收得最狠，y < 0 的街区层放红 / 玫红 / 橙会被洗成暗褐。
 ## 浅层（y 72–92）100% 开阔，适合暖色与结大群；街区层只放蓝 / 绿 / 银 / 深色。
+##
+## ---------------------------------------------------------------- 12-11 第四轮：散兵层
+## 用户要「鱼群的感受也要跟图片中一样。多，然后范围大，并且交错，不会现在这么密度高」。
+## **1241 → 1407 条**（22 条路线不变）。五条浅层路线从「3–4 群 × 40 条」改成
+## 「15–24 群 × 8 条 + 群心沿路径铺开」。
+## ⚠️ 做法**不是**把 `school_radius` 调大去「降密度」—— 那会让群内最近邻超 3 体长、
+## 成群判据红，实拍读成「零散几条鱼」（这一轮踩过）。正确做法是**换拓扑**：
+## 群内保持紧凑（保住成群判据与真实生态）+ 群规模减半 + 群数翻倍 + 群心沿路径铺开。
+## 画面上「密度低」是**群与群之间**的密度低，不是群内的密度低。
+## 新增发射器属性 `school_layout` / `school_layout_jitter`（见 `fish_path_emitter.gd`）。
+##
+## ---------------------------------------------------------------- 12-11 第五轮：中段水柱
+## **22 条 → 25 条，1407 → 1967 条**。加 MidwaterShoal / CanopyDrift / UpperColumn 三条。
+## ⚠️⚠️ 这一轮解决的是第四轮**没解决**的问题：`tools/_probe_fish_column.gd` 实测
+## 从海床仰视时视野里的鱼按距离是 **8 / 0 / 14 / 934 / 0**（0–10 / 10–30 / 30–60 /
+## 60–120 / 120+ m）—— 鱼在垂直方向上分成互不相连的两团（街区层 251 条、浅层 996 条），
+## **中间 64 m 的水柱只有 168 条**。参考图 C 是「从海藻林里向上仰视，鱼在各个深度
+## 层叠交错」，缺的正是这一段。详见本文件末尾三条路线的注释。
 const ROUTES := [
 	{
 		"name": "EntryRing",
@@ -152,10 +170,11 @@ const ROUTES := [
 			[Vector3(1.0, -8.0, 34.0), Vector3(-3.0, 0.0, -4.8), Vector3(3.0, 0.0, 4.8)],
 			[Vector3(9.0, -8.0, 52.0), Vector3(-1.3, 0.0, -3.0), Vector3.ZERO],
 		],
-		"species": "ocean_angelfish", "count": 32, "loop": false,
+		"species": "ocean_angelfish", "count": 96, "loop": false,
 		"spread_width": 1.8, "spread_height": 1.0, "spread_length": 5.0,
 		"speed": 0.9, "seed_value": 3751,
-		"school_size": 16, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_size": 6, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 	{
 		"name": "LowerStreet",
@@ -167,10 +186,11 @@ const ROUTES := [
 			[Vector3(-51, -17.8, 18), Vector3(0, 0, -8), Vector3(0, 0, 6)],
 			[Vector3(-52, -18.0, 28), Vector3(0, 0, -6), Vector3.ZERO],
 		],
-		"species": "clown_reef", "count": 30, "loop": false,
+		"species": "clown_reef", "count": 90, "loop": false,
 		"spread_width": 1.8, "spread_height": 1.0, "spread_length": 5.0,
 		"speed": 0.7, "seed_value": 3768,
-		"school_size": 15, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_size": 6, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 	{
 		"name": "CrossStreet",
@@ -181,10 +201,13 @@ const ROUTES := [
 			[Vector3(-4.0, -10.0, -26.0), Vector3(5.5, 0.0, -0.3), Vector3(-5.5, 0.0, 0.3)],
 			[Vector3(-6.0, -10.0, -24.0), Vector3(0.3, 0.0, -0.3), Vector3.ZERO],
 		],
-		"species": "mint_chromis", "count": 32, "loop": false,
+		"species": "mint_chromis", "count": 64, "loop": false,
 		"spread_width": 1.6, "spread_height": 0.9, "spread_length": 4.0,
 		"speed": 0.6, "seed_value": 3785,
-		"school_size": 16, "school_radius": 0.80, "school_stretch": 1.5,
+		# ⚠️ 第六轮：`school_size` 16 → 6 后 r0.80 实测 2.95 体长（判据 < 3.0）——
+		# 没翻红但**只差 0.05**，随机序列一变就红。降到 r0.70（实测 2.58）留余量。
+		"school_size": 6, "school_radius": 0.70, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 	{
 		"name": "NorthLoop",
@@ -209,10 +232,17 @@ const ROUTES := [
 			[Vector3(7.0, -8.0, 31.0), Vector3(-0.5, 0.0, 0.3), Vector3(0.5, 0.0, -0.3)],
 			[Vector3(8.0, -8.0, 29.0), Vector3(-0.5, 0.0, 0.3), Vector3(1.0, 0.0, 0.0)],
 		],
-		"species": "violet_anthias", "count": 36, "loop": true,
+		"species": "violet_anthias", "count": 120, "loop": true,
 		"spread_width": 1.6, "spread_height": 0.9, "spread_length": 4.0,
 		"speed": 0.8, "seed_value": 3802,
-		"school_size": 18, "school_radius": 0.90, "school_stretch": 1.5,
+		# ⚠️ 第六轮实验（2026-12-11）：count 36 → 120、群规模 18 → 6、沿路径铺开。
+		# 依据是 `tools/_probe_fish_visible.gd` 的实测 —— 那支探针带**可见性模型**
+		# （像素尺寸 × 雾透过率 × 遮挡），量出玩家视野里「读得出是鱼」的只有 0–39 条、
+		# 画面占用率 0–7.6%。而 NorthLoop 是「海床街心 · 平视西」机位下唯一 36 条
+		# 全部读得出的路线 —— 鱼就在玩家身边 10–20 m。
+		# ⚠️ 这是**实验**，不是定案：先看可见性读数涨不涨，再决定要不要推广到其余 7 条街道路线。
+		"school_size": 6, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 
 	# ================================================================= 12-10 新增 9 条
@@ -229,16 +259,18 @@ const ROUTES := [
 			[Vector3(-2, 82.4, -36), Vector3(-20, 0, 0), Vector3(20, 0, 0)],
 			[Vector3(34, 84.0, -6), Vector3(0, 0, -26), Vector3.ZERO],
 		],
-		"species": "sunset_butterfly", "count": 96, "loop": true,
-		"spread_width": 3.6, "spread_height": 1.8, "spread_length": 9.0,
+		"species": "sunset_butterfly", "count": 128, "loop": true,
+		"spread_width": 6.0, "spread_height": 6.0, "spread_length": 9.0,
 		"speed": 0.8, "seed_value": 4101,
-		# ⚠️ 半径从 1.25 收到 1.0：18 条 0.20 m 的鱼散在 1.5 m 里时，
-		# 群内最近邻 3.2 体长，超了「成群」判据（< 3）。大群不等于要松散。
-		# 第三轮把它拆成 6 群 × 16 条，拉伸 2.0 —— 容量窗口（_probe_school_capacity.gd）
-		# 实测 0.20 m 高身鱼单群 40 条在拉伸 2.5 下 0.30 m 就够、80 条 0.60 m，
-		# 1.0 m / 拉伸 2.0 留足余量。
-		"school_size": 16, "school_radius": 1.0, "school_spacing": 1.4,
-		"school_stretch": 2.0,
+		# 第四轮：6 群 × 16 条 → 16 群 × 8 条，铺开布局。
+		# ⚠️ 半径**不是**取合成探针窗口的最松端 —— `_probe_fish_scatter.gd` 扫的是
+		# 「8 群 × 8 条」的合成场景，正式场景是 16 群、随机序列不同，
+		# 按那个窗口取 r1.00 实测**群0 = 3.5 体长**（超 3.0 判据）。
+		# 改用 `tools/_probe_fish_safe_radius.gd` 在**正式场景**上逐群扫：
+		# r1.30→4.53✗  r1.15→4.01✗  r1.00→3.49✗  r0.90→2.84✓  → 安全半径 r0.90。
+		"school_size": 8, "school_radius": 0.90, "school_spacing": 1.4,
+		"school_stretch": 1.0,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 	{
 		"name": "RoseCloud",
@@ -251,14 +283,16 @@ const ROUTES := [
 			[Vector3(-2, 79.4, -14), Vector3(10, 0, 10), Vector3(-10, 0, -10)],
 			[Vector3(-20, 79.0, -22), Vector3(0, 0, -8), Vector3.ZERO],
 		],
-		"species": "rose_sprite", "count": 120, "loop": true,
-		"spread_width": 5.0, "spread_height": 2.2, "spread_length": 14.0,
+		"species": "rose_sprite", "count": 168, "loop": true,
+		"spread_width": 7.0, "spread_height": 6.0, "spread_length": 14.0,
 		"speed": 0.5, "seed_value": 4118,
-		# ⚠️ 半径 0.55 时群内最近邻实测 0.39 m = 3.0 体长，正好压在「成群」判据
-		# （< 3 体长）的边界上 —— 浮点一抖就红。收到 0.48 留出余量。
-		# 第三轮：0.15 m 的小鱼单群 40 条在 0.45 m 就够（实测 1.0 体长），
-		# 这里 15 群 × 8 条，半径不变、只加群数 —— 群与群靠 `spread_length` 拉开。
-		"school_size": 8, "school_radius": 0.48, "school_spacing": 1.6,
+		# 第四轮：15 群 × 8 条 → 21 群 × 8 条，铺开布局。
+		# 实拍基线里这是「抱成小球」最严重的一条：15 个小球、每个跨度只有 0.8 m，
+		# 群与群之间全是空水。
+		# ⚠️ 半径同样按**正式场景实测**收：合成探针窗口给 r0.80，正式场景 21 群实测
+		# r0.80→3.35✗  r0.70→2.72✓（`_probe_fish_safe_radius.gd`）→ 取 r0.70。
+		"school_size": 8, "school_radius": 0.70, "school_spacing": 1.6,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 		"size_jitter": 0.08,
 	},
 	{
@@ -388,10 +422,16 @@ const ROUTES := [
 			[Vector3(-53.0, -17.0, 25.0), Vector3(0.8, 0.0, -1.0), Vector3(-0.8, 0.0, 1.0)],
 			[Vector3(-54.0, -17.0, 28.0), Vector3(0.2, 0.0, -0.5), Vector3.ZERO],
 		],
-		"species": "azure_goby", "count": 60, "loop": false,
+		"species": "azure_goby", "count": 120, "loop": false,
 		"spread_width": 0.9, "spread_height": 0.5, "spread_length": 5.0,
 		"speed": 0.5, "seed_value": 4220,
-		"school_size": 15, "school_radius": 0.60, "school_stretch": 1.5, "school_spacing": 1.6,
+		# ⚠️ 第六轮（2026-12-11）：`school_size` 15 → 6 之后半径**必须跟着缩** ——
+		# `tools/_probe_fish_safe_radius.gd` 在正式场景逐群扫出：r0.60 → 群内最近邻
+		# 3.59 体长 ✗（`_probe_fish_schools_density.gd` 判据 < 3.0，SEA-DIVE-R109），
+		# r0.50 → 2.99 ✓、r0.45 → 2.46 ✓。取 r0.45：r0.50 只差 0.01 贴判据，
+		# 随机序列一变就会翻红，而本轮 `count` 还在调。
+		"school_size": 6, "school_radius": 0.45, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35, "school_spacing": 1.6,
 		"size_jitter": 0.08,
 	},
 	{
@@ -405,10 +445,11 @@ const ROUTES := [
 			[Vector3(31.0, -8.0, -18.0), Vector3(-2.7, 0.0, -3.5), Vector3(2.7, 0.0, 3.5)],
 			[Vector3(33.0, -8.0, -13.0), Vector3(-0.3, 0.0, -0.8), Vector3.ZERO],
 		],
-		"species": "ocean_angelfish", "count": 16, "loop": false,
+		"species": "ocean_angelfish", "count": 48, "loop": false,
 		"spread_width": 1.4, "spread_height": 0.8, "spread_length": 4.0,
 		"speed": 0.7, "seed_value": 4237,
-		"school_size": 16, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_size": 6, "school_radius": 0.90, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 	{
 		"name": "GobyShallows",
@@ -419,10 +460,11 @@ const ROUTES := [
 			[Vector3(-12.0, -18.0, -14.0), Vector3(0.7, 0.0, -1.8), Vector3(-0.7, 0.0, 1.8)],
 			[Vector3(-12.0, -18.0, -8.0), Vector3(0.0, 0.0, -1.0), Vector3.ZERO],
 		],
-		"species": "azure_goby", "count": 40, "loop": false,
+		"species": "azure_goby", "count": 80, "loop": false,
 		"spread_width": 1.2, "spread_height": 0.7, "spread_length": 5.0,
 		"speed": 0.5, "seed_value": 4254,
-		"school_size": 10, "school_radius": 0.50, "school_stretch": 1.5, "school_spacing": 1.6,
+		"school_size": 6, "school_radius": 0.50, "school_stretch": 1.5,
+		"school_layout": 1, "school_layout_jitter": 0.35, "school_spacing": 1.6,
 		"size_jitter": 0.08,
 	},
 
@@ -455,12 +497,15 @@ const ROUTES := [
 			[Vector3(2, 81.0, -38), Vector3(12, 0, -4), Vector3(-12, 0, 4)],
 			[Vector3(-30, 80.0, -44), Vector3(10, 0, 6), Vector3.ZERO],
 		],
-		"species": "lemon_tetra", "count": 90, "loop": true,
-		"spread_width": 3.4, "spread_height": 1.6, "spread_length": 10.0,
+		"species": "lemon_tetra", "count": 120, "loop": true,
+		"spread_width": 6.0, "spread_height": 6.0, "spread_length": 10.0,
 		"speed": 0.6, "seed_value": 4288,
-		# ⚠️ 半径 0.55 时群内最近邻实测 0.39 m = 3.0 体长，正好压在「成群」判据
-		# （< 3 体长）的边界上 —— 浮点一抖就红。收到 0.48 留出余量。
-		"school_size": 15, "school_radius": 0.48, "school_stretch": 1.5, "school_spacing": 1.6,
+		# 第四轮：6 群 × 15 条 → 15 群 × 8 条，铺开布局。
+		# 0.13 m 的小鱼 8 条一档的窗口是 r0.30（近邻 1.3）到 r0.60（近邻 2.3）——
+		# ⚠️ 小鱼的最松端反而小（体长短，3 体长的绝对距离就小）。
+		# 取 0.60（比原来 0.48 松一档），群数翻倍多铺开一倍范围。
+		"school_size": 8, "school_radius": 0.60, "school_stretch": 1.0, "school_spacing": 1.6,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 		"size_jitter": 0.08,
 	},
 
@@ -487,13 +532,26 @@ const ROUTES := [
 			[Vector3(-10, 73.2, 52), Vector3(4, 0, 14), Vector3(-4, 0, -14)],
 			[Vector3(-14, 73.6, 22), Vector3(12, 0, 6), Vector3.ZERO],
 		],
-		"species": "mint_chromis", "count": 160, "loop": true,
-		"spread_width": 2.6, "spread_height": 1.5, "spread_length": 10.0,
+		"species": "mint_chromis", "count": 192, "loop": true,
+		"spread_width": 5.0, "spread_height": 5.0, "spread_length": 10.0,
 		"speed": 0.6, "seed_value": 4305,
-		# 4 群 × 40 条。0.24 m 的鱼 40 条在拉伸 2.5 下要 0.45 m（实测 0.9 体长）；
-		# 取 0.70 留一档余量。拉伸 2.5 = 群沿行进方向拉成长流，横向只有 0.70 m。
-		"school_size": 40, "school_radius": 0.70, "school_stretch": 2.5,
+		# 第四轮（用户 2026-12-11：「多，然后范围大，并且交错，不会现在这么密度高」）。
+		# ⚠️ 实拍基线：40 条挤成一个球、群与群之间全是空水 —— 群内过密、群外太空。
+		# 参考图 C 要的是「上百条小鱼极度松散地散布在整个水体里，不抱团、不成球」。
+		#
+		# 做法**不是**把半径调大去「降密度」（那会让群内近邻超 3 体长、成群判据红，
+		# 实拍读成零散几条鱼 —— 上一轮踩过）。而是换拓扑：
+		#   · 群规模 40 → 8（`school_size`）；
+		#   · 群数 4 → 24（`count` 160 → 192，条数仍然更多）；
+		#   · 群心**沿路径铺开**（`school_layout = 1`），不再纯随机扎堆；
+		#   · 半径取可行窗口的**最松端**（`tools/_probe_fish_scatter.gd` 实测 0.24 m 的鱼
+		#     8 条一档：最小 0.30 m（近邻 0.8 体长）到最大 1.30 m（近邻 2.6 体长））。
+		#
+		# ⚠️ 实测群间最小间距：随机布局只有 **1.0–1.7 体长**（20 群挤在 14 m 里必然扎堆），
+		# 铺开布局拉到 **60–217 体长** —— 这才是「交错不抱团」的关键。
+		"school_size": 8, "school_radius": 1.00, "school_stretch": 1.0,
 		"school_spacing": 1.5, "size_jitter": 0.10,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 	{
 		"name": "SilverRush",
@@ -505,13 +563,130 @@ const ROUTES := [
 			[Vector3(70, 84.4, -42), Vector3(10, 0, 8), Vector3(-10, 0, -8)],
 			[Vector3(48, 85.0, -44), Vector3(10, 0, 6), Vector3.ZERO],
 		],
-		"species": "silver_fusilier", "count": 120, "loop": true,
-		"spread_width": 2.4, "spread_height": 1.4, "spread_length": 9.0,
+		"species": "silver_fusilier", "count": 144, "loop": true,
+		"spread_width": 6.0, "spread_height": 6.0, "spread_length": 9.0,
 		"speed": 1.2, "seed_value": 4322,
-		# 3 群 × 40 条。0.38 m 的鱼 40 条在拉伸 2.5 下要 1.00 m（实测 1.2 体长）；
-		# 取 1.20 留一档余量。
-		"school_size": 40, "school_radius": 1.20, "school_stretch": 2.5,
+		# 第四轮：3 群 × 40 条 → 18 群 × 8 条，铺开布局。
+		#
+		# ⚠️ 旧注释说「0.38 m 的银梅鲷**球形群放不下**，必须拉伸 ≥ 1.5」——
+		# **那个结论是错的**：`_probe_fish_scatter.gd` 第一版把「SAT 失败（半径太小）」
+		# 和「成群度超界（半径太大）」写进同一个 `break`，于是最小半径 r0.30 一失败
+		# 就整行报 ✗。修掉之后实测拉伸 1.0 下 r0.60·1.0 → r1.30·2.0 完全可行。
+		# 这里保留拉伸 1.5 只是因为 r1.00·1.5 已过正式场景逐群扫（`_probe_fish_safe_radius.gd`），
+		# 换拉伸等于换形状、要重扫 —— 不是因为球形放不下。
+		"school_size": 8, "school_radius": 1.00, "school_stretch": 1.5,
 		"school_spacing": 1.5, "size_jitter": 0.10,
+		"school_layout": 1, "school_layout_jitter": 0.35,
+	},
+
+	# ================================================================= 12-11 第五轮：中段水柱散兵层
+	# 用户要「鱼群的感受也要跟图片中一样。多，然后范围大，并且交错，不会现在这么密度高」。
+	#
+	# ⚠️⚠️ 为什么是「补中段」而不是「再加浅层」：`tools/_probe_fish_column.gd` 实测
+	# 从海床仰视时，视野里的鱼按距离是 **8 / 0 / 14 / 934 / 0**（0–10 / 10–30 / 30–60 /
+	# 60–120 / 120+ m）。鱼在垂直方向上分成互不相连的两团：玩家身边的街区层 251 条、
+	# 90 m 外的浅层 996 条，**中间 64 m 的水柱只有 168 条**（EmeraldCanopy / JadeRing /
+	# DeepColumn / MidwaterSway 四张薄片）。参考图 C 是「从海藻林里向上仰视，上百条小鱼
+	# 极度松散地散布在整个水体里，前后层叠交错」—— 缺的正是这一段。
+	#
+	# 三条路线都由 `tools/_probe_fish_solve_routes.gd` 在**真实碰撞体**上解出（A* → RDP →
+	# Catmull-Rom → 按真实扫掠半径复核），**被挡 0 处**。控制点不是手摆的。
+	#   · 高度与已有四条错开 ≥ 6 m：已有 y = 6 / 22 / 31 / 58.5–65。
+	#   · ⚠️ `spread_width` 第五轮已撑开（求解时是 2.6，现为 4.0 / 3.6 / 4.2）——
+	#     依据是 `tools/_probe_fish_envelope_room.gd` 在真实碰撞体上量出的**最大通畅半径**
+	#     MidwaterShoal r6.0 / CanopyDrift r5.0 / UpperColumn r6.0，
+	#     撑开后的扫掠半径（宽 + 0.6 = 4.6 / 4.2 / 4.8）都还在这个上限之内。
+	#     ⚠️ 再往上撑之前必须重跑那支探针 —— 求解器只按旧的 3.2 m 验过路线本身。
+	#   · 只用**冷色**鱼：红光在水里被吸收得最狠，暖色下到 60 m 以下会被洗成暗褐
+	#     （`fish_species.gd`）。所以中段放青 / 绿 / 蓝。
+	#
+	# ⚠️ 半径取 `_probe_fish_scatter.gd`（铺开布局 / 拉伸 1.0 / 间距 1.3 / 8 条一档）
+	# 量出的可行窗口**最松端** —— 参考图要的是「松散铺满、不抱团」：
+	#   mint_chromis   0.24 m  r0.40·1.0 → r1.00·2.1
+	#   emerald_wrasse 0.40 m  r0.60·1.0 → r1.30·1.9
+	#   blue_tang      0.42 m  r0.80·1.2 → r1.30·1.8
+	# ⚠️ 合成探针的窗口只是**必要条件**：正式场景群数更多、随机序列不同，
+	# 还要过 `tools/_probe_fish_safe_radius.gd` 在正式场景上逐群扫。
+	{
+		"name": "MidwaterShoal",
+		"note": "街区正上方 31 m：薄荷光鳃鱼一小撮一小撮地飘满整圈，抬头就有一层",
+		"points": [
+			[Vector3(0.0, 13.0, -44.0), Vector3(-7.3, 0.0, 1.3), Vector3(7.3, 0.0, -1.3)],
+			[Vector3(27.0, 13.0, -44.0), Vector3(-7.3, 0.0, -1.3), Vector3(7.3, 0.0, 1.3)],
+			[Vector3(44.0, 13.0, -36.0), Vector3(-3.2, 0.0, -12.7), Vector3(3.2, 0.0, 12.7)],
+			[Vector3(46.0, 13.0, 32.0), Vector3(0.0, 0.0, -12.0), Vector3(0.0, 0.0, 12.0)],
+			[Vector3(44.0, 13.0, 36.0), Vector3(4.8, 0.0, -0.7), Vector3(-4.8, 0.0, 0.7)],
+			[Vector3(17.0, 13.0, 36.0), Vector3(7.2, 0.0, -1.3), Vector3(-7.2, 0.0, 1.3)],
+			[Vector3(1.0, 13.0, 44.0), Vector3(7.3, 0.0, -1.3), Vector3(-7.3, 0.0, 1.3)],
+			[Vector3(-27.0, 13.0, 44.0), Vector3(7.5, 0.0, 1.3), Vector3(-7.5, 0.0, -1.3)],
+			[Vector3(-44.0, 13.0, 36.0), Vector3(3.2, 0.0, 12.7), Vector3(-3.2, 0.0, -12.7)],
+			[Vector3(-46.0, 13.0, -32.0), Vector3(0.0, 0.0, 12.0), Vector3(0.0, 0.0, -12.0)],
+			[Vector3(-44.0, 13.0, -36.0), Vector3(-4.8, 0.0, 0.7), Vector3(4.8, 0.0, -0.7)],
+			[Vector3(-17.0, 13.0, -36.0), Vector3(-7.3, 0.0, 1.3), Vector3(7.3, 0.0, -1.3)],
+			[Vector3(0.0, 13.0, -44.0), Vector3(-7.3, 0.0, 1.3), Vector3(7.3, 0.0, -1.3)],
+		],
+		"species": "mint_chromis", "count": 224, "loop": true,
+		"spread_width": 4.0, "spread_height": 4.0, "spread_length": 9.0,
+		"speed": 0.6, "seed_value": 4339,
+		"school_size": 8, "school_radius": 1.00, "school_stretch": 1.0,
+		"school_spacing": 1.3, "size_jitter": 0.10,
+		"school_layout": 1, "school_layout_jitter": 0.35,
+	},
+	{
+		"name": "CanopyDrift",
+		"note": "城市上方 58 m：翠绿隆头鱼一小撮一小撮地绕行，仰视时与下面那层错开",
+		"points": [
+			[Vector3(17.0, 40.0, -40.0), Vector3(-9.5, 0.0, -3.8), Vector3(9.5, 0.0, 3.8)],
+			[Vector3(40.0, 40.0, -17.0), Vector3(-3.8, 0.0, -9.5), Vector3(3.8, 0.0, 9.5)],
+			[Vector3(40.0, 40.0, 17.0), Vector3(0.5, 0.0, -6.5), Vector3(-0.5, 0.0, 6.5)],
+			[Vector3(37.0, 40.0, 22.0), Vector3(0.7, 0.0, -1.8), Vector3(-0.7, 0.0, 1.8)],
+			[Vector3(36.0, 40.0, 28.0), Vector3(1.3, 0.0, -2.2), Vector3(-1.3, 0.0, 2.2)],
+			[Vector3(29.0, 40.0, 35.0), Vector3(3.0, 0.0, -2.0), Vector3(-3.0, 0.0, 2.0)],
+			[Vector3(18.0, 40.0, 40.0), Vector3(7.7, 0.0, -0.8), Vector3(-7.7, 0.0, 0.8)],
+			[Vector3(-17.0, 40.0, 40.0), Vector3(9.7, 0.0, 3.8), Vector3(-9.7, 0.0, -3.8)],
+			[Vector3(-40.0, 40.0, 17.0), Vector3(3.8, 0.0, 9.5), Vector3(-3.8, 0.0, -9.5)],
+			[Vector3(-40.0, 40.0, -17.0), Vector3(-3.8, 0.0, 9.5), Vector3(3.8, 0.0, -9.5)],
+			[Vector3(-17.0, 40.0, -40.0), Vector3(-9.5, 0.0, 3.8), Vector3(9.5, 0.0, -3.8)],
+			# ⚠️ 闭合点必须与**首点完全一致**（位置 / 入手柄 / 出手柄都相同），
+			# 这样闭合处的切线才平滑衔接首点的出手柄方向。抄错成求解器的
+			# `last_out` 会让最后一段甩出一个钩。
+			[Vector3(17.0, 40.0, -40.0), Vector3(-9.5, 0.0, -3.8), Vector3(9.5, 0.0, 3.8)],
+		],
+		"species": "emerald_wrasse", "count": 160, "loop": true,
+		"spread_width": 3.6, "spread_height": 3.4, "spread_length": 9.0,
+		"speed": 0.8, "seed_value": 4356,
+		"school_size": 8, "school_radius": 1.30, "school_stretch": 1.0,
+		"school_spacing": 1.3, "size_jitter": 0.10,
+		"school_layout": 1, "school_layout_jitter": 0.35,
+	},
+	{
+		"name": "UpperColumn",
+		"note": "城市上方 68 m：蓝吊一小撮一小撮地盘旋，与浅层那几条隔着一段空水",
+		"points": [
+			[Vector3(0.0, 50.0, -48.0), Vector3(-5.7, 0.0, 2.3), Vector3(5.7, 0.0, -2.3)],
+			[Vector3(4.0, 50.0, -48.0), Vector3(-5.7, 0.0, -2.3), Vector3(5.7, 0.0, 2.3)],
+			[Vector3(34.0, 50.0, -34.0), Vector3(-5.0, 0.0, -3.0), Vector3(5.0, 0.0, 3.0)],
+			[Vector3(34.0, 50.0, -30.0), Vector3(-2.3, 0.0, -5.5), Vector3(2.3, 0.0, 5.5)],
+			[Vector3(48.0, 50.0, -1.0), Vector3(-2.3, 0.0, -5.7), Vector3(2.3, 0.0, 5.7)],
+			[Vector3(48.0, 50.0, 4.0), Vector3(2.3, 0.0, -5.8), Vector3(-2.3, 0.0, 5.8)],
+			[Vector3(34.0, 50.0, 34.0), Vector3(3.0, 0.0, -5.0), Vector3(-3.0, 0.0, 5.0)],
+			[Vector3(30.0, 50.0, 34.0), Vector3(5.5, 0.0, -2.3), Vector3(-5.5, 0.0, 2.3)],
+			[Vector3(1.0, 50.0, 48.0), Vector3(5.7, 0.0, -2.3), Vector3(-5.7, 0.0, 2.3)],
+			[Vector3(-4.0, 50.0, 48.0), Vector3(5.8, 0.0, 2.3), Vector3(-5.8, 0.0, -2.3)],
+			[Vector3(-34.0, 50.0, 34.0), Vector3(5.0, 0.0, 3.0), Vector3(-5.0, 0.0, -3.0)],
+			[Vector3(-34.0, 50.0, 30.0), Vector3(2.3, 0.0, 5.5), Vector3(-2.3, 0.0, -5.5)],
+			[Vector3(-48.0, 50.0, 1.0), Vector3(2.3, 0.0, 5.7), Vector3(-2.3, 0.0, -5.7)],
+			[Vector3(-48.0, 50.0, -4.0), Vector3(-2.3, 0.0, 5.8), Vector3(2.3, 0.0, -5.8)],
+			[Vector3(-34.0, 50.0, -34.0), Vector3(-3.0, 0.0, 5.0), Vector3(3.0, 0.0, -5.0)],
+			[Vector3(-30.0, 50.0, -34.0), Vector3(-5.7, 0.0, 2.3), Vector3(5.7, 0.0, -2.3)],
+			[Vector3(0.0, 50.0, -48.0), Vector3(-5.7, 0.0, 2.3), Vector3(5.7, 0.0, -2.3)],
+		],
+		"species": "blue_tang", "count": 176, "loop": true,
+		"spread_width": 4.2, "spread_height": 4.2, "spread_length": 9.0,
+		"speed": 0.9, "seed_value": 4373,
+		"school_size": 8, "school_radius": 1.30, "school_stretch": 1.0,
+		"school_spacing": 1.3, "size_jitter": 0.10,
+		"school_layout": 1, "school_layout_jitter": 0.35,
 	},
 ]
 
@@ -572,6 +747,11 @@ func run() -> void:
 			emitter.set("school_stretch", float(spec["school_stretch"]))
 		if spec.has("size_jitter"):
 			emitter.set("size_jitter", float(spec["size_jitter"]))
+		# 第四轮新增：群心沿路径铺开（默认 0 = 随机，逐位不变）。
+		if spec.has("school_layout"):
+			emitter.set("school_layout", int(spec["school_layout"]))
+		if spec.has("school_layout_jitter"):
+			emitter.set("school_layout_jitter", float(spec["school_layout_jitter"]))
 		emitter.set("near_distance", 18.0)
 		emitter.set("mid_distance", 55.0)
 		emitter.set_meta("route_note", String(spec["note"]))
