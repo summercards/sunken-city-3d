@@ -6,9 +6,11 @@ const AvatarCatalog = preload("res://src/avatar/avatar_catalog.gd")
 const AvatarProfile = preload("res://src/avatar/avatar_profile.gd")
 const DialogueRunner = preload("res://src/npc/npc_dialogue_runner.gd")
 const Visits = preload("res://src/npc/npc_visits.gd")
+const KeepsakeGifts = preload("res://src/npc/npc_keepsake_gifts.gd")
 const StoryGuide = preload("res://src/npc/npc_story_guide.gd")
 const Items = preload("res://src/inventory/item_db.gd")
 static var _data: Dictionary = {}
+static var _gift_items: Dictionary = {}
 
 static func _load() -> void:
 	if not _data.is_empty(): return
@@ -108,8 +110,29 @@ static func correspondent(host: String) -> String:
 	for row in _data.roster.npcs:
 		if row.get("relay_via") == host: return row.id
 	return ""
+
 static func item_ids() -> Array:
 	return Items.definition_ids().filter(func(id: String) -> bool: return not Items.is_currency(id))
+
+## 委托仍只认定义 ID。赠礼单独按背包实物建索引，普通物品没有收藏品基 ID。
+static func _load_gifts() -> void:
+	if not _gift_items.is_empty(): return
+	for base in item_ids():
+		if not Items.is_keepsake(base):
+			_gift_items[base] = ""
+			continue
+		for condition in ["intact", "repaired"]:
+			var id := Items.keepsake_id(base, condition)
+			if not id.is_empty() and Items.get_item(id).get("condition") == condition:
+				_gift_items[id] = base
+
+static func gift_ids() -> Array:
+	_load_gifts()
+	return _gift_items.keys()
+
+static func keepsake_gift_base(item_id: String) -> String:
+	_load_gifts()
+	return _gift_items.get(item_id, "")
 
 static func _find(rows: Array, id: String) -> Dictionary:
 	for row in rows:
@@ -271,6 +294,8 @@ static func validate() -> String:
 			if not found: return "%s 外观ID无效：%s=%s" % [row.id, slot, row.appearance[slot]]
 		var profile_error := AvatarProfile.validate_snapshot(profile(row.id))
 		if profile_error != "": return profile_error
+		var favorite := KeepsakeGifts.favorite(row.id)
+		if favorite not in allowed_items or not Items.is_keepsake(favorite): return "缺少认礼物件：" + row.id
 		if not fields(row.tastes, ["love", "like", "dislike", "hate"]): return "喜好字段无效"
 		var tasted := {}
 		for taste in row.tastes:

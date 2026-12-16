@@ -109,6 +109,18 @@ class CollectibleTests(unittest.TestCase):
             self.assertEqual(cli.main(['list']), 0)
         self.assertTrue(all(len(line.split('\t')) == 5 for line in out.getvalue().splitlines()))
 
+    def test_repaired_only_from_valid_recipe(self):
+        recipe = {'inspect': '检查', 'reply': '修好', 'worn': {'wood': 1}, 'broken': {'parts': 2}}
+        self.assertEqual(cli.row_errors(dict(mug(), repair=recipe), set()), [])
+        for bad in [{}, {'parts': True}, {'parts': -1}, {'glass': 1.2}, {'coins': 1}, {'unknown': 1}]:
+            self.assertTrue(cli.repair_errors(dict(recipe, broken=bad)))
+        self.assertTrue(cli.repair_errors(dict(recipe, reply='')))
+        self.assertTrue(cli.repair_errors(dict(recipe, bonus={})))
+        prices = {p['id']: p['price'] for p in cli.collectible_prices(mug())}
+        self.assertEqual(prices['keepsake_mug_repaired'], prices['keepsake_mug'])
+        with patch.object(cli, 'ordinary_ids', return_value=['keepsake_mug_repaired']):
+            self.assertIn('键冲突 keepsake_mug_repaired', '\n'.join(cli.check([mug()], [])))
+
     def test_variant_collision_and_duplicate_rank(self):
         row = mug()
         row['dive'] = {'rank': 80, 'weights': {'dive_home_seabed': 9}, 'home_span_m': 1.73}

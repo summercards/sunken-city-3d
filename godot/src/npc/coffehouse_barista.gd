@@ -198,6 +198,7 @@ static func conversation(world: Dictionary, revisiting: bool) -> Array:
 	if str(world.get("weather", "clear")) == "rain":
 		intro = "回来啦，往篷里坐，别让雨淋着。" if revisiting else "往篷里坐吧，我叫%s。雨打在棚布上，跟旧船靠岸的声儿很像。" % DISPLAY_NAME
 		tide = "遇上雨，我就听棚布上的水声辨风向。窗边先响，就去船尾看看吊绳有没有松。"
+	if world.get("letter_reply", "") != "": intro = world.letter_reply
 	var invitation := "我习惯留一把空凳。你想聊两句，还是就坐一会儿？"
 	if not revisiting and world.get("unread_ticket", false):
 		invitation = "船票上那只杯子是我画的。你外婆给了我一颗糖，说你下了末班船，准想找个地方坐坐。这把凳一直空着呢。"

@@ -75,7 +75,7 @@ func notebook() -> void:
 	check(ticket().active and ticket().count == 0 and ticket().next == CAPTAIN and ticket().closing.is_empty(), "blank ticket before conversations")
 	check(main._first_note._label.text.contains("选种") and main._first_note._label.text.contains("邻居"), "greeting invitation coexists with planting")
 	await tap(KEY_N)
-	if not check(book.is_visible_in_tree() and book.entries.size() == 5 and book.entries[4].id == "return_ticket", "N: fifth overview card"): return
+	if not check(book.is_visible_in_tree() and book.entries.size() == 6 and book.entries[4].id == "return_ticket" and book.entries[5].id == "ninth_picture", "N: fifth card ticket, sixth independent letter"): return
 	await click(book.cards[4])
 	check(book.selected == "return_ticket" and book.detail_facts.text.contains("船老大"), "suggested first stop")
 	await shot("overview")
@@ -396,7 +396,7 @@ func run() -> void:
 	var days = main.first_days
 	main._place_new_traveler()
 	var legacy: Dictionary = main.hud._notebook_snapshot()
-	check(not days.active() and legacy.overview.size() == 4 and legacy.ticket.size() == 8, "inactive save: addresses only")
+	check(not days.active() and legacy.overview.size() == 5 and legacy.overview[4].action == "story:open" and legacy.ticket.size() == 8, "inactive save: opt-in only, addresses remain")
 	var bad := Days.empty()
 	bad.stage = "life"
 	bad.events.barista = false

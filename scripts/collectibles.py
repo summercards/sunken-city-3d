@@ -25,8 +25,8 @@ ACTION_HOST = 'godot/src/bootstrap/main.gd'
 HOME_LAYOUT = 'godot/scenes/underwater/sunroom_region/keepsake_layout.tscn'
 DIVE_ATLAS = 'docs/features/dive/atlas/v01/index.json'
 HOME_POOL = 'dive_home_seabed'
-CONDITION_LABELS = {'intact': '完好', 'worn': '老旧', 'broken': '破损'}
-CONDITION_PRICE = {'intact': 1.0, 'worn': 0.62, 'broken': 0.28}
+CONDITION_LABELS = {'intact': '完好', 'worn': '老旧', 'broken': '破损', 'repaired': '已修复'}
+CONDITION_PRICE = {'intact': 1.0, 'worn': 0.62, 'broken': 0.28, 'repaired': 1.0}
 MODEL_MEDIA_ROOT = 'outputs/collectibles/model'
 LOCATION_MEDIA_ROOT = 'outputs/collectibles/locations'
 HOME_MIN_SPAN_M = 1.70
@@ -48,7 +48,7 @@ ASSET_ID = re.compile(r'SEA-ITEM-[A-Z0-9]+(?:-[A-Z0-9]+)*')
 SHA = re.compile(r'[0-9a-f]{64}')
 TRACKED = {'source': 'source_sha256', 'runtime_path': 'runtime_sha256', 'prefab': 'prefab_sha256'}
 SCHEMA = {'id', 'label', 'asset_id', 'model', 'family', 'brief', 'prefab', 'icon', 'color', 'sell',
-          'mass', 'stack', 'capabilities', 'dive', 'electronic'}
+          'mass', 'stack', 'capabilities', 'dive', 'electronic', 'repair'}
 ROTOR_METADATA = ('metadata/rotor_node', 'metadata/rotor_center_m', 'metadata/rotor_axis')
 
 
@@ -112,6 +112,7 @@ def home_markers():
     rows = []
     for match in pattern.finditer(layout):
         item_id = match.group('item')
+        require(not item_id.endswith('_repaired'), '已修复件不能在海底自然生成')
         base_id = item_id.removesuffix('_worn').removesuffix('_broken')
         x, y, z = (float(match.group(axis)) for axis in ('x', 'y', 'z'))
         condition = 'intact' if item_id == base_id else ('worn' if item_id.endswith('_worn') else 'broken')
@@ -249,7 +250,7 @@ def asset_id(model):
 
 
 def variants(base):
-    return base, base + '_worn', base + '_broken'
+    return base, base + '_worn', base + '_broken', base + '_repaired'
 
 
 def load_tables():
@@ -322,6 +323,20 @@ def action_errors(caps, registered=None):
     return errors
 
 
+def repair_errors(recipe):
+    if not isinstance(recipe, dict) or set(recipe) != {'worn', 'broken', 'inspect', 'reply'}:
+        return ['repair 必须声明 worn、broken、inspect、reply']
+    materials = {item['id'] for item in objects(read_object(ROOT / ITEMS), 'items')
+                 if item.get('category') == 'material'}
+    errors = [f'repair.{key} 必须是非空文本' for key in ('inspect', 'reply') if not text(recipe[key])]
+    for grade in ('worn', 'broken'):
+        cost = recipe[grade]
+        if not isinstance(cost, dict) or not cost or any(
+                key not in materials or not integer(amount, 1) or amount > 999 for key, amount in cost.items()):
+            errors.append(f'repair.{grade} 只能用已登记材料，数量须为 1–999 的整数')
+    return errors
+
+
 def row_errors(row, map_ids, registered=None):
     errors = []
     for key in sorted(row.keys() - SCHEMA):
@@ -332,8 +347,8 @@ def row_errors(row, map_ids, registered=None):
     model = row.get('model')
     if not matches(SLUG, model) or row.get('id') != f'keepsake_{model}':
         errors.append('model 必须是小写标识，id 必须是 keepsake_<model>')
-    elif model.endswith(('_worn', '_broken')):
-        errors.append('model 不能以品相后缀 _worn 或 _broken 结尾')
+    elif model.endswith(('_worn', '_broken', '_repaired')):
+        errors.append('model 不能以品相后缀 _worn、_broken 或 _repaired 结尾')
     if not matches(ASSET_ID, row.get('asset_id')):
         errors.append('asset_id 格式无效')
     if not matches(r'#[a-fA-F0-9]{6}', row.get('color')):
@@ -345,6 +360,8 @@ def row_errors(row, map_ids, registered=None):
     if type(row.get('electronic')) is not bool:
         errors.append('electronic 必须是布尔值')
     errors.extend(action_errors(row.get('capabilities'), registered))
+    if 'repair' in row:
+        errors.extend(repair_errors(row['repair']))
     if 'dive' not in row:
         return errors
     dive = row['dive']
@@ -435,6 +452,8 @@ def check(rows, assets):
         if text(row.get('id')):
             for variant in variants(row['id'])[1:]:
                 owners[variant.casefold()].add(owner)
+        if 'repair' not in row:
+            errors.append(f'{owner}: 正式件须声明 repair')
         errors.extend(f'{owner}: {error}' for error in row_errors(row, map_ids, registered))
         dive = row.get('dive')
         if isinstance(dive, dict) and integer(dive.get('rank')):
@@ -583,7 +602,7 @@ def output_root():
 def new_plan(item, version, name, family, rows, assets):
     require(text(name) and text(family), f'未注册收藏品 {item!r}：草稿须同时提供 --name 与 --family')
     proposed = paths(item, version)
-    require(not item.endswith(('_worn', '_broken')), '新件 model 不能以品相后缀 _worn 或 _broken 结尾')
+    require(not item.endswith(('_worn', '_broken', '_repaired')), '新件 model 不能以品相后缀 _worn、_broken 或 _repaired 结尾')
     aid = asset_id(item)
     aliases = {item, aid.casefold(), *variants(f'keepsake_{item}')}
     used = {key.casefold() for row in rows for key in keys(row) if text(key)}
@@ -615,6 +634,8 @@ def make_plan(item, version, rows, assets, *, name=None, family=None, draft=Fals
         require(not errors, '；'.join(errors))
         validate_wrapper(model, asset, manifest, caps, ROOT)
         result = {key: row[key] for key in ('id', 'model', 'asset_id', 'label', 'family', 'brief', 'capabilities')}
+        if 'repair' in row:
+            result['repair'] = row['repair']
         if 'dive' in row:
             result['dive'] = row['dive']
         result.update(version=version, registered=True, official_paths=proposed,

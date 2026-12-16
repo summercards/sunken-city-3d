@@ -18,6 +18,7 @@
   "code_paths": [
     "scripts",
     "godot/tests",
+    "godot/tools/record_dive_entry.gd",
     "tests"
   ],
   "verification": [
@@ -30,7 +31,8 @@
     "framework-modules",
     "framework-integration",
     "save-protection",
-    "visual-weather"
+    "visual-weather",
+    "visual-dive-entry-video"
   ]
 }
 ```
@@ -254,3 +256,30 @@ B4发行包/许可闭包、设备/跨平台、长期生命周期/性能仍未完
 承接 SEA-QUALITY-R01/R03/R04/R05。首拍发现长页返回不可见、答后马上重邀，补固定返回、问答中断与收尾验证后复拍。末版 17 个 headless、4 个实窗入口，共 12,866 项断言，全部 exit 0，预期和意外错误均为空，201 条警告。实窗留 85 图，抽查关键界面；两档大窗口实拍受限高，未验证全尺寸实窗、跨设备或发行包。
 
 [交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)
+
+## 2026-12-16 · 功能交付随附实机验收录像
+
+| 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-QUALITY-R06 | 功能交付在专项后使用当版和隔离数据实录并回看成片。受阻时说明缺失和原因，不以图、日志或旧片替代。本次新增 `visual-dive-entry-video` 实窗入口，以正常游戏输入驱动，`--nosave`，24 fps 连续写视口及同帧状态，另行编码。 | 本次新布局实录 28 项、exit 0，14 条警告，无预期或意外错误。H.264 MP4 静音、未剪辑，57.21 秒；完整解码 exit 0，1,373 帧时间戳连续，近黑段只在换图圆幕内。已从成片抽查入水、波光、开箱、深街及两次拾取，见[视频、核验与限制](../../development/2026-12-16_dive_pickup_spacing.md#video)。 |
+
+## 2026-12-16 · 只追加的功能登记与本版验收
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-QUALITY-R07 | `check_feature_contracts.ledger_meta` 读取同一账本的有序修订；旧格式不变。`run_verification.py` 增加修理、认礼、手记、成对重启与 24 fps 录像入口。按 R06 在修复水下错拾后重录，解码回看 48 帧样本；12 章，静音。 | 工程门禁 21/0。`visual-keepsake-story-video` 282/0，[成片与范围](../../development/2026-12-16_keepsake_story.md#video)。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-QUALITY",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/tools/record_keepsake_story.gd"
+  ],
+  "verification": [
+    "visual-keepsake-story-video",
+    "ninth-picture-restart"
+  ]
+}
+```

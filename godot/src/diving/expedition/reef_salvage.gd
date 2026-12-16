@@ -5,15 +5,15 @@ const CASE = preload("res://scenes/underwater/dive_supplies/supply_case.tscn")
 const LABELS := {"oxygen": "便携氧气瓶", "regulator": "节氧调节器", "net": "扩网盘"}
 const POINTS := [
 	["vent", Vector3(6,49.96,12), -0.24],
-	["oxygen", Vector3(10,49.96,14), 0.33],
-	["regulator", Vector3(-4,49.96,4), -0.63],
-	["net", Vector3(23,49.96,1), 0.28],
+	["oxygen", Vector3(22.3,49.964,24.3), 0.33],
+	["regulator", Vector3(-5.7,49.964,-9.7), -0.63],
+	["net", Vector3(36.3,0.955,-35.7), 0.28],
 	["vent", Vector3(-18,2.05,10), 0.73],
 	["oxygen", Vector3(-30,5.13,6), -0.84],
 	["vent", Vector3(-38,-14.05,28), 1.1],
 	["oxygen", Vector3(-10,5.49,40), 0.85],
 	["vent", Vector3(0,-8.46,-16), -1.35],
-	["oxygen", Vector3(-12,0.13,-28), 0.13]
+	["oxygen", Vector3(-13.7,0.127,-31.7), 0.13]
 ]
 var trip
 var stations: Dictionary = {}

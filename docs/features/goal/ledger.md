@@ -109,3 +109,9 @@ track_goal / goal_info / goal_complete / to_dict / from_dict；resources_changed
 | SEA-GOAL-R10 | `ReturnTicket` 在已问候卡片分行提示停船按键、找谁聊聊与给谁捎信，仍由居民判断双方初见。船老大与豆豆两条路线见 `npc-visits` 736/0、`visual-npc-visits` 682/0；`return-ticket` 239/0、`visual-return-ticket` 268/0。 |
 
 [交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)
+
+## 2026-12-16 · 八人船票与独立手记
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-GOAL-R11 | `ReturnTicket.snapshot` 接受旧档开启和咖啡屋完成事实，邻居仍为八人。首程档总目录第五张船票、第六张手记，旧档未开启时第五张是邀请。 | `return-ticket` 239/0、`first-days` 185/0、`ninth-picture` 32/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

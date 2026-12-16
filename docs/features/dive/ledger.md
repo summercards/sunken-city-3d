@@ -56,7 +56,9 @@
     "godot/tests/test_first_dive.gd",
     "godot/tests/test_reef_trip.gd",
     "godot/tests/test_capture_outfit.gd",
-    "godot/tests/test_tide_interface.gd"
+    "godot/tests/test_tide_interface.gd",
+    "godot/tests/test_dive_pickup_spacing.gd",
+    "godot/tools/record_dive_entry.gd"
   ],
   "verification": [
     "visual-first-dive",
@@ -65,6 +67,8 @@
     "visual-diver-touch",
     "visual-tide-interface",
     "dive-supplies",
+    "dive-pickup-spacing",
+    "visual-dive-entry-video",
     "dive-control",
     "visual-dive-control",
     "dive-transition",
@@ -739,3 +743,17 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 | SEA-DIVE-R145 | 唯一 `WaterFogPass` 使用真实水位、真实不透明深度和折射太阳方向；Forward+ 水下光束 12 步，浅层稳定抖动和近端权重；焦散集中改 `ALBEDO`，小粒子保留数量与世界空间运动并补亚像素抗锯齿。 | `water-entry-optics-integration` 中 `underwater-surface-debug`、`sunroom-underwater`、`visual-sunroom-underwater`、`sunroom-collision` 分别 PASS，退出码均 0。`water-params` 仍失败，为既有调参面板与 shader 清单差异（原版16项、吸收式5项），不归本轮水下视觉实现。 |
 
 [入水水面与水下光学开发记录](../../development/2026-12-16_underwater_entry_surface_optics.md)。最终专项不签低端设备、连续运行性能、完整路线人工体验、触屏/手柄、真实游戏视频和用户最终美术确认；Godot 的 agent_radius、Control anchor、ObjectDB 泄漏警告单列，不伪称零警告。
+
+## 2026-12-16 海底拾取点分区与实录
+
+| 编号 | 变更 | 验收 |
+|---|---|---|
+| SEA-DIVE-R146 | 同图各层合算，滑动 16×16 米方区含边界至多两处，最短水平间距 6 米。`DiveSession` 将材料、补给、声贝宝箱或本图旧箱的位置交给收藏品运行时。重排 12 件旧物、3 堆泥土、4 个补给箱，不删固定点或修改奖励。 | `dive-pickup-spacing` 303 项，家园固定点峰值 7 → 2，保留 37 处，合入每日槽仍为 2；旧九图各为 2，共 23 个箱。10 处补给净空、视线及往返余氧通过。实窗 `dive-supplies` 19 项，地图与碰撞 `dive-maps` / `visual-dive-maps` / `sunroom-collision` 926 / 938 / 1254 项，均 exit 0。 |
+
+同日补充 R143–R145：实窗 `visual-dive-transition` 414 项、`visual-underwater-experience` 629 项、`visual-dive-entry-video` 28 项，均 exit 0。主泊位入水、仰看波纹、屋面开箱取瓶、绕出屋沿下潜至 119.95 米及两次拾取见[实录与验证明细](../../development/2026-12-16_dive_pickup_spacing.md#video)。
+
+## 2026-12-16 · 拾取对象与返航保留清单
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-DIVE-R147 | `DiveKeepsakes` 复用原射线、距离、镜头和通路判定；`DiveSession.catch_returned` 只传实际剩余条目。复现旧壶提示被邻近瓶子抢走，修后实体 ID、背包、缺氧丢失与手记一致。没有移动场景点位。 | `keepsakes` 768/0、`home-seabed-keepsakes` 541/0、`dive-pickup-spacing` 303/0、`seabed-materials` 106/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

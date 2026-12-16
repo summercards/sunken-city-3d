@@ -746,7 +746,9 @@
         "godot/tests/test_first_dive.gd",
         "godot/tests/test_reef_trip.gd",
         "godot/tests/test_capture_outfit.gd",
-        "godot/tests/test_tide_interface.gd"
+        "godot/tests/test_tide_interface.gd",
+        "godot/tests/test_dive_pickup_spacing.gd",
+        "godot/tools/record_dive_entry.gd"
       ],
       "verification": [
         "visual-first-dive",
@@ -755,6 +757,8 @@
         "visual-diver-touch",
         "visual-tide-interface",
         "dive-supplies",
+        "dive-pickup-spacing",
+        "visual-dive-entry-video",
         "dive-control",
         "visual-dive-control",
         "dive-transition",
@@ -782,7 +786,7 @@
     },
     {
       "feature_id": "SEA-KEEPSAKE",
-      "name": "收藏品：发现、陈设、使用与制作",
+      "name": "收藏品：发现、修理、陈设、使用与制作",
       "group": "探索/生活",
       "dependencies": [
         "SEA-DIVE",
@@ -806,13 +810,18 @@
         "godot/tests/test_keepsakes.gd",
         "godot/scenes/underwater/sunroom_region.tscn",
         "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn",
-        "godot/tests/test_home_seabed_keepsakes.gd"
+        "godot/tests/test_home_seabed_keepsakes.gd",
+        "godot/src/diving/dive_pickup_spacing.gd",
+        "godot/tests/test_dive_pickup_spacing.gd"
       ],
       "verification": [
         "keepsakes",
         "visual-keepsakes",
         "home-seabed-keepsakes",
-        "visual-home-seabed-keepsakes"
+        "visual-home-seabed-keepsakes",
+        "dive-pickup-spacing",
+        "keepsake-repair",
+        "keepsake-gifts"
       ]
     },
     {
@@ -1011,7 +1020,8 @@
         "SEA-WEATHER",
         "SEA-INTERACT",
         "SEA-INVENTORY",
-        "SEA-AVATAR"
+        "SEA-AVATAR",
+        "SEA-KEEPSAKE"
       ],
       "spec": "docs/features/resident/spec.md",
       "ledger": "docs/features/resident/ledger.md",
@@ -1050,7 +1060,9 @@
         "visual-coffehouse",
         "garden-npc",
         "return-ticket",
-        "visual-return-ticket"
+        "visual-return-ticket",
+        "keepsake-gifts",
+        "ninth-picture-restart"
       ]
     },
     {
@@ -1253,14 +1265,34 @@
       "group": "成长",
       "dependencies": [
         "SEA-GOAL",
-        "SEA-WORLD"
+        "SEA-WORLD",
+        "SEA-KEEPSAKE",
+        "SEA-RESIDENT",
+        "SEA-ORDER",
+        "SEA-HOME-EXPANSION",
+        "SEA-ROOM",
+        "SEA-SAVE",
+        "SEA-UI"
       ],
       "spec": "docs/features/quest/spec.md",
       "ledger": "docs/features/quest/ledger.md",
-      "status": "planned",
-      "owner": "规划：QuestService",
-      "code_paths": [],
-      "verification": []
+      "status": "partial",
+      "owner": "NinthPicture / 第一卷手记（Main 装配）",
+      "code_paths": [
+        "godot/src/goals/ninth_picture.gd",
+        "godot/src/goals/return_ticket.gd",
+        "godot/src/ui/notebook_data.gd",
+        "godot/src/bootstrap/main.gd"
+      ],
+      "verification": [
+        "ninth-picture",
+        "ninth-picture-seed",
+        "ninth-picture-restart",
+        "return-ticket",
+        "keepsake-repair",
+        "keepsake-gifts",
+        "visual-keepsake-story-video"
+      ]
     },
     {
       "feature_id": "SEA-UI",
@@ -1350,6 +1382,9 @@
         "visual-boat-lamp",
         "boat-water-contact",
         "visual-boat-water-contact",
+        "visual-underwater-experience",
+        "visual-dive-transition",
+        "visual-dive-entry-video",
         "water-params"
       ]
     },
@@ -1529,7 +1564,9 @@
       "code_paths": [
         "scripts",
         "godot/tests",
-        "tests"
+        "godot/tools/record_dive_entry.gd",
+        "tests",
+        "godot/tools/record_keepsake_story.gd"
       ],
       "verification": [
         "structure",
@@ -1541,7 +1578,10 @@
         "framework-modules",
         "framework-integration",
         "save-protection",
-        "visual-weather"
+        "visual-weather",
+        "visual-dive-entry-video",
+        "visual-keepsake-story-video",
+        "ninth-picture-restart"
       ]
     },
     {

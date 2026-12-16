@@ -8,7 +8,7 @@
 metadata/label = "下层街道"
 
 [node name="SoilLower" type="Marker3D" parent="LowerRoad"]
-position = Vector3(61.813, -17.81256, 45.787)
+position = Vector3(-69.7, -17.7206, 2.3)
 rotation = Vector3(0, 0.4, 0)
 metadata/key = "soil_lower"
 metadata/item_id = "soil"
@@ -32,14 +32,14 @@ metadata/amount = 1
 metadata/label = "外侧路面"
 
 [node name="SoilEast" type="Marker3D" parent="UpperRoad"]
-position = Vector3(56.0, -17.90256, 50.0)
+position = Vector3(68.3, -17.8126, 40.3)
 rotation = Vector3(0, 2.1, 0)
 metadata/key = "soil_east"
 metadata/item_id = "soil"
 metadata/amount = 1
 
 [node name="SoilNorth" type="Marker3D" parent="UpperRoad"]
-position = Vector3(61.780, -17.81256, 25.973)
+position = Vector3(-65.7, -19.2926, -35.7)
 rotation = Vector3(0, 0.75, 0)
 metadata/key = "soil_north"
 metadata/item_id = "soil"

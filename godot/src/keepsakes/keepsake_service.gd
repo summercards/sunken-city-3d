@@ -1,6 +1,8 @@
 extends Node
 ## Owns persistent land/room drops, consumed dive slots and the selected (still bag-owned) item.
 ## The assembly layer injects all player, time, room and inventory ports.
+signal room_item_placed(item_id: String)
+
 const Items = preload("res://src/inventory/item_db.gd")
 const Body = preload("res://src/keepsakes/keepsake_body.gd")
 const Pickup = preload("res://src/keepsakes/keepsake_pickup.gd")
@@ -387,6 +389,7 @@ func _commit_land(body: RigidBody3D, space: String, pose: Transform3D, safe: Vec
 		body.angular_velocity = Vector3(1.8, 1.4, 0.65)
 		actor.call("animate_keepsake_throw")
 	_busy = false
+	if placed and space == "room": room_item_placed.emit(id)
 	return {"ok": true, "uid": uid}
 
 func _retire_land_body(body: RigidBody3D) -> void:
@@ -471,6 +474,9 @@ func collect_dive(map_id: String, slot: int, item_id: String, home_key := "") ->
 	if _busy or not Items.is_keepsake(item_id) or slot < Snapshot.AUTHORED_SLOT or slot >= Snapshot.SLOTS \
 			or dive_taken(map_id, slot, home_key):
 		return _rejected("无法拾取这件收藏品")
+	# -1 是玩家自己的落物；固定点和每日槽都不能凭空生成已修复件。
+	if slot != -1 and Items.get_item(item_id).condition == "repaired":
+		return _rejected("修好的旧物不会自然刷新")
 	if slot == Snapshot.AUTHORED_SLOT:
 		var item := Items.get_item(item_id)
 		if map_id != Snapshot.HOME_MAP_ID or home_key != item.base_id or _home_taken.size() >= Snapshot.MAX_HOME_AUTHORED \

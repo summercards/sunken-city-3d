@@ -74,6 +74,14 @@ func setup(map: Node3D, owner_session: Node) -> void:
 	_refresh()
 
 
+## 声贝共用一个宝箱；裂缝、补给箱无论是否耗尽均占各自的位置。
+func pickup_positions() -> PackedVector3Array:
+	var positions := PackedVector3Array([echoes.global_position])
+	for station: Node3D in salvage.stations:
+		positions.append(station.global_position)
+	return positions
+
+
 func _refresh() -> void:
 	_cancel()
 	tracking = null

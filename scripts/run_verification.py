@@ -34,6 +34,13 @@ TESTS = {
     'underwater-surface-debug': ('tests/test_underwater_surface_debug.gd', r'\[underwater-surface-debug\] \d+ checks, 0 failures'),
     'dive-transition': ('tests/test_dive_transition.gd', r'\[dive-transition\] \d+ checks, 0 failures'),
     'visual-dive-transition': ('tests/test_dive_transition.gd', r'\[dive-transition\] \d+ checks, 0 failures'),
+    'keepsake-repair': ('tests/test_keepsake_repair.gd', r'\[keepsake-repair\] [1-9]\d* checks, 0 failures'),
+    'keepsake-gifts': ('tests/test_keepsake_gifts.gd', r'\[keepsake-gifts\] [1-9]\d* checks, 0 failures'),
+    'ninth-picture': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
+    'ninth-picture-seed': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
+    'ninth-picture-restart': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
+    'visual-keepsake-story-video': ('tools/record_keepsake_story.gd', r'\[keepsake-story-video\] [1-9]\d* checks, 0 failures'),
+    'visual-dive-entry-video': ('tools/record_dive_entry.gd', r'\[dive-entry-video\] [1-9]\d* checks, 0 failures'),
     'dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'visual-dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'reef-clearance': ('tools/reef_clearance.gd', r'\[reef-clearance\] ok'),
@@ -418,6 +425,7 @@ TESTS.update({
     'room-decoration-restart': ('tests/test_room_decoration.gd', r'\[room-decoration\] [1-9]\d* checks, 0 failures'),
     'keepsakes': ('tests/test_keepsakes.gd', r'\[keepsakes\] [1-9]\d* checks, 0 failures'),
     'visual-keepsakes': ('tests/test_keepsakes.gd', r'(?s)\[keepsakes\] room PNG: .+?\n.*\[keepsakes\] [1-9]\d* checks, 0 failures'),
+    'dive-pickup-spacing': ('tests/test_dive_pickup_spacing.gd', r'\[pickup-spacing\] [1-9]\d* checks, 0 failures'),
     'home-seabed-keepsakes': ('tests/test_home_seabed_keepsakes.gd', r'\[home-seabed-keepsakes\] [1-9]\d* checks, 0 failures'),
     'visual-home-seabed-keepsakes': ('tests/test_home_seabed_keepsakes.gd', r'\[home-seabed-keepsakes\] 4 PNG\s+\[home-seabed-keepsakes\] [1-9]\d* checks, 0 failures'),
     'seabed-materials': ('tests/test_seabed_materials.gd', r'\[seabed-materials\] [1-9]\d* checks, 0 failures'),
@@ -939,6 +947,8 @@ def main():
     if 'building-open-restart' in checks and 'building-open-seed' not in checks:
         checks = list(checks)
         checks.insert(checks.index('building-open-restart'), 'building-open-seed')
+    if 'ninth-picture-restart' in checks and 'ninth-picture-seed' not in checks:
+        checks.insert(checks.index('ninth-picture-restart'), 'ninth-picture-seed')
     if 'npc-save-restart' in checks and 'npc-save-seed' not in checks:
         checks = list(checks)
         checks.insert(checks.index('npc-save-restart'), 'npc-save-seed')
@@ -1098,7 +1108,8 @@ def main():
             if editor_state.is_dir():
                 shutil.move(str(editor_state), str(run_dir / (name + '-prior-editor-state')))
         # Only intentional cross-process cases share a slot. Every other check starts fresh.
-        group = ('npc-save-restart' if name in ['npc-save-seed','npc-save-restart'] else
+        group = ('ninth-picture-restart' if name in ['ninth-picture-seed','ninth-picture-restart'] else
+                 'npc-save-restart' if name in ['npc-save-seed','npc-save-restart'] else
                  'avatar-restart' if name in ['avatar','avatar-restart'] else
                  'building-open-restart' if name in ['building-open-seed','building-open-restart'] else
                  'building-restart' if name in ['building-seed','building-restart'] else
@@ -1126,7 +1137,7 @@ def main():
                 cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
-                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive') else '60']
+                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video') else '60']
         if args.compile_only and name == 'editor-workshop-surface':
             cmd = [exe, '--headless', '--path', str(project), '--check-only', '--script', 'res://addons/building_workshop/surface_paint_verification.gd']
             marker = r'Godot Engine v'
@@ -1146,7 +1157,9 @@ def main():
         if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff', 'visual-first-dive'}:
             if '--' not in cmd: cmd.append('--')
             cmd.append('--skip-title')
-        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex'):
+        if name in ('ninth-picture', 'ninth-picture-seed', 'ninth-picture-restart'):
+            cmd += ['--nosave', '--picture-phase=' + name]
+        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video'):
             cmd.append('--nosave')
         if name == 'build-attachment-library':
             if '--' not in cmd: cmd.append('--')

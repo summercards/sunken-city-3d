@@ -89,7 +89,18 @@ static func entries(economy: Node, calendar: Dictionary, ticket := {}, outlets :
 				if not row.status.is_empty(): facts.append(row.status)
 			neighbors.append(card(row.id,title,row.icon,row.place,tag,body,
 				facts,"visit:" + row.id,"收起指引" if tracking else "给我指路 · " + row.name))
-	return {"overview":today,"plant":plants,"goods":goods,"life":life,"fish":fish_cards(economy),"ticket":neighbors}
+	var letters: Array = []
+	if ticket.has("picture"):
+		var note: Dictionary = ticket.picture
+		today.append(card("ninth_picture", "第九幅画", "shell", note.subtitle, "外婆的船票 · 第一卷",
+			note.body, note.facts, note.action, note.button))
+		for key in note.letters:
+			var draft: Array = note.letters[key]
+			letters.append(card("letter/" + key, draft[0], draft[3], "看看这句", "留给晚归的人",
+				"“%s”" % draft[1], ["选好就写在船票背面。", "只能写一次，也可以晚点写。"], "story:write:" + key, "写下这句话"))
+		if not letters.is_empty():
+			letters.append(card("letter/back", "晚点再写", "back", "把纸夹回去", "第九幅画", "纸先夹在这里。", [], "category:overview", "回到总目录"))
+	return {"letters":letters,"overview":today,"plant":plants,"goods":goods,"life":life,"fish":fish_cards(economy),"ticket":neighbors}
 
 
 # ------------------------------------------------------------------ 鱼类图鉴

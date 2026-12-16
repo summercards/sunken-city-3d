@@ -58,7 +58,32 @@ def ledger_meta(text):
     match = re.search(r'```json\n(.*?)\n```', text, re.S)
     if not match:
         raise ValueError('ledger has no JSON registration header')
-    return json.loads(match.group(1))
+    meta = json.loads(match.group(1))
+    # 登记头不可重写。只认显式追加的修订，不能把历史章节里的普通 JSON 当作新登记。
+    if not isinstance(meta, dict):
+        raise ValueError('ledger registration must be an object')
+    for block in re.split(r'^```ledger-update\n', text[match.end():], flags=re.M)[1:]:
+        body, end, _ = block.partition('\n```')
+        if not end:
+            raise ValueError('unterminated ledger update')
+        patch = json.loads(body)
+        allowed = {'feature_id', 'from_status', 'status', 'owner', 'code_paths', 'verification'}
+        if not isinstance(patch, dict) or set(patch) - allowed or patch.get('feature_id') != meta.get('feature_id'):
+            raise ValueError('invalid ledger update or feature identity')
+        if not all(isinstance(x, str) and x in STATUS for x in (meta.get('status'), patch.get('status'))) \
+                or patch.get('from_status') != meta['status']:
+            raise ValueError('invalid or stale ledger status transition')
+        meta['status'] = patch['status']
+        if 'owner' in patch:
+            if not isinstance(patch['owner'], str) or not patch['owner'].strip():
+                raise ValueError('invalid ledger owner')
+            meta['owner'] = patch['owner']
+        for key in ('code_paths', 'verification'):
+            extra = patch.get(key, [])
+            if not isinstance(extra, list) or not all(isinstance(x, str) and x for x in extra):
+                raise ValueError('invalid ledger update: ' + key)
+            meta[key] = list(dict.fromkeys(meta.get(key, []) + extra))
+    return meta
 
 
 def parse_master(text):

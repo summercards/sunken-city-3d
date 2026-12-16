@@ -22,6 +22,8 @@ var _relay_host := ""
 var _archive := false
 # 本次会面各人上次听完的是日常还是节目。捎信双方不共享进度，离开即清空。
 var _chat_progress := {}
+# 从送礼页返回不算回访；接待人和收信人分开记录。
+var _gave_keepsake := {}
 
 func configure(npc_service, home_labels: Dictionary = {}) -> void:
 	cancel()
@@ -72,6 +74,7 @@ func cancel() -> void:
 	_voice_only = false
 	_archive = false
 	_chat_progress.clear()
+	_gave_keepsake.clear()
 	_relay_host = ""
 	if service != null and was_open: service.close_dialogue()
 	npc_id = ""
@@ -106,7 +109,7 @@ func back() -> void:
 	changed.emit()
 
 func item_label(id: String) -> String:
-	return Items.definition_label(id)
+	return Items.label(id) if Items.is_keepsake(id) else Items.definition_label(id)
 
 func _recipient() -> String:
 	if not _relay_host.is_empty() or not service.has_method("has_talked") or not service.has_talked(npc_id): return ""
@@ -151,7 +154,7 @@ func snapshot() -> Dictionary:
 	return state
 
 func greeting() -> String:
-	return service.welcome(npc_id) if service.has_method("welcome") else "你好呀，要一起聊会儿吗？"
+	return service.welcome(npc_id, not _gave_keepsake.has(npc_id)) if service.has_method("welcome") else "你好呀，要一起聊会儿吗？"
 
 func _chat() -> Dictionary:
 	if not service.has_talked(npc_id): return service.start_npc_dialogue(npc_id, "intro")
@@ -163,13 +166,15 @@ func _chat() -> Dictionary:
 func _answer(result: Dictionary, action: String) -> String:
 	if not result.get("ok", false): return str(result.get("reason", "这会儿不方便。"))
 	if action != "confirm" or result.get("already", false): return ""
-	var key := "thanks"
-	if result.has("taste"):
+	var reply: String
+	if result.has("keepsake_reply"):
+		reply = result.keepsake_reply
+	elif result.has("taste"):
 		match result.taste:
-			"love": key = "favorite"
-			"dislike", "hate": key = "decline"
-			_: key = ""
-	var reply := Visits.line(npc_id, key) if not key.is_empty() else "谢谢你，特地给我带了%s。" % item_label(result.item_id)
+			"love": reply = Visits.line(npc_id, "favorite")
+			"dislike", "hate": reply = Visits.line(npc_id, "decline")
+			_: reply = "谢谢你，特地给我带了%s。" % item_label(result.item_id)
+	else: reply = Visits.line(npc_id, "thanks")
 	return "%s\n%s  ·  亲近度 %+d" % [reply, "礼物已送达" if result.has("taste") else "请求已交付", int(result.delta)]
 
 func command(action: String, payload: Dictionary = {}) -> Dictionary:
@@ -196,7 +201,9 @@ func command(action: String, payload: Dictionary = {}) -> Dictionary:
 		if action == "confirm":
 			var pending := confirmation.duplicate(true)
 			confirmation.clear()
-			if pending.kind == "gift": result = service.give_gift(npc_id, pending.id)
+			if pending.kind == "gift":
+				result = service.give_gift(npc_id, pending.id)
+				if result.ok and result.has("keepsake_reply"): _gave_keepsake[npc_id] = true
 			elif pending.kind == "request": result = service.fulfill_request(pending.id, pending.alternative)
 	elif action == "chat" and section == "home":
 		result = _chat()
@@ -224,7 +231,8 @@ func command(action: String, payload: Dictionary = {}) -> Dictionary:
 		var options: Dictionary = service.gift_options(npc_id)
 		for item in options.get("items", []):
 			if item.item_id == str(payload.get("id", "")) and item.available:
-				confirmation = {"kind":"gift", "id":item.item_id, "text":"送出 %s × 1？" % item_label(item.item_id)}
+				confirmation = {"kind":"gift", "id":item.item_id,
+					"text":"送给%s：%s × 1？" % [Catalog.snapshot_npc(npc_id).display_name, item_label(item.item_id)]}
 				result = {"ok": true}
 	elif action == "request":
 		for request in service.list_requests(npc_id):

@@ -26,7 +26,7 @@ static func find_span(item_id: String) -> float:
 
 const HOME_AIM_RADIUS := 0.15
 const AUTHORED_GAP := 0.025
-const AUTHORED_EXCLUSION_SQUARED := 3.0 * 3.0
+const PickupSpacing = preload("res://src/diving/dive_pickup_spacing.gd")
 # 破损 / 完整百分点。电子件在抽取时直接排除完整。
 const CONDITION_CHANCES := {
 	"dive_home_seabed": Vector2i(33, 20), "dive_zone1": Vector2i(29, 26),
@@ -59,7 +59,7 @@ var _day := 0
 var _initialized := false
 var _slots_pending: Array[int] = []
 var _authored_pending: Array[Marker3D] = []
-var _authored_sites := PackedVector2Array()
+var _spacing := PickupSpacing.new()
 var _bodies: Array[RigidBody3D] = []
 var _restore_drops: Array[Dictionary] = []
 var _support_count := 0
@@ -222,7 +222,7 @@ func _physics_process(delta: float) -> void:
 		# 固定槽顺序，入水点和当前角色位置不参与随机流或接触验收。
 		for i in mini(2, _slots_pending.size()):
 			var slot: int = _slots_pending.pop_front()
-			if not bool(_taken.call(_map_id, slot)): _spawn_slot(slot)
+			_spawn_slot(slot)
 	for i in mini(2, _restore_drops.size()):
 		var saved: Dictionary = _restore_drops.pop_front()
 		_restore_drop(saved)
@@ -230,11 +230,23 @@ func _physics_process(delta: float) -> void:
 	_tick -= delta
 	var action := _action
 	_action = 0
+	if action == KEY_G:
+		# 提示中的刚体可能在漂移。只重验它的距离、视线和通路，失效时不改捡旁边的物件。
+		_tick = 0.0
+		if is_instance_valid(_near) and _nearest_reachable(_near) == _near:
+			_pick_near()
+		else:
+			_set_near(null)
+		return
 	if action != 0 or _tick <= 0.0:
 		_tick = 0.08
 		_set_near(_nearest_reachable())
-	if action == KEY_G: _pick_near()
-	elif action == KEY_T: _throw_held()
+	if action == KEY_T: _throw_held()
+
+## 固定点在游泳开放前由会话传入；不依赖开箱、采集或当日耗损状态。
+func reserve_sites(positions: PackedVector3Array) -> void:
+	for point in positions:
+		_spacing.reserve(Vector2(point.x, point.z))
 
 func _queue_authored_sites() -> void:
 	if not _home or _map_id != Snapshot.HOME_MAP_ID: return
@@ -248,13 +260,13 @@ func _queue_authored_sites() -> void:
 			var id := str(marker.get_meta("item_id", ""))
 			var item := Items.get_item(id)
 			var base := str(item.get("base_id", ""))
-			if base.is_empty() or not Items.is_keepsake(id) or known.has(base) \
+			if base.is_empty() or not Items.is_keepsake(id) or known.has(base) or item.condition == "repaired" \
 					or (item.electronic and item.condition == "intact"):
 				push_warning("Invalid or duplicate home keepsake marker: %s" % str(marker.get_path()))
 				continue
 			known[base] = true
 			var origin := marker.global_position
-			_authored_sites.append(Vector2(origin.x, origin.z))
+			_spacing.reserve(Vector2(origin.x, origin.z))
 			if not bool(_taken.call(_map_id, Snapshot.AUTHORED_SLOT, base)): _authored_pending.append(marker)
 
 func _make_find(item_id: String) -> RigidBody3D:
@@ -362,19 +374,15 @@ func _spawn_slot(slot: int) -> void:
 		var xz := anchor + Vector2.from_angle(rng.randf_range(0.0, TAU)) * radius
 		if sample == SAMPLES_PER_SLOT - 1: xz = anchor
 		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU))
-		if _reserved_for_authored(xz): continue
+		if not _spacing.allows(xz): continue
 		var ground := _ground_pose(body, xz, basis, true)
 		if ground.is_empty(): continue
-		var pose: Transform3D = ground["pose"]
-		_add_body(body, pose, slot)
+		# 同日已取的槽仍按原序占位，不能让后面的槽补进空位或重摇。
+		_spacing.reserve(xz)
+		if bool(_taken.call(_map_id, slot)): break
+		_add_body(body, ground.pose, slot)
 		return
 	body.free()
-
-func _reserved_for_authored(point: Vector2) -> bool:
-	# Keep daily points stable whether the nearby authored item has been picked up or not.
-	for site in _authored_sites:
-		if point.distance_squared_to(site) < AUTHORED_EXCLUSION_SQUARED: return true
-	return false
 
 func _swim_center_in_bounds(point: Vector3) -> bool:
 	if _home:
@@ -486,7 +494,7 @@ func _old_swim_line(from: Vector3, to: Vector3) -> bool:
 		if not _swim_center_in_bounds(from.lerp(to, float(i) / float(steps))): return false
 	return true
 
-func _nearest_reachable() -> RigidBody3D:
+func _nearest_reachable(only: RigidBody3D = null) -> RigidBody3D:
 	var origin: Vector3 = _map.call("dive_position")
 	var camera: Camera3D = _controller.get("camera")
 	var nearest: RigidBody3D
@@ -494,6 +502,7 @@ func _nearest_reachable() -> RigidBody3D:
 	var frame := camera.get_viewport().get_visible_rect() if is_instance_valid(camera) else Rect2()
 	for body in _bodies:
 		if not is_instance_valid(body) or body.is_queued_for_deletion(): continue
+		if only != null and body != only: continue
 		var target := _body_focus(body)
 		var d := origin.distance_squared_to(target)
 		if d >= REACH * REACH: continue

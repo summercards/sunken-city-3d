@@ -244,7 +244,7 @@ footer {padding:13px 0 24px;color:var(--muted);font-size:12px}
 const $ = (id) => document.getElementById(id);
 const {root, rows} = JSON.parse($('dashboard-data').textContent);
 const number = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 3});
-const conditions = [['intact', '完好', ''], ['worn', '老旧', '_worn'], ['broken', '破损', '_broken']];
+const conditions = [['intact', '完好', ''], ['worn', '老旧', '_worn'], ['broken', '破损', '_broken'], ['repaired', '已修复', '_repaired']];
 const stageLabels = {runtime_asset_verified: '运行资产已验证'};
 const capDefs = [
   ['place_room', '房间陈设', '陈设'], ['supports_place', '可作底座', '底座', 'tag-room'], ['mount', '手持展示', '手持展示'], ['throw', '可抛出', '抛出'],
@@ -349,7 +349,7 @@ function setCommands(row) {
 function useFor(use, key) {
   if (!use) return '未配置';
   if (!Array.isArray(use.conditions)) return '未注明适用品相';
-  return use.conditions.includes(key) ? '可用' : '不可用';
+  return use.conditions.includes(key === 'repaired' ? 'intact' : key) ? '可用' : '不可用';
 }
 function useLabel(use) {
   if (!use) return '未配置';
@@ -427,12 +427,17 @@ function renderDetail(row) {
   const weights = Object.entries(dive.weights ?? {});
   const mapCount = weights.filter(([, weight]) => typeof weight === 'number' && weight > 0).length;
   behavior.append(table(['品相 / 物品 ID', '潜水自然刷新', '房间使用', '随身使用'], conditions.map(([key, label]) => [
-    `${label} · `, !mapCount ? '未配置' : (row.electronic === true && key === 'intact' ? '不抽取' : '可抽取'),
+    `${label} · `, key === 'repaired' ? '仅阿海修理' : !mapCount ? '未配置' : (row.electronic === true && key === 'intact' ? '不抽取' : '可抽取'),
     useFor(cap.room_use, key), useFor(cap.held_use, key),
   ]), 'conditions'));
   const conditionRows = behavior.querySelector('tbody').rows;
   conditions.forEach(([, , suffix], i) => conditionRows[i].cells[0].append(node('code', `${row.id}${suffix}`)));
-  behavior.append(node('p', '手持展示只是装配外观，不等于随身使用；三种品相共用模型。刷新限制不改变玩家物品原有品相。', 'detail-note'));
+  behavior.append(node('p', '手持展示只是装配外观，不等于随身使用；四种品相共用模型。刷新限制不改变玩家物品原有品相。', 'detail-note'));
+  if (row.repair) {
+    const materials = grade => Object.entries(row.repair[grade]).map(([id, n]) => `${id} × ${n}`).join('、');
+    behavior.append(facts([['阿海检查', row.repair.inspect], ['老旧用料', materials('worn')],
+      ['破损用料', materials('broken')], ['修好后', row.repair.reply]]));
+  }
   if (prices.length) {
     behavior.append(table(['品相 / 出货 ID', '出售价格'], prices.map((price) => [
       `${price.label} · ${price.id}`,

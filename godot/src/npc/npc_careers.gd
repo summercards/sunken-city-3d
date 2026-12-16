@@ -6,7 +6,7 @@ const Items = preload("res://src/inventory/item_db.gd")
 const Scope = preload("res://src/core/play_scope.gd")
 const HOME := "home_cabin"
 const COMMANDS := {
-	"ship":["upgrade_ship"], "salvage":["do_salvage"], "building":["upgrade_home", "open_building"],
+	"ship":["upgrade_ship"], "salvage":["do_salvage", "repair_confirm"], "building":["upgrade_home", "open_building"],
 	"cultivation":["open_plant", "shop_general", "shop_flower"], "archive":["open_events", "replay_event"]
 }
 var _residents
@@ -15,10 +15,11 @@ var _farm
 var _ship
 var _construction
 var _salvage
+var _repairs
 var _clock: Callable
 var _depth: Callable
 
-func _init(residents, bag, farm, ship, construction, salvage, clock: Callable, depth: Callable) -> void:
+func _init(residents, bag, farm, ship, construction, salvage, clock: Callable, depth: Callable, repairs = null) -> void:
 	_residents = residents
 	_bag = bag
 	_farm = farm
@@ -27,6 +28,7 @@ func _init(residents, bag, farm, ship, construction, salvage, clock: Callable, d
 	_salvage = salvage
 	_clock = clock
 	_depth = depth
+	_repairs = repairs
 
 func query(action: String) -> Dictionary:
 	var id := Catalog.provider_of(action)
@@ -41,6 +43,8 @@ func query(action: String) -> Dictionary:
 				"description":"我把价钱和用料一块儿写了。想清楚再动工，不着急。" if not maxed else "船已经收拾到最好了。剩下的航程交给你。",
 				"can_execute":_ship.can_upgrade_ship(), "reason":"" if maxed else _ship.construction_missing_text(cost)})
 		"salvage":
+			if _repairs != null and _residents.has_talked(id):
+				result.repairs = _repairs.offers()
 			var now := float(_clock.call())
 			var haul: Dictionary = _salvage.standard_haul()
 			var fits: bool = _bag.can_add_all(haul)
@@ -124,7 +128,7 @@ func _quote_home() -> Dictionary:
 	var reason := ""
 	if maxed: reason = "一楼三房已建成。Lv.4 二楼与外观、Lv.5 海底房间尚未开放。"
 	elif not working: reason = _construction.construction_missing_text(cost)
-	var description := "我把一楼往后扩，原来的家具和摆件不用动。" if level == 1 else "再接出阅读室和手作间，两扇门从主卧进去。"
+	var description := "比方说，你拎着壶，我递你一碗汤。好，现在掏钥匙。……瞧，门边得空出一张凳子的位置。我把主卧往后扩，家具不用动。" if level == 1 else "再接出阅读室和手作间，两扇门从主卧进去。"
 	return {"description":"一楼三间房都做好了。还想搭个水上平台的话，翻翻手册。" if maxed else description,
 		"home_level":level, "coins":_bag.count("coins"), "cost":cost, "item_labels":_labels(cost),
 		"seconds":_construction.site_build_seconds(HOME), "next_room_depth":_depth.call(level + 1) if _depth.is_valid() and not maxed else 0.0,
@@ -150,6 +154,13 @@ func execute(action: String, command: Dictionary, panel: Dictionary, navigate: C
 			if upgraded.ok: upgraded.message = "船修好啦！现在是 Lv.%d。" % upgraded.level
 			return upgraded
 		"do_salvage": return commission_salvage()
+		"repair_confirm":
+			var selected := str(command.get("item_id", ""))
+			if _repairs == null or not _residents.has_talked(npc) or selected.is_empty() \
+					or not panel.get("confirming", false) or not panel.get("submitted", false) \
+					or panel.get("repair_id") != selected:
+				return {"ok":false, "reason":"请让阿海再看看这件旧物。"}
+			return _repairs.commit(selected)
 		"upgrade_home":
 			var level := int(command.get("expected_level", 0))
 			if not _depth.is_valid() or level < 1 or panel.view.get("home_level") != level: return {"ok":false, "reason":"请重新查看扩建报价。"}

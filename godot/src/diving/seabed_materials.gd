@@ -35,6 +35,13 @@ func configure(map: Node3D, map_id: String, layout: Node3D, ports: Dictionary) -
 	_notify = ports["notify"]
 
 
+func pickup_positions() -> PackedVector3Array:
+	var positions := PackedVector3Array()
+	for marker: Marker3D in _layout.find_children("*", "Marker3D", true, false):
+		positions.append(marker.global_position)
+	return positions
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 

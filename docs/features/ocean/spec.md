@@ -284,4 +284,4 @@ R18按用户后续澄清，取代开发中以程序波纹与手动灯位合成�
 | SEA-OCEAN-R55 | 家园可见入水段使用碰撞解析后的实际安全入水点作为局部 wake 中心，wake 只接收既有 `elapsed` 与 `dive_entry_progress()`，readiness 未完成时为零、phase 到 1 后停止；不改水位、船只吃水、潜水状态机、位置、速度或 Air。旧海域传零 wake。 |
 | SEA-OCEAN-R56 | 水下逐层过渡由同一 `WaterFogPass` 完成：使用真实水位、真实不透明深度与折射太阳方向，Forward+ 采样 12 步并对浅层近端做稳定抖动和权重；焦散只局部调整材质 `ALBEDO`，粒子保持既有数量和世界空间运动并改善小尺寸抗锯齿。零日照时关闭光束、skylight 与动态亮浪。 |
 
-本轮专项记录于[入水水面与水下光学开发记录](../../development/2026-12-16_underwater_entry_surface_optics.md)。`water-params` 的原版16项、吸收式5项清单差异属于既有调参面板问题，不在本条修复；低端设备、长时性能、全路线人工体验、真实游戏视频和用户最终美术确认继续 pending。
+本轮专项记录于[入水水面与水下光学开发记录](../../development/2026-12-16_underwater_entry_surface_optics.md)，同日补录[家园实机下潜视频](../../development/2026-12-16_dive_pickup_spacing.md#video)。`water-params` 的原版16项、吸收式5项清单差异属于既有调参面板问题，不在本条修复；低端设备、长时性能、全路线人工体验和用户最终美术确认继续 pending。

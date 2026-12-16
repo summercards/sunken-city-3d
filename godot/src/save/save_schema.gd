@@ -1,4 +1,5 @@
 extends RefCounted
+const Picture = preload("res://src/goals/ninth_picture.gd")
 ## Wire contract validates types before any module sees untrusted data.
 const KeepsakeSnapshot = preload("res://src/keepsakes/keepsake_snapshot.gd")
 static func number(low := 0.0, high := 1.0e9) -> Dictionary:
@@ -32,6 +33,7 @@ static func schemas() -> Dictionary:
 	return {
 		"profile":object({"version":integer(1,1)}),
 		"first_days":preload("res://src/goals/first_days.gd").schema(),
+		"ninth_picture":Picture.schema(),
 		"keepsakes": KeepsakeSnapshot.schema(),
 		# No gameplay instance limit. The storage layer's byte budget and the
 		# building admission policy protect actual serialized capacity together.
@@ -90,7 +92,7 @@ static func schemas() -> Dictionary:
 		"salvage":object({"left":number()},["left"]),
 		"time":object({"day":integer(1),"seconds":number(0,86399.999999),"day_length":number(60,86400)},["day","seconds","day_length"]),
 		"weather":object({"version":integer(1,2),"kind":{"type":"string","enum":["clear","cloudy","rain"]},"remaining":number(),"seed":integer(1,2147483646),"duration":number(10,86400)},["kind","remaining","seed","duration"]),
-		"npc":object({"version":integer(1,1),"graph":object({"met":map({"type":"bool"}),"affinity":map(integer(0,1000)),"last_talk_day":map(integer(-1,1000000000)),"gift_week":map({"type":"string"}),"gift_count":map(integer(0,100)),"edge_deltas":map(integer(-1000,1000))},["met","affinity","last_talk_day","gift_week","gift_count","edge_deltas"]),"seen_events":object({}),"choice_flags":object({}),"request_states":object({})},["version","graph","seen_events","choice_flags","request_states"])
+		"npc":object({"version":integer(1,1),"graph":object({"met":map({"type":"bool"}),"affinity":map(integer(0,1000)),"last_talk_day":map(integer(-1,1000000000)),"gift_week":map({"type":"string"}),"gift_count":map(integer(0,100)),"edge_deltas":map(integer(-1000,1000))},["met","affinity","last_talk_day","gift_week","gift_count","edge_deltas"]),"seen_events":object({}),"choice_flags":object({}),"request_states":object({}),"gift_memories":map(map(integer(1)))},["version","graph","seen_events","choice_flags","request_states"])
 	}
 # 只把有限整数且高于已知上限的版本视为未来；普通坏类型仍走结构拒绝。
 static func future_error(data: Dictionary) -> String:
@@ -125,7 +127,7 @@ static func validate(data: Dictionary) -> String:
 	for id in rules:
 		if id == "profile" and not data.has(id): continue # explicit legacy policy at restore/decode
 		# 房间是后加的模块：decode 会给旧档补默认值，这里再放一次，避免外部快照被误判为损坏。
-		if id in ["room", "npc", "keepsakes", "first_days"] and not data.has(id): continue
+		if id in ["room", "npc", "keepsakes", "first_days", "ninth_picture"] and not data.has(id): continue
 		if not data.has(id): return "Missing module: " + id
 		var error: String = preload("res://src/core/record_contract.gd").check(data[id],rules[id],id)
 		if error != "": return error
@@ -233,5 +235,10 @@ static func validate(data: Dictionary) -> String:
 	if not home_plan.released(home_level): return "Unsupported home expansion level"
 	if data.economy.get("site_work", {}).has("home_cabin") and not home_plan.released(home_level + 1):
 		return "Unreleased home expansion work"
+	if data.has("ninth_picture"):
+		var note_error := Picture.validate(data.ninth_picture)
+		if note_error != "": return note_error
+		var history_error := Picture.check_history(data.ninth_picture, data)
+		if history_error != "": return history_error
 	if data.weather.remaining > data.weather.duration: return "Invalid weather timer"
 	return ""

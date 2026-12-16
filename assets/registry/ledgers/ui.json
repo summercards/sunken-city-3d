@@ -138,13 +138,13 @@
       "domain": "ui",
       "stage": "runtime_verified_reused_license_pending",
       "source": "godot/src/ui/notebook.gd",
-      "source_sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
+      "source_sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
       "performance_revision_20261111": {
         "previous_sha256": "52db74c097e83f15ea0dfae083fe6093b111f8157f160af20af1100cbdf0472e",
         "verification": "docs/development/2026-11-11_performance_optimization.md",
         "review": "仅登记本轮完整显示签名去重复重建；改前LF哈希与原登记一致。UI性能19/0与keyboard-panels通过；visual-corner-notebook优化前后均92/5同名既有失败，未升级完整UI验收或授权状态。"
       },
-      "previous_source_sha256": "ada8f7a3458ccb7b8472c0667a7fdc50ece6aeb2a273a6089e21a928df37494e",
+      "previous_source_sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
       "hash_history": [
         {
           "sha256": "ef53f56513877c6ea409eb4171cc3c0dd516b3d99edc6b608be86612859e012b",
@@ -166,10 +166,16 @@
         {
           "sha256": "ada8f7a3458ccb7b8472c0667a7fdc50ece6aeb2a273a6089e21a928df37494e",
           "review": "99b696b2 的鱼类图鉴、IconTile 与自适应分类宽度；本轮开工时已存在，未另发版本号。"
+        },
+        {
+          "version": "v003",
+          "sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
+          "verification": "docs/development/2026-12-14_neighbors.md",
+          "review": "v003 只改依赖：身份与节目、捎信提示、按商品找种子、花材共用图标。原六分页壳和原图未变，复用图标授权状态不变。"
         }
       ],
       "manifest": "assets/registry/manifests/ui_notebook_001.json",
-      "version": "v003",
+      "version": "v004",
       "runtime_path": "godot/src/ui/notebook.gd",
       "license": "project-authored layout; font SIL-OFL-1.1; reused handdrawn icons pending_provider_terms_review",
       "consumer_features": [
@@ -178,10 +184,11 @@
         "SEA-FARM",
         "SEA-FISHING",
         "SEA-GOAL",
-        "SEA-RESIDENT"
+        "SEA-RESIDENT",
+        "SEA-QUEST"
       ],
-      "verification": "docs/development/2026-12-14_neighbors.md",
-      "note": "v003 只改依赖：身份与节目、捎信提示、按商品找种子、花材共用图标。原六分页壳和原图未变，复用图标授权状态不变。",
+      "verification": "docs/development/2026-12-16_keepsake_story.md",
+      "note": "v004 增加第九幅画和回信草稿子页。原六分页、手绘图标和图标待核许可不变。",
       "category": "ui",
       "category_label": "界面"
     },

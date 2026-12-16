@@ -1,12 +1,12 @@
 extends RefCounted
 class_name ItemDB
 ## 物品的统一查询层：普通物品读 items.json，收藏品只读 collectibles.json。
-## 保留 keepsake 分类、ID 与兼容查询名，三种品相只在此派生。
+## 保留 keepsake 分类、ID 与兼容查询名，三种自然品相与修后品相只在此派生。
 const TABLE := "res://assets/data/items.json"
 const COLLECTIBLES_TABLE := "res://assets/data/collectibles.json"
 
-const CONDITION_TEXT := {"intact": "完好", "worn": "老旧", "broken": "破损"}
-const CONDITION_PRICE := {"intact": 1.0, "worn": 0.62, "broken": 0.28}
+const CONDITION_TEXT := {"intact": "完好", "worn": "老旧", "broken": "破损", "repaired": "已修复"}
+const CONDITION_PRICE := {"intact": 1.0, "worn": 0.62, "broken": 0.28, "repaired": 1.0}
 ## 家园海底与房间陈设的最小展示最长边；与 DiveKeepsakes 的同一口径。
 const HOME_MIN_SPAN_M := 1.70
 static var _items: Dictionary = {}
@@ -50,7 +50,7 @@ static func ensure_loaded() -> void:
 
 
 static func _register_keepsake(base: String, row: Dictionary) -> void:
-	if base.is_empty() or base.ends_with("_worn") or base.ends_with("_broken"):
+	if base.is_empty() or base.ends_with("_worn") or base.ends_with("_broken") or base.ends_with("_repaired"):
 		push_error("无效的收藏品基 ID：" + base)
 		return
 	for condition: String in CONDITION_TEXT:
@@ -115,7 +115,8 @@ static func collectible_action(id: String, context: String) -> Dictionary:
 	if context == "held_use" and caps.get("mount", "") != "right_hand": return {}
 	var action: Variant = caps.get(context)
 	if not action is Dictionary or not action.get("conditions") is Array: return {}
-	if not action.conditions.has(_items[id].condition) or str(action.get("id", "")).is_empty(): return {}
+	var grade: String = _items[id].condition
+	if not action.conditions.has("intact" if grade == "repaired" else grade) or str(action.get("id", "")).is_empty(): return {}
 	return action.duplicate(true)
 
 

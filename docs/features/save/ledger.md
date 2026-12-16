@@ -325,3 +325,9 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
 | SEA-SAVE-R34 | 根 v4、npc v1 和 first_days v1 不变。实测读档不会重开捎信；档案异选不重写原决定。`npc-save` 786/0、seed 557/0、restart 319/0、`save-boundaries` 190/0、`b2-transactions` 165/0；验证目录已隔离。 |
 
 [本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-16 · 可选手记与收礼记忆
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-SAVE-R35 | `SaveGame` 补旧档，`SaveSchema` 与 `NpcSaveCodec` 校验，`SnapshotRegistry` 原子恢复。真实重启、复读后仍是已赠修后壶、亲近 56、房屋二级、60 瓶盖（此专项未卖杯），阿汐中断可再听。 | `ninth-picture` 32/0、seed 56/0、restart 12/0；`npc-save` 778/0、seed 549/0、restart 319/0；`save-boundaries` 190/0、`save-protection` 保护通过。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

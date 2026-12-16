@@ -58,9 +58,9 @@ Pinterest 参考页未能取得可用的视频内容，未进行登录、密码�
 
 - 已确认的专项保持：入水水面动态、wake 时序、浅层透光逐层衰减、零日照关闭、共享波场复用、水下光学区域/碰撞入口。
 - 本轮没有重新签署 `water-params`；其既有失败明确保留。
-- 回归批次 `20261216-135727-20261216-underwater-entry-regression-60320`：`dive-control`、`visual-dive-control`、`dive-maps`、`visual-dive-maps`、`ocean` 均 PASS/exit 0。`boat-water-contact` 58 项中 5 项失败、`visual-boat-water-contact` 6 项失败、总 exit 1；失败集中在既有船桨水花/环纹取景与动态标记初始化，不涉及本轮水下 shader、入水 wake 或水下 fog，按范围外既有回归单列，不借此宣称船水接触专项通过。该批次还出现 2D MSAA 无 2D 内容的性能提示。
+- 回归批次 `20261216-135727-20261216-underwater-entry-regression-60320b`：`dive-control`、`visual-dive-control`、`dive-maps`、`visual-dive-maps`、`ocean` 均 PASS/exit 0。`boat-water-contact` 58 项中 5 项失败、`visual-boat-water-contact` 6 项失败、总 exit 1；失败集中在既有船桨水花/环纹取景与动态标记初始化，不涉及本轮水下 shader、入水 wake 或水下 fog，按范围外既有回归单列，不借此宣称船水接触专项通过。该批次还出现 2D MSAA 无 2D 内容的性能提示。
 - Godot 仍有历史警告：`agent_radius` 被 cell_size 向上取整、非等锚点 Control 尺寸覆盖、退出时 ObjectDB 泄漏。它们没有被计入 PASS，也没有被本轮宣称修复。
-- 未执行或未签：低端设备、连续长时性能、全路线人工体验、触屏/手柄、真实游戏视频捕获和用户最终美术确认。当前有 PNG/JSON/log 证据，没有新增视频交付物。
+- 此阶段只留 PNG/JSON/log；实机视频见下文同日补录。低端设备、连续长时性能、全路线人工体验、触屏/手柄和用户最终美术确认仍未签署。
 - 未改 `godot/scenes/main.tscn` 的用户手工摆位；未改水上波场、船只吃水、潜水 FSM、Air、存档或水位。
 
 ## 静态与契约收尾
@@ -76,3 +76,7 @@ Pinterest 参考页未能取得可用的视频内容，未进行登录、密码�
 | `git diff --check` | exit 0；本轮范围无空白错误。 |
 
 库存只定点登记本轮确认修改的 shader、潜水区域脚本和测试脚本；没有批量刷新并行改动的资产或运行资源指纹。`GDD_V1.0.md` 的工作区修改包含契约同步生成的其他未提交内容，未在本轮做整体整理或回退。
+
+## 同日补录与新布局复测
+
+`20261216-165056-pickup-maps-and-optics-736e60` 在调整拾取点后重新实窗运行，`visual-dive-transition` 414 项和 `visual-underwater-experience` 629 项均 exit 0。另以正式主泊位菜单进入家园，连续录下入水、仰看浅层波面、屋面开箱和下潜到 119.95 米的过程。见[实机视频与完整解码记录](2026-12-16_dive_pickup_spacing.md#video)：57.21 秒，静音，脚本驱动普通输入。此补录仅补充实机画面，不改变上文各次测试结果与未验边界。

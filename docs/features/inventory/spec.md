@@ -175,3 +175,9 @@ Inventory.to_dict/from_dict；save_schema.inventory 为容量和计数契约；E
 | 条款 ID | 规则 |
 |---|---|
 | SEA-INVENTORY-R13 | 收藏品基 ID（完好）、`_worn`（老旧）、`_broken`（破损）为不同库存 ID；`ItemDB` 从总表的基准 `sell` 按既有 1.0 / 0.62 / 0.28 倍率计算 `maxi(1, roundi(基准价 × 倍率))`。出货预估、界面单价和实际结算只读取 `ItemDB.sell_price`，不另建售价表、不按基 ID 合并品相；转移仍保留原 ID 和数量，承接 [SEA-ORDER-R13](../order/spec.md)。 |
+
+## 2026-12-16 · 保留修复来历
+
+| 条款 ID | 现行规则与验收标准 |
+|---|---|
+| SEA-INVENTORY-R14 | 另派生 `_repaired`（已修复），独立一格，仍按原物基准价和完好所允许的动作。不混进基础定义。随身原件、用料与成品一次 `exchange`，满包按净占格，缺物或重入不允许半扣。 |

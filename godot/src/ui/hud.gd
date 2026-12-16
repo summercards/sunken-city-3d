@@ -26,6 +26,7 @@ var player_query: Callable
 var ticket_query: Callable
 var seed_outlets: Callable
 signal neighbor_requested(id: String)
+signal story_requested(command: String)
 ## SEA-UI: one physical card; gameplay mutations only through existing commands.
 signal dive_pressed
 signal build_pressed
@@ -400,6 +401,7 @@ func open_tab(tab: String) -> void:
 	if _panel_open and tab != _tab and tab != "bag": _history.append(_tab)
 	if tab == "bag": _history.clear()
 	_tab=tab
+	if tab=="notes" and notebook.category=="letters": notebook.category="overview";notebook.page=0;notebook.selected="ninth_picture"
 	if tab=="plant": notebook.category="plant";notebook.page=0;notebook.selected=""
 	if not _panel_open: _toggle_panel()
 	else: _refresh_panel();_layout()
@@ -1083,7 +1085,10 @@ func _notebook_snapshot() -> Dictionary:
 		seed_outlets.call() if seed_outlets.is_valid() else {})
 
 func _notebook_command(command: String) -> void:
-	if command.begins_with("visit:"):
+	if command.begins_with("story:"):
+		story_requested.emit(command.trim_prefix("story:"))
+		notebook.refresh()
+	elif command.begins_with("visit:"):
 		close_card()
 		neighbor_requested.emit(command.trim_prefix("visit:"))
 	elif command.begins_with("plot:"):

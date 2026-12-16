@@ -21,6 +21,7 @@ signal zone_changed(label: String)
 signal air_changed(ratio: float, lamp_on: bool, found: int, total: int)
 signal message(text: String)
 signal exited
+signal catch_returned(entries: Array)
 signal bag_changed
 signal transition_started(phase: String)
 signal transition_phase(phase: String)
@@ -294,6 +295,9 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 		trip.name = "ReefTrip"
 		runtime.add_child(trip)
 		trip.setup(runtime, self)
+		if is_instance_valid(_dive_keepsakes): _dive_keepsakes.reserve_sites(trip.pickup_positions())
+	elif not aligned and is_instance_valid(_dive_keepsakes):
+		_dive_keepsakes.reserve_sites(runtime.chest_positions())
 	# Preserve the established local HUD order as additional map owners mount.
 	if is_instance_valid(_dive_keepsakes): runtime.move_child(_dive_keepsakes, overlay.get_index())
 	if not production: switching = false
@@ -379,6 +383,7 @@ func _install_seabed_materials() -> void:
 		"taken": material_taken, "collect": collect_material,
 		"notify": func(text: String) -> void: message.emit(text)})
 	runtime.add_child(_seabed_materials)
+	if is_instance_valid(_dive_keepsakes): _dive_keepsakes.reserve_sites(_seabed_materials.pickup_positions())
 
 func material_runtime() -> SeabedMaterials:
 	return _seabed_materials if is_instance_valid(_seabed_materials) else null
@@ -807,6 +812,7 @@ func _commit_return(finish := true, merge := true) -> void:
 	if is_instance_valid(_surface_camera): _surface_camera.make_current()
 	active = false
 	_invalidate_content()
+	if merge: catch_returned.emit(_bag.entries())
 	_bag.clear()
 	_bag_penalty_done = false
 	bag_changed.emit()

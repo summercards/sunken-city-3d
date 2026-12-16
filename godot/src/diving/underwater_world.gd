@@ -1199,6 +1199,14 @@ func from_dict(data: Dictionary) -> void:
 	_refresh_chest_visibility()
 
 
+## 已开箱也保留落点；同日重入不应改变自然物布局。
+func chest_positions() -> PackedVector3Array:
+	var positions := PackedVector3Array()
+	for chest in _chests:
+		positions.append(chest.node.global_position)
+	return positions
+
+
 # ---------------------------------------------------------------- 查询接口（供测试）
 func chest_count() -> int:
 	return _chests.size()

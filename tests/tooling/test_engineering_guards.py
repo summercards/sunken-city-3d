@@ -1,5 +1,5 @@
 """Regression tests for false-green prevention and master document governance."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 import importlib.util
 import io
@@ -87,6 +87,26 @@ class EngineeringGuards(unittest.TestCase):
         for row in rows:
             self.assertEqual(row['feature_id'], ledger_meta((ROOT / row['ledger']).read_text())['feature_id'])
 
+    def test_append_only_ledger_update(self):
+        initial = {'feature_id': 'A', 'status': 'planned', 'owner': 'design',
+                   'verification': ['structure'], 'code_paths': ['data']}
+        header = '```json\n' + json.dumps(initial) + '\n```\n'
+        history = header + '```json\n{"status":"verified"}\n```\n'
+        self.assertEqual(ledger_meta(history), initial)
+        patch = {'feature_id': 'A', 'from_status': 'planned', 'status': 'partial',
+                 'owner': 'team', 'code_paths': ['src'], 'verification': ['structure', 'new']}
+        def update(row):
+            return '```ledger-update\n' + json.dumps(row) + '\n```\n'
+        revised = history + update(patch)
+        self.assertEqual(ledger_meta(revised), dict(initial, status='partial', owner='team',
+                         verification=['structure', 'new'], code_paths=['data', 'src']))
+        for invalid in [dict(patch, feature_id='B'), dict(patch, status='done'), dict(patch, owner=''),
+                        dict(patch, verification='new'), dict(patch, unrelated=True)]:
+            with self.assertRaises(ValueError): ledger_meta(history + update(invalid))
+        with self.assertRaises(ValueError): ledger_meta(revised + update(patch))
+        with self.assertRaises(ValueError): ledger_meta(history + '```ledger-update\n{}')
+        with self.assertRaises(ValueError): ledger_meta(update(patch))
+
     def test_nonzero_exit_never_green(self):
         self.assertFalse(inspect_log('farming', 1, 'DONE', 'DONE')['passed'])
 
@@ -96,11 +116,14 @@ class EngineeringGuards(unittest.TestCase):
     def test_unexpected_error_never_green(self):
         self.assertFalse(inspect_log('farming', 0, 'SCRIPT ERROR: bad\nDONE', 'DONE')['passed'])
 
-    def test_expected_fault_is_scoped_and_bounded(self):
+    def test_json_errors_are_never_waived(self):
         bad_json = 'ERROR: Parse JSON failed. Error at line 0: Expected key\n'
-        self.assertTrue(inspect_log('selftest', 0, bad_json + 'DONE', 'DONE')['passed'])
-        self.assertFalse(inspect_log('farming', 0, bad_json + 'DONE', 'DONE')['passed'])
-        self.assertFalse(inspect_log('selftest', 0, bad_json * 2 + 'DONE', 'DONE')['passed'])
+        for name, count in [('selftest', 1), ('farming', 1), ('selftest', 2)]:
+            with self.subTest(name=name, count=count):
+                result = inspect_log(name, 0, bad_json * count + 'DONE', 'DONE')
+                self.assertFalse(result['passed'])
+                self.assertEqual(result['expected_errors'], [])
+                self.assertEqual(result['unexpected_errors'], [bad_json.strip()] * count)
 
     def test_authored_project_refuses_generator(self):
         with self.assertRaises(SystemExit):
@@ -155,8 +178,21 @@ class VerificationConfigGuards(unittest.TestCase):
                     self.assertNotEqual(polluted, game_config)
                     self.assertNotIn('[autoload]', polluted)
 
+    def test_attachment_upgrade_must_not_mix_with_game(self):
+        # 附件升级不能与正式游戏共用项目；仅允许在各自的隔离批次验证。
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.dict('os.environ', {'GODOT': sys.executable, 'SEA_WORK_ROOT': temp}), \
+                patch.object(sys, 'argv', ['run_verification.py', 'editor-workshop-upgrade', 'management']), \
+                patch.object(run_verification, 'isolated_project') as project, \
+                redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit) as failure:
+            run_verification.main()
+        self.assertEqual(failure.exception.code, 2)
+        self.assertIn('附件专项须独立批次运行', err.getvalue())
+        project.assert_not_called()
+
     def test_runner_tool_then_game_always_uses_full_config(self):
         for tool in self.TOOL_CHECKS:
+            if tool == 'editor-workshop-upgrade': continue  # 独立批次，见上例。
             with self.subTest(tool=tool), tempfile.TemporaryDirectory() as temp:
                 project = Path(temp) / 'project'
                 project.mkdir()

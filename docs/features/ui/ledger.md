@@ -458,3 +458,9 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 | SEA-UI-R66 | `CharacterDialogue` 分开主要回应与问候下沿的小记、送礼等操作。问候与邀约各至多三项，主动问事才列四题。`NpcSheet` 固定页签和返回，确认仍保留一对操作。`visual-npc-visits` 682/0、`visual-npc-conversation` 670/0、`visual-coffehouse` 53/0；交谈实窗为 1280×800、1600×928、1920×928，非按文件名推算。 |
 
 [交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)
+
+## 2026-12-16 · 修理单、送礼确认与回信草稿
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-UI-R67 | `NpcCareerPanel` 使用既有纸页和按钮失效机制；`NotebookData` 与 `HUD` 只发命令。实窗检查缺料、诊断、确认、亲近变化、8/8、回信草稿与回音。 | `npc-careers` 87/0、`return-ticket` 239/0、`ninth-picture-seed` 56/0、实录 282/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

@@ -202,6 +202,8 @@ var _garden_probe_cooldown := 0.0
 var shop_panel
 var npc_career_panel
 var npc_careers
+var keepsake_repairs
+var ninth_picture = preload("res://src/goals/ninth_picture.gd").new()
 var workshop_host
 var _npc_previous_modal_query: Callable
 var _npc_previous_modal_close: Callable
@@ -3744,8 +3746,10 @@ func _setup_npc_systems() -> void:
 	npc_career_panel = preload("res://src/npc/npc_career_panel.gd").new()
 	npc_career_panel.name = "NpcCareerPanel"
 	add_child(npc_career_panel)
+	keepsake_repairs = preload("res://src/keepsakes/keepsake_repair_service.gd").new(Economy.inventory, ninth_picture.practice_done)
+	keepsake_repairs.repaired.connect(ninth_picture.repaired)
 	npc_careers = preload("res://src/npc/npc_careers.gd").new(npc_service, Economy.inventory, Economy.farm,
-		Economy.ship, Economy.construction, Economy.salvage, SaveGameLib.now_seconds, room.bedroom_depth_for_level)
+		Economy.ship, Economy.construction, Economy.salvage, SaveGameLib.now_seconds, room.bedroom_depth_for_level, keepsake_repairs)
 	npc_career_panel.configure(npc_careers.query, _npc_career_command)
 	npc_career_panel.closed.connect(func(): _on_npc_modal_changed(false))
 	npc_service.vendor_requested.connect(_on_npc_vendor_requested)
@@ -3796,8 +3800,9 @@ func _setup_coffehouse() -> void:
 
 func _coffehouse_world_query() -> Dictionary:
 	var world := _npc_world_query()
-	world.unread_ticket = first_days.active() and not first_days.seen("barista")
-	world.knows_barista = first_days.seen("barista")
+	world.knows_barista = first_days.seen("barista") or ninth_picture.legacy_cafe()
+	world.unread_ticket = (first_days.active() or ninth_picture.legacy_ticket()) and not world.knows_barista
+	world.letter_reply = ninth_picture.cafe_line()
 	return world
 
 func _coffehouse_presence_allowed() -> bool:
@@ -4013,7 +4018,7 @@ func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
 	if _title_active or get_tree().paused or save_registry.is_busy() or sleep_cycle.busy or dive.active:
 		return {"ok":false, "reason":"现在不便办理，请稍后再试。"}
 	var result: Dictionary = npc_careers.execute(action_id, command, npc_career_panel.panel_snapshot(), _visit_destination)
-	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship"]: save_game("", true)
+	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship", "repair_confirm"]: save_game("", true)
 	return result
 
 func _visit_destination(id: String, command: Dictionary) -> Dictionary:
@@ -4197,11 +4202,13 @@ func _setup_save_registry() -> void:
 		# 登记和还权两笔保存都在 story 之外；床边和门前只是临时演出站位。
 		return (arrival_flow != null and arrival_flow.phase == "story") or first_days.busy() \
 			or dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() \
-			or npc_service.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy \
+			or npc_service.is_busy() or keepsake_repairs.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy \
 			or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
 	var schemas: Dictionary = preload("res://src/save/save_schema.gd").schemas()
 	save_registry.register("profile",avatar_profile.to_dict,avatar_profile.from_dict,schemas.profile,avatar_profile.to_dict(),avatar_profile.validate_snapshot,[avatar_profile])
 	save_registry.register("first_days",first_days.to_dict,first_days.from_dict,schemas.first_days,first_days.to_dict(),first_days.validate,[first_days])
+	save_registry.register("ninth_picture", ninth_picture.to_dict, ninth_picture.from_dict, schemas.ninth_picture,
+		ninth_picture.to_dict(), ninth_picture.validate, [ninth_picture])
 	save_registry.snapshot_validator = _validate_building_world
 	save_registry.register("building",building.to_dict,_restore_building,schemas.building,building.to_dict(),building.validate_layout_snapshot,[building])
 	var owners := {"economy":Economy,"gather":gather,"pickups":props,"dive":dive,"salvage":Economy.salvage,"time":world_clock,"weather":weather_service}
@@ -4633,6 +4640,13 @@ func _setup_first_days() -> void:
 	hud.add_child(_first_note)
 	hud.add_child(_guide)
 	hud.ticket_query = _ticket_snapshot
+	hud.story_requested.connect(_story_command)
+	dive.catch_returned.connect(ninth_picture.landed)
+	keepsakes.room_item_placed.connect(ninth_picture.placed)
+	npc_service.keepsake_given.connect(ninth_picture.given)
+	Economy.daily.settled.connect(ninth_picture.settled)
+	room_controller.entered.connect(_story_entered_home)
+	actor_controller.state_changed.connect(_story_landed_on_deck)
 	hud.neighbor_requested.connect(_track_neighbor)
 	_guide.unpin_requested.connect(_track_neighbor.bind(""))
 	_guide.reply.pressed.connect(_hail_neighbor.bind(Ticket.GARDENER))
@@ -4649,8 +4663,25 @@ func _setup_first_days() -> void:
 	props.collected.connect(first_days.collected)
 	dive.exited.connect(func(): first_days.mark("surface"))
 
+func _story_entered_home() -> void:
+	if not save_registry.is_restoring() and room_service.inside:
+		ninth_picture.visited_home(Economy.construction.site_level("home_cabin"))
+
+func _story_landed_on_deck(previous: String, current: String) -> void:
+	if previous != "climbing" or current != "ashore_idle" or save_registry.is_restoring(): return
+	if GameState.current_zone != "zone1" or not Economy.sunroom.ladder_repaired(): return
+	var area: Node3D = _zone_nodes.zone1.ground_space.area_at(player.global_position)
+	if area != null and area.area_id == "sunroom_upper_deck": ninth_picture.visited_deck()
+
+func _story_command(command: String) -> void:
+	if not hud.notebook.visible or _title_active or first_days.story_pending() or get_tree().paused or save_registry.is_busy(): return
+	if ninth_picture.act(command, _ticket_snapshot(), room_service.inside, Economy.inventory):
+		if _autosave_on: save_game("", true)
+	else: hud.toast("这页变了，再看一眼吧。")
+
 func _ticket_snapshot() -> Dictionary:
-	var data := _ticket.snapshot(npc_service, first_days)
+	var data := _ticket.snapshot(npc_service, first_days, ninth_picture.legacy_ticket(), ninth_picture.legacy_cafe())
+	data.picture = ninth_picture.note(data, room_service.inside, Economy.inventory, Economy.construction, first_days.seen("sale"))
 	data.tracked = _tracked_neighbor
 	return data
 
@@ -4667,7 +4698,8 @@ func _greeted(id: String) -> void:
 	if first_days.active(): _new_greeting = id
 
 func _coffee_finished() -> void:
-	if first_days.seen("barista"): return
+	ninth_picture.coffee_finished(first_days.active())
+	if first_days.seen("barista") or not first_days.active(): return
 	first_days.mark("barista")
 	_greeted(Ticket.Cafe.ID)
 

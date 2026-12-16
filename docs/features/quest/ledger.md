@@ -51,3 +51,53 @@
 ## 变更记录
 
 - 2026-10-23：从主文档和现有工程建立本功能独立文档、账本与代码入口；目标设计完整保留，未修改玩法数值。
+
+## 2026-12-16 · 第一卷《外婆的船票》剧情稿 v0.1
+
+新增[唯一剧情正文](main_story.md)与[核对记录](../../development/2026-12-16_main_story.md)。本次为设计交付，登记头保持 `planned`；现行首程、船票、居民故事与住宅服务不是章节系统的运行证据。
+
+| 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-QUEST-R04 | 已写现行路线及章序，章节引导待实现 | [功能开放条件](main_story.md#unlocks)；分别验证先种、先潜、先见人，四日后船票仍可独立读完 |
+| SEA-QUEST-R05 | 已写检查、修理和去向分支，玩法待实现 | [MS-03](main_story.md#ms-03) 至 [MS-05](main_story.md#ms-05)；缺料、取消、收据、重复提交及不赠礼路径待实测 |
+| SEA-QUEST-R06 | 已写七人认礼与关系衔接，待接入 | [认礼样稿](main_story.md#keepsakes)；待验收收件人、原礼额、亲近上下限、剧情未读与回访 |
+| SEA-QUEST-R07 | 已写扩屋桥段与回信，待实现 | [MS-06](main_story.md#ms-06)、[MS-09](main_story.md#ms-09)；待验证先扩屋、只修梯、重读和旧档恢复不重复结算 |
+
+## 2026-12-16 · 第一卷 v0.2 实装｜第九幅画
+
+本节承接上版设计，不改历史。当前入口 `N → 总目录 → 第九幅画`，`NinthPicture` 只记录经历，实际物品与亲近由各自服务写入。根 v4 可选模块、读档互斥和前置事实见[规范](spec.md)。本功能为 `partial`；R01、通用任务与成就、区域复兴及 MS-07/08 补写演出仍未完成。
+
+| 对应设计条款 | 本版实施状态 | 本版证据 |
+|---|---|---|
+| SEA-QUEST-R02 | 已接入返航、修理、陈设、收据、赠礼、进屋和登梯事件，不代扣库存或推进工单。 | `keepsakes` 768/0、`ninth-picture` 32/0 |
+| SEA-QUEST-R03 | 本卷不另发奖励；原首程补给独立，旧档自愿开启，恢复不重付、不重发。通用奖励尚未实现。 | `first-days` 185/0、`save-boundaries` 190/0 |
+| SEA-QUEST-R04 | 首程及八幅留言独立保留，日序不锁章节，手记不覆盖原建设目标。 | `return-ticket` 239/0；实录从 2/8 到 8/8 |
+| SEA-QUEST-R05 | 按实际品相记首次有效去向；修理核料、公用壶、保留、陈设、出售与赠礼已接通。 | `keepsake-repair` 382/0、`ninth-picture` 32/0、`seabed-materials` 106/0 |
+| SEA-QUEST-R06 | 七人认礼、重复与回访接原额度和实际收件人，阿汐只接回信。 | `keepsake-gifts` 235/0、`npc-integration` 958/0 |
+| SEA-QUEST-R07 | 已扩屋实际进门、修梯后亲自登楼两条路线；三选一、晚点再写、取消与重读。 | `ninth-picture-seed` 56/0、`ninth-picture-restart` 12/0、`coffehouse-gameplay` 165/0 |
+
+2026-12-16 19:07–19:20 启动各批，`8851844a` + 工作区。以上有效批次均退出 0，另有 `visual-keepsake-story-video` 实窗 282/0、退出 0。[实录与完整记录](../../development/2026-12-16_keepsake_story.md) · [剧情正文 v0.2](main_story.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-QUEST",
+  "from_status": "planned",
+  "status": "partial",
+  "owner": "NinthPicture / 第一卷手记（Main 装配）",
+  "code_paths": [
+    "godot/src/goals/ninth_picture.gd",
+    "godot/src/goals/return_ticket.gd",
+    "godot/src/ui/notebook_data.gd",
+    "godot/src/bootstrap/main.gd"
+  ],
+  "verification": [
+    "ninth-picture",
+    "ninth-picture-seed",
+    "ninth-picture-restart",
+    "return-ticket",
+    "keepsake-repair",
+    "keepsake-gifts",
+    "visual-keepsake-story-video"
+  ]
+}
+```

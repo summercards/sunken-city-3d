@@ -153,3 +153,9 @@ SEA-ORDER-R09/R10：稳定出货箱模型与交互同锚点；当前实体点击
 承接 SEA-ORDER-R12/R14。补给入口复用 ShopPanel 和 ShopService，旧键由真实目录解析。捎信与 NPC 材料请求不写订单，不引入新账或更改 07:00 出货。`pocket-services` 57/0、`first-days` 185/0、`shop-rules` 252/0。
 
 [本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-16 · 以成交收据记下旧物去向
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-ORDER-R15 | `DailyShipping.settled` 继续由原服务发出，手记只读 `income/items`，验证同晨重复观察、撤回、完好件与修后件分开。 | `keepsake-repair` 382/0、`first-days` 185/0；实录卖完好双耳杯 +24，茶壶仍为赠礼。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

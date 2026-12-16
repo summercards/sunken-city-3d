@@ -17,6 +17,8 @@ var _suspended := false
 var _confirming := false
 var _submitted := false
 var _feedback := ""
+var _repair_list := false
+var _repair_id := ""
 var _serial := 0
 var _opened_frame := -1
 var _last_event: InputEvent
@@ -75,6 +77,8 @@ func close() -> void:
 	_submitted = false
 	_serial += 1
 	_view.clear()
+	_repair_list = false
+	_repair_id = ""
 	_feedback = ""
 	_npc_id = ""
 	_action_id = ""
@@ -89,7 +93,7 @@ func is_open() -> bool:
 
 func panel_snapshot() -> Dictionary:
 	return {"open": _open, "npc_id": _npc_id, "action_id": _action_id,
-		"view": _view.duplicate(true), "confirming": _confirming,
+		"view": _view.duplicate(true), "confirming": _confirming, "repair_id": _repair_id,
 		"submitted": _submitted, "busy": _busy, "feedback": _feedback}
 
 func suspend() -> void:
@@ -160,7 +164,9 @@ func handle_input(event: InputEvent) -> bool:
 	_held_keys[key] = true
 	if event.echo or _busy: return true
 	if key == KEY_ESCAPE:
-		if _confirming:
+		if _repair_list:
+			_repair_page(not _repair_id.is_empty())
+		elif _confirming:
 			_confirming = false
 			_feedback = ""
 			_render()
@@ -194,6 +200,16 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 		return
 	if get_tree().paused: return
 	match id:
+		"repairs":
+			if not _confirming and _view.has("repairs"): _repair_page(true)
+		"repair_back":
+			_repair_page(false)
+		"repair_quote":
+			if _repair_list and not _confirming: _repair_page(true, event.item_id)
+		"repair_confirm":
+			if not _repair_list or not _confirming or _submitted or not _offer().get("can_execute", false): return
+			_submitted = true
+			_execute(id)
 		"refresh":
 			_confirming = false
 			_submitted = false
@@ -206,6 +222,9 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 			_feedback = ""
 			_render()
 		"cancel":
+			if _repair_list:
+				_repair_page(true)
+				return
 			_confirming = false
 			_feedback = ""
 			_render()
@@ -224,6 +243,7 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	_serial += 1
 	var stamp := _serial
 	var command := {"id": id, "npc_id": _npc_id}
+	if id == "repair_confirm": command.item_id = _repair_id
 	if id == "upgrade_home":
 		command["expected_level"] = int(_view.get("home_level", 0))
 	if id == "replay_event":
@@ -238,6 +258,9 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	var ok := bool(result.get("ok", false))
 	_feedback = str(result.get("message", "已完成")) if ok else str(result.get("reason", "暂未完成，请稍后再试"))
 	_submitted = ok
+	if id == "repair_confirm":
+		_confirming = false
+		_repair_id = ""
 	_read_view()
 	if ok and bool(result.get("close", false)):
 		close()
@@ -281,6 +304,10 @@ func _render() -> void:
 	_title.text = str(Catalog.snapshot_npc(_npc_id).service_label)
 	_identity.text = "%s · %s" % [_view.get("display_name", _npc_id), _view.get("role", _title.text)]
 	if not _feedback.is_empty(): Sheet.label(_body, _feedback, 22, Color("#285e53"))
+	if _repair_list:
+		_render_repairs()
+		_focus_first()
+		return
 	if str(_view.get("description", "")) != "": _label(_body, str(_view.description))
 	match _action_id:
 		"ship":
@@ -292,6 +319,7 @@ func _render() -> void:
 				var remaining := _label(_body, _cooldown_text())
 				if float(_view.cooldown_left) > 0.0: _work_label = remaining
 			_render_confirmation("委托一次打捞", "确认委托本次打捞？收获以实际结果为准。", "确认打捞")
+			if not _confirming and _view.has("repairs"): _button("修理旧物", "repairs")
 		"cultivation":
 			_route_button("查看种植记录", "open_plant")
 			_route_button("菜种与土壤 · 综合商店", "shop_general")
@@ -321,6 +349,47 @@ func _render() -> void:
 	if not _perform.is_valid(): _label(_body, "职业命令尚未接入")
 	if not _confirming: _button("再看看", "refresh")
 	_button("告别", "close")
+	_focus_first()
+
+func _repair_page(show_list: bool, id := "") -> void:
+	_repair_list = show_list
+	_repair_id = id
+	_submitted = false
+	_feedback = ""
+	_read_view()
+	if not id.is_empty() and _offer().is_empty():
+		_repair_id = ""
+		_feedback = "这件不在了。再选一件吧。"
+	_confirming = not _repair_id.is_empty()
+	_render()
+
+func _offer() -> Dictionary:
+	for row in _view.get("repairs", []):
+		if row.item_id == _repair_id: return row
+	return {}
+
+func _render_repairs() -> void:
+	_title.text = "修理旧物"
+	if _confirming:
+		var row := _offer()
+		_label(_body, row.label + "  × 1", 25)
+		_label(_body, row.inspect)
+		_label(_body, "随身用料：" + row.stock)
+		_label(_body, row.after)
+		if not row.can_execute: Sheet.label(_body, row.reason, 22, Color("#9c472d"))
+		_button("确认修理", "repair_confirm", not row.can_execute or not _perform.is_valid())
+		_button("先不修", "cancel")
+	else:
+		var offers: Array = _view.get("repairs", [])
+		if _feedback.is_empty(): _label(_body, "把旧物放这儿，我先看看。零件不够，绞盘那边能分你一些。")
+		if offers.is_empty() and _feedback.is_empty(): _label(_body, "背包里没有老旧或破损的收藏品。")
+		for row in offers:
+			var caption: String = "帮你修那只公用壶" if row.output.is_empty() else row.label
+			_button(caption + ("" if row.can_execute else "  ·  缺料"), "repair_quote", false, {"item_id":row.item_id})
+		_button("返回打捞台", "repair_back")
+	_button("告别", "close")
+
+func _focus_first() -> void:
 	for button in _buttons:
 		if not button.disabled:
 			button.grab_focus()

@@ -76,7 +76,7 @@ func resync_inside() -> void:
 	busy = true
 	_begin_inside()
 	busy = false
-	entered.emit()
+	# 读档只恢复现场；entered 只由实际进门完成发出，不代替玩家回访。
 
 
 ## 读档 / 回标题：世界已经由别处恢复好，这里只把**视觉**拉回室外 ——

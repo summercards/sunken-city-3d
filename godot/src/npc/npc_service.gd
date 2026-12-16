@@ -4,6 +4,7 @@ signal npc_met(npc_id: String)
 signal first_conversation_finished(npc_id: String)
 signal dialogue_completed(dialogue_id: String)
 signal affinity_changed(npc_id: String, delta: int, reason: String)
+signal keepsake_given(npc_id: String, item_id: String)
 signal relation_edge_changed(edge_id: String, delta: int, reason: String)
 signal vendor_requested(npc_id: String, shop_id: String)
 signal schedule_fallback(npc_id: String, requested_anchor: String, fallback_anchor: String)
@@ -82,10 +83,14 @@ func character_profile(npc_id: String) -> Dictionary:
 func conversation_topics(npc_id: String) -> Array:
 	return Catalog.conversation_topics(npc_id)
 
-func welcome(id: String) -> String:
+func welcome(id: String, include_gift := true) -> String:
 	var world := _world()
 	if not world.ok or not _state.graph.met.has(id): return ""
 	if _gift_allowance(id, world.day).birthday: return Catalog.Visits.line(id, "birthday")
+	var gifts: Dictionary = _state.get("gift_memories", {}).get(id, {})
+	if include_gift and not gifts.is_empty():
+		var visit := Catalog.KeepsakeGifts.revisit(id, gifts, _state.seen_events, world.day, _state.graph.last_talk_day[id])
+		if not visit.is_empty(): return visit
 	var memory := Catalog.Visits.recollection(id, _state.seen_events)
 	if not memory.is_empty() and posmod(int(world.day), 2) == 0: return memory
 	return Catalog.Visits.line(id, "greeting")
@@ -461,7 +466,7 @@ func can_offer_gift(npc_id: String) -> bool:
 	if not _state.graph.met.has(npc_id) or not (_port_alive("exchange") or _port_alive("remove")): return false
 	var world := _world()
 	if not world.ok or not _gift_allowance(npc_id, world.day).ok: return false
-	for item in Catalog.item_ids():
+	for item in Catalog.gift_ids():
 		if Catalog.whole(_call("count", [item]), 1, 2147483647): return true
 	return false
 
@@ -472,7 +477,7 @@ func gift_options(npc_id: String) -> Dictionary:
 	if not world.ok: return world
 	var allowance := _gift_allowance(npc_id, world.day)
 	var items: Array = []
-	for item in Catalog.item_ids():
+	for item in Catalog.gift_ids():
 		var entry := {"item_id": item, "taste": _taste(row, item), "available": false}
 		var count: Variant = _call("count", [item])
 		if Catalog.whole(count, 0, 2147483647):
@@ -495,7 +500,7 @@ func give_gift(npc_id: String, item_id: String, quality := "normal") -> Dictiona
 	if _busy: return _fail("服务正在结算")
 	var row := Catalog.get_npc(npc_id)
 	if row.is_empty(): return _fail("未知NPC")
-	if item_id not in Catalog.item_ids(): return _fail("未知或不可赠送物品")
+	if item_id not in Catalog.gift_ids(): return _fail("未知或不可赠送物品")
 	if quality not in ["normal", "silver", "gold"]: return _fail("未知礼物品质")
 	var world := _world()
 	if not world.ok: return world
@@ -519,13 +524,21 @@ func give_gift(npc_id: String, item_id: String, quality := "normal") -> Dictiona
 	var delta := _change_affinity(npc_id, requested_delta)
 	var result := {"ok": true, "npc_id": npc_id, "item_id": item_id, "quality": quality, "taste": taste, "delta": delta,
 		"calculated_delta": requested_delta, "birthday": allowance.birthday, "slot": allowance.slot, "week": allowance.week, "day": world.day}
+	var keepsake := not Catalog.keepsake_gift_base(item_id).is_empty()
+	if keepsake:
+		var gifts: Dictionary = _state.get_or_add("gift_memories", {}).get_or_add(npc_id, {})
+		result["keepsake_reply"] = Catalog.KeepsakeGifts.reply(npc_id, item_id, gifts.has(item_id))
+		gifts[item_id] = world.day
 	if not was_met: npc_met.emit(npc_id)
 	if delta != 0: affinity_changed.emit(npc_id, delta, "gift")
+	if keepsake: keepsake_given.emit(npc_id, item_id)
 	_call("result", [result.duplicate(true)])
 	_busy = false
 	return result
 
 func _taste(row: Dictionary, item: String) -> String:
+	var base := Catalog.keepsake_gift_base(item)
+	if not base.is_empty(): return "love" if base == Catalog.KeepsakeGifts.favorite(row.id) else "normal"
 	for taste in ["love", "like", "dislike", "hate"]:
 		if item in row.tastes[taste]: return taste
 	return "normal"

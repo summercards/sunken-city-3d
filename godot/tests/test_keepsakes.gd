@@ -10,7 +10,7 @@ const Grid = preload("res://src/diving/dive_grid.gd")
 const Save = preload("res://src/save/save_game.gd")
 const WET_MASK := 1
 const LAND_MASK := 8192 | 256
-const CONDITIONS := ["worn", "broken", "intact"]
+const CONDITIONS := ["worn", "broken", "intact", "repaired"]
 const CLOCK_BASE := "keepsake_alarm_clock"
 const USE_COMMAND := "keepsake_use"
 
@@ -66,7 +66,7 @@ func verify_catalog() -> void:
 				and collision != null and collision.shape != null and collision.shape.get_debug_mesh().get_aabb().get_volume() > 0.0,
 				base + " Prefab 包含视觉、所需握点和非退化的实体形状")
 			instance.free()
-		var bag := Bag.new(4)
+		var bag := Bag.new(CONDITIONS.size() + 1)
 		for condition: String in CONDITIONS:
 			var id: String = Items.keepsake_id(base, condition)
 			var definition: Dictionary = Items.get_item(id)
@@ -94,17 +94,17 @@ func verify_catalog() -> void:
 				body.call("set_near", false)
 				body.free()
 			check(bool(bag.add(id, 1).get("ok", false)), item_context + " 能占用独立背包格")
-		check(labels.size() == 3 and not labels.has(""), "%s 三种品相的玩家可见名不同：%s" % [base, labels.keys()])
-		check(not model.is_empty() and models.size() == 1 and models.has(model), base + " 三种品相共用基项声明的包装模型")
-		check(prices.broken >= 1 and prices.broken <= prices.worn and prices.worn <= prices.intact,
+		check(labels.size() == CONDITIONS.size() and not labels.has(""), "%s 四种品相的玩家可见名不同：%s" % [base, labels.keys()])
+		check(not model.is_empty() and models.size() == 1 and models.has(model), base + " 四种品相共用基项声明的包装模型")
+		check(prices.broken >= 1 and prices.broken <= prices.worn and prices.worn <= prices.intact and prices.repaired == prices.intact,
 			"%s 品相折价不高于更完好的同款：%s" % [base, prices])
-		check(bag.slots_used() == 3, base + " 三个品相各占一格")
+		check(bag.slots_used() == CONDITIONS.size(), base + " 四个品相各占一格")
 		var worn: String = Items.keepsake_id(base, "worn")
-		check(bag.add(worn, 1).ok and bag.count(worn) == 2 and bag.slots_used() == 4,
+		check(bag.add(worn, 1).ok and bag.count(worn) == 2 and bag.slots_used() == CONDITIONS.size() + 1,
 			worn + " 同品相的第二件也要新占一格")
 		check(not bag.add(worn, 1).ok and bag.count(worn) == 2,
-			worn + " 满四格时拒绝加入第三件")
-	check(known.size() == bases.size() * CONDITIONS.size(), "每个基项生成三个无冲突的品相 ID，实得 %d" % known.size())
+			worn + " 满五格时拒绝加入第三件")
+	check(known.size() == bases.size() * CONDITIONS.size(), "每个基项生成四个无冲突的品相 ID，实得 %d" % known.size())
 	check(prefab_paths.size() == bases.size(), "每个基项对应一份独立包装 Prefab")
 	verify_catalog_actions()
 
@@ -140,13 +140,13 @@ func verify_catalog() -> void:
 					electronic_conditions[condition] = true
 				if id == Items.keepsake_id(CLOCK_BASE, condition):
 					clock_conditions[condition] = true
-				if not known.has(id) or (electronic and intact):
+				if not known.has(id) or condition == "repaired" or (electronic and intact):
 					invalid.append("day=%d slot=%d id=%s" % [day, slot, id])
 			for slot in range(9, -1, -1):
 				if draws[slot] != DiveKeepsakes.slot_item(map_id, day, slot):
 					invalid.append("day=%d slot=%d 重抽不一致" % [day, slot])
 			days.append(str(draws))
-		check(DiveKeepsakes.has_pool(map_id) and invalid.is_empty(), "%s 的 32×10 槽可重放且无完整水下电子品：%s" % [map_id, invalid.slice(0, 5)])
+		check(DiveKeepsakes.has_pool(map_id) and invalid.is_empty(), "%s 的 32×10 槽可重放且不生成修复件或完好电子品：%s" % [map_id, invalid.slice(0, 5)])
 		check(seen.size() > 10 and observed_electronic > 0 and observed_intact > 0
 			and days[0] != days[1], "%s 不是常量池，含旧电子物和完整的非电子物" % map_id)
 		signatures[days[0]] = true
@@ -174,7 +174,7 @@ func verify_catalog_actions() -> void:
 			else:
 				var allowed: Array = action.get("conditions", [])
 				check(action.get("id") == "read_clock" and not str(action.get("label", "")).is_empty()
-					and allowed.has(condition) and not allowed.has("broken"), id + " 返回有效的读时定义：" + context)
+					and allowed.has("intact" if condition == "repaired" else condition) and not allowed.has("broken"), id + " 返回有效的读时定义：" + context)
 	check(Items.collectible_action(Items.keepsake_id(CLOCK_BASE, "worn"), "unknown").is_empty(), "闹钟不响应未知使用场景")
 
 
@@ -574,12 +574,13 @@ func verify_clock_inputs() -> void:
 		await capture("clock-room")
 
 
-func aim_at_item(map: Node, runtime: Node) -> Dictionary:
+func aim_at_item(map: Node, runtime: Node, only_id := "") -> Dictionary:
 	var mover = map.dive_controller
 	mover.set_physics_process(false)
 	mover.set_process(false)
 	var camera: Camera3D = mover.camera
 	for row: Dictionary in runtime.fixture_state().items:
+		if not only_id.is_empty() and row.item_id != only_id: continue
 		var body: RigidBody3D = row.body
 		var target := body.global_position + Vector3.UP * float(body.call("height")) * 0.52
 		for direction: Vector3 in [Vector3.BACK, Vector3.RIGHT, Vector3.FORWARD, Vector3.LEFT]:
@@ -681,6 +682,7 @@ func verify_dive() -> void:
 				"水下丢出获得真实刚体速度：%s" % drop.linear_velocity)
 	await finish_dive()
 	if thrown:
+		check(main.ninth_picture.to_dict().landed == "", "G 拾到又用 T 丢掉，上浮不能记成带回")
 		var slot_path := "user://keepsakes-submerged-%d.json" % OS.get_process_id()
 		var written := Save.write(slot_path, main)
 		if check(written.ok and written.snapshot.keepsakes.submerged.get("dive_zone1", []).size() == 1,
@@ -728,6 +730,50 @@ func verify_home() -> void:
 		if not main.dive.switching: break
 		await physics_frame
 	check(main.is_inside_tree() and not main.dive.active and not is_instance_valid(runtime), "正式家园上浮卸载所有收藏品实体")
+
+# 隔离档从岸上手持原件开始。真实交换、T 抛下、G 拾回，最终仅剩一件时缺氧归零。
+func verify_repaired_drop() -> void:
+	var worn := "keepsake_tea_kettle_worn"
+	var fixed := "keepsake_tea_kettle_repaired"
+	var owner = main.keepsakes
+	var session = main.dive
+	main._place_new_traveler()
+	await steps(4)
+	if not check(inventory.add_all({worn: 1, "parts": 1}) and owner.equip(worn).ok, "岸上手持老旧壶"): return
+	await steps(3)
+	if not check(main.keepsake_repairs.commit(worn).ok, "修理手上那件旧壶"): return
+	await steps(3)
+	check(owner.held_id().is_empty() and main.player.item_socket.get_node_or_null("HeldKeepsake") == null, "修完原件不留手持残影")
+	if not check(owner.equip(fixed).ok and session.enter_map("zone1"), "带自己的修后壶下水"): return
+	var map = session.runtime
+	var runtime: Node = session.keepsake_runtime()
+	map.phase_machine.tick(map.ENTER_TIME)
+	for i in 60:
+		if runtime.fixture_state().ready: break
+		await physics_frame
+	var anchor := await aim_at_item(map, runtime)
+	if not check(not anchor.is_empty(), "找一处可达水下站位"):
+		await finish_dive(); return
+	# 旧图的抛出需通过地面支撑和玩家通路两道检查，沿已知可达站位朝物件方向投出。
+	if not check(runtime.queue_key(KEY_T), "从可达站位抛下修复件"):
+		await finish_dive(); return
+	await steps(14)
+	var personal: Array = runtime.fixture_state().items.filter(func(row: Dictionary): return row.slot == -1 and row.item_id == fixed)
+	if not check(personal.size() == 1 and inventory.count(fixed) == 0, "真实生成一只个人修好壶并扣原件：%s" % main.hud.toast_snapshot().text):
+		await finish_dive(); return
+	var dropped := await aim_at_item(map, runtime, fixed)
+	if not check(not dropped.is_empty() and dropped.slot == -1 and runtime.queue_key(KEY_G), "对真实个人落物按 G"):
+		await finish_dive(); return
+	await steps(5)
+	await process_frame
+	check(not is_instance_valid(dropped.body) and inventory.count(fixed) == 1 and session.dive_bag_total() == 1
+		and session.dive_bag_entries()[0].id == fixed, "回收保留修复品相并且只入账一次：%s，壶数 %d" % [session.dive_bag_entries(), inventory.count(fixed)])
+	var receipts := []
+	session.catch_returned.connect(func(rows: Array): receipts.append(rows), CONNECT_ONE_SHOT)
+	session.air.air = 0.001
+	check(session.air.update(0.1, 20.0, false, false) == "empty", "模拟耗尽最后一口气")
+	await finish_dive()
+	check(receipts == [[]] and inventory.count(fixed) == 0 and main.ninth_picture.to_dict().landed == "", "仅一件时向下取整全失，返航后不虚记带回")
 
 func verify_rotor() -> void:
 	# 地球仪：球体独立网格、绕自身倾轴转动，底座和半环不动。
@@ -795,6 +841,7 @@ func run() -> void:
 				await verify_clock()
 				await verify_dive()
 				if main.is_inside_tree() and not main.dive.active: await verify_home()
+				if main.is_inside_tree() and not main.dive.active: await verify_repaired_drop()
 			if is_instance_valid(main):
 				if is_instance_valid(main.dive): main.dive.dispose()
 				current_scene = null

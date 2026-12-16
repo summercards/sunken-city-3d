@@ -29,3 +29,9 @@
 - 隔离无窗：`home-upgrade-seed` **153/0**、`home-upgrade-restart` **27/0**（不同进程，正式启动读取共同隔离档）、`room` **768/0**、`room-decoration` **119/0**、`room-decoration-restart` **9/0**、`keepsakes` **659/0**、`npc-careers` **87/0**、`framework-modules` **51/0**、`b2-transactions` **103/0**、`save-boundaries` **180/0**，全部 **exit 0**。
 - [隔离报告](../../../../sea-work/verification/20261208-185753-home-expansion-release-7d1ba9/report.json)；同目录下 `project/outputs/home_upgrade/` 为真实实窗截图。保留导航烘焙半径取整、边合并及 UI 锚点警告；此次双房的导航与实体往返断言均通过。未执行 Web、Windows 或移动端实窗，也不签署 Lv.4/5 或全库测试。
 - 本次仅登记专属代码及已核对的房间、施工、职业、存档接口文件，逐项与隔离副本比对；未批量重签并行变更。`git diff --check`、测试接口检查均退出 **0**。全库 `check_feature_contracts.py --sync` 退出 **1**（17 处混合改动或其他工作造成的运行文件指纹差异）；只读复查退出 **1**（同 17 处，另有派生功能索引待同步）。包括 Main 装配、公共 runner、收藏品与潜水文件；不把共享文件的其他改动冒充本次验证完成，也不绕过同步门禁。`main.tscn` 的实际字节保持本次开始时的 SHA-256 `f923e72e28ec686fec0af3a9ba45a7e57896eaffcb3a012bc2ee0699817cd7e8`。
+
+## 2026-12-16 · 竣工后看一眼新主卧
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-HOME-EXPANSION-R05 | 保留 `ConstructionService` 工单；主线只读等级。实录先看一级房，104 瓶盖实付 20 并扣木板 4、零件 2，二级回访余 84。未改三级后开放边界。 | `home-upgrade` 152/0、seed 153/0、restart 27/0，`sunroom-runtime` 49/0，`ninth-picture` 32/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

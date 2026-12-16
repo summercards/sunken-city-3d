@@ -17,7 +17,7 @@ static func empty_snapshot() -> Dictionary:
 	return {"version": VERSION, "graph": graph, "seen_events": {}, "choice_flags": {}, "request_states": {}}
 
 static func validate(value: Variant) -> String:
-	if not Catalog.fields(value, ["version", "graph", "seen_events", "choice_flags", "request_states"]): return "NPC快照缺少或含未知字段"
+	if not Catalog.fields(value, ["version", "graph", "seen_events", "choice_flags", "request_states"], ["gift_memories"]): return "NPC快照缺少或含未知字段"
 	if not Catalog.whole(value.version, 1, 1): return "npc.version须为1"
 	var defaults := empty_snapshot()
 	if not Catalog.fields(value.graph, defaults.graph.keys()): return "关系快照字段错误"
@@ -38,6 +38,8 @@ static func validate(value: Variant) -> String:
 			if g.birthday_gift_day[id] != -1 and (int(g.birthday_gift_day[id]) - 1) % 112 + 1 != int(Catalog.get_npc(id).birthday): return "生日礼物不在生日"
 			if g.gift_count[id] == 0 and g.birthday_gift_day[id] != g.last_gift_day[id]: return "送礼计数缺失"
 		if not g.met[id] and (g.affinity[id] != 0 or g.last_talk_day[id] != -1 or g.last_gift_day[id] != -1): return "未相识居民含交往记录"
+	var gift_error := _validate_gift_memories(value.get("gift_memories", {}), value.graph)
+	if not gift_error.is_empty(): return gift_error
 	if not value.seen_events is Dictionary or not value.choice_flags is Dictionary or not value.request_states is Dictionary: return "剧情或请求须为对象"
 	if value.seen_events.size() > 25 or value.choice_flags.size() > 64 or value.request_states.size() > 7: return "剧情记录数量超限"
 	for key in value.choice_flags:
@@ -101,6 +103,34 @@ static func validate(value: Variant) -> String:
 			if not value.request_states.has(id): return "剧情开启的请求记录缺失"
 	return ""
 
+## 每件只记最近一次，能证明的是送礼次数下界。末次还可能是普通礼物，不能让它与认礼共占一份额度。
+static func _validate_gift_memories(memories: Variant, graph: Dictionary) -> String:
+	if not memories is Dictionary: return "认礼记录须为对象"
+	for id in memories:
+		if not id is String or not graph.met.get(id, false): return "认礼居民未知或未相识"
+		var gifts: Variant = memories[id]
+		if not gifts is Dictionary or gifts.is_empty(): return "认礼物件记录无效"
+		var last := int(graph.last_gift_day[id])
+		var by_day := {}
+		for item in gifts:
+			if not item is String or Catalog.keepsake_gift_base(item).is_empty(): return "未知或不可赠送的收藏品"
+			if not Catalog.whole(gifts[item], 1, last): return "认礼日期无效或晚于末次送礼"
+			var day := int(gifts[item])
+			by_day[day] = int(by_day.get(day, 0)) + 1
+		if not by_day.has(last): by_day[last] = 1
+		var birthday := int(Catalog.get_npc(id).birthday)
+		var by_week := {}
+		for day in by_day:
+			var count := int(by_day[day])
+			if (day - 1) % 112 + 1 == birthday:
+				if day > graph.birthday_gift_day[id]: return "认礼缺少对应生日记录"
+				count -= 1
+			var week := str(int((day - 1) / 7))
+			var limit := int(graph.gift_count[id]) if week == graph.gift_week[id] else 2
+			by_week[week] = int(by_week.get(week, 0)) + count
+			if by_week[week] > limit: return "认礼记录超过送礼额度"
+	return ""
+
 static func _validate_path(event: Dictionary, choices: Dictionary) -> String:
 	var used := {}
 	var index := 0
@@ -133,6 +163,8 @@ static func decode(value: Variant) -> Dictionary:
 	snapshot.version = VERSION
 	for key in ["affinity", "last_talk_day", "gift_count", "birthday_gift_day", "last_gift_day", "edge_deltas"]:
 		for id in snapshot.graph[key]: snapshot.graph[key][id] = int(snapshot.graph[key][id])
+	for gifts in snapshot.get("gift_memories", {}).values():
+		for item in gifts: gifts[item] = int(gifts[item])
 	for id in snapshot.seen_events: snapshot.seen_events[id].day = int(snapshot.seen_events[id].day)
 	for id in snapshot.request_states:
 		snapshot.request_states[id].opened_day = int(snapshot.request_states[id].opened_day)

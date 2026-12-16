@@ -15,7 +15,7 @@
 - 本文拥有全局目标、功能范围、依赖和阶段安排；功能文档拥有该功能细则；功能账本拥有实施状态与证据。
 - 功能之间通过公开命令/查询/事件和稳定 ID 交接，资源与状态只有一个最终写入者。
 - 新增功能先登记本页再建独立文件；修改功能先读其文档和账本，验证后回填账本并同步本页摘要。
-- 本页状态摘要由 `python3 scripts/check_feature_contracts.py --sync` 从功能账本更新；禁止在两处手工维护不同进度。
+- 本页状态摘要由 `python3 scripts/check_feature_contracts.py --sync` 从功能账本更新；登记头保留初值，随后只认同一功能按顺序追加的 `ledger-update` 修订。禁止在两处手工维护不同进度。
 - 第一版按完整行为闭环划分功能。例如种植含播种、浇水、生长、收获，各步骤有独立设计条款；后续若升级为独立功能，先在本页拆 FeatureID，再拆文件。
 - 目标设计与当前实现分别保留；已有代码不能自动取代用户目标，旧完成度百分比不代表当前状态。
 - **位置权威链（2026-11-06 用户指定）：主场景 `godot/scenes/main.tscn` 里用户手动摆放的 `transform` > 场景回填（`Zones.bind_scene` 从场景取 landings／walk）> `zones.json` 的 `origin`（参考位）> 本文与功能文档里写的坐标（参考位）。** 文档中的绝对坐标一律读作「初次带入时的参考位」，不是验收标准；用户手动摆过之后以他摆的为准，不得改回参考值，也不得据此判失败。参考与实测的偏差必须记在 `docs/features/world/placed_positions.md`，由 `python3 scripts/check_placed_positions.py` 盯着：台账漏行、台账与 TSCN 不符才失败。详见 [AGENTS.md 第 12 条](AGENTS.md)。
@@ -36,7 +36,7 @@
 
 **2026-12-10 · 鱼类图鉴与 80 种鱼种表。** 钓鱼的鱼种表扩到 80 种：37 种照《集合啦!动物森友会》的海鱼 / 河口鱼 / 栈桥鱼原样收（保留动森图鉴编号与铃钱售价），43 种按真实海水鱼补足（本项目只有海水，动森 80 种里 46 种是淡水鱼）；售价压缩到 2–60 瓶盖。出没条件三个同时生效：栖息地（落水点离最近水阻挡物的距离分栈桥边 / 近岸水道 / 开阔海面三档）、月份、时段。体长按物种范围随机，克数由体长推算；咬钩前的水下鱼影与出水后的渔获都按这一竿的体长缩放，玩家靠影子大小判断这条大不大。图鉴记录只在成功那一竿写（条数、最大体长、最大克数），跑鱼 / 抛空 / 背包满 / 体力见底都不记。海岛笔记新增「鱼类」分类，80 种全部列出，未钓到的显示「？？？」并画单色剪影。鱼种图标按 9 种体型 × 物品表色程序化绘制，不画 80 张 PNG。归 [SEA-FISHING](#sea-fishing) R13、R16–R20。[设计条款](docs/features/fishing/spec.md) · [实施与验证](docs/features/fishing/ledger.md)
 
-**2026-12-09 · 收藏品设计与资料统一入口。** [SEA-KEEPSAKE 独立设计](docs/features/keepsakes/spec.md#collectible-reference) 汇总发现、品相、8 格潜水携带、返航、房间阻挡与底座、随身使用、统一尺度、存档以及单件制作规则。通过 [收藏品资料网页](../sea-work/outputs/collectibles/collectibles.html) 查询现行逐件数据，再返回设计规范与实施账本；网页由正式总表和资产登记生成，不是第二份配置。归 [SEA-KEEPSAKE](#sea-keepsake) R20–R22。
+**2026-12-09 · 收藏品设计与资料统一入口。** [SEA-KEEPSAKE 独立设计](docs/features/keepsakes/spec.md#collectible-reference) 汇总发现、品相、8 格潜水携带、返航、房间阻挡与底座、随身使用、统一尺度、存档以及单件制作规则。通过 [收藏品资料网页](../sea-work/sea-loop-1216/repair.html) 查询现行逐件数据与两档修理用料，再返回设计规范与实施账本；网页由正式总表和资产登记生成，不是第二份配置。归 [SEA-KEEPSAKE](#sea-keepsake) R20–R22。
 
 **2026-12-07 · 自有房间放大、采光与出口防坠。** 卧室在原尺寸基础上再放大 50%，移除纯黑背景，保留昼夜天空并从后窗引入日光。前厅三面临空边加实体木护栏，角色在落脚区内即可按 E 出门。归 [SEA-ROOM R26–R28](docs/features/room/spec.md#room-sunlight-safe-exit)。
 
@@ -478,13 +478,15 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 
 ### 现行首局 · 外婆的船票（2026-12-13）
 
+**2026-12-16 · 主线剧情入口**　[新玩家流程与实际开放条件](docs/features/quest/main_story.md#new-game) · [第一卷《外婆的船票》分章剧本《第九幅画》](docs/features/quest/main_story.md#script)。[SEA-QUEST](docs/features/quest/spec.md) 在 `N → 总目录 → 第九幅画` 显示真实经历。带回海底旧物后，可找阿海用零件等材料修好，再自留、陈设、送人或等 07:00 成交。七位居民会记住收到的实物。经营收入可交给木头叔扩屋，竣工后回家才算看过新空间。也可以帮修公用壶、亲自登上修好的阳光房露台，不必送掉藏品或买房。八人问候独立收束，备好待客位置并留下修理经历后，才可在家另写一封回信。[交付与实录](docs/development/2026-12-16_keepsake_story.md)
+
 新旅程是一次回家。旅人昨晚拿着外婆寄来的旧船票回到屋顶，把「累了，就回来睡一觉。」梦成了继承整座农场的通知。梦里加班，醒来推门见海，先庆幸不用工作，再因为馋一口脆生菜，情愿给海中央一小块干土浇水。取名、拆信、看海和读对白都不消耗第一天；从交还操作开始计算下面的体验目标，不是强制倒计时。
 
 **2026-12-14 · 船票背面的画。** 梦中两幅剪纸画保留纸纹、剪缘与层间投影。雨丝落过窗外，蜡封家书轻轻浮起；拆开信，纸云飘过农场，风车转动。加班纸条、署名家书和床边船票逐字出现，未读完时按一下只补全文字。旅人在自己卧室的床边醒来，选择去门口后转身走向出口，伸手推门。沿用日常进出屋的黑色圆幕，合拢后才换景。圆幕从旅人的背影展开，先越过肩头看海，镜头缓慢绕出木屋全貌，再看海面、飞鸟与旅人的反应，最后才有三段对白。角色与居民共用连续的掌腕和踝足蒙皮，不在关节外挂手脚。见[开场](docs/features/onboarding/spec.md)、[外观](docs/features/avatar/spec.md)。
 
 船票背面有八个人的笔迹。按 **N → 邻居** 任选一位，请笔记指路；读完问候才留下回忆。七位[居民](docs/features/resident/spec.md)和咖啡师阿汐各带来一句外婆的话，不限日期、无固定顺序，也不替玩家赶路。霓虹花园的旧浮台已淹没，按实摆从船上向左楼和菜园桥喊话，不把楼抬回去。拜访不占用建造目标，也不影响以下生活建议。见[船票](docs/features/goal/spec.md)、[交互](docs/features/interact/spec.md)、[海岛笔记](docs/features/ui/spec.md)。
 
-**2026-12-14 · 问好之后。** [邻居与本领](docs/features/resident/characters.md)沿用七名居民和一位咖啡师。船老大管船、豆豆看苗、阿海整理打捞物、木头叔扩屋、灯伯收旧事，小花卖花种与花礼，阿店备菜种和日用品，阿汐守着末班船的空凳。霓虹花园先停船问候；分别认识双方后，找阿海给船老大捎信、找小花给豆豆捎信。信件不替代初见。每人有自己的问答小节目，按游戏日换题；回访会提到玩家当时的选择。玩法仍由原系统结算，居民不另建订单、商店、货币或存档。旧记录中的七人全天台和六天台一浮店均为历史。
+**2026-12-14 · 问好之后。** [邻居与本领](docs/features/resident/characters.md)沿用七名居民和一位咖啡师。船老大管船、豆豆看苗、阿海整理打捞物和修理旧物、木头叔扩屋、灯伯收旧事，小花卖花种与花礼，阿店备菜种和日用品，阿汐守着末班船的空凳。霓虹花园先停船问候；分别认识双方后，找阿海给船老大捎信、找小花给豆豆捎信。信件不替代初见。每人有自己的问答小节目，按游戏日换题；回访会提到玩家当时的选择。玩法仍由原系统结算，居民不另建订单、商店、货币或存档。旧记录中的七人全天台和六天台一浮店均为历史。
 
 **居民交谈。** 见面时可以直接办事，也可以点「聊聊」听对方说话。只有进行中的委托才占一条回应。有礼可送时，「送礼」和「邻居小记」并排放在问候框下方。具体问题等玩家开口询问时再展开。捎信不改变人物位置。右下角 × 结束会面，不再列「退出」。本段取代 11 月 8 日的旧菜单安排，见[居民](docs/features/resident/spec.md)、[对白与纸面](docs/features/ui/spec.md)、[键鼠返回](docs/features/interact/spec.md)。
 
@@ -583,6 +585,8 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 >
 > **注（2026-11-08 补）：本块是 2026-11-06 的快照，已不再准确。** SEA-RESIDENT 现为 `implemented` —— 七名居民已接入（一套实现、三类功能出口，见[居民设计](docs/features/resident/spec.md)与[本轮核对](docs/development/2026-11-08_npc_system_model.md)），第 5 节上方「SEA-RESIDENT 是 planned、零代码路径」与下方 P2-2 行同样过期。功能状态一律以功能导航表的 status 与各功能账本登记头为准，历史评估段落保留原文不改。
 
+> **2026-12-16 补记**　上表 P3-1 同样是历史快照。第一卷已有独立手记与自选回信，成就与区域复兴仍在规划中。见[现行功能导航](#sea-quest)。
+
 ### P0：完成首个 20 分钟垂直切片
 
 1. 统一 A-D 四个功能区的命名、入口和玩法职责。
@@ -644,21 +648,21 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 | <a id="sea-farm"></a>SEA-FARM | 种植与日常照料 | 经营 | SEA-INVENTORY, SEA-FACILITY, SEA-WORLD, SEA-CROP | [文档](docs/features/farm/spec.md) | [账本](docs/features/farm/ledger.md) | 部分实现 |
 | <a id="sea-salvage"></a>SEA-SALVAGE | 绞盘打捞 | 探索 | SEA-INTERACT, SEA-INVENTORY | [文档](docs/features/salvage/spec.md) | [账本](docs/features/salvage/ledger.md) | 部分实现 |
 | <a id="sea-dive"></a>SEA-DIVE | 按海域切换独立地图的潜水探索与宝箱 | 探索 | SEA-WORLD, SEA-INVENTORY, SEA-SAVE, SEA-BOOT | [文档](docs/features/dive/spec.md) | [账本](docs/features/dive/ledger.md) | 部分实现 |
-| <a id="sea-keepsake"></a>SEA-KEEPSAKE | 收藏品：发现、陈设、使用与制作 | 探索/生活 | SEA-DIVE, SEA-INVENTORY, SEA-ROOM, SEA-ASSET | [文档](docs/features/keepsakes/spec.md) · [资料网页](../sea-work/outputs/collectibles/collectibles.html) | [账本](docs/features/keepsakes/ledger.md) | 已实现待完整验收 |
+| <a id="sea-keepsake"></a>SEA-KEEPSAKE | 收藏品：发现、修理、陈设、使用与制作 | 探索/生活 | SEA-DIVE, SEA-INVENTORY, SEA-ROOM, SEA-ASSET | [文档](docs/features/keepsakes/spec.md) · [资料网页](../sea-work/sea-loop-1216/repair.html) | [账本](docs/features/keepsakes/ledger.md) | 已实现待完整验收 |
 | <a id="sea-pickup"></a>SEA-PICKUP | 海面漂流物与鱼群收取 | 探索 | SEA-NAV, SEA-INVENTORY | [文档](docs/features/pickup/spec.md) | [账本](docs/features/pickup/ledger.md) | 部分实现 |
 | <a id="sea-fishing"></a>SEA-FISHING | 钓鱼：鱼竿、抛竿动画与 80 种鱼种图鉴 | 探索 | SEA-NAV, SEA-INVENTORY, SEA-ENERGY, SEA-ORDER, SEA-PICKUP, SEA-ASSET, SEA-TIME, SEA-UI | [文档](docs/features/fishing/spec.md) | [账本](docs/features/fishing/ledger.md) | 部分实现 |
 | <a id="sea-order"></a>SEA-ORDER | 交易与订单 | 经营 | SEA-INVENTORY, SEA-BUILD, SEA-SHIP | [文档](docs/features/order/spec.md) | [账本](docs/features/order/ledger.md) | 部分实现 |
 | <a id="sea-shop"></a>SEA-SHOP | 花店与综合商店 | 经营 | SEA-INVENTORY, SEA-CROP, SEA-INTERACT | [文档](docs/features/shop/spec.md) | [账本](docs/features/shop/ledger.md) | 已实现待完整验收 |
 | <a id="sea-goal"></a>SEA-GOAL | 小目标追踪与引导 | 成长 | SEA-BUILD, SEA-SHIP | [文档](docs/features/goal/spec.md) | [账本](docs/features/goal/ledger.md) | 部分实现 |
 | <a id="sea-residence"></a>SEA-RESIDENCE | 七人住所社区与生活锚点 | 世界/生活 | SEA-WORLD, SEA-ASSET, SEA-INTERACT | [文档](docs/features/residence/spec.md) | [账本](docs/features/residence/ledger.md) | 部分实现 |
-| <a id="sea-resident"></a>SEA-RESIDENT | NPC 居民、对话与关系网 | 生活 | SEA-WORLD, SEA-BUILD, SEA-MOVE, SEA-TIME, SEA-WEATHER, SEA-INTERACT, SEA-INVENTORY, SEA-AVATAR | [文档](docs/features/resident/spec.md) | [账本](docs/features/resident/ledger.md) | 已实现待完整验收 |
+| <a id="sea-resident"></a>SEA-RESIDENT | NPC 居民、对话与关系网 | 生活 | SEA-WORLD, SEA-BUILD, SEA-MOVE, SEA-TIME, SEA-WEATHER, SEA-INTERACT, SEA-INVENTORY, SEA-AVATAR, SEA-KEEPSAKE | [文档](docs/features/resident/spec.md) | [账本](docs/features/resident/ledger.md) | 已实现待完整验收 |
 | <a id="sea-time"></a>SEA-TIME | 世界时间 | 生活 | SEA-WORLD | [文档](docs/features/time/spec.md) | [账本](docs/features/time/ledger.md) | 已实现待完整验收 |
 | <a id="sea-sleep"></a>SEA-SLEEP | 睡觉与次日醒来 | 生活 | SEA-TIME、SEA-MOVE、SEA-INTERACT | [文档](docs/features/sleep/spec.md) | [账本](docs/features/sleep/ledger.md) | 已实现待完整验收 |
 | <a id="sea-room"></a>SEA-ROOM | 室内房间（卧室与前厅） | 生活 | SEA-WORLD, SEA-SLEEP, SEA-MOVE, SEA-SAVE, SEA-BUILD | [文档](docs/features/room/spec.md) | [账本](docs/features/room/ledger.md) | 已实现待完整验收 |
 | <a id="sea-energy"></a>SEA-ENERGY | 体力与疲劳 | 生活 | SEA-SLEEP | [文档](docs/features/energy/spec.md) | [账本](docs/features/energy/ledger.md) | 已实现待完整验收 |
 | <a id="sea-weather"></a>SEA-WEATHER | 天气 | 生活 | SEA-TIME、SEA-WORLD | [文档](docs/features/weather/spec.md) | [账本](docs/features/weather/ledger.md) | 已实现待完整验收 |
 | <a id="sea-aqua"></a>SEA-AQUA | 浅水养殖 | 经营 | SEA-WORLD, SEA-INVENTORY | [文档](docs/features/aqua/spec.md) | [账本](docs/features/aqua/ledger.md) | 部分实现 |
-| <a id="sea-quest"></a>SEA-QUEST | 任务成就与区域复兴 | 成长 | SEA-GOAL, SEA-WORLD | [文档](docs/features/quest/spec.md) | [账本](docs/features/quest/ledger.md) | 规划中 |
+| <a id="sea-quest"></a>SEA-QUEST | 任务成就与区域复兴 | 成长 | SEA-GOAL, SEA-WORLD, SEA-KEEPSAKE, SEA-RESIDENT, SEA-ORDER, SEA-HOME-EXPANSION, SEA-ROOM, SEA-SAVE, SEA-UI | [文档](docs/features/quest/spec.md) | [账本](docs/features/quest/ledger.md) | 部分实现 |
 | <a id="sea-ui"></a>SEA-UI | HUD 与菜单反馈 | 表现 | SEA-INTERACT, SEA-INVENTORY | [文档](docs/features/ui/spec.md) | [账本](docs/features/ui/ledger.md) | 部分实现 |
 | <a id="sea-ocean"></a>SEA-OCEAN | 水面与光照渲染 | 表现 | SEA-WORLD | [文档](docs/features/ocean/spec.md) | [账本](docs/features/ocean/ledger.md) | 部分实现 |
 | <a id="sea-ambient"></a>SEA-AMBIENT | 环境植物与生活表现 | 表现 | SEA-WORLD | [文档](docs/features/ambient/spec.md) | [账本](docs/features/ambient/ledger.md) | 部分实现 |

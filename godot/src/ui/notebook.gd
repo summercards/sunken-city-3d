@@ -128,6 +128,8 @@ func page_count() -> int: return maxi(1,ceili(entries.size()/float(PAGE_SIZE)))
 func refresh() -> void:
 	if not query.is_valid(): return
 	var data: Dictionary=query.call()
+	if category == "letters" and data.get("letters", []).is_empty():
+		category = "overview"; page = 0; selected = "ninth_picture"
 	var next_entries: Array=data.get(category,[])
 	var next_page := clampi(page,0,maxi(0,ceili(next_entries.size()/float(PAGE_SIZE))-1))
 	var next_selected := selected
@@ -171,7 +173,7 @@ func refresh() -> void:
 		subtitle.size=Vector2(182,28);subtitle.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;subtitle.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	page_label.text="%02d   /   %02d" % [page+1,page_count()]
 	previous.disabled=page==0;next.disabled=page>=page_count()-1
-	index_label.text="%s  ·  共 %d 条记录" % [str(categories[category].text),entries.size()]
+	index_label.text = "第九幅画  ·  选一句写在背面" if category == "letters" else "%s  ·  共 %d 条记录" % [str(categories[category].text),entries.size()]
 	if not entries.is_empty():
 		_selected_index=selected_index-page*PAGE_SIZE
 		_show_detail(entries[selected_index]);_sync_detail_focus()
@@ -185,6 +187,7 @@ func _signature(data: Dictionary, display_page: int, display_selected: String) -
 		var rows: Array=data.get(id[0],[])
 		parts.append(id[0]+":"+str(rows.size()))
 		for row in rows: parts.append(JSON.stringify(row))
+	if category == "letters": parts.append(JSON.stringify(data.letters))
 	return "|".join(parts)
 
 func _show_detail(row: Dictionary) -> void:
@@ -215,6 +218,8 @@ func _focus_first() -> void:
 		categories[category].grab_focus.call_deferred()
 
 func back() -> bool:
+	if category == "letters":
+		show_category("overview"); return true
 	if get_viewport().gui_get_focus_owner()==action_button:
 		_focus_first();return true
 	return false

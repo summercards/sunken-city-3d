@@ -43,7 +43,7 @@ func _init() -> void:
 func visited(id: String, residents, days) -> bool:
 	return days.seen("barista") if id == Cafe.ID else residents.has_talked(id)
 
-func snapshot(residents, days) -> Dictionary:
+func snapshot(residents, days, legacy_open := false, legacy_cafe := false) -> Dictionary:
 	var rows: Array = []
 	var first := ""
 	var count := 0
@@ -52,7 +52,7 @@ func snapshot(residents, days) -> Dictionary:
 		var row: Dictionary = STOPS[id].duplicate()
 		row.id = id
 		row.name = _names[id]
-		row.done = visited(id, residents, days)
+		row.done = visited(id, residents, days) or (legacy_cafe and id == Cafe.ID)
 		var person := Catalog.snapshot_npc(id)
 		row.role = person.get("role", Cafe.ROLE)
 		row.service = person.get("service_label", "吧台闲聊与静坐")
@@ -64,7 +64,7 @@ func snapshot(residents, days) -> Dictionary:
 		if row.done: count += 1
 		elif first.is_empty(): first = id
 		rows.append(row)
-	var active: bool = days.active()
+	var active: bool = days.active() or legacy_open
 	return {"rows":rows, "active":active, "count":count, "next":first,
 		"suggestion":"" if first.is_empty() else "%s · %s" % [_names[first], STOPS[first].place],
 		"closing":CLOSING if active and first.is_empty() else ""}

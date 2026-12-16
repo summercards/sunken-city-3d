@@ -172,3 +172,9 @@ b2-transactions103/0、b2-pickup-transactions191/0、真实会话51/0均PASS/exi
 | 对应设计条款 | 当前实施状态 | 证据 |
 |---|---|---|
 | SEA-INVENTORY-R13 | 复用 ItemDB 既有 1.0 / 0.62 / 0.28 品相售价及原品相库存 ID，无新价格表或存档字段。出货预估及收入使用相同售价端口。 | `b2-transactions` 165/0、`save-boundaries` 190/0、`pocket-services` 57/0，均 exit 0；范围与未验边界见 [SEA-ORDER-R13 账本](../order/ledger.md#2026-12-09-收藏品出货承接)。登记头 partial 保持。 |
+
+## 2026-12-16 · 保留修复来历
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-INVENTORY-R14 | `ItemDB` 共 20 款、80 个实物键，不复制模型或基础物品；旧成色 ID 与倍率不变。成品保留 ID 存读，同款不以天然完好件顶替。 | `keepsake-repair` 382/0、`keepsakes` 768/0、`pocket-services` 57/0、`b2-transactions` 165/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |

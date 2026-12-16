@@ -29,6 +29,9 @@
     "visual-boat-lamp",
     "boat-water-contact",
     "visual-boat-water-contact",
+    "visual-underwater-experience",
+    "visual-dive-transition",
+    "visual-dive-entry-video",
     "water-params"
   ]
 }
@@ -378,3 +381,7 @@ R05/R06/R47–R49：保留完整入口与白盒现有渲染所有者；旧完整
 | SEA-OCEAN-R56 | 已实现：唯一 `WaterFogPass` 采用真实水位、透明深度和折射太阳方向；Forward+ 12 步、浅层抖动/权重；焦散集中调 `ALBEDO`；粒子数量与世界空间运动不变并补亚像素抗锯齿；零日照关闭光束和 skylight。 | `water-entry-optics-integration` 中 `underwater-surface-debug`、`sunroom-underwater`、`visual-sunroom-underwater`、`sunroom-collision` PASS/exit0。`water-params` FAIL 为既有原版16项、吸收式5项调参清单差异，不归本轮实现。 |
 
 [入水水面与水下光学开发记录](../../development/2026-12-16_underwater_entry_surface_optics.md)。
+
+## 2026-12-16 · 新布局下的水下光学复测与录像
+
+承接 SEA-OCEAN-R54–R56。`20261216-165056-pickup-maps-and-optics-736e60` 实窗 `visual-dive-transition` 414 项、`visual-underwater-experience` 629 项，均 exit 0。家园 1.35 / 3 / 10 / 20 米浅层附加透光依次为 0.14983 / 0.12784 / 0.04132 / 0。`visual-dive-entry-video` 实窗 28 项、exit 0，录到入水气泡及扰动、抬头看浪面与穿过楼群至深街的连续明暗变化。[视频与复测记录](../../development/2026-12-16_dive_pickup_spacing.md#video)。本次未改水上波场，不代签调参面板、船水接触或设备性能。

@@ -23,13 +23,16 @@
     "godot/tests/test_keepsakes.gd",
     "godot/scenes/underwater/sunroom_region.tscn",
     "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn",
-    "godot/tests/test_home_seabed_keepsakes.gd"
+    "godot/tests/test_home_seabed_keepsakes.gd",
+    "godot/src/diving/dive_pickup_spacing.gd",
+    "godot/tests/test_dive_pickup_spacing.gd"
   ],
   "verification": [
     "keepsakes",
     "visual-keepsakes",
     "home-seabed-keepsakes",
-    "visual-home-seabed-keepsakes"
+    "visual-home-seabed-keepsakes",
+    "dive-pickup-spacing"
   ]
 }
 ```
@@ -122,3 +125,27 @@
 | SEA-KEEPSAKE-R22 | GDD、文档入口、独立规范及账本均链接默认离线网页；生成器提供主文档、稳定设计章节、账本、配置总表、items 分账本及制作记录反链。新增底座筛选/标记、单件能力和转子登记展示。 | 2026-12-09，基线 HEAD `be00d554` 加本地工作区，`python3 -B -m unittest tests.tooling.test_collectibles` 14 项通过、exit 0；`collectibles.py report` exit 0，生成 20 件；链接、锚点、数据标签与缺失文档拒绝已核验。非游戏玩法重验，不改正式场景、物品数据或玩家档。 |
 
 [本轮记录](../../development/2026-12-06_collectibles.md#collectibles-reference-update)。整体仍为 `implemented`，不因文档和工具测试通过升级为完全验收。
+
+## 2026-12-16 · 固定点与每日收藏品共用分区
+
+| 对应设计条款 | 当前实施状态 | 证据与边界 |
+|---|---|---|
+| SEA-KEEPSAKE-R23 | `DiveKeepsakes` 每图先预留固定点，再按原随机流依次尝试每日槽；已取槽参与预留但不出实体。保留 20 件固定品相与 6/6/8 编辑组，8 件室内、12 件街面。玩家抛出物与丢弃物不计入分区，不改存读和库存。 | `dive-pickup-spacing` 303 项，家园初潜 9、取一件后同日 8 且余者不换点、次日 8 件按新日重排；十图峰值均为 2。`home-seabed-keepsakes` / `visual-home-seabed-keepsakes` 541 / 579 项，`keepsakes` 653 项，均 exit 0。固定收藏品最远往返含预留 85.98 秒，预算 87.7 秒。见[分布与实机拾取](../../development/2026-12-16_dive_pickup_spacing.md)。 |
+
+## 2026-12-16 · 整理台修理与个人落物
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-KEEPSAKE-R24 | `KeepsakeRepairService` 复用背包交换。正式 20 款 × 两档诊断和用料，公用壶不拿私人原壶。`room_item_placed` 只在室内摆放成功后发出；手持原件修好不留残影。 | `keepsake-repair` 382/0；`keepsakes` 768/0；制作工具 15/0。[本次离线资料](../../../../sea-work/sea-loop-1216/repair.html)。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-KEEPSAKE",
+  "from_status": "implemented",
+  "status": "implemented",
+  "verification": [
+    "keepsake-repair",
+    "keepsake-gifts"
+  ]
+}
+```

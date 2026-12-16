@@ -339,3 +339,21 @@ G03职业打捞取SalvageRewards整笔实际added/overflow/reason，无原子端
 ## 2026-12-16 · 职业帽饰适配
 
 SEA-RESIDENT-R08：随 SEA-AVATAR-R37 的帽型重制调整小花五瓣帽饰，保留 `NpcAccessory_PetalVisor` 挂点与七人既有配置。居民外观 2491/0、集成 958/0、真实渲染 241 PNG，均退出 0；复核正侧面，帽饰已贴前檐。[实拍与未测范围](../../development/2026-12-16_avatar_hat_fit.md)
+
+## 2026-12-16 · 整理台与七人认礼
+
+| 对应设计条款 | 本版实施状态 | 证据 |
+|---|---|---|
+| SEA-RESIDENT-R42 | `NpcCatalog` 分离委托和赠礼候选，`NpcService` 只在正式事务成功后记礼、发 `keepsake_given`；`NpcSession` 区分同次会面与回访。[七组配对与回话](../quest/main_story.md#keepsakes)。 | `keepsake-gifts` 235/0、`npc-careers` 87/0、`npc-rules` 655/0、`npc-conversation` 646/0、`npc-visits` 736/0、`npc-integration` 958/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-RESIDENT",
+  "from_status": "implemented",
+  "status": "implemented",
+  "verification": [
+    "keepsake-gifts",
+    "ninth-picture-restart"
+  ]
+}
+```
