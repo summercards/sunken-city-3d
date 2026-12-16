@@ -283,3 +283,32 @@ B4发行包/许可闭包、设备/跨平台、长期生命周期/性能仍未完
   ]
 }
 ```
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-QUALITY-R08 | 专项终态 57/0、222/0、89/0；实窗 123/0，3,155 帧，14 章，成片完整解码回看 36 个样本。旧首句检查失败后按新规则单独复验 240/0。 | `tide-post`, `keepsake-buyer`, `dive-progression`, `visual-tide-post-video` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-QUALITY",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "keepsake-buyer",
+    "dive-progression",
+    "visual-tide-post-video"
+  ],
+  "code_paths": [
+    "godot/tools/record_tide_post.gd",
+    "godot/tests/test_tide_post.gd",
+    "godot/tests/test_keepsake_buyer.gd",
+    "godot/tests/test_dive_progression.gd"
+  ]
+}
+```

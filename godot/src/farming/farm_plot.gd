@@ -99,6 +99,7 @@ func perform(action: String, crop_id := "") -> Dictionary:
 	match action:
 		"plant": result = farm_model.plant(plot_id,crop_id)
 		"water": result = farm_model.water(plot_id)
+		"enrich": result = farm_model.enrich(plot_id)
 		"harvest": result = farm_model.harvest(plot_id)
 		"refill": return farm_model.refill()
 		_: return {"blocked":"未知操作"}

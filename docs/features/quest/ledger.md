@@ -101,3 +101,30 @@
   ]
 }
 ```
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-QUEST-R08 | TidePost 独占投递顺序、首单、装备与首次成交等状态；Main 装配。第九幅画允许天然完好件当面出售或摆放记去向，不写假修理。 | `tide-post`, `keepsake-buyer`, `ninth-picture`, `visual-tide-post-video` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-QUEST",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "keepsake-buyer",
+    "ninth-picture",
+    "visual-tide-post-video"
+  ],
+  "owner": "TidePost / 生活来信与首单、NinthPicture / 第一卷手记（Main 装配）",
+  "code_paths": [
+    "godot/src/goals/tide_post.gd"
+  ]
+}
+```

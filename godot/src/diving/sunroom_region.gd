@@ -521,7 +521,9 @@ func dive_set_position(p: Vector3) -> void:
 
 func dive_move(displacement: Vector3) -> Vector3:
 	if collision_runtime == null: return Vector3.ZERO
-	var moved := collision_runtime.move_viewer(displacement)
+	# 恢复/调试位置可能已在限深以下；只准上行或横移，不把位置硬拉过天花板。
+	var floor_y := minf(diver_pos.y, water_level - air.max_depth)
+	var moved := collision_runtime.move_viewer(displacement, floor_y)
 	diver_pos = collision_runtime.viewer.global_position
 	return moved
 
@@ -549,7 +551,7 @@ func dive_route(dest: Vector3) -> Array:
 	return []
 
 func _dive_point_in_bounds(point: Vector3) -> bool:
-	return point.y >= viewer_min_y and point.y <= water_level - 0.82 \
+	return point.y >= viewer_min_y - 0.0001 and point.y <= water_level - 0.82 \
 		and terrain_bounds.has_point(Vector2(point.x, point.z))
 
 func _dive_segment_clear(start: Vector3, end: Vector3) -> bool:

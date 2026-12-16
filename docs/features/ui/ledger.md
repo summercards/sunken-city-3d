@@ -464,3 +464,27 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 | 对应设计条款 | 本版实施状态 | 证据 |
 |---|---|---|
 | SEA-UI-R67 | `NpcCareerPanel` 使用既有纸页和按钮失效机制；`NotebookData` 与 `HUD` 只发命令。实窗检查缺料、诊断、确认、亲近变化、8/8、回信草稿与回音。 | `npc-careers` 87/0、`return-ticket` 239/0、`ninth-picture-seed` 56/0、实录 282/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-UI-R68 | TideReceiver 只持快照；五行翻页与按键、模态阻断、退出还权及真实成交回执已接入。 | `tide-post`, `visual-tide-post-video` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-UI",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "visual-tide-post-video"
+  ],
+  "code_paths": [
+    "godot/src/ui/tide_receiver.gd"
+  ]
+}
+```

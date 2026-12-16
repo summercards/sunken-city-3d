@@ -178,3 +178,25 @@ b2-transactions103/0、b2-pickup-transactions191/0、真实会话51/0均PASS/exi
 | 对应设计条款 | 本版实施状态 | 证据 |
 |---|---|---|
 | SEA-INVENTORY-R14 | `ItemDB` 共 20 款、80 个实物键，不复制模型或基础物品；旧成色 ID 与倍率不变。成品保留 ID 存读，同款不以天然完好件顶替。 | `keepsake-repair` 382/0、`keepsakes` 768/0、`pocket-services` 57/0、`b2-transactions` 165/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-INVENTORY-R15 | 物品表和内容索引同步；电包沿用泥堆图形，满包采集保留箱底，空地或重复施用不耗物。 | `tide-post`, `dive-progression`, `keepsake-buyer` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-INVENTORY",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "dive-progression",
+    "keepsake-buyer"
+  ]
+}
+```

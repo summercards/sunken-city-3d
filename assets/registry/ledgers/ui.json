@@ -172,10 +172,16 @@
           "sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
           "verification": "docs/development/2026-12-14_neighbors.md",
           "review": "v003 只改依赖：身份与节目、捎信提示、按商品找种子、花材共用图标。原六分页壳和原图未变，复用图标授权状态不变。"
+        },
+        {
+          "version": "v004",
+          "sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
+          "verification": "docs/development/2026-12-16_keepsake_story.md",
+          "review": "v004 增加第九幅画和回信草稿子页。原六分页、手绘图标和图标待核许可不变。"
         }
       ],
       "manifest": "assets/registry/manifests/ui_notebook_001.json",
-      "version": "v004",
+      "version": "v005",
       "runtime_path": "godot/src/ui/notebook.gd",
       "license": "project-authored layout; font SIL-OFL-1.1; reused handdrawn icons pending_provider_terms_review",
       "consumer_features": [
@@ -187,8 +193,8 @@
         "SEA-RESIDENT",
         "SEA-QUEST"
       ],
-      "verification": "docs/development/2026-12-16_keepsake_story.md",
-      "note": "v004 增加第九幅画和回信草稿子页。原六分页、手绘图标和图标待核许可不变。",
+      "verification": "docs/development/2026-12-16_tide_post.md",
+      "note": "仅更新手记依赖，支持完好件当面成交及陈设；六页与许可状态不变。",
       "category": "ui",
       "category_label": "界面"
     },
@@ -314,6 +320,25 @@
       "consumer_features": ["SEA-ONBOARDING"],
       "verification": "docs/development/2026-12-14_papercut.md",
       "note": "v003 保留 v002 无字剪纸母图；本地抠取五种雨片、蜡封信、双层纸云和风车，补底与纸片同图集。DreamPaper 负责图层与移动热区，DreamArt 排字。v001、v002 历史与派生指纹见 manifest。"
+    },
+    {
+      "asset_id": "UI-TIDE-RECEIVER-001",
+      "domain": "ui",
+      "version": "v001",
+      "source": "godot/src/ui/tide_receiver.gd",
+      "source_sha256": "8252e451371047713897fa07d72882abaf14653c0336948f6b8d32c55a2ae48e",
+      "manifest": "assets/registry/manifests/ui_tide_receiver_001.json",
+      "runtime_path": "godot/src/ui/tide_receiver.gd",
+      "name": "潮汐通信 TR-07",
+      "category": "ui",
+      "category_label": "界面",
+      "stage": "runtime_component_verified",
+      "license": "project-authored procedural; existing font SIL-OFL-1.1",
+      "consumer_features": [
+        "SEA-QUEST",
+        "SEA-UI"
+      ],
+      "verification": "docs/development/2026-12-16_tide_post.md"
     }
   ]
 }

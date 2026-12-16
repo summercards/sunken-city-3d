@@ -204,3 +204,26 @@ b2-transactions103/0、farming35/0、farm-day-change23/0与modules101/0已PASS/e
 承接 SEA-FARM-R20 的只读投影。豆豆的种植记录与小花荐花查实际品种、首熟、地块与产量。手账保留再生间隔，标明种子来源，雨天不虚报已浇。未改生产生长或收成。`flower-crops` 1233/0、`first-days` 185/0、`npc-integration` 966/0。
 
 [本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-FARM-R21 | Farm 经注入端口扣物，沿用 remaining、total、harvests；FarmPlot 分发 enrich，读档不再施第二次。 | `tide-post`, `farming`, `crops`, `keyboard-farm-loop` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-FARM",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "farming",
+    "crops",
+    "keyboard-farm-loop"
+  ]
+}
+```

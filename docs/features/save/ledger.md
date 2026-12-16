@@ -331,3 +331,26 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
 | 对应设计条款 | 本版实施状态 | 证据 |
 |---|---|---|
 | SEA-SAVE-R35 | `SaveGame` 补旧档，`SaveSchema` 与 `NpcSaveCodec` 校验，`SnapshotRegistry` 原子恢复。真实重启、复读后仍是已赠修后壶、亲近 56、房屋二级、60 瓶盖（此专项未卖杯），阿汐中断可再听。 | `ninth-picture` 32/0、seed 56/0、restart 12/0；`npc-save` 778/0、seed 549/0、restart 319/0；`save-boundaries` 190/0、`save-protection` 保护通过。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-SAVE-R36 | SaveGame 补缺，SaveSchema 校验；反序列化归一整数。同进程写读复验余额、升级、施泥、顺序，手记另做跨进程重启。 | `tide-post`, `ninth-picture-restart`, `save-boundaries`, `save-protection` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-SAVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "ninth-picture-restart",
+    "save-boundaries",
+    "save-protection"
+  ]
+}
+```

@@ -2,10 +2,10 @@ extends Node3D
 ## Physical pickups and supplies belong to one dive. No equipment is an inventory item.
 const VENT = preload("res://scenes/underwater/dive_supplies/oxygen_vent.tscn")
 const CASE = preload("res://scenes/underwater/dive_supplies/supply_case.tscn")
-const LABELS := {"oxygen": "便携氧气瓶", "regulator": "节氧调节器", "net": "扩网盘"}
+const LABELS := {"oxygen": "便携氧气瓶", "regulator": "节氧调节器", "net": "扩网盘", "nutrient_mud": "营养泥"}
 const POINTS := [
 	["vent", Vector3(6,49.96,12), -0.24],
-	["oxygen", Vector3(22.3,49.964,24.3), 0.33],
+	["oxygen", Vector3(22.3,49.964,24.3), 0.33, "soil_roof"],
 	["regulator", Vector3(-5.7,49.964,-9.7), -0.63],
 	["net", Vector3(36.3,0.955,-35.7), 0.28],
 	["vent", Vector3(-18,2.05,10), 0.73],
@@ -26,6 +26,8 @@ var extended := false
 var using_bottle := false
 var vault_ready := false
 var low_ping := false
+var roof_case: Node3D
+var _mud: Node3D
 
 
 func setup(parent_trip: Node3D) -> void:
@@ -37,6 +39,8 @@ func setup(parent_trip: Node3D) -> void:
 		model.position = site[1]
 		model.rotation.y = site[2]
 		add_child(model)
+		if site.size() > 3 and site[3] == "soil_roof" and trip.region.air.gear_level > 0:
+			roof_case = model
 		stations[model] = {"item":site[0], "left": 42.0 if vent else 1.0, "open":false, "wait":0.0}
 
 
@@ -56,6 +60,7 @@ func label(obj: Node3D) -> String:
 	if stations.has(obj):
 		var info: Dictionary = stations[obj]
 		if info.item == "vent": return "氧气裂缝"
+		if obj == roof_case and not info.open: return "屋顶营养箱"
 		return LABELS[info.item] if info.open else "潜水补给箱"
 	return obj.label
 
@@ -97,7 +102,8 @@ func prompt() -> String:
 	if stations.has(near):
 		var info: Dictionary = stations[near]
 		if info.item == "vent": return "G  补氧    裂缝余量 %d%%" % ceili(info.left)
-		if not info.open: return "G  打开潜水补给箱"
+		if not info.open: return "G  打开" + label(near)
+		if info.item == "nutrient_mud": return "G  采营养泥"
 		return "G  取出%s   ·   仅本次下潜" % label(near)
 	return "G  拾取%s" % ("珍珠" if near == trip.echoes else label(near))
 
@@ -211,11 +217,29 @@ func _use_station() -> void:
 		trip._say("发现%s · 靠近按 G 取出" % LABELS[info.item])
 		cancel()
 		return
+	if info.item == "nutrient_mud":
+		var result: Dictionary = trip.session.collect_material(trip.region.map_id, "soil_roof", info.item, 1)
+		if not result.ok:
+			_finish(result.reason)
+			return
+		info.left = 0
+		_mud.queue_free()
+		_finish("营养泥 +1 · 已放入潜水电包")
+		return
 	match info.item:
 		"oxygen": reserve += 1
 		"regulator": trip.region.air.regulator = true
 		"net": extended = true
 	active.take_loot()
+	# 与瓶子共用一个落点；不另占每日槽，也不把瓶子写进永久库存。
+	if active == roof_case and not trip.session.material_taken(trip.region.map_id, "soil_roof"):
+		info.item = "nutrient_mud"
+		_mud = preload("res://scenes/components/items/seabed_materials/v001/soil_pile.tscn").instantiate()
+		active.add_child(_mud)
+		_mud.position.y = 0.60
+		_mud.scale = Vector3.ONE * 0.65
+		_finish("氧气瓶 +1 · 再按 G 采箱底营养泥")
+		return
 	info.left = 0
 	var text := {"oxygen":"氧气瓶 +1 · H 使用", "regulator":"节氧器已装配 · 耗氧降低 26%", "net":"扩网盘已装配 · 网口半径增至 5 米"}
 	_finish(text[info.item])

@@ -17,8 +17,8 @@ var _suspended := false
 var _confirming := false
 var _submitted := false
 var _feedback := ""
-var _repair_list := false
-var _repair_id := ""
+var _offer_list := ""  # repairs / buyer 共用列表、确认和退层。
+var _offer_id := ""
 var _serial := 0
 var _opened_frame := -1
 var _last_event: InputEvent
@@ -77,8 +77,8 @@ func close() -> void:
 	_submitted = false
 	_serial += 1
 	_view.clear()
-	_repair_list = false
-	_repair_id = ""
+	_offer_list = ""
+	_offer_id = ""
 	_feedback = ""
 	_npc_id = ""
 	_action_id = ""
@@ -93,7 +93,9 @@ func is_open() -> bool:
 
 func panel_snapshot() -> Dictionary:
 	return {"open": _open, "npc_id": _npc_id, "action_id": _action_id,
-		"view": _view.duplicate(true), "confirming": _confirming, "repair_id": _repair_id,
+		"view": _view.duplicate(true), "confirming": _confirming, "offer_list": _offer_list,
+		"repair_id": _offer_id if _offer_list == "repairs" else "",
+		"sell_id": _offer_id if _offer_list == "buyer" else "",
 		"submitted": _submitted, "busy": _busy, "feedback": _feedback}
 
 func suspend() -> void:
@@ -164,8 +166,8 @@ func handle_input(event: InputEvent) -> bool:
 	_held_keys[key] = true
 	if event.echo or _busy: return true
 	if key == KEY_ESCAPE:
-		if _repair_list:
-			_repair_page(not _repair_id.is_empty())
+		if not _offer_list.is_empty():
+			_offer_page(_offer_list if _confirming else "")
 		elif _confirming:
 			_confirming = false
 			_feedback = ""
@@ -200,14 +202,14 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 		return
 	if get_tree().paused: return
 	match id:
-		"repairs":
-			if not _confirming and _view.has("repairs"): _repair_page(true)
-		"repair_back":
-			_repair_page(false)
-		"repair_quote":
-			if _repair_list and not _confirming: _repair_page(true, event.item_id)
-		"repair_confirm":
-			if not _repair_list or not _confirming or _submitted or not _offer().get("can_execute", false): return
+		"repairs", "buyer":
+			if not _confirming and _view.has(id): _offer_page(id)
+		"repair_back", "buyer_back":
+			_offer_page("")
+		"repair_quote", "sell_quote":
+			if not _offer_list.is_empty() and not _confirming: _offer_page(_offer_list, event.item_id)
+		"repair_confirm", "sell_confirm":
+			if not _confirming or _submitted or not _offer().get("can_execute", false) or not _perform.is_valid(): return
 			_submitted = true
 			_execute(id)
 		"refresh":
@@ -222,8 +224,8 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 			_feedback = ""
 			_render()
 		"cancel":
-			if _repair_list:
-				_repair_page(true)
+			if not _offer_list.is_empty():
+				_offer_page(_offer_list)
 				return
 			_confirming = false
 			_feedback = ""
@@ -243,7 +245,7 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	_serial += 1
 	var stamp := _serial
 	var command := {"id": id, "npc_id": _npc_id}
-	if id == "repair_confirm": command.item_id = _repair_id
+	if id in ["repair_confirm", "sell_confirm"]: command.item_id = _offer_id
 	if id == "upgrade_home":
 		command["expected_level"] = int(_view.get("home_level", 0))
 	if id == "replay_event":
@@ -258,9 +260,9 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	var ok := bool(result.get("ok", false))
 	_feedback = str(result.get("message", "已完成")) if ok else str(result.get("reason", "暂未完成，请稍后再试"))
 	_submitted = ok
-	if id == "repair_confirm":
+	if id in ["repair_confirm", "sell_confirm"]:
 		_confirming = false
-		_repair_id = ""
+		_offer_id = ""
 	_read_view()
 	if ok and bool(result.get("close", false)):
 		close()
@@ -304,8 +306,9 @@ func _render() -> void:
 	_title.text = str(Catalog.snapshot_npc(_npc_id).service_label)
 	_identity.text = "%s · %s" % [_view.get("display_name", _npc_id), _view.get("role", _title.text)]
 	if not _feedback.is_empty(): Sheet.label(_body, _feedback, 22, Color("#285e53"))
-	if _repair_list:
-		_render_repairs()
+	if not _offer_list.is_empty():
+		if _offer_list == "buyer": _render_buyer()
+		else: _render_repairs()
 		_focus_first()
 		return
 	if str(_view.get("description", "")) != "": _label(_body, str(_view.description))
@@ -338,6 +341,7 @@ func _render() -> void:
 					_render_confirmation("请木头叔扩建", "按以上报价付费开工？竣工后才能使用新空间。", "确认付费开工")
 			if not _confirming: _route_button("打开自建平台手册", "open_building")
 		"archive":
+			if _view.has("buyer"): _button("收购收藏品", "buyer")
 			var completed := 0
 			for event in _view.get("events", []):
 				if not event.get("completed", false): continue
@@ -351,22 +355,45 @@ func _render() -> void:
 	_button("告别", "close")
 	_focus_first()
 
-func _repair_page(show_list: bool, id := "") -> void:
-	_repair_list = show_list
-	_repair_id = id
+func _offer_page(list: String, id := "") -> void:
+	_offer_list = list
+	_offer_id = id
 	_submitted = false
 	_feedback = ""
 	_read_view()
 	if not id.is_empty() and _offer().is_empty():
-		_repair_id = ""
+		_offer_id = ""
 		_feedback = "这件不在了。再选一件吧。"
-	_confirming = not _repair_id.is_empty()
+	_confirming = not _offer_id.is_empty()
 	_render()
 
 func _offer() -> Dictionary:
-	for row in _view.get("repairs", []):
-		if row.item_id == _repair_id: return row
+	for row in _view.get(_offer_list, []):
+		if row.item_id == _offer_id: return row
 	return {}
+
+func _render_buyer() -> void:
+	_title.text = "收购收藏品"
+	if _confirming:
+		var row := _offer()
+		_label(_body, "把这一件卖给灯伯？", 24)
+		_label(_body, "%s × 1　·　%d 瓶盖" % [row.label, row.price], 25)
+		_button("确认出售", "sell_confirm", not row.can_execute or not _perform.is_valid())
+		_button("先不卖", "cancel")
+	else:
+		var offers: Array = _view.get("buyer", [])
+		_label(_body, "随身有 %d 瓶盖" % _view.get("coins", 0))
+		if offers.is_empty():
+			_label(_body, "背包里没有收藏品。完好的、修好的，我都收。")
+		else:
+			_label(_body, "完好、已修复的我按原价收。老旧、破损的先拿到打捞台，找阿海修理。")
+		for row in offers:
+			if row.can_execute:
+				_button("%s × %d　·　每件 %d 瓶盖" % [row.label, row.count, row.price], "sell_quote", false, {"item_id":row.item_id})
+			else:
+				_label(_body, "%s × %d　·　暂不收\n%s" % [row.label, row.count, row.inspect])
+		_button("返回档案", "buyer_back")
+	_button("告别", "close")
 
 func _render_repairs() -> void:
 	_title.text = "修理旧物"

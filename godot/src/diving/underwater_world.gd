@@ -646,9 +646,10 @@ func dive_move(displacement: Vector3) -> Vector3:
 	# 连续小段检测，不用终点检查冒充扫掠；低帧/冲刺也不能越过薄障碍。
 	var steps := clampi(ceili(displacement.length() / 0.12), 1, 4096)
 	var segment := displacement / float(steps)
+	var floor_y := maxf(MOVE_MIN_Y, minf(before.y, WATER_LEVEL - air.max_depth))
 	for i in steps:
 		var next := diver_pos + segment
-		next.y = clampf(next.y, MOVE_MIN_Y, MOVE_MAX_Y)
+		next.y = clampf(next.y, floor_y, MOVE_MAX_Y)
 		next.x = clampf(next.x, -50.0, 50.0)
 		next.z = clampf(next.z, -170.5, 48.0)
 		if not blocked(next):

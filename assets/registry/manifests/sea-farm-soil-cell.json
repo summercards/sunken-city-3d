@@ -6,7 +6,18 @@
   "note": "程序几何；独立代码/场景入口。经营状态由Farm拥有。",
   "construction_variant": {
     "prefab": "godot/scenes/buildables/cultivation_bed.tscn",
-    "source_sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
+    "source_sha256": "6fb071e713941f112bd0a88273306c6ae999c32c7ce28d886dea72904dba2de4",
     "verification": "docs/development/2026-11-23_building_construction.md"
-  }
+  },
+  "history": [
+    {
+      "version": "v001",
+      "sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
+      "verification": "docs/development/2026-11-06_keyboard_complete.md",
+      "review": "种植格原接口，施工动画与模型保留。"
+    }
+  ],
+  "version": "v002",
+  "source_sha256": "6fb071e713941f112bd0a88273306c6ae999c32c7ce28d886dea72904dba2de4",
+  "verification": "docs/development/2026-12-16_tide_post.md"
 }

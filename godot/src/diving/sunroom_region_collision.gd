@@ -277,7 +277,7 @@ func viewer_motion_clearance(direction: Vector3, distance: float) -> float:
 	return clampf(hit.get_travel().dot(axis), 0.0, distance)
 
 
-func move_viewer(displacement: Vector3) -> Vector3:
+func move_viewer(displacement: Vector3, gear_floor := -INF) -> Vector3:
 	if trace_enabled:
 		motion_trace.clear()
 	var start := viewer.global_position
@@ -285,7 +285,7 @@ func move_viewer(displacement: Vector3) -> Vector3:
 	var bounds: Rect2 = _region.get("terrain_bounds")
 	local_target.x = clampf(local_target.x, bounds.position.x + 1.0, bounds.end.x - 1.0)
 	local_target.z = clampf(local_target.z, bounds.position.y + 1.0, bounds.end.y - 1.0)
-	local_target.y = clampf(local_target.y, float(_region.get("lowest_seabed_y")) + 0.8, float(_region.get("water_level")) - VIEWER_HEIGHT * 0.5 - 0.02)
+	local_target.y = clampf(local_target.y, maxf(gear_floor, float(_region.get("lowest_seabed_y")) + 0.8), float(_region.get("water_level")) - VIEWER_HEIGHT * 0.5 - 0.02)
 	var requested := _region.to_global(local_target) - start
 	var distance := requested.length()
 	var step_count := mini(ceili(distance / MAX_SWEEP_DISTANCE), MAX_SWEEP_STEPS)
@@ -295,6 +295,8 @@ func move_viewer(displacement: Vector3) -> Vector3:
 		var segment_start := viewer.global_position
 		var remaining := segment.limit_length(maxf(0.0, distance - step * MAX_SWEEP_DISTANCE))
 		for slide in MAX_SLIDES:
+			# 斜墙的切向分量也不能把角色带到限深以下。
+			remaining.y = maxf(remaining.y, gear_floor - viewer.global_position.y)
 			if remaining.length_squared() < 0.00000001 or motion_tests >= MAX_MOTION_TESTS:
 				break
 			motion_tests += 1
@@ -322,7 +324,7 @@ func move_viewer(displacement: Vector3) -> Vector3:
 			query.transform = viewer.global_transform
 			query.motion = Vector3.ZERO
 			query.margin = 0.0
-			if not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+			if viewer.global_position.y < gear_floor - 0.0001 or not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
 				viewer.global_transform = segment_pose
 				safe_motion = Vector3.ZERO
 			if hit == null and contact != null: hit = contact

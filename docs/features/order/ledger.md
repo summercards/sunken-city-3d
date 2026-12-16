@@ -159,3 +159,24 @@ SEA-ORDER-R09/R10：稳定出货箱模型与交互同锚点；当前实体点击
 | 对应设计条款 | 本版实施状态 | 证据 |
 |---|---|---|
 | SEA-ORDER-R15 | `DailyShipping.settled` 继续由原服务发出，手记只读 `income/items`，验证同晨重复观察、撤回、完好件与修后件分开。 | `keepsake-repair` 382/0、`first-days` 185/0；实录卖完好双耳杯 +24，茶壶仍为赠礼。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-ORDER-R16 | 两入口均调 TidePost.act，Inventory.exchange 整笔交换，满包、重复及同步重入拒绝。灯伯当面付款不进入七点结算。 | `tide-post`, `keepsake-buyer` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-ORDER",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "tide-post",
+    "keepsake-buyer"
+  ]
+}
+```

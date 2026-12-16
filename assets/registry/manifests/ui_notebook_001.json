@@ -26,7 +26,7 @@
     },
     {
       "path": "godot/src/goals/ninth_picture.gd",
-      "sha256": "4c3cd6c4e0f0fe413ffd0077f82851d3df750681520f0a527e4373ab91b067a2"
+      "sha256": "90b488fb5cff0a5e5029e53fd8b848804ead459cd21299301f76ed36895fe601"
     }
   ],
   "reused_assets": [
@@ -34,11 +34,11 @@
     "UI-ACTION-HANDDRAWN-001",
     "UI-POCKET-HANDDRAWN-001"
   ],
-  "previous_verification": "docs/development/2026-12-14_neighbors.md",
-  "verification": "docs/development/2026-12-16_keepsake_story.md",
-  "version": "v004",
+  "previous_verification": "docs/development/2026-12-16_keepsake_story.md",
+  "verification": "docs/development/2026-12-16_tide_post.md",
+  "version": "v005",
   "sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
-  "scope": "Independent ninth-picture card, optional ticket, letter drafts and completed note. Original six tabs and reused assets retained; icon terms pending.",
+  "scope": "仅更新手记依赖，支持完好件当面成交及陈设；六页与许可状态不变。",
   "history": [
     {
       "version": "v002",
@@ -88,6 +88,16 @@
         }
       ],
       "verification": "docs/development/2026-12-14_neighbors.md"
+    },
+    {
+      "version": "v004",
+      "sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
+      "verification": "docs/development/2026-12-16_keepsake_story.md",
+      "review": "v004 增加第九幅画和回信草稿子页。原六分页、手绘图标和图标待核许可不变。",
+      "dependency": {
+        "path": "godot/src/goals/ninth_picture.gd",
+        "sha256": "4c3cd6c4e0f0fe413ffd0077f82851d3df750681520f0a527e4373ab91b067a2"
+      }
     }
   ]
 }

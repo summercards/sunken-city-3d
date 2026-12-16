@@ -4,7 +4,7 @@ const Art = preload("res://src/diving/ui/tide_icons.gd")
 const P = preload("res://src/diving/ui/tide_ink.gd")
 const COLORS := {"fish_mackerel":"528fac","fish_bream":"da8056","fish_surgeon":"6887b2",
 	"fish_football":"438f83","fish_puffer":"d47884","fish_sea_butterfly":"9c85b9",
-	"fish_ray":"5e92b6","pearl":"d47791","soil":"b17d54","seed":"75a363"}
+	"fish_ray":"5e92b6","pearl":"d47791","nutrient_mud":"899343","soil":"b17d54","seed":"75a363"}
 
 
 static func paint(c: Control, id: String, center: Vector2, size: float, bg := P.IVORY, selected := false) -> void:
@@ -44,7 +44,7 @@ static func paint(c: Control, id: String, center: Vector2, size: float, bg := P.
 		"pearl","shell":
 			m.dot(32,20,12)
 			m.poly([5,28,17,34,32,37,47,34,59,28,54,42,42,51,43,56,21,56,22,51,10,42])
-		"soil": m.poly([3,50,13,32,22,29,31,15,43,18,50,31,56,34,61,50])
+		"soil","nutrient_mud": m.poly([3,50,13,32,22,29,31,15,43,18,50,31,56,34,61,50])
 		"seed","tomato_seed","lettuce_seed","pumpkin_seed":
 			m.line(31,31,31,55,5)
 			m.poly([32,40,12,36,5,16,23,19,32,32,39,13,58,7,53,27])

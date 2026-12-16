@@ -39,6 +39,8 @@ var _modal_motion: Tween
 var loot_id := ""
 var loot_time := 0.0
 var material_hint := ""
+var gear: Dictionary = {}
+var danger: Dictionary = {}
 var _voice := AudioStreamPlayer.new()
 var _sounds: Array[AudioStreamWAV] = []
 
@@ -355,11 +357,15 @@ func _process(dt: float) -> void:
 	_oxygen = air.ratio() if air else -1.0
 	_lamp_on = bool(air.lamp) if air else false
 	_depth = float(map.get("depth"))
+	if session.has_method("gear_status"):
+		gear = session.gear_status()
+		danger = session.danger_status()
 	_found = int(map.discovered_count()) if map.has_method("discovered_count") else 0
 	_total = int(map.chest_count()) if map.has_method("chest_count") else 0
 	zone = str(map.get("map_label"))
 	if zone.is_empty(): zone = str(map.get("map_id"))
 	_status = zone
+	if not gear.is_empty(): _status += " · 装备 %d 级 · 限深 %d m · 预计 %d 秒" % [gear.level,gear.max_depth,gear.seconds_left]
 	if _total: _status += " · 发现 %d/%d" % [_found,_total]
 	if _oxygen >= 0 and _oxygen <= 0.30: _status += "\n氧气危急" if _oxygen <= 0.15 else "\n氧气偏低"
 	_highlight(action_buttons.lamp,_lamp_on)
@@ -401,6 +407,8 @@ func _update_action(blocked: bool) -> void:
 				if info.item == "vent":
 					title = "补氧"
 					icon = "vent"
+				elif info.item == "nutrient_mud":
+					title = "采营养泥"
 				elif not info.open:
 					title = "开箱"
 					icon = "case"

@@ -1,13 +1,15 @@
 extends RefCounted
-## Stateless adapter for the five professions. Only the respective injected
-## service can price, debit or deliver. No world nodes, modal or save state.
+## Adapter for the five professions. Owners commit through injected ports.
+## No world nodes, modal or save state.
+signal keepsake_sold(item_id: String)
+
 const Catalog = preload("res://src/npc/npc_catalog.gd")
 const Items = preload("res://src/inventory/item_db.gd")
 const Scope = preload("res://src/core/play_scope.gd")
 const HOME := "home_cabin"
 const COMMANDS := {
 	"ship":["upgrade_ship"], "salvage":["do_salvage", "repair_confirm"], "building":["upgrade_home", "open_building"],
-	"cultivation":["open_plant", "shop_general", "shop_flower"], "archive":["open_events", "replay_event"]
+	"cultivation":["open_plant", "shop_general", "shop_flower"], "archive":["open_events", "replay_event", "sell_confirm"]
 }
 var _residents
 var _bag
@@ -16,6 +18,7 @@ var _ship
 var _construction
 var _salvage
 var _repairs
+var _selling := false
 var _clock: Callable
 var _depth: Callable
 
@@ -55,6 +58,10 @@ func query(action: String) -> Dictionary:
 		"cultivation": result.merge(_crop_advice())
 		"building": result.merge(_quote_home())
 		"archive":
+			result.buyer = []
+			for item_id in _bag.ordered_ids():
+				if Items.is_keepsake(item_id): result.buyer.append(_buyer_quote(item_id))
+			result.coins = _bag.count("coins")
 			var records := []
 			for event in _residents.list_events():
 				if not event.completed: continue
@@ -141,7 +148,33 @@ func commission_salvage() -> Dictionary:
 	if result.ok: result.message = "打捞整理完成 · " + _items(result.added)
 	return result
 
+func is_busy() -> bool:
+	return _selling
+
+func _buyer_quote(id: String) -> Dictionary:
+	var item := Items.get_item(id)
+	var price := Items.sell_price(id) if item.condition in ["intact", "repaired"] else 0
+	return {"item_id":id, "label":item.label, "count":_bag.count(id), "price":price,
+		"can_execute":price > 0, "inspect":"" if price > 0 else item.repair.inspect}
+
+func _sell_one(id: String, panel: Dictionary) -> Dictionary:
+	if panel.get("offer_list") != "buyer" or not panel.get("confirming", false) or not panel.get("submitted", false) \
+			or panel.get("sell_id") != id or not Items.is_keepsake(id) or _bag.count(id) < 1:
+		return {"ok":false, "reason":"请重新选一件随身的收藏品。"}
+	var quote := _buyer_quote(id)
+	if not quote.can_execute or not panel.get("view", {}).get("buyer", []).has(quote):
+		return {"ok":false, "reason":"请让灯伯重新看一下这件收藏品。"}
+	# Inventory 同时提交原品相和瓶盖；直到所有成交监听者返回才解锁。
+	_selling = true
+	var result: Dictionary = _bag.exchange({id:1}, {"coins":quote.price})
+	if result.ok:
+		result.message = "已卖给灯伯：%s × 1，收到 %d 瓶盖。" % [quote.label, quote.price]
+		keepsake_sold.emit(id)
+	_selling = false
+	return result
+
 func execute(action: String, command: Dictionary, panel: Dictionary, navigate: Callable) -> Dictionary:
+	if _selling: return {"ok":false, "reason":"灯伯还在清点瓶盖。"}
 	var id := str(command.get("id", ""))
 	var npc := str(command.get("npc_id", ""))
 	if not panel.get("open", false) or not panel.get("busy", false) or panel.get("npc_id") != npc or panel.get("action_id") != action \
@@ -167,6 +200,7 @@ func execute(action: String, command: Dictionary, panel: Dictionary, navigate: C
 			var order: Dictionary = _construction.begin_site_upgrade(HOME, level)
 			if order.ok: order.message = "料收齐了，我这就开工。完工后回木屋看看。"
 			return order
+		"sell_confirm": return _sell_one(str(command.get("item_id", "")), panel)
 		"replay_event":
 			var event := Catalog.get_event(str(command.get("event_id", "")))
 			if event.is_empty() or command.get("event_npc_id") != event.npc_ids[0] or not _residents.has_record(event.id):

@@ -10,6 +10,12 @@ class_name DiveAir
 ## 让失败有代价但不必惩罚过重。
 
 const MAX := 100.0
+## 0 仅供没有装配成长查询的独立地图/工具；三级覆盖旧图最深的 224.62 米。
+const LIMITS := [INF, 96.0, 110.0, 225.0]
+const DRAIN := [1.0, 1.0, 0.8, 0.6]
+var gear_level := 0
+var max_depth: float:
+	get: return LIMITS[gear_level]
 ## 高于这个深度算「在水面」，可以换气（单位：米，正数 = 水面以下多深）。
 ## 具体地图必须把它覆盖到角色胶囊真实可达的浅层上限；不使用不可达的5m/0.5m假换气带。
 const SURFACE_DEPTH := 6.0
@@ -70,7 +76,7 @@ func drain_rate(depth: float, moving: bool, sprint: bool, tool_active := false) 
 	var rate := BASE_RATE * (1.0 + normalized_depth * DEPTH_RATE) * depth_step_factor(depth) * movement_factor
 	if tool_active:
 		rate += TOOL_COST
-	return rate * (0.74 if regulator else 1.0)
+	return rate * DRAIN[gear_level] * (0.74 if regulator else 1.0)
 
 
 ## 50 米以内为 0 档；50–70 米 1 档、70–90 米 2 档，依此类推。
@@ -94,7 +100,7 @@ func seconds_left(depth: float, moving: bool, sprint: bool, tool_active := false
 
 ## 推进一帧。depth 是当前深度（米，正数）。返回本帧发生的事件：
 ## "" 无 / "low" 余气告警 / "crit" 严重告警 / "empty" 耗尽。
-func update(delta: float, depth: float, moving: bool, sprint: bool, tool_active := false) -> String:
+func update(delta: float, depth: float, moving: bool, sprint: bool, tool_active := false, contact_loss := 0.0) -> String:
 	if recover > 0.0:
 		recover = maxf(0.0, recover - delta)
 	if depth <= surface_depth and surface_refill_enabled:
@@ -107,7 +113,7 @@ func update(delta: float, depth: float, moving: bool, sprint: bool, tool_active 
 		return ""
 	if emptied:
 		return ""
-	air = maxf(0.0, air - drain_rate(depth, moving, sprint, tool_active) * delta)
+	air = maxf(0.0, air - drain_rate(depth, moving, sprint, tool_active) * delta - maxf(0.0, contact_loss))
 	var r := ratio()
 	if air <= 0.0:
 		emptied = true

@@ -32,7 +32,8 @@ static func validate(data: Dictionary) -> String:
 	if data.destination not in ["", "keep", "display", "sale", "gift"]: return "未知的旧物去向"
 	if data.destination == "":
 		if data.keepsake != "": return "旧物去向缺失"
-	elif not data.repaired.has(data.keepsake): return "去向缺少修理记录"
+	elif not data.repaired.has(data.keepsake):
+		if data.destination not in ["sale", "display"] or not Items.is_keepsake(data.keepsake) or Items.get_item(data.keepsake).condition != "intact": return "去向缺少对应实物"
 	if data.destination == "gift":
 		if not Catalog.ids().has(data.recipient): return "收件人无效"
 	elif data.recipient != "": return "没有送出的旧物不能有收件人"
@@ -80,7 +81,15 @@ func _remember(id: String, destination: String, recipient := "") -> bool:
 	_data.recipient = recipient
 	return true
 
-func placed(id: String) -> void: _remember(id, "display")
+func _own_choice(id: String, destination: String) -> void:
+	if _data.destination != "" or not Items.is_keepsake(id): return
+	if Items.get_item(id).condition == "intact":
+		_data.keepsake = id
+		_data.destination = destination
+	else: _remember(id, destination)
+
+func sold(id: String) -> void: _own_choice(id, "sale")
+func placed(id: String) -> void: _own_choice(id, "display")
 func given(recipient: String, id: String) -> void: _remember(id, "gift", recipient)
 func settled(receipt: Dictionary) -> void:
 	if receipt.income <= 0: return
@@ -123,7 +132,7 @@ func _destination_note() -> String:
 	match _data.destination:
 		"keep": return name + "，我先留着。以后再决定。"
 		"display": return name + "曾摆在家里。进门就能看见。"
-		"sale": return name + "换成了瓶盖，收货员天亮时来的。"
+		"sale": return name + "换成了瓶盖。"
 		"gift": return "%s交给了%s。" % [name, Catalog.snapshot_npc(_data.recipient).display_name]
 	return "公用壶留在整理台，给上岸的人烧水。" if _data.practice else ""
 
@@ -140,9 +149,14 @@ func note(ticket: Dictionary, inside: bool, bag: Inventory, construction, sold: 
 	if _data.landed != "":
 		page.subtitle = "烧开了也不响" if _data.landed.begins_with("keepsake_tea_kettle") else "晾一晾海风"
 		page.body = "头一回带上来的是%s。阿海说，坏了的东西别急着扔，先拿到打捞台给他看看。" % Items.label(_data.landed)
+	if _data.landed != "" and Items.get_item(_data.landed).condition == "intact":
+		page.body = "头一回带上来的是%s。灯伯在顶层牧场收旧物。也能带回卧室，给它找个位置。" % Items.label(_data.landed)
+		page.facts = ["按 L 读来信", "卧室里按 I 装饰"]
+		page.action = "visit:npc_bai_shi"
+		page.button = "指路 · 灯伯"
 	if not _data.repaired.is_empty() and _data.destination == "" and not _data.practice:
 		page.subtitle = "修好以后"
-		page.body = "修好的旧物，可以摆在卧室、送给邻居，也能装箱等早上七点收货。想留着，就记在这里。"
+		page.body = "修好的旧物，可以摆在卧室、送给邻居、卖给灯伯，或装箱等七点收货。想留着，就记在这里。"
 		page.facts = ["装箱不算卖出。", "也能找阿海修公用壶。"]
 		for id in bag.ordered_ids():
 			if _data.repaired.has(id) and bag.count(id) > 0:

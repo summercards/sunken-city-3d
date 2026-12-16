@@ -757,3 +757,36 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 | 对应设计条款 | 本版实施状态 | 证据 |
 |---|---|---|
 | SEA-DIVE-R147 | `DiveKeepsakes` 复用原射线、距离、镜头和通路判定；`DiveSession.catch_returned` 只传实际剩余条目。复现旧壶提示被邻近瓶子抢走，修后实体 ID、背包、缺氧丢失与手记一致。没有移动场景点位。 | `keepsakes` 768/0、`home-seabed-keepsakes` 541/0、`dive-pickup-spacing` 303/0、`seabed-materials` 106/0。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-DIVE-R148 | 手动与自动寻路遵守限深，超限恢复不向下或隔墙回拉。HUD 展示装备、深度和余量估计。 | `dive-progression`, `dive-control`, `tide-post` |
+| SEA-DIVE-R149 | DiveDanger 由游泳控制器推进，检查障碍并支持侧移避开。梭鱼实拍，鲨鱼为逻辑验证。 | `dive-progression`, `visual-tide-post-video` |
+| SEA-DIVE-R150 | 限定家园 soil_roof 与 nutrient_mud ×1；不占新摆位或覆盖普通土壤，固定点间距保持。 | `dive-progression`, `dive-pickup-spacing`, `dive-supplies`, `seabed-materials` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "dive-progression",
+    "dive-control",
+    "tide-post",
+    "visual-tide-post-video",
+    "dive-pickup-spacing",
+    "dive-supplies",
+    "seabed-materials"
+  ],
+  "code_paths": [
+    "godot/src/diving/dive_runtime_controller.gd",
+    "godot/src/diving/dive_danger.gd",
+    "godot/src/diving/fauna/danger_fish.gd"
+  ]
+}
+```

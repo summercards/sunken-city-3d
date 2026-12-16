@@ -73,7 +73,8 @@ func ticket() -> Dictionary: return main._ticket_snapshot()
 func notebook() -> void:
 	var start: Vector3 = main.player.global_position
 	check(ticket().active and ticket().count == 0 and ticket().next == CAPTAIN and ticket().closing.is_empty(), "blank ticket before conversations")
-	check(main._first_note._label.text.contains("选种") and main._first_note._label.text.contains("邻居"), "greeting invitation coexists with planting")
+	check(main._first_note._label.text.contains("选种") and not main._first_note._label.text.contains("邻居"), "planting comes before the greeting invitation")
+	check(not main.tide_post.has_mail("hello"), "no planting invitation before sowing; the ticket is still available")
 	await tap(KEY_N)
 	if not check(book.is_visible_in_tree() and book.entries.size() == 6 and book.entries[4].id == "return_ticket" and book.entries[5].id == "ninth_picture", "N: fifth card ticket, sixth independent letter"): return
 	await click(book.cards[4])

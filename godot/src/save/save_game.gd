@@ -193,6 +193,7 @@ static func _migrate_optional(snapshot: Dictionary) -> void:
 			if game.get("mode") == 0:
 				game.mode = 1
 				game.player = []
+	if not snapshot.has("tide_post"): snapshot.tide_post=preload("res://src/goals/tide_post.gd").empty()
 	if not snapshot.has("ninth_picture"): snapshot.ninth_picture=preload("res://src/goals/ninth_picture.gd").empty()
 	if not snapshot.has("first_days"): snapshot.first_days=preload("res://src/goals/first_days.gd").empty()
 	# An opted-in journey was necessarily created with a real profile. Do not

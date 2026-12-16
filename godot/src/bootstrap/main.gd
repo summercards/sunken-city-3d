@@ -203,6 +203,10 @@ var shop_panel
 var npc_career_panel
 var npc_careers
 var keepsake_repairs
+var tide_post = preload("res://src/goals/tide_post.gd").new()
+var receiver = preload("res://src/ui/tide_receiver.gd").new()
+var mail_key := Button.new()
+var _mail_day := 0
 var ninth_picture = preload("res://src/goals/ninth_picture.gd").new()
 var workshop_host
 var _npc_previous_modal_query: Callable
@@ -1562,6 +1566,8 @@ func _on_farm_acted(plot_id: String, event: String, payload: Dictionary) -> void
 		"planted":
 			hud.toast("播下 · %s（需 %d 个浇水日）" % [
 				str(payload.get("name", "")), int(payload.get("days", 0))])
+		"enriched":
+			hud.toast("施了营养泥 · 还需 %d 个浇水日" % payload.days)
 		"watered":
 			hud.toast("浇水 · %s" % str(payload.get("name", "")))
 		"harvested":
@@ -2294,6 +2300,7 @@ func _input(event: InputEvent) -> void:
 		_dragged = _dragged or _press_pos.distance_to(event.position) >= 11.0
 
 func _unhandled_input(event: InputEvent) -> void:
+	if receiver.visible: return
 	if _title_active: return
 	# 启动早期（场景/水面还在初始化）输入可能比 HUD 先到：这时没有任何可交互界面，
 	# 直接放行，别把点击/按键丢给一个还不存在的节点。
@@ -2376,6 +2383,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and not input_blocked():
 		var world_key: int = event.physical_keycode if event.physical_keycode else event.keycode
+		if world_key == KEY_L:
+			_open_receiver()
+			get_viewport().set_input_as_handled()
+			return
 		if world_key in [KEY_H, KEY_J] and _hail_neighbor(Ticket.GARDENER if world_key == KEY_H else Ticket.CAPTAIN):
 			get_viewport().set_input_as_handled()
 			return
@@ -3292,6 +3303,7 @@ func _process(delta: float) -> void:
 	var inside_room: bool = room_service != null and room_service.inside
 	props.sync_population(clock_snapshot,boat.position)
 	_tick_garden_greeting(delta)
+	_tick_post()
 	_tick_first_days(delta, clock_snapshot)
 	_tick_neighbor_guide()
 	if building_controller!=null: building_controller.tick(delta)
@@ -3893,9 +3905,11 @@ func _npc_world_query() -> Dictionary:
 	return snapshot
 
 func _npc_owned_modal() -> bool:
+	if receiver.visible and receiver.is_inside_tree(): return true
 	return (is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking()) or (npc_world_presenter != null and npc_world_presenter.is_modal()) or (shop_panel != null and shop_panel.is_open()) or (npc_career_panel != null and npc_career_panel.is_open()) or (_npc_previous_modal_query.is_valid() and _npc_previous_modal_query.call())
 
 func _npc_close_modal() -> void:
+	if receiver.visible: receiver.close(); return
 	if is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking(): coffehouse_gameplay.close_dialogue()
 	elif shop_panel != null and shop_panel.is_open(): shop_panel.close()
 	elif npc_career_panel != null and npc_career_panel.is_open(): npc_career_panel.close()
@@ -3903,6 +3917,7 @@ func _npc_close_modal() -> void:
 	elif _npc_previous_modal_close.is_valid(): _npc_previous_modal_close.call()
 
 func _npc_modal_input(event: InputEvent) -> bool:
+	if receiver.visible: return false # receiver owns its key events
 	if event is InputEventKey and is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking():
 		if _surface_movement_held(): _boat_wait_for_neutral = true
 		return coffehouse_gameplay.handle_dialogue_key(event)
@@ -4018,7 +4033,7 @@ func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
 	if _title_active or get_tree().paused or save_registry.is_busy() or sleep_cycle.busy or dive.active:
 		return {"ok":false, "reason":"现在不便办理，请稍后再试。"}
 	var result: Dictionary = npc_careers.execute(action_id, command, npc_career_panel.panel_snapshot(), _visit_destination)
-	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship", "repair_confirm"]: save_game("", true)
+	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship", "repair_confirm", "sell_confirm"]: save_game("", true)
 	return result
 
 func _visit_destination(id: String, command: Dictionary) -> Dictionary:
@@ -4202,11 +4217,13 @@ func _setup_save_registry() -> void:
 		# 登记和还权两笔保存都在 story 之外；床边和门前只是临时演出站位。
 		return (arrival_flow != null and arrival_flow.phase == "story") or first_days.busy() \
 			or dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() \
-			or npc_service.is_busy() or keepsake_repairs.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy \
+			or npc_service.is_busy() or npc_careers.is_busy() or tide_post.is_busy() or keepsake_repairs.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy \
 			or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
 	var schemas: Dictionary = preload("res://src/save/save_schema.gd").schemas()
 	save_registry.register("profile",avatar_profile.to_dict,avatar_profile.from_dict,schemas.profile,avatar_profile.to_dict(),avatar_profile.validate_snapshot,[avatar_profile])
 	save_registry.register("first_days",first_days.to_dict,first_days.from_dict,schemas.first_days,first_days.to_dict(),first_days.validate,[first_days])
+	save_registry.register("tide_post", tide_post.to_dict, tide_post.from_dict, schemas.tide_post,
+		tide_post.to_dict(), tide_post.validate, [tide_post])
 	save_registry.register("ninth_picture", ninth_picture.to_dict, ninth_picture.from_dict, schemas.ninth_picture,
 		ninth_picture.to_dict(), ninth_picture.validate, [ninth_picture])
 	save_registry.snapshot_validator = _validate_building_world
@@ -4311,6 +4328,8 @@ func restore_world_state(data: Dictionary) -> void:
 	GameState.enter_zone(zone_id)
 
 func _after_restore() -> void:
+	_mail_day = 0
+	if receiver.visible: receiver.close()
 	_tracked_neighbor = ""
 	_new_greeting = ""
 	_guide.hide()
@@ -4636,7 +4655,69 @@ func _finish_homecoming() -> void:
 	if _autosave_on and not avatar_session.save.call().get("ok", false):
 		hud.toast("开场进度没能保存。旅人档案还在，请稍后再存一次。", 5.0)
 
+func _setup_post() -> void:
+	tide_post.configure(Economy.inventory, func(): return world_clock.day, func(): return Economy.construction.site_level("home_cabin"))
+	dive.gear_query = tide_post.level
+	dive.transition_completed.connect(func(kind):
+		if kind == "dive": tide_post.equip())
+	dive.catch_returned.connect(tide_post.landed)
+	npc_service.first_conversation_finished.connect(tide_post.greeted)
+	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.conversation_finished.connect(tide_post.greeted.bind("cafe"))
+	Economy.farm.planted.connect(tide_post.planted)
+	Economy.farm.harvested.connect(tide_post.harvested)
+	Economy.daily.settled.connect(tide_post.settled)
+	npc_careers.keepsake_sold.connect(tide_post.sold)
+	npc_careers.keepsake_sold.connect(ninth_picture.sold)
+	keepsakes.room_item_placed.connect(tide_post.placed)
+	mail_key.set_meta("cozy_skip",true)
+	mail_key.focus_mode = Control.FOCUS_NONE
+	mail_key.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	mail_key.add_theme_font_override("font", CozyUI.ui_font())
+	mail_key.add_theme_font_size_override("font_size", 18)
+	for state in ["normal", "hover", "pressed"]:
+		mail_key.add_theme_stylebox_override(state, CozyUI.surface(Color("234a46ee") if state == "normal" else Color("32655e"), 9))
+		mail_key.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color",Color("e0f7bd"))
+	mail_key.hide()
+	hud.add_child(mail_key)
+	mail_key.pressed.connect(_open_receiver)
+	hud.add_child(receiver)
+	receiver.hide()
+	receiver.requested.connect(_mail_command)
+	receiver.closed.connect(func():
+		_on_npc_modal_changed(false)
+		_set_hud_close_visible(true))
+
+func _tick_post() -> void:
+	if _mail_day != world_clock.day and not first_days.story_pending():
+		_mail_day = world_clock.day
+		tide_post.reminders(first_days.active(), first_days.seen("plant"), _ticket_snapshot().count > 0, first_days.seen("harvest"))
+		if receiver.visible: receiver.refresh(tide_post.rows())
+	mail_key.visible = not input_blocked() and not dive.active and not building_controller.active and not _fishing_engaged and not actor_controller.is_bar_seated()
+	if not mail_key.visible: return
+	var count: int = tide_post.unread()
+	var caption := " L  收件箱" + ("  ·  %d " % count if count else " ")
+	if mail_key.text != caption:
+		mail_key.text = caption
+		mail_key.reset_size()
+	mail_key.position = Vector2(24, hud.corner.status.position.y - mail_key.size.y - 8)
+
+func _open_receiver() -> void:
+	if input_blocked() or dive.active or first_days.story_pending() or building_controller.active or _fishing_engaged or actor_controller.is_bar_seated(): return
+	if is_instance_valid(room_decoration) and room_decoration.is_open(): return
+	mail_key.hide()
+	receiver.open(tide_post.rows())
+	_on_npc_modal_changed(true)
+	_set_hud_close_visible(false)
+
+func _mail_command(command: String) -> void:
+	if not receiver.visible or _title_active or dive.active or get_tree().paused or save_registry.is_busy(): return
+	var result: Dictionary = tide_post.act(command)
+	if not result.ok: hud.toast(result.reason)
+	elif _autosave_on: save_game("",true)
+	receiver.refresh(tide_post.rows())
+
 func _setup_first_days() -> void:
+	_setup_post()
 	hud.add_child(_first_note)
 	hud.add_child(_guide)
 	hud.ticket_query = _ticket_snapshot
@@ -4786,9 +4867,11 @@ func _tick_first_days(delta: float, clock: Dictionary) -> void:
 		_first_note.reset()
 		return
 	var hint: String = first_days.suggestion(_first_day_view(clock))
-	if not first_days.pending() and not room_service.inside and not first_days.seen("board") \
+	if not first_days.pending() and not room_service.inside and first_days.seen("plant") and not first_days.seen("board") \
 			and actor_controller.mode() == 0 and _tracked_neighbor.is_empty() and GameState.current_zone == "zone1":
-		hint = (hint + "\n" if not hint.is_empty() else "") + "外婆的船票   ·   按 N 翻到「邻居」，挑一位去打招呼。"
+		hint = (hint + "\n" if not hint.is_empty() else "") + "按 N 看「邻居」去打招呼，按 L 读来信。"
+	if not room_service.inside and tide_post.order_available():
+		hint = "阿汐等一份蔬菜。按 L 看委托，或去屋前出货箱交给她。"
 	_first_note.show_note(hint)
 
 func _first_day_view(clock: Dictionary) -> Dictionary:
@@ -4899,6 +4982,9 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 					"command":func(): _queue_refill_and_water(spot)})
 			else:
 				options.append({"id":"water","icon":"water","label":"浇水","blocked":reason,"command":func(): _queue_plot_action(spot,"water","")})
+			if Economy.farm.can_enrich(id):
+				options.append({"id":"enrich","icon":"plant","label":"施营养泥","caption":"施营养泥 ×1",
+					"command":func(): _queue_plot_action(spot,"enrich","")})
 	elif spot == _fishery_harvest or spot == trade_board:
 		if spot == _fishery_harvest:
 			options.append({"id":"harvest","icon":"fish","label":"收获鱼类","caption":"收获 ×%d" % Economy.fishery.pending,
@@ -4916,6 +5002,9 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 		elif str(spot.verb).contains("挖"): icon="dig"
 		var blocked := str(spot.blocked_reason()) if spot.has_method("blocked_reason") else ""
 		options.append({"id":"interact","icon":icon,"label":str(spot.verb),"blocked":blocked,"command":func(): _interact_here(spot)})
+		if spot.is_in_group("shipping_boxes") and tide_post.order_available():
+			options.append({"id":"first_delivery","icon":"shipping","label":"给阿汐送菜","caption":"交蔬菜 ×1 · 12 瓶盖 + 零件",
+				"command":func(): _interact_here(spot,_deliver_roll)})
 	var title := str(spot.label)
 	if spot.is_in_group("farm_plots"): title += " · " + Economy.farm.status_text(str(spot.plot_id))
 	hud.open_world_actions(_bubble_anchor(spot),options,title,screen)
@@ -4967,6 +5056,13 @@ func _queue_refill_and_water(plot: Node3D) -> void:
 		Economy.farm.refill()
 		var result: Dictionary=plot.perform("water","")
 		return result)
+
+func _deliver_roll() -> Dictionary:
+	var result: Dictionary = tide_post.act("deliver")
+	if not result.ok: return {"blocked":result.reason}
+	hud.toast("送到咖啡屋 · 12 瓶盖、零件 ×1")
+	if _autosave_on: save_game("",true)
+	return {"event":"delivered"}
 
 func _setup_shipping_box() -> void:
 	var box := _sunroom_facility("ShippingBox")
@@ -5062,6 +5158,7 @@ func _outdoor_nodes() -> Array:
 
 
 func _close_owned_modals() -> void:
+	if receiver.visible: receiver.close()
 	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.close_dialogue()
 	if is_instance_valid(room_decoration): room_decoration.close()
 	if shop_panel != null: shop_panel.close()

@@ -2565,7 +2565,7 @@
   {
    "asset_id": "SEA-FARM-SOIL-CELL",
    "source": "godot/src/farming/farm_plot.gd",
-   "source_sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
+   "source_sha256": "6fb071e713941f112bd0a88273306c6ae999c32c7ce28d886dea72904dba2de4",
    "manifest": "assets/registry/manifests/sea-farm-soil-cell.json"
   },
   {
@@ -7735,6 +7735,12 @@
    "manifest": "assets/registry/manifests/sea-ui-homecoming-001.json"
   },
   {
+   "asset_id": "UI-TIDE-RECEIVER-001",
+   "source": "godot/src/ui/tide_receiver.gd",
+   "source_sha256": "8252e451371047713897fa07d72882abaf14653c0336948f6b8d32c55a2ae48e",
+   "manifest": "assets/registry/manifests/ui_tide_receiver_001.json"
+  },
+  {
    "asset_id": "SEA-CHAR-RECEIVE-001",
    "source": "godot/src/player/animation/item_receive.gd",
    "source_sha256": "66287c99a85e1d9829ecd721c3480cc70a57512ec5de795333adcb197f37e1a7",
@@ -7865,6 +7871,12 @@
    "source": "art_source/characters/fauna/v001/source/aurora_jelly_model.blend",
    "source_sha256": "8ab8282b1356e2cbac113a1de461c56dd3173a3ffbdb9fc01d4633083e3be34f",
    "manifest": "assets/registry/manifests/fauna/aurora_jelly.json"
+  },
+  {
+   "asset_id": "SEA-CHAR-DANGER-FISH-001",
+   "source": "godot/src/diving/fauna/danger_fish.gd",
+   "source_sha256": "4cce45a1212a6fd180307673beb8a7ffef859e67e33500b745ce81d83f9e951d",
+   "manifest": "assets/registry/manifests/fauna/danger_fish.json"
   },
   {
    "asset_id": "SEA-ITEM-KEEPSAKE-QUESTION-BOX",

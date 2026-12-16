@@ -149,3 +149,26 @@
   ]
 }
 ```
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-KEEPSAKE-R25 | 未加新收藏品。灯伯成交和七点收据均可发陈设信；旧物修后去向仍核验完整 ID，完好件另认当面成交和摆放。 | `keepsake-buyer`, `keepsake-repair`, `keepsakes`, `home-seabed-keepsakes` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-KEEPSAKE",
+  "from_status": "implemented",
+  "status": "implemented",
+  "verification": [
+    "keepsake-buyer",
+    "keepsake-repair",
+    "keepsakes",
+    "home-seabed-keepsakes"
+  ]
+}
+```

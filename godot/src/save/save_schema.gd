@@ -1,4 +1,5 @@
 extends RefCounted
+const Post = preload("res://src/goals/tide_post.gd")
 const Picture = preload("res://src/goals/ninth_picture.gd")
 ## Wire contract validates types before any module sees untrusted data.
 const KeepsakeSnapshot = preload("res://src/keepsakes/keepsake_snapshot.gd")
@@ -34,6 +35,7 @@ static func schemas() -> Dictionary:
 		"profile":object({"version":integer(1,1)}),
 		"first_days":preload("res://src/goals/first_days.gd").schema(),
 		"ninth_picture":Picture.schema(),
+		"tide_post":Post.schema(),
 		"keepsakes": KeepsakeSnapshot.schema(),
 		# No gameplay instance limit. The storage layer's byte budget and the
 		# building admission policy protect actual serialized capacity together.
@@ -127,7 +129,7 @@ static func validate(data: Dictionary) -> String:
 	for id in rules:
 		if id == "profile" and not data.has(id): continue # explicit legacy policy at restore/decode
 		# 房间是后加的模块：decode 会给旧档补默认值，这里再放一次，避免外部快照被误判为损坏。
-		if id in ["room", "npc", "keepsakes", "first_days", "ninth_picture"] and not data.has(id): continue
+		if id in ["room", "npc", "keepsakes", "first_days", "ninth_picture", "tide_post"] and not data.has(id): continue
 		if not data.has(id): return "Missing module: " + id
 		var error: String = preload("res://src/core/record_contract.gd").check(data[id],rules[id],id)
 		if error != "": return error
@@ -235,6 +237,11 @@ static func validate(data: Dictionary) -> String:
 	if not home_plan.released(home_level): return "Unsupported home expansion level"
 	if data.economy.get("site_work", {}).has("home_cabin") and not home_plan.released(home_level + 1):
 		return "Unreleased home expansion work"
+	if data.has("tide_post"):
+		var post_error := Post.validate(data.tide_post)
+		if post_error != "": return post_error
+		for day in data.tide_post.sent.values():
+			if day > data.time.day: return "未来的来信"
 	if data.has("ninth_picture"):
 		var note_error := Picture.validate(data.ninth_picture)
 		if note_error != "": return note_error

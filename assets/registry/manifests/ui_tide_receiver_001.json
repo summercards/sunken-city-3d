@@ -1,0 +1,24 @@
+{
+  "asset_id": "UI-TIDE-RECEIVER-001",
+  "domain": "ui",
+  "version": "v001",
+  "source": "godot/src/ui/tide_receiver.gd",
+  "source_sha256": "8252e451371047713897fa07d72882abaf14653c0336948f6b8d32c55a2ae48e",
+  "manifest": "assets/registry/manifests/ui_tide_receiver_001.json",
+  "runtime_path": "godot/src/ui/tide_receiver.gd",
+  "name": "潮汐通信 TR-07",
+  "category": "ui",
+  "category_label": "界面",
+  "stage": "runtime_component_verified",
+  "license": "project-authored procedural; existing font SIL-OFL-1.1",
+  "consumer_features": [
+    "SEA-QUEST",
+    "SEA-UI"
+  ],
+  "verification": "docs/development/2026-12-16_tide_post.md",
+  "asset_ledger": "assets/registry/ledgers/ui.json#UI-TIDE-RECEIVER-001",
+  "scope": "自绘终端，复用项目字体，不含外部贴图。",
+  "reused_assets": [
+    "UI-FONT-LXGW975YUAN-SC-700"
+  ]
+}

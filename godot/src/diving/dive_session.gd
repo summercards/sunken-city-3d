@@ -57,6 +57,8 @@ var _return_requested := false
 var _transition_stage := "idle"
 var trace: Dictionary = {"events":[],"load_begin":{},"commit_return":{}}
 var source_query: Callable
+## 只在进入时读取一次；本潜不随商店/存档变化。
+var gear_query: Callable
 var runtime: Node3D
 var active := false
 var switching := false
@@ -99,6 +101,23 @@ var _surface_modes: Array = []
 var _air_before_entry: Dictionary = {}
 var _closed_draw: Dictionary = {}
 var underwater_surface_debug
+
+static func gear_profile(level: int) -> Dictionary:
+	level = clampi(level, 1, 3)
+	return {"level": level, "max_depth": Air.LIMITS[level], "drain_factor": Air.DRAIN[level]}
+
+func gear_status() -> Dictionary:
+	if not active or not is_instance_valid(runtime) or air.gear_level == 0: return {}
+	var status := gear_profile(air.gear_level)
+	var ctrl = runtime.dive_controller
+	status.seconds_left = ceili(air.seconds_left(ctrl.surfacing_depth(), ctrl.velocity.length() > 0.20,
+		ctrl.sprinting, ctrl.tool_active))
+	return status
+
+func danger_status() -> Dictionary:
+	if not active or not is_instance_valid(runtime): return {}
+	var fish = runtime.dive_controller.danger
+	return fish.status() if is_instance_valid(fish) else {}
 
 func configure(host: Node3D) -> void:
 	_host = host
@@ -229,6 +248,7 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 	var sunlight := _surface_sunlight()
 	if runtime.has_method("configure_underwater_light"):
 		runtime.configure_underwater_light(sunlight)
+	air.gear_level = clampi(int(gear_query.call()), 1, 3) if gear_query.is_valid() else 0
 	runtime.air = air
 	runtime.give_resource = give_resource
 	runtime.give_rewards = give_rewards
@@ -629,7 +649,7 @@ func _surface_sunlight() -> Dictionary:
 
 func _air_snapshot() -> Dictionary:
 	var data := {}
-	for field in ["air","lamp","low_warned","crit_warned","emptied","recover","surface_depth","surface_refill_enabled"]: data[field] = air.get(field)
+	for field in ["air","lamp","low_warned","crit_warned","emptied","recover","surface_depth","surface_refill_enabled","gear_level","regulator"]: data[field] = air.get(field)
 	return data
 
 func _fail_transition(text: String) -> void:
@@ -819,6 +839,7 @@ func _commit_return(finish := true, merge := true) -> void:
 	# 回到海面是唯一恢复换气的生命周期边界，即使是异常/兼容返回也不能把
 	# 正式潜水的 surface_refill_enabled=false 留在共享 Air 上。
 	air.surface_refill_enabled = true
+	air.gear_level = 0
 	source_id = ""
 	map_id = ""
 	if finish:
@@ -1129,7 +1150,10 @@ func settle_reef(finds: Dictionary) -> Dictionary:
 func collect_material(owner_map: String, key: String, item_id: String, amount: int) -> Dictionary:
 	if owner_map != map_id or not active or switching or _closing or not is_instance_valid(runtime):
 		return {"ok": false, "reason": "当前海域无法采集"}
-	if item_id not in ["soil", "seed"] or not _is_integer(amount, 1, 8) \
+	if key == "soil_roof" or item_id == "nutrient_mud":
+		if owner_map != "dive_home_seabed" or key != "soil_roof" or item_id != "nutrient_mud" or amount != 1:
+			return {"ok": false, "reason": "这处采集点无效"}
+	elif item_id not in ["soil", "seed"] or not _is_integer(amount, 1, 8) \
 			or not _valid_content_id(key, 64):
 		return {"ok": false, "reason": "这处采集点无效"}
 	if material_taken(owner_map, key): return {"ok": false, "reason": "今天已经采过这里了"}

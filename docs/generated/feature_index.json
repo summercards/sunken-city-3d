@@ -93,7 +93,8 @@
         "keyboard-entry",
         "first-days",
         "visual-avatar",
-        "visual-formal-surface-handoff"
+        "visual-formal-surface-handoff",
+        "tide-post"
       ]
     },
     {
@@ -417,7 +418,10 @@
         "visual-pocket-drag-buy",
         "shop-rules",
         "npc-integration",
-        "npc-save"
+        "npc-save",
+        "tide-post",
+        "dive-progression",
+        "keepsake-buyer"
       ]
     },
     {
@@ -663,7 +667,9 @@
         "visual-initial-planters",
         "harvest-receive",
         "visual-harvest-receive",
-        "farm-day-change"
+        "farm-day-change",
+        "tide-post",
+        "crops"
       ]
     },
     {
@@ -748,7 +754,10 @@
         "godot/tests/test_capture_outfit.gd",
         "godot/tests/test_tide_interface.gd",
         "godot/tests/test_dive_pickup_spacing.gd",
-        "godot/tools/record_dive_entry.gd"
+        "godot/tools/record_dive_entry.gd",
+        "godot/src/diving/dive_runtime_controller.gd",
+        "godot/src/diving/dive_danger.gd",
+        "godot/src/diving/fauna/danger_fish.gd"
       ],
       "verification": [
         "visual-first-dive",
@@ -781,7 +790,11 @@
         "modules",
         "framework-integration",
         "decorations",
-        "visual-decorations"
+        "visual-decorations",
+        "dive-progression",
+        "tide-post",
+        "visual-tide-post-video",
+        "seabed-materials"
       ]
     },
     {
@@ -821,7 +834,8 @@
         "visual-home-seabed-keepsakes",
         "dive-pickup-spacing",
         "keepsake-repair",
-        "keepsake-gifts"
+        "keepsake-gifts",
+        "keepsake-buyer"
       ]
     },
     {
@@ -924,7 +938,9 @@
         "visual-plot-shipping",
         "visual-pocket-services",
         "visual-home-lighting",
-        "sea-supply"
+        "sea-supply",
+        "tide-post",
+        "keepsake-buyer"
       ]
     },
     {
@@ -985,7 +1001,8 @@
         "return-ticket",
         "visual-return-ticket",
         "first-days",
-        "visual-formal-surface-handoff"
+        "visual-formal-surface-handoff",
+        "tide-post"
       ]
     },
     {
@@ -1062,7 +1079,8 @@
         "return-ticket",
         "visual-return-ticket",
         "keepsake-gifts",
-        "ninth-picture-restart"
+        "ninth-picture-restart",
+        "keepsake-buyer"
       ]
     },
     {
@@ -1277,12 +1295,13 @@
       "spec": "docs/features/quest/spec.md",
       "ledger": "docs/features/quest/ledger.md",
       "status": "partial",
-      "owner": "NinthPicture / 第一卷手记（Main 装配）",
+      "owner": "TidePost / 生活来信与首单、NinthPicture / 第一卷手记（Main 装配）",
       "code_paths": [
         "godot/src/goals/ninth_picture.gd",
         "godot/src/goals/return_ticket.gd",
         "godot/src/ui/notebook_data.gd",
-        "godot/src/bootstrap/main.gd"
+        "godot/src/bootstrap/main.gd",
+        "godot/src/goals/tide_post.gd"
       ],
       "verification": [
         "ninth-picture",
@@ -1291,7 +1310,10 @@
         "return-ticket",
         "keepsake-repair",
         "keepsake-gifts",
-        "visual-keepsake-story-video"
+        "visual-keepsake-story-video",
+        "tide-post",
+        "keepsake-buyer",
+        "visual-tide-post-video"
       ]
     },
     {
@@ -1308,7 +1330,8 @@
       "owner": "HUD / UI presenters",
       "code_paths": [
         "godot/src/ui",
-        "godot/src/building/ui"
+        "godot/src/building/ui",
+        "godot/src/ui/tide_receiver.gd"
       ],
       "verification": [
         "first-days",
@@ -1350,7 +1373,9 @@
         "visual-close-hint",
         "visual-recipe-cards",
         "coffehouse-gameplay",
-        "visual-coffehouse"
+        "visual-coffehouse",
+        "tide-post",
+        "visual-tide-post-video"
       ]
     },
     {
@@ -1463,7 +1488,9 @@
         "visual-save-reset",
         "fishery-environment",
         "visual-fishery-environment",
-        "coffehouse-gameplay"
+        "coffehouse-gameplay",
+        "tide-post",
+        "ninth-picture-restart"
       ]
     },
     {
@@ -1547,7 +1574,10 @@
         "verify-attachment-library",
         "visual-building-attachments",
         "coffehouse-import",
-        "visual-coffehouse"
+        "visual-coffehouse",
+        "dive-progression",
+        "tide-post",
+        "visual-tide-post-video"
       ]
     },
     {
@@ -1566,7 +1596,11 @@
         "godot/tests",
         "godot/tools/record_dive_entry.gd",
         "tests",
-        "godot/tools/record_keepsake_story.gd"
+        "godot/tools/record_keepsake_story.gd",
+        "godot/tools/record_tide_post.gd",
+        "godot/tests/test_tide_post.gd",
+        "godot/tests/test_keepsake_buyer.gd",
+        "godot/tests/test_dive_progression.gd"
       ],
       "verification": [
         "structure",
@@ -1581,7 +1615,11 @@
         "visual-weather",
         "visual-dive-entry-video",
         "visual-keepsake-story-video",
-        "ninth-picture-restart"
+        "ninth-picture-restart",
+        "tide-post",
+        "keepsake-buyer",
+        "dive-progression",
+        "visual-tide-post-video"
       ]
     },
     {

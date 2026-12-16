@@ -1,0 +1,20 @@
+{
+  "asset_id": "SEA-CHAR-DANGER-FISH-001",
+  "domain": "characters",
+  "version": "v001",
+  "source": "godot/src/diving/fauna/danger_fish.gd",
+  "source_sha256": "4cce45a1212a6fd180307673beb8a7ffef859e67e33500b745ce81d83f9e951d",
+  "manifest": "assets/registry/manifests/fauna/danger_fish.json",
+  "runtime_path": "godot/src/diving/fauna/danger_fish.gd",
+  "name": "危险鱼形体与游姿（鲨鱼、梭鱼）",
+  "category": "underwater_fauna",
+  "category_label": "水下生物",
+  "stage": "hunter_visual_shark_logic_verified",
+  "license": "project_authored_original",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-16_tide_post.md",
+  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-DANGER-FISH-001",
+  "scope": "同一程序源的两种外形，梭鱼实拍、鲨鱼逻辑；不覆盖既有景观鱼。"
+}

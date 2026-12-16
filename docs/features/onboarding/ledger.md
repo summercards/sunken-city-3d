@@ -91,3 +91,24 @@
 | SEA-ONBOARDING-R17 | `DreamArt` 按字素排时间和心声、署名家书及床边船票，标点换行留停顿。文字未完时点信封、按钮或按回车、空格仅补全文字，不改纸景时钟；全文后再按才推进。忽略长按，少动态即时全文。 | `onboarding` 81/0、`keyboard-entry` 47/0；含组合重音、小键盘、真实鼠标和补字不迈步。 |
 
 [实测记录](../../development/2026-12-14_papercut.md)含低云首次失败、修正后连续实拍与正式交接。
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-ONBOARDING-R18 | 按初次进入当日及已有信件去重；已带泥不重复催找，已扩屋不再发扩屋信。 | `first-days`, `tide-post` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-ONBOARDING",
+  "from_status": "implemented",
+  "status": "implemented",
+  "verification": [
+    "first-days",
+    "tide-post"
+  ]
+}
+```

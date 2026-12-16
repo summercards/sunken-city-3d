@@ -18620,8 +18620,8 @@
       "domain": "scenes",
       "stage": "runtime_component_verified",
       "source": "godot/src/farming/farm_plot.gd",
-      "source_sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
-      "previous_source_sha256": "7c456bb425e2a01761dbf190ec95bc4466874de2e61ecc0eed3c95da0334d36f",
+      "source_sha256": "6fb071e713941f112bd0a88273306c6ae999c32c7ce28d886dea72904dba2de4",
+      "previous_source_sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
       "hash_history": [
         {
           "sha256": "901f41b5874761d1227c072ab25f0a0b54b67e9648489c23d852f6cc86827109",
@@ -18633,10 +18633,16 @@
             "D:/projects/sea-work/verification/20261106-200446-keyboard-release-regression-eae88a/report.json",
             "D:/projects/sea-work/verification/20261106-203447-keyboard-final-contracts-ff6d9f/report.json"
           ]
+        },
+        {
+          "version": "v001",
+          "sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
+          "verification": "docs/development/2026-11-06_keyboard_complete.md",
+          "review": "种植格原接口，施工动画与模型保留。"
         }
       ],
       "manifest": "assets/registry/manifests/sea-farm-soil-cell.json",
-      "version": "v001",
+      "version": "v002",
       "runtime_path": "godot/src/farming/farm_plot.gd",
       "prefab": "godot/scenes/props/farm_cell.tscn",
       "license": "project_authored_procedural_geometry",
@@ -18652,7 +18658,7 @@
       "building_class": "above_water",
       "water_layer": "surface",
       "water_layer_role": "part",
-      "verification": "docs/development/2026-11-06_keyboard_complete.md",
+      "verification": "docs/development/2026-12-16_tide_post.md",
       "library_refs": [
         {
           "library_id": "SEA-LIB-PLANTING-V001",

@@ -1419,3 +1419,25 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 ## 2026-12-16 · 海岛笔记 v004：第九幅画
 
 承接 SEA-ASSET-R02、R03、R113。经 `ledger_index.json` 解析 [UI 分账本](../../../assets/registry/ledgers/ui.json)，继续使用 `UI-NOTEBOOK-001`。原六个标签不变，增补手记与信件草稿；[同编号清单](../../../assets/registry/manifests/ui_notebook_001.json) 保留 v003 和旧依赖记录。船票依赖在 v003 后还经过 `resident_chat_20261214` 更新；本次登记已核对该次记录、HEAD 及最终实录副本。复用图标许可仍 pending；原收藏品 20 份模型及 items 分账本未动。`8851844a` + 工作区，19:07:50 `return-ticket` 239/0、`ninth-picture` 32/0；19:20:40 `visual-keepsake-story-video` 282/0，均退出 0。[实录与范围](../../development/2026-12-16_keepsake_story.md#video)。
+
+
+## 2026-12-16 · 潮汐通信与第一畦菜
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-ASSET-R114 | UI-TIDE-RECEIVER-001、SEA-CHAR-DANGER-FISH-001 v001；UI-NOTEBOOK-001 v005、SEA-FARM-SOIL-CELL v002。新增控制器清单行，旧源逐项核对。 | `dive-progression`, `tide-post`, `visual-tide-post-video` |
+
+[实录、退出码、失败复测及未测范围](../../development/2026-12-16_tide_post.md#checks)。仅承接上述增量。
+
+```ledger-update
+{
+  "feature_id": "SEA-ASSET",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "dive-progression",
+    "tide-post",
+    "visual-tide-post-video"
+  ]
+}
+```

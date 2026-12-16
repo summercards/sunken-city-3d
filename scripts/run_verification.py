@@ -34,11 +34,15 @@ TESTS = {
     'underwater-surface-debug': ('tests/test_underwater_surface_debug.gd', r'\[underwater-surface-debug\] \d+ checks, 0 failures'),
     'dive-transition': ('tests/test_dive_transition.gd', r'\[dive-transition\] \d+ checks, 0 failures'),
     'visual-dive-transition': ('tests/test_dive_transition.gd', r'\[dive-transition\] \d+ checks, 0 failures'),
+    'dive-progression': ('tests/test_dive_progression.gd', r'\[dive-progression\] [1-9]\d* checks, 0 failures'),
+    'keepsake-buyer': ('tests/test_keepsake_buyer.gd', r'\[keepsake-buyer\] [1-9]\d* checks, 0 failures'),
+    'tide-post': ('tests/test_tide_post.gd', r'\[tide-post\] [1-9]\d* checks, 0 failures'),
     'keepsake-repair': ('tests/test_keepsake_repair.gd', r'\[keepsake-repair\] [1-9]\d* checks, 0 failures'),
     'keepsake-gifts': ('tests/test_keepsake_gifts.gd', r'\[keepsake-gifts\] [1-9]\d* checks, 0 failures'),
     'ninth-picture': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
     'ninth-picture-seed': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
     'ninth-picture-restart': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
+    'visual-tide-post-video': ('tools/record_tide_post.gd', r'\[tide-post-video\] [1-9]\d* checks, 0 failures'),
     'visual-keepsake-story-video': ('tools/record_keepsake_story.gd', r'\[keepsake-story-video\] [1-9]\d* checks, 0 failures'),
     'visual-dive-entry-video': ('tools/record_dive_entry.gd', r'\[dive-entry-video\] [1-9]\d* checks, 0 failures'),
     'dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
@@ -1137,7 +1141,7 @@ def main():
                 cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
-                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video') else '60']
+                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video') else '60']
         if args.compile_only and name == 'editor-workshop-surface':
             cmd = [exe, '--headless', '--path', str(project), '--check-only', '--script', 'res://addons/building_workshop/surface_paint_verification.gd']
             marker = r'Godot Engine v'
@@ -1159,7 +1163,7 @@ def main():
             cmd.append('--skip-title')
         if name in ('ninth-picture', 'ninth-picture-seed', 'ninth-picture-restart'):
             cmd += ['--nosave', '--picture-phase=' + name]
-        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video'):
+        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video'):
             cmd.append('--nosave')
         if name == 'build-attachment-library':
             if '--' not in cmd: cmd.append('--')

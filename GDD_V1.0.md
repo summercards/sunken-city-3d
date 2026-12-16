@@ -478,7 +478,7 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 
 ### 现行首局 · 外婆的船票（2026-12-13）
 
-**2026-12-16 · 主线剧情入口**　[新玩家流程与实际开放条件](docs/features/quest/main_story.md#new-game) · [第一卷《外婆的船票》分章剧本《第九幅画》](docs/features/quest/main_story.md#script)。[SEA-QUEST](docs/features/quest/spec.md) 在 `N → 总目录 → 第九幅画` 显示真实经历。带回海底旧物后，可找阿海用零件等材料修好，再自留、陈设、送人或等 07:00 成交。七位居民会记住收到的实物。经营收入可交给木头叔扩屋，竣工后回家才算看过新空间。也可以帮修公用壶、亲自登上修好的阳光房露台，不必送掉藏品或买房。八人问候独立收束，备好待客位置并留下修理经历后，才可在家另写一封回信。[交付与实录](docs/development/2026-12-16_keepsake_story.md)
+**2026-12-16 · 主线剧情入口**　[第一卷《外婆的船票》](docs/features/quest/main_story.md#new-game)先从屋前种菜、认识居民和阿汐的首单开始。收成引出营养泥、潜水装备与分区鱼类。带回旧物可找灯伯当面出售、找阿海修理或带回卧室陈设；空间不够再请木头叔扩屋。[潮汐通信](docs/features/quest/main_story.md#tide-post)（`L`）只传线索、补漏和办理，不按收信顺序锁玩法。`N → 第九幅画` 记录去向；问候齐八人、有旧物去向或公用壶经历、亲自看过待客位置后，在家写回信。[分章剧本](docs/features/quest/main_story.md#script) · [本版实录](docs/development/2026-12-16_tide_post.md) · [前版验收](docs/development/2026-12-16_keepsake_story.md)
 
 新旅程是一次回家。旅人昨晚拿着外婆寄来的旧船票回到屋顶，把「累了，就回来睡一觉。」梦成了继承整座农场的通知。梦里加班，醒来推门见海，先庆幸不用工作，再因为馋一口脆生菜，情愿给海中央一小块干土浇水。取名、拆信、看海和读对白都不消耗第一天；从交还操作开始计算下面的体验目标，不是强制倒计时。
 

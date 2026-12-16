@@ -65,6 +65,7 @@ var distance := DEFAULT_DISTANCE
 var sprinting := false
 var route: Array = []
 var air = AirScript.new()
+var danger: Node3D
 var map: Node3D
 var camera: Camera3D
 var _drag := false
@@ -188,6 +189,11 @@ func begin(payload: Dictionary = {}) -> bool:
 	_drag = false
 	_left_pressed = false
 	air.refill()
+	if air.gear_level > 0:
+		danger = preload("res://src/diving/dive_danger.gd").new()
+		danger.name = "DiveDanger"
+		add_child(danger)
+		danger.setup(map, camera)
 	map.call("dive_begin", payload)
 	# 正式潜水不在水下续气；回到 surface 状态后才由同一 Air 实例恢复。
 	air.surface_refill_enabled = false
@@ -250,8 +256,19 @@ func cancel_navigation() -> void:
 	_blocked_seconds = 0.0
 	if map != null: map.call("dive_cancel_content")
 
+func _within_limit(point: Vector3) -> bool:
+	return point.y >= minf(_map_position().y, float(map.call("dive_water_level")) - air.max_depth) - 0.0001
+
+func _route_allowed(points: Array) -> bool:
+	for point in points:
+		if not (point is Vector3) or not point.is_finite() or not _within_limit(point): return false
+	return true
+
 func swim_to(dest: Vector3) -> bool:
 	if transition_frozen or machine.current != "swim" or not dest.is_finite(): return false
+	if not _within_limit(dest):
+		_emit_message("超出装备限深 %d 米 · 升级后再试" % air.max_depth)
+		return false
 	var points: Array = map.call("dive_route", dest)
 	if points.is_empty():
 		_emit_message("前方没有安全路线，请换个目标或手动绕行")
@@ -261,8 +278,7 @@ func swim_to(dest: Vector3) -> bool:
 
 func navigate_path(points: Array) -> bool:
 	if transition_frozen or machine.current != "swim" or points.is_empty(): return false
-	for point in points:
-		if not (point is Vector3) or not point.is_finite(): return false
+	if not _route_allowed(points): return false
 	route = points.duplicate()
 	_blocked_seconds = 0.0
 	return true
@@ -277,7 +293,7 @@ func _auto_surface_aim() -> Array:
 		aim.y = minf(here.y + AUTO_SURFACE_STEP, ceiling)
 		if aim.y <= here.y + 0.05: continue
 		var points: Array = map.call("dive_route", aim)
-		if not points.is_empty(): return points
+		if not points.is_empty() and _route_allowed(points): return points
 	return []
 
 func _start_auto_surface() -> bool:
@@ -476,7 +492,8 @@ func step_swim(dt: float) -> void:
 	else:
 		_blocked_seconds = 0.0
 	_sync_depth()
-	var event: String = air.update(dt, float(map.get("depth")), velocity.length() > 0.20, sprinting, tool_active)
+	var loss: float = danger.advance(dt, _map_position()) if is_instance_valid(danger) else 0.0
+	var event: String = air.update(dt, float(map.get("depth")), velocity.length() > 0.20, sprinting, tool_active, loss)
 	if event == "empty":
 		_emit_message("氧气耗尽 · 正在上浮")
 		request_surface(true)
@@ -665,6 +682,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _state_enter(id: String, _payload: Dictionary) -> void:
 	match id:
 		"surface":
+			if is_instance_valid(danger):
+				danger.queue_free()
+				danger = null
 			_auto_surface = false
 			velocity = Vector3.ZERO
 			_reset_swim_response()

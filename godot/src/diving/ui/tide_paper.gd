@@ -19,6 +19,7 @@ func _draw() -> void:
 	if not is_instance_valid(hud): return
 	if page == "sea":
 		_gauge()
+		_progression()
 		_tips()
 		if hud.loot_time > 0.0:
 			var t: float = clampf(1.0 - hud.loot_time/0.84,0,1)
@@ -72,6 +73,31 @@ func _gauge() -> void:
 		if P.Cozy.motion_enabled:
 			var pulse := 0.5 + 0.5 * sin(age * 6)
 			draw_arc(p,34*fit+3+pulse*4,0,TAU,64,Color(color,1.0-pulse),2,true)
+
+
+func _progression() -> void:
+	var gear: Dictionary = hud.gear
+	if gear.is_empty(): return
+	var seconds: int = gear.seconds_left
+	var limit := "已达限深" if hud._depth >= gear.max_depth - 0.1 else "限深"
+	var line := "%d 级装备   %s %d m   约 %d:%02d" % [gear.level, limit, gear.max_depth, floori(seconds/60.0), seconds%60]
+	P.world(self, Vector2(31, 179 if hud._oxygen <= 0.30 else 134), line, 16, 0)
+	var danger: Dictionary = hud.danger
+	if str(danger.get("kind", "")).is_empty(): return
+	var title := "鲨鱼" if danger.kind == "shark" else "深水梭鱼"
+	var alert := true
+	match danger.phase:
+		"warning": title += "蓄势  %.1f 秒  ·  横游躲开" % danger.remaining
+		"charge": title += "冲刺  ·  快闪开"
+		"cooldown":
+			if danger.remaining < 7.5: return
+			alert = danger.hit
+			title += "撞击  ·  氧气 −%d%%" % danger.loss if alert else "已甩开"
+		_: return
+	var center := Vector2(size.x * 0.5, 109)
+	var w := P.width(title,18) + 46
+	P.box(self,Rect2(center-Vector2(w/2,21), Vector2(w,42)), P.BLOOM if alert else P.GREEN, 21)
+	P.words(self,center,title,18,P.IVORY,true)
 
 
 func _tips() -> void:

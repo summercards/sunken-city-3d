@@ -1335,6 +1335,16 @@
      "review": "新增六项入口与重启配对"
     }
    ]
+  },
+  "tide_post_20261216": {
+   "development_record": "docs/development/2026-12-16_tide_post.md",
+   "scope": "21 项既有文件差异（含补登潜水控制器）与 8 对脚本及 UID；旧值逐一核对 f138528a，产品文件与实录工程比对。未重签模型或场景。",
+   "verified_snapshots": {
+    "film": "20261216-210036-tide-film-b-89a67b",
+    "box": "20261216-210645-tide-box-b-370a16",
+    "ticket": "20261216-210438-tide-garden-ticket-6f227c",
+    "special": "20261216-205941-tide-final-special-0f9873"
+   }
   }
  },
  "resources": [
@@ -1521,13 +1531,13 @@
   {
    "path": "scripts/run_verification.py",
    "asset_id": null,
-   "sha256": "5d2659d34392837bd4c4e37fb1ef043f0034b87f65071870da83c98651aeb8af",
-   "bytes": 108196,
-   "status": "tool_verified_ninth_picture_20261216",
+   "sha256": "864a310306fe190bcfe9ab530eb03cf300ee1b9f579e69995dc85060f5d83950",
+   "bytes": 108673,
+   "status": "registered_tide_post_20261216",
    "owner": "SEA-QUALITY",
    "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。 2026-12-13 仅登记五行入口增量：本轮 first-days、shore-stride、visual-shore-stride；另两行 visual-diver-touch / visual-capture-outfit 只核对路径和成功标记，不签署并行变化中的测试和海底实现；仅核对本次改动。",
    "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
-   "previous_sha256": "4e3e22abd96d8521b0267abc05710e90e672e116f502e24349f5cc9dc40ec395",
+   "previous_sha256": "5d2659d34392837bd4c4e37fb1ef043f0034b87f65071870da83c98651aeb8af",
    "hash_history": [
     {
      "sha256": "487899db55bd65fc4a6c0bd3be6ec44f8dbd809496765577d755cf1d36049fde",
@@ -1568,8 +1578,8 @@
     }
    ],
    "note": "新增六项入口与重启配对。仅本次增量，历史范围见审核组。",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
-   "content_review": "ninth_picture_20261216"
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/plant_authoring/trunk_path.gd",
@@ -2277,14 +2287,14 @@
   },
   {
    "path": "godot/assets/data/items.json",
-   "bytes": 28954,
-   "sha256": "09577f26f588dee9267a8d26440ac290eb80fba1438311df2281a011b07bb7c8",
+   "bytes": 29255,
+   "sha256": "47b886e37b64811a6cee7b0fb3f7de71eeea77d2c7e8f021e6015d133e5cf3aa",
    "asset_id": null,
-   "status": "registered_ordinary_items",
-   "previous_sha256": "510d71ac2dd49d44432a61af0468b4fac4e8b7e7147c29585623f7e0bf2df90b",
-   "note": "2026-12-06：20 个收藏品基项迁入独立总表，原 24 项普通物品字段及顺序逐值不动。",
-   "verification": "docs/development/2026-12-06_collectibles.md",
-   "content_review": "morning_20261214"
+   "status": "registered_tide_post_20261216",
+   "previous_sha256": "09577f26f588dee9267a8d26440ac290eb80fba1438311df2281a011b07bb7c8",
+   "note": "普通材料增加营养泥；不改变收藏品表或其他普通物品。",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/assets/data/collectibles.json",
@@ -11302,10 +11312,10 @@
   {
    "path": "godot/src/bootstrap/main.gd",
    "asset_id": null,
-   "status": "runtime_verified_ninth_picture_20261216",
-   "bytes": 243348,
-   "sha256": "8ba80232c12bb420cb2d051511770b99c9d34dd289317f9dea9ffc4c09a12d77",
-   "previous_sha256": "4472a4a92ac74da80076f2c2d85a6e75ebe838121ec53d1d17ceb8d76966c72a",
+   "status": "registered_tide_post_20261216",
+   "bytes": 248276,
+   "sha256": "49ba85e1570910c8945a6bd664e9d789e58cf3b2ecf07cae9751c7fb6b45f4c2",
+   "previous_sha256": "8ba80232c12bb420cb2d051511770b99c9d34dd289317f9dea9ffc4c09a12d77",
    "note": "手记事件、职业、存读与回访接线。仅本次增量，历史范围见审核组。",
    "hash_history": [
     {
@@ -11370,10 +11380,10 @@
     }
    ],
    "audit_note": "2026-12-06：只重签审核过的收藏品装配差异；前身与 HEAD 登记一致，现行字节与隔离验收副本一致。",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
    "owner": "SEA-WORLD",
-   "content_review": "ninth_picture_20261216"
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/building/assembly_rules.gd",
@@ -11843,13 +11853,13 @@
   {
    "path": "godot/src/npc/npc_career_panel.gd",
    "asset_id": null,
-   "sha256": "26ae495218dba3823b84987d9c547bd4b844bf98e93ef8b509261ed1ff625191",
-   "bytes": 15458,
-   "status": "runtime_verified_ninth_picture_20261216",
-   "previous_sha256": "1a3a07100841a081b0c9ed5feb7a6577c7cb759803c94402cf526085b6b56f07",
+   "sha256": "80f5cdcf3ad4816a861dddaa6becff0231735f99fb2a1044ec5291eb5f7ba4b8",
+   "bytes": 16918,
+   "status": "registered_tide_post_20261216",
+   "previous_sha256": "26ae495218dba3823b84987d9c547bd4b844bf98e93ef8b509261ed1ff625191",
    "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
-   "content_review": "ninth_picture_20261216",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
+   "content_review": "tide_post_20261216",
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "note": "修理检查、缺料与确认。仅本次增量，历史范围见审核组。",
    "owner": "SEA-RESIDENT"
   },
@@ -12353,10 +12363,10 @@
   {
    "path": "godot/src/save/save_game.gd",
    "asset_id": null,
-   "sha256": "5c9d8a2f5c14791905b8ea930cc15904456dda8e5a84a03c5275057709377486",
-   "bytes": 15992,
+   "sha256": "5aa5a525fad0fbfeda847e32b7bc58cdf3a3beaee0f4c5e3eee767704e1f1678",
+   "bytes": 16094,
    "note": "补旧档空手记。仅本次增量，历史范围见审核组。",
-   "previous_sha256": "f3de39fbb18d90c92013cb9a73dc198d630026a4d0068cd46823ec99a49b63e9",
+   "previous_sha256": "5c9d8a2f5c14791905b8ea930cc15904456dda8e5a84a03c5275057709377486",
    "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
    "hash_history": [
     {
@@ -12367,21 +12377,21 @@
     }
    ],
    "owner": "SEA-SAVE",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "audit_note": "2026-12-13 可选 first_days 迁移及档案缺失保护；仅核对本次改动。",
-   "content_review": "ninth_picture_20261216",
-   "status": "runtime_verified_ninth_picture_20261216"
+   "content_review": "tide_post_20261216",
+   "status": "registered_tide_post_20261216"
   },
   {
    "path": "godot/src/save/save_schema.gd",
    "asset_id": null,
-   "sha256": "208fac5b7520fcb4969cc0c00ad7102eee99776ccc91e1081da04bd12963a1e5",
-   "bytes": 18322,
+   "sha256": "342bc08ee62a14f4281d480cdced3474f1dd48ac55f3549d34a7b5815af42bd2",
+   "bytes": 18630,
    "note": "手记与认礼结构及跨模块见证。仅本次增量，历史范围见审核组。",
-   "previous_sha256": "84b1f3deca9011498a8f95576b2d14205ebbc5cf339e1f9f3dadf35559cd9005",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
-   "content_review": "ninth_picture_20261216",
-   "status": "runtime_verified_ninth_picture_20261216",
+   "previous_sha256": "208fac5b7520fcb4969cc0c00ad7102eee99776ccc91e1081da04bd12963a1e5",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "content_review": "tide_post_20261216",
+   "status": "registered_tide_post_20261216",
    "owner": "SEA-SAVE"
   },
   {
@@ -13000,13 +13010,14 @@
   },
   {
    "path": "godot/src/diving/sunroom_region.gd",
-   "bytes": 41120,
-   "sha256": "81a7d59bd074c5be9659396ea093321f852fc225ce8e3ca58761b02d605872d4",
-   "previous_sha256": "8bdca7e29e721e171f1cf9934adc3ebc25c7fa50716d698c07b47537f01b66fa",
+   "bytes": 41308,
+   "sha256": "2a01ecced5d4dda3d65bd6edad74cb299855920222f970856f5b2f1f94609cec",
+   "previous_sha256": "81a7d59bd074c5be9659396ea093321f852fc225ce8e3ca58761b02d605872d4",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "status": "registered_tide_post_20261216",
    "audit_note": "2026-12-16 入水 wake 绑定碰撞解析的安全入水点，并降低浅层 SunRays 重复增益；不改水位、海上波场或潜水状态机。",
-   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md"
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/ambient/sunroom_underwater_ecology.gd",
@@ -13048,11 +13059,13 @@
   },
   {
    "path": "godot/src/diving/sunroom_region_collision.gd",
-   "bytes": 17123,
-   "sha256": "ab371d85ae932725720f400ac56312be373a0234be24f1b43214a9f77e4cf191",
+   "bytes": 17351,
+   "sha256": "cc303c9bdd93503f83c66d153386d11cc4f7569411d4285ad00fca9b8eca4ea0",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "standalone_verified_production_and_rights_pending",
-   "content_review": "morning_20261214"
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216",
+   "previous_sha256": "ab371d85ae932725720f400ac56312be373a0234be24f1b43214a9f77e4cf191",
+   "verification": "docs/development/2026-12-16_tide_post.md"
   },
   {
    "path": "godot/shaders/sunroom_underwater_palette.gdshader",
@@ -19003,11 +19016,13 @@
   },
   {
    "path": "godot/src/farming/farm_plot.gd",
-   "bytes": 7715,
-   "sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
-   "verification": "docs/development/2026-11-23_building_construction.md",
+   "bytes": 7763,
+   "sha256": "6fb071e713941f112bd0a88273306c6ae999c32c7ce28d886dea72904dba2de4",
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "asset_id": "SEA-FARM-SOIL-CELL",
-   "status": "runtime_resource_verified"
+   "status": "registered_tide_post_20261216",
+   "previous_sha256": "d722f200f1e03cbdedaaea398f9c810ab412e4c8dabf6134370a15e27b8a4815",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/assets/models/building_kit/workshop_dock/v004/workshop_dock.glb",
@@ -19043,12 +19058,12 @@
   },
   {
    "path": "godot/src/farming/farm.gd",
-   "bytes": 18839,
-   "sha256": "11ee4175cf3605a420fc7f2f0f1d2ba020ae76057ad8f1b827244d0378fb78f8",
-   "verification": "docs/development/2026-12-13_homecoming.md",
+   "bytes": 19698,
+   "sha256": "d1a3b9b39d149761ab7d79bf588f29164d117b73e4de2d8ed970561e89988963",
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "asset_id": null,
-   "status": "runtime_resource_verified",
-   "previous_sha256": "a756ab88ae101d470d38b0c5ceed4430be1115135b6603f7c0a82a60ef74ad4e",
+   "status": "registered_tide_post_20261216",
+   "previous_sha256": "11ee4175cf3605a420fc7f2f0f1d2ba020ae76057ad8f1b827244d0378fb78f8",
    "hash_history": [
     {
      "sha256": "a756ab88ae101d470d38b0c5ceed4430be1115135b6603f7c0a82a60ef74ad4e",
@@ -19058,7 +19073,8 @@
     }
    ],
    "owner": "SEA-FARM",
-   "audit_note": "2026-12-13 仅实际日生长发布生长和成熟数量；仅核对本次改动。"
+   "audit_note": "2026-12-13 仅实际日生长发布生长和成熟数量；仅核对本次改动。",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/navigation/berth_transfer.gd",
@@ -28381,10 +28397,10 @@
   {
    "path": "godot/src/diving/dive_session.gd",
    "asset_id": null,
-   "sha256": "cf5dce1e480c6eb8237cdadb5893554b7a06d547f8e4e3beb8101463dfe5bfd5",
-   "bytes": 61419,
+   "sha256": "4690186671f066c115d84345a86fad72001cff60b5bef8ef5a28682079376d98",
+   "bytes": 62583,
    "note": "缺氧结算后给出保留清单。仅本次增量，历史范围见审核组。",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "hash_history": [
     {
      "sha256": "61c27bc0984916758d68dff49f95dc3ea1df7a046fb57be593599054b4306282",
@@ -28394,18 +28410,21 @@
      "commit": "8851844ab4a36978563d510e08973f64427b7ee2"
     }
    ],
-   "previous_sha256": "845ab8450c16cae4127352b1566ca856578fa0473e16f810140b9a6871151615",
+   "previous_sha256": "cf5dce1e480c6eb8237cdadb5893554b7a06d547f8e4e3beb8101463dfe5bfd5",
    "owner": "SEA-DIVE",
-   "status": "runtime_verified_ninth_picture_20261216",
-   "content_review": "ninth_picture_20261216"
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/diving/dive_map_hud.gd",
    "asset_id": null,
-   "sha256": "f34336891046f0fef1a1cab07eab04bce0291ecff57b4bcd8e632d936057ea34",
-   "bytes": 16009,
+   "sha256": "00ee9067a005e8b9b6a441237c35cb1457445d12b1f9c2fbfebba8cf7bce3cef",
+   "bytes": 16370,
    "note": "SEA-DIVE 潜水状态、键鼠交互、电包详情和暂停。",
-   "verification": "docs/development/2026-12-14_first_dive.md"
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "previous_sha256": "f34336891046f0fef1a1cab07eab04bce0291ecff57b4bcd8e632d936057ea34",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/scenes/underwater/sunroom_region/material_layout.tscn",
@@ -29082,9 +29101,12 @@
    "path": "godot/src/diving/dive_air.gd",
    "asset_id": null,
    "owner": "SEA-DIVE",
-   "sha256": "d70f5cdd799a0027b64cb866fe272192a78b14119e6a412fe011ae33d3e7a5ff",
-   "bytes": 5647,
-   "verification": "docs/development/2026-12-13_dive_salvage.md"
+   "sha256": "e753b170b3d50cfc1201ee3425427c31af9ced47d490b736c5af66c88664ecda",
+   "bytes": 5968,
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "previous_sha256": "d70f5cdd799a0027b64cb866fe272192a78b14119e6a412fe011ae33d3e7a5ff",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/assets/models/underwater/dive_supplies/v001/oxygen_vent.glb",
@@ -29186,9 +29208,9 @@
    "path": "godot/src/diving/expedition/reef_salvage.gd",
    "asset_id": null,
    "owner": "SEA-DIVE",
-   "sha256": "448944f29e9691ef5fdf4c7a6fc6562e9c97907df4005d890eadcb6df751fafa",
-   "bytes": 8734,
-   "verification": "docs/development/2026-12-16_dive_pickup_spacing.md",
+   "sha256": "91258fd6602be09f71014b31a1ef0b531a230093311c25701665d976dc688f52",
+   "bytes": 9798,
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "hash_history": [
     {
      "sha256": "79331dadeb7bf7897400c92d86db07c78863eba18cb8a13f41a1ec89039d8a83",
@@ -29197,9 +29219,10 @@
      "commit": "8851844ab4a36978563d510e08973f64427b7ee2"
     }
    ],
-   "previous_sha256": "79331dadeb7bf7897400c92d86db07c78863eba18cb8a13f41a1ec89039d8a83",
+   "previous_sha256": "448944f29e9691ef5fdf4c7a6fc6562e9c97907df4005d890eadcb6df751fafa",
    "note": "调整四处补给箱，实测各站承托、净空、视线和往返余氧。",
-   "status": "runtime_verified_dive_pickup_spacing_20261216"
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/diving/expedition/reef_salvage.gd.uid",
@@ -29261,9 +29284,12 @@
    "path": "godot/src/diving/ui/tide_catch.gd",
    "asset_id": null,
    "owner": "SEA-DIVE",
-   "sha256": "7e112a1cbf5a7c5956916ec488c18dafca7d9c77a6947c792e7c283900fd4b61",
-   "bytes": 2618,
-   "verification": "docs/development/2026-12-14_dive_surface_icons.md"
+   "sha256": "fca37cf6cb5e74be4a5928f16cf95bfbc1b84ad7f57a1efadc837127d0f14000",
+   "bytes": 2657,
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "previous_sha256": "7e112a1cbf5a7c5956916ec488c18dafca7d9c77a6947c792e7c283900fd4b61",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/diving/ui/tide_catch.gd.uid",
@@ -29309,9 +29335,12 @@
    "path": "godot/src/diving/ui/tide_paper.gd",
    "asset_id": null,
    "owner": "SEA-DIVE",
-   "sha256": "14945a07bc5668966034e4fe20699f8e414849c56a8b6890d9c798b2ae9820aa",
-   "bytes": 6471,
-   "verification": "docs/development/2026-12-14_dive_surface_icons.md"
+   "sha256": "fa08215b36d3dac07b496a372dd23a7830859189ca71a60b4ccbe31ada182d0b",
+   "bytes": 7599,
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "previous_sha256": "14945a07bc5668966034e4fe20699f8e414849c56a8b6890d9c798b2ae9820aa",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/diving/ui/tide_paper.gd.uid",
@@ -29477,13 +29506,13 @@
    "path": "godot/tests/test_return_ticket.gd",
    "asset_id": null,
    "owner": "SEA-QUALITY",
-   "sha256": "a7193f2cd173297bcc9e22b6edc075bd3f6baa465d59ba090a762217833fb79c",
-   "bytes": 22610,
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
-   "content_review": "ninth_picture_20261216",
-   "previous_sha256": "0514b68396dd298e7ee8617994f0d7f85a304376999802c048a565d96cd36903",
-   "note": "保留原留言和独立手记卡。仅本次增量，历史范围见审核组。",
-   "status": "runtime_verified_ninth_picture_20261216"
+   "sha256": "4cbc78574476f1fdb8a555a4e688ad8d85e9bce49900414249224acabc530ea3",
+   "bytes": 22733,
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "content_review": "tide_post_20261216",
+   "previous_sha256": "a7193f2cd173297bcc9e22b6edc075bd3f6baa465d59ba090a762217833fb79c",
+   "note": "首条便笺只引导选种，未播种仍可自由拜访。",
+   "status": "registered_tide_post_20261216"
   },
   {
    "path": "godot/tests/test_return_ticket.gd.uid",
@@ -29837,13 +29866,13 @@
    "path": "godot/src/npc/npc_careers.gd",
    "asset_id": null,
    "owner": "SEA-RESIDENT",
-   "sha256": "f6b188bda27a2b950ffd5d473486167e9d3d0b85ea2845a449b844672ff22b1f",
-   "bytes": 9706,
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
-   "content_review": "ninth_picture_20261216",
+   "sha256": "36c8517f2fe24b88bd9e6f2f689eacdb08e26890c349b5cb70c26c1dbb19b589",
+   "bytes": 11319,
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "content_review": "tide_post_20261216",
    "note": "修理入口及木头叔的报价理由。仅本次增量，历史范围见审核组。",
-   "previous_sha256": "4abd230e56fa65388404202fac5d8abfa757d11b016901bac9266dd3a6f17f52",
-   "status": "runtime_verified_ninth_picture_20261216"
+   "previous_sha256": "f6b188bda27a2b950ffd5d473486167e9d3d0b85ea2845a449b844672ff22b1f",
+   "status": "registered_tide_post_20261216"
   },
   {
    "path": "godot/src/npc/npc_visits.gd",
@@ -30167,13 +30196,14 @@
   {
    "path": "godot/src/diving/underwater_world.gd",
    "asset_id": null,
-   "previous_sha256": "58dd71c0e3c8d2e422dd0cdc5c61f11b02636aeb5ba167a65ae6f9d1d1a2dea8",
+   "previous_sha256": "9271961de0fcab7efb7576825bb40b80244e01ab68db34a29aa61393980a4a6d",
    "owner": "SEA-DIVE",
-   "sha256": "9271961de0fcab7efb7576825bb40b80244e01ab68db34a29aa61393980a4a6d",
-   "bytes": 45592,
-   "verification": "docs/development/2026-12-16_dive_pickup_spacing.md",
+   "sha256": "6da0e6a3327c32e6ec31e1d3fd015ee03e55630cc0d088931412d686c3fe4640",
+   "bytes": 45667,
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "note": "补登既有脚本：查询本图所有宝箱位置，含已开箱；九图 23 个箱。",
-   "status": "runtime_verified_dive_pickup_spacing_20261216"
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   },
   {
    "path": "godot/src/diving/dive_pickup_spacing.gd",
@@ -30239,12 +30269,13 @@
    "path": "godot/src/goals/ninth_picture.gd",
    "asset_id": null,
    "owner": "SEA-QUEST",
-   "sha256": "4c3cd6c4e0f0fe413ffd0077f82851d3df750681520f0a527e4373ab91b067a2",
-   "bytes": 10137,
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
+   "sha256": "90b488fb5cff0a5e5029e53fd8b848804ead459cd21299301f76ed36895fe601",
+   "bytes": 10938,
+   "verification": "docs/development/2026-12-16_tide_post.md",
    "note": "第一卷叙事经历、去向与回信",
-   "status": "runtime_verified_ninth_picture_20261216",
-   "content_review": "ninth_picture_20261216"
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216",
+   "previous_sha256": "4c3cd6c4e0f0fe413ffd0077f82851d3df750681520f0a527e4373ab91b067a2"
   },
   {
    "path": "godot/src/goals/ninth_picture.gd.uid",
@@ -30388,6 +30419,176 @@
    "note": "新旧档和写信重启专项（脚本 UID）",
    "status": "runtime_verified_ninth_picture_20261216",
    "content_review": "ninth_picture_20261216"
+  },
+  {
+   "path": "godot/src/diving/dive_runtime_controller.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "bytes": 32778,
+   "sha256": "4648b4558a65cce2fdfbb141c011c8cc59ff476288ebba2591a648b12585a070",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/goals/tide_post.gd",
+   "asset_id": null,
+   "owner": "SEA-QUEST",
+   "bytes": 10104,
+   "sha256": "5ec0ecfe1032e9820b8994204d7896438c81f58397abe63e9f17f7d6dcc91723",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/goals/tide_post.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUEST",
+   "bytes": 20,
+   "sha256": "0e97289f2d601b8be274c946a3292ef746c4ce70a0b4dd3f2ee0146d65d3f89d",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/ui/tide_receiver.gd",
+   "asset_id": "UI-TIDE-RECEIVER-001",
+   "owner": "SEA-UI",
+   "bytes": 15280,
+   "sha256": "8252e451371047713897fa07d72882abaf14653c0336948f6b8d32c55a2ae48e",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/ui/tide_receiver.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "bytes": 20,
+   "sha256": "f575f2b2588a0f8f1482e7eb7ff47150fd7e9666b10eb9ca1c4d45ef9aa65739",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/diving/dive_danger.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "bytes": 4482,
+   "sha256": "bf3f781760f3072fa869e513ca941a2ce835706d75eac201a215698ec263a387",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/diving/dive_danger.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "bytes": 20,
+   "sha256": "ef364a7b545d4e0fd9f6532ea7516dc6dbcd9f2ff29b19effceaa22045b3ea1e",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/diving/fauna/danger_fish.gd",
+   "asset_id": "SEA-CHAR-DANGER-FISH-001",
+   "owner": "SEA-DIVE",
+   "bytes": 2430,
+   "sha256": "4cce45a1212a6fd180307673beb8a7ffef859e67e33500b745ce81d83f9e951d",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/src/diving/fauna/danger_fish.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "bytes": 20,
+   "sha256": "5d92129c33804607f7e25fd97fb140ad166ac65854fa3f1bcaf9e2cdd8e591c2",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tests/test_tide_post.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 8441,
+   "sha256": "994f4fc864a1d7c9d6a602e62cf8eaa82c47297d7a4292f1c217047551cb5e78",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tests/test_tide_post.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 20,
+   "sha256": "9e7932188f60daf74a91d35f83e53d17d88821090c60010ab745caf6c4105992",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tests/test_dive_progression.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 8854,
+   "sha256": "1fc2c94bd966756c45487b85e3c827a7f3ebdd2e8584a62533986c9697a9a62b",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tests/test_dive_progression.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 20,
+   "sha256": "9bc05bf7bf263b05975806a0c76ce1b619e3271b882f3abd968badfd131fb523",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tests/test_keepsake_buyer.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 8941,
+   "sha256": "67bdefb9c2e839807a5959a9096013d40434841dbda9d6a3b726cf9e06cc2c79",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tests/test_keepsake_buyer.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 20,
+   "sha256": "e6287296480827510fb9a17bfa2f4fb48bff9e5390b76ce0b39e82153681120d",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tools/record_tide_post.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 7281,
+   "sha256": "6e35cad439de49c654e66e773c8dd90fb03c277157f5a8084b41fc24e660c80a",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/tools/record_tide_post.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "bytes": 20,
+   "sha256": "fd2e5749f96ac8e5866fd03d0524389d03fd4c7b63ab74b1240176dfce837285",
+   "verification": "docs/development/2026-12-16_tide_post.md",
+   "status": "registered_tide_post_20261216",
+   "content_review": "tide_post_20261216"
   }
  ]
 }

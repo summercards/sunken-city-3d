@@ -192,6 +192,25 @@ func plant(plot_id: String, crop_id: String) -> Dictionary:
 	_busy = false
 	return {"event":"planted","crop":crop_id,"name":crop_name(crop_id),"days":days}
 
+## Only the first, still untouched growth interval accepts mud. The reduced
+## remaining time is already persisted by the plot; watering stays independent.
+func can_enrich(plot_id: String) -> bool:
+	if _busy or spec(plot_id).is_empty() or _access_reason(plot_id) != "": return false
+	var st := state(plot_id)
+	return phase(plot_id) == "growing" and st.harvests == 0 and st.remaining == st.total \
+		and st.remaining > 1 and ports.inventory.count("nutrient_mud") > 0
+
+func enrich(plot_id: String) -> Dictionary:
+	if not can_enrich(plot_id): return {"blocked":"需要随身营养泥和还没长过的新苗"}
+	_busy = true
+	if not ports.pay.call({"nutrient_mud":1}):
+		_busy = false
+		return {"blocked":"营养泥不足"}
+	states[plot_id].remaining -= 1.0
+	plots_changed.emit()
+	_busy = false
+	return {"event":"enriched","days":int(states[plot_id].remaining)}
+
 func water(plot_id: String) -> Dictionary:
 	if _busy: return {"blocked":"浇水正在结算"}
 	var reason := _access_reason(plot_id)
