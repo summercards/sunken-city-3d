@@ -15,6 +15,9 @@
 [ext_resource type="Shader" uid="uid://bs7s55kjedw8c" path="res://shaders/sunroom_underwater_surface.gdshader" id="water_shader"]
 [ext_resource type="Shader" uid="uid://d0jmyfd226ad0" path="res://shaders/sunroom_underwater_sky.gdshader" id="water_sky"]
 
+[ext_resource type="PackedScene" path="res://scenes/underwater/terrace_gardens.tscn" id="terrace"]
+[ext_resource type="Script" path="res://src/diving/upper_turtles.gd" id="upper_turtles"]
+
 [sub_resource type="ShaderMaterial" id="Material_sky"]
 resource_local_to_scene = true
 shader = ExtResource("water_sky")
@@ -33,13 +36,14 @@ background_color = Color(0.12, 0.43, 0.52, 1)
 sky = SubResource("Sky_underwater")
 ambient_light_source = 3
 ambient_light_color = Color(0.725, 0.914, 0.886, 1)
-ambient_light_energy = 0.6047898
+ambient_light_energy = 0.66
 reflected_light_source = 2
 tonemap_mode = 3
 tonemap_exposure = 1.0185184
 tonemap_white = 14.260244
-ssao_radius = 1.4
-ssao_intensity = 0.7
+ssao_enabled = true
+ssao_radius = 1.25
+ssao_intensity = 1.25
 ssao_power = 1.25
 ssao_light_affect = 0.2
 glow_intensity = 0.4
@@ -88,11 +92,17 @@ environment = SubResource("Environment_underwater")
 
 [node name="SunRays" type="DirectionalLight3D" parent="." unique_id=1757930468]
 transform = Transform3D(0.88294756, 0.41451877, -0.22040357, 0, 0.4694716, 0.88294756, 0.46947157, -0.7795964, 0.4145188, 0, 0, 0)
-light_color = Color(0.9294, 1, 0.8902, 1)
+light_color = Color(0.92, 0.97, 1, 1)
 light_energy = 0.0
 light_angular_distance = 1.6
-directional_shadow_max_distance = 160.0
-metadata/role = "aligned_with_zone1_ambient_only_no_direct_sun"
+shadow_enabled = true
+shadow_bias = 0.055
+shadow_normal_bias = 0.95
+shadow_opacity = 0.73
+directional_shadow_max_distance = 88.0
+directional_shadow_blend_splits = true
+sky_mode = 1
+metadata/role = "home_refracted_daylight"
 
 [node name="CoolFill" type="DirectionalLight3D" parent="." unique_id=996225654]
 transform = Transform3D(-0.81915206, -0.26927784, 0.50643796, 0, 0.88294756, 0.46947157, -0.57357645, 0.3845686, -0.72326833, 0, 0, 0)
@@ -126,6 +136,11 @@ metadata/role = "same_water_level_local_underwater_view_surface"
 [node name="KeepsakeLayout" parent="." instance=ExtResource("keepsake_layout")]
 
 [node name="MaterialLayout" parent="." instance=ExtResource("material_layout")]
+
+[node name="TerraceGardens" parent="." instance=ExtResource("terrace")]
+
+[node name="UpperTurtles" type="Node3D" parent="."]
+script = ExtResource("upper_turtles")
 
 [node name="FishPaths" parent="." instance=ExtResource("fish_paths")]
 

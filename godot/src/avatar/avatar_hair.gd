@@ -1,96 +1,118 @@
 extends RefCounted
-## Hair styles are imported meshes, seated on the skull by an axis scale and a
-## translation. Those six numbers per style are the only deformation applied,
-## and nothing rotates: no vertex of any source mesh is edited.
-##
-## The seat alone leaves the styles floating, because they were authored on a
-## rounder head. [avatar_hair_conform.gd] supplies a smooth displacement field
-## that hugs the bulk to the skull and closes the open hems; it rides in two
-## spare UV channels and is applied by the shader, so the vertex positions this
-## node's mesh carries are still the exported ones.
-##
-## Colour is unchanged in mechanism: the albedo comes from the catalogue hair
-## colour and vertex colours multiply in, so every existing colour option keeps
-## working. The meshes carry no vertex colours, so the tint shows at full
-## strength and the importer's normals shape the light.
+## Bare styles keep their imported vertices; the shader applies skull fit
+## from UV channels. Hat cuts are authored directly in head space instead.
 const Catalog = preload("res://src/avatar/avatar_catalog.gd")
 const Models = preload("res://src/avatar/avatar_hair_models.gd")
 const Conform = preload("res://src/avatar/avatar_hair_conform.gd")
-const SKULL := Vector3(0.258, 0.25, 0.253)
+const Hat = preload("res://src/avatar/avatar_hat.gd")
+const SKULL := Hat.SKULL
 const BAND_COLOR := Color("#e4b75e")
 const RIBBON_COLOR := Color("#d98a83")
 
-## Lower edge of each hat's brim in AvatarHead space, measured on the mounted rig
-## (`_probe_hat_solids.gd`). The hats are built in the same head-local metres as
-## the skull, so these do not move with head_size or body type.
-##
-## The retired procedural cap flattened its crown to 6 mm off the skull and
-## dropped its buns and braids whenever a hat was worn. Imported meshes cannot do
-## that without editing vertices, which is forbidden, so a hatted character stops
-## drawing hair above the brim instead. One height is enough and adding a radius
-## only makes it worse: these styles are bulkier than the hats, so anything left
-## at brim height but outside the brim's radius reads as the brim being
-## swallowed. Cutting everything above the brim's lower edge restores the retired
-## cap's silhouette while leaving every vertex of every source mesh untouched.
-const BRIM_FLOOR_Y := {"fedora": 0.1742, "bucket": 0.1607, "beanie": 0.1095}
-const HAT_SHADER := preload("res://shaders/avatar_hair.gdshader")
+# A hat selects a complete cut, never a clipping plane on the saved style.
+# Geometry is shared by hat ID; tint and saved bare-head choices are per actor.
+const HAT_CUTS := {"fedora":"hat_side_part", "bucket":"hat_bob", "beanie":"hat_crop"}
+const HAIR_SHADER := preload("res://shaders/avatar_hair.gdshader")
+static var _cuts := {}
 
 var _report: Dictionary = {}
-var _style := ""
-var _covered := false
 
 func build(parent: Node3D, appearance: Dictionary, morphs: Dictionary) -> void:
-	_style = str(appearance.get("hair_style", "bob"))
-	var hat := str(appearance.get("hat", "none"))
-	_covered = hat != "none"
-	_report = {"style": _style, "covered_by_hat": _covered, "zones": {},
-		"native_skull_radii": [SKULL.x, SKULL.y, SKULL.z], "eye_clearance_floor_y": 0.095}
-
+	var saved := str(appearance.hair_style)
+	var hat := str(appearance.hat)
+	var covered := HAT_CUTS.has(hat)
+	var style: String = HAT_CUTS.get(hat,saved)
+	_report = {"style":style, "saved_style":saved, "covered_by_hat":covered, "zones":{},
+		"native_skull_radii":[SKULL.x,SKULL.y,SKULL.z], "eye_clearance_floor_y":0.095}
+	var old := parent.get_node_or_null("Hair")
+	if old:
+		parent.remove_child(old)
+		old.queue_free()
 	var root := Node3D.new()
 	root.name = "Hair"
 	parent.add_child(root)
-	var entry: Dictionary = Models.fit().get(_style, {})
-	var mesh: Mesh = Conform.mesh_for(_style)
+	var seat := Transform3D.IDENTITY
+	var mesh: Mesh
+	if covered:
+		if not _cuts.has(hat): _cuts[hat] = _hat_cut(hat)
+		mesh = _cuts[hat]
+	else:
+		mesh = Conform.mesh_for(saved)
+		seat = Models.transform_for(Models.fit()[saved],morphs)
 	if mesh == null:
-		push_error("unknown hair style %s" % _style)
-		root.set_meta("avatar_hair_metrics", _report.duplicate(true))
+		push_error("unknown hair style %s" % style)
 		return
-	var seat := Models.transform_for(entry, morphs)
-	var scalp := _emit_model(root, "Scalp", mesh, Catalog.color(appearance, "hair_color"), seat, "scalp")
-	# The conform shader is always on: it carries the displacement that hugs the
-	# style to the skull, and its clip plane is simply parked out of reach when
-	# no hat is worn. Switching materials per hat would make the two paths differ
-	# in something other than the cut.
-	_apply_shader(scalp, Catalog.color(appearance, "hair_color"), seat, float(BRIM_FLOOR_Y.get(hat, 1000.0)))
-	if BRIM_FLOOR_Y.has(hat):
-		_report.hat_clip_floor_y = float(BRIM_FLOOR_Y[hat])
+	var color := Catalog.color(appearance,"hair_color")
+	var scalp := _emit_model(root,"Scalp",mesh,color,seat,"scalp")
+	if not covered: _apply_shader(scalp,color)
 	var bounds := scalp.get_aabb()
 	_report.bounds_min = _components(bounds.position)
 	_report.bounds_max = _components(bounds.end)
 	_report.minimum_skull_q = _minimum_q(scalp)
 	_report.lower_hair_front_z = _lower_front_z(scalp)
 	var accessory := str(appearance.get("hair_accessory", "none"))
-	if accessory != "none":
+	if not covered and accessory != "none":
 		_accessory(root, accessory, scalp)
 	root.set_meta("avatar_hair_metrics", _report.duplicate(true))
 
-## Build the shader material for a style. The uniforms carry the fitted seat, so
-## the conform displacement and the hat cut are both evaluated in head space and
-## stay attached to the head while the character moves. Same `base_color`
-## parameter name and the same vertex-colour multiplication as the plain
-## material, so the colour catalogue drives this path identically.
-func _apply_shader(node: MeshInstance3D, colour: Color, seat: Transform3D, floor_y: float) -> void:
+func _apply_shader(node: MeshInstance3D, colour: Color) -> void:
 	var material := ShaderMaterial.new()
-	material.shader = HAT_SHADER
+	material.shader = HAIR_SHADER
 	material.set_shader_parameter("base_color", colour.lightened(0.12))
 	material.set_shader_parameter("roughness", 0.84)
-	material.set_shader_parameter("clip_floor_y", floor_y)
-	# `basis * v` is `basis.x * v.x + basis.y * v.y + basis.z * v.z`, so the
-	# head-space height is the Y component of those three columns plus origin.
-	material.set_shader_parameter("seat_row_y",
-		Vector3(seat.basis.x.y, seat.basis.y.y, seat.basis.z.y))
-	material.set_shader_parameter("seat_origin_y", seat.origin.y)
 	node.material_override = material
+
+# Angle measured from the forehead toward the right ear. The side locks
+# turn up before the ears; a short return edge tucks back into the skull.
+func _hairline(hat: String, angle: float) -> float:
+	var side := absf(angle)
+	var fringe: float
+	var nape: float
+	var temple: float
+	match hat:
+		"fedora":
+			fringe = 0.107 + 0.022*sin(3.8*angle+0.45) + 0.009*cos(11*angle)
+			nape = -0.119 + 0.008*cos(12*angle)
+			temple = -0.040
+		"bucket":
+			fringe = 0.103 + 0.014*cos(13*angle) + 0.005*cos(6*angle)
+			nape = -0.176 + 0.013*cos(10*angle)
+			temple = -0.114
+		_:
+			fringe = 0.083 + 0.012*sin(17*angle+0.4)
+			nape = -0.081 + 0.015*cos(15*angle)
+			temple = -0.010
+	var hem := lerpf(fringe,temple,smoothstep(0.88,1.23,side))
+	hem = lerpf(hem,0.061,smoothstep(1.23,1.44,side))
+	return lerpf(hem,nape,smoothstep(1.70,2.04,side))
+
+func _hat_cut(hat: String) -> ArrayMesh:
+	const SIDES := Hat.SEGMENTS
+	const ROWS := 7
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in SIDES:
+		var angle := TAU*j/SIDES-PI
+		var hem := _hairline(hat,angle)
+		var back := smoothstep(1.70,2.12,absf(angle))
+		var wave := cos(angle*(10 if hat=="bucket" else 15))
+		for i in ROWS:
+			var t: float = [0.0,0.23,0.51,0.78,0.94,1.0,1.0][i]
+			var a := angle + (0.14*(1.0-t) if hat=="fedora" else 0.0)
+			var y := lerpf(Hat.seat(hat,a)+0.012,hem,t)
+			var radius := sqrt(1.0-pow(y/SKULL.y,2))
+			var loft := 0.010 + (0.013+0.005*wave)*sin(t*PI)
+			if hat=="bucket": loft += 0.049*back*t*t
+			if hat=="beanie": loft *= 0.75
+			if i==ROWS-1: loft = 0.0005
+			surface.add_vertex(Vector3(sin(a)*(SKULL.x*radius+loft),y,cos(a)*(SKULL.z*radius+loft)))
+	for j in SIDES:
+		for i in ROWS-1:
+			var p := j*ROWS+i
+			var q := ((j+1)%SIDES)*ROWS+i
+			for index in [p,q,p+1,p+1,q,q+1]: surface.add_index(index)
+	surface.generate_normals()
+	return surface.commit()
 
 func metrics() -> Dictionary:
 	return _report.duplicate(true)

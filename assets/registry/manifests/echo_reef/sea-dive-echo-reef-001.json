@@ -1,0 +1,148 @@
+{
+  "asset_id": "SEA-DIVE-ECHO-REEF-001",
+  "name": "浮标声贝与潮汐宝箱",
+  "domain": "scenes",
+  "asset_key": "echo_reef",
+  "feature": "SEA-DIVE",
+  "version": "v001",
+  "stage": "source_and_export_verified",
+  "runtime_acceptance": "visual-reef-trip passed, 2026-12-13",
+  "source": "art_source/scenes/echo_reef/v001/echo_reef.blend",
+  "source_sha256": "2a8cd3d8ed52046565d736a28aa1ef10ac6a2ff81086e14eda1c2b38f192e3c3",
+  "source_recipe": "art_source/scenes/echo_reef/v001/build.py",
+  "component_plan": "art_source/scenes/echo_reef/v001/component_plan.json",
+  "runtime_path": "godot/assets/models/underwater/echo_reef/v001/echo_reef.glb",
+  "runtime_sha256": "d0c3db98a0654119f6454a659b904038d96d82d75eef4b50f7393b90f228b73a",
+  "scene": "godot/scenes/underwater/echo_reef/echo_reef.tscn",
+  "script": "godot/src/diving/echo_reef/echo_reef.gd",
+  "license": "original_project_geometry_and_procedural_sound",
+  "external_game_assets_used": false,
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "runtime_palette": "godot/assets/textures/shared/sea_cozy_8x8_512.png",
+  "uv": "PaletteUV",
+  "palette_margin_px": 13,
+  "slots": [
+    "SEA_Gloss"
+  ],
+  "sfx": "Short procedural strike, two partials, 22050 Hz mono",
+  "components": {
+    "Crown": {
+      "triangles": 5294,
+      "origin": [
+        5.590000152587891,
+        0.4699999988079071,
+        -2.0999999046325684
+      ],
+      "min": [
+        -1.1785287857055664,
+        -1.8443200588226318,
+        -1.0360000133514404
+      ],
+      "max": [
+        1.1785287857055664,
+        1.3619999885559082,
+        1.0360000133514404
+      ]
+    },
+    "Hull": {
+      "triangles": 1496,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "min": [
+        -1.4459999799728394,
+        -1.0470000505447388,
+        -0.8920000195503235
+      ],
+      "max": [
+        1.4459999799728394,
+        0.3202058970928192,
+        1
+      ]
+    },
+    "Lid": {
+      "triangles": 1950,
+      "origin": [
+        0,
+        0.24899999797344208,
+        -0.7879999876022339
+      ],
+      "min": [
+        -1.3324999809265137,
+        -0.07599999755620956,
+        -0.12941668927669525
+      ],
+      "max": [
+        1.3324999809265137,
+        0.7998817563056946,
+        1.9019999504089355
+      ]
+    },
+    "Moon": {
+      "triangles": 3114,
+      "origin": [
+        -5.590000152587891,
+        0.28999999165534973,
+        -2.0999999046325684
+      ],
+      "min": [
+        -1.0360000133514404,
+        -1.8443200588226318,
+        -1.0360000133514404
+      ],
+      "max": [
+        1.0360000133514404,
+        1.1959999799728394,
+        1.0360000133514404
+      ]
+    },
+    "Prize": {
+      "triangles": 2232,
+      "origin": [
+        0,
+        -0.3179999887943268,
+        0
+      ],
+      "min": [
+        -0.9897962212562561,
+        -0.08699999749660492,
+        -0.558796226978302
+      ],
+      "max": [
+        0.9897962212562561,
+        0.675000011920929,
+        0.558796226978302
+      ]
+    },
+    "Wings": {
+      "triangles": 4232,
+      "origin": [
+        0,
+        1.409999966621399,
+        -6
+      ],
+      "min": [
+        -1.1829161643981934,
+        -1.8443200588226318,
+        -1.0360000133514404
+      ],
+      "max": [
+        1.1829161643981934,
+        0.9075624942779541,
+        1.0360000133514404
+      ]
+    }
+  },
+  "collision": "None. Region owns line-of-sight and targeting.",
+  "roll_back": "Detach EchoReef and its reward signal. No global state is written by the module.",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DIVE-ECHO-REEF-001",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "prefab": "godot/scenes/underwater/echo_reef/echo_reef.tscn",
+  "prefab_sha256": "737f39de25f578fda7cc170191a30024c7c17979fc72dfe68b9856d8c9eca8cd",
+  "script_sha256": "285975a3cee43e73ae0eb16ce46628330b5531ac7e366faaf182a4f893e5a304"
+}

@@ -21,8 +21,8 @@ const STATIC_MASK := 1
 const REACH := 2.6
 ## 深海有耗氧阶梯后，整段来回按真实巡航速度估算；耗氧仍取冲刺最坏值。
 const BUDGET_SWIM_SPEED := 4.2
-# The reference box is about 39 px on a 400 px tall image. Measure the model, not its sparkles.
-const READABLE_VIEW_FRACTION := 0.096
+# Small finds must span at least 16 px at 400 px height, excluding sparkles.
+const READABLE_VIEW_FRACTION := 0.040
 
 var checks := 0
 var failures := 0
@@ -252,7 +252,7 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 			var delta := body.global_position - marker.global_position
 			if check(Vector2(delta.x, delta.z).length() <= 0.06, label + " 实例 XZ 随手摆 Marker，而非随机落点") and matches_marker:
 				verified_markers[id] = true
-		if verify_size(body, label) >= 2.05: focal_pieces += 1
+		if verify_size(body, label) >= 1.18: focal_pieces += 1
 		var envelope: Dictionary = body.call("placement_envelope")
 		var bounds: AABB = envelope.bounds
 		for footprint: Vector2 in [Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.end.x, bounds.position.z),
@@ -264,9 +264,12 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 			var support := hit.get("collider") as StaticBody3D
 			var hit_at: Vector3 = hit.get("position", Vector3.INF)
 			var normal: Vector3 = hit.get("normal", Vector3.ZERO)
-			check(is_instance_valid(support) and support.get_meta("collision_role", "") == "city_road"
+			var room_name := str(authored.node.get_meta("room", ""))
+			var required := "city_road" if room_name.is_empty() else "city_structure"
+			check(is_instance_valid(support) and support.get_meta("collision_role", "") == required
+				and (room_name.is_empty() or str(support.get_meta("proxy_assembly_path", "")).get_file() == room_name)
 				and normal.y > 0.86 and absf(foot.y - hit_at.y) <= 0.11,
-				"%s 放大轮廓的底缘由真实 city_road 承托：%s" % [label, foot])
+				"%s 轮廓底缘由指定街道或室内楼板承托：%s" % [label, foot])
 		var query := PhysicsShapeQueryParameters3D.new()
 		query.shape = envelope.shape
 		query.transform = body.global_transform.translated_local(bounds.get_center())
@@ -282,7 +285,7 @@ func verify_layout(rows: Array, entry: Vector3) -> void:
 		# 取低于巡航的 2 m/s，并按最大深度冲刺耗气估算来回，另留拾取与减速余量。
 		check(is_finite(length) and length * 2.0 / BUDGET_SWIM_SPEED + 8.0 < safe_seconds,
 			"%s 入水至 stand 有真实胶囊路线且来回留氧（单程 %.2fm，氧气预算 %.1fs，stand=%s）" % [label, length, safe_seconds, stand])
-	check(focal_pieces >= 6 and focal_pieces <= 10, "大件形成层次，其余小件保持统一可读下限")
+	check(focal_pieces == 7, "大件形成层次，其余小件保持统一可读下限")
 	print(TAG, " stand routes: max %.2f m one way; conservative full-leg budget %.1f s" % [farthest, safe_seconds])
 	# 布局只负责自己的手摆标记；经济目录可独立增加收藏品。
 	for id: String in markers:
@@ -316,12 +319,11 @@ func verify_size(body: RigidBody3D, label: String) -> float:
 	var original_visual := original.get_node("Visual") as Node3D
 	var shape := body.get_node_or_null("PhysicsCollision") as CollisionShape3D
 	var base_shape := original.get_node("PhysicsCollision") as CollisionShape3D
-	var dive: Dictionary = Items.get_item(id).get("dive", {})
-	var expected := maxf(1.70, float(dive.get("home_span_m", 1.70)))
+	var expected := DiveKeepsakes.find_span(id)
 	var factor := span / maxf(raw, 0.001)
-	check(raw > 0.001 and factor > 1.0 and absf(span - expected) < 0.001
+	check(raw > 0.001 and factor > 0.0 and span >= .68 and span <= 1.5 and absf(span - expected) < 0.001
 		and instance_visual.scale.is_equal_approx(original_visual.scale * factor),
-		"%s 实际模型等比放大，配置 %.2fm，实测 %.2fm（陆上 %.2fm）" % [label, expected, span, raw])
+		"%s 实际模型等比缩放，配置 %.2fm，实测 %.2fm（陆上 %.2fm）" % [label, expected, span, raw])
 	check(shape != null and not shape.disabled and shape.shape != base_shape.shape
 		and body.global_basis.get_scale().is_equal_approx(Vector3.ONE) and shape.scale.is_equal_approx(Vector3.ONE)
 		and shape.shape.get_debug_mesh().get_aabb().size.is_equal_approx(base_shape.shape.get_debug_mesh().get_aabb().size * factor),

@@ -38,25 +38,64 @@ const BULK_KEEP := 0.34
 const HEM_KEEP := 0.04
 ## How far from the hem the stronger pull fades out, in head-space metres.
 const HEM_REACH := 0.16
+## The head is not only an ellipsoid: `avatar_visual.gd` places a skin blob for
+## each ear at these centres and radii, in AvatarHead metres. The fitted seat put
+## the hair outside the ears, so they were covered. Pulling the shell in to the
+## skull then let both ears poke through it, and the visible hair edge around each
+## one reads as a dark wedge stuck to the cheek. The conform therefore treats the
+## ears as part of the head: hair may hug them but may not sink into them.
+const EARS := [Vector3(0.249, -0.016, 0.0), Vector3(-0.249, -0.016, 0.0)]
+const EAR_RADII := Vector3(0.044, 0.062, 0.042)
+const EAR_CLEARANCE := 1.06
+
 ## No vertex may end up closer to the skull than this, in skull-normalised units.
-const Q_FLOOR := 1.03
+##
+## This matches the hull contract the fitted seat was solved against (q^2 >= 0.97,
+## so q >= 0.9849), not a stricter round number. A stricter floor fights the seat
+## itself: the seat already carries vertices at q = 0.985-0.999, so holding them
+## there while their neighbours move is exactly the gradient that folds a face.
+const Q_FLOOR := 0.9851
 ## Extra clearance kept around both eye bands, in head-space metres.
 const EYE_MARGIN := 0.005
 ## Below this height the conform fades out: a braid hanging past the skull is not
 ## floating hair, and a radial pull there would drag it into the head.
 const NECK_FADE_LO := -0.30
 const NECK_FADE_HI := -0.12
-## Above this radius the conform fades out, so bun tops and spike tips keep
-## their authored silhouette instead of collapsing towards the skull. The
-## measured worst offenders sit at q = 2.0-2.25, so this has to start above
-## them or the floats the conform exists to remove are the ones it skips.
-const FAR_FADE_LO := 2.30
-const FAR_FADE_HI := 3.00
+## Above this radius the conform fades out, so bun tops, spike tips and the
+## tufts that stick out past the crown keep their authored silhouette. The fade
+## starts early on purpose: the styles carry locks that stand off the skull by
+## design, and pulling those in flattens them into flat sheets that read as a
+## flap torn off the head — `side_part` showed exactly that at the back of the
+## crown once the fade began as late as q = 2.30.
+const FAR_FADE_LO := 1.55
+const FAR_FADE_HI := 2.40
 ## A loose component (bun, braid tail) rides on the shell it sits on: it takes
 ## the average displacement of the shell patch it touches and moves as a rigid
 ## body, so it keeps its shape and stays attached. Radius of that patch, in
 ## head-space metres.
 const RIGID_PATCH := 0.09
+
+## Smoothing applied to the displacement field before it is used.
+##
+## A raw per-vertex field has a steep gradient wherever the hem pull meets the
+## bulk pull, and a steep gradient folds faces: one corner moves and its
+## neighbours do not, the face flips, and with cull_disabled the backside renders
+## as a dark wedge lying on the skin. Smoothing the offsets — not the mesh —
+## keeps neighbours travelling together, which cannot fold a face.
+const OFFSET_SMOOTH_PASSES := 6
+const OFFSET_SMOOTH_RATE := 0.55
+
+## The guards and the fold repair alternate until neither disturbs the other.
+## Each round constrains, then damps whatever is still folded; damping only ever
+## shrinks the move, so the two converge instead of chasing each other.
+const CONSTRAINT_ROUNDS := 200
+const FOLD_DAMP := 0.5
+## Rounds of the final settle, where a corner that still folds gives its whole
+## displacement back. The base mesh has no folds, so this always terminates.
+const SETTLE_ROUNDS := 12
+## Below this area/(longest edge)^2 a triangle is a sliver: its normal is
+## numerically unstable and its sign says nothing about folding.
+const SLIVER_THINNESS := 0.02
 
 static var _deltas: Dictionary = {}
 static var _meshes: Dictionary = {}
@@ -142,6 +181,9 @@ static func _solve(style: String) -> PackedVector3Array:
 	head.resize(count)
 	for i in count:
 		head[i] = seat * vertices[i]
+	# The fitted seat is the reference both for the fold test and for the guards:
+	# every legal fallback is a point on the segment from here to the target.
+	var base := head.duplicate()
 
 	# Adjacency plus the hem, found from edges used by exactly one triangle.
 	var adjacency: Array = []
@@ -285,6 +327,13 @@ static func _solve(style: String) -> PackedVector3Array:
 				moved_all[i] = head[i] + slide
 
 	result.resize(count)
+	# Displacement in head space, per vertex, so the whole tail can be checked
+	# and repaired before it is converted back to model space.
+	var shift := PackedVector3Array()
+	shift.resize(count)
+	# Per-vertex weight of the move, so the fades and the guards stay traceable.
+	var weight := PackedFloat32Array()
+	weight.resize(count)
 	for i in count:
 		var p := head[i]
 		var moved := moved_all[i]
@@ -292,12 +341,128 @@ static func _solve(style: String) -> PackedVector3Array:
 		# neck line, and out at the spike tips.
 		var zone := smoothstep(NECK_FADE_LO, NECK_FADE_HI, p.y) \
 			* (1.0 - smoothstep(FAR_FADE_LO, FAR_FADE_HI, _q(p)))
-		moved = p.lerp(moved, zone)
-		# Hard guards. Where they cannot all be met, fall back to the fitted
-		# seat, which the solver already proved clear of skull and eye bands.
-		var guarded := _guard(p, moved)
-		result[i] = to_model * (guarded - p)
+		weight[i] = zone
+		shift[i] = (moved - p) * zone
+
+	# Smooth the displacement field itself, not the mesh.
+	#
+	# A per-vertex field with a steep gradient folds faces: one corner moves
+	# several millimetres and its neighbours move nothing, so the face flips and
+	# — with cull_disabled — its backside renders as a dark wedge lying on the
+	# skin. That is the artefact this pass exists to prevent. Smoothing the
+	# offsets keeps neighbouring vertices travelling together, which cannot fold
+	# a face however strong the pull is. Components are smoothed separately so a
+	# bun never bleeds its rigid slide into the shell it sits on.
+	for _pass in OFFSET_SMOOTH_PASSES:
+		var next := shift.duplicate()
+		for i in count:
+			var neighbours: PackedInt32Array = adjacency[i]
+			if neighbours.is_empty():
+				continue
+			var total := Vector3.ZERO
+			var counted := 0
+			for j in neighbours:
+				if label[j] != label[i]:
+					continue
+				total += shift[j]
+				counted += 1
+			if counted == 0:
+				continue
+			next[i] = shift[i].lerp(total / counted, OFFSET_SMOOTH_RATE)
+		shift = next
+
+	# The guards and the fold repair fight each other if run once each: a guard
+	# slides a vertex back towards the fitted seat while its neighbour keeps the
+	# move, and that difference is exactly what folds a face. So the two
+	# alternate, and a folded corner is repaired by matching its neighbours
+	# rather than by losing its displacement — damping towards zero would fold
+	# nothing but would also give back most of the hug.
+	for _round in CONSTRAINT_ROUNDS:
+		for i in count:
+			var guarded := _guard(base[i], base[i] + shift[i])
+			shift[i] = guarded - base[i]
+		for i in count:
+			head[i] = base[i] + shift[i]
+		var folded := _folded_corners(head, base, indices)
+		if folded.is_empty():
+			break
+		var repaired := shift.duplicate()
+		for i in folded:
+			var neighbours: PackedInt32Array = adjacency[i]
+			var total := Vector3.ZERO
+			var counted := 0
+			for j in neighbours:
+				if label[j] != label[i] or folded.has(j):
+					continue
+				total += shift[j]
+				counted += 1
+			if counted == 0:
+				repaired[i] = shift[i] * (1.0 - FOLD_DAMP)
+				continue
+			repaired[i] = shift[i].lerp(total / counted, FOLD_DAMP)
+		shift = repaired
+
+	# Settle on a fold-free result. The loop above can reach a fixed point where
+	# a fold survives because the guard keeps recreating it, so this finishes the
+	# job: a corner that still folds gives its displacement back entirely, which
+	# restores the untouched base triangle — and the base mesh has no folds. That
+	# costs the hug at a handful of vertices and nothing else.
+	var stubborn := {}
+	for _round in SETTLE_ROUNDS:
+		for i in count:
+			shift[i] = _guard(base[i], base[i] + shift[i]) - base[i]
+			head[i] = base[i] + shift[i]
+		var folded := _folded_corners(head, base, indices)
+		if folded.is_empty():
+			break
+		var cleared := 0
+		for i in folded:
+			if stubborn.has(i):
+				continue
+			stubborn[i] = true
+			cleared += 1
+		for i in folded:
+			shift[i] = Vector3.ZERO
+		if cleared == 0:
+			break
+
+	for i in count:
+		result[i] = to_model * shift[i]
 	return result
+
+## Indices of the corners that flip a face, judged against the base geometry.
+static func _folded_corners(head: PackedVector3Array, base: PackedVector3Array,
+		indices: PackedInt32Array) -> Dictionary:
+	var damped := {}
+	for i in range(0, indices.size(), 3):
+		var a := indices[i]
+		var b := indices[i + 1]
+		var c := indices[i + 2]
+		var now := (head[b] - head[a]).cross(head[c] - head[a])
+		if now.length_squared() < 1e-18:
+			continue
+		var was := (base[b] - base[a]).cross(base[c] - base[a])
+		if was.length_squared() < 1e-18:
+			continue
+		# A sliver's normal is numerically unstable, so its sign says nothing
+		# about whether the face actually folded. Judge against the triangle's
+		# own scale: area / (longest edge)^2.
+		var longest := maxf(base[a].distance_to(base[b]),
+			maxf(base[b].distance_to(base[c]), base[c].distance_to(base[a])))
+		if was.length() / maxf(1e-12, longest * longest) < SLIVER_THINNESS:
+			continue
+		if was.normalized().dot(now.normalized()) >= 0.0:
+			continue
+		# Damp the corner that moved furthest, which is what flipped the face.
+		var corner := a
+		var longest_shift := (head[a] - base[a]).length_squared()
+		if (head[b] - base[b]).length_squared() > longest_shift:
+			corner = b
+			longest_shift = (head[b] - base[b]).length_squared()
+		if (head[c] - base[c]).length_squared() > longest_shift:
+			corner = c
+		damped[corner] = true
+	return damped
 
 ## Project a candidate onto the first legal position between the fitted seat
 ## and the conformed point. Both guards have to hold at the same time, so this
@@ -316,7 +481,17 @@ static func _guard(from: Vector3, to: Vector3) -> Vector3:
 	return from.lerp(to, low)
 
 static func _legal(p: Vector3) -> bool:
-	return _q(p) >= Q_FLOOR and not _in_eye_band(p)
+	return _q(p) >= Q_FLOOR and not _in_eye_band(p) and _clear_of_ears(p)
+
+## Distance to each ear blob, in units of its own radii. Below 1 the vertex is
+## inside the ear; the margin keeps the hair just off its surface.
+static func _clear_of_ears(p: Vector3) -> bool:
+	for ear: Vector3 in EARS:
+		var local := Vector3((p.x - ear.x) / EAR_RADII.x, (p.y - ear.y) / EAR_RADII.y,
+			(p.z - ear.z) / EAR_RADII.z)
+		if local.length() < EAR_CLEARANCE:
+			return false
+	return true
 
 static func _q(p: Vector3) -> float:
 	return Vector3(p.x / SKULL.x, p.y / SKULL.y, p.z / SKULL.z).length()

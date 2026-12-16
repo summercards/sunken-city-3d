@@ -1,0 +1,24 @@
+{
+  "asset_id": "SEA-DIVE-ECHO-REEF-001",
+  "version": "v001",
+  "class": "static",
+  "domain": "dive",
+  "purpose": "Suspended acoustic buoys and a hinged salvage chest, home dive only.",
+  "source": "original",
+  "reference_images": [],
+  "units": "metres",
+  "forward_godot": "+Z",
+  "material": "SEA_Gloss",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "visual_components": [
+    ["Moon", "one sea-blue fan, one pearl", "aim centre"],
+    ["Wings", "two pink wings, two pearls", "aim centre"],
+    ["Crown", "three amber crests, three pearls", "aim centre"],
+    ["Hull", "enamel float and hollow coffer", "centre of dive landmark"],
+    ["Lid", "vaulted top, lock, shell inlay", "rear transverse hinge"],
+    ["Prize", "pearl and brass tokens", "inside coffer"]
+  ],
+  "radius_m": 6,
+  "budget_triangles": 26000,
+  "collision": "Target centres queried by the dive controller. No solid obstacle."
+}

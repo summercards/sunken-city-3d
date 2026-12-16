@@ -36,6 +36,14 @@ TESTS = {
     'visual-dive-transition': ('tests/test_dive_transition.gd', r'\[dive-transition\] \d+ checks, 0 failures'),
     'dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'visual-dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
+    'reef-clearance': ('tools/reef_clearance.gd', r'\[reef-clearance\] ok'),
+    'visual-home-single-fish': ('tests/test_home_single_fish.gd', r'\[home-single-fish\] 46 routes, 828 samples, 0 failures'),
+    'dive-supplies': ('tests/test_dive_supplies.gd', r'\[reef-trip\] [1-9]\d* checks, 0 failures'),
+    'visual-tide-interface': ('tests/test_tide_interface.gd', r'\[reef-trip\] [1-9]\d* checks, 0 failures'),
+    'visual-reef-trip': ('tests/test_reef_trip.gd', r'\[reef-trip\] [1-9]\d* checks, 0 failures'),
+    'visual-diver-touch': ('tests/test_diver_touch.gd', r'\[diver-touch\] [1-9]\d* checks, 0 failures'),
+    'visual-capture-outfit': ('tests/test_capture_outfit.gd', r'\[capture-outfit\] [1-9]\d* checks, 0 failures'),
+    'visual-tideward': ('tools/tideward_review.gd', r'\[tideward\] 27 lots, [1-9]\d* frames'),
     'sunroom-collision': ('tests/test_sunroom_underwater_collision.gd', r'\[sunroom-collision\] \d+ checks, 0 failures'),
     'sunroom-underwater': ('tests/test_sunroom_underwater_region.gd', r'\[sunroom-underwater\] \d+ checks, 0 failures'),
     'visual-sunroom-underwater': ('tests/test_sunroom_underwater_region.gd', r'\[sunroom-underwater\] \d+ checks, 0 failures'),
@@ -110,6 +118,10 @@ TESTS = {
     'visual-sunken-city': ('tools/capture_sunken_city.gd', r'\[sunken-city-render\] \d+ checks, 0 failures'),
     'modules': ('tests/test_feature_modules.gd', r'\[modules\] \d+ checks, 0 failures'),
     'npc-shop': ('tests/test_npc_shop.gd', r'\[npc-shop\] \d+ checks, 0 failures'),
+    'npc-visits': ('tests/test_npc_visits.gd', r'\[npc-visits\] [1-9]\d* checks, 0 failures'),
+    'visual-npc-visits': ('tests/test_npc_visits.gd', r'\[npc-visits\] [1-9]\d* checks, 0 failures'),
+    'return-ticket': ('tests/test_return_ticket.gd', r'\[return-ticket\] [1-9]\d* checks, 0 failures'),
+    'visual-return-ticket': ('tests/test_return_ticket.gd', r'\[return-ticket\] [1-9]\d* checks, 0 failures'),
     'npc-conversation': ('tests/test_npc_conversation.gd', r'\[npc-conversation\] \d+ checks, 0 failures'),
     'visual-npc-conversation': ('tests/test_npc_conversation.gd', r'\[npc-conversation\] \d+ checks, 0 failures'),
     'npc-people': ('tests/test_npc_people.gd', r'\[npc-people\] \d+ checks, 0 failures'),
@@ -514,12 +526,16 @@ TESTS.update({
     'avatar': ('tests/test_avatar.gd', r'\[avatar\] \d+ checks, 0 failures'),
     'avatar-restart': ('tests/test_avatar_restart.gd', r'\[avatar-restart\] \d+ checks, 0 failures'),
     'onboarding': ('tests/test_onboarding.gd', r'\[onboarding\] \d+ checks, 0 failures'),
+    'first-days': ('tests/test_first_days.gd', r'\[first-days\] [1-9]\d* checks, 0 failures'),
+    'shore-stride': ('tests/test_shore_stride.gd', r'\[shore-stride\] [1-9]\d* checks, 0 failures'),
+    'visual-shore-stride': ('tests/test_shore_stride.gd', r'\[shore-stride\] [1-9]\d* checks, 0 failures'),
     'visual-avatar': ('tools/capture_avatar.gd', r'\[avatar-render\] \d+ checks, 0 failures'),
     'save-reset': ('tests/test_save_reset.gd', r'\[save-reset\] \d+ checks, 0 failures'),
     # 重置存档的两屏：暂停菜单入口 + 确认页。只抓图，确认那一下归 save-reset。
     'visual-save-reset': ('tools/capture_save_reset.gd', r'\[save-reset-render\] 0 failures'),
 })
 TESTS.update({
+    'visual-first-dive': ('tests/test_first_dive.gd', r'\[reef-trip\] [1-9]\d* checks, 0 failures'),
     'minimal-main': ('tests/test_minimal_main.gd', r'\[minimal-main\] [1-9]\d* checks, 0 failures'),
     'visual-minimal-main': ('tests/test_minimal_main.gd', r'\[minimal-main\] [1-9]\d* checks, 0 failures'),
     'visual-surface-camera-compare': ('tests/probe_surface_camera.gd', r'\[surface-camera\] done'),
@@ -1110,7 +1126,7 @@ def main():
                 cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
-                cmd += ['--fixed-fps', '60']
+                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive') else '60']
         if args.compile_only and name == 'editor-workshop-surface':
             cmd = [exe, '--headless', '--path', str(project), '--check-only', '--script', 'res://addons/building_workshop/surface_paint_verification.gd']
             marker = r'Godot Engine v'
@@ -1127,7 +1143,7 @@ def main():
                 cmd.append('--check-only')
                 marker = r'Godot Engine v'
             cmd += ['--script', 'res://' + script]
-        if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff'}:
+        if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff', 'visual-first-dive'}:
             if '--' not in cmd: cmd.append('--')
             cmd.append('--skip-title')
         if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex'):

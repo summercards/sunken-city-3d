@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/t7.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="half_tower" type="Node3D"]
+metadata/key = "half_tower"
+metadata/asset_id = "SEA-TIDEWARD-T7"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "cafe"
+metadata/door = Vector3(0.0, 17.712457141246023, -0.035078725361108454)
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="t7" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

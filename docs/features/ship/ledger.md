@@ -76,3 +76,11 @@ modules101/0、framework-modules52/0、npc-careers87/0等相关回归PASS/exit0�
 ### B2 最终状态（2026-11-14）· [主记录](../../development/2026-11-13_engine_deep_audit.md#b2-最后复测与签署范围2026-11-14)
 - 005436 transactions103/0、005741 framework52/0均PASS/exit0；012647 management按当前安装内容区分zone3退役后37/0、exit0，不恢复生产内容，旧36/1保留。
 - 仅承接已覆盖船级支付及统一busy链路，不扩大为所有职业支付/奖励或可见船型完成；全库契约仍失败，登记头partial保持，视觉及冻结证据边界见主记录。
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-SHIP-R05 | `ShipService.maxed()` 为报价和支付共用上限判定，满级不再显示假报价。职业命令核对操作者、活动面板与原船级，使用实际瓶盖与物料名。`npc-careers` 87/0、`npc-integration` 966/0、实窗捎信报价。未改船体。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

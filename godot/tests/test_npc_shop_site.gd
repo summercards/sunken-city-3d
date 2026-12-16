@@ -1,13 +1,10 @@
 extends SceneTree
-## 仅通过run_verification的npc-shop-site入口执行，真实浮店加静态天台小fixture。
-const Shop = preload("res://scenes/facilities/floating_shop.tscn")
-const RoofStations = preload("res://scenes/npc/rooftop_npc_stations.tscn")
+## 独立装载正式四区和六组站位；不把缺席的居民塞进旧天台夹具。
+const Ticket = preload("res://src/goals/return_ticket.gd")
 const Hub = preload("res://src/npc/npc_anchor_hub.gd")
 const Presenter = preload("res://src/npc/npc_world_presenter.gd")
 const Service = preload("res://src/npc/npc_service.gd")
 const Ports = preload("res://src/npc/npc_world_ports.gd")
-const Walk = preload("res://src/navigation/walk_area.gd")
-const Space = preload("res://src/navigation/ground_space.gd")
 var checks := 0
 var failures := 0
 var clock := Clock.new()
@@ -22,10 +19,6 @@ class Clock extends RefCounted:
 	func query() -> Dictionary: return value.duplicate()
 	func enabled() -> bool: return not value.get("sleeping", false)
 
-class RoofZone extends Node3D:
-	var ground_space
-	var zone_id := "rooftop_ranch"
-
 func _init() -> void: call_deferred("run")
 
 func check(ok: bool, label: String) -> void:
@@ -35,59 +28,51 @@ func check(ok: bool, label: String) -> void:
 		printerr("FAIL [npc-shop-site] ", label)
 
 func settle() -> void:
+	# Do not place a capsule inside the counter at the navigation vertex. Walk
+	# to the actual resting pose before measuring unsolicited heave drift.
+	for tick in 720:
+		if world._routes.values().all(func(r): return r.path.is_empty()): break
+		await physics_frame
+		world._physics_process(1.0 / 60.0)
 	for id in world.actors:
 		var route: Dictionary = world._routes[id]
-		if not route.target.is_empty() and world.actor(id).visible:
-			world.actor(id).global_position = route.target.position
-			route.path = []
+		check(route.path.is_empty() and not route.fallback and world.actor(id).visible, "实走落位 " + id + " " + route.reason)
+
+func site(key: String, layout: String) -> Node3D:
+	var node: Node3D = load("res://scenes/facilities/" + key + ".tscn").instantiate()
+	var authored := layout.get_slice('[node name="' + key + '" parent="World/SeaStructures"',1).get_slice("\n\n",0)
+	var found := false
+	for line in authored.split("\n"):
+		if line.begins_with("transform = "):
+			node.transform = str_to_var(line.trim_prefix("transform = "))
+			found = true
+	check(found, "读取手摆根变换 " + key)
+	root.add_child(node)
+	return node
 
 func run() -> void:
-	roof = RoofZone.new()
-	roof.position = Vector3(-80, -55.92, -20)
-	root.add_child(roof)
-	var areas := Node3D.new()
-	areas.name = "WalkAreas"
-	roof.add_child(areas)
-	var ground := Walk.new()
-	ground.name = "Walk_rooftop_ranch_access"
-	ground.surface_y = roof.global_position.y + 60.05
-	ground.span_min = ground.surface_y - 0.3
-	ground.span_max = ground.surface_y + 0.3
-	ground.rects = [Rect2(-20, -20, 40, 40)]
-	ground.body_radius = 0.0
-	areas.add_child(ground)
-	var space := Space.new()
-	roof.add_child(space)
-	space.configure([ground])
-	roof.ground_space = space
-	var stations := RoofStations.instantiate()
-	roof.add_child(stations)
-	shop = Shop.instantiate()
-	# 根变换仅取作者TSCN，不用设计参考位代替用户摆位。
-	var scene_text := FileAccess.get_file_as_string("res://scenes/main.tscn")
-	var authored_shop := scene_text.get_slice('[node name="floating_shop"', 1).get_slice("\n\n", 0)
-	var found_pose := false
-	for line in authored_shop.split("\n"):
-		if line.begins_with("transform = "):
-			shop.transform = str_to_var(line.trim_prefix("transform = "))
-			found_pose = true
-	check(found_pose, "读取现有用户手摆根，不加载或改写Main场景")
-	root.add_child(shop)
+	var layout := FileAccess.get_file_as_string("res://scenes/main.tscn")
+	roof = site("rooftop_ranch", layout)
+	var stations = roof.get_node("NpcStations")
+	var garden := site("neon_garden_quarter", layout)
+	var tunnel := site("tunnel_floor_01", layout)
+	shop = site("floating_shop", layout)
 	shop.set_physics_process(false)
 	shop.set_motion_time(0.0)
 	await physics_frame
 	hub = Hub.new()
 	root.add_child(hub)
 	var sea_stations = shop.get_node("Objects/NpcStations")
-	hub.configure([stations, sea_stations])
+	hub.configure([stations, sea_stations, garden.get_node("RoofNpcStations"), garden.get_node("Visual/GardenBridge/NpcStations"),
+		tunnel.get_node("StreetResidentStations"), tunnel.get_node("UpperResidentStations")])
 	var anchors: Dictionary = hub.anchor_snapshot()
-	check(stations.anchor_snapshot().size() == 30, "天台六站30锚点")
-	check(sea_stations.anchor_snapshot().size() == 5 and anchors.size() == 35, "浮店五锚点聚合为35")
+	check(stations.anchor_snapshot().size() == 15, "牧场两人及保留的旧站共15点")
+	check(sea_stations.anchor_snapshot().size() == 5 and anchors.size() == 40, "浮店五锚点与其他五组共40点")
 	check(not stations.has_node("residence_general_store"), "天台不留阿店五Marker")
 	check(hub.home_labels().residence_general_store == "东南海上商店 · 阿店", "位置标签来自provider且不宣称住房")
-	var names := ["船老大", "豆豆", "阿海", "木头叔", "灯伯", "小花"]
+	var names := ["豆豆", "阿海", "灯伯"]
 	for index in stations.get_child_count():
-		check(str(stations.get_child(index).get_meta("home_label")).contains(names[index]), "六人位置名称 " + names[index])
+		check(str(stations.get_child(index).get_meta("home_label")).contains(names[index]), "牧场站位名称 " + names[index])
 	var home: Dictionary = anchors.residence_general_store
 	for entry in sea_stations.anchor_snapshot().values():
 		check(entry.ground == shop.walk_areas[0] and entry.zone_id == "sea_supply", "真实sea_supply Area " + entry.kind)
@@ -103,18 +88,17 @@ func run() -> void:
 	ports.configure(hub, clock.query, clock.enabled)
 	ports.begin_batch()
 	for row in service.roster():
-		var target: Dictionary = ports.resolve("anchor_home_dock", row, clock.query(), "social")
-		check(target.get("zone_id") == ("sea_supply" if row.id == "npc_bao_he" else "rooftop_ranch"), "共享码头别名按owner解析 " + row.id)
-		var shared: Dictionary = ports.resolve("anchor_general_store", row, clock.query(), "arrange_shared_shelf")
-		check(shared.get("zone_id") == ("sea_supply" if row.id == "npc_bao_he" else "rooftop_ranch"), "共享货架不会带其他六人下海 " + row.id)
+		for rule in row.schedule:
+			var target := ports.resolve(rule.anchor, row, {"hour":rule.from}, rule.action)
+			check(target.get("zone_id") == Ticket.STOPS[row.id].zone, "常规和共享活动留在本站 " + row.id + "/" + rule.action)
 	world = Presenter.new()
 	root.add_child(world)
 	check(world.configure(service, hub, clock.query, clock.enabled).ok, "Presenter注入聚合provider")
 	world.set_physics_process(false)
 	for row in service.roster():
 		check(world.actor(row.id).visible, "七人正常出生不藏人 " + row.id)
-		check(world._routes[row.id].target.zone_id == ("sea_supply" if row.id == "npc_bao_he" else "rooftop_ranch"), "七人当前场地 " + row.id)
-	settle()
+		check(world._routes[row.id].target.get("zone_id") == Ticket.STOPS[row.id].zone, "七人当前场地 " + row.id)
+	await settle()
 	var durable: Dictionary = service.to_dict()
 	var baseline: Dictionary = world.performance_metrics()
 	var roof_metrics: Dictionary = stations.performance_metrics()
@@ -123,19 +107,20 @@ func run() -> void:
 	var local_actor: Vector3 = shop.get_node("Objects").to_local(world.actor("npc_bao_he").global_position)
 	var start := Time.get_ticks_usec()
 	var max_error := 0.0
-	var roof_position: Vector3 = world.actor("npc_luo_yan").global_position
+	var roof_position: Vector3 = world.actor("npc_ji_chen").global_position
 	for frame in 240:
 		shop.set_motion_time((frame + 1) / 60.0)
+		await physics_frame
 		world._physics_process(1.0 / 60.0)
 		var expected: Vector3 = shop.get_node("Objects").to_global(local_actor)
 		max_error = maxf(max_error, expected.distance_to(world.actor("npc_bao_he").global_position))
 		check(world.actor("npc_bao_he").get_node("NpcInteractable").global_position.distance_to(expected) < 0.003, "热点逐physics跟随支撑")
 	check(max_error < 0.003, "连续升沉没有半秒跳变")
-	check(world.actor("npc_luo_yan").global_position == roof_position, "海店heave不挪动天台角色")
+	check(world.actor("npc_ji_chen").global_position == roof_position, "海店heave不挪动天台角色")
 	check(shop.ground_space.revision == revision, "heave不rebuild或rebake")
 	check(world.performance_metrics().pathfinding == baseline.pathfinding, "240帧heave零新增pathfinding")
 	check(world.performance_metrics().sync_executed == baseline.sync_executed, "heave不触发七人全量日程batch")
-	check(stations.performance_metrics().support_projections == roof_metrics.support_projections, "静态天台30Marker缓存保留")
+	check(stations.performance_metrics().support_projections == roof_metrics.support_projections, "静态天台15Marker缓存保留")
 	check(sea_stations.performance_metrics().support_projections == sea_metrics.support_projections, "浮店局部Marker缓存不随heave失效")
 	print("[npc-shop-site] heave240_usec=", Time.get_ticks_usec() - start, " max_error=", max_error, " metrics=", world.performance_metrics(), " roof=", stations.performance_metrics(), " sea=", sea_stations.performance_metrics())
 	# 在途航点同量平移，不重新求路，也不逐帧重选目标。
@@ -164,7 +149,9 @@ func run() -> void:
 		var support: Vector3 = route.target.ground.surface_point(actual)
 		walking_supported = walking_supported and support.is_finite() and absf(support.y - actual.y) < 0.01
 		if support.is_finite(): max_support_error = maxf(max_support_error, absf(support.y - actual.y))
-		max_step = maxf(max_step, Vector2(actual.x - previous.x, actual.z - previous.z).length())
+		var step := Vector2(actual.x - previous.x, actual.z - previous.z).length()
+		if step > 2.0 / 60.0 + 0.001: print("[step] ", frame, " from=", previous, " to=",actual," distance=",step)
+		max_step = maxf(max_step, step)
 	print("[npc-shop-site] walk_error=", max_support_error, " walk_step=", max_step, " walked=", route.distance_walked - walked_before)
 	check(walking_supported and world.actor("npc_bao_he").visible, "真实CharacterMotor在升沉甲板全程有支撑")
 	check(route.distance_walked > walked_before + 0.2 and route.path.is_empty(), "阿店实际走到柜台附近目标而非瞬移")
@@ -172,20 +159,20 @@ func run() -> void:
 	check(world.performance_metrics().pathfinding == paths_before_walk, "在途升沉不重新route")
 	clock.value.hour = 12.0
 	world.sync_world(clock.query())
-	settle()
+	await settle()
 	var paths_before_marker: int = world.performance_metrics().pathfinding
 	var marker: Marker3D = sea_stations.get_node("residence_general_store/Work")
 	marker.position.x -= 0.1
 	world._physics_process(0.5)
 	check(world.performance_metrics().pathfinding == paths_before_marker + 1, "局部Marker修改只重寻阿店路线")
-	settle()
+	await settle()
 	marker.set_meta("active", false)
 	world._physics_process(0.5)
 	check(world._routes.npc_bao_he.anchor_id == "residence_general_store" and world.actor("npc_bao_he").visible, "失效work回本店home而不是天台")
 	marker.set_meta("active", true)
 	world._physics_process(0.5)
 	check(world._routes.npc_bao_he.anchor_id == "anchor_general_store", "work恢复回柜台")
-	settle()
+	await settle()
 	var sea_ground = shop.walk_areas[0]
 	sea_ground.active = false
 	world._physics_process(0.01)
@@ -196,7 +183,7 @@ func run() -> void:
 	sea_ground.active = true
 	world._physics_process(0.5)
 	check(world.actor("npc_bao_he").visible, "支撑恢复重显阿店")
-	settle()
+	await settle()
 	var before: Vector3 = world.actor("npc_bao_he").global_position
 	paused = true
 	world._physics_process(0.01)
@@ -215,6 +202,8 @@ func run() -> void:
 	hub.free()
 	shop.free()
 	roof.free()
+	garden.free()
+	tunnel.free()
 	service = null
 	print("[npc-shop-site] %d checks, %d failures" % [checks, failures])
 	quit(0 if failures == 0 else 1)

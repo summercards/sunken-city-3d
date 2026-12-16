@@ -1,0 +1,75 @@
+{
+  "asset_id": "SEA-CHAR-LANTERN-HARE-001",
+  "domain": "characters",
+  "version": "v001",
+  "stage": "runtime_component_verified",
+  "source": "art_source/characters/fauna/v001/source/lantern_hare_model.blend",
+  "source_sha256": "ba4dd0928fbb4fbada5d722de46fba1e46822764271934d0cef4696adf388439",
+  "runtime_path": "godot/assets/models/fauna/v001/lantern_hare.glb",
+  "license": "project_authored_original",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "forward": "+Z",
+  "up": "+Y",
+  "size": [
+    0.9366522487776874,
+    0.8254087243727499,
+    1.0
+  ],
+  "triangles": 6194,
+  "skeleton_sha256": "5ef4b19ff6b82d6195b30aa5967d45f96efafb5e933555beb3fecca503cad97a",
+  "bones": 8,
+  "material_count": 1,
+  "slots": {
+    "body": "lantern_hare"
+  },
+  "rollback": "first version, remove actor inclusion",
+  "files": {
+    "art_source/characters/fauna/v001/source/lantern_hare_model.blend": "ba4dd0928fbb4fbada5d722de46fba1e46822764271934d0cef4696adf388439",
+    "art_source/characters/fauna/v001/source/lantern_hare_actions.blend": "ded8ece469ef31a89638bd14de440bb54db111c4b35a03114e70443153fa7296",
+    "art_source/characters/fauna/v001/export/lantern_hare.blend": "ded8ece469ef31a89638bd14de440bb54db111c4b35a03114e70443153fa7296",
+    "godot/assets/models/fauna/v001/lantern_hare.glb": "d5b07eaaaccfbc9ec82c0c871ad6232618787e15bb12373d8096d543575e1561",
+    "godot/scenes/underwater/fauna/lantern_hare.tscn": "2c938be032b381b8ceae30e7138f0a1538942d617651ec17776062e4b159ce86",
+    "godot/src/diving/fauna/pelagic_visual.gd": "d328dbea109176055d92c9889cea8437bfa8e0fa142f18e5805425da23b2b662",
+    "godot/shaders/fauna/pelagic.gdshader": "354b55b3bc5e3410fc8ae43ef002064917ef582dc6e6febdded207fced980483"
+  },
+  "clips": {
+    "attack": {
+      "loop": false,
+      "tracks": 24,
+      "seconds": 1
+    },
+    "idle": {
+      "loop": true,
+      "tracks": 24,
+      "seconds": 4
+    },
+    "swim": {
+      "loop": true,
+      "tracks": 24,
+      "seconds": 2
+    }
+  },
+  "name": "灯笼兔鱼",
+  "asset_key": "lantern_hare",
+  "category": "underwater_fauna",
+  "manifest": "assets/registry/manifests/fauna/lantern_hare.json",
+  "runtime_sha256": "d5b07eaaaccfbc9ec82c0c871ad6232618787e15bb12373d8096d543575e1561",
+  "prefab": "godot/scenes/underwater/fauna/lantern_hare.tscn",
+  "prefab_sha256": "2c938be032b381b8ceae30e7138f0a1538942d617651ec17776062e4b159ce86",
+  "origin": "rest_bounds_center",
+  "front_axis": "+Z",
+  "collision_responsibility": "external_controller",
+  "verification": "art_source/characters/fauna/v001/README.md",
+  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-LANTERN-HARE-001",
+  "validation": {
+    "run": "20261213-123543-fauna-assets-bc79fb",
+    "real_renderer": "Godot 4.7.2 Metal Forward+",
+    "asset-import": 0,
+    "visual-fauna-review": 0,
+    "preview": "project/outputs/fauna/actors.png",
+    "scope": "Standalone skin, motion and rage isolation. Scene integration verified separately."
+  },
+  "asset_index": "art_source/characters/fauna/v001/fauna.xlsx"
+}

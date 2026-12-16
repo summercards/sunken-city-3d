@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/tide_capture/v001/echo_bell.glb" id="1_model"]
+
+[node name="ItemRoot" type="Node3D"]
+metadata/asset_id = "SEA-ITEM-ECHO-BELL-001"
+metadata/version = "v001"
+
+[node name="Visual" parent="." instance=ExtResource("1_model")]
+
+[node name="HoldAnchor" type="Marker3D" parent="."]
+position = Vector3(0, 0.111, 0)
+
+[node name="Tip" type="Marker3D" parent="."]
+position = Vector3(0, 0.24, -0.36)

@@ -25,12 +25,15 @@ func construction_missing_text(cost: Dictionary) -> String:
 	return ports["construction_missing_text"].call(cost)
 
 
+func maxed() -> bool:
+	return ship_level >= 3
+
 func can_upgrade_ship() -> bool:
-	return ship_level < 3 and construction_has(ship_cost())
+	return not maxed() and construction_has(ship_cost())
 
 func upgrade_ship() -> Dictionary:
 	if _busy: return {"ok": false, "reason": "船只正在结算"}
-	if ship_level >= 3:
+	if maxed():
 		return {"ok": false, "reason": "船已经满级"}
 	_busy = true
 	if not construction_pay(ship_cost()):

@@ -2,8 +2,6 @@ extends SceneTree
 ## SEA-MOVE: physical sweeps, supported slopes and the production physics clock.
 ## Fixtures are isolated physics primitives, never new playable rooms or content.
 const CharacterScript = preload("res://src/player/character.gd")
-const WalkAreaScript = preload("res://src/navigation/walk_area.gd")
-const GroundSpaceScript = preload("res://src/navigation/ground_space.gd")
 const BodyDimensions = preload("res://src/avatar/avatar_dimensions.gd")
 const GROUND_LAYER := 256
 const ACTOR_LAYER := 512
@@ -69,7 +67,8 @@ func run() -> void:
 			check(absf(shapes[0].shape.radius - BodyDimensions.BODY_RADIUS) < 0.0001, "physical radius preserves construction width")
 			check(absf(shapes[0].shape.height - BodyDimensions.BODY_HEIGHT) < 0.0001, "physical height contract")
 	check(actor.grounded_motion_enabled, "ground motion can be enabled")
-	check(actor.collision_layer == ACTOR_LAYER and actor.collision_mask == GROUND_LAYER, "actor collisions are isolated from boat and water")
+	var fixture_mask: int = GROUND_LAYER | actor.SCENE_GROUND_LAYER | actor.DECOR_LAYER
+	check(actor.collision_layer == ACTOR_LAYER and actor.collision_mask == fixture_mask, "actor collisions are isolated from boat and water")
 	var start: Vector3 = actor.global_position
 	var free: Dictionary = actor.move_ground(Vector3(0.46, 0.0, 0.0), 0.2)
 	check(absf(actor.global_position.x - start.x - 0.46) < 0.001, "free movement keeps requested horizontal distance")
@@ -155,42 +154,46 @@ func production_checks() -> void:
 	var landing: Node3D = zone.landing_point("main")
 	var stand: Vector3 = landing.stand_position()
 	main.actor_controller.restore_pose({"mode": 0, "player": [stand.x, stand.y, stand.z]})
-	check(main.player.grounded_motion_enabled and main.player.collision_mask == GROUND_LAYER, "ashore restore re-enables the motor")
+	var shore_mask: int = main.player.SCENE_GROUND_LAYER | main.player.DECOR_LAYER
+	check(main.player.grounded_motion_enabled and main.player.collision_layer == ACTOR_LAYER and main.player.collision_mask == shore_mask, "ashore restore re-enables the motor")
 	check(main.actor_controller.request_mode(3), "existing diving transition remains accepted")
 	check(not main.player.grounded_motion_enabled and main.player.collision_mask == 0, "diving does not collide against land proxies")
 	main.actor_controller.restore_pose({"mode": 1, "player": []})
 	check(not main.player.grounded_motion_enabled, "restoring from dive to boat keeps land motion disabled")
-	# A remote flat surface avoids existing planter/box layouts. It is a physics
-	# fixture only; the production Main and controller still drive the movement.
-	var area: Node3D = WalkAreaScript.new()
-	area.position = Vector3(1000.0, 0.0, 1000.0)
-	area.rects = [Rect2(-5.0, -5.0, 10.0, 10.0)]
-	area.surface_y = 12.0
-	main.add_child(area)
-	var fixture_space: Node3D = GroundSpaceScript.new()
-	main.add_child(fixture_space)
-	fixture_space.configure([area])
-	box(main, Vector3(1000.0, 11.9, 1000.0), Vector3(10.0, 0.2, 10.0))
+	# Drive Main's ordinary direction input on a real scene-layer floor, not a click route.
+	var floor_body := box(main, Vector3(1000.0, 11.9, 1000.0), Vector3(10.0, 0.2, 10.0))
+	floor_body.collision_layer = main.player.SCENE_GROUND_LAYER
+	main._on_surface_focus_entered()
 	await physics_sync()
 	main.actor_controller.restore_pose({"mode": 0, "player": [1000.0, 12.0, 1000.0]})
+	await physics_frame
 	var origin: Vector3 = main.player.global_position
-	check(main.actor_controller.start_walk(area, origin + Vector3.RIGHT * 3.0), "production route starts")
 	var first_frame := Engine.get_physics_frames()
+	Input.action_press("move_right")
 	for i in 30:
 		await physics_frame
+	Input.action_release("move_right")
 	var frames := Engine.get_physics_frames() - first_frame
-	var expected := 2.8 * float(frames) / float(Engine.physics_ticks_per_second)
+	# R23/R29: integrate the 85 ms start from rest, independently of the live motor.
+	var dt := 1.0 / Engine.physics_ticks_per_second
+	var expected := 0.0
+	for tick in range(1, frames + 1):
+		expected += 2.8 * (1.0 - exp(-tick * dt / 0.085)) * dt
 	var distance := Vector2(main.player.global_position.x - origin.x, main.player.global_position.z - origin.z).length()
+	check(main.player.ground_contact and absf(main.player.global_position.y-origin.y)<0.01, "keyboard stride stays on the scene floor")
 	check(absf(distance - expected) < 0.06, "production has one motion owner: %.3fm over %d physics frames, expected %.3f" % [distance, frames, expected])
-	check(main.actor_controller.walking(), "half second motion has not prematurely consumed the route")
+	check(main.actor_controller.walking() and main.actor_controller.move_velocity.length()>2.75, "half second of held input reaches cruise speed")
 	main.actor_controller.cancel()
 	var cancelled: Vector3 = main.player.global_position
 	for i in 12:
 		await physics_frame
 	check(main.player.global_position.distance_to(cancelled) < 0.01, "cancel clears physical movement on subsequent production frames")
-	check(main.actor_controller.walk_path.is_empty(), "cancel clears the pending route")
-	main.actor_controller.board_player()
-	check(main.player.get_parent() == main.boat and not main.player.grounded_motion_enabled, "boarding disables land collision before attachment")
+	check(not main.actor_controller.walking() and main.actor_controller.move_intent.is_zero_approx() and main.actor_controller.move_velocity.is_zero_approx(), "cancel clears intent and velocity")
+	check(not main.actor_controller.transfer_berth(false), "cannot board from a remote floor")
+	main.actor_controller.restore_pose({"mode": 0, "player": [stand.x, stand.y, stand.z]})
+	await physics_sync()
+	check(main.actor_controller.transfer_berth(false), "neutral input at the actual berth allows boarding")
+	check(main.player.get_parent() == main.boat and not main.player.grounded_motion_enabled and main.player.collision_mask == 0, "boarding disables land collision before attachment")
 	main.queue_free()
 	await process_frame
 	await physics_sync()

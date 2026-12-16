@@ -22,6 +22,11 @@
   ],
   "verification": [
     "structure",
+    "return-ticket",
+    "visual-return-ticket",
+    "first-days",
+    "shore-stride",
+    "visual-shore-stride",
     "framework-modules",
     "framework-integration",
     "save-protection",
@@ -225,3 +230,27 @@ B4发行包/许可闭包、设备/跨平台、长期生命周期/性能仍未完
 3. **恢复 `main._is_open_water`**（一行委托 `navigation.is_open_water`）：12 个测试与探针依赖，属重构误删，不改断言语义。
 
 同轮把规范里「383 项套件」修成实测 **384**（154 带 `visual-`、230 不带，AST 解析 `TESTS` 与两次 `update` 去重），并写明 `structure` 是静态检查别名、不是 runner 套件。[分诊](../../development/2026-12-05_verified_readiness.md)
+
+## 2026-12-13 · 首程隔离验证
+
+承接 SEA-QUALITY-R01/R03/R04/R05。统一入口新增 `first-days`、`shore-stride` 与 `visual-shore-stride`。首轮角色动作虽断言通过且引擎退出 0，测试相机泄漏仍判 runner 1；修复后逻辑和渲染复验。未降低错误判据。[实测与范围](../../development/2026-12-13_homecoming.md)。
+
+## 2026-12-14 · 船票背面的画
+
+承接 SEA-QUALITY-R01/R03/R04/R05。新登记 `return-ticket`（239/0）和 `visual-return-ticket`（268/0，17 张截图）。实窗追踪、H/J、E、点选、读档与 8/8 终页分开于跨设施站位夹具。`water-params` 另报 21 项差异、exit 1；保留早期失败、复验、退出告警与未执行范围。见[实测记录](../../development/2026-12-14_morning.md)。
+
+## 2026-12-14 · 连续纸景、圆幕与正式交接
+
+承接 SEA-QUALITY-R01/R03/R05。保留暂停换装捕获超时（进程 124）、少动态投影换算错误、旧行走接口失效及低云变化不足（后三项退出 1）。修正低云运动而不放宽阈值，变化采样 29 → 144，静止区 0。最终逻辑 `onboarding` 81/0、`first-days` 185/0、`keyboard-entry` 47/0；Metal 实窗 `visual-avatar` 138/0，56 张 PNG、1246 幅连续帧；正式交接 67/0，10 张 PNG。五项均退出 0，预期和非预期错误均为空。保留引擎告警及交接退出时 30 个 ObjectDB 实例未释放；未验跨平台、性能和发行，不覆盖此前 `water-params` 21 项差异。见[实测记录](../../development/2026-12-14_papercut.md)。
+
+## 2026-12-14 · 问好之后
+
+承接 SEA-QUALITY-R01/R03/R04/R05。新增 `npc-visits` / `visual-npc-visits`，修正过时的居民集成、天气时段、地面、浮店和存读验证；销去 4 个已不存在的退役调用。32 个不同入口按末次结果共 14,875 项，全部 exit 0、预期与意外错误为空。过程中引擎 0 但出现脚本错误的用例均判失败，保留原记录。未测完整发行与跨设备。
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+承接 SEA-QUALITY-R01/R03/R04/R05。首拍发现长页返回不可见、答后马上重邀，补固定返回、问答中断与收尾验证后复拍。末版 17 个 headless、4 个实窗入口，共 12,866 项断言，全部 exit 0，预期和意外错误均为空，201 条警告。实窗留 85 图，抽查关键界面；两档大窗口实拍受限高，未验证全尺寸实窗、跨设备或发行包。
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)

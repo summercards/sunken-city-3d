@@ -11,6 +11,19 @@ const SLOT_COUNT := Snapshot.SLOTS
 const SAMPLES_PER_SLOT := 14
 const MAX_DROPS := Snapshot.MAX_PER_DIVE
 const REACH := 2.6
+# Longest axis in metres, for world finds only. Condition, sale and room display are independent.
+const FIND_SPANS := {
+	"question_box": 1.36, "globe": 1.46, "vase": 1.28, "piggy_bank": .96,
+	"mp3": .69, "radio": 1.19, "tea_kettle": 1.08, "mug": .72,
+	"bottle": .89, "compass": .74, "toy_boat": 1.31, "toy_duck": .92,
+	"camera": .94, "alarm_clock": .84, "lantern": 1.21, "seashell_frame": 1.01,
+	"tin_box": .86, "book": .98, "spool": .78, "watering_can": 1.38
+}
+
+static func find_span(item_id: String) -> float:
+	var key := str(Items.get_item(item_id).base_id).trim_prefix("keepsake_")
+	return float(FIND_SPANS.get(key, 1.0))
+
 const HOME_AIM_RADIUS := 0.15
 const AUTHORED_GAP := 0.025
 const AUTHORED_EXCLUSION_SQUARED := 3.0 * 3.0
@@ -246,14 +259,15 @@ func _queue_authored_sites() -> void:
 
 func _make_find(item_id: String) -> RigidBody3D:
 	if not _home or _map_id != Snapshot.HOME_MAP_ID: return Body.make(item_id, true)
-	return Body.make(item_id, true, Items.collectible_display_span(item_id))
+	return Body.make(item_id, true, find_span(item_id))
 
 func _spawn_authored(marker: Marker3D) -> void:
 	if not is_instance_valid(marker): return
 	var item_id := str(marker.get_meta("item_id", ""))
 	var body := _make_find(item_id)
 	if body == null: return
-	var plan := _authored_plan(body, marker.global_transform)
+	body.call("rest_on_face", str(marker.get_meta("resting_face", "")))
+	var plan := _authored_plan(body, marker.global_transform, str(marker.get_meta("room", "")))
 	if not plan.has("pose"):
 		push_warning("Home keepsake has no safe authored placement: %s (%s)" % [item_id, plan.reason])
 		body.free()
@@ -263,12 +277,12 @@ func _spawn_authored(marker: Marker3D) -> void:
 	body.set_meta("keepsake_stand", plan.stand)
 	_add_body(body, plan.pose, Snapshot.AUTHORED_SLOT, true)
 
-func _authored_plan(body: RigidBody3D, authored: Transform3D) -> Dictionary:
+func _authored_plan(body: RigidBody3D, authored: Transform3D, room: String) -> Dictionary:
 	if not authored.is_finite(): return {"reason": "invalid marker transform"}
 	# Check the exact authored column and level. Never fall through to a different storey.
 	var point := authored.origin
 	var hit := _static_ray(point + Vector3.UP * 0.55, point - Vector3.UP * 0.18)
-	if not _road_hit(hit, 0.92): return {"reason": "marker is not over an open street surface"}
+	if not _site_hit(hit, 0.92, room): return {"reason": "marker is not above its designated surface"}
 	var support: Vector3 = hit.position
 	if absf(support.y - point.y) > 0.17: return {"reason": "street support outside the authored level tolerance"}
 	var normal: Vector3 = hit.normal
@@ -276,7 +290,7 @@ func _authored_plan(body: RigidBody3D, authored: Transform3D) -> Dictionary:
 	var envelope: Dictionary = body.placement_envelope()
 	var bounds: AABB = envelope.bounds
 	var pose := _seated_pose(support, normal, authored.basis, bounds, AUTHORED_GAP)
-	if not _envelope_supported(pose, bounds, true):
+	if not _envelope_supported(pose, bounds, true, room):
 		return {"reason": "an edge overhangs the street or intersects a step"}
 	if not _envelope_clear(pose, envelope): return {"reason": "item envelope overlaps the scene"}
 	var target: Vector3 = body.call("focus_at", pose)
@@ -288,14 +302,14 @@ func _seated_pose(support: Vector3, normal: Vector3, facing: Basis, bounds: AABB
 	var basis := Basis(normal.cross(front_axis).normalized(), normal, front_axis)
 	return Transform3D(basis, support + Vector3.UP * ((gap - bounds.position.y) / normal.y))
 
-func _envelope_supported(pose: Transform3D, bounds: AABB, road_only: bool) -> bool:
+func _envelope_supported(pose: Transform3D, bounds: AABB, fixed_site: bool, room := "") -> bool:
 	# Check the enlarged visible footprint, not just the centre ray or the primitive collider.
 	for x: float in [bounds.position.x, bounds.end.x]:
 		for z: float in [bounds.position.z, bounds.end.z]:
 			var edge := pose * Vector3(x, bounds.position.y, z)
 			var hit := _static_ray(edge + Vector3.UP * 0.18, edge - Vector3.UP * 0.22)
 			if hit.is_empty() or float(hit.normal.y) < 0.87 or absf(edge.y - float(hit.position.y)) > 0.11: return false
-			if road_only and not _road_hit(hit, 0.87): return false
+			if fixed_site and not _site_hit(hit, 0.87, room): return false
 	return true
 
 func _envelope_clear(pose: Transform3D, envelope: Dictionary) -> bool:
@@ -307,10 +321,14 @@ func _envelope_clear(pose: Transform3D, envelope: Dictionary) -> bool:
 	query.margin = 0.008
 	return _space().intersect_shape(query, 1).is_empty()
 
-func _road_hit(hit: Dictionary, slope: float) -> bool:
+func _site_hit(hit: Dictionary, slope: float, room: String) -> bool:
 	var collider := hit.get("collider") as StaticBody3D
-	return is_instance_valid(collider) and collider.get_meta("collision_role", "") == "city_road" \
-		and float(hit.normal.y) >= slope
+	if not is_instance_valid(collider) or float(hit.normal.y) < slope: return false
+	var role: String = collider.get_meta("collision_role", "")
+	if room.is_empty(): return role == "city_road"
+	# Require the named explorable building at the authored floor, including all four corners.
+	var assembly := _map.get_node_or_null(NodePath(str(collider.get_meta("proxy_assembly_path", ""))))
+	return role == "city_structure" and assembly != null and assembly.name == room and assembly.has_meta("door")
 
 func _authored_stand(target: Vector3) -> Vector3:
 	# Only the swimmer's centre is height-clamped. A low set of items can be reached
@@ -334,6 +352,9 @@ func _spawn_slot(slot: int) -> void:
 	if item_id.is_empty(): return
 	var body := _make_find(item_id)
 	if body == null: return
+	if _home and _map_id == Snapshot.HOME_MAP_ID:
+		var rest := _rng(_map_id, _day, slot, "resting_face")
+		body.call("rest_on_face", ["", "", "side", "left", "back"][rest.randi_range(0,4)])
 	var rng := _rng(_map_id, _day, slot, "position")
 	var anchor := _anchor(slot)
 	for sample in SAMPLES_PER_SLOT:
@@ -508,6 +529,13 @@ func _set_near(body: RigidBody3D) -> void:
 
 func pickup_hint() -> String:
 	return _hint if is_instance_valid(_near) and _can_interact() else ""
+
+func pickup_anchor() -> Vector3:
+	if pickup_hint().is_empty(): return Vector3.INF
+	var bounds: AABB = _near.call("visual_bounds")
+	var world_bounds: AABB = _near.global_transform * bounds
+	var focus := _body_focus(_near)
+	return Vector3(focus.x, maxf(world_bounds.end.y, focus.y) + 0.26, focus.z)
 
 func _pick_near() -> void:
 	if not is_instance_valid(_near): return

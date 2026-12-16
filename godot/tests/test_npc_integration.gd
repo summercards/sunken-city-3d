@@ -1,5 +1,7 @@
 extends SceneTree
 ## 正式 main 集成；只由隔离 runner 执行。另两个入口复用本脚本的夹具和断言。
+const Ticket = preload("res://src/goals/return_ticket.gd")
+const Ports = preload("res://src/npc/npc_world_ports.gd")
 const Save = preload("res://src/save/save_game.gd")
 const Codec = preload("res://src/npc/npc_save_codec.gd")
 const Catalog = preload("res://src/npc/npc_catalog.gd")
@@ -15,6 +17,10 @@ var world
 var harbor
 var provider
 var roof_provider
+var tunnel_site
+var street_provider
+var upper_provider
+var authored_tunnel_transform := Transform3D.IDENTITY
 var sea_provider
 var sea_site
 var garden_site
@@ -31,7 +37,6 @@ var authored_provider_transform := Transform3D.IDENTITY
 var profile_before: Dictionary = {}
 var slot_before: Dictionary = {}
 var completions: Array = []
-var arrivals: Array = []
 var actor_states: Array[String] = []
 var held_keys: Dictionary = {}
 var completed_sections: Array[String] = []
@@ -52,7 +57,7 @@ func start_run() -> void:
 		check(false, "测试未收尾，最后阶段=" + active_section)
 		if is_instance_valid(main) and main.is_inside_tree():
 			printerr("[", marker, "-watchdog] actor=", main.actor_controller.snapshot(),
-				" boat=", main.boat.global_position, " remaining=", main.boat.remaining_distance(),
+				" boat=", main.boat.global_position, " drive=", main.boat.drive_dir, " velocity=", main.boat.velocity,
 				" npc=", world.world_snapshot())
 		print("[%s] %d checks, %d failures" % [marker, checks, failures])
 		quit(1))
@@ -86,9 +91,8 @@ func until(predicate: Callable, seconds: float, label: String) -> bool:
 			" zone=", state.current_zone, " target=", main.interactor.target, " blocked=", main.interactor.last_blocked,
 			" toast=", main.hud._toast.text, " npc=", world.world_snapshot())
 		printerr("[", marker, "-boat-state] position=", main.boat.global_position,
-			" remaining=", main.boat.remaining_distance(), " route=", main.boat.route,
-			" wp=", main.boat._wp, " velocity=", main.boat._vel,
-			" speed_actual=", main.boat._speed_actual, " processing=", main.boat.is_processing(),
+			" drive=", main.boat.drive_dir, " velocity=", main.boat.velocity,
+			" still=", main.boat.is_still(), " shore=", main.boat.shore_contact(),
 			" process_frames=", Engine.get_process_frames(), " physics_frames=", Engine.get_physics_frames(),
 			" fps=", Engine.get_frames_per_second())
 	return false
@@ -107,10 +111,11 @@ func send(code: int, pressed: bool, continuous := false) -> void:
 		root.push_input(event, true)
 
 func key(code: int) -> void:
-	send(code, true)
-	await process_frame
-	send(code, false)
-	await process_frame
+	# Interactor 在物理帧轮询 E，Q 和对白按钮接收 viewport 事件。
+	send(code, true, code == KEY_E)
+	await frames(4 if code == KEY_E else 2)
+	send(code, false, code == KEY_E)
+	await frames()
 
 func click(point: Vector2) -> void:
 	var motion := InputEventMouseMotion.new()
@@ -163,6 +168,12 @@ func boot() -> bool:
 	main = packed.instantiate()
 	harbor = main.get_node_or_null("World/SeaStructures/rooftop_ranch")
 	roof_provider = main.get_node_or_null("World/SeaStructures/rooftop_ranch/NpcStations")
+	tunnel_site = main.get_node_or_null("World/SeaStructures/tunnel_floor_01")
+	if not check(tunnel_site != null, "正式 main 包含隧道区 01"): return false
+	street_provider = tunnel_site.get_node_or_null("StreetResidentStations")
+	upper_provider = tunnel_site.get_node_or_null("UpperResidentStations")
+	if not check(street_provider != null and upper_provider != null, "隧道区上下两层各有独立站点"): return false
+	authored_tunnel_transform = tunnel_site.transform
 	sea_site = main.get_node_or_null("World/SeaStructures/floating_shop")
 	sea_provider = main.get_node_or_null("World/SeaStructures/floating_shop/Objects/NpcStations")
 	garden_site = main.get_node_or_null("World/SeaStructures/neon_garden_quarter")
@@ -205,6 +216,7 @@ func boot() -> bool:
 	var actual: Dictionary = harbor.landing_point("main").data()
 	check(zones.landing("rooftop_ranch", "main") == actual, "Zones 泊位数据来自真实天台 TSCN，不用 JSON 旧坐标")
 	check(world.service == main.npc_service and world.actors.size() == 7, "七人由正式唯一 NpcService 装配")
+	check(main._zone_nodes.get("tunnel_floor_01") == tunnel_site and tunnel_site.transform.is_equal_approx(authored_tunnel_transform), "隧道按手摆场景注册")
 	check_rooftop_anchors()
 	return true
 
@@ -215,31 +227,39 @@ func check_rooftop_anchors() -> void:
 	var anchors: Dictionary = roof_provider.anchor_snapshot()
 	var area = harbor.get_node("WalkAreas/Walk_rooftop_ranch_access")
 	var markers: Array = roof_provider.find_children("*", "Marker3D", true, false)
-	check(markers.size() == 25, "天台五站台保留25个作者 Marker")
-	check(anchors.size() == 25 and roof_provider.get_child_count() == 5, "天台25锚点全部有效")
-	for site_provider in [garden_provider, left_roof_provider]:
+	check(markers.size() == 15, "天台三站台保留15个作者 Marker")
+	check(anchors.size() == 15 and roof_provider.get_child_count() == 3, "天台15锚点全部有效")
+	for site_provider in [garden_provider, left_roof_provider, street_provider, upper_provider, sea_provider]:
 		var site_anchors: Dictionary = site_provider.anchor_snapshot()
-		var deck = garden_site.get_node(site_provider.walk_path)
+		var site = site_provider.get_node(site_provider.zone_path)
+		var deck = site.get_node(site_provider.walk_path)
 		check(site_anchors.size() == 5, "独立派生面5锚点有效 " + str(site_provider.name))
 		for point_marker: Marker3D in site_provider.find_children("*", "Marker3D", true, false):
 			var station = point_marker.get_parent()
 			var kind := str(point_marker.name).to_lower()
 			var anchor_id := str(station.name) if kind == "home" else str(station.name) + "_" + kind
+			if kind == "work": anchor_id = str(station.get_meta("work_anchor_id", anchor_id))
 			if not check(site_anchors.has(anchor_id), "作者 Marker 可解析 " + anchor_id): continue
 			var anchor: Dictionary = site_anchors[anchor_id]
 			check(point_marker.global_position.distance_to(anchor.position) <= 0.05,
 				"锚点无 height mismatch " + anchor_id)
-			check(anchor.support_validated and anchor.ground == deck
+			check(anchor.zone_id == site.zone_id and anchor.ground_space == site.ground_space
+				and anchor.support_validated and anchor.ground == deck
 				and deck.contains_position(anchor.position, 0.05), "锚点支撑于所属实际派生面 " + anchor_id)
+			if site == tunnel_site:
+				var street: bool = site_provider == street_provider
+				check(anchor.npc_id == ("npc_nan_zhi" if street else "npc_hua_yi")
+					and deck == tunnel_site.get_node("SecondFloor" if street else "UpperGreenFloor")
+					and not floor_hit(anchor.position, site).is_empty(), "隧道居民楼层及实体支撑 " + anchor_id)
 	check(sea_provider.anchor_snapshot().size() == 5, "浮店5锚点有效")
-	check(provider.anchor_snapshot().size() == 40, "天台25 + 浮店5 + 菜园桥5 + 左楼顶5 聚合40锚点")
+	check(provider.anchor_snapshot().size() == 40, "天台15 + 隧道两层10 + 浮店5 + 菜园桥5 + 左楼顶5 聚合40锚点")
 	for point_marker: Marker3D in markers:
 		var station = point_marker.get_parent()
 		var kind := str(point_marker.name).to_lower()
 		var anchor_id := str(station.name) if kind == "home" else str(station.name) + "_" + kind
 		if kind == "work": anchor_id = str(station.get_meta("work_anchor_id", anchor_id))
 		check(anchors.has(anchor_id) and anchors[anchor_id].position.distance_to(point_marker.global_position) < 0.05
-			and grass_support(point_marker.global_position), "手摆 Marker 本身位于真实草地且未被运行时吸附替代 " + anchor_id)
+			and roof_support(point_marker.global_position), "手摆 Marker 本身位于真实铺面且未被运行时吸附替代 " + anchor_id)
 	var owners := {}
 	for anchor in anchors.values():
 		var point: Vector3 = anchor.position
@@ -247,8 +267,7 @@ func check_rooftop_anchors() -> void:
 		check(anchor.zone == "rooftop_ranch" and anchor.zone_id == "rooftop_ranch"
 			and anchor.ground == area and anchor.ground_space == harbor.ground_space
 			and harbor.area_at(point, 0.05) == area, "锚点复用原天台 ground/ground_space " + anchor.anchor_id)
-		check(absf(harbor.to_local(point).y - harbor.ROOF_Y) < 0.05
-			and grass_support(point), "锚点位于真实天台草皮而非消防梯或水面 " + anchor.anchor_id)
+		check(roof_support(point), "锚点位于真实天台铺面而非消防梯或水面 " + anchor.anchor_id)
 		check(roof_provider.resolve_anchor(anchor.anchor_id) == anchor, "稳定ID解析回同一天台锚点 " + anchor.anchor_id)
 	for id in Catalog.ids():
 		check(Catalog.get_npc(id).display_name == NAMES[id] and world.actor(id).display_name == NAMES[id], "正式目录与世界姓名一致 " + id)
@@ -258,55 +277,71 @@ func check_rooftop_anchors() -> void:
 			var muhe_routes: Array = []
 			for rule in Catalog.get_npc(id).get("schedule", []):
 				muhe_routes.append(str(rule.anchor))
-			check(not muhe_routes.has("anchor_planter") and muhe_routes.has("residence_garden_bridge_work"),
+			check(not muhe_routes.has("anchor_planter") and muhe_routes.has("residence_garden_bridge_social")
+				and muhe_routes.has("residence_garden_bridge_door") and owners.has(id),
 				"豆豆的日程锚点已指向霓虹花园菜园桥 " + id)
 			continue
-		check(owners.has(id) == (id != "npc_bao_he" and id != "npc_luo_yan"),
-			"天台仅四位当前居民及豆豆保留站台，船老大与阿店无旧站台 " + id)
+		check(owners.has(id) == (id in ["npc_ji_chen", "npc_bai_shi"]),
+			"天台仅阿海、灯伯及豆豆保留站台 " + id)
 	for anchor in sea_provider.anchor_snapshot().values():
 		check(anchor.npc_id == "npc_bao_he" and anchor.zone_id == "sea_supply"
 			and anchor.ground_space == sea_site.ground_space and anchor.support_frame == sea_site.get_node("Objects")
 			and anchor.position.distance_to(anchor.ground.surface_point(anchor.position)) < 0.003,
 			"阿店锚点复用浮店支撑 " + anchor.anchor_id)
-	check(provider.home_labels().size() == 8, "七人标签来自聚合 provider（天台5+浮店1+菜园桥1+左楼顶1，含豆豆保留站台）")
+	check(provider.home_labels().size() == 8, "七人标签来自聚合 provider（天台3+隧道2+浮店1+菜园桥1+左楼顶1，含豆豆保留站台）")
 
-func grass_support(point: Vector3) -> bool:
-	var grass = harbor.get_node("Models/ORF3_中央草皮基底")
-	for mesh: MeshInstance3D in grass.find_children("*", "MeshInstance3D", true, false):
-		if mesh.mesh == null or not mesh.is_visible_in_tree(): continue
-		var inverse := mesh.global_transform.affine_inverse()
-		var start: Vector3 = inverse * (point + Vector3.UP * 0.10)
-		var end: Vector3 = inverse * (point - Vector3.UP * 0.10)
-		var faces := mesh.mesh.get_faces()
-		for index in range(0, faces.size(), 3):
-			if Geometry3D.segment_intersects_triangle(start, end, faces[index], faces[index + 1], faces[index + 2]) != null: return true
-	return false
+func floor_hit(point: Vector3, site: Node3D) -> Dictionary:
+	# 日程 Marker 要有所属楼板；不能假设每个标记同时是可恢复的玩家站位。
+	var ray := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.10, point - Vector3.UP * 0.10, 8192)
+	var hit := root.world_3d.direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or hit.normal.y <= 0.96 or not site.is_ancestor_of(hit.collider): return {}
+	return hit
 
-func landing_fixture(zone_id: String) -> bool:
-	var landing: Dictionary = main._zone_nodes[zone_id].landing_point("main").data()
-	var game := {"zone": zone_id, "landing": "main", "mode": 0, "far_sea": state.far_sea_unlocked,
-		"boat": [landing.boatPark[0], landing.boatPark[1], landing.boatPark[2], landing.boatYaw], "player": landing.landStand.duplicate()}
+func solid_footing(point: Vector3, site: Node3D) -> bool:
+	# 只测建筑层；正在站点上的居民不能被误当作楼板或障碍物。
+	var hit := floor_hit(point, site)
+	if hit.is_empty(): return false
+	var space := root.world_3d.direct_space_state
+	var capsule := main.player.get_node("BodyCollision") as CollisionShape3D
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = capsule.shape
+	# 西翼台阶和标注楼层略有高差，胶囊底面以实际命中的楼板为准。
+	query.transform = Transform3D(Basis.IDENTITY, hit.position + Vector3.UP * 0.02) * capsule.transform
+	query.collision_mask = 8192
+	var blocked := space.intersect_shape(query, 1)
+	if not blocked.is_empty(): print("[npc-capsule] point=", point, " hit=", hit, " blocker=", blocked[0].collider.get_path())
+	return blocked.is_empty()
+
+func roof_hub() -> Vector3:
+	return harbor.get_node("RepairPrompts/east").global_position
+
+func roof_support(point: Vector3) -> bool:
+	return point.y > harbor.landing_point("main").stand_position().y + 2.0 \
+		and harbor.area_at(point, 0.05) == harbor.get_node("WalkAreas/Walk_rooftop_ranch_access") \
+		and solid_footing(point, harbor)
+
+func landing_fixture(zone_id: String, feet := Vector3.INF) -> bool:
+	var berth := zone_id if zone_id == "tunnel_floor_01" else "main"
+	var landing: Dictionary = main._zone_nodes[zone_id].landing_point(berth).data()
+	var stand: Array = [feet.x, feet.y, feet.z] if feet.is_finite() else landing.landStand.duplicate()
+	var game := {"zone": zone_id, "landing": berth, "mode": 0, "far_sea": state.far_sea_unlocked,
+		"boat": [landing.boatPark[0], landing.boatPark[1], landing.boatPark[2], landing.boatYaw], "player": stand}
 	var reason: String = main.validate_world_state(game)
-	if not check(reason == "", "landStand 夹具通过正式世界验证 " + zone_id + "：" + reason):
+	if not check(reason == "", "岸上夹具通过正式世界验证 " + zone_id + "：" + reason):
 		report_landing(zone_id)
 		return false
 	main.restore_world_state(game)
-	return check(state.current_zone == zone_id and main.actor_controller.mode() == 0, "通过主场景恢复 landStand " + zone_id)
+	var expected := Vector3(stand[0], stand[1], stand[2])
+	return check(state.current_zone == zone_id and main.actor_controller.mode() == 0
+		and main.player.global_position.distance_to(expected) < 0.05, "按已验证的站位恢复、不回退别处 " + zone_id)
 
 func report_landing(zone_id: String) -> void:
-	var zone = main._zone_nodes[zone_id]
-	var landing: Dictionary = zone.landing_point("main").data()
-	var park := Vector2(float(landing.boatPark[0]), float(landing.boatPark[2]))
-	var stand := Vector3(float(landing.landStand[0]), float(landing.landStand[1]), float(landing.landStand[2]))
-	var blockers: Array = []
-	for shape: Dictionary in main._water_shapes() + main.building_world.water_shapes(main.building.query()):
-		var offset := park - Vector2(float(shape.x), float(shape.z))
-		var hx := float(shape.hx) + 0.9
-		var blocked := offset.length() <= hx if bool(shape.get("round", false)) else absf(offset.x) <= hx and absf(offset.y) <= float(shape.get("hz", shape.hx)) + 0.9
-		if blocked: blockers.append(shape)
-	print("[npc-landing-probe] zone=", zone_id, " landing=", landing,
-		" stand_area=", zone.area_at(stand, 0.5), " park_open=", main._is_open_water(park.x, park.y),
-		" start_open=", main._is_open_water(main.boat.position.x, main.boat.position.z), " blockers=", blockers)
+	var berth := zone_id if zone_id == "tunnel_floor_01" else "main"
+	var landing = main._zone_nodes[zone_id].landing_point(berth)
+	var park: Node3D = landing.get_node("BoatPark")
+	print("[npc-landing-probe] zone=", zone_id, " landing=", landing.data(),
+		" feet=", main._berth_transfer.safe_feet(main.player, landing.stand_position(), 0.45, 0.45),
+		" hull_clear=", main.boat.hull_clear_at(Transform3D(Basis(Vector3.UP, park.global_rotation.y), park.global_position)))
 
 func aim(point: Vector3, distance := 22.0) -> void:
 	main.cam.follow_enabled = false
@@ -323,31 +358,234 @@ func walk_to(point: Vector3, label: String) -> bool:
 	if not check(site != null, label + " 当前区块存在"): return false
 	var area = site.area_at(point, 0.5)
 	if not check(area != null, label + " 目标有实际支撑面"): return false
-	if not check(not site.ground_space.native_route(main.player.global_position, point).is_empty(), label + " 有正式路线"): return false
 	var start: Vector3 = main.player.global_position
-	if not check(main._start_walk(area, point), label + " 正式 ActorController 接受移动"): return false
+	var heave_start: float = sea_site.get_node("Objects").position.y
+	var route: Array = site.ground_space.native_route(start, point)
+	if not check(not route.is_empty(), label + " 有正式路线 " + str([start, point])): return false
+	if site == harbor and absf(start.y - point.y) > 2.0:
+		# 原生路径在上层出口贴着栏杆切角。按 v014 两段坡道的局部中线转向，
+		# 仍要求起终点原生连通，并逐帧验证胶囊真正走完，反向同路下楼。
+		var stairs: Node3D = harbor.get_node("Models/Access_Stairs_124")
+		var turns: Array[Vector3] = []
+		for local: Vector3 in [Vector3(-0.72, 0.10, 3.45), Vector3(-0.72, 0.281, 2.44),
+			Vector3(-0.72, 1.73, -2.14), Vector3(0.72, 1.73, -2.14), Vector3(0.72, 3.19129, 2.38),
+			Vector3(-2.5, 3.19129, 2.41), Vector3(-2.5, 3.19129, 3.51)]:
+			turns.append(stairs.to_global(local))
+		if start.y > point.y: turns.reverse()
+		route = [start] + turns + [point]
+	elif site == tunnel_site:
+		var crossing: Node3D = site.get_node("StreetAndRail/rail_crossing_318")
+		var stairs: Node3D = site.get_node("StreetAndRail/StairCoreWalkPatch")
+		if crossing.to_local(start).x > 0.0 and crossing.to_local(point).x < 0.0:
+			# 烘焙路线从轨床斜切台沿，又穿过店铺东墙。走平交道中心、西侧步道，
+			# 绕到临街露台的实际门洞。这里只给转向点，所有位移仍由角色胶囊完成。
+			var shop: Node3D = site.get_node("StreetAndRail/west_shop_267")
+			route = [start, crossing.to_global(Vector3(6.5, 0.2, 0)), crossing.to_global(Vector3(-2.5, 0.2, 0)),
+				shop.to_global(Vector3(4.05, 0, 4.49)), shop.to_global(Vector3(-1.25, 0.051, 4.49)), point]
+		elif point.y - start.y > 2.0:
+			# 西翼折返梯两侧均有实体栏杆。沿梯面中线转向，中途不停步、不改楼层。
+			route = [start, stairs.to_global(Vector3(-0.82, 0.24, 2.65)), stairs.to_global(Vector3(-0.82, 2.79, -1.55)),
+				stairs.to_global(Vector3(0.82, 2.79, -1.55)), stairs.to_global(Vector3(0.82, 5.34, 2.65)), point]
+	# 只接管 Main 的按键采样，逐物理帧交给正式控制器；路线不直接写角色位置。
+	var controller = main.actor_controller
+	var processing: bool = main.is_physics_processing()
+	main.set_physics_process(false)
+	var delta := Engine.time_scale / float(Engine.physics_ticks_per_second)
 	var supported := true
+	var moved := false
 	var max_step := 0.0
-	var previous: Vector3 = start
+	var previous := start
+	var index := 1
+	var stalled := 0
 	var deadline := Time.get_ticks_msec() + 40000
-	while main.actor_controller.walking() and Time.get_ticks_msec() < deadline:
-		await frames(1)
+	while Time.get_ticks_msec() < deadline and stalled < 90:
+		await physics_frame
+		var intent := Vector3.ZERO
+		while index < route.size():
+			var offset: Vector3 = route[index] - previous
+			if site == sea_site: offset.y += sea_site.get_node("Objects").position.y - heave_start
+			var flat := Vector3(offset.x, 0.0, offset.z)
+			if flat.length() < 0.14 and absf(offset.y) < 0.23:
+				index += 1
+				continue
+			intent = flat
+			break
+		controller.set_move_intent(intent)
+		moved = moved or controller.walking()
+		controller.tick(delta)
 		var now: Vector3 = main.player.global_position
 		supported = supported and site.area_at(now, 0.55) != null
 		max_step = maxf(max_step, now.distance_to(previous))
+		stalled = stalled + 1 if Vector2(now.x - previous.x, now.z - previous.z).length() < 0.001 else 0
 		previous = now
+		if index == route.size() and not controller.walking(): break
+	if index < route.size() and site == tunnel_site:
+		var blockers := []
+		for i in main.player.get_slide_collision_count():
+			var collision: KinematicCollision3D = main.player.get_slide_collision(i)
+			blockers.append([collision.get_collider().get_path(), collision.get_normal()])
+		print("[npc-tunnel-block] local=", site.to_local(previous), " goal=", site.to_local(route[index]), " collisions=", blockers)
+	controller.set_move_intent(Vector3.ZERO)
+	main.set_physics_process(processing)
+	check(moved or start.distance_to(point) < 0.14, label + " 正式 ActorController 接受移动")
 	check(supported and max_step < 0.8, label + " 全程物理支撑且无瞬移")
-	return check(main.player.global_position.distance_to(point) < 0.25 and not main.actor_controller.walking(), label + " 实际到位")
+	if site == sea_site: point.y += sea_site.get_node("Objects").position.y - heave_start
+	return check(previous.distance_to(point) < 0.25 and controller.state_id() == "ashore_idle",
+		label + " 实际到位，位置/航点序号/路线=" + str([previous, index, route]))
+
+# 在当前日程落脚面找一对隔着交互边界的站位，不能从别的楼层借点。
+func approach_points(id: String) -> Dictionary:
+	var target: Dictionary = world._routes[id].get("target", {})
+	if not check(not target.is_empty() and target.zone_id == Ticket.STOPS[id].zone, "交谈前有正确场地的日程目标 " + id): return {}
+	var body: Node3D = world.actor(id)
+	var site = main._zone_nodes[target.zone_id]
+	var base: Vector3 = main.player.global_position - body.global_position
+	base.y = 0.0
+	if site == harbor: base = roof_hub() - body.global_position
+	if base.length() < 0.1 or state.current_zone != target.zone_id: base = Vector3.BACK
+	if site == tunnel_site: base = site.global_basis.x  # 两层从店内过道接近，避免受抵达 home 时的刹停方向影响。
+	base.y = 0.0
+	for i in 32:
+		var direction := base.normalized().rotated(Vector3.UP, TAU * i / 32.0)
+		var far_point: Vector3 = main._berth_transfer.safe_feet(main.player, body.global_position + direction * 3.5, 0.45, 0.45)
+		if not far_point.is_finite() or not target.ground.contains_position(far_point, 0.05): continue
+		var near_point: Vector3 = main._berth_transfer.safe_feet(main.player, body.global_position + direction * 1.7, 0.45, 0.45)
+		if not near_point.is_finite() or not target.ground.contains_position(near_point, 0.05): continue
+		if site.ground_space.native_route(far_point, near_point).is_empty(): continue
+		return {"far": far_point, "near_offset": near_point - body.global_position}
+	check(false, "无胶囊可站且同层连通的远近位置 " + id)
+	return {}
+
+func click_resident(id: String, fixture_start: bool) -> bool:
+	await close_modals()
+	var body = world.actor(id)
+	var spot = body.get_node("NpcInteractable")
+	var zone: String = Ticket.STOPS[id].zone
+	var points := approach_points(id)
+	if points.is_empty(): return false
+	if fixture_start:
+		# 对话专项按站点切换起点；只将其后的远→近段计作实走。
+		if not landing_fixture(zone, points.far): return false
+	elif not await walk_to(points.far, "从 home 退到交互范围外 " + id): return false
+	aim(body.global_position, 13.0)
+	await frames(6)
+	if not check(state.current_zone == zone and main.player.is_on_floor() and main.actor_controller.state_id() == "ashore_idle",
+		"交谈前在目标区实际站稳 " + id): return false
+	check(body.is_visible_in_tree() and body.grounded_motion_enabled and spot.can_interact()
+		and spot.is_in_group("interactable"), "正式 actor 注册可交谈 " + id)
+	if not check(not main.interactor.is_within_reach(spot) and main._land_reach_reason(spot) != "", "远距拒绝交谈 " + id): return false
+	if not await until(func(): return main.hover.reach_reason(spot) != "", 1.0, "远距悬停门禁刷新 " + id): return false
+	var screen: Vector2 = main.cam.unproject_position(spot.focus_position() + Vector3.UP * 0.75)
+	var denied: Dictionary = main.hover._pick(screen, true)
+	if not check(denied.get("node") == spot and denied.get("barred", "") != "" and main.hover._pick(screen).get("node") != spot,
+		"远距仅可命中拒绝提示 " + id + str(denied)): return false
+	var before := completions.size()
+	var start: Vector3 = main.player.global_position
+	actor_states.clear()
+	await click(screen)
+	await frames(4)
+	check(not world.is_modal() and completions.size() == before and not main.hud.world_actions.is_open()
+		and not main.actor_controller.walking() and main.player.global_position.distance_to(start) < 0.05,
+		"远点不自动走、不弹菜单、不提交 " + id)
+	if not await walk_to(body.global_position + points.near_offset, "实际走近交谈 " + id): return false
+	await frames(3)
+	if not check(main.interactor.is_within_reach(spot) and main._land_reach_reason(spot) == "", "胶囊到达真实触发区 " + id): return false
+	if not await until(func(): return main.hover.reach_reason(spot) == "", 1.0, "近距悬停门禁刷新 " + id): return false
+	screen = main.cam.unproject_position(spot.focus_position() + Vector3.UP * 0.75)
+	var hit: Dictionary = main.hover._pick(screen)
+	print("[npc-click-probe] npc=", id, " point=", screen, " hit=", hit, " position=", body.global_position, " player=", main.player.global_position)
+	if not check(root.get_visible_rect().has_point(screen) and hit.get("type") == "spot" and hit.get("node") == spot,
+		"真实屏幕点击命中居民而非家具 " + id): return false
+	await click(screen)
+	if not await until(func(): return world.is_modal(), 5.0, "点击经 Interactor 直接交谈 " + id): return false
+	check(not main.hud.world_actions.is_open(), "点击居民不弹物体气泡 " + id)
+	check(completions.size() == before + 1 and completions.back().spot == spot
+		and completions.back().result.get("npc_id") == id, "点击恰执行一次真实居民交互 " + id)
+	check("strolling" in actor_states and "interacting" in actor_states and main.player.global_position.distance_to(start) > 0.15,
+		"经过实际步行和 interacting 而非仅打开面板 " + id)
+	return check(world.panel.panel_snapshot().npc_id == id and not main.shop_panel.is_open(), "先打开正确居民会话而非货架 " + id)
+
+func key_resident(id: String) -> bool:
+	var spot = world.actor(id).get_node("NpcInteractable")
+	var offset: Vector3 = spot.focus_position() - main.player.global_position
+	main.player.rotation.y = atan2(offset.x, offset.z)
+	await frames(12)
+	main.interactor.refresh_now()
+	for attempt in 24:
+		if main._near_action().get("node") == spot: break
+		await key(KEY_Q)
+	if not check(main._near_action().get("node") == spot and main.interactor.target == spot
+		and main.interactor.is_within_reach(spot), "Q 选择居民且 E 不指向其它物件 " + id): return false
+	var before := completions.size()
+	await key(KEY_E)
+	if not await until(func(): return world.is_modal(), 5.0, "实体 E 打开 " + id): return false
+	check(completions.size() == before + 1 and completions.back().spot == spot
+		and completions.back().result.get("npc_id") == id, "E 经 Interactor 恰执行一次 " + id)
+	return check(world.panel.panel_snapshot().npc_id == id and world.panel._title.text.begins_with(NAMES[id])
+		and main.hud.dialogue.panel.visible and not main.hud.world_actions.is_open(), "E 与点击保持同一对话入口及姓名 " + id)
+
+func hail_resident(id: String) -> bool:
+	# 无上楼通路：仅用船位夹具，不计为航程、登陆或职业入口。
+	await close_modals()
+	var body: Node3D = world.actor(id)
+	var code := KEY_H if id == Ticket.GARDENER else KEY_J
+	if not check(Ticket.HAIL_RADIUS.has(id) and body.is_visible_in_tree() and npc_supported(id), "隔水目标在实际站点 " + id): return false
+	var water := Vector3.INF
+	for i in 32:
+		var candidate := body.global_position + Vector3.BACK.rotated(Vector3.UP, TAU * i / 32.0) * 13.0
+		candidate.y = main.boat.WATER_LEVEL
+		if main.navigation.is_geometric_water(candidate.x, candidate.z) and main.boat.hull_clear_at(Transform3D(Basis.IDENTITY, candidate)) \
+			and main.props.nearest_crate(candidate, main.props.PICKUP_RADIUS).is_empty():
+			water = candidate
+			break
+	if not check(water.is_finite(), "存在不占岸且无拾取物的停船水面 " + id): return false
+	main.actor_controller.restore_pose({"mode": 1})
+	main.boat.place_at(water, 0.0)
+	main.cam.restore_follow(main.player)
+	main.cam.apply_pose()
+	await frames(18)
+	if not await until(func(): return main._can_hail(id) and main._pick_phase == main.PICK_PHASE_IDLE, 8.0, "停稳可喊话 " + id): return false
+	var service = main.npc_service
+	var before: Dictionary = service.to_dict()
+	await key(code)
+	if not check(world.is_modal() and world.panel.session.npc_id == id, "H/J 选择正式居民 " + id): return false
+	var intro: Dictionary = service.dialogue_state()
+	for action in ["function", "vendor", "gifts", "requests", "chat", "relay", "program"]:
+		check(not world.panel.session.command(action).ok and service.dialogue_state() == intro,
+			"隔水对话拒绝操作且不中断初见 " + action + " " + id)
+	await key(KEY_ESCAPE)
+	check(not world.is_modal() and service.to_dict() == before and not service.has_talked(id), "取消初见不提交 " + id)
+	await key(code)
+	for index in 3:
+		var page: Dictionary = service.dialogue_state()
+		if not check(page.active and page.dialogue_id == id + "_intro" and page.total == 3 and page.index == index,
+			"隔水初见三页 " + id + str(index)): return false
+		if page.typing: await key(KEY_ENTER)
+		check(not service.has_talked(id) and not service.dialogue_state().typing, "补全不结算 " + id)
+		await key(KEY_ENTER)
+	check(not world.is_modal() and service.has_talked(id) and service.to_dict().graph.affinity[id] == before.graph.affinity[id] + 16,
+		"读完初见关闭，结算一次 " + id)
+	var after: Dictionary = service.to_dict()
+	await key(code)
+	var daily: Dictionary = service.dialogue_state()
+	if not check(world.is_modal() and world.panel.session.npc_id == id and daily.active and daily.total == 1,
+		"隔水再谈只读一条日常 " + id): return false
+	var lines: Array = Catalog.dialogue_for(id).daily.filter(func(entry): return entry.id == daily.dialogue_id)
+	check(lines.size() == 1 and (daily.page.text == lines[0].text or daily.page.text in lines[0].variants)
+		and main.hud.dialogue.line_label.text == daily.page.text and main.hud.dialogue.choice_buttons.is_empty(),
+		"隔水日常为本人正式台词，没有额外入口 " + id)
+	if not await finish_dialogue(): return false
+	return check(not world.is_modal() and service.to_dict() == after and not main.npc_career_panel.is_open() and not main.shop_panel.is_open()
+		and main.actor_controller.state_id() == "boat_idle" and main.boat.global_position.distance_to(water) < 0.05,
+		"日常读完关掉、不重复计分、原船不漂移且不开放服务 " + id)
 
 func npc_press(action: String, id := "") -> bool:
-	if action in ["talk", "profile", "topics", "events", "gifts", "requests", "relationships"]:
-		var visible := false
-		for candidate: Button in world.panel._buttons:
-			if candidate.get_meta("npc_action", "") == action: visible = true
-		if not visible:
-			if not await finish_dialogue(): return false
-			if not await npc_press("chat"): return false
-			await process_frame
+	if action in ["profile", "topics", "events", "gifts", "requests", "relationships"]:
+		if not await finish_dialogue(): return false
+		if world.panel.session.section == "home":
+			if action in ["events", "relationships"] and not await npc_press("profile"): return false
+			if action == "topics":
+				if not await npc_press("chat") or not await finish_dialogue(): return false
 	for button: Button in world.panel._buttons:
 		if button.get_meta("npc_action", "") == action and (id == "" or button.get_meta("npc_payload", {}).get("id", "") == id):
 			if not check(not button.disabled, "NPC 按钮可用 " + action + " " + id): return false
@@ -365,6 +603,7 @@ func career_press(command: String, event_id := "") -> bool:
 			return true
 	return check(false, "缺少实际职业按钮 " + command + " " + event_id)
 
+## 业务/存档专项的 presenter 入口，不作为地理可达证据。
 func open_npc(id: String) -> bool:
 	await close_modals()
 	return check(world.open_npc(id).get("ok", false), "正式 presenter 打开 " + id)
@@ -438,7 +677,7 @@ func run() -> void:
 	await transactions_and_stories()
 	section("careers")
 	await careers()
-	for required in ["travel", "three-site-stations", "six-click-e", "sea-supply-travel", "transactions-stories", "careers"]:
+	for required in ["travel", "shore-homes", "five-click-e", "two-hails", "sea-supply-travel", "transactions-stories", "careers"]:
 		check(required in completed_sections, "必测闭环完成 " + required)
 	await finish()
 
@@ -449,123 +688,75 @@ func travel() -> void:
 	await key(KEY_E)
 	if not await until(func(): return main.actor_controller.state_id() == "boat_idle", 8.0, "真实 E 上船"): return
 	if not await manual_sail_to("rooftop_ranch", "main", "手动划船到天台"): return
-	if not await until(func(): return main._landing_is_docked(), 3.0, "船壳进入天台泊位触发区"): return
+	if not await until(func(): return at_berth(harbor.landing_point("main")), 3.0, "船壳进入天台泊位触发区"): return
 	await key(KEY_E)
 	if not await until(func(): return main.actor_controller.mode() == 0 and not main.actor_controller.walking(), 8.0, "真实 E 从消防梯泊位上岸"): return
 	var stand: Vector3 = harbor.landing_point("main").stand_position()
 	check(main.player.global_position.distance_to(stand) < 0.3
 		and harbor.area_at(main.player.global_position, 0.5) != null
-		and harbor.to_local(main.player.global_position).y < harbor.ROOF_Y - 2.0, "E 上岸落在原消防梯下平台，不直接落到草地")
-	var roof: Vector3 = harbor.to_global(Vector3(0, harbor.ROOF_Y, 6))
+		and state.current_zone == harbor.zone_id and main.player.global_position.y < roof_hub().y - 2.0, "E 上岸落在消防梯下平台，不直接落到屋顶")
+	var roof := roof_hub()
 	var route: Array = harbor.ground_space.native_route(main.player.global_position, roof)
 	check(route.size() >= 4, "原 Walk_rooftop_ranch_access 路线经过消防梯和楼顶入口")
-	if not await walk_to(roof, "从原消防梯下平台真实爬至天台草地"): return
-	check(grass_support(main.player.global_position), "爬楼后角色踩在真实草皮")
+	if not await walk_to(roof, "从消防梯下平台真实爬至天台铺面"): return
+	check(roof_support(main.player.global_position), "爬楼后角色踩在真实永久铺面")
 	completed_sections.append("travel")
 
 func homes_and_interactions() -> void:
 	if state.current_zone != "rooftop_ranch" or main.actor_controller.mode() != 0 or not "travel" in completed_sections:
 		check(false, "旅行失败不能用天台瞬移掩盖"); return
-	var anchors: Dictionary = provider.anchor_snapshot()
-	var hub: Vector3 = harbor.to_global(Vector3(0, harbor.ROOF_Y, 11.5))
-	check(roof_provider.get_child_count() == 5 and anchors.size() == 40, "天台五站台与浮店、菜园桥、左楼顶聚合40锚点")
-	# 日钟冻结后等待真实 NPC 走完，不改 actor 坐标/路线。
+	if not await settle_schedules("七 NPC 真实日程落位"): return
+	var roster: Array = main.npc_service.roster()
+	var homes := 0
+	var interactions := 0
+	var hails := 0
+	var visit_order := ["npc_ji_chen", "npc_bai_shi", "npc_bao_he", "npc_nan_zhi", "npc_hua_yi", Ticket.GARDENER, Ticket.CAPTAIN]
+	roster.sort_custom(func(a, b): return visit_order.find(a.id) < visit_order.find(b.id))
+	for npc: Dictionary in roster:
+		var id: String = npc.id
+		section("走访 " + id)
+		await close_modals()
+		check(npc_supported(id) and not world.world_snapshot().residents[id].fallback,
+			"居民真实日程落位所属站点且无静默回退 " + id)
+		if id == "npc_bao_he" and not await sail_to_supply(): continue
+		if id == "npc_nan_zhi":
+			# 浮店到隧道不计入两个实航段。从正式隧道泊位起步，之后全程实走至西翼。
+			if not landing_fixture("tunnel_floor_01"): continue
+			await frames(6)
+		var anchors: Dictionary = provider.anchor_snapshot()
+		var home_id: String = provider.canonical_anchor_for_npc(npc.home_anchor, npc)
+		if not check(anchors.has(home_id) and anchors[home_id].npc_id == id, "聚合 provider 提供本人 home Marker " + id): continue
+		var home: Dictionary = anchors[home_id]
+		if Ticket.HAIL_RADIUS.has(id):
+			if check(home.zone_id == garden_site.zone_id, "隔水居民归属花园 " + id) and await hail_resident(id): hails += 1
+			continue
+		var site = main._zone_nodes.get(home.zone_id)
+		if not check(site != null and state.current_zone == home.zone_id, "玩家与 home 同属真实区块 " + id): continue
+		if site == harbor and not await walk_to(roof_hub(), "回到牧场公共路径 " + id): continue
+		if not check(not site.ground_space.route(main.player.global_position, home.position).is_empty(), "公共路径连通 home Marker " + id): continue
+		if not await walk_to(home.position, "实际走至 home Marker " + id): continue
+		homes += 1
+		if not await click_resident(id, false): continue
+		if not await finish_dialogue(): continue
+		check(main.npc_service.npc_snapshot(id).runtime.last_talk_day == main.world_clock.day, "本人实际交谈结算 " + id)
+		await close_modals()
+		if not await key_resident(id): continue
+		await close_modals()
+		if id == "npc_bao_he": await verify_heave()
+		interactions += 1
+	if check(homes == 5, "牧场两人、浮店及隧道两层各自 home 实走到达"): completed_sections.append("shore-homes")
+	if check(interactions == 5, "五位岸上居民均完成点击/实走/对白/E"): completed_sections.append("five-click-e")
+	if check(hails == 2 and hails + interactions == 7, "两位停船喊话，与近距合计七人"): completed_sections.append("two-hails")
+	await close_modals()
+
+func settle_schedules(label: String, seconds := 40.0) -> bool:
 	if not await until(func():
 		for row in world.world_snapshot().residents.values():
 			if row.remaining_waypoints > 0: return false
-		return true, 40.0, "七 NPC 真实日程落位"): return
+		return true, seconds, label): return false
+	# 停步也可能是受阻清空了路径，必须等实际运动结束再核对目标和回退状态。
 	check_current_schedules()
-	var homes := 0
-	var interactions := 0
-	var roster: Array = main.npc_service.roster()
-	# 四位天台居民先验；随后保留真实浮店航程，最后在左楼顶验证船老大。
-	var visit_order := ["npc_ji_chen", "npc_nan_zhi", "npc_bai_shi", "npc_hua_yi", "npc_mu_he", "npc_bao_he", "npc_luo_yan"]
-	roster.sort_custom(func(a, b): return visit_order.find(a.id) < visit_order.find(b.id))
-	for index in roster.size():
-		var npc: Dictionary = roster[index]
-		section("走访 " + str(npc.id))
-		# 豆豆 2026-11-08 起在霓虹花园菜园桥种菜，不在这条天台走访链上。
-		# 她的站位/点击由 test_garden_npc.gd 在真实主场景里单独验。
-		if npc.id == "npc_mu_he":
-			var garden_body = world.actor("npc_mu_he")
-			check(is_instance_valid(garden_body) and garden_body.visible
-				and not world.world_snapshot().residents["npc_mu_he"].fallback,
-				"豆豆在霓虹花园菜园桥落位且无静默回退")
-			continue
-		if npc.id == "npc_bao_he":
-			if not await sail_to_supply(): continue
-			anchors = provider.anchor_snapshot()
-			hub = sea_site.landing_point("main").stand_position()
-		if npc.id == "npc_luo_yan":
-			if not landing_fixture("neon_garden_quarter"): continue
-			hub = garden_site.landing_point("main").stand_position()
-		var row := {"id": str(npc.residence_id), "npc_id": str(npc.id)}
-		if not check(anchors.has(npc.home_anchor), "聚合 provider 提供 home Marker " + row.id): continue
-		var home: Dictionary = anchors[npc.home_anchor]
-		var site = main._zone_nodes.get(home.zone_id)
-		if not check(site != null and state.current_zone == home.zone_id, "玩家与 home 同属真实区块 " + row.id): continue
-		if not await walk_to(hub, row.id + " 回到所属场地公共路径"): continue
-		if not check(not site.ground_space.route(hub, home.position).is_empty(), "所属公共路径连通 home Marker " + row.id): continue
-		if not await walk_to(home.position, "实际走至 home Marker " + row.id): continue
-		homes += 1
-		var body = world.actor(row.npc_id)
-		check(npc_supported(row.npc_id) and not world.world_snapshot().residents[row.npc_id].fallback,
-			"居民真实日程落位所属站点且无静默回退 " + row.npc_id)
-		# 从真实站位退至三米外再点击，保留实际 approach 移动，绝不挪动 NPC。
-		var approach: Vector3 = body.global_position + (hub - body.global_position).normalized() * 3.0
-		if not await walk_to(approach, "草地交谈接近起点 " + row.id): continue
-		var spot = body.get_node("NpcInteractable")
-		check(body.is_visible_in_tree() and body.grounded_motion_enabled and spot.can_interact()
-			and spot.is_in_group("interactable"), "正式 actor 注册可交谈 " + row.npc_id)
-		aim(body.global_position)
-		await frames(3)
-		if not await until(func(): return main.hover.reach_reason(spot) == "", 1.0,
-			"切换场地后真实悬停可达性刷新 " + row.npc_id): continue
-		# NPC 交互节点是无子网格的逻辑点，正式 HoverCard 将热区抬到上半身0.75米。
-		# 脚底投影在近景下已经超出30像素热区，不能以根坐标冒充可点击位置。
-		var point: Vector2 = main.cam.unproject_position(spot.focus_position() + Vector3.UP * 0.75)
-		var hit: Dictionary = main.hover._pick(point)
-		print("[npc-click-probe] npc=", row.npc_id, " camera=", main.cam.global_position,
-			" viewport=", root.get_visible_rect(), " click=", point, " actual_hit=", hit,
-			" previous_hover=", main.hover.target, " previous_focus=", main.interactor.target,
-			" near_focus=", main.hover.keyboard_focus, " can_interact=", spot.can_interact(),
-			" reach=", main._compute_reach_reason(spot))
-		if not check(root.get_visible_rect().has_point(point) and hit.get("type") == "spot"
-			and hit.get("node") == spot, "真实点击命中 NPC 而非家具 " + row.npc_id): continue
-		var before := completions.size()
-		actor_states.clear()
-		var approach_start: Vector3 = main.player.global_position
-		await click(point)
-		if not check(not main.hud.world_actions.active, "点击NPC直接接近，不出现物体菜单"): continue
-		if not await until(func(): return world.is_modal(), 35.0, "点击交谈经实际 approach/Interactor 打开 " + row.npc_id): continue
-		check(completions.size() == before + 1 and completions.back().spot == spot
-			and completions.back().result.get("npc_id") == row.npc_id, "点击完整执行真实交互链 " + row.npc_id)
-		check("approaching" in actor_states and "interacting" in actor_states
-			and main.player.global_position.distance_to(approach_start) > 0.15, "点击确实移动且经过 approach/interacting，而非直接打开面板 " + row.npc_id)
-		check(world.panel.panel_snapshot().npc_id == row.npc_id and not main.shop_panel.is_open(), "商店居民也先打开 NPC 而非货架")
-		if not await finish_dialogue(): continue
-		check(main.npc_service.npc_snapshot(row.npc_id).runtime.last_talk_day == main.world_clock.day, "七人实际交谈结算 " + row.npc_id)
-		await close_modals()
-		var delta: Vector3 = spot.focus_position() - main.player.global_position
-		main.player.rotation.y = atan2(delta.x, delta.z)
-		await frames(12)
-		for attempt in 24:
-			if main.interactor.target == spot: break
-			await key(KEY_Q)
-		if not check(main.interactor.target == spot, "Q 可选正式 NPC，E 不指向其它物件 " + row.npc_id): continue
-		before = completions.size()
-		send(KEY_E, true, true)
-		var opened := await until(func(): return world.is_modal(), 5.0, "按住 E 真实打开 " + row.npc_id)
-		send(KEY_E, false, true)
-		if not opened: continue
-		check(completions.size() == before + 1 and completions.back().spot == spot, "E 经 Interactor 恰执行一次 " + row.npc_id)
-		check(world.panel.panel_snapshot().npc_id == row.npc_id
-			and world.panel._title.text.begins_with(NAMES[row.npc_id]), "E 保持正确 NPC 所有者与新姓名")
-		await close_modals()
-		if row.npc_id == "npc_bao_he": await verify_heave()
-		interactions += 1
-	if check(homes == 6, "四位天台居民+阿店浮店+船老大左楼顶 home 真实可达（豆豆无玩家通路）"): completed_sections.append("three-site-stations")
-	if check(interactions == 6, "六位可达居民完成点击/approach/对白/E（豆豆在花园另验）"): completed_sections.append("six-click-e")
+	return true
 
 func check_current_schedules() -> void:
 	var clock: Dictionary = main._npc_world_query()
@@ -580,17 +771,29 @@ func check_current_schedules() -> void:
 		var expected: Dictionary = main.npc_service.schedule_at(id, clock, available)
 		if not check(expected.get("ok", false), "当前时钟/天气可解析日程 " + id): continue
 		var route: Dictionary = world._routes.get(id, {})
-		check(not route.get("fallback", true), "当前日程不 fallback " + id)
+		if not check(not route.get("fallback", true), "当前日程不 fallback " + id):
+			print("[npc-schedule] ", clock, " expected=", expected, " actual=", world.world_snapshot().residents[id], " target=", route.get("target"))
 		check(route.get("requested_anchor") == expected.get("requested_anchor")
 			and route.get("action") == expected.get("action"), "实际意图匹配当前日程而非旧场地假设 " + id)
 		var target: Dictionary = route.get("target", {})
 		if not check(not target.is_empty(), "当前日程有真实目标 " + id): continue
 		var canonical: String = provider.canonical_anchor_for_npc(str(expected.anchor_id), npc)
-		check(target.get("anchor_id") == canonical and anchors.has(canonical), "当前日程锚点来自实际聚合 provider " + id)
+		if not check(target.get("anchor_id") == canonical and anchors.has(canonical), "当前日程锚点来自实际聚合 provider " + id): continue
+		var body = world.actor(id)
+		var point: Vector3 = anchors[canonical].position
+		var offset: Vector3 = body.global_position - point
+		check(body.is_visible_in_tree() and npc_supported(id) and Vector2(offset.x, offset.z).length() <= 0.035,
+			"实际胶囊到达本人日程锚点 " + id + " 偏差=" + str(offset))
+		if id == Ticket.GARDENER:
+			# 日程 Marker 在畦土面；胶囊在同 XZ 处可能由木框而非土面托起。
+			var feet := Ports.feet_on_scene(body, point)
+			print("[npc-garden-support] anchor=", canonical, " offset=", offset, " feet=", feet, " body=", body.global_position)
+			check(feet.is_finite() and absf(feet.y - body.global_position.y) <= 0.06, "豆豆脚底吻合畦边真实胶囊下扫")
 
 func npc_site_position(id: String) -> Vector3:
 	var body = world.actor(id)
 	if id == "npc_bao_he": return sea_site.get_node("Objects").to_local(body.global_position)
+	if id in ["npc_nan_zhi", "npc_hua_yi"]: return tunnel_site.to_local(body.global_position)
 	if id in ["npc_mu_he", "npc_luo_yan"]:
 		# 菜园桥与左楼顶共用作者根，但各自使用独立派生面。
 		var garden: Node3D = main.get_node("World/SeaStructures/neon_garden_quarter")
@@ -599,15 +802,20 @@ func npc_site_position(id: String) -> Vector3:
 
 func npc_supported(id: String) -> bool:
 	var body = world.actor(id)
-	if id == "npc_mu_he":
-		# 菜园桥的支撑来自从模型派生的 DerivedWalkArea，不是天台草皮。
-		var garden: Node3D = main.get_node("World/SeaStructures/neon_garden_quarter")
-		var deck: Node3D = garden.get_node("Visual/GardenBridge/WalkGardenDeck")
+	if id == Ticket.GARDENER:
+		var deck = garden_site.get_node("Visual/GardenBridge/WalkGardenDeck")
 		return deck.contains_position(body.global_position, 0.6)
-	if id == "npc_luo_yan":
+	if id == Ticket.CAPTAIN:
+		# 派生面承载路点，左楼顶实体层才承载角色。分别核对两面，不放宽 5 cm。
 		var deck = garden_site.get_node("Visual/LeftBuilding/WalkLeftRoof")
-		return deck.contains_position(body.global_position, 0.05)
-	if id != "npc_bao_he": return grass_support(body.global_position)
+		var projection: Vector3 = deck.surface_point(body.global_position)
+		if not projection.is_finite() or not deck.contains_position(projection, 0.05): return false
+		var feet := Ports.feet_on_scene(body, projection)
+		return feet.is_finite() and feet.distance_to(body.global_position) <= 0.05 and not floor_hit(feet, garden_site).is_empty()
+	if id in ["npc_nan_zhi", "npc_hua_yi"]:
+		var floor_area = tunnel_site.get_node("SecondFloor" if id == "npc_nan_zhi" else "UpperGreenFloor")
+		return floor_area.contains_position(body.global_position, 0.05) and solid_footing(body.global_position, tunnel_site)
+	if id != "npc_bao_he": return roof_support(body.global_position)
 	var area = sea_site.area_at(body.global_position, 0.05)
 	return area != null and body.global_position.distance_to(area.surface_point(body.global_position)) < 0.01
 
@@ -618,42 +826,69 @@ func sail_to_supply() -> bool:
 	await key(KEY_E)
 	if not await until(func(): return main.actor_controller.state_id() == "boat_idle", 8.0, "真实 E 从天台上船"): return false
 	if not await manual_sail_to("sea_supply", "main", "手动划船到浮店"): return false
-	if not await until(func(): return main._landing_is_docked(), 3.0, "船壳进入浮店泊位触发区"): return false
+	if not await until(func(): return at_berth(sea_site.landing_point("main")), 3.0, "船壳进入浮店泊位触发区"): return false
 	await key(KEY_E)
 	if not await until(func(): return main.actor_controller.mode() == 0 and not main.actor_controller.walking(), 8.0, "真实 E 下船进入浮店甲板"): return false
 	check(sea_site.area_at(main.player.global_position, 0.5) != null, "玩家有浮店实际甲板支撑")
 	completed_sections.append("sea-supply-travel")
 	return true
 
-## 只驱动正式 Boat 的手动方向输入。没有目的地命令、航线数组或抵达信号。
-## 测试临时停用 Main 的自动输入采样，逐物理帧提交当前画面方向，
-## 船壳扫掠和泊位 Area3D 自己决定移动与交接时机。
+func at_berth(landing: Node3D) -> bool:
+	var result: Dictionary = main._formal_berth_result(true)
+	return main._berth_transfer.hull_at_berth(main.boat, landing) and result.has("point") and result.get("node") == landing
+
+func steer(direction: Vector3) -> void:
+	# 输入是真实 Main 采样的镜头相对轴；不写船速、航向、航行状态或坐标。
+	var axes := [&"move_left", &"move_right", &"move_forward", &"move_back"]
+	var vectors := [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
+	for i in axes.size():
+		var strength: float = direction.dot(main._camera_relative(vectors[i]))
+		if strength > 0.001: Input.action_press(axes[i], strength)
+		else: Input.action_release(axes[i])
+
 func manual_sail_to(zone_id: String, landing_id: String, label: String) -> bool:
-	var landing: Node3D = main._zone_nodes[zone_id].landing_point(landing_id) as Node3D
-	var park: Vector3 = (landing.get_node("BoatPark") as Marker3D).global_position
+	section(label)
+	var landing: Node3D = main._zone_nodes[zone_id].landing_point(landing_id)
+	var park: Vector3 = landing.get_node("BoatPark").global_position
 	var start: Vector3 = main.boat.global_position
+	var course: Array[Vector3] = []
+	if zone_id == "sea_supply":
+		# 过南侧开阔水面绕过海上街机和花房，按浮店实际泊位转入。
+		var outer := park + Vector3.BACK * 11.0
+		course.append(Vector3(start.x + 30.0, start.y, outer.z))
+		course.append(outer)
+	course.append(park)
 	var max_step := 0.0
-	var previous: Vector3 = start
+	var previous := start
+	var last_progress := start
+	var stalled := 0
+	var index := 0
 	var deadline := Time.get_ticks_msec() + 110000
-	while Time.get_ticks_msec() < deadline and not main._berth_transfer.hull_at_berth(main.boat, landing):
-		var offset: Vector3 = park - main.boat.global_position
+	main.cam.restore_follow(main.boat)
+	send(KEY_SHIFT, true, true)
+	while Time.get_ticks_msec() < deadline and stalled < 240 and not at_berth(landing):
+		var offset := course[index] - previous
 		offset.y = 0.0
-		if offset.length_squared() < 0.0001: break
-		var direction := Vector2(offset.x, offset.z).normalized()
-		main.boat.set_drive(direction)
-		main.actor_controller.request_mode(GameState.Mode.SAILING)
-		max_step = maxf(max_step, main.boat.global_position.distance_to(previous))
-		previous = main.boat.global_position
-		await frames(1)
-	main.boat.release_drive()
-	for i in 90:
-		await frames(1)
-	if is_instance_valid(main.boat) and main._berth_transfer.hull_at_berth(main.boat, landing):
-		main.actor_controller.request_mode(GameState.Mode.ON_BOAT)
-		check(max_step < 0.3 and main.boat.global_position.distance_to(start) > 3.0,
-			label + " 使用船壳扫掠实际位移，不传送")
-		return true
-	return check(false, label + " 未进入目标泊位船壳触发区")
+		if index < course.size() - 1 and offset.length() < 3.0:
+			index += 1
+			continue
+		steer(offset.normalized())
+		await physics_frame
+		var now: Vector3 = main.boat.global_position
+		max_step = maxf(max_step, now.distance_to(previous))
+		previous = now
+		stalled += 1
+		if now.distance_to(last_progress) > 0.35:
+			last_progress = now
+			stalled = 0
+	steer(Vector3.ZERO)
+	send(KEY_SHIFT, false, true)
+	var contact = main.boat.shore_contact()
+	print("[npc-sail] ", label, " from=", start, " via=", course, " actual=", previous,
+		" max_step=", max_step, " contact=", contact.get_path() if is_instance_valid(contact) else "none", " berth=", main._formal_berth_result(true))
+	if not check(at_berth(landing), label + " 实际进入目标泊位船壳触发区"): return false
+	return check(max_step < 0.3 and main.boat.global_position.distance_to(start) > 3.0 and "sailing" in actor_states,
+		label + " 使用手动方向与船壳扫掠实际位移，不传送")
 
 func verify_heave() -> void:
 	var frame: Node3D = sea_site.get_node("Objects")
@@ -738,8 +973,17 @@ func transactions_and_stories() -> void:
 func build_support_platform() -> String:
 	# 平台与固定底板真实共边，培养土以其稳定ID为support；不放宽生产承载校验。
 	var extent: Vector2 = BuildingCatalog.RECIPES.platform_5x5.footprint
-	var center := Vector2(BuildingCatalog.BASE.end.x + extent.x * 0.5, 0.0)
-	var request := {"kind": "platform_5x5", "px": center.x, "pz": center.y, "py": 0.0, "turn": 0, "support": ""}
+	var request := {}
+	var reason := "无完工平台"
+	for row in BuildingCatalog.platform_rows_at_level(main.building.layout(), 0.0):
+		var rect := BuildingCatalog.footprint_rect(row)
+		for side: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN]:
+			var center := rect.get_center() + side * (rect.size + extent) * 0.5
+			request = {"kind": "platform_5x5", "px": center.x, "pz": center.y, "py": 0.0, "turn": 0, "support": ""}
+			reason = main.building.can_place(request)
+			if reason == "": break
+		if reason == "": break
+	if not check(reason == "", "正式初始底板存在合法共边位置：" + reason): return ""
 	var result: Dictionary = main.building.begin(request)
 	if not check(result.get("ok", false), "正式承载平台开工：" + str(result)): return ""
 	var id := str(result.id)
@@ -785,27 +1029,60 @@ func careers() -> void:
 	var seed_id: String = economy.farm.crop_def("lettuce").seed
 	check(economy.inventory.add(seed_id, 1).ok, "播种资源夹具")
 	var seeds: int = economy.inventory.count(seed_id)
+	# 培养土位于刚刚真实完工的平台上，按正式支撑取周围可站点。
+	var feet := Vector3.INF
+	for i in 16:
+		var target: Vector3 = plot.global_position + Vector3.BACK.rotated(Vector3.UP, TAU * i / 16.0) * 1.5
+		feet = main._berth_transfer.safe_feet(main.player, target, 0.45, 0.45)
+		if feet.is_finite(): break
+	if not check(feet.is_finite(), "新培养土周围有胶囊净空"): return
+	if not landing_fixture("zone5", feet): return
+	await frames(8)
+	main.interactor.refresh_now()
+	if not check(main.player.is_on_floor() and main.interactor.is_within_reach(plot), "玩家站在平台上、培养土在实际触发区内"): return
 	main._queue_plot_action(plot, "plant", "lettuce")
-	if not await until(func(): return economy.farm.crop_of(plot.plot_id) == "lettuce", 20.0, "正式培养土经 approach/Interactor 执行播种"): return
+	if not await until(func(): return economy.farm.crop_of(plot.plot_id) == "lettuce", 20.0, "正式培养土经近距 Interactor 执行播种"): return
 	check(economy.inventory.count(seed_id) == seeds - 1, "实际世界培养土端口播种并扣种，不由 NPC 持有作物")
 	if not await open_career("npc_nan_zhi", "building"): return
 	if not await career_press("open_building"): return
 	check(main.building_controller.active and main.building_controller.service == main.building, "建造职业路由真实 BuildingController")
-	if not await open_career("npc_bai_shi", "archive"): return
-	if not await career_press("replay_event", "route_1"): return
-	print("[npc-archive-owner] event=route_1 expected=npc_luo_yan actual=", world.panel.panel_snapshot().get("npc_id", ""),
-		" dialogue=", main.npc_service.dialogue_state())
-	check(world.panel.panel_snapshot().npc_id == "npc_luo_yan" and main.npc_service.dialogue_state().replay,
-		"档案跨域回看归属原 NPC 而非档案员")
-	var before: Dictionary = main.npc_service.to_dict()
-	# to_dict 按保存契约取消会话；重开回看再验证不重复结算。
-	await close_modals()
-	if not await open_career("npc_bai_shi", "archive"): return
-	if not await career_press("replay_event", "route_1"): return
-	if not await finish_dialogue(): return
-	check(main.npc_service.to_dict() == before, "档案实际回看不重发请求或好感")
+	if not await replay_archive(true): return
+	if not await replay_archive(): return
 	completed_sections.append("careers")
 	await close_modals()
+
+func replay_archive(cancel_early := false) -> bool:
+	if not await open_career("npc_bai_shi", "archive"): return false
+	# 进入职业前可能刚刚听完灯伯本人的新故事，从职业页开始核对只读性。
+	var service = main.npc_service
+	var before: Dictionary = service.to_dict()
+	var inventory: Dictionary = economy.inventory.to_dict()
+	var records: Array = main.npc_career_panel.panel_snapshot().view.events
+	var authors := {}
+	for entry in service.list_events():
+		if entry.completed: authors[entry.id] = entry.npc_ids[0]
+	var listed := {}
+	for row in records:
+		if row.completed: listed[row.id] = row.npc_id
+	if not check(listed == authors and listed.size() == records.size() and listed.get("route_1") == Ticket.CAPTAIN,
+		"档案只收录已完成事件，并按事件原作者署名"): return false
+	if not check(not authors.has("route_3") and not service.start_event("route_3", true).ok
+		and not service.dialogue_state().active, "未完成事件不能发起回看"): return false
+	if not await career_press("replay_event", "route_1"): return false
+	var dialogue: Dictionary = service.dialogue_state()
+	var panel: Dictionary = world.panel.panel_snapshot()
+	print("[npc-archive-owner] event=route_1 expected=", Ticket.CAPTAIN, " actual=", panel.get("npc_id"), " replay=", dialogue.get("replay"))
+	if not check(panel.get("npc_id") == Ticket.CAPTAIN and dialogue.active and dialogue.replay
+		and dialogue.dialogue_id == "route_1" and not main.npc_career_panel.is_open(), "实际回看船老大的故事，而非档案员对话"): return false
+	for action in ["function", "vendor", "gifts", "requests", "chat", "relay", "program"]:
+		check(not world.panel.session.command(action).ok and service.dialogue_state() == dialogue,
+			"档案回看拒绝远程操作且不中断本页 " + action)
+	if cancel_early:
+		await key(KEY_ESCAPE)
+	elif not await finish_dialogue(): return false
+	return check(not world.is_modal() and not service.dialogue_state().active and not main.npc_career_panel.is_open()
+		and not main.shop_panel.is_open() and service.to_dict() == before and economy.inventory.to_dict() == inventory,
+		"取消或读完回看即关，不启动远端服务、不重发请求、奖励或好感")
 
 func finish() -> void:
 	section("清理并退出")
@@ -815,7 +1092,8 @@ func finish() -> void:
 			check(harbor.transform.is_equal_approx(authored_roof_transform)
 				and roof_provider.transform.is_equal_approx(authored_provider_transform)
 				and sea_site.transform.is_equal_approx(authored_sea_transform)
-			and garden_site.transform.is_equal_approx(authored_garden_transform), "所有操作后天台、浮店、花园根及天台 provider 手动 transform 未被改写")
+				and tunnel_site.transform.is_equal_approx(authored_tunnel_transform)
+				and garden_site.transform.is_equal_approx(authored_garden_transform), "所有操作后天台、隧道、浮店、花园根及天台 provider 手动 transform 未被改写")
 		check(not main._autosave_on, "结束时仍禁止自动存档")
 		check(equivalent(main.avatar_profile.to_dict(), profile_before), "所有 NPC 操作均未改玩家 profile")
 		main.queue_free()

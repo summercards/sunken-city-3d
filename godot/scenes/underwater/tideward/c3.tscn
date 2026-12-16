@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c3.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="tram_tenement" type="Node3D"]
+metadata/key = "tram_tenement"
+metadata/asset_id = "SEA-TIDEWARD-C3"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "studio"
+metadata/door = Vector3(0.0, 4.9051927897114185, 0.00300116662425598)
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c3" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

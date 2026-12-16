@@ -1,0 +1,46 @@
+{
+  "asset_id": "SEA-UI-HOMECOMING-001",
+  "asset_ledger": "assets/registry/ledgers/ui.json#SEA-UI-HOMECOMING-001",
+  "version": "v003",
+  "source": "godot/assets/textures/onboarding/last_ferry.png",
+  "source_version": "v002",
+  "derived_atlas": {
+    "path": "godot/assets/textures/onboarding/last_ferry_layers.png",
+    "sha256": "98887cdbaa62f594a6c9e172f666241f7ebb0a6b46b5874b4b0d8823b00da152",
+    "size_px": [1536, 1360],
+    "bytes": 1908003,
+    "source_type": "Local raster extraction from v002 with Pillow; matching background repairs and translucent shadows. No new model generation.",
+    "pieces": ["five rain cutouts", "sealed envelope", "upper cloud", "sunlit cloud", "four-blade rotor"],
+    "license": "inherits source; commercial rights pending"
+  },
+  "source_type": "Generated cut-paper illustration, Seedream 5.5, 2026-12-14. Two original text-free panels with paper grain, cut edges and layered shadows; no external reference image.",
+  "sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
+  "license": "commercial rights pending",
+  "consumer": "godot/src/onboarding/dream_paper.gd",
+  "text_overlay": "godot/src/onboarding/dream_art.gd",
+  "size_px": [2048, 2304],
+  "stage": "runtime_verified_license_pending",
+  "verification": "docs/development/2026-12-14_papercut.md",
+  "feature_ledger": "docs/features/onboarding/ledger.md",
+  "history": [
+    {
+      "version": "v001",
+      "source_type": "Generated raster comic, Seedream 5.5, 2026-12-14. Two original text-free panels in a single image; no external reference image.",
+      "sha256": "4ce71a24a00054352c197565e793da89b314a1f601cf302b6b0df95dce1afb9a",
+      "size_px": [2048, 2304],
+      "license": "commercial rights pending",
+      "stage": "runtime_verified_license_pending",
+      "verification": "docs/development/2026-12-14_morning.md"
+    },
+    {
+      "version": "v002",
+      "source_type": "Generated cut-paper illustration, Seedream 5.5, 2026-12-14. Two original text-free panels with paper grain, cut edges and layered shadows; no external reference image.",
+      "sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
+      "consumer": "godot/src/onboarding/dream_art.gd",
+      "size_px": [2048, 2304],
+      "license": "commercial rights pending",
+      "stage": "runtime_verified_license_pending",
+      "verification": "docs/development/2026-12-14_papercut.md"
+    }
+  ]
+}

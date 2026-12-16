@@ -9,8 +9,12 @@ const InteractableScript = preload("res://src/npc/npc_interactable.gd")
 const PanelScript = preload("res://src/npc/npc_panel.gd")
 const Ports = preload("res://src/npc/npc_world_ports.gd")
 const WALK_SPEED := 2.0
+# Floating decks have a narrow counter aisle. Leave room for the motor to
+# resolve lateral contact with moving furniture without running on the deck.
+const DECK_PACE := 1.10
 const ARRIVAL := 0.035
 var service
+var voice_available: Callable
 var actors: Dictionary = {}
 var panel
 var _ports = Ports.new()
@@ -183,8 +187,7 @@ func _check_actor_support() -> bool:
 				_halt(str(id), "站立面失效", true)
 				changed = true
 			continue
-		var support: Vector3 = route.target.ground.surface_point(body.global_position)
-		if not support.is_finite() or absf(support.y - body.global_position.y) > 0.3:
+		if not Ports.supported(body, route.target.ground):
 			if body.visible:
 				_halt(str(id), "失去地面支撑", true)
 				changed = true
@@ -225,8 +228,12 @@ func _sync_npc(id: String) -> void:
 		if not _valid_anchor(home):
 			_report(id, requested, "", "出生住所失效")
 			return
-		body.global_position = home.ground.surface_point(home.position)
 		body.set_grounded_motion(true)
+		var initial: Vector3 = home.ground.surface_point(home.position)
+		if home.ground.get("scene_collision"):
+			var foot := Ports.feet_on_scene(body, initial)
+			if foot.is_finite(): initial = foot
+		body.global_position = initial
 		body.visible = true
 		route.spawned = true
 	var unchanged: bool = route.anchor_id == str(target.anchor_id) and Ports.anchor_layout(route.target) == Ports.anchor_layout(target) and route.reason == reason and body.visible
@@ -235,20 +242,19 @@ func _sync_npc(id: String) -> void:
 	route.behavior = str(result.action)
 	route.behavior_left = 0.0
 	if unchanged:
-		_tick_behavior(body, route, 0.0)
+		if route.path.is_empty() and route.state != "blocked": _tick_behavior(body, route, 0.0)
 		return
-	var support: Vector3 = target.ground.surface_point(body.global_position)
-	if support.is_finite() and absf(support.y - body.global_position.y) < 0.3:
+	if Ports.supported(body, target.ground):
 		body.visible = true
 		if not body.grounded_motion_enabled: body.set_grounded_motion(true)
-	var path := _ports.path(body.global_position, target)
+	var path := _ports.path(body.global_position, target, body)
 	if path.is_empty():
 		# 不跨区块写坐标。没有连续地面路径时，NPC 明确进入受阻状态，
 		# 再尝试回到自己的住所，避免把旧的坐标落位伪装成寻路。
 		reason = "目标无连续地面路线，尝试返回住所"
 		var home := _ports.resolve(str(row.home_anchor), row, _world, "home_fallback")
 		if _valid_anchor(home):
-			path = _ports.path(body.global_position, home)
+			path = _ports.path(body.global_position, home, body)
 			target = home
 		reason = "目标无连续地面路线，返回住所" if not path.is_empty() else "目标与住所都无连续地面路线，原地停止"
 	route.path = path
@@ -286,6 +292,9 @@ func _carry_supports() -> void:
 			if body.visible: _halt(str(id), "移动支撑失效", true)
 			continue
 		var offset: Vector3 = frame.global_position - target.support_origin
+		# Tunnel and bridge share the frame adapter but do not heave. Their
+		# stationary support checks already run in the half-second batch.
+		if offset.is_zero_approx() and not target.ground.has_meta("moving_support"): continue
 		# 恢复时补偿缺失期间位移，仍由半秒检测决定是否重新显现。
 		var hidden: bool = not body.visible
 		if hidden: body.set_grounded_motion(true)
@@ -296,8 +305,7 @@ func _carry_supports() -> void:
 		target.position += offset
 		target.support_origin = frame.global_position
 		_metrics.dynamic_support_checks += 1
-		var support: Vector3 = target.ground.surface_point(body.global_position)
-		if not support.is_finite() or absf(support.y - body.global_position.y) > 0.3:
+		if not Ports.supported(body, target.ground):
 			_halt(str(id), "失去移动地面支撑", true)
 
 func _physics_process(delta: float) -> void:
@@ -322,7 +330,8 @@ func _physics_process(delta: float) -> void:
 func _step(id: String, delta: float) -> void:
 	var body = actors[id]
 	var route: Dictionary = _routes[id]
-	if not route.spawned or route.path.is_empty():
+	if not route.spawned or route.state == "blocked": return
+	if route.path.is_empty():
 		_tick_behavior(body, route, delta)
 		return
 	if not _valid_anchor(route.target):
@@ -330,23 +339,27 @@ func _step(id: String, delta: float) -> void:
 		_halt(id, "站立面失效", true)
 		return
 	var ground = route.target.ground
-	var support: Vector3 = ground.surface_point(body.global_position)
-	if not support.is_finite() or absf(support.y - body.global_position.y) > 0.3:
+	if not Ports.supported(body, ground):
 		_report(id, str(route.requested_anchor), str(route.anchor_id), "当前位置失去地面支撑，停止并隐藏")
 		_halt(id, "失去地面支撑", true)
 		return
 	while not route.path.is_empty():
 		var waypoint: Vector3 = route.path[0]
 		var horizontal_distance := Vector2(waypoint.x - body.global_position.x, waypoint.z - body.global_position.z).length()
-		if horizontal_distance > ARRIVAL or absf(waypoint.y - body.global_position.y) > 0.06:
-			break
+		if horizontal_distance > ARRIVAL: break
+		if absf(waypoint.y - body.global_position.y) > 0.06:
+			if not ground.get("scene_collision"): break
+			var contact := Ports.feet_on_scene(body, waypoint)
+			if not contact.is_finite() or absf(contact.y - body.global_position.y) > 0.06: break
 		route.path.pop_front()
 	if route.path.is_empty():
 		_tick_behavior(body, route, delta)
 		return
 	route.state = "moving"
 	var offset: Vector3 = route.path[0] - body.global_position
-	var step: Vector3 = offset.limit_length(WALK_SPEED * delta)
+	offset.y = 0.0
+	var pace := DECK_PACE if ground.has_meta("moving_support") else WALK_SPEED
+	var step: Vector3 = offset.limit_length(pace * delta)
 	# Navigation points express intent only. CharacterMotor performs the actual
 	# capsule sweep against authored scene collision and resolves sliding/gravity.
 	var motion: Dictionary = body.move_ground(Vector3(step.x, 0.0, step.z), delta)
@@ -380,10 +393,10 @@ func _tick_behavior(body, route: Dictionary, delta: float) -> void:
 		route.behavior_left = maxf(0.0, float(route.behavior_left) - delta)
 
 static func _behavior_presentation(action: String) -> String:
-	var id := action.to_lower()
-	if id.contains("water") or id.contains("sprout") or id.contains("flower") or id.contains("seed") or id.contains("cover"):
+	# 不按英文子串猜动作：listen_to_water 是听潮，collect_seeds 是收种。
+	if action in ["water_flowers", "check_sprouts", "tend_memory_bed", "watering"]:
 		return "watering"
-	if id.contains("harvest") or id.contains("collect"):
+	if action in ["collect_seeds", "collect_cuttings", "harvesting", "harvest"]:
 		return "harvesting"
 	return ""
 
@@ -408,14 +421,22 @@ func _refresh_interactions() -> void:
 		var body = actors[id]
 		body.get_node("NpcInteractable").set_available(enabled and body.visible and _routes[id].spawned)
 
-func open_npc(npc_id: String) -> Dictionary:
-	if panel == null or not actors.has(npc_id) or not _enabled() or is_modal() or not actors[npc_id].visible:
+func can_address(npc_id: String) -> bool:
+	return panel != null and actors.has(npc_id) and _routes[npc_id].spawned \
+		and actors[npc_id].is_visible_in_tree() and not is_modal() and _enabled()
+
+func open_npc(npc_id: String, voice_only := false) -> Dictionary:
+	if not can_address(npc_id) or (voice_only and (not voice_available.is_valid() or not voice_available.call(npc_id))):
 		return {"ok": false, "reason": "当前不能交谈"}
 	for body in actors.values(): _stop(body)
-	var result: Dictionary = panel.open_npc(npc_id)
+	var result: Dictionary = panel.open_npc(npc_id, voice_only)
 	_refresh_interactions()
 	if result.get("ok", false): npc_interaction_requested.emit(npc_id)
 	return result
+
+func read_archive(event_id: String) -> Dictionary:
+	if panel == null or is_modal() or not _enabled(): return {"ok":false, "reason":"现在不便翻阅档案。"}
+	return panel.session.read_archive(event_id)
 
 func actor(npc_id: String):
 	return actors.get(npc_id)

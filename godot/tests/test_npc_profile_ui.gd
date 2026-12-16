@@ -42,6 +42,10 @@ class FakeService extends RefCounted:
 		rows[id].runtime.met = true
 		return {"ok": true}
 	func start_conversation(_id: String) -> Dictionary: return {"ok": true, "greeting_only": true}
+	func has_talked(id: String) -> bool: return rows[id].runtime.met
+	func can_offer_gift(_id: String) -> bool: return false
+	func start_npc_dialogue(id: String, kind: String) -> Dictionary:
+		return runner.start(kind, [{"id":"today", "speaker":rows[id].display_name, "text":"早上刚去看过船。"}])
 	func npc_snapshot(id: String) -> Dictionary: return rows.get(id, {}).duplicate(true)
 	func character_profile(id: String) -> Dictionary:
 		queries.profile += 1
@@ -61,7 +65,10 @@ class FakeService extends RefCounted:
 			"choices": [{"id": "listen", "text": "接着听", "next": "last"}]},
 			{"id": "last", "speaker": rows[id].display_name, "text": "这就是我最近忙的事，明天还得接着做。"}])
 	func dialogue_state() -> Dictionary: return runner.state()
-	func advance_dialogue(serial: int) -> Dictionary: return runner.advance(serial)
+	func advance_dialogue(serial: int) -> Dictionary:
+		var result: Dictionary = runner.advance(serial)
+		if result.get("dialogue_id") == "daily": result.kind = "daily"
+		return result
 	func choose_dialogue(id: String, serial: int) -> Dictionary: return runner.choose(id, serial)
 	func close_dialogue() -> Dictionary:
 		runner.cancel()
@@ -112,15 +119,10 @@ func button(action: String, id := "") -> Button:
 
 func press(action: String, id := "") -> void:
 	await process_frame
-	if action in ["profile", "topics", "events", "gifts", "requests", "relationships", "talk"] and button(action, id) == null:
-		if panel.session.service.dialogue_state().get("active", false): panel.session.command("home")
-		await press("chat")
-		await process_frame
 	if action == "back" and panel.session.service.dialogue_state().get("active", false):
 		panel.session.command("back")
 		return
 	var target := button(action, id)
-	if action == "back" and target == null: target = button("home")
 	if check(target != null and not target.disabled, "实际按钮可用 " + action + " " + id): target.pressed.emit()
 
 func labels() -> String:
@@ -208,6 +210,8 @@ func run() -> void:
 	for method in ["character_profile", "conversation_topics", "start_topic"]:
 		if not check(real.has_method(method), "真实Service提供 " + method): ready = false
 	if ready:
+		# 初次问候与当天亲近度已结算，以下只验证主动查阅不会另计。
+		for id in NAMES: check(real.talk(id).ok, "建立当天已交谈的夹具 " + id)
 		real.affinity_changed.connect(_affinity)
 		real.relation_edge_changed.connect(_edge)
 		real.request_completed.connect(_request)
@@ -216,6 +220,7 @@ func run() -> void:
 		await vendors(real, "真实Service")
 		check(gameplay_signals.is_empty(), "阅读、取消、完成话题及逛店均不触发好感/关系/请求/结果结算")
 		real.vendor_requested.disconnect(_vendor)
+		await gift_visibility(real)
 	panel.cancel_session()
 	shop_panel.close()
 	panel.free()
@@ -241,7 +246,7 @@ func privacy_and_queries(fake) -> void:
 	var snapshot: Dictionary = panel.panel_snapshot()
 	snapshot.profile.profile.personality = "外部篡改"
 	check(fake.character_profile("npc_luo_yan").profile.personality == "说话实在", "资料快照不修改服务静态内容")
-	await press("back")
+	check(button("profile").disabled and button("close") == null, "小记选中人物，纸面只有一个返回")
 	await press("relationships")
 	check(not labels().contains("豆豆") and not labels().contains("和解答案"), "未认识关系不显示姓名或和解内容")
 	fake.meet("npc_ji_chen")
@@ -277,11 +282,13 @@ func exercise_roster(service, source: String) -> void:
 		check(panel.open_npc(id).ok, source + "打开 " + id)
 		check(panel._title.text.begins_with(NAMES[id]), source + "显示地气姓名 " + id)
 		check(labels().contains("东南海上商店暂驻" if id == "npc_bao_he" else "天台草地暂驻"), source + "活动点来自注入标签 " + id)
-		# 资料/话题属于显式“聊聊”子菜单，默认入场由npc-conversation专项覆盖。
-		if service.dialogue_state().get("active", false): panel.session.command("home")
-		await press("chat")
-		check(button("profile").text == "认识一下" and button("topics").text == "聊点别的", source + "主页两个新入口")
+		await finish_dialogue(service)
+		check(button("profile").text == "邻居小记" and button("topics") == null and button("events") == null
+			and button("relationships") == null and button("requests") == null and button("gifts") == null, source + "一册小记，不列空委托或空礼物")
 		await press("profile")
+		await process_frame
+		var back := button("back")
+		check(not panel._scroll.is_ancestor_of(back) and panel._paper.get_global_rect().encloses(back.get_global_rect()), source + "长资料无需滚动也能返回 " + id)
 		var character: Dictionary = panel.panel_snapshot().profile
 		var profile: Dictionary = character.get("profile", {})
 		for field in FIELDS:
@@ -294,6 +301,10 @@ func exercise_roster(service, source: String) -> void:
 		check(not labels().contains(str(profile.get("secret_or_regret", "不应出现的隐情"))), source + "不公开隐情 " + id)
 		await press("back")
 		check(panel.panel_snapshot().section == "home", source + "资料返回主页")
+		await press("chat")
+		await finish_dialogue(service)
+		check(button("talk") == null and button("program") != null and button("topics") != null
+			and panel.dialogue_view.choice_buttons.size() <= 3, source + "聊天直接回应，不再问要不要聊")
 		await press("topics")
 		var topics: Array = panel.panel_snapshot().topics
 		check(topics.size() == 4, source + "每人4话题 " + id)
@@ -318,10 +329,15 @@ func exercise_roster(service, source: String) -> void:
 			panel.cancel_session()
 			check(not panel.is_modal() and not service.dialogue_state().get("active", false) and service.to_dict() == before, source + "直接关闭活动话题也不结算")
 			panel.open_npc(id)
+			await finish_dialogue(service)
+			await press("chat")
+			await finish_dialogue(service)
 			await press("topics")
 		await press("back")
-		check(panel.panel_snapshot().section == "home", source + "话题列表返回主页")
-		await press("close")
+		check(panel.panel_snapshot().section == "chat", source + "话题列表返回邀请")
+		await press("back")
+		check(panel.panel_snapshot().section == "home", source + "邀请返回问候")
+		await tap(KEY_ESCAPE)
 		check(not panel.is_modal(), source + "告别关闭")
 	check(topic_count == 28 and note_count == 42, source + "实际操作7资料、28话题及42看法")
 	check(service.to_dict() == before and bag.to_dict() == inventory_before, source + "所有阅读不改持久状态和库存")
@@ -332,7 +348,6 @@ func navigation(fake) -> void:
 	panel.handle_input(opening)
 	panel.handle_input(key(KEY_ENTER, false))
 	check(panel.panel_snapshot().section == "home", "打开同帧交互键不误入新页")
-	await press("chat")
 	await process_frame
 	button("profile").grab_focus()
 	var event := key(KEY_ENTER)
@@ -349,11 +364,16 @@ func navigation(fake) -> void:
 	await tap(KEY_ESCAPE)
 	check(panel.panel_snapshot().section == "home", "Esc资料返回主页")
 	await press("chat")
-	button("talk").grab_focus()
+	check(fake.dialogue_state().typing and panel.dialogue_view.choice_buttons.is_empty(), "点聊聊先有台词，无选择")
+	await tap(KEY_ESCAPE)
+	check(panel.session.section == "home" and not fake.dialogue_state().active, "取消主动日常退回问候")
+	await press("chat")
+	await finish_dialogue(fake)
+	check(root.gui_get_focus_owner() == button("program"), "邀请的第一项是接受邀请")
 	await tap(KEY_DOWN)
 	check(root.gui_get_focus_owner() == button("topics"), "方向键移动到话题入口")
 	await tap(KEY_TAB)
-	check(root.gui_get_focus_owner() == button("events"), "Tab导航有效")
+	check(root.gui_get_focus_owner() == button("back"), "Tab可到对白页脚")
 	await mouse_click(button("topics"))
 	check(panel.panel_snapshot().section == "topics", "真实鼠标点击进入话题列表")
 	var topic_id := "npc_luo_yan_topic_0"
@@ -388,6 +408,9 @@ func navigation(fake) -> void:
 	check(not fake.dialogue_state().active and panel.panel_snapshot().section == "topics", "暂停时Esc仍可取消对白")
 	paused = false
 	await tap(KEY_ESCAPE)
+	check(panel.session.section == "chat" and button("topics") != null, "Esc与鼠标同样返回邀请")
+	await tap(KEY_ESCAPE)
+	check(panel.session.section == "home", "邀请上一级是问候")
 	await tap(KEY_ESCAPE)
 	check(not panel.is_modal(), "Esc从列表回主页后关闭")
 	check(panel.handle_input(key(KEY_ESCAPE, false)) == false, "已释放的关闭键不遗留模态")
@@ -396,15 +419,39 @@ func navigation(fake) -> void:
 	check(panel.panel_snapshot().npc_id == "npc_mu_he" and not fake.dialogue_state().active, "跨NPC旧回调失效")
 	panel.cancel_session()
 
+func gift_visibility(real) -> void:
+	var id := "npc_luo_yan"
+	bag.set_count("rope", 3)
+	check(not real.can_offer_gift(id), "有物品但缺少支付端口，不给送礼入口")
+	bag.set_count("rope", 0)
+	check(real.configure(clock_query, bag.exchange, Callable(), bag.count).ok, "接入真实库存")
+	if not check(panel.open_npc(id).ok, "与船老大交谈"): return
+	await finish_dialogue(real)
+	check(button("gifts") == null, "只有货币不能送礼")
+	await press("profile")
+	bag.set_count("rope", 3)
+	await press("back")
+	for i in 2:
+		if not check(button("gifts") in panel.dialogue_view.footer_buttons, "确有礼物和额度时问候页可送礼"): return
+		await press("gifts")
+		await press("gift", "rope")
+		await press("confirm")
+		await press("back")
+	check(bag.count("rope") == 1 and button("gifts") == null, "本周两次已用完，即使有余量也不再显示送礼")
+
 func vendors(service, source: String) -> void:
 	var before: Dictionary = service.to_dict()
 	var inventory_before: Dictionary = bag.to_dict()
 	var calls := vendor_calls.size()
 	for id in ["npc_hua_yi", "npc_bao_he"]:
 		panel.open_npc(id)
+		await finish_dialogue(service)
 		await press("profile")
 		await press("back")
+		await press("chat")
+		await finish_dialogue(service)
 		await press("topics")
+		await press("back")
 		await press("back")
 		check(not shop_panel.is_open(), source + "浏览资料、话题、服务页均未自动开商店")
 		await press("vendor")

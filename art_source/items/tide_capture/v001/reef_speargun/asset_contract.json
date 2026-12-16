@@ -1,0 +1,54 @@
+{
+  "schema": "sea.held.asset_contract",
+  "schema_version": 1,
+  "frozen_at": "2026-12-14",
+  "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+  "display_name_zh": "飞鱼渔枪",
+  "category": "held",
+  "subclass": "tide_capture",
+  "branch": "prop",
+  "domain_ledger": {
+    "domain_key": "items",
+    "ledger_file": "assets/registry/ledgers/items.json",
+    "asset_sheet": "assets",
+    "resolved_by": "ledger_index.json"
+  },
+  "logical_id": "reef_speargun",
+  "component_slot": "root",
+  "reuse_scope": "SEA-DIVE",
+  "function_note": "家园初始单鱼捕捉表现。潜水员动作独立采样，场景仅展示。",
+  "dimensions_m": {
+    "width": 0.23,
+    "depth": 0.92,
+    "height": 0.37
+  },
+  "origin_and_facing": {
+    "origin": "bottom_center",
+    "local_forward": "-Z",
+    "root_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "collision_intent": {
+    "owner": "pure_visual",
+    "enabled": false,
+    "pickup_trigger_required": false
+  },
+  "animation_tier": "tier_0_static",
+  "animation_tier_reason": "一体式飞鱼造型，游泳者控制动作和泡泡特效分离。",
+  "source_collection": "01_飞鱼渔枪",
+  "material_roles": [
+    "PearlEnamel"
+  ],
+  "anchor_contract": [
+    "ItemRoot",
+    "HoldAnchor",
+    "Tip"
+  ],
+  "source_dir": "art_source/items/tide_capture/v001/reef_speargun",
+  "source": "art_source/items/tide_capture/v001/reef_speargun/reef_speargun.blend",
+  "stable_glb": "godot/assets/models/items/tide_capture/v001/reef_speargun.glb",
+  "stable_prefab": "godot/scenes/components/items/tide_capture/v001/reef_speargun.tscn"
+}

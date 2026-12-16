@@ -14,6 +14,6 @@ void fragment() {
     vec3 display = underside_surface(v_world, clock,
         max(0.0, v_world.y - CAMERA_POSITION_WORLD.y), uw_gradient_display(SCREEN_UV, dive_depth),
         uw_far_fog_display(SCREEN_UV, dive_depth),
-        CAMERA_POSITION_WORLD, sun_direction, sun_strength);
+        CAMERA_POSITION_WORLD, sun_direction, sun_strength, 0.0);
     ALBEDO = uw_display_to_hdr(display);
 }

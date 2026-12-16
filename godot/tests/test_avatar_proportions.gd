@@ -39,7 +39,7 @@ func measure() -> void:
 	var head: Node3D=actor.head_pivot.get_node("AvatarHead")
 	var face:=project_meshes([head.get_node("Face"),head.get_node("EarLeft"),head.get_node("EarRight")])
 	var shoulders:=project_skinned(["arm.L","arm.R"],"shoulder")
-	var torso:=project_meshes([actor.body_pivot.get_node("AvatarBody/Shirt")])
+	var torso:=project_skinned(["Shirt"],"all")
 	var feet:=project_skinned(["leg.L","leg.R"],"foot")
 	var hip:=camera.unproject_position((actor.left_leg.global_position+actor.right_leg.global_position)*0.5)
 	var chin:=camera.unproject_position(head.to_global(Vector3(0,-0.25,0)))

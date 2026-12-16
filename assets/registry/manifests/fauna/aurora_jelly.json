@@ -1,0 +1,75 @@
+{
+  "asset_id": "SEA-CHAR-AURORA-JELLY-001",
+  "domain": "characters",
+  "version": "v001",
+  "stage": "runtime_component_verified",
+  "source": "art_source/characters/fauna/v001/source/aurora_jelly_model.blend",
+  "source_sha256": "8ab8282b1356e2cbac113a1de461c56dd3173a3ffbdb9fc01d4633083e3be34f",
+  "runtime_path": "godot/assets/models/fauna/v001/aurora_jelly.glb",
+  "license": "project_authored_original",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "forward": "+Z",
+  "up": "+Y",
+  "size": [
+    0.6743323265881775,
+    1.0,
+    0.6969408826064446
+  ],
+  "triangles": 11902,
+  "skeleton_sha256": "68bb39a4789d8e12f21fc45efccd1532f3c5526493708c66ae84f5b5ff2bf8dc",
+  "bones": 9,
+  "material_count": 1,
+  "slots": {
+    "body": "aurora_jelly"
+  },
+  "rollback": "first version, remove actor inclusion",
+  "files": {
+    "art_source/characters/fauna/v001/source/aurora_jelly_model.blend": "8ab8282b1356e2cbac113a1de461c56dd3173a3ffbdb9fc01d4633083e3be34f",
+    "art_source/characters/fauna/v001/source/aurora_jelly_actions.blend": "bbcdaf9fc1d3fd7ddd28aa85a2d482352451e60e0f37564d8922cebd41499b34",
+    "art_source/characters/fauna/v001/export/aurora_jelly.blend": "bbcdaf9fc1d3fd7ddd28aa85a2d482352451e60e0f37564d8922cebd41499b34",
+    "godot/assets/models/fauna/v001/aurora_jelly.glb": "8736ba90af61cf23799a804a22769cfb00a7f9a07a0be4a9c4d014e6ebf98ef1",
+    "godot/scenes/underwater/fauna/aurora_jelly.tscn": "5f525af62c85010b22788c1ac4a96734605522daf70371572df1d80e2920f587",
+    "godot/src/diving/fauna/pelagic_visual.gd": "d328dbea109176055d92c9889cea8437bfa8e0fa142f18e5805425da23b2b662",
+    "godot/shaders/fauna/pelagic.gdshader": "354b55b3bc5e3410fc8ae43ef002064917ef582dc6e6febdded207fced980483"
+  },
+  "clips": {
+    "attack": {
+      "loop": false,
+      "tracks": 27,
+      "seconds": 1
+    },
+    "idle": {
+      "loop": true,
+      "tracks": 27,
+      "seconds": 4
+    },
+    "swim": {
+      "loop": true,
+      "tracks": 27,
+      "seconds": 2
+    }
+  },
+  "name": "极光狮鬃水母",
+  "asset_key": "aurora_jelly",
+  "category": "underwater_fauna",
+  "manifest": "assets/registry/manifests/fauna/aurora_jelly.json",
+  "runtime_sha256": "8736ba90af61cf23799a804a22769cfb00a7f9a07a0be4a9c4d014e6ebf98ef1",
+  "prefab": "godot/scenes/underwater/fauna/aurora_jelly.tscn",
+  "prefab_sha256": "5f525af62c85010b22788c1ac4a96734605522daf70371572df1d80e2920f587",
+  "origin": "rest_bounds_center",
+  "front_axis": "+Z",
+  "collision_responsibility": "external_controller",
+  "verification": "art_source/characters/fauna/v001/README.md",
+  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-AURORA-JELLY-001",
+  "validation": {
+    "run": "20261213-123543-fauna-assets-bc79fb",
+    "real_renderer": "Godot 4.7.2 Metal Forward+",
+    "asset-import": 0,
+    "visual-fauna-review": 0,
+    "preview": "project/outputs/fauna/actors.png",
+    "scope": "Standalone skin, motion and rage isolation. Scene integration verified separately."
+  },
+  "asset_index": "art_source/characters/fauna/v001/fauna.xlsx"
+}

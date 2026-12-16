@@ -7,6 +7,8 @@ signal harvested(plot_id: String, rewards: Dictionary)
 signal became_ready(plot_id: String, crop_id: String)
 signal plots_changed
 signal day_changed(day: int)
+## Only actual growth passes publish this, including when shipping caught up first.
+signal growth_applied(grew: int, ready: int)
 const ItemDBLib = preload("res://src/inventory/item_db.gd")
 const CROPS_TABLE := "res://assets/data/crops.json"
 const PLOTS_TABLE := "res://assets/data/plots.json"
@@ -281,6 +283,7 @@ func advance_day(accessible_only := false) -> Dictionary:
 		st.water = 0.0
 	day += 1
 	grow_day = maxi(grow_day, day)
+	growth_applied.emit(grew, ready)
 	day_changed.emit(day)
 	plots_changed.emit()
 	return {"day":day,"grew":grew,"ready":ready}

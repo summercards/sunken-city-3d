@@ -10,14 +10,14 @@ extends SceneTree
 ##   headless 是 dummy renderer：MultiMesh 读回恒等、也截不到图，所以必须 visual- 前缀。
 ##
 ## 产出 res://outputs/_probe_fish_schools/：
-##   <路线>_close.png / <路线>_wide.png   二十五条路线各一张近景与群像
+##   <路线>_close.png / <路线>_wide.png   四十六条路线各一张近景与群像
 ##   lod_0.png / lod_1.png / lod_2.png     同一群鱼在三档 LOD 距离下
 ##   diff_off.png                          像素差用的「关掉鱼群」对照图
 ##
 ## 判据（全部不依赖读回 MultiMesh）：
-##   · 鱼真的被渲染 —— 同一机位开 / 关 FishPaths 的像素差
-##   · 鱼没有穿进建筑 —— 逐条球体查询
-##   · LOD 真的按距离分档 —— 相机在 9 / 36 / 110 m 时三档各占多数一次
+##   · 鱼真的被渲染 —— 同一机位单独开 / 关被测路线的像素差
+##   · 鱼没有穿进建筑 —— 验证静态碰撞生效后，逐路、逐鱼、跨时刻做球体查询
+##   · LOD 真的按距离分档 —— 相机在 9 / 36 / 110 m 时焦点鱼依次落在近、中、远档
 
 const PATH := "res://scenes/underwater/sunroom_region.tscn"
 const OUT := "res://outputs/_probe_fish_schools"
@@ -69,7 +69,8 @@ func _freeze_world() -> void:
 	if atmosphere != null:
 		atmosphere.set("autonomous", false)
 		atmosphere.call("sample", 0.001)
-	_scene.call("sample_underwater_optical_time", 0.001)
+	_scene.call("sample_underwater_optical_time", FREEZE_TIME)
+	preload("res://src/diving/uw_materials.gd").freeze_time(FREEZE_TIME)
 
 
 ## 当前时刻下「没淡出」的鱼的世界变换。
@@ -119,6 +120,8 @@ func _capture(eye: Vector3, target: Vector3, file_name: String) -> Image:
 	_camera.global_position = eye
 	_camera.look_at(target)
 	_camera.make_current()
+	# 冻住动画，但按本机位实际水深刷新水下光照和雾。
+	_scene.call("_update_underwater_view")
 	for emitter in _emitters:
 		emitter.call("sample", FREEZE_TIME)
 	for i in 6:
@@ -184,8 +187,8 @@ func run() -> void:
 		var emitter := route.get_node_or_null("Emitter")
 		if emitter != null:
 			_emitters.append(emitter)
-	# 第五轮（2026-12-11）：22 → 25 条，补 MidwaterShoal / CanopyDrift / UpperColumn 三条中段水柱散兵层。
-	check(_emitters.size() == 25, "二十五条路线各挂一个发射器（%d）" % _emitters.size())
+	# 水柱与街区 25 路，沙床及沿街 12 路，楼顶与海龟窗带 9 路。
+	check(_emitters.size() == 46, "四十六条路线各挂一个发射器（%d）" % _emitters.size())
 	if _emitters.is_empty():
 		_finish()
 		return
@@ -209,7 +212,8 @@ func run() -> void:
 	# 第六轮（2026-12-11）：1967 → 2339。六条街道路线同样改「小群 + 沿路径铺开」——
 	# `tools/_probe_fish_visible.gd` 实测玩家视野里「读得出是鱼」的只有 0–39 条、
 	# 画面占用率 0–7.6%，而街区路线是唯一全程在玩家 10–20 m 内的。
-	check(declared == 2339, "二十五条路线合计 %d 条鱼" % declared)
+	# 沙床和沿街增加 992 尾，楼顶和窗带再增加 857 尾。
+	check(declared == 4188, "四十六条路线合计 %d 条鱼" % declared)
 	check(species_seen.size() == 17, "17 个鱼种全部出场（%d）" % species_seen.size())
 	# 「种类多一些，主要是色彩和大小」—— 断言体长跨度真的拉开了，
 	# 否则哪天有人把鱼种表改回清一色 0.3 m 也没人知道。
@@ -230,8 +234,18 @@ func run() -> void:
 	var close_shots := 0
 	var wide_shots := 0
 	var rendered_routes := 0
-	var stuck_fish := 0
+	var contacts := 0
+	var samples := 0
 	var focus_by_route := {}
+	var probe := PhysicsShapeQueryParameters3D.new()
+	probe.shape = _body_shape
+	probe.collision_mask = 1
+	# 正对照：禁用场景时若连刚体也一并停掉，所有鱼都会被误报为无接触。
+	var surfaces: Array = _scene.get_node("RegionCollision").call("surface_samples", "solar_base", 1)
+	if not surfaces.is_empty():
+		probe.transform = Transform3D(Basis.IDENTITY, surfaces[0].position)
+	check(not surfaces.is_empty() and not _space.intersect_shape(probe, 1).is_empty(),
+		"同一颗检测球可以命中阳光房基座的真实三角面")
 
 	for emitter in _emitters:
 		var route_name: String = emitter.get_parent().name
@@ -251,17 +265,23 @@ func run() -> void:
 				focus = xform
 		focus_by_route[route_name] = focus
 
-		# 鱼有没有穿进建筑。
-		var inside := 0
-		for xform in world:
-			var probe := PhysicsShapeQueryParameters3D.new()
-			probe.shape = _body_shape
-			probe.transform = Transform3D(Basis.IDENTITY, xform.origin)
-			probe.collision_mask = 1
-			if not _space.intersect_shape(probe, 1).is_empty():
-				inside += 1
-		stuck_fish += inside
-		check(inside == 0, "%s 没有鱼穿进建筑（%d / %d）" % [route_name, inside, world.size()])
+		# 拍摄时刻以外也要检查，部分鱼群只在经过电车或基座的某一小段擦墙。
+		var touched := 0
+		var first_hit := ""
+		for t: float in [FREEZE_TIME, 0.0, 2.0, 13.8, 45.0, 120.0]:
+			var positions: PackedVector3Array = emitter.agent_world_positions(t)
+			samples += positions.size()
+			for point in positions:
+				probe.transform = Transform3D(Basis.IDENTITY, point)
+				var hits := _space.intersect_shape(probe, 1)
+				if hits.is_empty():
+					continue
+				touched += 1
+				if first_hit.is_empty():
+					var body := hits[0].collider as Node
+					first_hit = "，首次 t=%.2f %s %s" % [t, point, body.get_meta("proxy_assembly_path", body.name)]
+		contacts += touched
+		check(touched == 0, "%s 六时刻鱼体接触 %d 次%s" % [route_name, touched, first_hit])
 
 		# 机位站在焦点鱼的侧前方（垂直于行进方向），这样看到的是鱼身而不是鱼尾。
 		var heading := -focus.basis.z.normalized()
@@ -277,10 +297,10 @@ func run() -> void:
 		var on_image := await _capture(eye, focus.origin, "%s_close" % route_name)
 		close_shots += 1
 
-		# 像素差：同一机位关掉鱼群再拍一张，差值就是「鱼真的画出来了」。
-		_paths.visible = false
+		# 仅隐藏正在验收的路线，不让邻近鱼带的像素替它通过。
+		emitter.hide()
 		var off_image := await _capture(eye, focus.origin, "diff_off" if rendered_routes == 0 else "")
-		_paths.visible = true
+		emitter.show()
 		var changed := _diff_pixels(on_image, off_image)
 		if changed >= MIN_PIXELS:
 			rendered_routes += 1
@@ -293,11 +313,11 @@ func run() -> void:
 		await _capture(far_eye, focus.origin, "%s_wide" % route_name)
 		wide_shots += 1
 
-	check(close_shots == _emitters.size(), "二十五条路线近景都出了图（%d / %d）" % [close_shots, _emitters.size()])
-	check(wide_shots == _emitters.size(), "二十五条路线群像都出了图（%d / %d）" % [wide_shots, _emitters.size()])
+	check(close_shots == _emitters.size(), "四十六条路线近景都出了图（%d / %d）" % [close_shots, _emitters.size()])
+	check(wide_shots == _emitters.size(), "四十六条路线群像都出了图（%d / %d）" % [wide_shots, _emitters.size()])
 	check(rendered_routes == _emitters.size(),
-		"二十五条路线的鱼都真的被渲染出来（%d / %d，每张至少 %d 像素）" % [rendered_routes, _emitters.size(), MIN_PIXELS])
-	check(stuck_fish == 0, "全部鱼都在建筑之外（穿模 %d 条）" % stuck_fish)
+		"四十六条路线的鱼都真的被渲染出来（%d / %d，每张至少 %d 像素）" % [rendered_routes, _emitters.size(), MIN_PIXELS])
+	check(contacts == 0, "六时刻累计 %d 个可见鱼体样本，静态接触 %d 次" % [samples, contacts])
 
 	# LOD：同一群鱼，相机在三档距离上各拍一张。
 	#
@@ -347,7 +367,7 @@ func run() -> void:
 
 	# ---- 玩家机位：与 `tools/_probe_fish_visible.gd` **同一套机位、同一个视野** ----
 	#
-	# ⚠️⚠️ 为什么上面 50 张 `<路线>_close/_wide` **不能**用来回答「多不多、范围大不大」：
+	# ⚠️⚠️ 为什么上面 92 张 `<路线>_close/_wide` **不能**用来回答「多不多、范围大不大」：
 	#   它们的机位是「相机距**焦点鱼** 4 m / 13 m」—— 那是**验收鱼模型本身**的机位
 	#   （看鱼身、看朝向、看 LOD）。4 m 内本来就只有一群鱼。
 	#   用户 2026-12-11 给的参考图 C 是「从海藻林里向上仰视，上百条小鱼极度松散地

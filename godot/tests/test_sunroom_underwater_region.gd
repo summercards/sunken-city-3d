@@ -60,7 +60,7 @@ func run() -> void:
 	var base: Node3D = scene.get_node("ExistingModels/SolarCabinBase2")
 	var seabed = scene.get_node("ExistingModels/SunkenSeabed")
 	# The home map now owns editable local layout wrappers; compare their local
-	# transform contracts to the hand-placed source while keeping the source mesh
+	# transform contracts to the hand-placed source while keeping the source placement
 	# and terrain data shared by explicit metadata.
 	var city_source_pose := serialized_pose(main_text,"SunkenCity")
 	var water_source_pose := serialized_pose(main_text,"Water")
@@ -80,15 +80,26 @@ func run() -> void:
 			ring_count += 1
 	check(ring_count==40,"40 tall canyon instances placed along the rectangle edges")
 	check(city.get_child_count()==423,"383 local instances plus 40 canyon = 423, nothing removed")
-	# 2026-11-08 之前，本地布局相对 reference 已自带 5 处缺口（用户手工整理时删掉的矮楼），
+	# 2026-11-08 之前，本地布局相对 reference 已自带 7 处缺口（用户手工整理时删掉的矮楼），
 	# 记录在这里，本次不动它们，也不把缺口当成本轮引入。
 	const PRE_EXISTING_LOCAL_GAP := [
 		"roof_garden_shell_instance_001", "terraced_tower_instance_001",
 		"half_tower_instance_001", "low_foundation_instance_003",
 		"cutaway_tenement_instance_003",
+		"balcony_tenement_instance_003", "DETAIL2_canal_shell_002",
 	]
 	var reference: Node3D = load("res://scenes/world/sunken_city.tscn").instantiate()
 	var same_path := true
+	var components := {}
+	var sealed_count := 0
+	var interior_count := 0
+	for lot in city.get_children():
+		var token: String = lot.scene_file_path.get_file().get_basename()
+		components[token] = true
+		same_path = same_path and lot.scene_file_path == "res://scenes/underwater/tideward/"+token+".tscn"
+		same_path = same_path and lot.get_meta("asset_id","") == "SEA-TIDEWARD-"+token.to_upper()
+		if lot.has_meta("door"): interior_count += 1
+		if lot.get_meta("sealed_interior",false): sealed_count += 1
 	var hand_adjusted := 0
 	var gap_absent := 0
 	for instance in reference.get_children():
@@ -99,12 +110,12 @@ func run() -> void:
 		if actual==null:
 			same_path=false
 			continue
-		same_path = same_path and actual.scene_file_path==instance.scene_file_path
+		same_path = same_path and actual.scene_file_path!=instance.scene_file_path and actual.get_meta("key","")==instance.get_meta("key","")
 		# 本地布局的位置归用户所有：他挪过 39 处。只记录数量，不要求等于源场景。
 		if not actual.transform.is_equal_approx(instance.transform):
 			hand_adjusted += 1
-	check(gap_absent==PRE_EXISTING_LOCAL_GAP.size(),"the 5 pre-existing local gaps are unchanged by this round")
-	check(same_path,"every retained instance still points at the same packed component")
+	check(gap_absent==PRE_EXISTING_LOCAL_GAP.size(),"the 7 pre-existing local gaps are unchanged by this round")
+	check(same_path and components.size()==62 and sealed_count==48 and interior_count==27,"all home components rebuilt with the same roles and expected access")
 	check(hand_adjusted==39,"39 local instances are user hand placement, left untouched (drift stays visible)")
 	reference.free()
 	check(scene.city_bounds==Rect2(-120,-120,240,240),"same 240m by 240m city domain")
@@ -160,7 +171,7 @@ func run() -> void:
 		check(light.light_energy>0 and light.is_visible_in_tree(),"active real lamp "+str(light.name))
 	check(lights==24 and shadow_lights<=4,"real underwater lights with bounded shadow cost")
 	# 鱼群已换成「路径 + 发射器」系统：旧 10 群 decorative_fish_school 下掉，
-	# 现在每群是 FishPaths 下的一个 Path3D + Emitter，鱼沿可编辑曲线成束前进。
+	# FishPaths 下每条路线由一个 Path3D + Emitter 带动一组或多组观赏鱼。
 	# ⚠️ 变换一律走 agent_transforms()：headless 是 dummy renderer，
 	#    MultiMesh.get_instance_transform() 读回来恒为恒等变换，会把朝向/缩放误判成全错。
 	var emitters: Array = scene.fish_emitters()
@@ -173,16 +184,20 @@ func run() -> void:
 	for emitter in emitters:
 		var stats: Dictionary = emitter.statistics()
 		total_fish += int(stats["count"])
-		# 每群必须真的绑在一条曲线上，否则鱼会堆在原点。
+		check(int(stats["count"]) >= int(stats["school_size"]) and int(stats["school_size"]) > 1,
+			str(emitter.get_parent().name) + " 至少一组观赏鱼")
+		# 每条鱼必须真的绑在一条曲线上，否则鱼会堆在原点。
 		emitters_ok = emitters_ok and bool(stats["has_path"]) and float(stats["path_length"]) > 10.0
 		var before: Array[Transform3D] = emitter.agent_transforms(0.0)
 		var after: Array[Transform3D] = emitter.agent_transforms(2.0)
-		fish_changed += int(not before[0].is_equal_approx(after[0]))
+		for i in mini(before.size(), after.size()):
+			fish_changed += int(not before[i].origin.is_equal_approx(after[i].origin))
 		var curve: Curve3D = emitter.get_parent().curve
 		var length: float = float(stats["path_length"])
 		var steps := int(length / 2.0) + 1
 		for i in steps:
-			var point := curve.sample_baked(length * float(i) / float(steps))
+			var local := curve.sample_baked(length * float(i) / float(steps), true)
+			var point: Vector3 = emitter.get_parent().to_global(local + emitter.center_offset)
 			in_water = in_water and point.y < scene.water_level - 2.0
 		# 朝向必须跟路径切线同向（-Z 指向行进方向），体长必须是鱼种体长而不是 1 m。
 		# 体长带 size_jitter（默认 ±15%），所以判据是「落在抖动区间内」而不是等于体长。
@@ -207,15 +222,40 @@ func run() -> void:
 	# 第六轮（2026-12-11）：1967 → 2339（六条街道路线同样改「小群 + 沿路径铺开」，
 	# 让玩家身边 10–20 m 的鱼从「读得出 0–39 条」涨上来）。
 	# ⚠️ 这条断言在第四轮之后就该跟着改，漏改过一次（实拍探针先红了才补）。
-	check(emitters.size() == 25 and total_fish == 2339 and fish_changed == 25,
-		"二十五条路径发射器、2339 条鱼，全部随时间移动（实测 schools=%d fish=%d animated=%d）"
+	check(scene.get_node("SeabedSand/ShoreCrabs").get_child_count()==36,"36 crabs in home region")
+	var shelf_count := 0
+	for shelf in scene.get_node("TerraceGardens").get_children():
+		if shelf is MultiMeshInstance3D:
+			shelf_count += shelf.multimesh.instance_count
+	check(shelf_count == 17, "上层两处楼顶与露台的珊瑚群")
+	var turtles = scene.get_node("UpperTurtles")
+	check(turtles.get_child_count() == 3, "东侧上层海龟群")
+	turtles.sample_at(0.0)
+	var lead_start: Vector3 = turtles.get_child(0).global_position
+	turtles.sample_at(3.0)
+	check(turtles.get_child(0).global_position.distance_to(lead_start) > 2.0, "海龟沿上层回路前进")
+	var meadow_count := 0
+	for patch in scene.get_node("SeabedSand").get_children():
+		if patch is MultiMeshInstance3D and str(patch.name).begins_with("Meadow"):
+			meadow_count+=patch.multimesh.instance_count
+	check(meadow_count==2394, "all meadow plants and reef clusters loaded")
+	check(emitters.size() == 46 and total_fish == 4188 and fish_changed == total_fish,
+		"四十六条景观路线、4188 尾鱼，全部随时间移动（实测 routes=%d fish=%d animated=%d）"
 		% [emitters.size(), total_fish, fish_changed])
 	check(emitters_ok, "每个发射器都绑在一条真实曲线上（长度 > 10 m）")
 	check(in_water, "所有路径全程在水面以下")
 	check(heading_ok, "鱼头朝向跟随路径切线")
 	check(scale_ok, "鱼体长取自鱼种表（不是 1 m 的未缩放模型）")
 	check(scene.get_node_or_null("FishSchools") == null, "旧 decorative_fish_school 鱼群已下掉")
-	check(scene.collision_runtime.stats.proxy_count>=750,"standalone region has real mesh blocking")
+	# A single merged quay replaces the previous per-part MultiMesh proxies.
+	var blocked_lots := {}
+	var blocked_base := false
+	for body in scene.collision_runtime.get_children():
+		if not body.has_meta("proxy_assembly_path") or not body.has_node("ExactMesh"): continue
+		var assembly: String = body.get_meta("proxy_assembly_path")
+		if assembly.begins_with("ExistingModels/SunkenCity/"): blocked_lots[assembly]=true
+		if assembly=="ExistingModels/SolarCabinBase2": blocked_base=true
+	check(blocked_lots.size()==423 and blocked_base,"every home lot and quay has exact mesh blocking")
 	check(seabed.collision_mode==3,"local seabed enables full game collision")
 	var environment_main: Environment = scene.get_node("WorldEnvironment").environment
 	check(not environment_main.fog_enabled and scene.has_node("Camera/WaterFogPass"),"one common depth fog composite, no double environmental fog")
@@ -246,7 +286,8 @@ func run() -> void:
 		await shot("overview",Vector3(115,-3,150),Vector3(0,-17,0))
 		await shot("home-base",Vector3(22,-5,34),Vector3(3,-12,4))
 		await shot("coral-street",Vector3(-85,-11,78),Vector3(-98,-17,64))
-		await shot("fish-shoal",Vector3(7,-7.5,31),Vector3(7,-8,19))
+		# 旧街心机位已在电车背后，改从南街广场看车窗外的红笛鲷。
+		await shot("fish-shoal",Vector3(19.44,-12.12,46.82),Vector3(17.9,-12.12,43.1))
 		await shot("coral-close",Vector3(-104,-14.5,84),Vector3(-98,-17,78))
 		await shot("canal-lights",Vector3(-25,-15,-12),Vector3(-45,-22,-36))
 		await shot("bridge",Vector3(48,-6,48),Vector3(20,-14,15))

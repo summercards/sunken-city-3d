@@ -1,0 +1,75 @@
+{
+  "asset_id": "SEA-CHAR-SHELL-PUFFER-001",
+  "domain": "characters",
+  "version": "v001",
+  "stage": "runtime_component_verified",
+  "source": "art_source/characters/fauna/v001/source/shell_puffer_model.blend",
+  "source_sha256": "51d899f144a3f93c626de521e7702a5730a62636de93a97be1c16d3955bbf7b5",
+  "runtime_path": "godot/assets/models/fauna/v001/shell_puffer.glb",
+  "license": "project_authored_original",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "forward": "+Z",
+  "up": "+Y",
+  "size": [
+    0.9871924107920887,
+    0.6897759036295569,
+    1.0
+  ],
+  "triangles": 8290,
+  "skeleton_sha256": "779e7acd150dfab6d3072f06a315bdf12bd49bbe15b1d482d99631f7bb591f0d",
+  "bones": 6,
+  "material_count": 1,
+  "slots": {
+    "body": "shell_puffer"
+  },
+  "rollback": "first version, remove actor inclusion",
+  "files": {
+    "art_source/characters/fauna/v001/source/shell_puffer_model.blend": "51d899f144a3f93c626de521e7702a5730a62636de93a97be1c16d3955bbf7b5",
+    "art_source/characters/fauna/v001/source/shell_puffer_actions.blend": "843f66ceea0bfdb0920d435d97694b25ec1f6f945c42f58e8328303aa1992ad3",
+    "art_source/characters/fauna/v001/export/shell_puffer.blend": "843f66ceea0bfdb0920d435d97694b25ec1f6f945c42f58e8328303aa1992ad3",
+    "godot/assets/models/fauna/v001/shell_puffer.glb": "57135d045be65b89ce9e6f3fec1f3358b6c02fd21051ab0ff879476aa0ca2857",
+    "godot/scenes/underwater/fauna/shell_puffer.tscn": "e49e19d56b936a0e0bb89cf81247eac2782e27115d7fd4a8bd26557b1d9af085",
+    "godot/src/diving/fauna/pelagic_visual.gd": "d328dbea109176055d92c9889cea8437bfa8e0fa142f18e5805425da23b2b662",
+    "godot/shaders/fauna/pelagic.gdshader": "354b55b3bc5e3410fc8ae43ef002064917ef582dc6e6febdded207fced980483"
+  },
+  "clips": {
+    "attack": {
+      "loop": false,
+      "tracks": 18,
+      "seconds": 1
+    },
+    "idle": {
+      "loop": true,
+      "tracks": 18,
+      "seconds": 4
+    },
+    "swim": {
+      "loop": true,
+      "tracks": 18,
+      "seconds": 2
+    }
+  },
+  "name": "螺壳河豚",
+  "asset_key": "shell_puffer",
+  "category": "underwater_fauna",
+  "manifest": "assets/registry/manifests/fauna/shell_puffer.json",
+  "runtime_sha256": "57135d045be65b89ce9e6f3fec1f3358b6c02fd21051ab0ff879476aa0ca2857",
+  "prefab": "godot/scenes/underwater/fauna/shell_puffer.tscn",
+  "prefab_sha256": "e49e19d56b936a0e0bb89cf81247eac2782e27115d7fd4a8bd26557b1d9af085",
+  "origin": "rest_bounds_center",
+  "front_axis": "+Z",
+  "collision_responsibility": "external_controller",
+  "verification": "art_source/characters/fauna/v001/README.md",
+  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-SHELL-PUFFER-001",
+  "validation": {
+    "run": "20261213-123543-fauna-assets-bc79fb",
+    "real_renderer": "Godot 4.7.2 Metal Forward+",
+    "asset-import": 0,
+    "visual-fauna-review": 0,
+    "preview": "project/outputs/fauna/actors.png",
+    "scope": "Standalone skin, motion and rage isolation. Scene integration verified separately."
+  },
+  "asset_index": "art_source/characters/fauna/v001/fauna.xlsx"
+}

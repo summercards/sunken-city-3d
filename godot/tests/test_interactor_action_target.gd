@@ -33,7 +33,50 @@ func make_spot(holder: Node, label: String, at: Vector3, duration: float) -> Spo
 	holder.add_child(spot)
 	spot.position = at
 	return spot
+func check_braking() -> void:
+	for mode in ["tap", "hold", "turn", "hide", "free", "blocked", "cancel", "new_command", "boat", "context", "expired", "paused", "release_gate"]:
+		var holder := Node3D.new()
+		root.add_child(holder)
+		var probe := Probe.new()
+		holder.add_child(probe)
+		probe.set_process(false)
+		probe.active = false
+		probe.reachable_query = query
+		reachable = true
+		var a := make_spot(holder, "Box", Vector3(0, 0, 1), 0.1)
+		var b := make_spot(holder, "Other", Vector3(1, 0, 0), 0.0)
+		if mode == "hold": Input.action_press("interact")
+		check(probe.remember_stop_press() and not probe.remember_stop_press(), mode + " 只缓存一次，不改焦点")
+		probe.update(0.1, false)
+		probe.finish_stop_press(0.12, null)
+		check(probe.has_stop_press() and not probe.acting and probe.target == null, mode + " 减速时未开始动作")
+		match mode:
+			"turn": probe.rotation.y = PI / 2.0
+			"hide": a.hide()
+			"free": a.free()
+			"blocked": reachable = false
+			"cancel": probe.cancel()
+			"new_command": probe.queue_command(b, command)
+			"context":
+				probe.set_interaction_context("sea")
+				probe.set_interaction_context("shore")
+			"expired": probe.finish_stop_press(0.19, null)
+			"paused":
+				paused = true
+				paused = false
+			"release_gate": probe.require_release()
+		probe.active = true
+		probe.refresh_now()
+		probe.finish_stop_press(0.10, b if mode == "boat" else probe.target)
+		for i in 4: probe.update(0.12, mode == "hold")
+		var hits: int = a.hits if is_instance_valid(a) else 0
+		check(hits == (1 if mode in ["tap", "hold"] else 0) and b.hits == 0 and command_hits == 0, mode + " 只执行原目标一次或撤销，不转交")
+		check(not probe.has_stop_press() and not probe.acting, mode + " 没有残留按键")
+		if mode == "hold": Input.action_release("interact")
+		holder.free()
+
 func run() -> void:
+	check_braking()
 	for mode in ["cycle", "hide", "remove", "free", "disabled", "reach", "distance", "scan", "inactive"]:
 		var holder := Node3D.new()
 		root.add_child(holder)

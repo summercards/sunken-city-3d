@@ -63,8 +63,13 @@ func _run() -> void:
 	var boarding := transfer.inspect(main.boat, actor, berth, true, true)
 	_check(boarding.has("point"), "real hull, docking trigger and capsule landing " + str(boarding))
 	var stand: Vector3 = boarding.get("point", berth.global_position)
-	_check(absf(park.global_position.y - 1.12) < .01 and absf(stand.y - 1.43) < .03,
-		"boat and dock stay at sea-level transfer heights")
+	# BoatPark inherits the authored scale; the actual hull floats at sea level.
+	var dock_position: Vector3 = boarding.get("dock_position", Vector3.INF)
+	_check(absf(main.boat.global_position.y - Boat.WATER_LEVEL) < .01
+		and dock_position.distance_to(main.boat.global_position) < .01
+		and Transfer.planar(dock_position - park.global_position) < .01
+		and stand.distance_to(berth.stand_position()) < .03 and stand.y > Boat.WATER_LEVEL,
+		"actual hull on water and feet on the transformed pier: " + str([dock_position, stand]))
 	var old_step := ranch.to_global(Vector3(-5.37, 62.24, 5.65))
 	main.restore_world_state({"zone":"rooftop_ranch","landing":"main","mode":0,"boat":[],
 		"player":[old_step.x,old_step.y,old_step.z]})

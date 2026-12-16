@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c0.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="coffee_steps" type="Node3D"]
+metadata/key = "coffee_steps"
+metadata/asset_id = "SEA-TIDEWARD-C0"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "cafe"
+metadata/door = Vector3(0.0, 4.430384697881296, -0.009865668119291016)
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c0" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

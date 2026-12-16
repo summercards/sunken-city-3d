@@ -90,6 +90,13 @@ func walk_trip(site: Node3D, start: Vector3, goal: Vector3, label: String) -> bo
 	var ground: Node3D = site.ground_space
 	var route: Array[Vector3] = ground.native_route(actual_start, goal)
 	if not check(route.size() >= 2, label + " 有完整导航路线"):
+		var map: RID = ground._map
+		var a := NavigationServer3D.map_get_closest_point(map, actual_start)
+		var b := NavigationServer3D.map_get_closest_point(map, goal)
+		var path := NavigationServer3D.map_get_path(map, a, b, true, 1)
+		printerr("[cafe-route] endpoint gaps=", a.distance_to(actual_start), ", ", b.distance_to(goal),
+			" local endpoints=", site.to_local(a), " → ", site.to_local(b),
+			" last reachable=", site.to_local(path[-1]) if not path.is_empty() else Vector3.INF)
 		return false
 	var ramp: Node3D = site.get_node(Verify.RAMP)
 	var saw_ramp := false
@@ -163,9 +170,10 @@ func verify_barista_work(facility: Node3D, body: Barista) -> void:
 		var safe_path := true
 		var worked := false
 		var max_step := 0.0
+		# A rendered frame can group several motor steps. Sample each physics tick.
 		var previous := body.position
 		for i in 720:
-			await frames(1)
+			await physics_frame
 			var current := body.position
 			var motion := _flat(current - previous).length()
 			previous = current
@@ -196,7 +204,8 @@ func verify_barista_work(facility: Node3D, body: Barista) -> void:
 	block.queue_free()
 	check(await wait_for(func() -> bool: return body.behavior_snapshot().state == "idle" and body.position.x < 0.035, 285),
 		"让开通路后返回服务站位")
-	check(body.collision_layer == 0 and body.collision_mask == Motor.SCENE_GROUND_LAYER, "店员使用实体承托但不挡玩家")
+	check(body.collision_layer == 0 and body.collision_mask == (Motor.SCENE_GROUND_LAYER | Motor.DECOR_LAYER),
+		"店员使用场景地面与陈设实体承托但不挡玩家")
 
 func _run() -> void:
 	if not check(str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")).begins_with("sea-verification/"), "隔离用户数据"):
@@ -339,7 +348,9 @@ func _run() -> void:
 			check(greeting.contains("雨"), "雨天开场有专门问候")
 			set_barista_world(20.0, "clear") # Changes now must not replace the current session's context.
 		await tap(KEY_E)
-		if not check(await wait_dialogue("topics", "WAIT_CHOICE") and dialogue.choice_buttons.size() == 4, path + " 正式 HUD 显示四个不同话题"):
+		var show_available: bool = i > 0
+		if not check(await wait_dialogue("topics", "WAIT_CHOICE") and dialogue.choice_buttons.size() == (5 if show_available else 4)
+			and (not show_available or dialogue.choice_buttons[4].text.contains("听声辨船")), path + " 四个原话题不变，再访多一场听声辨船"):
 			_finish()
 			return
 		var coffee_payload: Dictionary = dialogue.choice_buttons[1].get_meta("npc_payload")

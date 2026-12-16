@@ -4,7 +4,7 @@ const Catalog = preload("res://src/avatar/avatar_catalog.gd")
 const Dimensions = preload("res://src/avatar/avatar_dimensions.gd")
 const REST_ELBOW_OUT := 0.045
 const REST_SHOULDER_OUT := 0.50
-const SHOULDER_DROP := 0.065*1.5
+const SHOULDER_DROP := 0.065*Dimensions.SCALE
 
 static func factors(raw: Dictionary, appearance: Dictionary) -> Dictionary:
 	var m := Catalog.effective_morphs(raw)
@@ -45,22 +45,23 @@ static func shirt_radius_at(y: float, shape: Dictionary) -> float:
 	return 0.01
 
 static func shirt_rings() -> Array[Vector2]:
-	# A rounded shoulder joins the sleeve cap instead of exposing a triangular
-	# gap between the old sharply tapered collar and the arm.
-	return [Vector2(-1.01,0.01),Vector2(-1,0.94),Vector2(-0.95,1.08),Vector2(-0.82,1.10),Vector2(-0.20,0.87),Vector2(0.30,0.67),Vector2(0.65,0.64),Vector2(0.85,0.55),Vector2(1,0.34),Vector2(1.01,0.01)]
+	# Open hem and neckline continue into the pelvis and neck of the same skin.
+	return [Vector2(-1,0.94),Vector2(-0.95,1.08),Vector2(-0.82,1.10),Vector2(-0.20,0.87),Vector2(0.30,0.67),Vector2(0.52,0.70),Vector2(0.65,0.745),Vector2(0.76,0.77),Vector2(0.85,0.735),Vector2(0.93,0.60),Vector2(1,0.34)]
 
 static func shirt_front(x: float, y: float, shape: Dictionary) -> float:
 	var radius:=shirt_radius_at(y,shape)
 	return Dimensions.SHIRT_HALF.z*Dimensions.SCALE*radius*sqrt(maxf(0.0,1.0-pow(x/(Dimensions.SHIRT_HALF.x*Dimensions.SCALE*radius),2)))
 
 static func shirt_radius(y: float, original: float, f: Dictionary) -> float:
-	# Broaden the shoulder socket with girth, while keeping the default exact.
+	# Fit the yoke to the same shoulder position as the sleeve, not to the hem.
 	var radius := original
 	match f.kind:
 		"pear": radius*=lerpf(1.05,0.95,smoothstep(-0.75,0.65,y))
 		"athletic": radius*=lerpf(0.93,1.045,smoothstep(-0.4,0.6,y))
 		"soft": radius*=1.0+0.035*(1.0-absf(clampf(y,-1.0,1.0)))
-	return radius
+	var yoke := smoothstep(0.30, 0.65, y) * (1.0 - smoothstep(0.85, 1.0, y))
+	var socket := float(f.shoulder) / (Dimensions.SHIRT_HALF.x * Dimensions.SCALE * float(f.width))
+	return radius + yoke * (socket - 0.70)
 
 static func apply(actor, f: Dictionary) -> void:
 	var s := Dimensions.SCALE
@@ -83,7 +84,7 @@ static func apply(actor, f: Dictionary) -> void:
 	for knee in [actor.left_knee,actor.right_knee]:
 		knee.position.y=-Dimensions.THIGH*float(f.leg_length)
 		knee.get_node("Foot").position.y=-Dimensions.SHIN*float(f.leg_length)
-	actor.limb_skinning.set_girth(float(f.limb),float(f.arm))
+	actor.limb_skinning.fit_body(f)
 	if actor.gear and actor.gear.get_child_count()>0:
 		actor.gear.get_child(0).position.z=-(Dimensions.SHIRT_HALF.z*float(f.depth)*s+0.112*s+0.020*s)
 	actor._item_receive.fit_body(actor,f)

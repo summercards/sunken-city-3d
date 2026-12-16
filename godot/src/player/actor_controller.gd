@@ -155,6 +155,23 @@ func tick(delta: float) -> void:
 		actor.move_on_scene(Vector3.ZERO, delta)
 	machine.tick(delta)
 
+## 仅标题暂停中的开场可以提交逐物理帧指令。不读按键、不存目的地，
+## 与正常行走共用状态、加减速、地面碰撞和步态；没有演出端口时拒绝。
+func story_step(direction: Vector3, speed_limit: float, delta: float) -> bool:
+	if not ports.has("story_active") or not ports.story_active.call(): return false
+	if machine.current not in ["ashore_idle", "strolling"]: return false
+	move_intent = Vector3(direction.x, 0, direction.z).normalized()
+	if move_intent != Vector3.ZERO and not walking():
+		if not machine.change("strolling"): return false
+	if walking(): stride.step(self, delta, clampf(speed_limit, 0.0, stride.SPEED))
+	return true
+
+func story_face(direction: Vector3) -> void:
+	if not ports.has("story_active") or not ports.story_active.call(): return
+	if machine.current != "ashore_idle": return
+	actor.global_rotation = Vector3(0, atan2(direction.x, direction.z), 0)
+	actor.set_preview_yaw(0.0)
+
 func climb_ladder(start: Vector3, end: Vector3, subject: Node3D) -> Dictionary:
 	if is_bar_seated(): return {"blocked": "请先从吧凳起身"}
 	if subject == null or not is_instance_valid(subject):

@@ -283,9 +283,9 @@ static func _exact_rect_mesh(area: Node3D, faces: PackedVector3Array) -> Navigat
 		mesh.vertices=vertices
 		for polygon in polygons: mesh.add_polygon(polygon)
 		return mesh
-	# Sparse coordinate partition, not an ocean-sized raster. All rectangles
-	# share cut vertices, so partial tile seams connect in the engine mesh.
-	var rects := _world_rects(area)
+	# Cut shared edges in WalkArea space. Projecting diagonals to world AABBs
+	# first breaks the seams between a rotated deck, its narrow strips and ramps.
+	var rects: Array = area.rects
 	var xset := {}
 	var zset := {}
 	for rect in rects:
@@ -312,7 +312,9 @@ static func _exact_rect_mesh(area: Node3D, faces: PackedVector3Array) -> Navigat
 			var key := cell+offset
 			if not indices.has(key):
 				indices[key] = vertices.size()
-				vertices.append(Vector3(xs[key.x],faces[0].y,zs[key.y]))
+				var point := area.to_global(Vector3(xs[key.x], 0.0, zs[key.y]))
+				point.y = faces[0].y
+				vertices.append(point.snapped(Vector3.ONE * EPS))
 			polygon.append(indices[key])
 		polygons.append(polygon)
 	mesh.vertices = vertices

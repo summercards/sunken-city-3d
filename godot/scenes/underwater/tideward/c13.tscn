@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c13.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="station_hall" type="Node3D"]
+metadata/key = "station_hall"
+metadata/asset_id = "SEA-TIDEWARD-C13"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "hotel"
+metadata/door = Vector3(-2.5270166744798037, 4.90347333970654, 0.023723857537913062)
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c13" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

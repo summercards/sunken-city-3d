@@ -33,7 +33,7 @@ func run() -> void:
 		economy.inventory.set_count("fish", (24 - free) * 20)
 		economy.salvage.salvage_ready_at = 0.0
 		var before: Dictionary = economy.inventory.to_dict()
-		var result: Dictionary = main._npc_career_command("salvage", {"id":"do_salvage"})
+		var result: Dictionary = main.npc_careers.commission_salvage()
 		check(result.ok == (free == 2), "真实NPC打捞%d空格整笔接受/拒绝" % free)
 		if free < 2:
 			check(economy.inventory.to_dict() == before and economy.salvage.can_salvage(Save.now_seconds()), "拒绝不发部分奖励或冷却")
@@ -45,7 +45,7 @@ func run() -> void:
 		attacks.append([main.save_registry.is_busy(), main.save_registry.capture().is_empty(), Save.write("user://b2-mid.json", main).ok, Save.restore(main, baseline).ok])
 	economy.inventory.changed.connect(callback)
 	economy.salvage.salvage_ready_at = 0.0
-	var got: Dictionary = main._npc_career_command("salvage", {"id":"do_salvage"})
+	var got: Dictionary = main.npc_careers.commission_salvage()
 	economy.inventory.changed.disconnect(callback)
 	check(got.ok and attacks.size() == 2, "真实奖励信号产生两次重入探针")
 	for attack in attacks: check(attack == [true, true, false, false], "生产Registry拒绝中间保存与恢复")

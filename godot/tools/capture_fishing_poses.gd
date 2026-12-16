@@ -126,7 +126,8 @@ func run() -> void:
 			var arms: Dictionary = Support.arm_geometry(actor)
 			var detail: Dictionary = Support.penetration_detail(actor)
 			var worst_arm := maxf(float(detail["arm.L"].deepest_m), float(detail["arm.R"].deepest_m))
-			var label := "%s · %s" % [shot[3], views[column][1]]
+			if column==0 and worst_arm>0.0: print("contact: ",detail)
+			var label := "%s · %s" % [shot[0], views[column][1]]
 			print("  probe %s/%s/%s arm_shirt=%d arm_head=%d deepest=%.3f" % [
 				shot[0], shot[1], views[column][1], int(arms.arm_shirt), int(arms.arm_head), worst_arm])
 			check(bool(arms.finite), "finite limb skinning at " + label)

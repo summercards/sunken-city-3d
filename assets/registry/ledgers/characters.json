@@ -37,22 +37,36 @@
    "domain": "characters",
    "stage": "runtime_component_verified",
    "source": "godot/src/avatar/avatar_visual.gd",
-   "source_sha256": "dad86cf61240ba2e5b753d9925dab16189611e2327c5f29a07629b86e398cb60",
+   "source_sha256": "804500ba62147d8eb508541519677c991d2f16547cd6fb407ff09e9efc317cb8",
    "manifest": "assets/registry/manifests/sea-char-avatar-001.json",
-   "version": "v008",
+   "version": "v012",
    "runtime_path": "godot/src/avatar/avatar_visual.gd",
    "license": "project_authored_original_procedural_geometry_and_UI",
    "consumer_features": [
     "SEA-AVATAR",
     "SEA-ONBOARDING"
    ],
-   "verification": "docs/development/2026-11-05_character_scale_150.md",
-   "note": "2026-11-05 整体放大 1.5×：头部/礼帽/躯干球与衣领按 SCALE 缩放，头像与潜水装备同步；站立发顶 1.869m、礼帽 2.050m，选项 ID 与存档格式不变。",
-   "previous_source_sha256": "25facf3925329d7a77acab163a2aac15dbc3d49b68917babf248014ad5f11beb",
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md",
+   "note": "2026-11-05 整体放大 1.5×：头部/礼帽/躯干球与衣领按 SCALE 缩放，头像与潜水装备同步；站立发顶 1.869m、礼帽 2.050m，选项 ID 与存档格式不变。 2026-12-15 上衣与骨盆改为封口索引曲面，肩部与袖山同色、裤腰与大腿统一光照。 2026-12-15 R35 衣身、裤腰不再独立绘制，保留区域查询、头脸、头发和服装饰件。 2026-12-15 R36：按帽檐装配专属发型，潜水时切回普通发型。 SEA-AVATAR-R37 2026-12-16：礼帽、渔夫帽、针织帽改为带内衬的闭合帽壳，沿头型佩戴。",
+   "previous_source_sha256": "19ef7b5128e8dbde0f71ebc93c29347d37af041a7cfdcf48167385f6b365115e",
    "scale_contract": {
     "scale": 1.5,
     "source": "godot/src/avatar/avatar_dimensions.gd"
-   }
+   },
+   "hash_history": [
+    {
+     "version": "v010",
+     "sha256": "7ebe674779181360fc37ba91660fb90840a65732344210e483361c2738e57096",
+     "previous_sha256": "e6988fc89f3b58b75cec6d6539f88ae5a86c0e4afeecf40949a04391523c7d6c",
+     "verification": "docs/development/2026-12-15_avatar_unified.md"
+    },
+    {
+     "version": "v011",
+     "sha256": "19ef7b5128e8dbde0f71ebc93c29347d37af041a7cfdcf48167385f6b365115e",
+     "previous_sha256": "7ebe674779181360fc37ba91660fb90840a65732344210e483361c2738e57096",
+     "verification": "docs/development/2026-12-15_avatar_hat_hair.md"
+    }
+   ]
   },
   {
    "asset_id": "SEA-CHAR-RIG-001",
@@ -60,18 +74,19 @@
    "domain": "characters",
    "stage": "runtime_component_verified",
    "source": "godot/src/avatar/avatar_limb_skinning.gd",
-   "source_sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+   "source_sha256": "78a3a0fd1a568ebf17f530e9284a3d70b0cea5068adc873866e6238e4ae4d2e1",
    "manifest": "assets/registry/manifests/sea-char-rig-001.json",
-   "version": "v007",
+   "version": "v010",
    "runtime_path": "godot/src/avatar/avatar_limb_skinning.gd",
    "license": "project_authored_procedural_skeleton_mesh_skin_and_shader",
    "consumer_features": [
     "SEA-AVATAR",
-    "SEA-MOVE"
+    "SEA-MOVE",
+    "SEA-RESIDENT"
    ],
-   "verification": "docs/development/2026-11-05_character_scale_150.md",
-   "note": "2026-11-05 整体放大 1.5×：蒙皮剖面、关节过渡带与 UV 随 SCALE 缩放，21 骨层级与骨名不变；胶囊 0.22/1.30 有意保持参考尺寸。",
-   "previous_source_sha256": "43550b216d752f190658f4b2a4ebd2fb03d947ab4714269a649392b70308f5ca",
+   "verification": "docs/development/2026-12-15_avatar_unified.md",
+   "note": "2026-11-05 整体放大 1.5×：蒙皮剖面、关节过渡带与 UV 随 SCALE 缩放，21 骨层级与骨名不变；胶囊 0.22/1.30 有意保持参考尺寸。 2026-12-14 连续扁掌、拇指根、踝足与鞋底；服装阈值还原参考单位。保留肩口、骨架、体型与握点。 2026-12-15 袖根双侧独立绑定至 root 并渐变至上臂；扁掌、拇指根、裤腿、鞋楦和平底重塑。踢水时脚蹼与鞋同轴。 2026-12-15 R35 肩髋、掌腕与鞋踝共用索引；单一身体曲面、单 Skin、21 骨，保留挂点。",
+   "previous_source_sha256": "d4e3347c39741f33ed523af6bf955addd3b291c45b8e44f5f51025b7ad97caea",
    "rowing_verification": {
     "contract": "docs/development/2026-11-04_rowing_seat_and_grips.md",
     "report": "D:\\projects\\sea-work\\rowing-fit-20261104\\verification.json",
@@ -80,7 +95,17 @@
    "scale_contract": {
     "scale": 1.5,
     "source": "godot/src/avatar/avatar_dimensions.gd"
-   }
+   },
+   "hash_history": [
+    {
+     "version": "v007",
+     "sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+     "verification": "docs/development/2026-11-05_character_scale_150.md",
+     "review": "2026-12-14 变更前的分账本基线；保留既有许可与专项范围。"
+    }
+   ],
+   "category": "character_assembly",
+   "category_label": "角色装配"
   },
   {
    "asset_id": "SEA-CHAR-FACE-001",
@@ -106,17 +131,31 @@
    "domain": "characters",
    "stage": "runtime_component_verified",
    "source": "godot/src/avatar/avatar_hair.gd",
-   "source_sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+   "source_sha256": "35ce5ccb0a886a605cfdea4f8532c49db3153d387814b94a340107d429eada94",
    "manifest": "assets/registry/manifests/sea-char-hair-001.json",
-   "version": "v006",
+   "version": "v009",
    "runtime_path": "godot/src/avatar/avatar_hair.gd",
    "license": "project_authored_imported_mesh",
    "consumer_features": [
     "SEA-AVATAR"
    ],
-   "verification": "docs/development/2026-12-11_imported_hair_models.md",
-   "note": "七款导入模型按三轴缩放与平移落座，零旋转、不改网格点；贴合颅骨的逐顶点位移在着色器里施加，网格顶点坐标仍为源 FBX 原值。换色沿用目录发色，戴帽裁掉帽檐以上。源 FBX 十款中三款内部实心未接入，fringe 槽位失效，帽檐外侧仍露发。",
-   "previous_source_sha256": "939e0d18bf2a68ec5f950a694b81a150fbe8ed81354d3d9153e6b0c9d394bde3"
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md",
+   "note": "七款导入模型按三轴缩放与平移落座，零旋转、不改网格点；贴合颅骨的逐顶点位移在着色器里施加，网格顶点坐标仍为源 FBX 原值。换色沿用目录发色，戴帽裁掉帽檐以上。源 FBX 十款中三款内部实心未接入，fringe 槽位失效，帽檐外侧仍露发。 2026-12-15 R36：三顶帽子各有专属发型，普通 GLB 不参与戴帽绘制，取消裁切。 SEA-AVATAR-R37 2026-12-16：三款专属帽发共用对应的弧形帽口，普通发型及存档不变。",
+   "previous_source_sha256": "c9d10b05e8ab13171e5a1163bdfcc9e0782d70ccb01a48d352f3a7176ff27ec1",
+   "hash_history": [
+    {
+     "version": "v006",
+     "sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+     "previous_sha256": "939e0d18bf2a68ec5f950a694b81a150fbe8ed81354d3d9153e6b0c9d394bde3",
+     "verification": "docs/development/2026-12-11_imported_hair_models.md"
+    },
+    {
+     "version": "v008",
+     "sha256": "c9d10b05e8ab13171e5a1163bdfcc9e0782d70ccb01a48d352f3a7176ff27ec1",
+     "previous_sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+     "verification": "docs/development/2026-12-15_avatar_hat_hair.md"
+    }
+   ]
   },
   {
    "asset_id": "SEA-CHAR-SHAPE-001",
@@ -124,17 +163,17 @@
    "domain": "characters",
    "stage": "runtime_component_verified",
    "source": "godot/src/avatar/avatar_morphology.gd",
-   "source_sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6",
+   "source_sha256": "8bf78808ab115bde228a7ca83e76d15ca28a81956f9a032328892f9c415851e1",
    "manifest": "assets/registry/manifests/sea-char-shape-001.json",
-   "version": "v005",
+   "version": "v007",
    "runtime_path": "godot/src/avatar/avatar_morphology.gd",
    "license": "project_authored_procedural_mesh_and_texture",
    "consumer_features": [
     "SEA-AVATAR"
    ],
-   "verification": "docs/development/2026-11-05_character_scale_150.md",
-   "note": "2026-11-05 整体放大 1.5×：形体因子派生量随 SCALE 缩放，9 项参数取值范围与默认值不变。",
-   "previous_source_sha256": "d6410d69084c48825560178b6ad01158c2411b3804fe885fea59faf91c390c44",
+   "verification": "docs/development/2026-12-15_avatar_unified.md",
+   "note": "2026-11-05 整体放大 1.5×：形体因子派生量随 SCALE 缩放，9 项参数取值范围与默认值不变。 2026-12-15 按肩点与胸宽共同求上胸轮廓；四肢分别适配末端体积和肩口。 2026-12-15 R35 开放领口与下摆，四体型共用固定拓扑，捏人按体型拟合。",
+   "previous_source_sha256": "8c7d5c3e4d936260e2e597350e800878c26b517fe58b3fdadaa3e21dddb4988d",
    "scale_contract": {
     "scale": 1.5,
     "source": "godot/src/avatar/avatar_dimensions.gd"
@@ -212,11 +251,11 @@
    "source_id": "SRC-SEA-CHAR-NPC-ACCESSORIES-001",
    "name": "七职业双配件程序源库",
    "domain": "characters",
-   "stage": "source_registered_runtime_visual_pending",
+   "stage": "runtime_component_verified",
    "source": "godot/src/npc/npc_accessories.gd",
-   "source_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
+   "source_sha256": "c2f25039ea567bab38a9d76a408438035b83cd151a05ce20217a3b9e8520efa1",
    "manifest": "assets/registry/manifests/sea-char-npc-accessories-001.json",
-   "version": "v001",
+   "version": "v002",
    "runtime_path": "godot/src/npc/npc_accessories.gd",
    "license": "project_authored_procedural_source",
    "consumer_features": [
@@ -225,14 +264,14 @@
    "classification": {
     "category": "character_accessory_library"
    },
-   "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md",
    "validation": {
     "source": "registered_and_hash_checked",
-    "runtime": "pending",
-    "visual": "pending",
+    "runtime": "npc-appearance 2491/0",
+    "visual": "visual-npc-appearance 241 PNG，花瓣帽檐正侧面已自检",
     "user_art_acceptance": "pending"
    },
-   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。",
+   "note": "正式 Godot 程序源／原生场景；未伪造 Blender 或 GLB。原创新增部分不替共享素材或商业参考签署许可。 SEA-AVATAR-R37 2026-12-16：花瓣沿新版渔夫帽檐排布，保留职业配件挂点。",
    "accessory_parts": {
     "signal_spool": [
      "RopeCoil",
@@ -262,7 +301,15 @@
      "CargoTagClip",
      "WaistPack"
     ]
-   }
+   },
+   "hash_history": [
+    {
+     "version": "v001",
+     "sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
+     "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记"
+    }
+   ],
+   "previous_source_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9"
   },
   {
    "asset_id": "SEA-CHAR-NPC-LUO-YAN",
@@ -557,6 +604,125 @@
     "SEA-CHAR-AVATAR-001",
     "SEA-CHAR-RIG-001"
    ]
+  },
+  {
+   "asset_id": "SEA-CHAR-REEF-PACK-001",
+   "name": "罗盘双瓶潜水背包",
+   "asset_key": "reef_pack",
+   "domain": "characters",
+   "category": "diving_equipment",
+   "stage": "runtime_component_verified",
+   "version": "v001",
+   "source": "art_source/items/tide_capture/v001/reef_pack.blend",
+   "source_sha256": "e28a953789043c10ef94543b39ca6370e1c279bef174e333bd96b8c92ccdd8ef",
+   "manifest": "art_source/items/tide_capture/v001/reef_pack.manifest.json",
+   "runtime_path": "godot/assets/models/items/tide_capture/v001/reef_pack.glb",
+   "runtime_sha256": "d183be20c168dc484f18035f4a06fdec29f1ab9a63a1d69a8d197b51507b0728",
+   "prefab": "godot/scenes/components/items/tide_capture/v001/reef_pack.tscn",
+   "prefab_sha256": "8464d76bde150fbe83a2b9c520e04c72139766cbf2098309b4d7ba93120f9ee9",
+   "license": "project_authored_original_geometry_and_vertex_colors",
+   "origin": "tank_center",
+   "front_axis": "-Z",
+   "collision_responsibility": "pure_visual",
+   "consumer_features": [
+    "SEA-DIVE"
+   ]
+  },
+  {
+   "asset_id": "SEA-CHAR-CORAL-LEVIATHAN-001",
+   "domain": "characters",
+   "version": "v001",
+   "source": "art_source/characters/fauna/v001/source/coral_leviathan_model.blend",
+   "source_sha256": "784d2035983993b68fda1c032303e4a7907c4d0479c8c7d1bd62e456b53715b0",
+   "license": "project_authored_original",
+   "consumer_features": [
+    "SEA-DIVE"
+   ],
+   "name": "珊瑚鲸鳐",
+   "asset_key": "coral_leviathan",
+   "stage": "runtime_component_verified",
+   "category": "underwater_fauna",
+   "manifest": "assets/registry/manifests/fauna/coral_leviathan.json",
+   "runtime_path": "godot/assets/models/fauna/v001/coral_leviathan.glb",
+   "runtime_sha256": "6f494fd51dc8c42d42876cdaebcbea0decf11d15773036c19b0d282f6e6a7fac",
+   "prefab": "godot/scenes/underwater/fauna/coral_leviathan.tscn",
+   "prefab_sha256": "a39556279e177f7a657d93ed8fad154235bce9dd382047ca03fcbfd82e21cfbd",
+   "origin": "rest_bounds_center",
+   "front_axis": "+Z",
+   "collision_responsibility": "external_controller",
+   "verification": "art_source/characters/fauna/v001/README.md"
+  },
+  {
+   "asset_id": "SEA-CHAR-LANTERN-HARE-001",
+   "domain": "characters",
+   "version": "v001",
+   "source": "art_source/characters/fauna/v001/source/lantern_hare_model.blend",
+   "source_sha256": "ba4dd0928fbb4fbada5d722de46fba1e46822764271934d0cef4696adf388439",
+   "license": "project_authored_original",
+   "consumer_features": [
+    "SEA-DIVE"
+   ],
+   "name": "灯笼兔鱼",
+   "asset_key": "lantern_hare",
+   "stage": "runtime_component_verified",
+   "category": "underwater_fauna",
+   "manifest": "assets/registry/manifests/fauna/lantern_hare.json",
+   "runtime_path": "godot/assets/models/fauna/v001/lantern_hare.glb",
+   "runtime_sha256": "d5b07eaaaccfbc9ec82c0c871ad6232618787e15bb12373d8096d543575e1561",
+   "prefab": "godot/scenes/underwater/fauna/lantern_hare.tscn",
+   "prefab_sha256": "2c938be032b381b8ceae30e7138f0a1538942d617651ec17776062e4b159ce86",
+   "origin": "rest_bounds_center",
+   "front_axis": "+Z",
+   "collision_responsibility": "external_controller",
+   "verification": "art_source/characters/fauna/v001/README.md"
+  },
+  {
+   "asset_id": "SEA-CHAR-SHELL-PUFFER-001",
+   "domain": "characters",
+   "version": "v001",
+   "source": "art_source/characters/fauna/v001/source/shell_puffer_model.blend",
+   "source_sha256": "51d899f144a3f93c626de521e7702a5730a62636de93a97be1c16d3955bbf7b5",
+   "license": "project_authored_original",
+   "consumer_features": [
+    "SEA-DIVE"
+   ],
+   "name": "螺壳河豚",
+   "asset_key": "shell_puffer",
+   "stage": "runtime_component_verified",
+   "category": "underwater_fauna",
+   "manifest": "assets/registry/manifests/fauna/shell_puffer.json",
+   "runtime_path": "godot/assets/models/fauna/v001/shell_puffer.glb",
+   "runtime_sha256": "57135d045be65b89ce9e6f3fec1f3358b6c02fd21051ab0ff879476aa0ca2857",
+   "prefab": "godot/scenes/underwater/fauna/shell_puffer.tscn",
+   "prefab_sha256": "e49e19d56b936a0e0bb89cf81247eac2782e27115d7fd4a8bd26557b1d9af085",
+   "origin": "rest_bounds_center",
+   "front_axis": "+Z",
+   "collision_responsibility": "external_controller",
+   "verification": "art_source/characters/fauna/v001/README.md"
+  },
+  {
+   "asset_id": "SEA-CHAR-AURORA-JELLY-001",
+   "domain": "characters",
+   "version": "v001",
+   "source": "art_source/characters/fauna/v001/source/aurora_jelly_model.blend",
+   "source_sha256": "8ab8282b1356e2cbac113a1de461c56dd3173a3ffbdb9fc01d4633083e3be34f",
+   "license": "project_authored_original",
+   "consumer_features": [
+    "SEA-DIVE"
+   ],
+   "name": "极光狮鬃水母",
+   "asset_key": "aurora_jelly",
+   "stage": "runtime_component_verified",
+   "category": "underwater_fauna",
+   "manifest": "assets/registry/manifests/fauna/aurora_jelly.json",
+   "runtime_path": "godot/assets/models/fauna/v001/aurora_jelly.glb",
+   "runtime_sha256": "8736ba90af61cf23799a804a22769cfb00a7f9a07a0be4a9c4d014e6ebf98ef1",
+   "prefab": "godot/scenes/underwater/fauna/aurora_jelly.tscn",
+   "prefab_sha256": "5f525af62c85010b22788c1ac4a96734605522daf70371572df1d80e2920f587",
+   "origin": "rest_bounds_center",
+   "front_axis": "+Z",
+   "collision_responsibility": "external_controller",
+   "verification": "art_source/characters/fauna/v001/README.md"
   }
  ]
 }

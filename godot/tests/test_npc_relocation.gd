@@ -1,5 +1,5 @@
 extends "res://tests/test_npc_integration.gd"
-## 真实Main两站点验收；共享原集成闭环，不以独立陈列fixture替代。
+## 真实Main四区六站验收；共享原集成闭环，不以独立陈列fixture替代。
 
 func run() -> void:
 	marker = "npc-relocation"
@@ -10,7 +10,7 @@ func run() -> void:
 	await people_ui()
 	check(economy.inventory.add_all({"coins": 200}), "真实海店购买余额")
 	await buy("npc_bao_he", "general_soil", 2)
-	for section in ["travel", "sea-supply-travel", "two-site-stations", "seven-click-e", "people-ui"]:
+	for section in ["travel", "sea-supply-travel", "shore-homes", "five-click-e", "two-hails", "people-ui"]:
 		check(section in completed_sections, "迁移闭环完成 " + section)
 	await finish()
 
@@ -48,11 +48,13 @@ func people_ui() -> void:
 			var dialogue: Dictionary = main.npc_service.dialogue_state()
 			check(dialogue.active and dialogue.total >= 2, "话题真实多页开始 " + topic.id)
 			page_count += int(dialogue.get("total", 0))
-			if not await npc_press("back"): continue
+			await key(KEY_ESCAPE)
 			check(not main.npc_service.dialogue_state().active and main.npc_service.to_dict() == durable, "话题取消无副作用 " + topic.id)
 			if not await npc_press("topic", topic.id) or not await finish_dialogue(): continue
 			check(main.npc_service.to_dict() == durable and economy.inventory.to_dict() == inventory_before, "话题完整读完不改日期好感事件请求库存 " + topic.id)
 			topic_count += 1
+		if not await npc_press("back"): continue
+		check(world.panel.session.section == "chat", "话题返回本人的邀请，不跳回问候 " + id)
 		if not await npc_press("back") or not await npc_press("relationships"): continue
 		var text := panel_labels()
 		for edge in main.npc_service.relationship_graph():

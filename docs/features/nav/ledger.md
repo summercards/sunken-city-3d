@@ -18,6 +18,7 @@
     "godot/src/navigation/minimal_skiff.gd"
   ],
   "verification": [
+    "visual-formal-surface-handoff",
     "minimal-skiff",
     "visual-minimal-skiff",
     "facing-interaction",
@@ -41,7 +42,11 @@
     "sail-bounds",
     "sea-supply",
     "visual-formal-manual-sea",
-    "formal-facility-berths"
+    "formal-facility-berths",
+    "ground-space",
+    "neon-roof-access",
+    "coffehouse-main",
+    "coffehouse-gameplay"
   ]
 }
 ```
@@ -395,3 +400,13 @@ R29/R30：正式手动推进已扫掠凸壳，仍逐步执行 WaterNavigation �
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-NAV-R40 | `visual-formal-surface-handoff` 46/0，退出码 0，实窗实测普通 3.900 m/s、Shift 5.850 m/s，松 Shift 恢复普通巡航，阳光房往返通过。设施专项的 Shift 单键、近泊限速、转向与脱困断言通过；两处既有泊位失败由旧速度对照复现。 [实测与回归边界](../../development/2026-11-23_manual_rowing.md#2026-12-02-巡航提速与加大桨幅)。 |
+
+## 2026-12-13 · 首航复测
+
+承接 SEA-NAV-R40。`visual-formal-surface-handoff` 从新档标题实际走到船边，实测两档 3.900 与 5.850 m/s。停船经 Alt 下潜、点击上浮回到原船，再靠泊步行回家。未改船体、泊位和手摆位置。[实测与范围](../../development/2026-12-13_homecoming.md)。
+
+## 2026-12-14 · 手摆设施与指路
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-NAV-R41 | `GroundSpace` 仅改精确矩形导航投影；保留真实场景碰撞、端点容差和稀疏切分。用非正交转角、缩放、窄条、实坡、洞口及四席往返复验。 | `ground-space` 39/0、`coffehouse-main` 33/0、`coffehouse-gameplay` 165/0；[记录](../../development/2026-12-14_morning.md) |

@@ -368,3 +368,13 @@ R05/R06/R47–R49：保留完整入口与白盒现有渲染所有者；旧完整
 同日 R53 后续：水面背面补连续主浪与错相短浪，原法线和波包负责小纹与细闪；透射青光跟随主浪。28/58m 偏轴机位加波光显隐连续性测量，[实拍及验收结果](../../development/2026-11-09_underwater_surface_wave_reuse.md#2026-12-03-连续主浪与分层波纹)。
 
 同日 R53 定稿：分层版及后续虚线/warp 波带探索经用户验收不合格，全部回退。现行实现 = 第一版波形（R53 原始细长弯曲亮波峰）+ 第二版颜色（sun_light 1.05、波包驱动透射青光、波峰增益 0.83），与第二版快照逐字节一致，实窗 531/0。[回退过程与证据](../../development/2026-11-09_underwater_surface_wave_reuse.md#2026-12-03-回退分层波纹定稿第一版波形--第二版颜色)。
+
+## 2026-12-16 入水水面背面与逐层透光
+
+| 条款 ID | 当前实施状态 | 证据 / 边界 |
+|---|---|---|
+| SEA-OCEAN-R54 | 已实现：`uw_surface_shared.gdshaderinc` 继续复用海上真实波场与 `large_wave_normals.gb`，补移动细法线、Snell 透射窗口和 facet/fold 浅层动态；不增加水上网格、波场或海水时钟。 | `water-entry-depth-curve` 的 `visual-underwater-experience` 629/0，覆盖家园与旧海域浅层动态、波光开关、零日照关闭和深度递减；不签低端/长时/用户终审。 |
+| SEA-OCEAN-R55 | 已实现：家园 `sunroom_underwater_surface.gdshader` 的 wake 接收既有 elapsed 与入水进度，`sunroom_region.gd` 传入碰撞解析后的 `_entry_start.xz`；未验证阶段为零，phase=1 后停止，旧海域传零。 | 同批 `visual-dive-transition` 414/0；surface contrast 首帧/中段/末帧 0.0531/0.0900/0.0809，wake 中段约 0.505，末帧 1.0；不改水位、船只吃水和 FSM。 |
+| SEA-OCEAN-R56 | 已实现：唯一 `WaterFogPass` 采用真实水位、透明深度和折射太阳方向；Forward+ 12 步、浅层抖动/权重；焦散集中调 `ALBEDO`；粒子数量与世界空间运动不变并补亚像素抗锯齿；零日照关闭光束和 skylight。 | `water-entry-optics-integration` 中 `underwater-surface-debug`、`sunroom-underwater`、`visual-sunroom-underwater`、`sunroom-collision` PASS/exit0。`water-params` FAIL 为既有原版16项、吸收式5项调参清单差异，不归本轮实现。 |
+
+[入水水面与水下光学开发记录](../../development/2026-12-16_underwater_entry_surface_optics.md)。

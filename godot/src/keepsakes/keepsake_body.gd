@@ -167,6 +167,28 @@ func visual_bounds() -> AABB:
 	return _visual_bounds
 
 ## Physical shape plus visible overhangs, in item space after any instance sizing.
+func rest_on_face(face: String) -> void:
+	# For spawned finds only, before calculating their placement envelope.
+	# Rotate the visual and its collider together around the visible centre.
+	var turn: Basis
+	match face:
+		"left": turn = Basis(Vector3.BACK, PI / 2.0)
+		"side": turn = Basis(Vector3.BACK, -PI / 2.0)
+		"back": turn = Basis(Vector3.RIGHT, -PI / 2.0)
+		_: return
+	var previous := visual_bounds()
+	var pose := Transform3D(turn, -(turn * previous.get_center()))
+	var visual := get_node("Visual") as Node3D
+	visual.transform = pose * visual.transform
+	shape_node.transform = pose * shape_node.transform
+	center_of_mass = shape_node.position
+	_visual_bounds = pose * previous
+	_focus_local = _visual_bounds.get_center()
+	_cue_offset_y = _visual_bounds.size.y*.5 + .14
+	_height = _visual_bounds.size.y
+	_placement_box = null
+
+
 func placement_envelope() -> Dictionary:
 	if _placement_box == null:
 		_placement_bounds = shape_node.transform * shape_node.shape.get_debug_mesh().get_aabb()

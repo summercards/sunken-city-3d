@@ -1,6 +1,7 @@
 extends RefCounted
 ## 七人 NPC 持久状态的唯一所有者；所有外部依赖通过弱引用端口注入。
 signal npc_met(npc_id: String)
+signal first_conversation_finished(npc_id: String)
 signal dialogue_completed(dialogue_id: String)
 signal affinity_changed(npc_id: String, delta: int, reason: String)
 signal relation_edge_changed(edge_id: String, delta: int, reason: String)
@@ -63,6 +64,13 @@ func _world() -> Dictionary:
 	if world.get("weather", "clear") not in ["clear", "cloudy", "rain", "storm"]: return _fail("未知天气")
 	return {"ok": true, "day": int(world.day), "hour": float(hour), "weather": world.get("weather", "clear")}
 
+## 路过、打开面板和取消初见都不算读完。交谈日期只有 talk() 提交。
+func has_talked(npc_id: String) -> bool:
+	return int(_state.graph.last_talk_day.get(npc_id, -1)) >= 1
+
+func has_record(event_id: String) -> bool:
+	return _state.seen_events.has(event_id)
+
 func roster() -> Array:
 	var out: Array = []
 	for id in Catalog.ids(): out.append(npc_snapshot(id))
@@ -74,11 +82,57 @@ func character_profile(npc_id: String) -> Dictionary:
 func conversation_topics(npc_id: String) -> Array:
 	return Catalog.conversation_topics(npc_id)
 
+func welcome(id: String) -> String:
+	var world := _world()
+	if not world.ok or not _state.graph.met.has(id): return ""
+	if _gift_allowance(id, world.day).birthday: return Catalog.Visits.line(id, "birthday")
+	var memory := Catalog.Visits.recollection(id, _state.seen_events)
+	if not memory.is_empty() and posmod(int(world.day), 2) == 0: return memory
+	return Catalog.Visits.line(id, "greeting")
+
+func start_program(id: String) -> Dictionary:
+	if _busy or not has_talked(id): return _fail("先和这位邻居打个招呼")
+	var world := _world()
+	if not world.ok: return world
+	var pages := Catalog.Visits.program(id, Catalog.snapshot_npc(id).display_name, world.day)
+	var result: Dictionary = _dialogue.start(id + "_program", pages)
+	if result.ok: _pending = {"kind":"display", "npc_id":id, "topic_id":"program"}
+	return result
+
+## 手账一次读取全体。只有已经读完初见的人才展示私下的请求和故事。
+func visit_notes() -> Dictionary:
+	var world := _world()
+	var notes := {}
+	if not world.ok: return notes
+	var stories := list_events()
+	var requests := list_requests()
+	for id in Catalog.ids():
+		if not has_talked(id): continue
+		var ready := 0
+		var done := 0
+		for event in stories:
+			if id not in event.npc_ids: continue
+			if event.completed: done += 1
+			elif event.available: ready += 1
+		var status := "亲近 %d  ·  故事 %d" % [_state.graph.affinity[id], done]
+		if ready > 0: status = "有 %d 段新故事" % ready
+		if _gift_allowance(id, world.day).birthday: status = "今天过生日"
+		for request in requests:
+			if request.npc_id == id and request.runtime.status == "open": status = "可交付：" + str(request.title) if request.can_fulfill else request.need
+		notes[id] = status
+	return notes
+
 ## 主动话题不登记见面或交谈，不发业务事件，也不写持久状态。
 func start_topic(npc_id: String, topic_id: String) -> Dictionary:
 	if _busy: return _fail("服务正在结算")
 	var topic := Catalog.get_topic(npc_id, topic_id)
 	if topic.is_empty(): return _fail("未知NPC或话题")
+	var memory := Catalog.Visits.recollection(npc_id, _state.seen_events, topic_id == "friends") if topic_id in ["plans", "friends"] else ""
+	if topic_id == "plans" and not memory.is_empty():
+		topic.pages[0].text = memory
+		topic.pages[1].text = Catalog.Visits.line(npc_id, "plan")
+	elif topic_id == "friends" and not memory.is_empty():
+		topic.pages[1].text = memory
 	var result: Dictionary = _dialogue.start(npc_id + "_topic_" + topic_id, topic.pages)
 	if result.ok: _pending = {"kind": "display", "npc_id": npc_id, "topic_id": topic_id}
 	return result
@@ -119,12 +173,14 @@ func talk(npc_id: String, day: Variant = null) -> Dictionary:
 	if not Catalog.whole(day, 1, 2147483647): return _fail("交谈日期须为正整数")
 	if int(day) <= int(_state.graph.last_talk_day[npc_id]): return _fail("今天已交谈或时钟倒退")
 	var was_met: bool = _state.graph.met[npc_id]
+	var first := not has_talked(npc_id)
 	_state.graph.met[npc_id] = true
 	_state.graph.last_talk_day[npc_id] = int(day)
 	var delta := _change_affinity(npc_id, 16)
 	_busy = true
 	if not was_met: npc_met.emit(npc_id)
 	if delta != 0: affinity_changed.emit(npc_id, delta, "talk")
+	if first: first_conversation_finished.emit(npc_id)
 	_busy = false
 	return {"ok": true, "npc_id": npc_id, "day": int(day), "delta": delta}
 
@@ -232,18 +288,12 @@ func list_events(npc_id := "") -> Array:
 	for event in Catalog.events():
 		if npc_id != "" and npc_id not in event.npc_ids: continue
 		var completed: bool = _state.seen_events.has(event.id)
-		var available: bool = completed or (world.ok and _event_available(event, world))
+		var reason: String = "" if completed else (Catalog.event_lock(event, world, _state) if world.ok else world.reason)
 		var row := {"id": event.id, "kind": event.kind, "title": event.title, "npc_ids": event.npc_ids.duplicate(),
-			"available": available, "completed": completed, "replay": completed,
-			"reason": "" if available else ("条件尚未满足" if world.ok else world.reason)}
+			"available": reason.is_empty(), "completed": completed, "replay": completed, "reason": reason}
 		if completed: row["record"] = _state.seen_events[event.id].duplicate(true)
 		out.append(row)
 	return out
-
-func _event_available(event: Dictionary, world: Dictionary) -> bool:
-	for id in event.npc_ids:
-		if not _state.graph.met[id]: return false
-	return Catalog.matches(event.conditions, event.npc_ids, world, _state)
 
 func start_event(event_id: String, replay := false) -> Dictionary:
 	if _busy: return _fail("服务正在结算")
@@ -255,7 +305,8 @@ func start_event(event_id: String, replay := false) -> Dictionary:
 	if not completed:
 		var world := _world()
 		if not world.ok: return world
-		if not _event_available(event, world): return _fail("事件条件尚未满足")
+		var reason := Catalog.event_lock(event, world, _state)
+		if not reason.is_empty(): return _fail(reason)
 		day = world.day
 	var result: Dictionary = _dialogue.start(event_id, event.pages, completed)
 	if result.ok:
@@ -290,14 +341,16 @@ func _finish_step(result: Dictionary) -> Dictionary:
 	if pending.get("kind") == "event":
 		return _commit_event(pending, result)
 	if pending.get("kind") == "display" and pending.has("topic_id"):
+		result["kind"] = "program" if pending.topic_id == "program" else "topic"
 		result["committed"] = false
 		return result
 	if pending.get("kind") in ["daily", "intro"]:
+		result["kind"] = pending.kind
 		result["talk_result"] = talk(pending.npc_id)
 	_busy = true
 	dialogue_completed.emit(result.dialogue_id)
 	_busy = false
-	result["committed"] = pending.get("kind") in ["daily", "intro"]
+	result["committed"] = result.get("talk_result", {}).get("ok", false)
 	return result
 
 func _commit_event(pending: Dictionary, result: Dictionary) -> Dictionary:
@@ -337,6 +390,19 @@ func _commit_event(pending: Dictionary, result: Dictionary) -> Dictionary:
 	result["committed"] = true
 	return result
 
+func _delivery(costs: Dictionary, alternative: bool) -> Dictionary:
+	var labels := PackedStringArray()
+	var missing := PackedStringArray()
+	for item in costs:
+		var label := Catalog.Items.definition_label(item)
+		labels.append("%s ×%d" % [label, costs[item]])
+		var count: Variant = _call("count", [item])
+		if not Catalog.whole(count, 0, 2147483647): missing.append("暂时看不到背包")
+		elif count < costs[item]: missing.append("还差%s ×%d" % [label, int(costs[item]) - int(count)])
+	var can_pay := missing.is_empty() and (_port_alive("exchange") or (costs.size() == 1 and _port_alive("remove")))
+	return {"alternative":alternative, "price":"、".join(labels), "available":can_pay,
+		"need":"、".join(missing) if not missing.is_empty() else ("已备齐" if can_pay else "暂时无法交付")}
+
 func list_requests(npc_id := "") -> Array:
 	var out: Array = []
 	for request in Catalog.requests():
@@ -344,17 +410,18 @@ func list_requests(npc_id := "") -> Array:
 		if not _state.request_states.has(request.id): continue
 		request["runtime"] = _state.request_states[request.id].duplicate(true)
 		request["affinity_reward"] = 40
+		request["options"] = []
 		request["can_fulfill"] = false
-		if request.runtime.status == "open" and _port_alive("count"):
-			var enough := true
-			for item in request.costs:
-				var count: Variant = _call("count", [item])
-				if not Catalog.whole(count, 0, 2147483647) or count < request.costs[item]: enough = false
-			request.can_fulfill = enough and (_port_alive("exchange") or (request.costs.size() == 1 and _port_alive("remove")))
+		request["need"] = "已交付"
+		if request.runtime.status == "open":
+			request.options.append(_delivery(request.costs, false))
+			if request.has("alternative"): request.options.append(_delivery(request.alternative, true))
+			request.can_fulfill = request.options.any(func(option): return option.available)
+			request.need = "已备齐" if request.can_fulfill else ("有两种交付办法" if request.options.size() > 1 else request.options[0].need)
 		out.append(request)
 	return out
 
-func fulfill_request(request_id: String) -> Dictionary:
+func fulfill_request(request_id: String, alternative := false) -> Dictionary:
 	if _busy: return _fail("服务正在结算")
 	var request := Catalog.get_request(request_id)
 	if request.is_empty(): return _fail("未知请求")
@@ -363,8 +430,10 @@ func fulfill_request(request_id: String) -> Dictionary:
 	var world := _world()
 	if not world.ok: return world
 	if world.day < _state.request_states[request_id].opened_day: return _fail("时钟早于请求开启日")
+	if alternative and not request.has("alternative"): return _fail("这件事没有替代材料")
 	_busy = true
-	var paid := _pay(request.costs)
+	# A failed payment must never retry against the other stack.
+	var paid := _pay(request.alternative if alternative else request.costs)
 	if not paid.ok:
 		_busy = false
 		return paid
@@ -387,6 +456,15 @@ func acknowledge_request(request_id: String, result: Dictionary) -> Dictionary:
 	if request.is_empty() or result.result_tag != request.result_tag: return _fail("请求结果不匹配")
 	return fulfill_request(request_id)
 
+## 只在问候页查询。找到一件可送的就停，打开礼物页后再查数量与喜好。
+func can_offer_gift(npc_id: String) -> bool:
+	if not _state.graph.met.has(npc_id) or not (_port_alive("exchange") or _port_alive("remove")): return false
+	var world := _world()
+	if not world.ok or not _gift_allowance(npc_id, world.day).ok: return false
+	for item in Catalog.item_ids():
+		if Catalog.whole(_call("count", [item]), 1, 2147483647): return true
+	return false
+
 func gift_options(npc_id: String) -> Dictionary:
 	var row := Catalog.get_npc(npc_id)
 	if row.is_empty(): return _fail("未知NPC")
@@ -405,7 +483,7 @@ func gift_options(npc_id: String) -> Dictionary:
 
 func _gift_allowance(npc_id: String, day: int) -> Dictionary:
 	var week := str(int((day - 1) / 7))
-	var birthday := (day - 1) % 112 + 1 == int(Catalog.get_npc(npc_id).birthday)
+	var birthday := (day - 1) % int(Catalog.calendar().days_per_year) + 1 == int(Catalog.snapshot_npc(npc_id).birthday)
 	var count := int(_state.graph.gift_count[npc_id]) if _state.graph.gift_week[npc_id] == week else 0
 	var birthday_slot: bool = birthday and _state.graph.birthday_gift_day[npc_id] != day
 	var forward := day >= int(_state.graph.last_gift_day[npc_id])

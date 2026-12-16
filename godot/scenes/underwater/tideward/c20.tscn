@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c20.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="junction" type="Node3D"]
+metadata/key = "junction"
+metadata/asset_id = "SEA-TIDEWARD-C20"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "street"
+metadata/sealed_interior = false
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c20" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

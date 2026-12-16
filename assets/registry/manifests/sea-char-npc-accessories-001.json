@@ -3,22 +3,23 @@
   "source_id": "SRC-SEA-CHAR-NPC-ACCESSORIES-001",
   "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-NPC-ACCESSORIES-001",
   "source": "godot/src/npc/npc_accessories.gd",
-  "source_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
-  "version": "v001",
+  "source_sha256": "c2f25039ea567bab38a9d76a408438035b83cd151a05ce20217a3b9e8520efa1",
+  "version": "v002",
   "source_type": "project_authored_native_Godot_source_no_Blender_or_GLB",
   "authored_files": [
     {
       "path": "godot/src/npc/npc_accessories.gd",
-      "sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9"
+      "sha256": "c2f25039ea567bab38a9d76a408438035b83cd151a05ce20217a3b9e8520efa1",
+      "previous_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9"
     }
   ],
   "validation": {
     "source": "registered_and_hash_checked",
-    "runtime": "pending",
-    "visual": "pending",
+    "runtime": "npc-appearance 2491/0",
+    "visual": "visual-npc-appearance 241 PNG，花瓣帽檐正侧面已自检",
     "user_art_acceptance": "pending"
   },
-  "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+  "verification": "docs/development/2026-12-16_avatar_hat_fit.md",
   "reference_commercial_rights": "not_granted_by_this_registration",
   "accessory_parts": {
     "signal_spool": [
@@ -49,5 +50,24 @@
       "CargoTagClip",
       "WaistPack"
     ]
-  }
+  },
+  "revision_history": [
+    {
+      "version": "v001",
+      "verification": "docs/features/asset/ledger.md#2026-11-07-npc住所花卉资产与内容登记",
+      "validation": {
+        "source": "registered_and_hash_checked",
+        "runtime": "pending",
+        "visual": "pending",
+        "user_art_acceptance": "pending"
+      },
+      "authored_files": [
+        {
+          "path": "godot/src/npc/npc_accessories.gd",
+          "sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9"
+        }
+      ]
+    }
+  ],
+  "self_verification": "SEA-AVATAR-R37 2026-12-16：花瓣沿新版渔夫帽檐排布，保留职业配件挂点。"
 }

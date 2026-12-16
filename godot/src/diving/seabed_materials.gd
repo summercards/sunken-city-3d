@@ -5,9 +5,9 @@ extends Node3D
 const Items = preload("res://src/inventory/item_db.gd")
 const REACH := 2.6
 const LABELS := {"soil": "土壤", "seed": "种子"}
-## 世界展示尺寸：最长可见边。模型本身保持原尺寸，只有海底这一份实例等比放大，
+## 世界展示尺寸：最长可见边。模型本身保持原尺寸，只缩放海底实例，
 ## 与收藏品「海底可辨认」的取景标准一致；背包物品数量与资产不变。
-const DISPLAY_SPAN := {"soil": 1.25, "seed": 1.05}
+const DISPLAY_SPAN := {"soil": 1.04, "seed": .76}
 
 var _layout: Node3D
 var _map: Node3D
@@ -121,6 +121,17 @@ func _make_prop(item_id: String, key: String) -> Node3D:
 		if size > 0.0:
 			visual.scale = Vector3.ONE * (span / size)
 			body.set_meta("display_span", span)
+			# Keep the mesh in contact with the road after settling the soft bags.
+			var slopes := {"seed_bridge": -.19, "seed_bridge_east": .12, "seed_far": -.28}
+			if slopes.has(key):
+				visual.rotation.z = slopes[key]
+				var low := INF
+				for part in visual.find_children("*", "MeshInstance3D", true, false):
+					var pose: Transform3D = visual.transform * part.transform
+					for surface in part.mesh.get_surface_count():
+						for point: Vector3 in part.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+							low = minf(low, (pose*point).y)
+				if is_finite(low): visual.position.y -= low + .035
 	return body
 
 
@@ -178,6 +189,12 @@ func _collect_near() -> void:
 
 func pickup_hint() -> String:
 	return _hint if is_instance_valid(_near) and _can_interact() else ""
+
+
+func pickup_anchor() -> Vector3:
+	if pickup_hint().is_empty(): return Vector3.INF
+	var span := float(_near.get_meta("display_span", 1.0))
+	return _near.global_position + Vector3.UP * (0.85 * span)
 
 
 func fixture_state() -> Dictionary:

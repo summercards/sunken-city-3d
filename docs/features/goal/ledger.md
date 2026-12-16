@@ -10,14 +10,22 @@
 {
   "feature_id": "SEA-GOAL",
   "status": "partial",
-  "owner": "GoalService / HUD 展示",
+  "owner": "GoalService / FirstDays / HUD 展示",
   "code_paths": [
     "godot/src/goals/goal_service.gd",
+    "godot/src/goals/first_days.gd",
+    "godot/src/goals/first_days_note.gd",
+    "godot/src/goals/return_ticket.gd",
+    "godot/src/ui/neighbor_guide.gd",
     "godot/src/ui/hud.gd"
   ],
   "verification": [
     "management",
-    "framework-integration"
+    "framework-integration",
+    "return-ticket",
+    "visual-return-ticket",
+    "first-days",
+    "visual-formal-surface-handoff"
   ]
 }
 ```
@@ -69,3 +77,35 @@ track_goal / goal_info / goal_complete / to_dict / from_dict；resources_changed
 ## 2026-11-14 B3 查询副本承接
 
 `GoalService.goal_info`对设施、船级和施工成本返回递归副本，外部修改不污染下一次展示或权威支付；`b3-goal-query-copy`、`management`、`framework-integration`均exit0。完整首局教学、全局契约和其它目标条款仍未签，登记头partial保持。
+
+## 2026-12-13 · 不占建设追踪位的首程
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-GOAL-R05 | `FirstDays.suggestion` 读当前地点、船态、日程、格子与库存。`FirstDaysNote` 单独计时，普通提示 9 秒，前四天有效。已实测未播种先下潜、上浮返岸、清晨出门建议和留一棵做生菜卷；不扣食材。 | `first-days`、`visual-formal-surface-handoff` |
+| SEA-GOAL-R06 | `mark` 记录成功事件，`deliver` 经注入的 `Inventory.add_all` 原子交付。三项分别为浇水得蓝星花种子 ×1、首次海上木料额外木板 ×2、首笔非零出货得番茄种子 ×1。满包跨日重试、重入、读回不重复；不修改 `tracked_goal`。 | `first-days`：第 4 天 07:00 一份生菜 +6 瓶盖 |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 外婆的船票
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-GOAL-R07 | `ReturnTicket` 只读交谈日期与咖啡师完成事件，推导已问候数、下一位、回忆与尾声。临时便笺在业务空闲时显示，让出补给和气泡；不改 `tracked_goal`。 | 乱序、第五天、两次读档；`return-ticket` 239/0；[记录](../../development/2026-12-14_morning.md) |
+| SEA-GOAL-R08 | `Main` 按岸/船状态查询当前落脚点、目的地 BoatPark、邻居或真实吧凳 Stand；霓虹花园两人都指向实际角色，不指向淹没的浮台。 | `visual-return-ticket` 268/0；泊位和设施分段另验；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-GOAL-R09 | `ReturnTicket` 查询已问候状态、身份、节目和两组信使。不提前透露故事。`return-ticket` 239/0、`visual-return-ticket` 268/0、`npc-visits` 658/0。旧档不补票、不另存名单。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-GOAL-R10 | `ReturnTicket` 在已问候卡片分行提示停船按键、找谁聊聊与给谁捎信，仍由居民判断双方初见。船老大与豆豆两条路线见 `npc-visits` 736/0、`visual-npc-visits` 682/0；`return-ticket` 239/0、`visual-return-ticket` 268/0。 |
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)

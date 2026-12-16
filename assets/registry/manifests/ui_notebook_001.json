@@ -6,7 +6,23 @@
   "dependencies": [
     {
       "path": "godot/src/ui/notebook_data.gd",
-      "sha256": "9efcf420573391a5b67126ba329bc2606bc3a8a39942749c9f9b8109c4a50eb0"
+      "sha256": "e858f4e97d2b9fc4b8ba0f583440aa6048d35fd289d336efbb468e655cfa205b"
+    },
+    {
+      "path": "godot/src/goals/return_ticket.gd",
+      "sha256": "0f01be4872164d3f8afd28e3d959847e0255e55f39ca1c82a839eb0f9b03b4ef"
+    },
+    {
+      "path": "godot/src/ui/neighbor_guide.gd",
+      "sha256": "1ed3bdc01077f5a6ea3251df6c37cf7ef63a1a185e2c2837fcfd70a859cb16dd"
+    },
+    {
+      "path": "godot/src/ui/icon_tile.gd",
+      "sha256": "46d19a2a00b3fe243c913fea7478120e4cfa7329e1e8bc094d6336ac7dce7030"
+    },
+    {
+      "path": "godot/src/ui/flower_symbol.gd",
+      "sha256": "afbb053486a8836556fa1f646b4b4eeb9ccd22884c119b863be1816bc7017cea"
     }
   ],
   "reused_assets": [
@@ -14,6 +30,32 @@
     "UI-ACTION-HANDDRAWN-001",
     "UI-POCKET-HANDDRAWN-001"
   ],
-  "verification": "docs/development/2026-10-28_corner_hud_notebook.md",
-  "version": "v001"
+  "previous_verification": "docs/development/2026-12-14_morning.md",
+  "verification": "docs/development/2026-12-14_neighbors.md",
+  "version": "v003",
+  "sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
+  "scope": "Unchanged notebook shell. Neighbor roles, visits, relay routes, requests, crop sources and shared flower symbols. Reused icon terms pending.",
+  "history": [
+    {
+      "version": "v002",
+      "sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
+      "scope": "Six tabs including fish and neighbors; 3×2 cards, memories and manual bearings. Reused icon terms pending.",
+      "dependencies": [
+        {
+          "path": "godot/src/ui/notebook_data.gd",
+          "previous_sha256": "9efcf420573391a5b67126ba329bc2606bc3a8a39942749c9f9b8109c4a50eb0",
+          "sha256": "a53eab4b2909c5f9eea8e2ed65ce0a4782b4ea9785fb105042aa7dc4676bfa01"
+        },
+        {
+          "path": "godot/src/goals/return_ticket.gd",
+          "sha256": "1291d69b9596241e8131239d2f5cf578e05807ae666c2249e461d32066586e6c"
+        },
+        {
+          "path": "godot/src/ui/neighbor_guide.gd",
+          "sha256": "1ed3bdc01077f5a6ea3251df6c37cf7ef63a1a185e2c2837fcfd70a859cb16dd"
+        }
+      ],
+      "verification": "docs/development/2026-12-14_morning.md"
+    }
+  ]
 }

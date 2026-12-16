@@ -31,7 +31,7 @@ func run() -> void:
 		var curve: Curve3D = path.curve
 		var length := curve.get_baked_length()
 		var half_width := float(emitter.get("spread_width"))
-		var half_height := float(emitter.get("spread_height"))
+		var offset: Vector3 = emitter.get("center_offset")
 
 		# 中心线扫掠：半径 = 横向半宽 + 鱼身余量。
 		var line_shape := SphereShape3D.new()
@@ -54,7 +54,7 @@ func run() -> void:
 		var y_max := -INF
 		for i in steps + 1:
 			var along := length * float(i) / float(steps)
-			var world: Vector3 = path.global_transform * curve.sample_baked(along)
+			var world := path.to_global(curve.sample_baked(along, true) + offset)
 			y_min = minf(y_min, world.y)
 			y_max = maxf(y_max, world.y)
 			line_query.transform = Transform3D(Basis.IDENTITY, world)
@@ -67,7 +67,7 @@ func run() -> void:
 		var status := "全程通畅"
 		if not blocked.is_empty():
 			status = "阻挡 %d 处（首个弧长 %.1f m，位置 %s）" % [
-				blocked.size(), blocked[0], str(curve.sample_baked(blocked[0]))]
+				blocked.size(), blocked[0], str(path.to_global(curve.sample_baked(blocked[0], true) + offset))]
 			all_clear = false
 		elif not body_blocked.is_empty():
 			status = "中心线擦边 %d 处（首个弧长 %.1f m）" % [body_blocked.size(), body_blocked[0]]
@@ -80,10 +80,10 @@ func run() -> void:
 			for value in blocked:
 				if value - last > 1.0:
 					print("[sweep]     被挡段 %.1f..%.1f m  起点=%s 终点=%s" % [
-						first, last, str(curve.sample_baked(first)), str(curve.sample_baked(last))])
+						first, last, str(path.to_global(curve.sample_baked(first, true) + offset)), str(path.to_global(curve.sample_baked(last, true) + offset))])
 					first = value
 				last = value
 			print("[sweep]     被挡段 %.1f..%.1f m  起点=%s 终点=%s" % [
-				first, last, str(curve.sample_baked(first)), str(curve.sample_baked(last))])
+				first, last, str(path.to_global(curve.sample_baked(first, true) + offset)), str(path.to_global(curve.sample_baked(last, true) + offset))])
 	print("[sweep] 全部中心线通畅 = ", all_clear)
 	quit(0 if all_clear else 1)

@@ -7,11 +7,12 @@ const DialogueRunner = preload("res://src/npc/npc_dialogue_runner.gd")
 const STOOLS := ["bar_stool_025", "bar_stool_026", "bar_stool_027", "bar_stool_028"]
 const BARISTA_ID := Barista.ID
 const BARISTA_NAME := Barista.DISPLAY_NAME
-const DIALOGUE_OWNER := &"coffehouse/barista"
+const DIALOGUE_OWNER := StringName(BARISTA_ID)
 const CHOICE_ACTION := "coffee_choose"
-const TEXT_RATE := 54.0
+const Cozy = preload("res://src/ui/cozy_ui.gd")
 
 signal modal_changed(active: bool)
+signal conversation_finished
 var _actor
 var _dialogue
 var _interaction_allowed: Callable
@@ -66,6 +67,9 @@ func bind(facility: Node3D, controller, dialogue, interaction_allowed: Callable,
 	_dialogue.closed.connect(_on_dialogue_closed)
 	_actor.state_changed.connect(_on_actor_state_changed)
 	visibility_changed.connect(_on_visibility_changed)
+
+func counter_destination() -> Node3D:
+	return _seats.front().stand_marker if not _seats.is_empty() else null
 
 func _can_sit(spot: Node3D) -> bool:
 	return _interaction_allowed.call() and _actor.bar_entry_feet(spot.seat_marker, spot.stand_marker).is_finite()
@@ -126,7 +130,8 @@ func _render_dialogue(state: Dictionary) -> void:
 	else:
 		_typing_time = 0.0
 	var label := "显示全文" if state.typing else ("结束交谈" if page.get("next", "") == "" else "继续")
-	_dialogue.present_conversation(page.speaker, page.text, "", state.typing, options, label, DIALOGUE_OWNER)
+	var subject := Barista.Visits.line(BARISTA_ID, "program") if state.choices.get("topics") == "program" else Barista.ROLE
+	_dialogue.present_conversation(page.speaker, page.text, subject, state.typing, options, label, DIALOGUE_OWNER)
 	var buttons := _visible_buttons()
 	if not buttons.is_empty(): buttons[0].grab_focus()
 
@@ -139,7 +144,7 @@ func _process(delta: float) -> void:
 	if not state.get("typing", false): return
 	_typing_time += delta
 	var length: int = _dialogue.line_label.text.length()
-	_dialogue.line_label.visible_characters = mini(length, int(_typing_time * TEXT_RATE))
+	_dialogue.line_label.visible_characters = DialogueRunner.visible_letters(state.page.text, _typing_time, Cozy.motion_enabled)
 	if _dialogue.line_label.visible_characters >= length and _take_activation():
 		_conversation.advance(state.session_id)
 
@@ -164,6 +169,7 @@ func _choose_dialogue(action: String, payload: Dictionary) -> void:
 
 func _on_conversation_completed(_id: String) -> void:
 	_last_chat_day = _chat_day
+	conversation_finished.emit()
 	close_dialogue()
 
 func close_dialogue() -> void:

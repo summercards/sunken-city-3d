@@ -17,6 +17,9 @@
     "godot/scenes/main.tscn"
   ],
   "verification": [
+    "onboarding",
+    "first-days",
+    "visual-formal-surface-handoff",
     "visual-title-screen-day",
     "visual-title-screen-night",
     "visual-title-screen-dawn",
@@ -175,3 +178,25 @@ R02/R04/R07：原完整入口及三 Autoload 隔离重启通过，zone1 往返�
 | 对应设计条款 | 实施状态 | 证据 |
 |---|---|---|
 | SEA-BOOT-R11 | `project.godot` 现设定 1600×900 逻辑视口、1280×720 默认桌面窗口。`canvas_items` 保持等比，非 16:9 宿主留边；启动入口、相机参数和存档未改。 | `start-16x9-final`：camera、onboarding、visual-title-screen、visual-formal-default-launch、visual-formal-surface-handoff 均 exit 0；`16x9-room-rerun` room exit 0、`dive-control` exit 0。截图均为 1280×720。 |
+
+## 2026-12-13 · 开场与自由生活的交接
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-BOOT-R12 | Main 从真实泊位 `Arrival` 放置角色、注入读档分流及演出端口。启动读档等待标题，手动恢复未完成首程直接接演。实窗完成登记、推门、步行、登船、下潜、上浮、靠岸和步行回家。 | `onboarding`、`first-days`、`visual-formal-surface-handoff` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 船票背面的画
+
+承接 SEA-BOOT-R12。`Main` 仅装配房间、屋外落脚、鸟群和人物会话端口。提交首程前不写室内中间态；普通进出、按键释放及日常计时经 `onboarding` 58/0、`visual-formal-surface-handoff` 64/0。见[实测记录](../../development/2026-12-14_morning.md)。
+
+## 2026-12-14 · 读信、出门与生活输入交接
+
+承接 SEA-BOOT-R12。`Main` 注入开场占用查询并注册推门动作。未完成的 `story` 从雨夜重播，不重复创角；读信、室内步行与屋外取景仍由演出占用。结束或跳过后交还模拟、镜头和界面，保留方向与 E 释放门禁。`visual-formal-surface-handoff` 67/0 从正式标题实走三页补字、推门、对白、登船、划船、下潜和回港；`first-days` 185/0 覆盖中断与重播。见[实测记录](../../development/2026-12-14_papercut.md)。
+
+## 2026-12-14 · 问好之后
+
+承接 SEA-BOOT-R01/R04。Main 移除职业正反查表与报价代码，按原有生命周期注入 `NpcCareers`、柜台建议、手账种子来源和咖啡回访。职业、店铺和档案交接不叠开旧模态。`npc-integration` 966/0、`first-days` 185/0、`b2-session` 53/0。
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

@@ -52,6 +52,31 @@ func capsule(point: Vector3) -> CharacterBody3D:
 	body.global_position = point
 	return body
 
+# Only the fixture steers. Production accepts movement intent, not auto-walk commands.
+func walk_ramp(controller, path: Array, label: String) -> void:
+	if path.size() < 2:
+		check(false, label + " requires a complete route")
+		return
+	var actor: CharacterBody3D = controller.actor
+	var goal: Vector3 = path.back()
+	var next := 1
+	var crossed := false
+	var dt := 1.0 / Engine.physics_ticks_per_second
+	for i in 900:
+		await physics_frame
+		var at := actor.global_position
+		if next < path.size() - 1 and at.distance_to(path[next]) < 0.18: next += 1
+		var offset: Vector3 = path[next] - at
+		offset.y = 0.0
+		var stopping: float = controller.move_velocity.length() * controller.stride.DECEL_TAU
+		controller.set_move_intent(Vector3.ZERO if next == path.size()-1 and offset.length() <= maxf(stopping + 0.008, 0.025) else offset)
+		controller.tick(dt)
+		crossed = crossed or (controller.walking() and actor.is_on_floor() and at.y > 0.5 and at.y < 2.5)
+		if not controller.walking() and actor.global_position.distance_to(goal) < 0.03: break
+	check(crossed, label + " crossed the ramp on foot")
+	check(actor.global_position.distance_to(goal) < 0.03 and controller.state_id() == "ashore_idle",
+		label + " stopped on the requested floor pos=" + str(actor.global_position) + " path=" + str(path))
+
 func run() -> void:
 	host = Node3D.new()
 	root.add_child(host)
@@ -69,8 +94,13 @@ func run() -> void:
 	check(space.route(Vector3(1,0,1),Vector3(3,0,3)).size()>=2,"engine path exists on ground floor")
 	var upper_path: Array = space.route(Vector3(1,3,1),Vector3(3,3,3))
 	check(upper_path.size()>=2,"engine path exists upstairs")
+	# Recast vertices include a vertical voxel offset. Check the actual support
+	# at each waypoint and the unmodified engine path against its own upper plane.
+	var plane := NavigationServer3D.map_get_closest_point(space._map, Vector3(2,3,2)).y
 	var correct_height := not upper_path.is_empty()
-	for p: Vector3 in upper_path: correct_height = correct_height and absf(p.y-3.0)<0.03
+	for p: Vector3 in upper_path:
+		var support: Vector3 = space.surface_point(p, GroundSpace.ENDPOINT_TOLERANCE)
+		correct_height = correct_height and absf(support.y-3.0)<0.03 and minf(absf(p.y-plane),absf(p.y-3.0))<0.03
 	check(correct_height,"upper route keeps upper height")
 	check(space.route(Vector3(1,0,1),Vector3(3,3,3)).is_empty(),"disconnected storeys are not joined by XZ projection")
 	check(space.route(Vector3(1,0,1),Vector3(20,0,20)).is_empty(),"distant water is not snapped to a nearby nav polygon")
@@ -126,20 +156,36 @@ func run() -> void:
 	var vessel := Vessel.new(); host.add_child(vessel)
 	var controller = preload("res://src/player/actor_controller.gd").new()
 	controller.configure(actor,vessel,host,null,{"notify":func(_text): pass,"landing":func(): return null,"zone":func(): return null,"input_blocked":func(): return false})
+	actor.set_scene_ground(false) # These in-memory floors use GroundSpace.GROUND_LAYER.
 	controller.restore_pose({"mode":0,"player":[2.0,0.0,2.0]})
 	await settle()
-	check(controller.start_walk(upper,Vector3(12,3,2)),"formal controller accepts connected upper floor")
-	for i in 900:
-		controller.tick(1.0/60.0)
-		if not controller.walking(): break
-	check(actor.global_position.distance_to(Vector3(12,3,2))<0.03 and controller.state_id()=="ashore_idle","formal motor follows native ramp route and stops upstairs pos="+str(actor.global_position)+" path="+str(controller.walk_path))
-	check(controller.start_walk(lower,Vector3(2,0,2)),"formal controller accepts return downstairs")
-	for i in 900:
-		controller.tick(1.0/60.0)
-		if not controller.walking(): break
-	check(actor.global_position.distance_to(Vector3(2,0,2))<0.03,"formal motor follows descending path without teleport pos="+str(actor.global_position)+" path="+str(controller.walk_path))
+	await walk_ramp(controller, ascent, "ascent")
+	await walk_ramp(controller, space.native_route(actor.global_position, Vector3(2,0,2)), "descent")
 	controller.ports.clear(); controller = null
 	actor.queue_free(); vessel.queue_free()
+	space.clear(); space.queue_free(); lower.queue_free(); upper.queue_free(); ramp.queue_free()
+	await settle()
+
+	# A short connecting strip and a real slope must share their rotated edges.
+	var pose := Transform3D(Basis(Vector3.UP, 0.66).scaled(Vector3.ONE * 1.4), Vector3(-12, 3, 15))
+	lower = flat("quay", Rect2(0,0,2,2), 0, 0)
+	lower.rects.append(Rect2(2,0.5,0.08,1))
+	upper = flat("deck", Rect2(5,0,2,2), 1, 0)
+	ramp = WalkArea.new()
+	host.add_child(ramp)
+	ramp.body_radius = 0
+	ramp.surface_triangles = PackedVector3Array([
+		Vector3(2.08,0,0.5), Vector3(2.08,0,1.5), Vector3(5,1,1.5),
+		Vector3(2.08,0,0.5), Vector3(5,1,1.5), Vector3(5,1,0.5)])
+	for part in [lower, ramp, upper]:
+		part.scene_collision = true
+		part.local_surface_height = true
+		part.transform = pose
+	space = make_space([lower,ramp,upper])
+	var pier := pose * Vector3(0.2,0,1.8)
+	var deck := pose * Vector3(6.8,1,0.2)
+	check(not space.native_route(pier,deck).is_empty() and not space.native_route(deck,pier).is_empty(), "turned and scaled strips connect both ways through the ramp")
+	check(space.native_route(pier,pose * Vector3(1,0,2.5)).is_empty(), "rotated deck does not fill empty corners of its world bounds")
 	space.clear(); space.queue_free(); lower.queue_free(); upper.queue_free(); ramp.queue_free()
 	await settle()
 

@@ -5,6 +5,8 @@ const BASE := "res://assets/data/npc/"
 const AvatarCatalog = preload("res://src/avatar/avatar_catalog.gd")
 const AvatarProfile = preload("res://src/avatar/avatar_profile.gd")
 const DialogueRunner = preload("res://src/npc/npc_dialogue_runner.gd")
+const Visits = preload("res://src/npc/npc_visits.gd")
+const StoryGuide = preload("res://src/npc/npc_story_guide.gd")
 const Items = preload("res://src/inventory/item_db.gd")
 static var _data: Dictionary = {}
 
@@ -85,8 +87,27 @@ static func requests() -> Array:
 static func dialogues() -> Array:
 	_load()
 	return _data.dialogues.get("dialogues", []).duplicate(true)
-static func get_event(id: String) -> Dictionary: return _find(events(), id)
-static func get_request(id: String) -> Dictionary: return _find(requests(), id)
+static func get_event(id: String) -> Dictionary:
+	_load()
+	return _find(_data.events.get("events", []), id)
+
+static func get_request(id: String) -> Dictionary:
+	_load()
+	return _find(_data.requests.get("requests", []), id)
+
+## 正向和反向路由都读同一行，不能由按钮或调用方声明自己的职业。
+static func provider_of(outlet: String) -> String:
+	_load()
+	if outlet.is_empty(): return ""
+	for row in _data.roster.npcs:
+		if row.get("career_id", row.get("shop_id", "")) == outlet: return row.id
+	return ""
+
+static func correspondent(host: String) -> String:
+	_load()
+	for row in _data.roster.npcs:
+		if row.get("relay_via") == host: return row.id
+	return ""
 static func item_ids() -> Array:
 	return Items.definition_ids().filter(func(id: String) -> bool: return not Items.is_currency(id))
 
@@ -137,27 +158,29 @@ static func condition_error(c: Variant) -> String:
 	return ""
 
 static func matches(c: Dictionary, npc_ids: Array, world: Dictionary, state: Dictionary) -> bool:
-	for id in npc_ids:
-		if int(state.graph.affinity.get(id, 0)) < int(c.get("affinity", 0)): return false
-	for id in c.get("events", []):
-		if not state.seen_events.has(id): return false
-	for id in c.get("requests", []):
-		if state.request_states.get(id, {}).get("status") != "completed": return false
-	if c.has("weather") and world.get("weather", "clear") not in c.weather: return false
-	var day := int(world.get("day", 1))
-	if c.has("weekdays"):
-		# JSON 数字读取为 float，数组成员判断区分 int/float，先按日历整数比较。
-		var weekday: int = (day - 1) % 7 + 1
-		var matched := false
-		for allowed_day in c.weekdays:
-			if whole(allowed_day, 1, 7) and int(allowed_day) == weekday: matched = true
-		if not matched: return false
-	var hour := float(world.get("hour", 8.0))
-	if hour < float(c.get("hour_from", 0)) or hour >= float(c.get("hour_to", 24)): return false
-	if c.has("edge"):
-		var edge := _find(relationships(), str(c.edge.id))
-		if clampi(int(edge.base) + int(state.graph.edge_deltas[c.edge.id]), -100, 100) < int(c.edge.min): return false
-	return true
+	_load()
+	return StoryGuide.unmet(c, npc_ids, world, state, _data.roster.relationships).is_empty()
+
+static func event_lock(event: Dictionary, world: Dictionary, state: Dictionary) -> String:
+	_load()
+	for id in event.npc_ids:
+		if not state.graph.met[id]: return "先向另一位邻居问好" if event.kind == "relationship" else "先打个招呼"
+	var missing := StoryGuide.unmet(event.conditions, event.npc_ids, world, state, _data.roster.relationships)
+	match missing.get("kind", ""):
+		"story":
+			var parent := get_event(missing.id)
+			if parent.kind == "relationship":
+				if not state.graph.met[parent.npc_ids[0]] or not state.graph.met[parent.npc_ids[1]]: return "先结识另一位邻居"
+				return "先听%s和%s的故事" % [snapshot_npc(parent.npc_ids[0]).display_name, snapshot_npc(parent.npc_ids[1]).display_name]
+			var number := 0
+			for story in _data.events.events:
+				if story.kind != "personal" or story.npc_ids[0] != parent.npc_ids[0]: continue
+				number += 1
+				if story.id == parent.id: break
+			return "先听%s的第 %d 段故事" % [snapshot_npc(parent.npc_ids[0]).display_name, number]
+		"request": return "先帮忙：" + str(get_request(missing.id).title)
+		"affinity": return "和%s再攒 %d 点亲近度" % [snapshot_npc(missing.id).display_name, missing.amount]
+	return StoryGuide.describe(missing, event.conditions)
 
 static func _number(value: Variant, low: float, high: float) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value >= low and value <= high
@@ -208,8 +231,20 @@ static func validate() -> String:
 	for row in _data.roster.npcs:
 		if not row is Dictionary or not _nonempty_text(row.get("id")): return "NPC身份无效"
 		npc_ids.append(row.id)
+	var outlets := {}
+	var relays := {}
 	for row in all():
-		if not fields(row, ["id", "display_name", "role", "home_anchor", "residence_id", "activity_anchor", "accessory_id", "birthday", "appearance", "morphs", "tastes", "schedule", "profile", "social_notes"], ["shop_id"]): return "NPC字段无效"
+		if not fields(row, ["id", "display_name", "role", "home_anchor", "residence_id", "activity_anchor", "accessory_id", "birthday", "appearance", "morphs", "tastes", "schedule", "profile", "social_notes"], ["shop_id", "career_id", "service_label", "relay_via"]): return "NPC字段无效"
+		if row.has("shop_id") and row.has("career_id"): return "同一居民不能有两个主入口"
+		if row.has("career_id") and row.career_id not in ["ship", "cultivation", "salvage", "building", "archive"]: return "未知职业"
+		if row.has("shop_id") or row.has("career_id"):
+			var outlet: Variant = row.get("career_id", row.get("shop_id"))
+			if not _nonempty_text(outlet) or outlets.has(outlet) or not _nonempty_text(row.get("service_label")): return "重复服务或缺少名称"
+			outlets[outlet] = true
+		elif row.has("service_label"): return "未接服务不能有按钮"
+		if row.has("relay_via"):
+			if row.relay_via not in npc_ids or row.relay_via == row.id or relays.has(row.relay_via) or get_npc(row.relay_via).has("relay_via"): return "捎信关系无效"
+			relays[row.relay_via] = true
 		for key in ["id", "display_name", "role", "home_anchor", "residence_id", "activity_anchor", "accessory_id"]:
 			if not row[key] is String or row[key].is_empty(): return "身份字段无效"
 		if seen.has(row.id) or homes.has(row.residence_id) or _find(residences, row.residence_id).is_empty(): return "重复身份或无效住所"
@@ -335,7 +370,7 @@ static func validate() -> String:
 	if requests().size() != 7: return "请求须为七个"
 	var request_seen := {}
 	for request in requests():
-		if not fields(request, ["id", "npc_id", "title", "description", "source_event", "costs", "result_tag", "followup"]): return "请求字段无效"
+		if not fields(request, ["id", "npc_id", "title", "description", "source_event", "costs", "result_tag", "followup"], ["alternative"]): return "请求字段无效"
 		for key in ["id", "npc_id", "title", "description", "source_event", "result_tag", "followup"]:
 			if not request[key] is String or request[key].is_empty(): return "请求字段为空"
 		if request_seen.has(request.id) or not seen.has(request.npc_id): return "重复请求或未知居民"
@@ -344,9 +379,14 @@ static func validate() -> String:
 		var followup := get_event(request.followup)
 		if source.is_empty() or followup.is_empty() or request.id not in source.get("effects", {}).get("requests", []) or request.id not in followup.conditions.get("requests", []): return "请求剧情链断开"
 		if not request.costs is Dictionary or request.costs.is_empty(): return "请求交付内容缺失"
-		for item in request.costs:
-			if item not in allowed_items or not whole(request.costs[item], 1, 99): return "请求物品或数量无效"
-	return ""
+		if request.npc_id not in source.npc_ids or request.npc_id not in followup.npc_ids: return "委托人与故事不匹配"
+		if request.get("alternative") == request.costs: return "重复委托材料"
+		for key in ["costs", "alternative"]:
+			if not request.has(key): continue
+			if not request[key] is Dictionary or request[key].is_empty(): return "请求物品为空"
+			for item in request[key]:
+				if item not in allowed_items or not whole(request[key][item], 1, 99): return "请求物品或数量无效"
+	return Visits.validate(npc_ids, events())
 
 static func _dependency_cycle(id: String, trail: Array) -> bool:
 	if id in trail: return true

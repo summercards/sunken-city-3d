@@ -5379,7 +5379,7 @@
   {
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
    "source": "godot/scenes/underwater/sunroom_region.tscn",
-   "source_sha256": "2cd77b6a1a4cfa1e95e5ab1feeb3bab5561ef05eee0054c1a825f5d9d10190cb",
+   "source_sha256": "c2635b7270f7080143affaa04d2be0da37475e16af934ae571ee30e1c76e375d",
    "manifest": "assets/registry/manifests/scene_components/sea-scene-sunroom-underwater-region.json"
   },
   {
@@ -7645,6 +7645,24 @@
    "manifest": "art_source/scenes/coffehouse/v002/components/watering_can.manifest.json"
   },
   {
+   "asset_id": "SEA-DIVE-ECHO-REEF-001",
+   "source": "art_source/scenes/echo_reef/v001/echo_reef.blend",
+   "source_sha256": "2a8cd3d8ed52046565d736a28aa1ef10ac6a2ff81086e14eda1c2b38f192e3c3",
+   "manifest": "assets/registry/manifests/echo_reef/sea-dive-echo-reef-001.json"
+  },
+  {
+   "asset_id": "SEA-DIVE-OXYGEN-VENT-001",
+   "source": "art_source/scenes/dive_supplies/v001/oxygen_vent.blend",
+   "source_sha256": "71358f92af846ea9639da519b6847dfc1ed05b8362599fb23b3e41abff91a17f",
+   "manifest": "assets/registry/manifests/dive_supplies/sea-dive-oxygen-vent-001.json"
+  },
+  {
+   "asset_id": "SEA-DIVE-SUPPLY-CASE-001",
+   "source": "art_source/scenes/dive_supplies/v001/supply_case.blend",
+   "source_sha256": "7303dffc2625df5cba8e984458c03610c42548c90c3a20382ab7380d75b336ae",
+   "manifest": "assets/registry/manifests/dive_supplies/sea-dive-supply-case-001.json"
+  },
+  {
    "asset_id": "UI-FONT-LXGW975YUAN-SC-700",
    "source": "godot/src/ui/fonts/LXGW975YuanSC-700W.ttf",
    "source_sha256": "f392de4cba941f3c44c7770cfed7ac3c658b46b7e3a4b2546fe155010109d403",
@@ -7677,13 +7695,13 @@
   {
    "asset_id": "UI-NOTEBOOK-001",
    "source": "godot/src/ui/notebook.gd",
-   "source_sha256": "d5fc5144d9ce7d9bc571ca464f5fd10e322e4dea54910586d8437e7d992716d4",
+   "source_sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
    "manifest": "assets/registry/manifests/ui_notebook_001.json"
   },
   {
    "asset_id": "SEA-UI-AVATAR-001",
    "source": "godot/src/avatar/avatar_editor.gd",
-   "source_sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+   "source_sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
    "manifest": "assets/registry/manifests/sea-ui-avatar-001.json"
   },
   {
@@ -7711,6 +7729,12 @@
    "manifest": "assets/registry/manifests/sea-ui-quicktools-dive-001.json"
   },
   {
+   "asset_id": "SEA-UI-HOMECOMING-001",
+   "source": "godot/assets/textures/onboarding/last_ferry.png",
+   "source_sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
+   "manifest": "assets/registry/manifests/sea-ui-homecoming-001.json"
+  },
+  {
    "asset_id": "SEA-CHAR-RECEIVE-001",
    "source": "godot/src/player/animation/item_receive.gd",
    "source_sha256": "66287c99a85e1d9829ecd721c3480cc70a57512ec5de795333adcb197f37e1a7",
@@ -7719,13 +7743,13 @@
   {
    "asset_id": "SEA-CHAR-AVATAR-001",
    "source": "godot/src/avatar/avatar_visual.gd",
-   "source_sha256": "dad86cf61240ba2e5b753d9925dab16189611e2327c5f29a07629b86e398cb60",
+   "source_sha256": "804500ba62147d8eb508541519677c991d2f16547cd6fb407ff09e9efc317cb8",
    "manifest": "assets/registry/manifests/sea-char-avatar-001.json"
   },
   {
    "asset_id": "SEA-CHAR-RIG-001",
    "source": "godot/src/avatar/avatar_limb_skinning.gd",
-   "source_sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+   "source_sha256": "78a3a0fd1a568ebf17f530e9284a3d70b0cea5068adc873866e6238e4ae4d2e1",
    "manifest": "assets/registry/manifests/sea-char-rig-001.json"
   },
   {
@@ -7737,13 +7761,13 @@
   {
    "asset_id": "SEA-CHAR-HAIR-001",
    "source": "godot/src/avatar/avatar_hair.gd",
-   "source_sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+   "source_sha256": "35ce5ccb0a886a605cfdea4f8532c49db3153d387814b94a340107d429eada94",
    "manifest": "assets/registry/manifests/sea-char-hair-001.json"
   },
   {
    "asset_id": "SEA-CHAR-SHAPE-001",
    "source": "godot/src/avatar/avatar_morphology.gd",
-   "source_sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6",
+   "source_sha256": "8bf78808ab115bde228a7ca83e76d15ca28a81956f9a032328892f9c415851e1",
    "manifest": "assets/registry/manifests/sea-char-shape-001.json"
   },
   {
@@ -7767,7 +7791,7 @@
   {
    "asset_id": "SEA-CHAR-NPC-ACCESSORIES-001",
    "source": "godot/src/npc/npc_accessories.gd",
-   "source_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
+   "source_sha256": "c2f25039ea567bab38a9d76a408438035b83cd151a05ce20217a3b9e8520efa1",
    "manifest": "assets/registry/manifests/sea-char-npc-accessories-001.json"
   },
   {
@@ -7811,6 +7835,36 @@
    "source": "godot/src/npc/npc_actor.gd",
    "source_sha256": "5dfd66a33a982eb47b4d3a5d0c9b92b9d06a7cd919d053197dc6d0381f5604c3",
    "manifest": "assets/registry/manifests/sea-char-npc-bao-he.json"
+  },
+  {
+   "asset_id": "SEA-CHAR-REEF-PACK-001",
+   "source": "art_source/items/tide_capture/v001/reef_pack.blend",
+   "source_sha256": "e28a953789043c10ef94543b39ca6370e1c279bef174e333bd96b8c92ccdd8ef",
+   "manifest": "art_source/items/tide_capture/v001/reef_pack.manifest.json"
+  },
+  {
+   "asset_id": "SEA-CHAR-CORAL-LEVIATHAN-001",
+   "source": "art_source/characters/fauna/v001/source/coral_leviathan_model.blend",
+   "source_sha256": "784d2035983993b68fda1c032303e4a7907c4d0479c8c7d1bd62e456b53715b0",
+   "manifest": "assets/registry/manifests/fauna/coral_leviathan.json"
+  },
+  {
+   "asset_id": "SEA-CHAR-LANTERN-HARE-001",
+   "source": "art_source/characters/fauna/v001/source/lantern_hare_model.blend",
+   "source_sha256": "ba4dd0928fbb4fbada5d722de46fba1e46822764271934d0cef4696adf388439",
+   "manifest": "assets/registry/manifests/fauna/lantern_hare.json"
+  },
+  {
+   "asset_id": "SEA-CHAR-SHELL-PUFFER-001",
+   "source": "art_source/characters/fauna/v001/source/shell_puffer_model.blend",
+   "source_sha256": "51d899f144a3f93c626de521e7702a5730a62636de93a97be1c16d3955bbf7b5",
+   "manifest": "assets/registry/manifests/fauna/shell_puffer.json"
+  },
+  {
+   "asset_id": "SEA-CHAR-AURORA-JELLY-001",
+   "source": "art_source/characters/fauna/v001/source/aurora_jelly_model.blend",
+   "source_sha256": "8ab8282b1356e2cbac113a1de461c56dd3173a3ffbdb9fc01d4633083e3be34f",
+   "manifest": "assets/registry/manifests/fauna/aurora_jelly.json"
   },
   {
    "asset_id": "SEA-ITEM-KEEPSAKE-QUESTION-BOX",
@@ -7949,6 +8003,30 @@
    "source": "art_source/items/fishing_rod/v002/fishing_rod.blend",
    "source_sha256": "6ed9e445d7d7a641d8280bd0ff823c72ce9932d34cf8dea0cc752c50525f9be4",
    "manifest": "art_source/items/fishing_rod/v002/fishing_rod.manifest.json"
+  },
+  {
+   "asset_id": "SEA-ITEM-BUBBLE-RING-001",
+   "source": "art_source/items/tide_capture/v001/bubble_ring.blend",
+   "source_sha256": "caed8bf8eb05eb9d88131f4b6b9f75e691ca7cd2741abf229e06498500470dd3",
+   "manifest": "art_source/items/tide_capture/v001/bubble_ring.manifest.json"
+  },
+  {
+   "asset_id": "SEA-ITEM-TIDE-NET-001",
+   "source": "art_source/items/tide_capture/v001/tide_net.blend",
+   "source_sha256": "6bfffb93f944e73bb03a7b4305a514144ad4c2750054e225046a89990612f5ef",
+   "manifest": "art_source/items/tide_capture/v001/tide_net.manifest.json"
+  },
+  {
+   "asset_id": "SEA-ITEM-ECHO-BELL-001",
+   "source": "art_source/items/tide_capture/v001/echo_bell.blend",
+   "source_sha256": "b11979953a7b2e9c9f903b644b7d2547acecf92750805152b88a0d6ade846955",
+   "manifest": "art_source/items/tide_capture/v001/echo_bell.manifest.json"
+  },
+  {
+   "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+   "source": "art_source/items/tide_capture/v001/reef_speargun/reef_speargun.blend",
+   "source_sha256": "d71675eb33e47eacc7623b8e946ff75fea0e1bca13b708527cd4bc9c7d1cf7c2",
+   "manifest": "art_source/items/tide_capture/v001/reef_speargun/reef_speargun.manifest.json"
   },
   {
    "asset_id": "SEA-VFX-WATER-CROSS-RIPPLE-001",

@@ -133,6 +133,16 @@ func gallery() -> void:
 	for hat in ["fedora","bucket","beanie"]:
 		entries.append({"id":"hat/"+hat+" max-volume","profile":Support.profile({"hair_style":"twin_buns","fringe":"straight","hat":hat,"beard":"goatee","glasses":"round"},{"head_size":1.0,"hair_length":1.0,"hair_volume":1.0,"hair_sweep":1.0})})
 	await contact_sheet("hat-clearance",entries,views,false,true)
+	for entry in entries:
+		entry.profile.appearance.merge({"beard":"none","glasses":"none","hat_color":"navy","hair_color":"silver","hair_accessory":"ribbon"},true)
+		entry.id = {"fedora":"礼帽","bucket":"渔夫帽","beanie":"针织帽"}[entry.profile.appearance.hat]
+	await contact_sheet("hat-overhead",entries,[{"id":"正面","yaw":0.0},{"id":"俯视","yaw":0.84,"elevation":4.8},{"id":"背面","yaw":PI}],false,true)
+	for entry in entries:
+		var hat_id: String = entry.profile.appearance.hat
+		entry.profile.appearance.hat_color = {"fedora":"cream","bucket":"seafoam","beanie":"rose"}[hat_id]
+		entry.profile.appearance.hair_color = "cocoa"
+		entry.profile.morphs.head_size = .5
+	await contact_sheet("hat-fit",entries,[{"id":"正面","yaw":0.0},{"id":"斜前","yaw":.66,"elevation":1.3},{"id":"斜后","yaw":2.45,"elevation":2.9}],false,true)
 	entries=[]
 	for shape in Catalog.options("body_type"):
 		for build in [0.0,1.0]:
@@ -200,6 +210,12 @@ func ui_flow() -> void:
 			await reveal(editor,editor.morph_sliders[id]); await click(editor.morph_sliders[id],Vector2(.77,.5))
 			check(editor.draft.morphs[id]>.65,"real DIY slider "+id+" "+str(resolution))
 		await shot("ui-hair-"+str(resolution.x))
+		await click(editor.buttons["group/extras"]); await click(editor.buttons["hat/fedora"])
+		await click(editor.buttons["group/hair"])
+		check(editor.status.text.contains("帽子自带发型") and main.player.avatar_geometry_report().hair.style=="hat_side_part","hat cut and editor explanation "+str(resolution))
+		await shot("ui-hat-"+str(resolution.x))
+		await click(editor.buttons["group/extras"]); await click(editor.buttons["hat/none"])
+		check(main.player.avatar_geometry_report().hair.style=="twin_buns" and main.player.head_pivot.has_node("AvatarHead/Hair/Ribbon"),"removing hat restores buns and ribbon "+str(resolution))
 		await click(editor.buttons["group/eyes"]); await click(editor.buttons["eyes/sparkle"])
 		await click(editor.buttons["sub/spacing"]); await click(editor.morph_sliders.eye_spacing,Vector2(.9,.5))
 		check(editor.draft.appearance.eyes=="sparkle" and editor.draft.morphs.eye_spacing>.75,"real eyes and spacing controls "+str(resolution))

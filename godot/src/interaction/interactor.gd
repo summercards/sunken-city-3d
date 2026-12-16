@@ -58,6 +58,11 @@ var _blocked_cooldown := 0.0
 var _wait_release := false
 ## 本轮按住已经触发过一次动作（松开时清）。自动接近的命令不占用它。
 var _acted_once := false
+# At sprint speed braking can take 0.25s. Keep one physical press, not an
+# action or command. The same object must win the normal scan after stopping.
+const STOP_PRESS_WINDOW := 0.30
+var _stop_target: Node3D
+var _stop_left := 0.0
 var keyboard_target: Node3D
 var _reach_sensor: Area3D
 var _reach_shape: CollisionShape3D
@@ -79,6 +84,18 @@ func is_within_reach(node: Node3D) -> bool:
 		var trigger: Area3D = node.interaction_trigger()
 		if not is_instance_valid(trigger):
 			return false
+		var trigger_shape := trigger.get_node_or_null("Shape") as CollisionShape3D
+		if trigger_shape == null or trigger_shape.disabled or trigger_shape.shape == null: return false
+		# 物理重叠表可能还停留在上一帧，先用当前形状排除已移出热区的目标。
+		var cylinder := trigger_shape.shape as CylinderShape3D
+		var sphere := _reach_shape.shape as SphereShape3D
+		if cylinder != null and sphere != null:
+			var relative := trigger_shape.global_transform.affine_inverse() * _reach_shape.global_transform
+			var local := relative.origin
+			var side := maxf(0.0, Vector2(local.x, local.z).length() - cylinder.radius)
+			var cap := maxf(0.0, absf(local.y) - cylinder.height * 0.5)
+			var scale_bound := relative.basis.get_scale().abs()
+			if Vector2(side, cap).length() > sphere.radius * scale_bound[scale_bound.max_axis_index()]: return false
 		if _reach_sensor.overlaps_area(trigger):
 			return true
 		var point_query := PhysicsPointQueryParameters3D.new()
@@ -90,13 +107,9 @@ func is_within_reach(node: Node3D) -> bool:
 				return true
 		# Area overlap lists update on the next physics tick. Use the same live
 		# CollisionShape3D pair for immediate queries after a body moves.
-		var sensor_shape := _reach_sensor.get_node_or_null("Shape") as CollisionShape3D
-		var trigger_shape := trigger.get_node_or_null("Shape") as CollisionShape3D
-		if sensor_shape == null or trigger_shape == null or sensor_shape.shape == null or trigger_shape.shape == null:
-			return false
 		var query := PhysicsShapeQueryParameters3D.new()
-		query.shape = sensor_shape.shape
-		query.transform = _reach_sensor.global_transform * sensor_shape.transform
+		query.shape = _reach_shape.shape
+		query.transform = _reach_shape.global_transform
 		query.collision_mask = Interactable.INTERACTION_TRIGGER_LAYER
 		query.exclude = [_reach_sensor.get_rid()]
 		for hit in get_world_3d().direct_space_state.intersect_shape(query, 64):
@@ -128,6 +141,7 @@ func _scan_candidates() -> Array[Dictionary]:
 
 func set_interaction_context(value: String) -> void:
 	interaction_context = value if value in ["shore", "room", "sea"] else "shore"
+	if interaction_context != "shore": discard_stop_press()
 	if target != null:
 		var context := str(target.get("interaction_context"))
 		if context != "any" and context != interaction_context:
@@ -147,6 +161,40 @@ func require_release() -> void:
 
 func waiting_for_release() -> bool:
 	return _wait_release
+
+func remember_stop_press() -> bool:
+	if interaction_context != "shore" or _wait_release or _acted_once or acting or auto_hold or has_stop_press(): return false
+	var spot := _best_candidate(_scan_candidates())
+	if not is_instance_valid(spot) or spot.get_meta("coffehouse_action",false): return false
+	_stop_target = spot
+	_stop_left = STOP_PRESS_WINDOW
+	return true
+
+func has_stop_press() -> bool: return _stop_left > 0.0
+
+func discard_stop_press() -> void:
+	if has_stop_press() and Input.is_action_pressed("interact"): _wait_release = true
+	_stop_left = 0.0
+	_stop_target = null
+
+func finish_stop_press(delta: float, winner: Node3D) -> void:
+	if not has_stop_press(): return
+	if not is_instance_valid(_stop_target) or delta >= _stop_left or interaction_context != "shore":
+		discard_stop_press()
+		return
+	if not active:
+		_stop_left -= delta
+		return
+	var same := winner == _stop_target and target == winner
+	_stop_left = 0.0
+	_stop_target = null
+	if same and not acting and not auto_hold:
+		update(0.0, true)
+	elif Input.is_action_pressed("interact"):
+		_wait_release = true
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_EXIT_TREE: discard_stop_press()
 
 func observe_interact_release(event: InputEvent) -> void:
 	if event.is_action_released("interact"):
@@ -217,7 +265,7 @@ func update(delta: float, holding: bool) -> void:
 		_acted_once = false
 		if not physical_hold: _wait_release = false
 	if not active:
-		if physical_hold: _wait_release = true
+		if physical_hold and not has_stop_press(): _wait_release = true
 		if target != null:
 			_release()
 		if acting: _cancel_current_action()
@@ -373,7 +421,7 @@ func _refresh_target() -> void:
 	_refresh_target_from_scan(_scan_candidates())
 
 
-func _refresh_target_from_scan(scanned: Array[Dictionary]) -> void:
+func _best_candidate(scanned: Array[Dictionary]) -> Node3D:
 	var best: Node3D = null
 	var best_align := -INF
 	var best_score := INF
@@ -409,6 +457,10 @@ func _refresh_target_from_scan(scanned: Array[Dictionary]) -> void:
 		elif align > best_align - FACING_TIE and score < best_score:
 			best_score = score
 			best = spot
+	return best
+
+func _refresh_target_from_scan(scanned: Array[Dictionary]) -> void:
+	var best := _best_candidate(scanned)
 	if best == target:
 		return
 	_release()
@@ -420,6 +472,7 @@ func _refresh_target_from_scan(scanned: Array[Dictionary]) -> void:
 
 
 func _cancel_current_action() -> void:
+	discard_stop_press()
 	_action_generation += 1
 	acting = false
 	action_target = null
@@ -488,6 +541,7 @@ func cancel() -> void:
 ## 菜单里选好的动作一次都不执行（2026-11-07：键盘播种全线卡死，
 ## 只剩一句「背包里没有种子」）。
 func queue_command(spot: Node3D, command: Callable) -> void:
+	discard_stop_press()
 	if acting: _cancel_current_action()
 	command_target=spot;selected_command=command
 	_acted_once=false

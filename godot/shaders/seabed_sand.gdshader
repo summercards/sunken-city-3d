@@ -56,8 +56,8 @@ uniform float grain_scale : hint_range(0.2, 4.0) = 1.0;
 uniform vec3 tint_gain = vec3(1.4, 1.2, 1.15);
 // 沙波纹强度（法线）与明暗。
 uniform float ripple_strength : hint_range(0.0, 3.0) = 1.0;
-uniform float ripple_tint : hint_range(0.0, 1.0) = 0.20;
-uniform float ripple_wavelength : hint_range(0.2, 3.0) = 0.70;
+uniform float ripple_tint : hint_range(0.0, 1.0) = 0.135;
+uniform float ripple_wavelength : hint_range(0.2, 3.0) = 0.89;
 // 边缘遮罩：1 m 分辨率的「到非平坦区距离」场，由 tools/build_seabed_sand.gd 烘焙。
 // ⚠️ 沙斑形状必须走**贴图**而不是顶点属性：1 m 的距离场经 2 m 顶点插值，
 // 等值线必然沿网格走，出来就是大段直线和直角（tools/_probe_sand_edge.gd 实测）。
@@ -181,16 +181,20 @@ void fragment() {
 	}
 
 	// ---- 沙波纹 ----
-	float heading = sand_value(q * 0.045) * 1.3 + 0.35;
+	float heading = 0.86;
 	vec2 dir = vec2(cos(heading), sin(heading));
 	float along = dot(q, dir);
 	float across = dot(q, vec2(-dir.y, dir.x));
-	float warp = sand_value(q * 0.55) * 0.6;
+	// Local current distortion without stretching crests at the map edges.
+	float warp = sand_value(q * 0.31) * 0.73 + sin(across*.32 + sin(along*.24))*.58;
 	float phase = along * (TAU / max(ripple_wavelength, 0.05)) + warp * 4.2 + sin(across * 0.85) * 1.3;
-	float ripple = sin(phase);
+	// Broad tide ridges with a narrow crest and a longer lee slope.
+	float crest = 0.5 + 0.5 * sin(phase);
+	float ridge = smoothstep(.55,.97,crest);
+	float ripple = 1.6 * crest * crest + .4*ridge - 1.;
 	// 远看波纹会摩尔纹，按屏幕足迹淡出。
 	float ripple_fade = 1.0 - clamp(fwidth(phase) * 0.55, 0.0, 1.0);
-	vec2 ripple_slope = dir * cos(phase) * ripple_strength * ripple_fade;
+	vec2 ripple_slope = dir * cos(phase) * (0.3 + 1.4 * crest) * ripple_strength * ripple_fade;
 
 	// ---- 沙粒（三层）----
 	// 每层按「一个像素跨多少个格子」淡出到中性值：格子比像素还小时颗粒只会闪烁。
@@ -198,9 +202,19 @@ void fragment() {
 	float coarse_keep = 1.0 - clamp(px_m * 1.2 / 0.045, 0.0, 1.0);
 	float fine_keep = near_detail * (1.0 - clamp(px_m * 1.2 / 0.014, 0.0, 1.0));
 	float dust_keep = near_detail * (1.0 - clamp(px_m * 1.2 / 0.005, 0.0, 1.0));
-	vec2 coarse = sand_grain(q * grain_scale, 0.045);
-	vec2 fine = sand_grain(q * grain_scale, 0.014);
-	vec2 dust = sand_grain(q * grain_scale, 0.005);
+	// The 3x3 neighborhoods no longer contribute past each footprint cutoff.
+	vec2 coarse = vec2(0.5, 0.0);
+	vec2 fine = coarse;
+	vec2 dust = coarse;
+	if (coarse_keep > 0.0) {
+		coarse = sand_grain(q * grain_scale, 0.045);
+	}
+	if (fine_keep > 0.0) {
+		fine = sand_grain(q * grain_scale, 0.014);
+	}
+	if (dust_keep > 0.0) {
+		dust = sand_grain(q * grain_scale, 0.005);
+	}
 	float grain = 0.5
 		+ (coarse.x - 0.5) * 0.40 * coarse_keep
 		+ (fine.x - 0.5) * 0.35 * fine_keep
@@ -214,7 +228,13 @@ void fragment() {
 
 	// ---- 颜色 ----
 	vec3 base = mix(sand_dark, sand_light, grain);
-	base *= 0.90 + 0.20 * tone;
+	// Silty green seams at the stone edges, pale shell sand in open patches.
+	float pale = smoothstep(1.5, 5.5, reach + 2.0 * (tone - 0.5));
+	base *= mix(vec3(0.60, 0.77, 0.76), vec3(1.05, 1.02, 0.97), pale);
+	base *= 0.82 + 0.36 * tone;
+	float drift = smoothstep(.23,.86,sand_value(q*.134+warp*.14));
+	base *= mix(vec3(.76,.87,.85),vec3(1.06,1.045,1.02),drift);
+	base *= 1.+(.065*ridge-.085*cos(phase))*(.6+.4*drift)*ripple_fade;
 	base = mix(base, sand_glint, glint * 0.85);
 	base *= 1.0 - ripple_tint * (0.5 - 0.5 * ripple) * ripple_fade;
 	// 压实：湿沙更暗、颗粒对比度降低。
@@ -242,7 +262,12 @@ void fragment() {
 		+ vec3(press_slope.x, 0.0, press_slope.y) * stamp_depth);
 
 	// 逐通道增益同时给 ALBEDO 和焦散，否则亮色被环境光压回去而焦散不变，沙面会发灰。
-	vec3 lit = base * tint_gain;
+	// Shell grit gathers along open sand runs. Depth limits the reflected sky.
+	float bathymetry=smoothstep(5.,120.,max(0.,water_level-v_world.y));
+	float lane=smoothstep(.24,.83,drift*.51+pale*.49);
+	float shelf_light=sun_strength*mix(1.,.32,bathymetry);
+	vec3 lit=base*tint_gain*mix(vec3(.68,.86,1.14),vec3(1.14,1.22,1.38),lane);
+	vec3 pearl_bounce=lit*mix(vec3(.04,.16,.25),vec3(.73,.58,.49),lane)*shelf_light;
 	ALBEDO = lit;
 	ROUGHNESS = mix(0.86, 0.72, packed);
 	METALLIC = 0.0;
@@ -252,5 +277,5 @@ void fragment() {
 	// shallow 系数已经是 0，剩下的只有头灯项 —— 4 倍反照率 × 头灯增益会直接烧成一片白。
 	// 沙面朝上，焦散/头灯按扰动后的世界法线给。
 	float lamp_hit = clamp(uw_lamp(n_w) * 0.75, 0.0, 1.0);
-	EMISSION = uw_emission(base * mix(tint_gain, vec3(1.0), lamp_hit), n_w);
+	EMISSION = uw_emission(base * mix(tint_gain, vec3(1.0), lamp_hit), n_w)+pearl_bounce;
 }

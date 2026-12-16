@@ -59,6 +59,7 @@ const float CELL_INSET = 0.03;
 varying vec2 v_atlas_uv;
 varying float v_height;
 varying float v_backlight;
+varying vec3 v_pigment;
 
 void vertex() {
 	// UV.y：0 = 根（贴图底部），1 = 尖（贴图顶部）。苔藓的 UV.y 只是四边形的一条边。
@@ -81,12 +82,17 @@ void vertex() {
 
 	// MultiMesh 下 MODEL_MATRIX 含实例变换，所以这一行就是这株草的世界位置。
 	vec3 root = MODEL_MATRIX[3].xyz;
+	// Patch-scale mineral color, with a smaller variation between individual blades.
+	float band = 0.5 + 0.36 * sin(dot(root.xz, vec2(0.41, 0.19))) + 0.14 * cos(phase);
+	vec3 wash = mix(vec3(0.66, 1.05, 1.64), vec3(1.42, 1.06, 0.76), band);
+	v_pigment = mix(vec3(1.0), wash, upright);
 	float t = uw_time() * sway_speed;
 	// 摆动沿世界方向传播：整片海草像被同一股水流推着，但每株有相位差。
 	vec2 flow = normalize(vec2(0.86, 0.5));
 	float travel = dot(root.xz, flow) * 0.35;
 	float gust = 0.55 + 0.45 * sin(travel - t * 0.9);
-	float main_wave = sin(t * 1.3 + phase + travel);
+	float main_wave = 0.7 * sin(t * 1.3 + phase + travel)
+		+ 0.3 * sin(t * 1.07 - travel + 0.68 * sin(t * 0.7));
 	// 沿叶片上行的小波：叶片是「扭」而不是整片平移。
 	float ripple = sin(t * 3.1 + phase * 1.7 - height * 7.0);
 	float weight = height * height * upright;
@@ -138,7 +144,8 @@ void fragment() {
 	// 翻了会让背光面整片变暗，植株随水流摆动时就会一明一暗地闪。
 	vec3 n_w = normalize(v_normal_w);
 
-	vec3 base = texel.rgb * tint;
+	vec3 base = texel.rgb * tint * v_pigment;
+	base += upright * smoothstep(0.57, 0.96, v_height) * vec3(0.055, 0.086, 0.022);
 	// 根部压暗：和海床接触处自然过渡。苔藓没有「根」，整片不压。
 	float root_shade = mix(root_darkness, 1.0, smoothstep(0.0, 0.35, v_height));
 	base *= mix(1.0, root_shade, upright);

@@ -94,7 +94,8 @@ func resync_outside() -> void:
 		hud.set_room_mode(false)
 
 
-func exit(instant := false) -> void:
+## 开场可在完全遮黑、室外跟随已恢复、开圈尚未取焦点时交接一次机位。
+func exit(instant := false, before_open := Callable()) -> void:
 	if busy or (busy_query.is_valid() and busy_query.call()) or service == null or not bool(service.inside):
 		return
 	_generation += 1
@@ -106,6 +107,8 @@ func exit(instant := false) -> void:
 	_begin_outside()
 	if generation != _generation: return
 	if not instant:
+		if before_open.is_valid(): before_open.call()
+		if generation != _generation: return
 		await curtain.uncover_blank()
 	if generation != _generation: return
 	busy = false
@@ -214,6 +217,41 @@ func wake_in_room() -> void:
 		actor_controller.actor.rotation.y = service.facing_yaw()
 	room.apply_layout()
 	_apply_room_camera()
+
+
+## 只返回从真实床边到门板前的导航意图。旧档退到前厅时不倒穿关上的门。
+func path_to_exit() -> Array:
+	if busy or not is_inside(): return []
+	var start: Vector3 = actor_controller.actor.global_position
+	var forward: Vector3 = room.inner_position().direction_to(room.entry_position())
+	var goal: Vector3 = room.to_global(Vector3(0, 0, DoorLeaf.HINGE.z)) - forward * 0.57
+	if (goal - start).dot(forward) < 0.0: return []
+	return room.bed.approach_path(start, goal)
+
+
+## SEA-SCENE-BDR-008 在源文件中敞开 168°。四个活动件共用模型空间，
+## 只在故事期间绕铰边反旋；不改门框、门槛、碰撞或资源本身。
+class DoorLeaf:
+	const HINGE := Vector3(-0.585, 0, 2.54)
+	var _poses := {}
+
+	func close_in(interior: Node3D) -> void:
+		var model := interior.get_node("Shell/Door/Visual")
+		for id in ["门扇", "门扇压条_34", "门扇压条_127", "门把手"]:
+			var part := model.get_node(NodePath(id)) as Node3D
+			_poses[part] = part.transform
+		open_to(0.0)
+
+	func open_to(amount: float) -> void:
+		var rotation := Basis(Vector3.UP, deg_to_rad(168.0) * (1.0 - amount))
+		var turn := Transform3D(rotation, HINGE - rotation * HINGE)
+		for part in _poses:
+			if is_instance_valid(part): part.transform = turn * _poses[part]
+
+	func restore() -> void:
+		for part in _poses:
+			if is_instance_valid(part): part.transform = _poses[part]
+		_poses.clear()
 
 
 func _ensure_bedside_wiring() -> void:

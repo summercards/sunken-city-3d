@@ -74,3 +74,11 @@ b2-session51/0包含真实NPC0/1/2空格全部拒绝或全量成功、不半奖�
 ### B2 最终状态（2026-11-14）· [主记录](../../development/2026-11-13_engine_deep_audit.md#b2-最后复测与签署范围2026-11-14)
 - 005436 transactions103/0、pickup191/0均PASS/exit0；最新012421 session53/0、exit0，承接整笔奖励0/1/2空格覆盖，并强化真实可支付且旧确认Callable有效后的睡醒失效验证。
 - management已按当前zone3退役内容复测37/0、exit0，旧36/1保留；不扩大为全部职业支付/内容或打捞视觉验收，全库契约仍失败，登记头partial保持。
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-SALVAGE-R05 | `SalvageRewards.standard_haul` 统一委托预览和整笔结算，按真实背包容量和冷却显示。`b2-session` 53/0 含 0/1/2 格和中间态拒存；`npc-integration` 966/0 含实际到账与冷却。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

@@ -170,3 +170,19 @@ NPC独立、Shop独立；两商店11商品、三花各四stage已实现，flower
 过程失败保留：`20261108-104457-shop-grid-compile-152038`（继承的 codex 半成品，列表契约 219/10）、`20261108-111211-shop-grid-panel-fix-2185f9`（238/29，Tab 遍历旧断言）、`20261108-111417..111714` 五次迭代（气泡焦点/动画等待/按键跨帧）、`20261108-112452/112752` 两次渲染（1280下扫描采样过稀、气泡压反馈行）、`20261108-114153-shop-grid-npc-release-587a67` 170/2 与 `20261108-114505-shop-grid-npc-people-38b9d3` 385/13：经 `20261108-115045-baseline-head-people-8bcdc9` 用 HEAD 原版对照证实为既有取景/身份断言失败（同一13项、同一 `visual_blocker`），不由本次商店改动引入，本次未修、未重签，`visual-npc-release`/`visual-npc-people` 保持既有失败不冒充通过。
 
 全局门禁仍未通过：`check_feature_contracts.py --sync` 52 issues、普通检查 53 issues（另加 derived index stale）。其中 48 项 runtime hash drift 含本次真实改动的 `shop_panel.gd`、`pocket_service.gd`、`hud.gd`、`main.gd`（已用「去 CRLF 后与 `git show HEAD` 比」确认是真内容漂移，非行尾幻影），其余为并行任务与历史漂移（如 `items.json` 来自上一轮花种说明）；4 项 source hash drift 分别是 SEA-DECO-ANIMAL-FISH-SCHOOL、SEA-FARM-SOIL-CELL、SEA-SCENE-SUNROOM-UNDERWATER-REGION、UI-HUD-CORNERS-001（源为 `corner_hud.gd`，登记哈希既不等于当前字节也不等于 HEAD，属上游漏登记），均与本次改动无关。按既有口径不批量重签、不冒签；`--sync` 在有 issues 时不写派生索引。`check_architecture.py` exit0（25服务0 issues）、`check_placed_positions.py` exit0（3结构0警告）、`git diff --check` exit0，`main.tscn` 无本次 diff。低端设备、发行包、手柄/触屏、完整商店购物体验与长期 FPS 仍未执行，整体功能保持 implemented，不升 verified。
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-SHOP-R13 | `ShopService.seed_outlets/product_for` 从原 11 件商品查路由；经营者错配拒绝，花店现址为隧道街二楼，菜种和补给走原综合店。独立成交纸底复拍，`shop-rules` 252/0、`npc-shop` 18/0、`visual-shop-grid` 53/0、`pocket-services` 57/0。价目、交易与手摆根不变。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-SHOP-R14 | 问候时按本人商店读取在售花种花期、可供应的短缺或背包空位；聊天邀请不再显示营业建议。仍须选择商店才进入原交易面板。`npc-shop` 18/0、`npc-integration` 958/0、`visual-npc-visits` 682/0。 |
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)

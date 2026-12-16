@@ -208,3 +208,4 @@ r3（鱼类图鉴）修掉的真实缺陷：
   `schools.size() == 7`：`ocean_enabled = true`（HEAD 就有）之后钓点走 `sync_population()` 流式生成，
   数量随船所在格变化（实测 18），已改为「不少于声明的 `school_count`」。`visual-sea-style` 现 PASS。
 - 2026-12-11（r6，浮漂站在浪面上）：`surface_height()` 补上 `water.global_position.y`（详见 R27 行）。同一轮修掉两处测试缺陷：① 单条与全扫的鳍色断言阈值不一致（0.04 vs 0.02，`fish_snapper` 差值 0.024 夹在中间，钓上它随机 → 表现为偶发红），统一为 0.02；② `advance_to` / `advance_to_mood` 的 `limit` 原写死 `400 × 0.05 = 20 秒`，而 r5 把来鱼上限放到 `ARRIVAL_BUDGET = 30 秒`（潜伏 3–9 + 游过 3.5–7 + 探饵 0.9–1.7 × 1–6 次最长 26 秒，加抛竿共 31.35 秒）—— 鱼来得慢的那一竿夹具超时，咬饵没走到，图鉴 / 存档断言连带红。改为从 `CAST_TIME + ARRIVAL_BUDGET + LAND_TIME + 2.0` 自动推导上限，规则层改上限时夹具自动跟上；L1043 / L1063 / L1186 三处显式 `limit` 一并去掉。`fishing` 连跑 10 轮 **319 checks, 0 failures**。
+- 2026-12-15（R02 一体身体适配）：待机与甩出的持竿参考位沿身前移 25 / 35 mm，竿上握点、IK 和规则不变。右掌碰衣的 6 项失败修复后，`visual-fishing-poses` 七时刻三方向 68/0、`fishing` 319/0，退出 0；未覆盖全部体型组合。[记录](../../development/2026-12-15_avatar_unified.md)。

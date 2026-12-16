@@ -1393,3 +1393,25 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-ASSET-R112 | `SEA-CHAR-HAIR-001` 升 v005：源由程序化网格改为 `godot/src/avatar/avatar_hair.gd` + `godot/src/avatar/avatar_hair_models.gd` + `godot/assets/models/avatar/hair/`，7 个 GLB 顶点保持源 FBX 原值，只由 `hair_fit.json` 的三轴缩放与平移落座，零旋转、不改网格点。运行时源指纹 7 款全部匹配。源 FBX 10 个主体中 g2 / g4 / g9 内部实心未接入，已在账本如实登记。avatar-customization 3558/0、npc-appearance 2469/0、avatar 185/0、avatar-restart 8/0、avatar-graphic 389/0、onboarding 38/0，visual-avatar-customization 354/0、visual-avatar 49/0、visual-npc-appearance 241 PNG，均 exit 0。[交付与实测](../../development/2026-12-11_imported_hair_models.md)。 |
+
+## 2026-12-14 · 漫画与共用蒙皮
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-ASSET-R113 | `SEA-UI-HOMECOMING-001` v001 已隔离导入和实拍；商业权利 pending。`SEA-CHAR-RIG-001` v008 承接 v007 分账本和旧 v006 manifest。`UI-NOTEBOOK-001` v002 含已入库图鉴与邻居页，复用图标授权 pending。 | 分账本、原编号 manifest、源索引和逐项运行记录；不签商业发行；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 回乡梦剪纸母图与派生图集
+
+承接 SEA-ASSET-R113。经索引定位 UI 分账本，`SEA-UI-HOMECOMING-001` v002 为 Seedream 5.5 单次生成的 2048×2304 无字剪纸母图；v003 保留该母图，本地抠取雨片、信封、双层纸云与四翼风车，连同补底写入 1536×1360 透明图集。未调用 Nano Banana 3 或重新生成。两次隔离导入均退出 0，`visual-avatar` 最终 138/0。母图和派生指纹分别见[清单](../../../assets/registry/manifests/sea-ui-homecoming-001.json)，沿用原 AssetID，商业许可 pending。运行审核组 `papercut_20261214` 与 `papercut_motion_20261214` 分记两版，见[实测记录](../../development/2026-12-14_papercut.md)。
+
+## 2026-12-14 · 问好之后
+
+承接 SEA-ASSET-R113。`UI-NOTEBOOK-001` v003 更新资料和图标依赖；主源 `notebook.gd` 和原画未动，复用图标许可仍 pending。花材取 ItemDB 和原口袋画法。审核组 `neighbor_visits_20261214` 记录前签名和五处旧字节数差异。实窗 `visual-npc-visits` 599/0、`visual-shop-grid` 53/0。
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+承接 SEA-ASSET-R03/R23。按登记索引核对，`resident_chat_20261214` 只更新本次 14 条运行签名，另补登原有 `test_npc_profile_ui.gd`。14 份脚本与五批隔离工程逐份对照；挂接的七人回访数据另留独立原件。场景分账本中居民服务引用属于观赏鱼旧快照差异，保留历史。不改源资产、编号、清单许可或用户手摆场景。
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)

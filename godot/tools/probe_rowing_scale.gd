@@ -10,6 +10,7 @@ func bounds(node: Node3D, reference: Node3D) -> AABB:
 	var result := AABB()
 	var found := false
 	for mi in node.find_children("*","MeshInstance3D",true,false):
+		if mi.mesh==null: continue
 		var b: AABB=reference.global_transform.affine_inverse()*mi.global_transform*mi.mesh.get_aabb()
 		result=b if not found else result.merge(b)
 		found=true
@@ -83,7 +84,7 @@ func run() -> void:
 		joints[pair[0]]=[snappedf(p.x,0.001),snappedf(p.y,0.001),snappedf(p.z,0.001)]
 	report.joints=joints
 	var pelvis: MeshInstance3D=actor.body_pivot.get_node("AvatarBody/Pelvis")
-	var pb:=bounds(pelvis,model)
+	var pb:=Support.bounds(Support.points(pelvis,model))
 	report.pelvis=[[snappedf(pb.position.x,0.001),snappedf(pb.position.y,0.001),snappedf(pb.position.z,0.001)],
 		[snappedf(pb.end.x,0.001),snappedf(pb.end.y,0.001),snappedf(pb.end.z,0.001)]]
 	print("[rowing-scale] ",JSON.stringify(report))

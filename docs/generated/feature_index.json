@@ -16,6 +16,9 @@
         "godot/scenes/main.tscn"
       ],
       "verification": [
+        "onboarding",
+        "first-days",
+        "visual-formal-surface-handoff",
         "visual-title-screen-day",
         "visual-title-screen-night",
         "visual-title-screen-dawn",
@@ -50,6 +53,9 @@
         "godot/shaders/avatar_mouth.gdshader"
       ],
       "verification": [
+        "onboarding",
+        "keyboard-entry",
+        "first-days",
         "avatar-graphic",
         "visual-avatar-graphic",
         "visual-avatar-shoulders",
@@ -84,7 +90,10 @@
       ],
       "verification": [
         "onboarding",
-        "visual-avatar"
+        "keyboard-entry",
+        "first-days",
+        "visual-avatar",
+        "visual-formal-surface-handoff"
       ]
     },
     {
@@ -199,6 +208,10 @@
         "godot/src/navigation/landing_point.gd"
       ],
       "verification": [
+        "shore-stride",
+        "visual-shore-stride",
+        "keyboard-farm-loop",
+        "visual-keyboard-farm-loop",
         "shift-jog",
         "visual-shift-jog",
         "facing-interaction",
@@ -252,6 +265,7 @@
         "godot/src/navigation/minimal_skiff.gd"
       ],
       "verification": [
+        "visual-formal-surface-handoff",
         "minimal-skiff",
         "visual-minimal-skiff",
         "facing-interaction",
@@ -275,7 +289,11 @@
         "sail-bounds",
         "sea-supply",
         "visual-formal-manual-sea",
-        "formal-facility-berths"
+        "formal-facility-berths",
+        "ground-space",
+        "neon-roof-access",
+        "coffehouse-main",
+        "coffehouse-gameplay"
       ]
     },
     {
@@ -324,6 +342,11 @@
         "godot/src/interaction"
       ],
       "verification": [
+        "interactor-action-target",
+        "interactor-query-reuse",
+        "return-ticket",
+        "visual-return-ticket",
+        "shore-stride",
         "npc-conversation",
         "visual-npc-conversation",
         "facing-interaction",
@@ -437,6 +460,30 @@
       "verification": [
         "management",
         "framework-modules"
+      ]
+    },
+    {
+      "feature_id": "SEA-HOME-EXPANSION",
+      "name": "木屋五阶扩建：扩大主卧、增加两间房、二楼与外观、海底房",
+      "group": "成长",
+      "dependencies": [
+        "SEA-BUILD",
+        "SEA-ROOM",
+        "SEA-RESIDENT"
+      ],
+      "spec": "docs/features/home_expansion/spec.md",
+      "ledger": "docs/features/home_expansion/ledger.md",
+      "status": "partial",
+      "owner": "HomeExpansionPlan / ConstructionService / RoomScene",
+      "code_paths": [
+        "godot/src/home_expansion",
+        "godot/src/construction/construction_service.gd",
+        "godot/src/room/room_scene.gd"
+      ],
+      "verification": [
+        "home-upgrade",
+        "visual-home-upgrade",
+        "home-upgrade-restart"
       ]
     },
     {
@@ -599,6 +646,8 @@
         "godot/scenes/props/farm_cell.tscn"
       ],
       "verification": [
+        "first-days",
+        "shore-stride",
         "keyboard-farm-loop",
         "visual-keyboard-farm-loop",
         "keyboard-travel",
@@ -654,18 +703,77 @@
       "owner": "DiveSession / DiveAir / Shared DiveRuntimeController / Map适配器",
       "code_paths": [
         "godot/src/diving",
-        "godot/scenes/underwater"
+        "godot/scenes/underwater",
+        "godot/shaders/fish_swim.gdshader",
+        "godot/shaders/seaweed_card.gdshader",
+        "godot/shaders/seabed_sand.gdshader",
+        "godot/shaders/sand_puff.gdshader",
+        "godot/assets/textures/vegetation/seaweed_atlas.png",
+        "godot/assets/models/underwater/fish/sea_fish.fbx",
+        "godot/assets/models/underwater/fish/sea_fish.json",
+        "godot/assets/baked/seabed_sand.json",
+        "godot/assets/baked/seabed_sand.bin",
+        "godot/assets/baked/seabed_sand_mask.bin",
+        "art_source/underwater/fish/sea_fish.blend",
+        "tools/blender/underwater_fish/build_fish.py",
+        "tools/blender/underwater_seaweed/make_seaweed_atlas.py",
+        "godot/tools/build_seabed_sand.gd",
+        "godot/tools/build_fish_paths.gd",
+        "godot/tools/tideward_review.gd",
+        "godot/tests/test_home_single_fish.gd",
+        "godot/tools/_probe_fish_schools.gd",
+        "godot/tools/_probe_fish_color.gd",
+        "godot/tools/_probe_fish_sweep.gd",
+        "godot/tools/_probe_fish_overlap.gd",
+        "godot/tools/_probe_fish_schools_density.gd",
+        "godot/tools/_probe_fish_solve_routes.gd",
+        "godot/assets/textures/vegetation/kelp_atlas.png",
+        "godot/assets/textures/vegetation/moss_atlas.png",
+        "tools/blender/underwater_seaweed/make_kelp_atlas.py",
+        "tools/blender/underwater_seaweed/make_moss_atlas.py",
+        "godot/scenes/underwater/sunroom_region/seaweed_layout.tscn",
+        "godot/tools/_probe_kinds.gd",
+        "godot/tools/_probe_seaweed_layout.gd",
+        "godot/tools/_probe_wall_visible.gd",
+        "godot/tools/_probe_kelp_sites.gd",
+        "godot/tools/_probe_kelp_trial.gd",
+        "godot/tools/_probe_moss_bury.gd",
+        "godot/tools/_probe_wall_growth.gd",
+        "godot/tools/_probe_wall_clearance.gd",
+        "godot/tests/test_sunroom_ambience.gd",
+        "art_source/items/tide_capture/v001/reef_speargun",
+        "godot/scenes/components/items/tide_capture/v001/reef_speargun.tscn",
+        "godot/tests/test_first_dive.gd",
+        "godot/tests/test_reef_trip.gd",
+        "godot/tests/test_capture_outfit.gd",
+        "godot/tests/test_tide_interface.gd"
       ],
       "verification": [
+        "visual-first-dive",
+        "visual-reef-trip",
+        "visual-capture-outfit",
+        "visual-diver-touch",
+        "visual-tide-interface",
+        "dive-supplies",
         "dive-control",
         "visual-dive-control",
         "dive-transition",
         "visual-dive-transition",
         "sunroom-collision",
+        "sunroom-ambience",
+        "visual-home-single-fish",
+        "visual-tideward",
+        "visual-sunroom-fish-schools",
+        "visual-sunroom-fish-color",
+        "visual-sunroom-seaweed-wall",
+        "visual-sunroom-seaweed-kinds",
+        "visual-sunroom-seaweed-layout",
         "dive-maps",
         "visual-dive-maps",
         "sunroom-underwater",
         "visual-sunroom-underwater",
+        "underwater-experience",
+        "visual-underwater-experience",
         "modules",
         "framework-integration",
         "decorations",
@@ -736,6 +844,50 @@
       ]
     },
     {
+      "feature_id": "SEA-FISHING",
+      "name": "钓鱼：鱼竿、抛竿动画与 80 种鱼种图鉴",
+      "group": "探索",
+      "dependencies": [
+        "SEA-NAV",
+        "SEA-INVENTORY",
+        "SEA-ENERGY",
+        "SEA-ORDER",
+        "SEA-PICKUP",
+        "SEA-ASSET",
+        "SEA-TIME",
+        "SEA-UI"
+      ],
+      "spec": "docs/features/fishing/spec.md",
+      "ledger": "docs/features/fishing/ledger.md",
+      "status": "partial",
+      "owner": "FishingService / FishCatalog / FishingRig / FishingAction",
+      "code_paths": [
+        "godot/src/fishing",
+        "godot/src/player/animation/fishing_action.gd",
+        "godot/shaders/fish_catch.gdshader",
+        "godot/shaders/fish_silhouette.gdshader",
+        "godot/src/pickups/fish_school_visual.gd",
+        "godot/assets/data/fish.json",
+        "godot/assets/models/items/fishing_rod/v002",
+        "godot/src/ui/fish_symbol.gd",
+        "godot/src/ui/icon_tile.gd",
+        "godot/src/ui/notebook.gd",
+        "godot/src/ui/notebook_data.gd",
+        "godot/src/ui/ac_icon.gd",
+        "godot/src/economy/economy.gd",
+        "godot/src/save/save_schema.gd",
+        "godot/src/bootstrap/main.gd"
+      ],
+      "verification": [
+        "fishing",
+        "parity",
+        "visual-fishing-poses",
+        "visual-fishing-scene",
+        "visual-fish-codex",
+        "visual-fish-schools"
+      ]
+    },
+    {
       "feature_id": "SEA-ORDER",
       "name": "交易与订单",
       "group": "经营",
@@ -754,6 +906,8 @@
         "godot/assets/data/trade_board.json"
       ],
       "verification": [
+        "first-days",
+        "pocket-services",
         "management",
         "modules",
         "framework-integration",
@@ -807,14 +961,22 @@
       "spec": "docs/features/goal/spec.md",
       "ledger": "docs/features/goal/ledger.md",
       "status": "partial",
-      "owner": "GoalService / HUD 展示",
+      "owner": "GoalService / FirstDays / HUD 展示",
       "code_paths": [
         "godot/src/goals/goal_service.gd",
+        "godot/src/goals/first_days.gd",
+        "godot/src/goals/first_days_note.gd",
+        "godot/src/goals/return_ticket.gd",
+        "godot/src/ui/neighbor_guide.gd",
         "godot/src/ui/hud.gd"
       ],
       "verification": [
         "management",
-        "framework-integration"
+        "framework-integration",
+        "return-ticket",
+        "visual-return-ticket",
+        "first-days",
+        "visual-formal-surface-handoff"
       ]
     },
     {
@@ -885,7 +1047,10 @@
         "npc-conversation",
         "visual-npc-conversation",
         "coffehouse-gameplay",
-        "visual-coffehouse"
+        "visual-coffehouse",
+        "garden-npc",
+        "return-ticket",
+        "visual-return-ticket"
       ]
     },
     {
@@ -937,6 +1102,8 @@
         "godot/shaders/sleep_iris.gdshader"
       ],
       "verification": [
+        "first-days",
+        "keyboard-farm-loop",
         "sleep-cycle",
         "visual-sleep-cycle",
         "minimum-loop",
@@ -951,7 +1118,8 @@
         "SEA-WORLD",
         "SEA-SLEEP",
         "SEA-MOVE",
-        "SEA-SAVE"
+        "SEA-SAVE",
+        "SEA-BUILD"
       ],
       "spec": "docs/features/room/spec.md",
       "ledger": "docs/features/room/ledger.md",
@@ -985,6 +1153,9 @@
       ],
       "verification": [
         "room",
+        "onboarding",
+        "first-days",
+        "visual-avatar",
         "visual-room",
         "sleep-cycle",
         "visual-sleep-cycle",
@@ -1108,6 +1279,12 @@
         "godot/src/building/ui"
       ],
       "verification": [
+        "first-days",
+        "return-ticket",
+        "visual-return-ticket",
+        "pocket-services",
+        "visual-avatar",
+        "visual-formal-surface-handoff",
         "npc-conversation",
         "visual-npc-conversation",
         "keyboard-panels",
@@ -1233,6 +1410,9 @@
         "godot/src/save"
       ],
       "verification": [
+        "first-days",
+        "return-ticket",
+        "onboarding",
         "management",
         "framework-modules",
         "framework-integration",
@@ -1353,6 +1533,11 @@
       ],
       "verification": [
         "structure",
+        "return-ticket",
+        "visual-return-ticket",
+        "first-days",
+        "shore-stride",
+        "visual-shore-stride",
         "framework-modules",
         "framework-integration",
         "save-protection",
@@ -1536,7 +1721,8 @@
       ],
       "verification": [
         "quick-tools",
-        "visual-quick-tools"
+        "visual-quick-tools",
+        "visual-formal-surface-handoff"
       ]
     },
     {

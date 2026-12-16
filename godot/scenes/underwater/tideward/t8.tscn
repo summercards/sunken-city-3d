@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/t8.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="frame_construction" type="Node3D"]
+metadata/key = "frame_construction"
+metadata/asset_id = "SEA-TIDEWARD-T8"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "study"
+metadata/door = Vector3(0.0, 17.70781017757515, -0.045531523977533794)
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="t8" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

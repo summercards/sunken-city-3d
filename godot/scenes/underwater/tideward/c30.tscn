@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c30.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="utility_pole" type="Node3D"]
+metadata/key = "utility_pole"
+metadata/asset_id = "SEA-TIDEWARD-C30"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "fixture"
+metadata/sealed_interior = false
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c30" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

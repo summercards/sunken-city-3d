@@ -1,16 +1,17 @@
 extends SceneTree
-## SEA-NAV-R23：霓虹花园左楼屋顶必须真的能上下。
+## SEA-NAV-R23 / SEA-WORLD-R22：检修梯和楼顶的连接独立于浮台能否靠泊。
+const Acceptance = preload("res://tests/fixtures/berth_acceptance.gd")
 ##
 ## 2026-11-10 体检发现：这栋楼东侧本来就带一架 12 段双跑折返检修梯（模型里从楼基
 ## 一直做到局部 30.60），但场景里从来没有可走面 —— 玩家只能靠下船瞬移到屋顶，
 ## 落差 14.08 m，看着像「凭空出现」。
 ##
 ## 这一支锁五件事：
-##   1. 检修梯水面以上那一段有走域，且是三角形（斜坡），不是压平的矩形；
+##   1. 检修梯从原浮台平台到屋面有走域，且是三角形（斜坡），不是压平的矩形；
 ##   2. 梯顶真的接得上屋顶面（高度差在 agent_max_climb 以内）；
 ##   3. 屋顶 ↔ 梯顶走得通（走 GroundSpace，不是「看着连」）；
 ##   4. 梯脚有浮台 + 直梯，浮台与平台之间没有可走面（必须靠梯子，不能白走）；
-##   5. 浮台不是水面阻挡，船能停在它旁边（否则人会困在浮台上）。
+##   5. 浮台不是水面阻挡；实际泊位高度按正式降级记录核对，不虚报可上岸。
 
 var main: Node
 var checks := 0
@@ -42,7 +43,7 @@ func area_of(zone: Node, area_id: String) -> Node3D:
 	return null
 
 
-## 楼体局部 → 世界（这栋楼在 main 里被转了 72°，直接写世界坐标会错）。
+## 楼体局部 → 世界，使用 Main 当前变换。
 func local(x: float, y: float, z: float) -> Vector3:
 	return left.to_global(Vector3(x, y, z))
 
@@ -75,7 +76,7 @@ func run() -> void:
 		finish()
 		return
 
-	# 1. 斜坡走域：必须是三角形，且覆盖整个「水面以上、近船侧」的折返段。
+	# 1. 斜坡走域：必须是三角形，且覆盖整个「近船侧」的折返段。
 	var tris: PackedVector3Array = stair.get("surface_triangles")
 	check(tris.size() == 66, "走域是 22 个三角形（实际 %d 个顶点）" % tris.size())
 	check((stair.get("rects") as Array).is_empty(), "不再靠压平的矩形冒充斜梯")
@@ -86,8 +87,10 @@ func run() -> void:
 		var w: Vector3 = stair.to_global(p)
 		lowest = minf(lowest, w.y)
 		highest = maxf(highest, w.y)
-	check(absf(lowest - 4.83) < 0.05, "走域底端在第一级可用平台 %.2f m" % lowest)
-	check(absf(highest - 15.23) < 0.10, "走域顶端接到屋面 %.2f m" % highest)
+	var foot_y := local(0, 20.4, 0).y
+	var roof_y := local(0, 30.8, 0).y
+	check(absf(lowest - foot_y) < 0.05, "走域底端在第一级可用平台 %.2f m" % lowest)
+	check(absf(highest - roof_y) < 0.10, "走域顶端接到屋面 %.2f m" % highest)
 
 	# 2. 梯顶 ↔ 屋顶面：差多少决定要不要额外台阶。
 	var roof: Node3D = area_of(quarter, "neon_garden_left_roof")
@@ -101,9 +104,9 @@ func run() -> void:
 		check(top_support.is_finite(), "梯顶平台落在梯子走域上")
 		check(bottom_support.is_finite(), "梯脚平台落在梯子走域上")
 		if bottom_support.is_finite():
-			check(absf(bottom_support.y - 4.83) < 0.08,
-				"梯脚平台在世界 4.83 m（实际 %.2f m）" % bottom_support.y)
-		var roof_support: Vector3 = roof.surface_point(Vector3(bridge_exit.x, roof.surface_y, bridge_exit.z))
+			check(absf(bottom_support.y - foot_y) < 0.08,
+				"梯脚平台与实体楼体一致（实际 %.2f m）" % bottom_support.y)
+		var roof_support: Vector3 = roof.surface_point(bridge_exit)
 		check(roof_support.is_finite(), "补桥出口落在屋顶走域上")
 		if top_support.is_finite() and roof_support.is_finite():
 			var step := roof_support.y - top_support.y
@@ -124,12 +127,20 @@ func run() -> void:
 				var off := Vector2(last.x - goal.x, last.z - goal.z).length()
 				check(off < 1.0, "%s路径终点落在目标上（偏 %.2f m）" % [pair[0], off])
 
-	# 4. 浮台：水面高度 + 与平台之间没有可走面（这一段只能靠梯子）。
-	check(absf(float_area.floor_y() - 1.12) < 0.03,
-		"浮台面在水面高度（%.2f m）" % float_area.floor_y())
+	# 4. 浮台：登记的水线关系 + 与平台之间没有可走面（这一段只能靠梯子）。
+	var entry := Acceptance.find(Acceptance.load_all(), str(main.get_path_to(quarter)))
+	var float_y: float = float_area.floor_y()
+	if Acceptance.is_accepted(entry):
+		var park := landing.get_node("BoatPark") as Marker3D
+		check(Acceptance.dock_matches(entry, float_y - Boat.WATER_LEVEL) and float_y < Boat.WATER_LEVEL,
+			"浮台仍按登记沉在水下，不可当作上岸入口")
+		check(Acceptance.park_matches(entry, park.global_position.y - Boat.WATER_LEVEL), "停船点降级记录与实摆一致")
+	else:
+		check(absf(float_y - Boat.WATER_LEVEL) < 0.03, "未降级的浮台应在水面")
+	check(absf(landing.global_position.y - float_y) < 0.03, "落脚标记与浮台同高")
 	check(not (float_area.get("rects") as Array).is_empty(), "浮台走域非空")
 	var float_mid: Vector3 = local(-7.30, 16.69, -2.50)
-	var flat: Vector3 = float_area.surface_point(Vector3(float_mid.x, 1.12, float_mid.z))
+	var flat: Vector3 = float_area.surface_point(float_mid)
 	check(flat.is_finite(), "浮台中心站得住")
 	if quarter.ground_space != null and flat.is_finite():
 		var no_path: Array = quarter.ground_space.route(flat, stair.surface_point(stair_low))
@@ -137,7 +148,7 @@ func run() -> void:
 
 	# 5. 浮台不能变成水面阻挡，否则船靠不过来、人困在浮台上。
 	if quarter.has_method("rebuild_blockers"):
-		quarter.rebuild_blockers(1.12, 1.6)
+		quarter.rebuild_blockers(Boat.WATER_LEVEL, 1.6)
 	var blocked := false
 	for r in quarter.water_block_rects:
 		if (r as Rect2).has_point(Vector2(float_mid.x, float_mid.z)):
@@ -155,12 +166,12 @@ func run() -> void:
 		var deck := foot.get_node_or_null("Deck") as MeshInstance3D
 		if deck != null and deck.mesh != null:
 			var box: AABB = deck.global_transform * deck.mesh.get_aabb()
-			check(absf(box.end.y - 1.12) < 0.05, "甲板上表面正好在水面（%.2f m）" % box.end.y)
+			check(absf(box.end.y - float_y) < 0.05, "甲板上表面贴合浮台走域（%.2f m）" % box.end.y)
 		var rail := foot.get_node_or_null("Ladder/RailWest") as MeshInstance3D
 		if rail != null and rail.mesh != null:
 			var rail_box: AABB = rail.global_transform * rail.mesh.get_aabb()
-			check(rail_box.position.y < 1.20, "梯脚底在水面（%.2f m）" % rail_box.position.y)
-			check(rail_box.end.y > 4.83 and rail_box.end.y < 5.10,
+			check(rail_box.position.y < float_y + 0.08, "梯脚底与浮台衔接（%.2f m）" % rail_box.position.y)
+			check(rail_box.end.y > foot_y and rail_box.end.y < foot_y + 0.27,
 				"梯顶到平台面并留扶手（%.2f m）" % rail_box.end.y)
 
 	var bottom: Node = quarter.get_node_or_null("Visual/StairFoot/Ladders/StairFootBottom")
@@ -177,12 +188,12 @@ func run() -> void:
 		# 攀爬竖线（= 交互点 XZ）必须在两端的落脚面以内。climb_ladder 只认 Y，
 		# 人沿自己脚下那条线升降；线一旦落到平台外，爬上去就会出现在半空。
 		var column: Vector3 = bottom.global_position
-		var up_support: Vector3 = stair.surface_point(Vector3(column.x, 4.83, column.z))
+		var up_support: Vector3 = stair.surface_point(top.global_position)
 		check(up_support.is_finite(), "攀爬竖线顶端落在平台走域上")
 		if up_support.is_finite():
-			check(absf(up_support.y - 4.83) < 0.08,
+			check(absf(up_support.y - foot_y) < 0.08,
 				"攀爬竖线顶端就是第一级平台（%.2f m）" % up_support.y)
-		var down_support: Vector3 = float_area.surface_point(Vector3(column.x, 1.12, column.z))
+		var down_support: Vector3 = float_area.surface_point(column)
 		check(down_support.is_finite(), "攀爬竖线底端落在浮台上")
 		# 造型要贴着这根线，否则看起来像「抓着空气往上爬」。
 		var rail_near := foot.get_node_or_null("Ladder") as Node3D if foot != null else null

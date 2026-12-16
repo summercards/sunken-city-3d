@@ -12,7 +12,10 @@
   ],
   "verification": [
     "onboarding",
-    "visual-avatar"
+    "keyboard-entry",
+    "first-days",
+    "visual-avatar",
+    "visual-formal-surface-handoff"
   ]
 }
 ```
@@ -61,3 +64,30 @@
 ## 未执行项
 
 设备/触摸/手柄/真实断电与发行包未验；已按用户要求完成自行比例和画面验收。未来DIY绘图不在本次端口预留实现内。未修改用户实际存档。
+
+## 2026-12-13 · 一封不会兑现的继承信
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-ONBOARDING-R12 | `ArrivalFlow` 在首次提交后创建 `Homecoming`。梦境与推门由 `DreamArt` 绘制，门后为真实海面、当前角色与共用对白。船票动机、定制姓名、短暂停顿、欢呼及整句原文已核验。 | `onboarding`、`visual-avatar` |
+| SEA-ONBOARDING-R13 | 键鼠推进、重复键拦截、关动效与 Esc 跳过均走同一收尾。标题暂停覆盖演出和对白，模拟读信一分钟不扣日历；第二页起恢复日常构图。 | `keyboard-entry`、`first-days`、`visual-formal-surface-handoff` |
+| SEA-ONBOARDING-R14 | 首次保存有 story 检查点；手动加载和启动加载可重播梦境。看完与跳过进入 life，普通换装不触发，完成旧档和重置归档分流。 | `first-days`、`avatar-restart`、`onboarding` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 从梦醒到看见海
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-ONBOARDING-R15 | `DreamArt` 分区取样 `last_ferry.png`，避开纸缝，动态排旅人姓名与拆信入口。 | `onboarding` 58/0、`visual-avatar` 75/0；[记录](../../development/2026-12-14_morning.md) |
+| SEA-ONBOARDING-R16 | `ArrivalFlow` 注入房间、木屋、鸟群及落脚命令；`Homecoming` 在全白下交接，镜头按 3.65 / 3.50 / 3.35 / 1.35 秒停留，第二页回跟随。少动态静帧；中途不计时、不写入室内过渡态。 | `first-days` 97/0、`keyboard-entry` 44/0、`visual-formal-surface-handoff` 64/0；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 动态剪纸、逐字来信与背影开镜
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-ONBOARDING-R15 | `DreamPaper` 在 v002 无字母图上叠加 v003 本地拆出的补底和纸片。雨只落在窗内，信封热区随蜡封浮动，纸云分两层、风车绕轴；取景停稳后仍可见五处独立运动。 | `visual-avatar` 138/0；五个局部与两个静止区对照、三档实窗。 |
+| SEA-ONBOARDING-R16 | 替代早版白光。床边转身，实走到门前并推门，沿用黑色圆幕。全黑才交接，展开至绕屋 9.65 秒连续取景，随后海面、飞鸟、反应和三页对白。少动态、无路、受阻与 Esc 均能交还控制。 | `first-days` 185/0、`visual-formal-surface-handoff` 67/0。 |
+| SEA-ONBOARDING-R17 | `DreamArt` 按字素排时间和心声、署名家书及床边船票，标点换行留停顿。文字未完时点信封、按钮或按回车、空格仅补全文字，不改纸景时钟；全文后再按才推进。忽略长按，少动态即时全文。 | `onboarding` 81/0、`keyboard-entry` 47/0；含组合重音、小键盘、真实鼠标和补字不迈步。 |
+
+[实测记录](../../development/2026-12-14_papercut.md)含低云首次失败、修正后连续实拍与正式交接。

@@ -520,8 +520,10 @@
       "collision_responsibility": "包装提供形状模板；运行服务将其转挂刚体",
       "consumer_features": [
         "SEA-ASSET",
-        "SEA-KEEPSAKE"
+        "SEA-KEEPSAKE",
+        "SEA-MOVE"
       ],
+      "visual_reuse": "SEA-MOVE-R51：浇水动作只复用 Visual 与 HoldAnchor，不授予收藏品或改变功能。见 docs/development/2026-12-13_homecoming.md。",
       "gameplay_integration": "main_and_dive_v001"
     },
     {
@@ -609,9 +611,107 @@
         "SEA-ASSET"
       ],
       "gameplay_integration": "fishing_rig_v002"
+    },
+    {
+      "asset_id": "SEA-ITEM-BUBBLE-RING-001",
+      "name": "珍珠泡泡环",
+      "asset_key": "bubble_ring",
+      "domain": "items",
+      "category": "held",
+      "stage": "runtime_component_verified",
+      "version": "v001",
+      "source": "art_source/items/tide_capture/v001/bubble_ring.blend",
+      "source_sha256": "caed8bf8eb05eb9d88131f4b6b9f75e691ca7cd2741abf229e06498500470dd3",
+      "manifest": "art_source/items/tide_capture/v001/bubble_ring.manifest.json",
+      "runtime_path": "godot/assets/models/items/tide_capture/v001/bubble_ring.glb",
+      "runtime_sha256": "c395448f3b7778e95e91c0403860d578cc696c9755526c5933fbd8d3aa865861",
+      "prefab": "godot/scenes/components/items/tide_capture/v001/bubble_ring.tscn",
+      "prefab_sha256": "676f0aaba846da8f8d2b4c829e51f552cee2c8568247709e77d3da9f0cec894c",
+      "license": "project_authored_original_geometry_and_vertex_colors",
+      "origin": "bottom_center",
+      "front_axis": "-Z",
+      "collision_responsibility": "pure_visual",
+      "consumer_features": [
+        "SEA-DIVE"
+      ]
+    },
+    {
+      "asset_id": "SEA-ITEM-TIDE-NET-001",
+      "name": "编织潮网",
+      "asset_key": "tide_net",
+      "domain": "items",
+      "category": "held",
+      "stage": "runtime_component_verified",
+      "version": "v001",
+      "source": "art_source/items/tide_capture/v001/tide_net.blend",
+      "source_sha256": "6bfffb93f944e73bb03a7b4305a514144ad4c2750054e225046a89990612f5ef",
+      "manifest": "art_source/items/tide_capture/v001/tide_net.manifest.json",
+      "runtime_path": "godot/assets/models/items/tide_capture/v001/tide_net.glb",
+      "runtime_sha256": "2c06a987d89825438616a4abbd4662d3f4165dee86f738189ccede1e0944b6cb",
+      "prefab": "godot/scenes/components/items/tide_capture/v001/tide_net.tscn",
+      "prefab_sha256": "4cce98acc3dbb03090ce821d430bd3f478d353fec256655b6f54f72a198c6c93",
+      "license": "project_authored_original_geometry_and_vertex_colors",
+      "origin": "bottom_center",
+      "front_axis": "-Z",
+      "collision_responsibility": "pure_visual",
+      "consumer_features": [
+        "SEA-DIVE"
+      ]
+    },
+    {
+      "asset_id": "SEA-ITEM-ECHO-BELL-001",
+      "name": "回声铃",
+      "asset_key": "echo_bell",
+      "domain": "items",
+      "category": "held",
+      "stage": "runtime_component_verified",
+      "version": "v001",
+      "source": "art_source/items/tide_capture/v001/echo_bell.blend",
+      "source_sha256": "b11979953a7b2e9c9f903b644b7d2547acecf92750805152b88a0d6ade846955",
+      "manifest": "art_source/items/tide_capture/v001/echo_bell.manifest.json",
+      "runtime_path": "godot/assets/models/items/tide_capture/v001/echo_bell.glb",
+      "runtime_sha256": "899e591d13c95bb8ed8669b4a3a5e8f7c210504daca74b51ddafd3760442c194",
+      "prefab": "godot/scenes/components/items/tide_capture/v001/echo_bell.tscn",
+      "prefab_sha256": "c188c3fafcc38b1d4a8b6038322019ec656892b9d6754210aba115b549c29f3c",
+      "license": "project_authored_original_geometry_and_vertex_colors",
+      "origin": "bottom_center",
+      "front_axis": "-Z",
+      "collision_responsibility": "pure_visual",
+      "consumer_features": [
+        "SEA-DIVE"
+      ]
+    },
+    {
+      "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+      "name": "飞鱼渔枪",
+      "asset_key": "reef_speargun",
+      "domain": "items",
+      "category": "held",
+      "category_label": "手持道具",
+      "stage": "runtime_component_verified",
+      "verification": "docs/development/2026-12-14_first_dive.md",
+      "runtime_sha256": "d362ab95792bf368c3b0f5ddfe898828c1194eecf8abb76e4c742315b4ebfa79",
+      "prefab_sha256": "9e4d8a95736c5178ac7da011983a944598908483248c6927585ad7533e305f28",
+      "version": "v001",
+      "source": "art_source/items/tide_capture/v001/reef_speargun/reef_speargun.blend",
+      "source_sha256": "d71675eb33e47eacc7623b8e946ff75fea0e1bca13b708527cd4bc9c7d1cf7c2",
+      "manifest": "art_source/items/tide_capture/v001/reef_speargun/reef_speargun.manifest.json",
+      "runtime_path": "godot/assets/models/items/tide_capture/v001/reef_speargun.glb",
+      "prefab": "godot/scenes/components/items/tide_capture/v001/reef_speargun.tscn",
+      "license": "project_authored_original_geometry_and_vertex_colors",
+      "origin": "bottom_center",
+      "front_axis": "-Z",
+      "dimensions_m": {"width": 0.23, "depth": 0.92, "height": 0.37},
+      "source_collection": "01_飞鱼渔枪",
+      "animation_tier": "tier_0_static",
+      "pose_transfer": "art_source/items/tide_capture/v001/reef_speargun/animation_transfer.json",
+      "collision_responsibility": "pure_visual",
+      "consumer_features": ["SEA-DIVE"],
+      "function_note": "家园初始单鱼捕捉表现。潜水员动作独立采样，场景仅展示。"
     }
   ],
   "categories": {
+    "held": "手持道具",
     "keepsake": "收藏品",
     "seabed_material": "海底采集物",
     "fishing_gear": "钓鱼装备"

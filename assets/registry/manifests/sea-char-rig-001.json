@@ -1,32 +1,41 @@
 {
   "asset_id": "SEA-CHAR-RIG-001",
   "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-RIG-001",
-  "version": "v006",
+  "version": "v010",
   "source": "godot/src/avatar/avatar_limb_skinning.gd",
   "runtime_path": "godot/src/avatar/avatar_limb_skinning.gd",
   "authored_files": [
     {
       "path": "godot/src/avatar/avatar_limb_skinning.gd",
-      "sha256": "43550b216d752f190658f4b2a4ebd2fb03d947ab4714269a649392b70308f5ca"
+      "sha256": "78a3a0fd1a568ebf17f530e9284a3d70b0cea5068adc873866e6238e4ae4d2e1",
+      "previous_sha256": "d4e3347c39741f33ed523af6bf955addd3b291c45b8e44f5f51025b7ad97caea"
     },
     {
       "path": "godot/shaders/avatar_limb.gdshader",
-      "sha256": "0f359ca91245c96cb943f256769514291fe9deb84a812274101ae9d1cf71ffef",
-      "previous_sha256": "8244fa8a57769d082141e6a525abc730e16b97c3fb5f0e7766040206544fe6df"
+      "sha256": "f9dda369a57797a8e68a5e8352e0c6e50488d9b7a899a2a876ebe084fac215b5",
+      "previous_sha256": "d50b918d21c4f50bddd339a475a03b45ce99c25c7d216cb26137141431a57ac7"
     },
     {
       "path": "godot/src/avatar/avatar_dimensions.gd",
-      "sha256": "1a45335da153a4df2904e419aa81bc67ef6cc5e07c24ead6d6fa2e937baba251"
+      "sha256": "1d9a688af174bd2db22d034390197a25eabf5d455b0756ea060b134ae0485b39",
+      "previous_sha256": "1d9a688af174bd2db22d034390197a25eabf5d455b0756ea060b134ae0485b39"
     },
     {
       "path": "godot/src/player/character.gd",
-      "sha256": "78d70b56fcf7a54452182d1d18500587b00086e250fcc22358ce0e1fd891daee",
-      "previous_sha256": "b3d69452c80ef713b5109030f2b75b7926090f124fa473964345f2460590f12e",
-      "revision_note": "SEA-MOVE-R18: seat lifecycle, injected pose query and full offset reset; rig geometry unchanged"
+      "sha256": "a7091a78279ab0b09290cd20eef5f6e8a5b525e20a62c39f3510294ee5d9ed3a",
+      "previous_sha256": "fcd667cba7c1e5a33ccf1865d01d7ffc8ac016aaad8ff9bdd6f561bb4632314c",
+      "revision_note": "R36：潜水隐藏帽子时联动发型。",
+      "hash_history": [
+        {
+          "sha256": "1a54094a9601d189d6d244398c63620785530f86aad8dc916a95df8850441397",
+          "note": "R36 更新前的 previous_sha256"
+        }
+      ]
     },
     {
       "path": "art_source/characters/avatar/v002/rig_contract.json",
-      "sha256": "4c5d340b1fa663758c31de214b6d4296686de21d4e08b671cfb8eb024f9e0185"
+      "sha256": "8d23c60151e4c593c7c3aaf9453180bd48026dfbb2ca4f123f6cbff41c61604a",
+      "previous_sha256": "4c5d340b1fa663758c31de214b6d4296686de21d4e08b671cfb8eb024f9e0185"
     },
     {
       "path": "art_source/characters/avatar/v002/joint_request.png",
@@ -37,8 +46,8 @@
   "rig_contract": "art_source/characters/avatar/v002/rig_contract.json",
   "coordinate_system": "+Y up, +Z forward, metres, root scale 1",
   "animation_driver": "registered action samples -> non-rendering pose controls -> Skeleton3D bone poses -> GPU skinning",
-  "verification": "docs/features/onboarding/ledger.md",
-  "self_verification": "closed/connected/manifold, weights, bone-only GPU deformation, 0-120deg, pose/render/profile regressions",
+  "verification": "docs/development/2026-12-15_avatar_unified.md",
+  "self_verification": "2026-12-15 SEA-AVATAR-R35: 肩髋、掌腕与鞋踝共用索引；单一身体曲面、单 Skin、21 骨，保留挂点。",
   "shoulder_contract": "art_source/characters/avatar/v006/shoulder_contract.json",
   "note": "2026-11-04新旅程美术/交互",
   "rowing_contract": "docs/development/2026-11-04_rowing_arm_direction.md",
@@ -48,5 +57,117 @@
     "contract": "SEA-MOVE-R19: continuous shared elbow hinge; no axial twist, no per-frame axis sign flip",
     "verification": "D:/projects/sea-work/rowing-arms-20261104/verification.json",
     "scope": "pose sampling only; limb mesh, skeleton rest, skin bindings and source hash unchanged"
+  },
+  "revision_history": [
+    {
+      "version": "v006",
+      "verification": "docs/features/onboarding/ledger.md",
+      "authored_files": [
+        {
+          "path": "godot/src/avatar/avatar_limb_skinning.gd",
+          "sha256": "43550b216d752f190658f4b2a4ebd2fb03d947ab4714269a649392b70308f5ca"
+        },
+        {
+          "path": "godot/shaders/avatar_limb.gdshader",
+          "sha256": "0f359ca91245c96cb943f256769514291fe9deb84a812274101ae9d1cf71ffef",
+          "previous_sha256": "8244fa8a57769d082141e6a525abc730e16b97c3fb5f0e7766040206544fe6df"
+        },
+        {
+          "path": "godot/src/avatar/avatar_dimensions.gd",
+          "sha256": "1a45335da153a4df2904e419aa81bc67ef6cc5e07c24ead6d6fa2e937baba251"
+        },
+        {
+          "path": "godot/src/player/character.gd",
+          "sha256": "78d70b56fcf7a54452182d1d18500587b00086e250fcc22358ce0e1fd891daee",
+          "previous_sha256": "b3d69452c80ef713b5109030f2b75b7926090f124fa473964345f2460590f12e",
+          "revision_note": "SEA-MOVE-R18: seat lifecycle, injected pose query and full offset reset; rig geometry unchanged"
+        },
+        {
+          "path": "art_source/characters/avatar/v002/rig_contract.json",
+          "sha256": "4c5d340b1fa663758c31de214b6d4296686de21d4e08b671cfb8eb024f9e0185"
+        },
+        {
+          "path": "art_source/characters/avatar/v002/joint_request.png",
+          "sha256": "4a78108ae4cfda6cdb44e5ae46abee09765227b4a38690889f9db6118512eba1"
+        }
+      ]
+    },
+    {
+      "version": "v007",
+      "source_sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+      "verification": "docs/development/2026-11-05_character_scale_150.md",
+      "note": "Scale 1.5 was registered in the character ledger only; the previous manifest still listed v006."
+    },
+    {
+      "version": "v008",
+      "source_sha256": "2fcc84199fce677797d13fb0856820a9c78fe151840965cd0c79d8f741fefb6f",
+      "verification": "docs/development/2026-12-14_morning.md",
+      "limb_revision": {
+        "scale": 1.5,
+        "bones": 21,
+        "arm_vertices_per_side": 626,
+        "leg_vertices_per_side": 530,
+        "wrist_gap_m": [
+          0.00093,
+          0.00093
+        ],
+        "capture": "20261214-050758-morning-final-shots-2460a0/project/outputs/avatar-skin-{palm,shoe}.png"
+      }
+    },
+    {
+      "version": "v009",
+      "source_sha256": "d4e3347c39741f33ed523af6bf955addd3b291c45b8e44f5f51025b7ad97caea",
+      "verification": "docs/development/2026-12-15_avatar_body.md",
+      "self_verification": "2026-12-15 SEA-AVATAR-R34: 袖根双侧独立绑定至 root 并渐变至上臂；扁掌、拇指根、裤腿、鞋楦和平底重塑。踢水时脚蹼与鞋同轴。",
+      "limb_revision": {
+        "scale": 1.5,
+        "bones": 21,
+        "arm_vertices_per_side": 722,
+        "leg_vertices_per_side": 722,
+        "triangles_per_limb": 1440,
+        "weights_per_vertex": 4,
+        "wrist_gap_m": [
+          0,
+          0
+        ],
+        "capture": "20261215-001712-body-render-9360dc/project/outputs/avatar-skinning-contract.json",
+        "historical_topology": "v002 rig_contract.json describes the earlier profile, not current counts."
+      }
+    }
+  ],
+  "current_pose_driver": {
+    "path": "godot/src/player/animation/rowing_action.gd",
+    "sha256": "274e2e08d880a699b5951593d5c1f19b4efdbc3a1af7f66625568cead6e22f07",
+    "scope": "Existing rowing driver tested unchanged. rowing_pose_revision is historical."
+  },
+  "body_revision": {
+    "closed": true,
+    "connected": true,
+    "degenerate": 0,
+    "edges": 9600,
+    "triangles": 6400,
+    "vertices": 3202,
+    "scale": 1.5,
+    "bones": 21,
+    "weights_per_vertex": 4,
+    "surfaces": 1,
+    "skins": 1,
+    "color_masks": [
+      "sleeve",
+      "leg",
+      "trousers",
+      "neck"
+    ],
+    "capture": "20261215-142424-body35-render-0a2538/project/outputs/avatar-skinning-contract.json"
+  },
+  "character_hat_binding": {
+    "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
+    "previous_consumer": {
+      "path": "godot/src/player/character.gd",
+      "sha256": "fcd667cba7c1e5a33ccf1865d01d7ffc8ac016aaad8ff9bdd6f561bb4632314c",
+      "previous_sha256": "1a54094a9601d189d6d244398c63620785530f86aad8dc916a95df8850441397",
+      "revision_note": "Roll the Foot marker, shoe and fin together on kicks; retain land and grip controls."
+    },
+    "note": "仅 Character 联动帽发，骨架与身体主源版本不变。"
   }
 }

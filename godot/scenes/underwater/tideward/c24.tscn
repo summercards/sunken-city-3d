@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c24.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="viaduct_broken" type="Node3D"]
+metadata/key = "viaduct_broken"
+metadata/asset_id = "SEA-TIDEWARD-C24"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "street"
+metadata/sealed_interior = false
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c24" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

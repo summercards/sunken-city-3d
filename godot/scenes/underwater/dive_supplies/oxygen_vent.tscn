@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/underwater/dive_supplies/v001/oxygen_vent.glb" id="1_vent"]
+[ext_resource type="Script" path="res://src/diving/dive_supplies/oxygen_vent.gd" id="2_flow"]
+
+[node name="OxygenVent" type="Node3D"]
+script = ExtResource("2_flow")
+metadata/asset_id = "SEA-DIVE-OXYGEN-VENT-001"
+metadata/grounding_offset = 0.0
+
+[node name="Visual" parent="." instance=ExtResource("1_vent")]
+
+[node name="Bubbles" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+custom_aabb = AABB(-1.25, 0, -0.7, 2.5, 6.1, 1.4)

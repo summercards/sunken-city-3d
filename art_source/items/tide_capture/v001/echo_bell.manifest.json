@@ -1,0 +1,55 @@
+{
+  "asset_id": "SEA-ITEM-ECHO-BELL-001",
+  "name": "回声铃",
+  "asset_key": "echo_bell",
+  "domain": "items",
+  "category": "held",
+  "stage": "runtime_component_verified",
+  "version": "v001",
+  "source": "art_source/items/tide_capture/v001/echo_bell.blend",
+  "source_sha256": "b11979953a7b2e9c9f903b644b7d2547acecf92750805152b88a0d6ade846955",
+  "manifest": "art_source/items/tide_capture/v001/echo_bell.manifest.json",
+  "runtime_path": "godot/assets/models/items/tide_capture/v001/echo_bell.glb",
+  "runtime_sha256": "899e591d13c95bb8ed8669b4a3a5e8f7c210504daca74b51ddafd3760442c194",
+  "prefab": "godot/scenes/components/items/tide_capture/v001/echo_bell.tscn",
+  "prefab_sha256": "c188c3fafcc38b1d4a8b6038322019ec656892b9d6754210aba115b549c29f3c",
+  "license": "project_authored_original_geometry_and_vertex_colors",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "pure_visual",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "units": "m",
+  "scale": 1,
+  "visual_aabb": {
+    "min": [
+      -0.21458759903907776,
+      0,
+      -0.39958760142326355
+    ],
+    "max": [
+      0.21458759903907776,
+      0.5615698099136353,
+      0.04293261840939522
+    ]
+  },
+  "triangles": 7304,
+  "controller": "godot/src/diving/capture_outfit.gd",
+  "scene": "godot/scenes/underwater/sunroom_region.tscn",
+  "socket": "ItemSocket",
+  "animated_by": "arm.R.tip",
+  "rollback": "remove capture_outfit and restore home tank",
+  "hold_anchor": [
+    0,
+    0.111,
+    0
+  ],
+  "tip": [
+    0,
+    0.24,
+    -0.36
+  ],
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-ECHO-BELL-001",
+  "verification": "docs/development/2026-12-13_capture_equipment.md"
+}

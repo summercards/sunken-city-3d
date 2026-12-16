@@ -1,0 +1,40 @@
+{
+  "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+  "actor": "SEA-CHAR-RIG-001",
+  "source": "art_source/items/tide_capture/v001/reef_speargun/flying_fish_actions.blend",
+  "sampled_motion": "godot/src/diving/flying_fish_motion.gd",
+  "control_rig": "TideCaptureControls",
+  "controls": [
+    "arm.R.upper",
+    "arm.R.lower",
+    "arm.L.upper",
+    "HeadLook",
+    "BodyPivot",
+    "ItemSocket"
+  ],
+  "consumer": "godot/src/diving/capture_outfit.gd",
+  "fps": 30,
+  "clip_end_frame": {
+    "hold": 30,
+    "aim": 36,
+    "cast": 12,
+    "reel": 15
+  },
+  "looping": [
+    "hold",
+    "aim"
+  ],
+  "shared_events": [
+    "switch",
+    "hit",
+    "caught"
+  ],
+  "version": "v001",
+  "validation": "docs/development/2026-12-14_first_dive.md",
+  "stage": "runtime_component_verified",
+  "verification": ["visual-capture-outfit", "visual-diver-touch", "visual-first-dive"],
+  "sha256": "dc3f7151bda22b368a50c4202cc00acd9ab8acd471e8f8b7a7679718181874c2",
+  "sampled_sha256": "563da4c2a865577cf21e6df6722b5abb6300f862aa548731cbbb2d1ba1265fab",
+  "control_signature": "eaf4a3b15250e6f52ed6684d5602273f52d295584070ac2d6ee0793566bf045e",
+  "channels": 10
+}

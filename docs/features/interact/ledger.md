@@ -15,6 +15,11 @@
     "godot/src/interaction"
   ],
   "verification": [
+    "interactor-action-target",
+    "interactor-query-reuse",
+    "return-ticket",
+    "visual-return-ticket",
+    "shore-stride",
     "npc-conversation",
     "visual-npc-conversation",
     "facing-interaction",
@@ -366,3 +371,33 @@ R31：停船、松键后才显示可执行的 E 上岸；相反键同时按着�
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-INTERACT-R36 | 四席的 E／鼠标入口与起身规则不变。就座后的近距提示、会话和图标读同一角色；开始聊天、逐页推进、选择及结束各自只处理独立的按下事件，拒绝长按和过期选项。实际键鼠覆盖四个分支、点击台词纸不代选、方向选择、ESC 留在座位、隐藏/重显不复活对白，`coffehouse-gameplay` 165/0；命名、会话与选项实窗 `visual-coffehouse` 36/0，均退出 0。[本轮记录](../../development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。 |
+
+## 2026-12-13 · 岸上停车按键
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-INTERACT-R37 | `Interactor` 只保存一次物件引用和 0.30 秒期限，不预执行命令。停稳复用普通候选与泊位仲裁；同帧移动先用当前触发形状排除旧重叠。测试含点按、长按、转向、隐藏/移除、暂停、超时、指令替换、切换上下文及实际木屋菜箱。 | `interactor-action-target`、`interactor-query-reuse`、`shore-stride` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 从船上喊话与坐下聊天
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-INTERACT-R38 | 按钮与键盘共用 `_hail_neighbor`，交由呈现端查询当前可见性、实际船况和目标距离。会话不改船姿与职业分派。 | `return-ticket` 239/0、实窗 268/0；`coffehouse-gameplay` 165/0；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-INTERACT-R39 | 隔水、吧台、岸上和捎信分开核验。H/J 拒绝职业、礼物与转寄；按键、真实点击、过期回调、静坐和再访节目覆盖 `npc-conversation` 608/0、`npc-visits` 658/0、四席 165/0。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-INTERACT-R40 | 方向键与 Tab 可到下沿，Page Up / Down 只滚小记正文，Esc 按当前层返回。居民使用 HUD 下方既有遮挡，鼠标点右下角 × 结束整场会面。旧回调、跨人、回信返回与输入去重见 `npc-profile-ui` 1524/0、`npc-visits` 736/0、`npc-conversation` 646/0。 |
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)

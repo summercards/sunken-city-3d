@@ -1,0 +1,36 @@
+{
+  "version": "v001",
+  "source": "art_source/characters/diver_touch/v001/diver_touch.blend",
+  "source_sha256": "7d471ece8a3524169c08e4baa4a2886bbce77e197d3dc1457ea661042a459b31",
+  "runtime": "godot/src/diving/diver_touch_keys.gd",
+  "runtime_sha256": "4a717de57fd8261629fbff3c0cb53d31bfddb300ae9d936544b76043b2c4ca61",
+  "fps": 30,
+  "loop": [
+    "rest"
+  ],
+  "channels": [
+    "BodyPivot",
+    "Thigh",
+    "Knee",
+    "Ankle",
+    "HeadLook",
+    "ArmSpread",
+    "ReachBlend",
+    "ReachLength",
+    "Lift",
+    "Mask",
+    "Gaze",
+    "ElbowPole"
+  ],
+  "end_frames": {
+    "prepare": 10,
+    "land": 15,
+    "rest": 64,
+    "push": 13,
+    "pickup": 27,
+    "open": 35,
+    "air": 46
+  },
+  "consumer": "godot/src/diving/diver_touch.gd",
+  "owns_gameplay": false
+}

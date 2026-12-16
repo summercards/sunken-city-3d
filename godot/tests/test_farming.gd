@@ -24,9 +24,14 @@ func run() -> void:
 	economy = root.get_node("Economy")
 	economy.ticking = false
 	farm = economy.farm
-	# 当前默认最小范围由正式场景注册：太阳房1格 + 浅水台6格；圆弧农场已冻结。
-	check(farm.specs.size() == 7, "当前默认范围7个独立地格（太阳房1 + 浅水6）")
-	check(get_nodes_in_group("farm_beds").size() == 2, "当前默认范围两个场景种植床")
+	# 起始六格已是可搬动的独立培养土，旧 platform_plot 仅供迁移。
+	var beds := get_nodes_in_group("farm_plots")
+	var planters := beds.filter(func(p): return p.zone_id == "zone5" and str(p.plot_id).begins_with("dynamic/"))
+	check(farm.specs.size() == 7 and planters.size() == 6, "太阳房一格与工坊六份起始培养土")
+	check(beds.size() == 7 and main.farm_field.find("home_plot") in beds, "七个真实场景种植格")
+	if planters.is_empty():
+		quit(1); return
+	var secondary := str(planters[0].plot_id)
 	check(economy.count("lettuce_seed") == 3, "新游戏赠送三个生菜种子")
 	economy.inventory.clear()
 	economy.give({"coins":80})
@@ -34,7 +39,7 @@ func run() -> void:
 	check(not farm.buy_seed("lettuce").has("blocked"), "购买种子")
 	check(economy.coins == 76 and economy.count("lettuce_seed") == 1, "购买准确扣款")
 	check(farm.plant("home_plot","lettuce").get("event") == "planted", "播种")
-	check(farm.is_empty("platform_plot:3"), "相邻格独立")
+	check(farm.is_empty(secondary), "相邻格独立")
 	farm.tick(100000)
 	farm.advance_day()
 	check(farm.state("home_plot").remaining == 3, "真实时间和干旱日不生长")
@@ -50,15 +55,14 @@ func run() -> void:
 	check(farm.plant("home_plot","lettuce").get("event") == "planted", "收入再投入闭环")
 	check(farm.plant("unknown","lettuce").has("blocked"), "未知地格不可播种")
 	farm.buy_seed("tomato")
-	# 太阳房已并为单格：多茬用例放到浅水台，那里才是当前可连作的格子。
-	# 浅水台要船 2 级才开放，原测试在更靠后处才抬等级，这里必须先给上。
+	# 在正式工坊培养土上验证三茬，保留木屋那株生菜。
 	economy.ship_level = 2
-	check(farm.plant("platform_plot:3","tomato").get("event") == "planted", "浅水台可播种番茄")
+	check(farm.plant(secondary,"tomato").get("event") == "planted", "工坊培养土可播种番茄")
 	for n in 3:
-		grow("platform_plot:3")
-		farm.harvest("platform_plot:3")
+		grow(secondary)
+		farm.harvest(secondary)
 		check(economy.count("tomato") == (n+1)*2, "番茄第 %d 茬" % (n+1))
-		check(farm.is_empty("platform_plot:3") == (n==2), "第三茬后清空")
+		check(farm.is_empty(secondary) == (n==2), "第三茬后清空")
 	farm.from_dict({})
 	economy.inventory.clear()
 	var accessible: Array = []
@@ -90,7 +94,7 @@ func run() -> void:
 		"被删除子格中最近成熟的那一格搬进保留格")
 	farm.from_dict({"plots":{"home_plot":{"crop":"lettuce","remaining":15.0,"total":30.0,"water":8.0}}})
 	check(farm.state("home_plot").remaining == 2 and not farm.is_dry("home_plot"), "旧秒制按进度向上迁移天数")
-	check(farm.is_empty("platform_plot:3"), "旧箱映射第一格保留下来的单格")
+	check(farm.is_empty(secondary), "旧箱映射第一格保留下来的单格")
 	grow("home_plot")
 	economy.inventory.clear()
 	economy.give({"coins":80,"wood":960})

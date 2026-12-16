@@ -1,0 +1,21 @@
+{
+  "asset_id": "SEA-DIVE-SUPPLY-CASE-001",
+  "version": "v001",
+  "domain": "dive",
+  "source": "original",
+  "class": "static",
+  "units": "metres",
+  "forward_godot": "+Z",
+  "origin": "base centre",
+  "width_m": 1.35,
+  "budget_triangles": 15500,
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "components": {
+    "Frame": "Coral enamel rescue case with riveted corners and rope",
+    "Cover": "Separate hinged lid and folding handle",
+    "Oxygen": "Bottle, brass valve and O2 mark",
+    "Regulator": "Dial, rubber hose and brass mouthpiece",
+    "Net": "Winding spool with a diamond net and crank"
+  },
+  "collision": "Visual attachment only. No rigid body."
+}

@@ -180,8 +180,8 @@ func verify_layout() -> void:
 		# 产出不是新建物品：背包表里本来就有这两样。
 		check(not body.is_in_group("interactable"), "%s 不走海面泛用交互，由潜水输入独占" % key)
 		var span := float(body.get_meta("display_span", 0.0))
-		check(span >= 1.0 and absf(shown_span(body) - span) <= 0.02,
-			"%s 海底实例等比放大到 %.2f m 仍可辨认（实测 %.2f m）" % [key, span, shown_span(body)])
+		check(is_equal_approx(span, 1.04 if expected == "soil" else .76) and absf(shown_span(body) - span) <= 0.02,
+			"%s 海底实例等比缩放到 %.2f m 仍可辨认（实测 %.2f m）" % [key, span, shown_span(body)])
 
 
 func verify_collect() -> void:

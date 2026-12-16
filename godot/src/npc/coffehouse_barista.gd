@@ -1,6 +1,7 @@
 extends "res://src/npc/npc_actor.gd"
 ## A facility actor, not an eighth NpcService resident. Only this script drives her feet and work poses.
-const ID := "coffehouse/barista"
+const Visits = preload("res://src/npc/npc_visits.gd")
+const ID := Visits.BARISTA
 const DISPLAY_NAME := "阿汐"
 const ROLE := "咖啡师"
 const PROFILE := {"id": ID, "display_name": DISPLAY_NAME, "appearance": {
@@ -189,15 +190,21 @@ static func conversation(world: Dictionary, revisiting: bool) -> Array:
 		"closing":
 			intro = "我在收台，不过靠外那把凳还留着。叫我%s就好。" % DISPLAY_NAME
 			cup = "傍晚我不再开新一锅。以前守末班渡船也是这样，快收工了，也总得给赶路的人留个座。"
+	if world.get("knows_barista", false):
+		intro = "糖早就化了，你那把凳子还在。今天听不听我出个声音谜语？"
 	if revisiting:
 		intro = "又见面了。你坐你的，我把手上的事先放一放。"
 	var tide := "海风不大的时候，屋顶的豆子会跟着船一起晃。我给花箱多钉了一道木条，才没让它们滚出去。"
 	if str(world.get("weather", "clear")) == "rain":
 		intro = "回来啦，往篷里坐，别让雨淋着。" if revisiting else "往篷里坐吧，我叫%s。雨打在棚布上，跟旧船靠岸的声儿很像。" % DISPLAY_NAME
 		tide = "遇上雨，我就听棚布上的水声辨风向。窗边先响，就去船尾看看吊绳有没有松。"
-	return [
+	var invitation := "我习惯留一把空凳。你想聊两句，还是就坐一会儿？"
+	if not revisiting and world.get("unread_ticket", false):
+		invitation = "船票上那只杯子是我画的。你外婆给了我一颗糖，说你下了末班船，准想找个地方坐坐。这把凳一直空着呢。"
+	# 初见先听船票；再访多一个节目，原四项（包括静坐）顺序不变。
+	var pages := [
 		{"id":"hello", "speaker":DISPLAY_NAME, "text":intro, "next":"topics"},
-		{"id":"topics", "speaker":DISPLAY_NAME, "text":"我习惯留一把空凳。你想聊两句，还是就坐一会儿？", "choices":[
+		{"id":"topics", "speaker":DISPLAY_NAME, "text":invitation, "choices":[
 			{"id":"boat", "text":"这船有故事吗？", "next":"ferry"},
 			{"id":"coffee", "text":"今天这杯是什么？", "next":"beans"},
 			{"id":"wind", "text":"聊聊海上的日子", "next":"tide"},
@@ -208,6 +215,10 @@ static func conversation(world: Dictionary, revisiting: bool) -> Array:
 		{"id":"tide", "speaker":DISPLAY_NAME, "text":tide, "next":""},
 		{"id":"quiet", "speaker":DISPLAY_NAME, "text":"那就不聊。海风够响了，你不用找话说。", "next":""},
 	]
+	if revisiting or world.get("knows_barista", false):
+		pages[1].choices.append({"id":"program", "text":Visits.line(ID, "program"), "next":"show"})
+		pages.append_array(Visits.program(ID, DISPLAY_NAME, int(world.get("day", 1))))
+	return pages
 
 class CounterGesture extends RefCounted:
 	var task: String

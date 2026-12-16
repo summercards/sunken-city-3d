@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/underwater/dive_supplies/v001/supply_case.glb" id="model"]
+[ext_resource type="Script" path="res://src/diving/dive_supplies/supply_case.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/textures/shared/sea_cozy_8x8_512.png" id="palette"]
+
+[sub_resource type="StandardMaterial3D" id="enamel"]
+albedo_texture = ExtResource("palette")
+metallic = 0.075
+roughness = 0.36
+texture_filter = 0
+
+[node name="SupplyCase" type="Node3D"]
+script = ExtResource("logic")
+metadata/asset_id = "SEA-DIVE-SUPPLY-CASE-001"
+metadata/asset_version = "v001"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+
+[node name="Cover" parent="Visual" index="0"]
+material_override = SubResource("enamel")
+
+[node name="Frame" parent="Visual" index="1"]
+material_override = SubResource("enamel")
+
+[node name="Net" parent="Visual" index="2"]
+visible = false
+material_override = SubResource("enamel")
+
+[node name="Oxygen" parent="Visual" index="3"]
+visible = false
+material_override = SubResource("enamel")
+
+[node name="Regulator" parent="Visual" index="4"]
+visible = false
+material_override = SubResource("enamel")
+
+[editable path="Visual"]

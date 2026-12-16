@@ -2,7 +2,7 @@ extends SceneTree
 ## 真实 main.tscn 的无鼠标闭环。runner 映射 keyboard-farm-loop / visual-keyboard-farm-loop。
 ## 仅定位、库存、水壶与初始日历属于夹具；种植、浇水、收获、生长、入睡均由键盘触发。
 ## visual- 映射运行本脚本即可截图，文件落在 runner 隔离工程的 outputs（sea-work）下。
-const IDS := ["platform_plot", "platform_plot:1", "platform_plot:2", "platform_plot:3", "platform_plot:4", "platform_plot:5"]
+var plot_ids: Array[String] = []
 const Dimensions = preload("res://src/avatar/avatar_dimensions.gd")
 const Items = preload("res://src/inventory/item_db.gd")
 var checks := 0
@@ -118,7 +118,7 @@ func assert_menu_layout(label: String) -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 	var viewport_size: Vector2 = root.get_viewport().get_visible_rect().size
-	check(viewport_size.x >= 1280.0 and viewport_size.x <= 1600.0 and is_equal_approx(viewport_size.x / viewport_size.y, 1.6), label + " 支持 1280/1600 宽屏布局")
+	check(viewport_size.x >= 1280.0 and viewport_size.x <= 1600.0 and is_equal_approx(viewport_size.aspect(), 16.0/9.0), label + " 正式 16:9 画布内的操作布局")
 	var viewport := Rect2(Vector2.ZERO, viewport_size)
 	var box: Rect2 = menu._content_box()
 	var content := Rect2(menu.cluster.position + box.position, box.size)
@@ -183,7 +183,6 @@ func escape_menu() -> void:
 ## 定位夹具：只恢复角色位置与镜头，不指定交互焦点，不动作物状态。
 func stand_fixture(at: Vector3) -> void:
 	main.actor_controller.restore_pose({"mode":0,"player":[at.x,at.y,at.z]})
-	main._reach_cache.clear()
 	main.hover._reach_cache.clear()
 	await frames(12)
 
@@ -195,7 +194,6 @@ func farm_fixture() -> void:
 	main.cam.global_position = farm_center + Vector3(-6,11,12)
 	main.cam.look_at(farm_center)
 	main.cam.fov = 40
-	main._reach_cache.clear()
 	main.hover._reach_cache.clear()
 	await frames(12)
 
@@ -276,6 +274,13 @@ func action_feedback(event: String, clip: String, before_acted: int, before_star
 	check(acted.size() == before_acted + 1 and str(acted.back()[1]) == event, "业务成功事件恰好一次 " + event)
 	check(starts.size() == before_starts + 1 and str(starts.back()[0]) == clip, "成功动作恰好一次且类型正确 " + clip)
 	check(str(actor.action_playback().get("id", "")) == clip, "角色播放成功动作 " + clip)
+	var plot: Node3D = main.farm_field.find(acted.back()[0])
+	var toward: Vector3 = plot.crop_view().global_position - actor.global_position
+	toward.y = 0.0
+	check(actor.global_basis.z.dot(toward.normalized()) > 0.99, "动作正对选中培养土 " + clip)
+	if clip == "watering":
+		var pour = actor._actions.watering
+		check(pour.tool != null and pour.tool.to_global(pour.soil).distance_to(plot.crop_view().global_position) < 0.01, "洒水落点取自本格实际土面")
 	# 2026-11-07 契约变更：命令式动作是触发式，执行过程不压读条。
 	# 角色动作本身（上一行）仍然要播，进度条不应出现。
 	check(is_zero_approx(max_progress) and not saw_character_progress,
@@ -294,7 +299,7 @@ func debug_failure(label: String) -> void:
 		" actor_state=", main.actor_controller.state_id(),
 		" actor_pos=", actor.global_position,
 		" walking=", main.actor_controller.walking(),
-		" auto_target=", main.actor_controller.auto_target,
+		" interaction_target=", main.actor_controller.interaction_target,
 		" interactor_active=", main.interactor.active,
 		" interactor_target=", main.interactor.target,
 		" interactor_hold=", main.interactor.hold,
@@ -312,7 +317,7 @@ func debug_failure(label: String) -> void:
 		" hover_focus=", main.hover.keyboard_focus)
 
 func idle_feedback() -> bool:
-	var settled := await until(func(): return actor.action_playback().is_empty() and main.actor_controller.auto_target == null, 4.0, "动作及自动接近自然结束")
+	var settled := await until(func(): return actor.action_playback().is_empty() and main.actor_controller.interaction_target == null, 4.0, "动作及原地互动自然结束")
 	if not settled: debug_failure("idle_feedback timeout")
 	await frames(2)
 	var idle: bool = main.actor_controller.state_id() == "ashore_idle"
@@ -364,6 +369,9 @@ func water_keyboard(plot: Node3D, refill := false) -> bool:
 	check(float(farm.state(str(plot.plot_id)).water) == 1.0 and not farm.is_dry(str(plot.plot_id)), "浇水真正改变目标土壤")
 	check(farm.watering_can == (farm.WATER_CAPACITY - 1 if refill else water_before - 1), "浇水/补水并浇水准确扣一份水")
 	check(farm.status_text(str(plot.plot_id)).contains("今日已浇"), "湿润地格状态反馈更新")
+	if DisplayServer.get_name() != "headless" and ok:
+		await until(func(): return actor.action_progress() >= 0.48, 2.0, "真实倾壶帧")
+		check(actor._actions.watering.drops.any(func(d): return d.is_visible_in_tree()), "实拍时本格已出水")
 	await shot("refill-watered" if refill else "watered")
 	await idle_feedback()
 	return ok
@@ -432,7 +440,7 @@ func sleep_keyboard(day_index: int) -> bool:
 	await frames(12)
 	if not await lock(door): return false
 	var day: int = main.world_clock.day
-	var remaining: float = farm.state(IDS[0]).remaining
+	var remaining: float = farm.state(plot_ids[0]).remaining
 	send(KEY_E, true, true)
 	var entered := await until(func(): return main.room_service.inside or menu.active, 4.0, "键盘房门触发进屋")
 	send(KEY_E, false, true)
@@ -456,9 +464,11 @@ func sleep_keyboard(day_index: int) -> bool:
 	check(not main.hud.menu.active and not paused, "睡眠中的 Esc 不穿透暂停")
 	if not await until(func(): return not main.sleep_cycle.busy, 14.0, "真实睡眠过场结束"): return false
 	check(main.world_clock.day == day + 1 and is_equal_approx(float(main.world_clock.query().hour), 6.0), "键盘睡觉只推进一天并醒于06:00")
-	check(float(farm.state(IDS[0]).remaining) == remaining - 1.0 and float(farm.state(IDS[0]).water) == 0.0, "醒来即生长一天并清水 第" + str(day_index))
+	check(float(farm.state(plot_ids[0]).remaining) == remaining - 1.0 and float(farm.state(plot_ids[0]).water) == 0.0, "醒来即生长一天并清水 第" + str(day_index))
 	check(main.room_service.inside and main.hud.visible and not main.input_blocked(), "醒来仍在室内且 HUD/输入恢复")
 	check(main._calendar_label.text.contains("06:00") and main.actor_controller.state_id() == "ashore_idle", "醒来日历与角色待机同步")
+	var morning: String = main.hud.toast_snapshot().text
+	check(morning.contains("成熟" if day_index == 3 else "长了一天") and morning.contains("07:00"), "即使连续在七点前入睡，晨报也与本日生长一致 " + str(day_index))
 	await shot("wake-" + str(day_index))
 	# 醒来后用真实 X 键退出，不调用 room_controller.exit 夹具。
 	# 同时把 E 保持按下到 X 路由完成，守住「X 与持续 E 不互相误触」：
@@ -558,29 +568,37 @@ func run() -> void:
 	await frames(20)
 	await until(func(): return not main._title_active, 3.0, "标题过场结束")
 	check(not main._title_active and main.hud.visible and not main.hud.is_panel_open(), "游戏已开始且没有夹具残留面板")
-	for id: String in IDS:
+	for node in main.farm_field.plots:
+		if node.zone_id == "zone5" and str(node.plot_id).begins_with("dynamic/"):
+			plot_ids.append(str(node.plot_id))
+	plot_ids.sort()
+	check(plot_ids.size() == 6, "工坊六份初始培养土已在正式场景登记")
+	if plot_ids.size() != 6:
+		finish()
+		return
+	for id: String in plot_ids:
 		var plot: Node3D = main.farm_field.find(id)
 		check(plot != null and farm.is_empty(id), "初始六格存在且为空 " + id)
 		if plot == null:
 			finish()
 			return
-		farm_center += plot.global_position / float(IDS.size())
+		farm_center += plot.global_position / float(plot_ids.size())
 	await farm_fixture()
 	var seen: Dictionary = {}
 	var scan_position: Vector3 = actor.global_position
 	# 新正面契约：同站位可以转身面对各格，再用真实Q逐项选择；
 	# 不能在上一次Q前采样焦点，轮换面向后凭空期望背面两格也被记录。
-	for id: String in IDS:
+	for id: String in plot_ids:
 		var scan_plot: Node3D = main.farm_field.find(id)
 		var selected := await lock(scan_plot)
 		check(selected and main.interactor.target == scan_plot and scan_plot.focused,
 			"转身面向后Q可锁定独立地格 " + id)
 		check(actor.global_position.distance_to(scan_position) < 0.01, "六格切换不偷移玩家 " + id)
 		if selected: seen[id] = true
-	for id: String in IDS: check(seen.has(id), "六格均有正面键盘入口 " + id)
+	for id: String in plot_ids: check(seen.has(id), "六格均有正面键盘入口 " + id)
 	check(acted.is_empty() and starts.is_empty(), "Q 切目标不触发业务或成功动作")
-	var plot: Node3D = main.farm_field.find(IDS[0])
-	var spare: Node3D = main.farm_field.find(IDS[1])
+	var plot: Node3D = main.farm_field.find(plot_ids[0])
+	var spare: Node3D = main.farm_field.find(plot_ids[1])
 	await cancel_and_missing(spare)
 	if not await plant_keyboard(plot, true):
 		finish()
@@ -610,8 +628,8 @@ func run() -> void:
 		finish()
 		return
 	check(farm.crop_of(str(plot.plot_id)) == "lettuce" and float(farm.state(str(plot.plot_id)).remaining) == 3.0, "收获后键盘再次播种开启新周期")
-	for id: String in IDS:
-		if id != IDS[0]: check(farm.is_empty(id), "全流程未误操作邻格 " + id)
+	for id: String in plot_ids:
+		if id != plot_ids[0]: check(farm.is_empty(id), "全流程未误操作邻格 " + id)
 	finish()
 
 func finish() -> void:

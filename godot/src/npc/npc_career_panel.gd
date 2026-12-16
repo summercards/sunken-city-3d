@@ -1,9 +1,9 @@
 extends CanvasLayer
 ## 纯职业展示适配器；装配层负责查询、授权、扣费、奖励和跨面板路由。
 signal closed
-const Cozy = preload("res://src/ui/cozy_ui.gd")
-const ACTIONS := ["ship", "cultivation", "salvage", "building", "archive"]
-const TITLES := {"ship": "船只与航行", "cultivation": "种植与种子", "salvage": "打捞与记录", "building": "造房子", "archive": "灯火与档案"}
+const Catalog = preload("res://src/npc/npc_catalog.gd")
+const Sheet = preload("res://src/npc/npc_sheet.gd")
+var _sheet: Sheet
 const CONFIRM_COMMAND := {"ship": "upgrade_ship", "salvage": "do_salvage", "building": "upgrade_home"}
 
 var _query: Callable
@@ -38,7 +38,7 @@ var _work_refresh := 0.0
 ## archive：events:Array[{id,title,completed,npc_id?}]，未完成项不进入回看列表。
 ## perform(action:String, command:Dictionary)->{ok:bool,reason?:String,message?:String,close?:bool}。
 ## command固定包含id/npc_id；回看额外含event_id/event_npc_id。
-## id为upgrade_ship/do_salvage/shop_general/open_plant/open_building/open_events/replay_event。
+## 可执行的职业与命令组合由 NpcCareers 复核；这里不拥有价格或第二份人物表。
 ## perform必须同步返回，真实owner在执行时重新校验；query不得产生玩法副作用。
 func configure(query: Callable, perform: Callable) -> void:
 	close()
@@ -54,7 +54,7 @@ func _ready() -> void:
 func open_service(npc_id: String, action_id: String) -> Dictionary:
 	if _suspended: return {"ok": false, "reason": "职业面板已挂起"}
 	if _busy: return {"ok": false, "reason": "职业面板正在处理命令"}
-	if action_id not in ACTIONS or npc_id.is_empty(): return {"ok": false, "reason": "未知职业服务"}
+	if npc_id.is_empty() or action_id.is_empty() or Catalog.snapshot_npc(npc_id).get("career_id") != action_id: return {"ok": false, "reason": "未知职业服务"}
 	if not _query.is_valid(): return {"ok": false, "reason": "职业查询尚未接入"}
 	close()
 	_npc_id = npc_id
@@ -124,7 +124,13 @@ func _process(delta: float) -> void:
 	if _work_refresh > 0.0: return
 	_work_refresh = 0.25
 	_read_view()
-	if bool(_view.get("working", false)):
+	if _action_id == "salvage":
+		if float(_view.get("cooldown_left", 0)) > 0.0:
+			_work_label.text = _cooldown_text()
+		else:
+			_submitted = false
+			_render()
+	elif bool(_view.get("working", false)):
 		_work_label.text = _home_progress_text()
 	else:
 		_submitted = false
@@ -240,64 +246,21 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 
 func _ensure_ui() -> void:
 	if _overlay != null: return
-	_overlay = Control.new()
-	_overlay.name = "NpcCareerOverlay"
-	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_overlay)
-	var theme := Theme.new()
-	theme.default_font = Cozy.ui_font()
-	theme.default_font_size = 22
-	_overlay.theme = theme
-	var shade := ColorRect.new()
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.12, 0.19, 0.18, 0.27)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_overlay.add_child(shade)
-	var paper := PanelContainer.new()
-	paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	paper.anchor_left = 0.18
-	paper.anchor_right = 0.82
-	paper.anchor_top = 0.12
-	paper.anchor_bottom = 0.88
-	_overlay.add_child(paper)
-	Cozy.apply(paper)
-	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 14)
-	paper.add_child(layout)
-	_title = _label(layout, "", 30)
-	_identity = _label(layout, "")
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	layout.add_child(_scroll)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	_scroll.add_child(_body)
-	_overlay.hide()
+	_sheet = Sheet.new(self, "NpcCareerOverlay")
+	_overlay = _sheet.overlay
+	_title = _sheet.title
+	_identity = _sheet.identity
+	_scroll = _sheet.scroll
+	_body = _sheet.body
 
 func _label(parent: Node, text: String, font_size := 22) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", Cozy.INK)
-	parent.add_child(label)
-	return label
+	return Sheet.label(parent, text, font_size)
 
 func _button(text: String, id: String, disabled := false, event: Dictionary = {}) -> void:
-	var button := Button.new()
-	button.text = text
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.disabled = disabled
+	var button := _sheet.button(text, disabled, id in ["refresh", "close", "cancel"])
 	button.set_meta("career_command", id)
 	button.set_meta("career_event", event.duplicate(true))
 	button.pressed.connect(_on_button.bind(id, event.duplicate(true), _serial))
-	_body.add_child(button)
-	Cozy.apply(button)
 	_buttons.append(button)
 
 func _cost_text() -> String:
@@ -312,27 +275,29 @@ func _render() -> void:
 	_serial += 1
 	_buttons.clear()
 	_work_label = null
-	for child in _body.get_children():
-		_body.remove_child(child)
-		child.queue_free()
+	_sheet.clear()
 	_overlay.visible = _open
 	if not _open: return
-	_title.text = str(TITLES[_action_id])
-	_identity.text = "%s · %s" % [_view.get("display_name", _npc_id), _view.get("role", TITLES[_action_id])]
+	_title.text = str(Catalog.snapshot_npc(_npc_id).service_label)
+	_identity.text = "%s · %s" % [_view.get("display_name", _npc_id), _view.get("role", _title.text)]
+	if not _feedback.is_empty(): Sheet.label(_body, _feedback, 22, Color("#285e53"))
 	if str(_view.get("description", "")) != "": _label(_body, str(_view.description))
 	match _action_id:
 		"ship":
 			_label(_body, "当前船只等级  %s" % _view.get("ship_level", "—"))
 			if not _cost_text().is_empty(): _label(_body, "升级所需：" + _cost_text())
-			_render_confirmation("请船匠升级船只", "确认按以上费用升级船只？", "确认升级")
+			if not _view.get("maxed", false): _render_confirmation("请船匠升级船只", "确认按以上费用升级船只？", "确认升级")
 		"salvage":
-			if _view.has("cooldown_left"): _label(_body, "打捞冷却剩余  %.1f 秒" % float(_view.cooldown_left))
+			if _view.has("cooldown_left"):
+				var remaining := _label(_body, _cooldown_text())
+				if float(_view.cooldown_left) > 0.0: _work_label = remaining
 			_render_confirmation("委托一次打捞", "确认委托本次打捞？收获以实际结果为准。", "确认打捞")
 		"cultivation":
+			_route_button("查看种植记录", "open_plant")
+			_route_button("菜种与土壤 · 综合商店", "shop_general")
+			if _view.get("flower_vendor", false): _route_button("花种与花礼 · 花店", "shop_flower")
 			for crop in _view.get("crops", []):
-				_label(_body, "%s\n成长：%s\n%s" % [crop.get("display_name", "作物"), crop.get("growth_text", "—"), crop.get("status_text", "")])
-			_route_button("看看种子", "shop_general")
-			_route_button("去照料作物", "open_plant")
+				_label(_body, "%s   ·   %s   ·   %s" % [crop.get("display_name", "作物"), crop.get("growth_text", "—"), crop.get("status_text", "")])
 		"building":
 			if _view.has("home_level"):
 				_label(_body, "太阳能木屋 · Lv.%d   |   持有 %d 瓶盖" % [_view.home_level, _view.get("coins", 0)])
@@ -349,18 +314,20 @@ func _render() -> void:
 			for event in _view.get("events", []):
 				if not event.get("completed", false): continue
 				completed += 1
-				_button("回看 · " + str(event.get("title", event.get("id", "故事"))), "replay_event", not _perform.is_valid() or not bool(_view.get("ok", true)), event)
+				_button("回看 · " + str(event.get("title", event.get("id", "故事"))) + str(event.get("byline", "")), "replay_event", not _perform.is_valid() or not bool(_view.get("ok", true)), event)
 			_label(_body, "已收录 %d 段故事" % completed)
-			_route_button("打开居民故事", "open_events")
+			_route_button("听档案员自己的故事", "open_events")
 	if str(_view.get("reason", "")) != "": _label(_body, str(_view.reason))
 	if not _perform.is_valid(): _label(_body, "职业命令尚未接入")
-	if not _feedback.is_empty(): _label(_body, _feedback)
 	if not _confirming: _button("再看看", "refresh")
 	_button("告别", "close")
 	for button in _buttons:
 		if not button.disabled:
 			button.grab_focus()
 			break
+
+func _cooldown_text() -> String:
+	return "绞盘收线还需  %.1f 秒" % float(_view.cooldown_left)
 
 func _home_progress_text() -> String:
 	return "正在扩建到 Lv.%d · 还剩 %d 秒\n可以先去忙别的，关掉对话不会停工。" % [int(_view.home_level) + 1, ceili(float(_view.get("seconds_left", 0.0)))]

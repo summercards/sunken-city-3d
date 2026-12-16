@@ -7,6 +7,7 @@ var profile: RefCounted
 var player: Node3D
 var camera: Camera3D
 var save: Callable
+var first_save: Callable
 var editor: CanvasLayer
 var phase := "idle"
 var first_creation := false
@@ -72,7 +73,8 @@ func _commit(draft: Dictionary) -> void:
 	if phase!="editing": return
 	var before: Dictionary=profile.query()
 	var result: Dictionary=profile.commit(draft)
-	if result.ok: result=save.call()
+	if result.ok:
+		result = first_save.call(save) if first_creation and first_save.is_valid() else save.call()
 	if not result.get("ok",false):
 		profile.from_dict(before)
 		player.apply_avatar(draft)

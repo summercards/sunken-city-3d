@@ -2,6 +2,11 @@ extends RefCounted
 ## 只拥有瞬态会话；分支结果到达终页后由服务一次提交。
 signal page_changed(state: Dictionary)
 signal completed(dialogue_id: String)
+const TEXT_RATE := 38.0
+
+static func visible_letters(text: String, elapsed: float, motion: bool) -> int:
+	return mini(text.length(), int(elapsed * TEXT_RATE)) if motion else text.length()
+
 var _session: Dictionary = {}
 var _serial := 0
 
@@ -67,7 +72,11 @@ func state() -> Dictionary:
 	var page: Dictionary = _session.pages[_session.index].duplicate(true)
 	# 对外只给展示字段，结算描述不泄漏成可写端口。
 	for choice in page.get("choices", []): choice.erase("effects")
+	# A branch tree's array indices are not page numbers (the other reply is skipped).
+	var linear: bool = not _session.pages.any(func(p): return p.has("choices"))
+	var has_next: bool = page.has("choices") or (not page.next.is_empty() if page.has("next") else _session.index + 1 < _session.pages.size())
 	return {"active": true, "dialogue_id": _session.id, "session_id": _session.session_id,
+		"linear":linear, "has_next":has_next,
 		"index": _session.index, "total": _session.pages.size(), "page": page,
 		"replay": _session.replay, "input_locked": _session.pages.size() > 1,
 		"typing": _session.typing, "phase": "TYPING" if _session.typing else ("WAIT_CHOICE" if page.has("choices") else "WAIT_INPUT"),

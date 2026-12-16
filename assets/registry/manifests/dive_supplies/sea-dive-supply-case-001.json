@@ -1,0 +1,129 @@
+{
+  "asset_id": "SEA-DIVE-SUPPLY-CASE-001",
+  "name": "复古救援箱与本次下潜装备",
+  "domain": "scenes",
+  "asset_key": "dive_supply_case",
+  "feature": "SEA-DIVE",
+  "version": "v001",
+  "stage": "source_and_export_verified",
+  "runtime_acceptance": "visual-reef-trip and dive-supplies passed, 2026-12-13",
+  "source": "art_source/scenes/dive_supplies/v001/supply_case.blend",
+  "source_sha256": "7303dffc2625df5cba8e984458c03610c42548c90c3a20382ab7380d75b336ae",
+  "source_recipe": "art_source/scenes/dive_supplies/v001/build.py",
+  "component_plan": "art_source/scenes/dive_supplies/v001/component_plan.json",
+  "runtime_path": "godot/assets/models/underwater/dive_supplies/v001/supply_case.glb",
+  "runtime_sha256": "e39980a5142657f35e2248c5436fc5ed979bd46ebde86be86e9382dd1caa63a3",
+  "scene": "godot/scenes/underwater/dive_supplies/supply_case.tscn",
+  "script": "godot/src/diving/dive_supplies/supply_case.gd",
+  "license": "original_project_geometry",
+  "external_game_assets_used": false,
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "runtime_palette": "godot/assets/textures/shared/sea_cozy_8x8_512.png",
+  "uv": "PaletteUV",
+  "palette_margin_px": 13,
+  "slots": [
+    "SEA_Gloss"
+  ],
+  "components": {
+    "Cover": {
+      "triangles": 984,
+      "origin": [
+        0,
+        0.5659999847412109,
+        -0.37700000405311584
+      ],
+      "min": [
+        -0.6679999828338623,
+        -0.11949999630451202,
+        -0.0364999994635582
+      ],
+      "max": [
+        0.6679999828338623,
+        0.36758139729499817,
+        0.8355000019073486
+      ]
+    },
+    "Frame": {
+      "triangles": 1868,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "min": [
+        -0.6794999837875366,
+        0,
+        -0.4650000035762787
+      ],
+      "max": [
+        0.6794999837875366,
+        0.6075348258018494,
+        0.4697200059890747
+      ]
+    },
+    "Net": {
+      "triangles": 3520,
+      "origin": [
+        1.2100000381469727,
+        0.578000009059906,
+        0
+      ],
+      "min": [
+        -0.28600001335144043,
+        -0.5225229859352112,
+        -0.18658000230789185
+      ],
+      "max": [
+        0.28600001335144043,
+        0.3619999885559082,
+        0.3100000023841858
+      ]
+    },
+    "Oxygen": {
+      "triangles": 1752,
+      "origin": [
+        -1.2100000381469727,
+        0.49000000953674316,
+        0
+      ],
+      "min": [
+        -0.17299997806549072,
+        -0.421999990940094,
+        -0.17299997806549072
+      ],
+      "max": [
+        0.17299997806549072,
+        0.453000009059906,
+        0.17299997806549072
+      ]
+    },
+    "Regulator": {
+      "triangles": 1828,
+      "origin": [
+        0,
+        0.44600000977516174,
+        -1.149999976158142
+      ],
+      "min": [
+        -0.3009999990463257,
+        -0.3440000116825104,
+        -0.10949999839067459
+      ],
+      "max": [
+        0.359499990940094,
+        0.35600000619888306,
+        0.1339999884366989
+      ]
+    }
+  },
+  "collision": "None. Host owns line of sight and pickup.",
+  "roll_back": "Detach the case from the dive controller. No state is written by the module.",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DIVE-SUPPLY-CASE-001",
+  "prefab": "godot/scenes/underwater/dive_supplies/supply_case.tscn",
+  "prefab_sha256": "024835d654ebafc59465aa89d80f1f9a95234f54db3a604cb450952caf1a5c8f",
+  "script_sha256": "43d8751067d7ada4bc605fd835c3e7bc60083351c013c99e3854ed064512a85e",
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none"
+}

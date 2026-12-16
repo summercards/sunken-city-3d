@@ -1,0 +1,55 @@
+{
+  "asset_id": "SEA-ITEM-TIDE-NET-001",
+  "name": "编织潮网",
+  "asset_key": "tide_net",
+  "domain": "items",
+  "category": "held",
+  "stage": "runtime_component_verified",
+  "version": "v001",
+  "source": "art_source/items/tide_capture/v001/tide_net.blend",
+  "source_sha256": "6bfffb93f944e73bb03a7b4305a514144ad4c2750054e225046a89990612f5ef",
+  "manifest": "art_source/items/tide_capture/v001/tide_net.manifest.json",
+  "runtime_path": "godot/assets/models/items/tide_capture/v001/tide_net.glb",
+  "runtime_sha256": "2c06a987d89825438616a4abbd4662d3f4165dee86f738189ccede1e0944b6cb",
+  "prefab": "godot/scenes/components/items/tide_capture/v001/tide_net.tscn",
+  "prefab_sha256": "4cce98acc3dbb03090ce821d430bd3f478d353fec256655b6f54f72a198c6c93",
+  "license": "project_authored_original_geometry_and_vertex_colors",
+  "origin": "bottom_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "pure_visual",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "units": "m",
+  "scale": 1,
+  "visual_aabb": {
+    "min": [
+      -0.29555901885032654,
+      0,
+      -0.06700000166893005
+    ],
+    "max": [
+      0.29591625928878784,
+      0.7149314284324646,
+      0.3059811294078827
+    ]
+  },
+  "triangles": 8996,
+  "controller": "godot/src/diving/capture_outfit.gd",
+  "scene": "godot/scenes/underwater/sunroom_region.tscn",
+  "socket": "ItemSocket",
+  "animated_by": "arm.R.tip",
+  "rollback": "remove capture_outfit and restore home tank",
+  "hold_anchor": [
+    0,
+    0.111,
+    0
+  ],
+  "tip": [
+    0,
+    0.463,
+    -0.045
+  ],
+  "asset_ledger": "assets/registry/ledgers/items.json#SEA-ITEM-TIDE-NET-001",
+  "verification": "docs/development/2026-12-13_capture_equipment.md"
+}

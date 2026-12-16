@@ -370,7 +370,7 @@ func test_atmosphere(map, values: Dictionary) -> void:
 func fish_schools(map, id: String) -> Array:
 	var schools: Array = []
 	if id == "home":
-		# 家园海底已换成「路径 + 发射器」鱼群：FishPaths 下每个 Path3D 的 Emitter。
+		# FishPaths 只含观赏鱼群，可捕单鱼另由 ReefTrip 管理。
 		schools.assign(map.fish_emitters())
 	else:
 		for item in map.deco._fish:
@@ -386,17 +386,22 @@ func test_fish(map, id: String, values: Dictionary) -> void:
 	var animated: int = 0
 	var on_curve: bool = true
 	if id == "home":
-		# 路径发射器的口径与旧鱼群不同：没有 members/transforms，
-		# 变换一律走 agent_transforms()（headless 的 MultiMesh 读回恒为恒等，不能用来验收）。
+		# Use the actual swimmers, including those off camera. Headless MultiMesh reads are not reliable.
+		var groups := 0
+		var species := {}
 		for emitter in schools:
 			var stats: Dictionary = emitter.statistics()
+			groups += int(stats.school_count)
+			species[stats.species] = true
 			total += int(stats["count"])
 			decorative = decorative and emitter.find_children("*", "CollisionObject3D", true, false).is_empty()
 			on_curve = on_curve and bool(stats["has_path"]) and float(stats["path_length"]) > 10.0
 			var before: Array[Transform3D] = emitter.agent_transforms(0.0)
 			var after: Array[Transform3D] = emitter.agent_transforms(2.0)
-			animated += int(not before[0].is_equal_approx(after[0]))
-			var curve: Curve3D = emitter.get_parent().curve
+			var moving := before.size() == int(stats.count) and after.size() == before.size() and before.size() > 1
+			for i in after.size():
+				moving = moving and not before[i].is_equal_approx(after[i])
+			animated += int(moving)
 			for pose in after:
 				var p: Vector3 = emitter.global_transform * pose.origin
 				if map.dive_water_level() - p.y < 20.0 and p.distance_to(map.dive_position()) < 30.0:
@@ -407,8 +412,9 @@ func test_fish(map, id: String, values: Dictionary) -> void:
 			actual_parts_ok = actual_parts_ok and ordered[0] > ordered[1] and ordered[1] > ordered[2]
 		check(decorative and actual_parts_ok, id + "：鱼为纯装饰、无碰撞且三档 LOD 三角面递减")
 		check(on_curve, id + "：每个发射器都绑在真实曲线上")
-		check(animated == schools.size(), id + "：所有鱼群实际变换随time0/2变化")
-		check(schools.size() == 8 and total == 170, "home：八条路径发射器共 170 条鱼")
+		check(animated == schools.size(), id + "：每条景观路线的全部个体在 0/2 秒间移动")
+		check(schools.size() == 46 and groups == 442 and species.size() == 17 and total == 4188,
+			"home：景观鱼 46 路、442 群、17 种、4188 尾，实测 %d / %d / %d / %d" % [schools.size(), groups, species.size(), total])
 		check(upper_near_entry > 0, "home：入场附近上层有实际鱼而非仅海床鱼")
 	else:
 		for school in schools:
@@ -963,6 +969,54 @@ func test_readable_surface(map, id: String, camera: Camera3D, values: Dictionary
 	show_particle_kind(map, id, "all")
 	camera.fov = original_fov
 
+func test_shallow_backlight(map, id: String, camera: Camera3D, values: Dictionary) -> void:
+	# Use the real ceiling, level camera facing away from the sun, and change
+	# only its optical time. In particular, do not move fish, shafts or fog.
+	var water := water_node(map, id)
+	var material := water.material_override as ShaderMaterial
+	var saved_fov := camera.fov
+	var saved_wave: float = material.get_shader_parameter("underside_wave_light")
+	var forward := -Vector3(SUN.x, 0, SUN.z).normalized()
+	var area := Rect2(0.22, 0.055, 0.56, 0.18)
+	var anchor := Vector2(-60, -60) if id == "home" else Vector2(0, 12)
+	var rows: Array = []
+	camera.fov = 74.0
+	map.configure_underwater_light({"direction": SUN.normalized(), "strength": 0.54})
+	for column in [1.35, 3.0, 10.0, 20.0]:
+		var tag := id + "-shallow-" + str(column) + "m"
+		camera.global_position = Vector3(anchor.x, map.dive_water_level() - column, anchor.y)
+		camera.look_at(camera.global_position + forward)
+		optical_view(map, id, camera, ZERO_TIME)
+		var first := await shot(tag + "-t0")
+		material.set_shader_parameter("elapsed", 2.0)
+		var second := await shot(tag + "-t2")
+		var motion := difference(first, second, area)
+		material.set_shader_parameter("elapsed", ZERO_TIME)
+		material.set_shader_parameter("underside_wave_light", 0.0)
+		var off := await shot(tag + "-off")
+		material.set_shader_parameter("underside_wave_light", saved_wave)
+		var stats := roi(first, area)
+		var lift: float = stats.mean_luminance - roi(off, area).mean_luminance
+		if column < 11.0:
+			check(motion.mean_abs_rgb > 0.012 and motion.changed_fraction > 0.20 and lift > 0.015
+				and stats.white_fraction < 0.001, tag + "：背光平视可读透光、波动且不过曝")
+		else:
+			check(motion.mean_abs_rgb < 0.002 and absf(lift) < 0.002, tag + "：中层背光不铺亮纹")
+		rows.append({"camera_column": column, "surface": stats, "time_delta": motion, "lift": lift})
+	check(rows[1].lift > rows[2].lift and rows[2].lift > rows[3].lift, id + "：近水层透光增益随下潜退去")
+	camera.global_position.y = map.dive_water_level() - 3.0
+	map.configure_underwater_light({"direction": SUN.normalized(), "strength": 0.0})
+	optical_view(map, id, camera, ZERO_TIME)
+	var dark := await shot(id + "-shallow-night-t0")
+	material.set_shader_parameter("elapsed", 2.0)
+	var later := await shot(id + "-shallow-night-t2")
+	var night := difference(dark, later, area)
+	check(night.mean_abs_rgb < 0.001, id + "：夜间亮浪随真实日照关闭")
+	values.shallow_backlight = {"depths":rows, "night":night, "direction":vector(forward)}
+	map.configure_underwater_light({"direction": SUN.normalized(), "strength": 1.0})
+	camera.fov = saved_fov
+	optical_view(map, id, camera, ZERO_TIME)
+
 func test_surface_pixels(map, id: String, camera: Camera3D, values: Dictionary) -> void:
 	var depths: Array = [5.0, 30.0, 70.0, 115.0] if id == "home" else [10.0, 60.0]
 	var column: Vector2 = choose_column(map, id, depths)
@@ -1038,7 +1092,14 @@ func test_gray_sample(map, id: String, camera: Camera3D, values: Dictionary) -> 
 	var saved_sun: float = surface_material.get_shader_parameter("underside_sun_light")
 	surface_material.set_shader_parameter("underside_wave_light", 0.0)
 	surface_material.set_shader_parameter("underside_sun_light", 0.0)
-	var column: Vector2 = choose_column(map, id, depths)
+	# Collision rays cannot see decorative kelp. Use one open column for the
+	# entire home series; check the actual card's visibility at every depth.
+	var column := open_surface_column(map, 115.0) if id == "home" else choose_column(map, id, depths)
+	# A light mask does not remove screen-space shafts passing between the
+	# card and the lens. The separate scattering test measures that path.
+	var shafts := map.get_node_or_null("Atmosphere/LightShafts") as Node3D
+	var saved_shafts := shafts != null and shafts.visible
+	if shafts != null: shafts.hide()
 	var previous_sample: float = INF
 	var previous_background: float = INF
 	var sample_lights: Array[float] = []
@@ -1050,14 +1111,14 @@ func test_gray_sample(map, id: String, camera: Camera3D, values: Dictionary) -> 
 		sample.global_transform = Transform3D(camera.global_basis, camera.global_position - camera.global_basis.z * 3.0)
 		optical_view(map, id, camera, ZERO_TIME)
 		var image: Image = await shot(id + "-gray-depth-" + str(int(depth)))
-		if depth == depths[0]:
-			sample.hide()
-			var without_sample: Image = await shot(id + "-gray-sample-off")
-			sample.show()
-			var sample_delta: Dictionary = difference(image, without_sample, Rect2(0.47, 0.47, 0.06, 0.06))
-			check(float(sample_delta.mean_abs_rgb) > 0.02,
-				id + "：样板ROI确实落在真实不透明box上，开关有像素差")
-			values.gray_sample_on_off = sample_delta
+		sample.hide()
+		var suffix := "" if depth == depths[0] else "-" + str(int(depth))
+		var without_sample: Image = await shot(id + "-gray-sample-off" + suffix)
+		sample.show()
+		var sample_delta := difference(image, without_sample, Rect2(0.47, 0.47, 0.06, 0.06))
+		check(float(sample_delta.mean_abs_rgb) > 0.02,
+			id + "：样板ROI确实落在真实不透明box上，开关有像素差 depth=" + str(depth))
+		if depth == depths[0]: values.gray_sample_on_off = sample_delta
 		var sample_stats: Dictionary = roi(image, Rect2(0.47, 0.47, 0.06, 0.06))
 		var background_stats: Dictionary = roi(image, Rect2(0.1, 0.08, 0.8, 0.20))
 		var sample_light: float = float(sample_stats.mean_luminance)
@@ -1067,7 +1128,8 @@ func test_gray_sample(map, id: String, camera: Camera3D, values: Dictionary) -> 
 		# 保持严格递减但不误要求该5m区间也达到深水大跨度的0.0005。
 		var minimum_drop: float = 0.0001 if depth == 10.0 and id == "home" else 0.0005
 		check(sample_light > 0.005 and sample_light < previous_sample - minimum_drop
-			and float(sample_stats.white_fraction) < 0.001,
+			and float(sample_stats.white_fraction) < 0.001
+			and not (id == "home" and depth == 10.0 and sample_light > previous_sample + 0.002),
 			id + "：不透明中性灰样板ambient单调减光且不过曝 depth=" + str(depth))
 		check(background_light < previous_background - 0.0005,
 			id + "：样板以外同背景ROI单调减光 depth=" + str(depth))
@@ -1076,6 +1138,7 @@ func test_gray_sample(map, id: String, camera: Camera3D, values: Dictionary) -> 
 		rows.append({"depth": depth, "distance_m": 3.0, "camera": vector(camera.global_position),
 			"sample_roi": sample_stats, "surface_background_roi": background_stats,
 			"ambient_energy": map.get_node("WorldEnvironment").environment.ambient_light_energy})
+	if shafts != null: shafts.visible = saved_shafts
 	for light in light_masks:
 		light.light_cull_mask = light_masks[light]
 	sample.free()
@@ -1159,7 +1222,7 @@ func test_particle_pixels(map, id: String, camera: Camera3D, values: Dictionary)
 	var schools: Array = fish_schools(map, id)
 	var fish_position := Vector3.ZERO
 	if id == "home":
-		# 选入水环线 EntryRing（入水后第一眼看到的那群），把机位摆在其中一条鱼身侧。
+		# 选入水环线 EntryRing，把机位摆在鱼群的第一尾身侧。
 		var emitter: Node3D = map.get_node("FishPaths/EntryRing/Emitter")
 		var poses: Array[Transform3D] = emitter.agent_transforms(2.0)
 		fish_position = emitter.global_transform * poses[0].origin
@@ -1226,12 +1289,19 @@ func normal_render_column(map, id: String) -> Vector2:
 	if id == "zone1":
 		return Vector2(0.0, 12.0)
 	var direction := Vector3(0.0, sin(NORMAL_PITCH), -cos(NORMAL_PITCH)).normalized()
-	var primary := Vector2(0.0, -35.0)
-	for depth in NORMAL_RENDER_DEPTHS:
-		if not clear_view(map, Vector3(primary.x, map.dive_water_level() - float(depth), primary.y),
-			direction, map.dive_water_level()):
-			return Vector2(-160.0, -160.0)
-	return primary
+	# Local plankton live inside the 150 m basin. Do not fall back to open
+	# ocean (radius 226 m) where their material intentionally has zero alpha.
+	var level: float = map.dive_water_level()
+	for xz in [Vector2(0, -35), Vector2(25, -35), Vector2(-25, -35), Vector2(0, -60),
+			Vector2(-60, -60), Vector2(60, -60), Vector2(0, -100)]:
+		var valid := true
+		for depth in NORMAL_RENDER_DEPTHS:
+			if not clear_view(map, Vector3(xz.x, level - float(depth), xz.y), direction, level):
+				valid = false
+				break
+		if valid: return xz
+	check(false, "home：找不到跨深度、在海盆内的正常泡尘机位")
+	return Vector2.ZERO
 
 func test_normal_particle_pixels(map, id: String, camera: Camera3D, values: Dictionary) -> void:
 	var level: float = map.dive_water_level()
@@ -1521,6 +1591,7 @@ func render_map(map, id: String, values: Dictionary) -> void:
 	map.configure_underwater_light({"direction": SUN.normalized(), "strength": 1.0})
 	update_view(map, id)
 	await test_readable_surface(map, id, camera, values)
+	await test_shallow_backlight(map, id, camera, values)
 	await test_surface_pixels(map, id, camera, values)
 	await test_gray_sample(map, id, camera, values)
 	await test_normal_particle_pixels(map, id, camera, values)
@@ -1674,7 +1745,8 @@ func run() -> void:
 		Materials.clear_cache()
 	if DisplayServer.get_name() != "headless":
 		check(report.images.size() >= 36, "真实渲染保留原有PNG数量下限36")
-		var expected_images := 115 if OS.get_environment("SEA_TEST_UNDERSIDE_PRESET").is_empty() else 129
+		var extra := 0 if OS.get_environment("SEA_TEST_UNDERSIDE_PRESET").is_empty() else 14
+		var expected_images := 115 + 2 * 14 + 9 + extra
 		check(report.maps.size() == 2 and report.images.size() == expected_images,
-			"保留115张常规验收图，并按需附远雾 A/B 和深度对照")
+			"保留115张常规图，新增双图28张背光、9张逐深度灰卡对照，另按需附预设对照")
 	finish()

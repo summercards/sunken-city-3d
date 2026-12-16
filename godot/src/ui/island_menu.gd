@@ -245,8 +245,15 @@ func _render() -> void:
 			button("return","返回",back)
 		"help":
 			_title.text="海上的生活指南";_subtitle.text="鼠标与键盘都能生活 · 当前焦点始终可见"
-			for line in ["WASD / 方向键移动 · Q 切换附近目标","按住 E 操作 · 船上 E 打捞或靠岸","菜单方向键选择 · E / Enter 确认 · Esc 逐级返回","B / Tab 背包 · N 笔记与航海图 · K 建造","口袋左右调数量 · PgUp / PgDn 翻页","[ / ] 转镜头 · - / = 缩放 · F 回到角色","屋里 E 交互 · I 装饰 · X 出门 · 07:00 出货结算","F5 保存 · F9 读取确认"]: _body.add_child(label(line,17))
+			for line in ["WASD / 方向键移动 · Shift 加速 · Q 切换目标","按 E 互动或上下船 · 停船按 Alt 钓鱼或潜水","菜单方向键选择 · E / Enter 确认 · Esc 逐级返回","B / Tab 背包 · N 笔记与航海图 · K 建造","口袋左右调数量 · PgUp / PgDn 翻页","[ / ] 转镜头 · - / = 缩放 · F 回到角色","屋里 E 交互 · I 装饰 · X 出门 · 07:00 出货结算","F5 保存 · F9 读取确认"]: _body.add_child(label(line,17))
 			button("return","记住啦",back,Cozy.GOLD)
+	# Explicit vertical links keep the focus inside the menu while it animates,
+	# including non-button controls such as the settings volume slider.
+	var controls: Array[Node] = _body.get_children().filter(func(n): return n is Control and n.focus_mode == Control.FOCUS_ALL)
+	for i in controls.size():
+		var control: Control = controls[i]
+		control.focus_neighbor_top = control.get_path_to(controls[maxi(0, i-1)])
+		control.focus_neighbor_bottom = control.get_path_to(controls[mini(controls.size()-1, i+1)])
 	_place.call_deferred()
 	if not buttons.is_empty(): buttons.values()[0].grab_focus.call_deferred()
 

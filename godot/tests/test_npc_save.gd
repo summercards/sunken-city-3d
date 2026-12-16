@@ -6,6 +6,7 @@ const SLOT := "user://npc-tests/restart.json"
 const MANIFEST := "user://npc-tests/restart-expected.json"
 var phase := "suite"
 var restored_events := 0
+var extra_platform := ""
 
 func run() -> void:
 	marker = "npc-save"
@@ -42,18 +43,14 @@ func seed_state() -> void:
 	await transactions_and_stories()
 	await close_modals()
 	if not landing_fixture("zone5"): return
-	var support_id: String = await build_support_platform()
-	if not check(not support_id.is_empty(), "存档夹具通过真实 BuildingService 创建非空正式平台记录"): return
+	extra_platform = await build_support_platform()
+	if not check(not extra_platform.is_empty(), "存档夹具通过真实 BuildingService 创建非空正式平台记录"): return
 	check(main.npc_service.to_dict().seen_events.size() == 7, "存档夹具包含真实七剧情选择和七请求结算")
 	if not landing_fixture("rooftop_ranch"): return
-	# 真正走上草地后再冻结稳定现场；不写玩家或 NPC 坐标。
-	var roof: Vector3 = harbor.to_global(Vector3(0, harbor.ROOF_Y, 11.5))
-	if not await walk_to(roof, "存档夹具沿消防梯实走至草地稳定现场"): return
-	if not await until(func():
-		for row in world.world_snapshot().residents.values():
-			if row.remaining_waypoints > 0: return false
-		return true, 40.0, "存档前七人真实日程走完"): return
-	check_current_schedules()
+	# 起点来自泊位，终点来自未修复时就存在的永久铺面，不写玩家或 NPC 坐标。
+	await frames(3)
+	if not await walk_to(roof_hub(), "存档夹具沿折返梯实走至天台稳定现场"): return
+	if not await settle_schedules("存档前七人真实日程走完"): return
 	main.set_process(false)
 	main.set_physics_process(false)
 	# 胶囊扫掠保留微小安全间距；通过正式恢复端口统一为其承诺的支撑点，
@@ -62,8 +59,8 @@ func seed_state() -> void:
 	if not check(main.validate_world_state(settled) == "", "实走后的天台现场通过正式恢复校验"): return
 	main.restore_world_state(settled)
 	print("[npc-save-stable-support] walked=", settled, " restored=", main.capture_world_state())
-	check(grass_support(main.player.global_position)
-		and main.validate_world_state(main.capture_world_state()) == "", "天台草地现场及 landing 绑定通过正式世界验证")
+	check(roof_support(main.player.global_position)
+		and main.validate_world_state(main.capture_world_state()) == "", "天台铺面现场及 landing 绑定通过正式世界验证")
 	freeze_boat_presentation()
 
 func freeze_boat_presentation() -> void:
@@ -144,6 +141,10 @@ func has_transient(value: Variant) -> bool:
 func atomic_rejections() -> void:
 	var good: Dictionary = Save.encode(main)
 	var cases := npc_bad_cases(good.npc)
+	# 不能清空 starter 培养土，否则动态农田会先因失去宿主拒绝整档。
+	var alternate: Dictionary = good.building.duplicate(true)
+	alternate.instances = alternate.instances.filter(func(row): return row.id != extra_platform)
+	if not check(alternate.instances.size() == good.building.instances.size() - 1, "控制组仅移除本次新建的独立平台"): return
 	for entry in cases:
 		var bad: Dictionary = good.duplicate(true)
 		bad.npc = entry.npc
@@ -151,7 +152,7 @@ func atomic_rejections() -> void:
 		bad.economy.inventory.counts.coins = int(bad.economy.inventory.counts.coins) + 7
 		bad.time.seconds = float(bad.time.seconds) + 1.0
 		bad.game = home_game()
-		bad.building = preload("res://src/building/building_service.gd").empty_snapshot()
+		bad.building = alternate.duplicate(true)
 		var control: Dictionary = bad.duplicate(true)
 		control.npc = good.npc.duplicate(true)
 		check(Schema.validate(control) == "" and main.save_registry.validate(control) == "", "跨域污染候选本身合法，拒绝必须来自 npc " + entry.label)
@@ -201,7 +202,7 @@ func legacy_policy() -> void:
 func roundtrip() -> void:
 	var durable: Dictionary = main.npc_service.to_dict()
 	if not await open_npc("npc_luo_yan"): return
-	if not main.npc_service.dialogue_state().active and not await npc_press("talk"): return
+	if not main.npc_service.dialogue_state().active and not await npc_press("chat"): return
 	check(main.npc_service.dialogue_state().active and main.npc_service.dialogue_state().typing, "保存时存在真实未提交 typing 会话")
 	var runtime: Dictionary = main.npc_service.capture_runtime()
 	var path := "user://npc-tests/roundtrip.json"
@@ -224,7 +225,7 @@ func roundtrip() -> void:
 		and equivalent(main.world_clock.to_dict(), expected.time), "读档恢复 profile/建筑/钟")
 	print("[npc-save-pose] expected=", expected.game, " actual=", main.capture_world_state(), " actor=", main.actor_controller.snapshot())
 	check(equivalent(main.capture_world_state(), expected.game) and main.actor_controller.state_id() == "ashore_idle"
-		and expected.game.zone == "rooftop_ranch" and grass_support(main.player.global_position), "读档恢复天台草地稳定现场、合法 landing 与站立态")
+		and expected.game.zone == "rooftop_ranch" and roof_support(main.player.global_position), "读档恢复天台铺面稳定现场、合法 landing 与站立态")
 	check(not world.is_modal() and not main.shop_panel.is_open() and not main.npc_career_panel.is_open()
 		and not main.npc_service.dialogue_state().active and not main.hud._external_modal, "读档收起全部旧模态/typing/确认且解除世界输入盾")
 	var positions := {}
@@ -234,7 +235,7 @@ func roundtrip() -> void:
 	await frames(3)
 	check(main.save_registry.capture().npc == first.npc and equivalent(main.capture_world_state(), expected.game), "重复读档无叠加奖励/位置漂移")
 	for id in positions:
-		check(npc_site_position(id).distance_to(positions[id]) < 0.003 and npc_supported(id), "NPC 刷新依据天台/浮店/菜园桥/左楼顶支撑局部站位而非存档世界坐标 " + id)
+		check(npc_site_position(id).distance_to(positions[id]) < 0.003 and npc_supported(id), "NPC 刷新依据天台/隧道/浮店/菜园桥/左楼顶支撑局部站位而非存档世界坐标 " + id)
 	if await open_npc("npc_luo_yan") and await npc_press("gifts") and await npc_press("gift", "rope"):
 		check(not world.panel.panel_snapshot().confirmation.is_empty(), "读档前存在真实礼物待确认")
 		check(main.load_game(path).ok, "礼物确认途中正式读档")
@@ -297,15 +298,15 @@ func restart() -> void:
 	freeze_boat_presentation()
 	if not check(main.load_game(SLOT).get("ok", false), "新进程经正式 Main.load_game 恢复 seed"): return
 	await frames(4)
-	check_current_schedules()
+	if not await settle_schedules("新进程读档后七人真实日程走完"): return
 	check(equivalent(main.npc_service.to_dict(), expected.npc) and equivalent(economy.inventory.to_dict(), expected.inventory), "跨进程 NPC/库存精确一致")
 	print("[npc-save-restart-owners] profile=", equivalent(main.avatar_profile.to_dict(), expected.profile),
 		" building=", equivalent(main.building.to_dict(), expected.building), " time=", equivalent(main.world_clock.to_dict(), expected.time),
 		" expected_game=", expected.game, " actual_game=", main.capture_world_state())
 	check(equivalent(main.avatar_profile.to_dict(), expected.profile) and equivalent(main.building.to_dict(), expected.building)
-		and equivalent(main.world_clock.to_dict(), expected.time) and equivalent(main.capture_world_state(), expected.game), "跨进程 profile/建筑/钟/天台草地稳定现场一致")
+		and equivalent(main.world_clock.to_dict(), expected.time) and equivalent(main.capture_world_state(), expected.game), "跨进程 profile/建筑/钟/天台铺面稳定现场一致")
 	check(expected.game.zone == "rooftop_ranch" and expected.game.landing == "main"
-		and main.actor_controller.state_id() == "ashore_idle" and grass_support(main.player.global_position), "跨进程恢复天台草地稳定现场及合法 landing，不回退旧社区")
+		and main.actor_controller.state_id() == "ashore_idle" and roof_support(main.player.global_position), "跨进程恢复天台铺面稳定现场及合法 landing，不回退旧社区")
 	for id in Catalog.ids():
 		check(npc_supported(id), "新进程 NPC 保持所属实际面的支撑 " + id)
 		var route: Dictionary = world._routes.get(id, {})
@@ -318,11 +319,7 @@ func restart() -> void:
 		check(not route.get("fallback", true), "新进程当前日程无静默回退 " + id)
 	check(not world.is_modal() and not main.shop_panel.is_open() and not main.npc_career_panel.is_open()
 		and not main.npc_service.dialogue_state().active, "跨进程只恢复稳定 UI，不复活 typing/路径/确认")
-	if not await open_career("npc_bai_shi", "archive"): return
-	# 入场可先触发一段新的条件剧情；回看无副作用从进入档案后开始核对。
-	var durable: Dictionary = main.npc_service.to_dict()
-	if not await career_press("replay_event", "route_1") or not await finish_dialogue(): return
-	check(main.npc_service.to_dict() == durable, "新进程档案回看不重复请求奖励")
+	if not await replay_archive(): return
 	await close_modals()
 	check(FileAccess.get_sha256(SLOT) == expected.slot_sha256, "restart 全程不回写 seed 槽位")
 	print("[npc-save-restart] seed_pid=", expected.seed_pid, " restart_pid=", OS.get_process_id(), " sha256=", FileAccess.get_sha256(SLOT))

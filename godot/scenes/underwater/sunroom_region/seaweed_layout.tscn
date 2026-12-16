@@ -167,7 +167,7 @@ metadata/site_note = "下层中心偏北（玩家下潜的终点附近）：长�
 metadata/site_measure = "试种 60/60，筛沙外 21 / 筛沙埋 0，最近株离珊瑚 4.1 m"
 
 [node name="BaseFootingGrove" type="Node3D" parent="."]
-position = Vector3(20, -22.53, -12)
+position = Vector3(14, -22.53, -22)
 script = ExtResource("1_weed")
 radius = 5.5
 count = 98
@@ -177,7 +177,6 @@ height_max = 3.2
 sand_only = true
 sand_min_depth = 2.0
 metadata/site_note = "下层基座附近：四种形态全开"
-metadata/site_measure = "试种 60/60，筛沙外 16 / 筛沙埋 0，最近株离珊瑚 2.5 m"
 
 [node name="EastStreetKelp" type="Node3D" parent="."]
 position = Vector3(60, -17.50, -4)
@@ -214,7 +213,7 @@ metadata/site_measure = "试种 60/60，筛沙外 16 / 筛沙埋 15，最近株�
 ; 株高比街面丛矮一档：屋顶草是**天际线上的剪影**，太高会读成「屋顶长了棵树」。
 
 [node name="RoofNorthWest" type="Node3D" parent="."]
-position = Vector3(-40, -1.99, -84)
+position = Vector3(-38, 20.1, -83)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 56
@@ -225,11 +224,10 @@ forms = PackedInt32Array(0, 1)
 sand_only = false
 require_same_level = true
 level_tolerance = 0.6
-metadata/site_note = "北缘高屋顶（y≈-2，街区最高的屋顶之一）：长带 + 丝带草，在天际线上拉出一道草边"
-metadata/site_measure = "试种 60/60，同层 56，无沙 60"
+metadata/site_note = "北缘高屋顶：长带 + 丝带草，在天际线上拉出一道草边"
 
 [node name="RoofNorthCentre" type="Node3D" parent="."]
-position = Vector3(-8, -1.99, -84)
+position = Vector3(-6, 26.8, -83)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 56
@@ -241,10 +239,9 @@ sand_only = false
 require_same_level = true
 level_tolerance = 0.6
 metadata/site_note = "北缘高屋顶中段：细长丝带草 + 分叉鹿角草"
-metadata/site_measure = "试种 60/60，同层 56，无沙 59"
 
 [node name="RoofNorthEast" type="Node3D" parent="."]
-position = Vector3(28, -2.0, -84)
+position = Vector3(30, 47.2, -83)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 56
@@ -256,10 +253,9 @@ sand_only = false
 require_same_level = true
 level_tolerance = 0.6
 metadata/site_note = "北缘高屋顶东段：长带 + 宽叶海带幼株"
-metadata/site_measure = "试种 60/60，同层 54，无沙 60"
 
 [node name="RoofWestEdge" type="Node3D" parent="."]
-position = Vector3(-84, -6.79, -56)
+position = Vector3(-82, 52.0, -55)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 54
@@ -270,8 +266,8 @@ forms = PackedInt32Array(0, 1, 3)
 sand_only = false
 require_same_level = true
 level_tolerance = 0.6
-metadata/site_note = "西缘屋顶（y≈-6.8）：三种形态混种"
-metadata/site_measure = "试种 60/60，同层 60，无沙 60"
+metadata/site_note = "西侧车站高屋顶边缘"
+metadata/site_measure = "西侧退台后测得屋顶 y=51.98，54 株均离开沙层"
 
 [node name="RoofNorthCourt" type="Node3D" parent="."]
 position = Vector3(-40, -1.39, -48)
@@ -289,7 +285,7 @@ metadata/site_note = "北侧内院高屋顶（y≈-1.4，全城最高的一档�
 metadata/site_measure = "试种 60/60，同层 54，无沙 60"
 
 [node name="RoofEastEdge" type="Node3D" parent="."]
-position = Vector3(68, -7.39, -48)
+position = Vector3(70, 31.6, -47)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 54
@@ -300,11 +296,10 @@ forms = PackedInt32Array(2, 3)
 sand_only = false
 require_same_level = true
 level_tolerance = 0.6
-metadata/site_note = "东缘屋顶（y≈-7.4）：宽叶 + 鹿角草"
-metadata/site_measure = "试种 60/60，同层 55，无沙 59"
+metadata/site_note = "东缘屋顶：宽叶 + 鹿角草"
 
 [node name="RoofCentre" type="Node3D" parent="."]
-position = Vector3(4, -13.43, -16)
+position = Vector3(7, 50.0, -11)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 58
@@ -315,11 +310,10 @@ forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 require_same_level = true
 level_tolerance = 0.6
-metadata/site_note = "中心区中低屋顶（y≈-13.4，离玩家下潜终点最近的一档屋顶丛）"
-metadata/site_measure = "试种 60/60，同层 59，无沙 60"
+metadata/site_note = "中心区中低屋顶"
 
 [node name="RoofWestCourt" type="Node3D" parent="."]
-position = Vector3(-40, -9.68, -8)
+position = Vector3(-38, 4.0, -7)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 56
@@ -330,11 +324,10 @@ forms = PackedInt32Array(0, 3)
 sand_only = false
 require_same_level = true
 level_tolerance = 0.6
-metadata/site_note = "西侧内院屋顶（y≈-9.7）"
-metadata/site_measure = "试种 60/60，同层 57，无沙 57"
+metadata/site_note = "西侧内院屋顶"
 
 [node name="RoofEastCourt" type="Node3D" parent="."]
-position = Vector3(48, -10.43, -4)
+position = Vector3(56, 10.8, -4)
 script = ExtResource("1_weed")
 radius = 4.5
 count = 56
@@ -345,8 +338,7 @@ forms = PackedInt32Array(1, 2)
 sand_only = false
 require_same_level = true
 level_tolerance = 0.6
-metadata/site_note = "东侧内院屋顶（y≈-10.4）"
-metadata/site_measure = "试种 60/60，同层 58，无沙 58"
+metadata/site_note = "东侧内院屋顶"
 
 [node name="RoofSouthHigh" type="Node3D" parent="."]
 position = Vector3(16, -2.36, 12)
@@ -402,7 +394,7 @@ metadata/site_measure = "试种 60/60，同层 58，无沙 59"
 ;   实测那些「躺在平台上」的株位命中面倾角全部 ≥ 45°。
 
 [node name="WallCentre" type="Node3D" parent="."]
-position = Vector3(6, -22.62, -24)
+position = Vector3(-4, -22.62, -30)
 script = ExtResource("1_weed")
 radius = 5.5
 count = 54
@@ -421,7 +413,6 @@ wall_side_reach = 2.0
 wall_clearance = 0.24
 wall_lean = 0.35
 metadata/site_note = "中心区街面（离玩家下潜终点最近）：丝带草 + 鹿角草从立面探出来"
-metadata/site_measure = "试种 40/40，筛掉 147，朝外 40，离墙根 1.6~8.6 m"
 
 [node name="WallWest" type="Node3D" parent="."]
 position = Vector3(-54, -21.41, -18)
@@ -512,7 +503,7 @@ metadata/site_note = "北侧高处的立面（y≈-1.4 起）：高墙上挂下�
 metadata/site_measure = "试种 40/40，筛掉 733，朝外 40，离墙根 0.8~8.9 m"
 
 [node name="WallSouthWest" type="Node3D" parent="."]
-position = Vector3(-48, -22.61, 48)
+position = Vector3(-45, -22.61, 53)
 script = ExtResource("1_weed")
 radius = 5.5
 count = 52
@@ -531,7 +522,6 @@ wall_side_reach = 2.0
 wall_clearance = 0.24
 wall_lean = 0.35
 metadata/site_note = "西南下层街面：宽叶 + 鹿角草"
-metadata/site_measure = "试种 40/40，筛掉 448，朝外 39，离墙根 0.7~8.8 m"
 
 ; ———————————————————————————————————————————— 宽叶巨藻丛（6，kind = 1）
 ;
@@ -548,7 +538,7 @@ metadata/site_measure = "试种 40/40，筛掉 448，朝外 39，离墙根 0.7~8
 ;   压低系数（除回 scale²）、透射色（橄榄褐黄）都按 kind 分流，改一项要问另一种形态会不会被连累。
 
 [node name="KelpNorthPlaza" type="Node3D" parent="."]
-position = Vector3(8, -22.62, -40)
+position = Vector3(3.5, -22.62, -38)
 script = ExtResource("1_weed")
 kind = 1
 radius = 7.0
@@ -557,7 +547,7 @@ seed_value = 8101
 min_spacing = 3.2
 height_min = 20.0
 height_max = 32.0
-width_ratio = 0.26
+width_ratio = 0.15
 forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 headroom = 34.0
@@ -574,7 +564,7 @@ seed_value = 8102
 min_spacing = 3.2
 height_min = 20.0
 height_max = 32.0
-width_ratio = 0.26
+width_ratio = 0.15
 forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 headroom = 34.0
@@ -591,7 +581,7 @@ seed_value = 8103
 min_spacing = 3.2
 height_min = 20.0
 height_max = 32.0
-width_ratio = 0.26
+width_ratio = 0.15
 forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 headroom = 34.0
@@ -608,7 +598,7 @@ seed_value = 8104
 min_spacing = 3.2
 height_min = 20.0
 height_max = 32.0
-width_ratio = 0.26
+width_ratio = 0.15
 forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 headroom = 34.0
@@ -625,7 +615,7 @@ seed_value = 8105
 min_spacing = 3.2
 height_min = 20.0
 height_max = 32.0
-width_ratio = 0.26
+width_ratio = 0.15
 forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 headroom = 34.0
@@ -633,7 +623,7 @@ metadata/site_note = "西侧下层街面：把西缘的视野也撑起来"
 metadata/site_measure = "试种 9/9，筛净空 2；头顶净空 60 m，离最近现有丛 14.4 m"
 
 [node name="KelpNorthEast" type="Node3D" parent="."]
-position = Vector3(36, -20.21, -48)
+position = Vector3(25, -22.6, -41)
 script = ExtResource("1_weed")
 kind = 1
 radius = 7.0
@@ -642,7 +632,7 @@ seed_value = 8106
 min_spacing = 3.2
 height_min = 20.0
 height_max = 32.0
-width_ratio = 0.26
+width_ratio = 0.15
 forms = PackedInt32Array(0, 1, 2)
 sand_only = false
 headroom = 34.0
@@ -693,7 +683,7 @@ metadata/site_note = "叠在 NorthWestMeadow 同一片沙斑上"
 metadata/site_measure = "试种 90/90，筛沙 263"
 
 [node name="MossSandBaseFooting" type="Node3D" parent="."]
-position = Vector3(20, -22.53, -12)
+position = Vector3(14, -22.53, -22)
 script = ExtResource("1_weed")
 kind = 2
 radius = 7.0
@@ -707,7 +697,6 @@ forms = PackedInt32Array(0, 1, 2, 3)
 sand_only = true
 sand_min_depth = 2.0
 metadata/site_note = "叠在 BaseFootingGrove 同一片沙斑上（阳光房基座脚下）"
-metadata/site_measure = "试种 90/90，筛沙 142"
 
 [node name="MossSandNorthEastGate" type="Node3D" parent="."]
 position = Vector3(56, -17.69, -84)
@@ -727,7 +716,7 @@ metadata/site_note = "叠在 NorthEastGateTuft 同一片沙斑上（上层街口
 metadata/site_measure = "试种 90/90，筛沙 263"
 
 [node name="MossRoofCentre" type="Node3D" parent="."]
-position = Vector3(4, -13.43, -16)
+position = Vector3(7, 50.0, -11)
 script = ExtResource("1_weed")
 kind = 2
 radius = 5.0
@@ -742,10 +731,9 @@ sand_only = false
 require_same_level = true
 level_tolerance = 0.6
 metadata/site_note = "叠在 RoofCentre 同一片屋顶上：苔藓长在屋顶的草根之间"
-metadata/site_measure = "试种 70/70，同层"
 
 [node name="MossRoofNorthWest" type="Node3D" parent="."]
-position = Vector3(-40, -1.99, -84)
+position = Vector3(-38, 20.1, -83)
 script = ExtResource("1_weed")
 kind = 2
 radius = 5.0
@@ -760,7 +748,6 @@ sand_only = false
 require_same_level = true
 level_tolerance = 0.6
 metadata/site_note = "叠在 RoofNorthWest 同一片高屋顶上"
-metadata/site_measure = "试种 70/70，同层"
 
 [node name="MossRoofSouthHigh" type="Node3D" parent="."]
 position = Vector3(16, -2.36, 12)
@@ -781,7 +768,7 @@ metadata/site_note = "叠在 RoofSouthHigh 同一片高屋顶上"
 metadata/site_measure = "试种 70/70，同层"
 
 [node name="MossWallCentre" type="Node3D" parent="."]
-position = Vector3(6, -22.62, -24)
+position = Vector3(-4, -22.62, -30)
 script = ExtResource("1_weed")
 kind = 2
 radius = 5.5
@@ -802,7 +789,6 @@ wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
 metadata/site_note = "叠在 WallCentre 同一面墙上：苔藓贴在草根周围的立面上"
-metadata/site_measure = "试种 60/60，筛墙 417；实测 26/26 完全贴面、外侧净空最小 30.2 m"
 
 [node name="MossWallSouth" type="Node3D" parent="."]
 position = Vector3(18, -22.61, 30)
@@ -829,7 +815,7 @@ metadata/site_note = "叠在 WallSouth 同一面墙上"
 metadata/site_measure = "试种 60/60，筛墙 502"
 
 [node name="MossWallSouthWest" type="Node3D" parent="."]
-position = Vector3(-48, -22.61, 48)
+position = Vector3(-45, -22.61, 53)
 script = ExtResource("1_weed")
 kind = 2
 radius = 5.5
@@ -850,4 +836,3 @@ wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
 metadata/site_note = "叠在 WallSouthWest 同一面墙上"
-metadata/site_measure = "试种 60/60，筛墙 521"

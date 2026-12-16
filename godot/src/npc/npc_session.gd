@@ -1,16 +1,14 @@
 extends RefCounted
-## 仅持有面板瞬态意图。对白推进和所有结算均交回已配置的 NpcService。
+## Only transient navigation lives here. The visitor stays with the physical host
+## while reading a correspondent's letter or borrowing a story from the archive.
 signal changed
 signal modal_changed(active: bool)
 signal action_requested(npc_id: String, action_id: String)
 const Items = preload("res://src/inventory/item_db.gd")
-const FUNCTIONS := {
-	"npc_luo_yan": ["ship", "船只与航行"],
-	"npc_mu_he": ["cultivation", "种植与种子"],
-	"npc_ji_chen": ["salvage", "打捞与记录"],
-	"npc_nan_zhi": ["building", "造房子"],
-	"npc_bai_shi": ["archive", "灯火与档案"]
-}
+const Catalog = preload("res://src/npc/npc_catalog.gd")
+const Visits = preload("res://src/npc/npc_visits.gd")
+const NOTES := ["profile", "events", "relationships"]
+const SECTIONS := ["home", "topics", "gifts", "requests", "services"] + NOTES
 var service
 var npc_id := ""
 var section := "home"
@@ -18,25 +16,47 @@ var feedback := ""
 var confirmation: Dictionary = {}
 var _home_labels: Dictionary = {}
 var _executing := false
+var _voice_only := false
+var counter_query: Callable
+var _relay_host := ""
+var _archive := false
+# 本次会面各人上次听完的是日常还是节目。捎信双方不共享进度，离开即清空。
+var _chat_progress := {}
 
 func configure(npc_service, home_labels: Dictionary = {}) -> void:
 	cancel()
 	service = npc_service
 	_home_labels = home_labels.duplicate(true)
 
-func open(id: String) -> Dictionary:
+func open(id: String, voice_only := false) -> Dictionary:
 	if service == null: return {"ok": false, "reason": "NPC服务尚未接入"}
 	if service.npc_snapshot(id).is_empty(): return {"ok": false, "reason": "未知居民"}
 	cancel()
-	var result: Dictionary = service.meet(id)
+	var result: Dictionary
+	if voice_only:
+		result = service.start_npc_dialogue(id, "daily" if service.has_talked(id) else "intro")
+	else:
+		result = service.meet(id)
+		if not result.get("ok", false): return result
+		result = service.start_conversation(id)
 	if not result.get("ok", false): return result
+	_voice_only = voice_only
+	return _enter(id)
+
+## No meet(), greeting, auto-story, movement or shop on archive replay.
+func read_archive(event_id: String) -> Dictionary:
+	if service == null or is_modal(): return {"ok":false, "reason":"请先结束交谈"}
+	var event := Catalog.get_event(event_id)
+	if event.is_empty(): return {"ok":false, "reason":"没有这页记录"}
+	var result: Dictionary = service.start_event(event_id, true)
+	if not result.ok: return result
+	_archive = true
+	return _enter(event.npc_ids[0])
+
+func _enter(id: String) -> Dictionary:
 	npc_id = id
 	section = "home"
 	feedback = ""
-	result = service.start_conversation(id)
-	if not result.get("ok", false):
-		npc_id = ""
-		return result
 	modal_changed.emit(true)
 	changed.emit()
 	return {"ok": true}
@@ -44,8 +64,15 @@ func open(id: String) -> Dictionary:
 func is_modal() -> bool:
 	return not npc_id.is_empty()
 
+func in_relay() -> bool:
+	return not _relay_host.is_empty()
+
 func cancel() -> void:
 	var was_open := is_modal()
+	_voice_only = false
+	_archive = false
+	_chat_progress.clear()
+	_relay_host = ""
 	if service != null and was_open: service.close_dialogue()
 	npc_id = ""
 	section = "home"
@@ -56,12 +83,22 @@ func cancel() -> void:
 		changed.emit()
 
 func back() -> void:
+	if _voice_only or _archive:
+		cancel()
+		return
 	if not confirmation.is_empty():
 		confirmation.clear()
 	elif service != null and service.dialogue_state().get("active", false):
 		service.close_dialogue()
+		if section == "chat" and not _chat_progress.has(npc_id): section = "home"
+	elif section == "topics":
+		section = "chat"
 	elif section != "home":
 		section = "home"
+	elif not _relay_host.is_empty():
+		npc_id = _relay_host
+		_relay_host = ""
+		section = "chat"
 	else:
 		cancel()
 		return
@@ -71,51 +108,88 @@ func back() -> void:
 func item_label(id: String) -> String:
 	return Items.definition_label(id)
 
+func _recipient() -> String:
+	if not _relay_host.is_empty() or not service.has_method("has_talked") or not service.has_talked(npc_id): return ""
+	var recipient := Catalog.correspondent(npc_id)
+	return recipient if not recipient.is_empty() and service.has_talked(recipient) else ""
+
 func snapshot() -> Dictionary:
 	if not is_modal() or service == null: return {"open": false}
 	var npc: Dictionary = service.npc_snapshot(npc_id)
+	var career := str(npc.get("career_id", ""))
+	var dialogue: Dictionary = service.dialogue_state()
 	var state := {"open": true, "npc_id": npc_id, "npc": npc, "section": section,
 		"home": _home_labels.get(npc.get("residence_id", ""), "暂驻点尚未登记"),
-		"dialogue": service.dialogue_state(), "confirmation": confirmation.duplicate(true),
-		"feedback": feedback, "events": service.list_events(npc_id),
-		"gifts": service.gift_options(npc_id), "requests": service.list_requests(npc_id),
-		"relationships": service.relationship_graph(), "function": FUNCTIONS.get(npc_id, []).duplicate()}
-	# 资料与话题只在阅读对应页面时查询，不进入逐帧打字路径。
-	if section in ["profile", "relationships"] and not state.dialogue.get("active", false):
-		state["profile"] = service.character_profile(npc_id) if service.has_method("character_profile") else {}
-	if section == "topics" and not state.dialogue.get("active", false):
-		state["topics"] = service.conversation_topics(npc_id) if service.has_method("conversation_topics") else []
+		"dialogue": dialogue, "confirmation": confirmation.duplicate(true), "feedback": feedback,
+		"relay": Catalog.snapshot_npc(_relay_host).get("display_name", ""), "recipient":"", "program":"",
+		"events":[], "gifts":{}, "requests": npc.get("requests", []), "relationships":[],
+		"function": [career, npc.service_label] if not career.is_empty() else []}
+	# Don't enumerate the entire bag, stories and relationships on every typed line.
+	if dialogue.get("active", false): return state
+	match section:
+		"home":
+			state.can_gift = service.can_offer_gift(npc_id)
+			state.greeting = greeting()
+			if npc.has("shop_id") and counter_query.is_valid():
+				var tip := str(counter_query.call(npc.shop_id, npc_id))
+				if not tip.is_empty(): state.greeting += "\n" + tip
+		"chat":
+			var recipient := _recipient()
+			if not recipient.is_empty(): state.recipient = Catalog.snapshot_npc(recipient).display_name
+			if _chat_progress.get(npc_id) == "program":
+				state.invitation = Visits.line(npc_id, "after_program")
+			else:
+				state.invitation = Visits.line(npc_id, "invitation")
+				state.program = Visits.line(npc_id, "join")
+		"profile": state["profile"] = service.character_profile(npc_id)
+		"relationships":
+			state.relationships = service.relationship_graph()
+			state.events = service.list_events(npc_id)
+		"topics": state["topics"] = service.conversation_topics(npc_id) if service.has_method("conversation_topics") else []
+		"events": state.events = service.list_events(npc_id)
+		"gifts": state.gifts = service.gift_options(npc_id)
 	return state
 
 func greeting() -> String:
-	var npc: Dictionary = service.npc_snapshot(npc_id)
-	if npc.has("shop_id"):
-		return "今天的花种和花材都在这里，慢慢看看吧。" if npc.shop_id == "shop_flower" else "今天的库存还有这些，看看吧。"
-	return {"npc_luo_yan":"船的事有什么要问的？咱们慢慢说。", "npc_mu_he":"想种点什么？我陪你看看。",
-		"npc_ji_chen":"东西都理好了，有什么需要我帮忙的？", "npc_nan_zhi":"木屋住得挤了？我能帮你把卧室往后扩。先看看报价，点头了我再开工。",
-		"npc_bai_shi":"灯还亮着呢。想听故事，还是翻翻旧记录？"}.get(npc_id, "你好呀，要一起聊会儿吗？")
+	return service.welcome(npc_id) if service.has_method("welcome") else "你好呀，要一起聊会儿吗？"
 
-## 命令表是UI的唯一入口，旧按钮携带的npc/session戳不得作用到新会话。
+func _chat() -> Dictionary:
+	if not service.has_talked(npc_id): return service.start_npc_dialogue(npc_id, "intro")
+	var result := {"ok": true}
+	if not _chat_progress.has(npc_id): result = service.start_npc_dialogue(npc_id, "daily")
+	if result.ok: section = "chat"
+	return result
+
+func _answer(result: Dictionary, action: String) -> String:
+	if not result.get("ok", false): return str(result.get("reason", "这会儿不方便。"))
+	if action != "confirm" or result.get("already", false): return ""
+	var key := "thanks"
+	if result.has("taste"):
+		match result.taste:
+			"love": key = "favorite"
+			"dislike", "hate": key = "decline"
+			_: key = ""
+	var reply := Visits.line(npc_id, key) if not key.is_empty() else "谢谢你，特地给我带了%s。" % item_label(result.item_id)
+	return "%s\n%s  ·  亲近度 %+d" % [reply, "礼物已送达" if result.has("taste") else "请求已交付", int(result.delta)]
+
 func command(action: String, payload: Dictionary = {}) -> Dictionary:
 	if not is_modal() or service == null or _executing: return {"ok": false, "reason": "会话不可用"}
 	if payload.has("npc_id") and payload.npc_id != npc_id: return {"ok": false, "reason": "过期面板"}
-	if action == "back":
-		back()
+	if action in ["back", "close"]:
+		if action == "back": back()
+		else: cancel()
 		return {"ok": true}
-	if action == "close":
-		cancel()
-		return {"ok": true}
+	if _voice_only and action != "advance": return {"ok": false, "reason": "这里只能隔水说话"}
+	if _archive and action not in ["advance", "choice"]: return {"ok":false, "reason":"档案只供回看"}
 	var dialogue: Dictionary = service.dialogue_state()
-	# 档案等显式阅读入口可以中止入场对白；服务操作必须等对白完整结束。
-	if action in ["home", "profile", "topics", "events", "gifts", "requests", "relationships", "services", "event"] and dialogue.get("active", false):
+	if dialogue.get("active", false) and (action in SECTIONS or action == "event"):
 		service.close_dialogue()
 		dialogue = service.dialogue_state()
 	var result := {"ok": false, "reason": "当前操作不可用"}
 	_executing = true
 	if dialogue.get("active", false):
 		var serial := int(payload.get("session_id", -1))
-		if serial != int(dialogue.session_id):
-			result = {"ok": false, "reason": "过期对白"}
+		if serial != int(dialogue.session_id): result = {"ok": false, "reason": "过期对白"}
 		elif action == "advance": result = service.advance_dialogue(serial)
 		elif action == "choice": result = service.choose_dialogue(str(payload.get("id", "")), serial)
 	elif not confirmation.is_empty():
@@ -123,49 +197,60 @@ func command(action: String, payload: Dictionary = {}) -> Dictionary:
 			var pending := confirmation.duplicate(true)
 			confirmation.clear()
 			if pending.kind == "gift": result = service.give_gift(npc_id, pending.id)
-			elif pending.kind == "request": result = service.fulfill_request(pending.id)
-	elif action in ["home", "chat", "profile", "topics", "events", "gifts", "requests", "relationships", "services"]:
-		section = action
+			elif pending.kind == "request": result = service.fulfill_request(pending.id, pending.alternative)
+	elif action == "chat" and section == "home":
+		result = _chat()
+	elif action in SECTIONS:
+		section = "home" if action == "services" else action
 		result = {"ok": true}
+	elif action == "relay" and section == "chat":
+		var recipient := _recipient()
+		if not recipient.is_empty():
+			_relay_host = npc_id
+			npc_id = recipient
+			section = "home"
+			result = {"ok":true}
+	elif action == "program" and section == "chat" and _chat_progress.get(npc_id) != "program" and service.has_method("start_program"):
+		result = service.start_program(npc_id)
 	elif action == "topic" and section == "topics":
-		if service.has_method("start_topic"):
-			result = service.start_topic(npc_id, str(payload.get("id", "")))
-		else:
-			result = {"ok": false, "reason": "这段闲聊还没准备好"}
+		result = service.start_topic(npc_id, str(payload.get("id", "")))
 	elif action == "talk":
 		var npc: Dictionary = service.npc_snapshot(npc_id)
 		result = service.start_npc_dialogue(npc_id, "intro" if int(npc.runtime.last_talk_day) < 1 else "daily")
 	elif action == "event":
 		for event in service.list_events(npc_id):
-			if event.id == str(payload.get("id", "")):
-				result = service.start_event(event.id, bool(event.completed))
+			if event.id == str(payload.get("id", "")): result = service.start_event(event.id, bool(event.completed))
 	elif action == "gift":
 		var options: Dictionary = service.gift_options(npc_id)
 		for item in options.get("items", []):
 			if item.item_id == str(payload.get("id", "")) and item.available:
-				confirmation = {"kind": "gift", "id": item.item_id, "text": "送出 %s × 1？" % item_label(item.item_id)}
+				confirmation = {"kind":"gift", "id":item.item_id, "text":"送出 %s × 1？" % item_label(item.item_id)}
 				result = {"ok": true}
 	elif action == "request":
 		for request in service.list_requests(npc_id):
-			if request.id == str(payload.get("id", "")) and request.can_fulfill:
-				confirmation = {"kind": "request", "id": request.id, "text": "确认交付「%s」所需物品？" % request.get("title", request.id)}
+			if request.id != payload.get("id"): continue
+			for option in request.options:
+				if not option.available or option.alternative != payload.get("alternative", false): continue
+				confirmation = {"kind":"request", "id":request.id, "alternative":option.alternative,
+					"text":"「%s」\n交付 %s？" % [request.title, option.price]}
 				result = {"ok": true}
 	elif action == "vendor":
 		var id := npc_id
 		if service.npc_snapshot(id).has("shop_id"):
-			# 先撤销NPC模态，再让Main的vendor_requested打开商店，避免关闭信号反盖商店。
 			cancel()
 			result = service.request_vendor(id)
 	elif action == "function":
-		var entry: Array = FUNCTIONS.get(npc_id, [])
-		if not entry.is_empty():
+		var career := str(service.npc_snapshot(npc_id).get("career_id", ""))
+		if not career.is_empty():
 			var id := npc_id
 			cancel()
-			action_requested.emit(id, str(entry[0]))
+			action_requested.emit(id, career)
 			result = {"ok": true}
 	_executing = false
+	if result.get("completed", false):
+		if _voice_only or _archive: cancel()
+		elif result.get("kind") in ["daily", "program"]: _chat_progress[npc_id] = result.kind
 	if is_modal():
-		feedback = str(result.get("reason", "")) if not result.get("ok", false) else ("已完成" if result.get("completed", false) else "")
-		if result.get("ok", false) and action == "confirm": feedback = "礼物已送达" if section == "gifts" else "请求已交付"
+		feedback = _answer(result, action)
 		changed.emit()
 	return result

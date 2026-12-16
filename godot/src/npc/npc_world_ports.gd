@@ -98,13 +98,33 @@ func resolve(anchor_id: String, npc: Dictionary, world: Dictionary, action: Stri
 	_resolved[key] = target
 	return target
 
-func path(start: Vector3, target: Dictionary) -> Array:
+## The garden navigation mesh follows the soil. Raised rims and timber floors
+## support the capsule higher up. Only accept an actual upward contact at this XZ;
+## never turn an adjacent wall or a different storey into a route.
+static func feet_on_scene(body: CharacterBody3D, point: Vector3) -> Vector3:
+	var test := KinematicCollision3D.new()
+	var start := Transform3D(Basis.IDENTITY, point + Vector3.UP * 0.48)
+	if not body.test_move(start, Vector3.DOWN * 0.60, test, body.safe_margin, true): return Vector3.INF
+	if test.get_normal().y < cos(body.floor_max_angle): return Vector3.INF
+	return start.origin + test.get_travel()
+
+static func supported(body: CharacterBody3D, ground) -> bool:
+	var floor_point: Vector3 = ground.surface_point(body.global_position)
+	if not floor_point.is_finite(): return false
+	if absf(floor_point.y - body.global_position.y) <= 0.3: return true
+	if not ground.get("scene_collision"): return false
+	return feet_on_scene(body, floor_point).distance_to(body.global_position) <= 0.06
+
+func path(start: Vector3, target: Dictionary, body: CharacterBody3D = null) -> Array:
 	metrics.pathfinding += 1
 	var ground: Variant = target.get("ground")
 	if not is_instance_valid(ground) or not ground.has_method("surface_point"): return []
 	var goal: Vector3 = ground.surface_point(target.position)
 	var support: Vector3 = ground.surface_point(start)
-	if not goal.is_finite() or not support.is_finite() or support.distance_to(start) > 0.3: return []
+	if not goal.is_finite() or not support.is_finite(): return []
+	if support.distance_to(start) > 0.3 and (body == null or not supported(body, ground)): return []
+	# Route on the floor mesh even when the capsule is resting on a raised rim.
+	if body != null and ground.get("scene_collision"): start = support
 	var space: Variant = target.get("ground_space")
 	if is_instance_valid(space) and space.has_method("native_route"):
 		return space.native_route(start, goal)

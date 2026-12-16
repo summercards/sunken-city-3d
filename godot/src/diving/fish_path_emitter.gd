@@ -223,8 +223,20 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
-	if autonomous and is_visible_in_tree():
-		sample(_clock + delta)
+	if not autonomous or not is_visible_in_tree():
+		return
+	# 整条路线都落在视锥之外时只推进时钟，免去逐鱼采样、LOD 和实例上传。
+	# 复用上一帧的完整路线包围盒，额外留一个身位，转镜重新入画时按绝对时钟恢复。
+	var camera := get_viewport().get_camera_3d()
+	if camera != null and not _instances.is_empty() and _instances[0].custom_aabb.has_volume():
+		var bounds := global_transform * _instances[0].custom_aabb
+		var center := bounds.get_center()
+		var extent := bounds.size * 0.5
+		for plane: Plane in camera.get_frustum():
+			if plane.distance_to(center) > plane.normal.abs().dot(extent) + 1.5:
+				_clock += delta
+				return
+	sample(_clock + delta)
 
 
 func _resolve_path() -> Path3D:
@@ -242,7 +254,7 @@ func _ensure_built() -> void:
 	_built = true
 	_material = ShaderMaterial.new()
 	_material.shader = SWIM_SHADER
-	SpeciesLib.apply(_material, species)
+	_apply_species()
 
 	# 三档 LOD 各一个 MultiMeshInstance3D，逐档一个 draw call。
 	for index in 3:
@@ -254,7 +266,9 @@ func _ensure_built() -> void:
 		multimesh.mesh = FishMeshes.mesh(index)
 		node.multimesh = multimesh
 		node.material_override = _material
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# 仅近景投影，三档鱼都接收建筑和礁石的阴影。
+		node.cast_shadow = (GeometryInstance3D.SHADOW_CASTING_SETTING_ON if index == 0
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 		node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		node.extra_cull_margin = 8.0
 		add_child(node)
@@ -263,10 +277,15 @@ func _ensure_built() -> void:
 	_rebuild_agents()
 
 
+func _apply_species() -> void:
+	SpeciesLib.apply(_material, species)
+	_material.set_shader_parameter("gold_scales", species in ["sunset_butterfly", "gold_anthias"])
+
+
 func _rebuild_if_ready() -> void:
 	if _built:
 		if _material != null:
-			SpeciesLib.apply(_material, species)
+			_apply_species()
 		_rebuild_agents()
 		sample(_clock)
 
@@ -471,18 +490,23 @@ func _drift_scale() -> float:
 	return clampf(body_length / 0.34, 0.35, 3.5)
 
 
-## 一群鱼**共用**的「群帧」：曲线采样 + 群心漂移 + 朝向基。
-##
-## ⚠️⭐⭐ `sample()` 原本对**每条鱼**各调一次 `Curve3D.sample_baked_with_rotation()`，
-## 但下面这些量**只依赖 school，同群成员完全相同**：`ahead` / 帧 / `basis` /
-## `center_local` / `look`。1407 条鱼每帧做 1407 次曲线采样，实际只需要约 176 次（群数）。
-## 曲线采样是 `sample()` 里最贵的一步，所以这是最大的一笔浪费 ——
-## 优化后省下来的预算才能拿去「把鱼变多」（用户 2026-12-11：「多，然后范围大」）。
-##
-## ⚠️ 数值必须与重构前**逐位一致**：这里只是把共用部分提出来，算式与顺序都没动。
-## `tools/_probe_fish_schools_density.gd` 的输出就是这条约束的回归测试
-## （改完逐行 diff 应为空）。
+## 每个小群只采样两次曲线。发卡弯内外侧的鱼位移不同，不能直接共用群心切线。
+## 用很短的前视估计每条鱼实际轨迹的切向，避免鱼头逆着位移。
+const TURN_LOOKAHEAD := 0.18
+
+
 func _school_frame(school_index: int, time: float) -> Dictionary:
+	var frame := _pose_at(school_index, time)
+	var future := _pose_at(school_index, time + TURN_LOOKAHEAD)
+	# 开放路径的循环重生点不算一次转弯；保持原朝向。
+	var advance: Vector3 = future.origin - frame.origin
+	var speed_mps := float(_schools[school_index]["speed"])
+	if advance.length_squared() < pow(speed_mps * TURN_LOOKAHEAD + 0.10, 2.0):
+		frame["future"] = future
+	return frame
+
+
+func _pose_at(school_index: int, time: float) -> Dictionary:
 	var school: Dictionary = _schools[school_index]
 	var travel := _travel(school, time)
 	var along := fposmod(travel, _length) if loop else clampf(travel, 0.0, _length)
@@ -521,9 +545,7 @@ func _drift_gain() -> float:
 	return minf(1.0, school_radius * 0.35) * _drift_scale()
 
 
-## 用**已算好的群帧**摆一条鱼（`sample()` 的快路径）。
-## `frame` 来自 `_school_frame`，`drift_gain` 来自 `_drift_gain`。
-func _agent_transform_in(agent: Dictionary, frame: Dictionary, drift_gain: float, time: float) -> Transform3D:
+func _agent_point(agent: Dictionary, frame: Dictionary, drift_gain: float, time: float) -> Vector3:
 	# 群内个体小幅游走：让群里的鱼不是死板地保持初始偏移。
 	var agent_wobble := float(agent["wobble"])
 	var drift := Vector3(
@@ -531,12 +553,23 @@ func _agent_transform_in(agent: Dictionary, frame: Dictionary, drift_gain: float
 		sin(time * 0.47 + agent_wobble * 1.7) * 0.11,
 		sin(time * 0.39 + agent_wobble * 2.3) * 0.16) * drift_gain
 	var local: Vector3 = (frame["center_local"] as Vector3) + (agent["local"] as Vector3) + drift
-	var position: Vector3 = (frame["origin"] as Vector3) + (frame["basis"] as Basis) * local + center_offset
+	return (frame["origin"] as Vector3) + (frame["basis"] as Basis) * local + center_offset
+
+
+func _agent_transform_in(agent: Dictionary, frame: Dictionary, drift_gain: float, time: float) -> Transform3D:
+	var position := _agent_point(agent, frame, drift_gain, time)
+	var look: Basis = frame.look
+	if frame.has("future"):
+		var delta := _agent_point(agent, frame.future, drift_gain, time + TURN_LOOKAHEAD) - position
+		if delta.length_squared() > 0.000001:
+			var direction := delta.normalized()
+			var up := look.y if absf(direction.dot(look.y)) < 0.98 else look.x
+			look = Basis.looking_at(direction, up)
 	var scale := float(agent["scale"])
 	# ⚠️ 体型是**局部**非等比缩放（`look * Basis.from_scale`），不是 `look.scaled(...)`：
 	# `Basis.scaled` 是全局缩放（缩放行 = 按父空间轴向），非等比时会把鱼身扭成斜的；
 	# 只有右乘对角阵才是「沿鱼自己的体侧 / 背腹 / 体长轴」缩放。
-	return Transform3D((frame["look"] as Basis) * Basis.from_scale(_shape * scale), position)
+	return Transform3D(look * Basis.from_scale(_shape * scale), position)
 
 
 func _agent_transform(agent: Dictionary, time: float) -> Transform3D:
@@ -594,8 +627,7 @@ func sample(time: float) -> void:
 
 	# ⚠️⭐⭐ 群帧按群缓存：`ahead` / 曲线采样 / 群心漂移 / 朝向基 / 淡出**全部只依赖群**，
 	# 同群成员算的是同一个值。重构前每条鱼各算一遍（1407 次曲线采样），
-	# 现在每群只算一次（约 176 次）—— 曲线采样是这里最贵的一步。
-	# `_school_frame` 与 `_fade` 保持原算式，逐位不变。
+	# 现在每群只算当前和前视两个时刻。
 	var frames: Array = []
 	var fades: Array = []
 	if _curve != null and _length > 0.01:

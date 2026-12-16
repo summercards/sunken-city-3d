@@ -16,6 +16,8 @@
     "godot/shaders/sleep_iris.gdshader"
   ],
   "verification": [
+    "first-days",
+    "keyboard-farm-loop",
     "sleep-cycle",
     "visual-sleep-cycle",
     "minimum-loop",
@@ -75,3 +77,11 @@ b2-session51/0覆盖三类22:59自动睡醒后closed、旧回调无库存变化�
 床交互与过场代码本身未改；问题在 `restore_world_state` 之后的站位与可达判定。
 套件原先在按钮数组为空时直接 `[0]` 越界、崩到超时，已改为判空并 `quit(1)` 并输出拾取节点与可达原因。
 登记头保持 `implemented`。[分诊](../../development/2026-12-05_verified_readiness.md)
+
+## 2026-12-13 · 床边入睡与真实晨报
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-SLEEP-R07 | 床边点击或键盘确认，保留真实圆幕和室内醒来。船上到点停止推进并回家。即使前一天 07:00 前再次睡觉，补结算先调用 Farm 时也按实际生长事件显示晨报，不以第二次被跳过的结果覆盖。空地不提示生长。 | `sleep-cycle`、`visual-sleep-cycle`、`visual-keyboard-farm-loop` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。

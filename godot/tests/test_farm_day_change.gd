@@ -52,10 +52,12 @@ func run() -> void:
 	economy = root.get_node("Economy")
 	farm = economy.farm
 	economy.inventory.set_count("lettuce_seed", 12)
-	main.restore_world_state({"zone":"zone5","landing":"main","mode":0,"player":[22.0,1.48,16.0],"far_sea":false})
+	main._place_new_traveler()
 	for i in 4: await process_frame
-	var plot: Node3D = main.farm_field.find("platform_plot:3")
-	check(plot != null, "aqua platform cell available")
+	var plot: Node3D = main.farm_field.find("home_plot")
+	check(plot != null and plot.zone_id == "zone1", "actual home bed available")
+	if plot == null:
+		quit(1); return
 
 	# --- 核心：12:00 浇水 → 睡一觉 → 06:00 醒来就是新的一天 ---
 	clock.from_dict({"day":10,"seconds":12.0*3600.0,"day_length":clock.day_length})
@@ -64,31 +66,31 @@ func run() -> void:
 	farm.grow_day = 10
 	check(clear_and_plant(plot), "plant a crop at noon")
 	check(plot.perform("water", "").get("event", "") == "watered", "water it at noon")
-	check(is_equal_approx(float(state_of("platform_plot:3").remaining), 3.0), "three days to harvest at noon")
-	check(is_equal_approx(float(state_of("platform_plot:3").water), 1.0), "soil is wet before sleeping")
+	check(is_equal_approx(float(state_of(plot.plot_id).remaining), 3.0), "three days to harvest at noon")
+	check(is_equal_approx(float(state_of(plot.plot_id).water), 1.0), "soil is wet before sleeping")
 	main.sleep_cycle.request()
 	await wait_sleep()
 	# 醒来这一刻：日期、剩余天数、湿度都必须已经是新状态。
 	check(clock.day == 11 and is_equal_approx(clock.query().hour, 6.0), "wake at 06:00 of day 11")
-	check(is_equal_approx(float(state_of("platform_plot:3").remaining), 2.0),
+	check(is_equal_approx(float(state_of(plot.plot_id).remaining), 2.0),
 		"crop grew one day the moment the player wakes, not at 07:00 (remaining=%.1f)"
-			% float(state_of("platform_plot:3").remaining))
-	check(is_equal_approx(float(state_of("platform_plot:3").water), 0.0), "soil dries out on the same tick")
-	check(farm.status_text("platform_plot:3").contains("还需 2 天"), "status text already reads the new day")
+			% float(state_of(plot.plot_id).remaining))
+	check(is_equal_approx(float(state_of(plot.plot_id).water), 0.0), "soil dries out on the same tick")
+	check(farm.status_text(plot.plot_id).contains("还需 2 天"), "status text already reads the new day")
 	check(plot.current_stage() == 1, "visible stage advances with the same tick")
 
 	# --- 07:00 的出货结算不能把同一天再长一遍 ---
-	var before: float = float(state_of("platform_plot:3").remaining)
+	var before: float = float(state_of(plot.plot_id).remaining)
 	clock.from_dict({"day":11,"seconds":7.0*3600.0,"day_length":clock.day_length})
 	economy.daily.observe(clock.query())
-	check(is_equal_approx(float(state_of("platform_plot:3").remaining), before),
+	check(is_equal_approx(float(state_of(plot.plot_id).remaining), before),
 		"07:00 shipping settlement never grows the same day twice")
 
 	# --- 醒来后马上浇水，07:00 也不能被多长一天 ---
 	check(plot.perform("water", "").get("event", "") == "watered", "water again right after waking")
 	clock.from_dict({"day":11,"seconds":7.05*3600.0,"day_length":clock.day_length})
 	economy.daily.observe(clock.query())
-	check(is_equal_approx(float(state_of("platform_plot:3").remaining), 2.0),
+	check(is_equal_approx(float(state_of(plot.plot_id).remaining), 2.0),
 		"re-watering before 07:00 does not buy an extra growth day")
 
 	# --- 不睡觉、让时间自然走过 07:00 也必须长一天（旧路径不能坏）---
@@ -98,7 +100,7 @@ func run() -> void:
 	economy.daily._last_morning = 11
 	clock.from_dict({"day":12,"seconds":7.2*3600.0,"day_length":clock.day_length})
 	economy.daily.observe(clock.query())
-	check(is_equal_approx(float(state_of("platform_plot:3").remaining), 1.0),
+	check(is_equal_approx(float(state_of(plot.plot_id).remaining), 1.0),
 		"natural time crossing 07:00 still grows exactly one day")
 
 	# --- 缺水那天不长：醒来只清湿度、不扣天数 ---
@@ -108,7 +110,7 @@ func run() -> void:
 	economy.daily._last_morning = 12
 	main.sleep_cycle.request()
 	await wait_sleep()
-	check(is_equal_approx(float(state_of("platform_plot:3").remaining), 1.0),
+	check(is_equal_approx(float(state_of(plot.plot_id).remaining), 1.0),
 		"an unwatered day costs no growth day")
 	check(clock.day == 13, "wake advanced the calendar anyway")
 
@@ -117,10 +119,10 @@ func run() -> void:
 	var snapshot: Dictionary = preload("res://src/save/save_game.gd").encode(main)
 	check(snapshot.economy.farm.get("grow_day", -1) == 13,
 		"save records the growth watermark, not just the display day")
-	var saved_remaining: float = float(snapshot.economy.farm.plots["platform_plot:3"].remaining)
+	var saved_remaining: float = float(snapshot.economy.farm.plots[plot.plot_id].remaining)
 	check(preload("res://src/save/save_game.gd").restore(main, snapshot).get("ok", false), "restore the same save")
 	var replay: Dictionary = farm.advance_to_day(int(snapshot.time.day))
-	check(replay.get("skipped", false) and is_equal_approx(float(state_of("platform_plot:3").remaining), saved_remaining),
+	check(replay.get("skipped", false) and is_equal_approx(float(state_of(plot.plot_id).remaining), saved_remaining),
 		"reloading and re-entering the same day never re-grows")
 
 	# --- 旧档没有 grow_day：按 day 起步，不把存档那天再长一遍 ---

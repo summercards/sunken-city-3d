@@ -20,13 +20,7 @@ const SWIM := {
 ##     摆在 60 m 外的远景里全是同一个大小的点，读不出层次。
 ##   · **色相铺满** 黄 / 橙 / 红 / 玫红 / 紫 / 蓝 / 青 / 绿 / 银白 / 深蓝黑。
 ##   · **体型（`shape`）四个档**：修长 / 标准 / 高身 / 圆胖 —— 见 `body_shape()`。
-##   · **固有色保持（`glow`）**：暖色鱼在水下会被洗成暗褐，见 `apply()` 的注释。
-##
-## ⚠️ 暖色（红 / 玫红 / 橙）只适合浅水层：红光在水里被吸收得最狠，
-## 放到 60 m 以下会被洗成暗褐。所以布置路线时暖色鱼放 y > 50，
-## 冷色（蓝 / 绿 / 银 / 深色）才下到街区那一层 —— 既合物理，也分出了层次。
-## （`glow` 是对这个物理限制的**卡通化补偿**，不是绕过：暖色鱼靠它保住色相，
-## 但仍然不放到深水层 —— 那里即使加发光，红色也会与环境色打架。）
+## 颜色参与场景受光。浅水保留鲜艳暖色，深处由照明和水体吸收自然压低红色。
 const SPECIES := {
 	# ---------------------------------------------------------------- 迷你（0.13–0.15 m）
 	"lemon_tetra": {
@@ -35,7 +29,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.55, 0.10), "stripe": Color(0.10, 0.45, 0.85),
 		"stripe_amount": 0.5, "stripe_frequency": 2.0,
 		"swim": "dart", "length": 0.13,
-		"glow": 0.85,
 		"shape": Vector3(0.80, 0.85, 1.0),
 	},
 	"rose_sprite": {
@@ -44,7 +37,6 @@ const SPECIES := {
 		"fin": Color(0.95, 0.10, 0.36), "stripe": Color(1.0, 0.92, 0.95),
 		"stripe_amount": 0.4, "stripe_frequency": 3.0,
 		"swim": "idle", "length": 0.15,
-		"glow": 0.80,
 		"shape": Vector3(0.85, 1.0, 1.0),
 	},
 	"azure_goby": {
@@ -53,7 +45,6 @@ const SPECIES := {
 		"fin": Color(0.30, 0.86, 0.96), "stripe": Color(0.04, 0.12, 0.40),
 		"stripe_amount": 0.55, "stripe_frequency": 4.0,
 		"swim": "idle", "length": 0.16,
-		"glow": 0.00,
 		"shape": Vector3(1.05, 0.90, 1.0),
 	},
 	# ---------------------------------------------------------------- 小（0.20–0.26 m）
@@ -63,7 +54,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.42, 0.04), "stripe": Color(0.08, 0.08, 0.10),
 		"stripe_amount": 0.85, "stripe_frequency": 2.0,
 		"swim": "idle", "length": 0.20,
-		"glow": 0.85,
 		"shape": Vector3(0.55, 1.28, 1.0),
 	},
 	"gold_anthias": {
@@ -72,7 +62,6 @@ const SPECIES := {
 		"fin": Color(0.62, 0.24, 0.86), "stripe": Color(1.0, 0.45, 0.12),
 		"stripe_amount": 0.4, "stripe_frequency": 3.0,
 		"swim": "cruise", "length": 0.22,
-		"glow": 0.85,
 		"shape": Vector3(0.90, 0.95, 1.0),
 	},
 	"mint_chromis": {
@@ -81,7 +70,6 @@ const SPECIES := {
 		"fin": Color(0.40, 0.94, 0.84), "stripe": Color(0.06, 0.40, 0.50),
 		"stripe_amount": 0.35, "stripe_frequency": 5.0,
 		"swim": "idle", "length": 0.24,
-		"glow": 0.00,
 	},
 	"clown_reef": {
 		"label": "小丑鱼",
@@ -89,7 +77,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.40, 0.06), "stripe": Color(1.0, 1.0, 1.0),
 		"stripe_amount": 0.95, "stripe_frequency": 3.0,
 		"swim": "idle", "length": 0.26,
-		"glow": 0.90,
 	},
 	# ---------------------------------------------------------------- 中（0.30–0.46 m）
 	"violet_anthias": {
@@ -98,7 +85,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.52, 0.30), "stripe": Color(0.42, 0.14, 0.60),
 		"stripe_amount": 0.45, "stripe_frequency": 2.0,
 		"swim": "cruise", "length": 0.30,
-		"glow": 0.55,
 	},
 	"amber_damselfish": {
 		"label": "琥珀雀鲷",
@@ -106,7 +92,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.38, 0.06), "stripe": Color(0.10, 0.24, 0.62),
 		"stripe_amount": 0.0, "stripe_frequency": 4.0,
 		"swim": "cruise", "length": 0.34,
-		"glow": 0.80,
 	},
 	"ocean_angelfish": {
 		"label": "蓝纹神仙鱼",
@@ -114,7 +99,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.84, 0.12), "stripe": Color(0.96, 0.98, 1.0),
 		"stripe_amount": 0.8, "stripe_frequency": 3.0,
 		"swim": "cruise", "length": 0.36,
-		"glow": 0.00,
 		"shape": Vector3(0.55, 1.30, 1.0),
 	},
 	"silver_fusilier": {
@@ -123,7 +107,6 @@ const SPECIES := {
 		"fin": Color(0.96, 0.86, 0.30), "stripe": Color(0.98, 0.78, 0.14),
 		"stripe_amount": 0.55, "stripe_frequency": 1.0,
 		"swim": "dart", "length": 0.38,
-		"glow": 0.00,
 	},
 	"emerald_wrasse": {
 		"label": "翠绿隆头鱼",
@@ -131,7 +114,6 @@ const SPECIES := {
 		"fin": Color(0.98, 0.90, 0.20), "stripe": Color(0.06, 0.30, 0.72),
 		"stripe_amount": 0.5, "stripe_frequency": 2.0,
 		"swim": "cruise", "length": 0.40,
-		"glow": 0.00,
 		"shape": Vector3(1.0, 0.95, 1.0),
 	},
 	"blue_tang": {
@@ -140,7 +122,6 @@ const SPECIES := {
 		"fin": Color(0.98, 0.86, 0.16), "stripe": Color(0.04, 0.08, 0.24),
 		"stripe_amount": 0.75, "stripe_frequency": 1.0,
 		"swim": "cruise", "length": 0.42,
-		"glow": 0.00,
 	},
 	"crimson_snapper": {
 		"label": "深红笛鲷",
@@ -148,7 +129,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.62, 0.10), "stripe": Color(1.0, 0.95, 0.90),
 		"stripe_amount": 0.3, "stripe_frequency": 1.0,
 		"swim": "cruise", "length": 0.46,
-		"glow": 0.90,
 		"shape": Vector3(1.12, 1.10, 1.0),
 	},
 	# ---------------------------------------------------------------- 大（0.68–1.16 m）
@@ -158,7 +138,6 @@ const SPECIES := {
 		"fin": Color(0.96, 0.86, 0.24), "stripe": Color(0.10, 0.34, 0.44),
 		"stripe_amount": 0.35, "stripe_frequency": 6.0,
 		"swim": "dart", "length": 0.68,
-		"glow": 0.00,
 		"shape": Vector3(0.70, 0.68, 1.0),
 	},
 	"midnight_barracuda": {
@@ -167,7 +146,6 @@ const SPECIES := {
 		"fin": Color(0.16, 0.56, 0.72), "stripe": Color(0.70, 0.84, 0.92),
 		"stripe_amount": 0.5, "stripe_frequency": 7.0,
 		"swim": "dart", "length": 0.82,
-		"glow": 0.00,
 		"shape": Vector3(0.52, 0.50, 1.0),
 	},
 	"silver_kingfish": {
@@ -176,7 +154,6 @@ const SPECIES := {
 		"fin": Color(1.0, 0.82, 0.14), "stripe": Color(0.22, 0.34, 0.52),
 		"stripe_amount": 0.4, "stripe_frequency": 1.0,
 		"swim": "cruise", "length": 1.16,
-		"glow": 0.00,
 		"shape": Vector3(0.62, 0.62, 1.0),
 	},
 }
@@ -233,20 +210,7 @@ static func swim_rate(id: String) -> float:
 	return clampf(pow(0.34 / maxf(length, 0.01), 0.6), 0.35, 1.6)
 
 
-## 把预设写进一份 ShaderMaterial。逐鱼种一份材质（17 份），不按个体建材质。
-##
-## ⚠️ `color_preserve` 是**固有色保持**，不是「发光」：
-## 12-10 实拍里暖色鱼全被水色洗掉了 —— 深红笛鲷读成暗红褐、琥珀雀鲷读成暗橙、
-## 落日蝶鱼读成芥末黄。根因是水下太阳光偏青、红通道本来就少，
-## 暖色只靠 `ALBEDO × 引擎光照` 拿不到足够的红。
-##
-## 口径：暖色鱼给 0.55–0.90，冷色鱼（银 / 蓝 / 绿 / 青 / 深色）给 0。
-## 冷色本来就读得清楚，再加会变成不受环境影响的发光体、失去体积感。
-## 这是卡通口径（与「身体色往高饱和推、腹部留白」同向），不是物理写实。
-##
-## ⚠️ 0.30–0.45 实测不够：`tools/_probe_fish_color.gd` 量化出来主色饱和度只保住三到六成
-## （金花鮨 32%、深红笛鲷 44%）。上调到 0.55–0.90 后保住 58%–80%。
-## ⚠️ 别再往上抬：glow 超过 1 鱼就成了不受环境影响的发光体，逆光面也亮。
+## 每条路径的三个细节级别共用一份材质。鱼种表只提供反射色和运动参数。
 static func apply(mat: ShaderMaterial, id: String) -> void:
 	var species := get_species(id)
 	var swim := get_swim(id)
@@ -256,7 +220,6 @@ static func apply(mat: ShaderMaterial, id: String) -> void:
 	mat.set_shader_parameter("stripe_color", species["stripe"])
 	mat.set_shader_parameter("stripe_amount", float(species["stripe_amount"]))
 	mat.set_shader_parameter("stripe_frequency", float(species["stripe_frequency"]))
-	mat.set_shader_parameter("color_preserve", float(species.get("glow", 0.0)))
 	mat.set_shader_parameter("swim_cycles", float(swim["cycles"]))
 	mat.set_shader_parameter("swim_period", float(swim["period"]) / swim_rate(id))
 	mat.set_shader_parameter("swim_amp", float(swim["amp"]))

@@ -5,7 +5,7 @@ class_name DiveAir
 ## 旧版潜水没有成本 —— 想潜多久潜多久，宝箱列成一张清单挨个点。
 ## 现在氧气由深度和实际运动负荷共同消耗：悬停、巡航、冲刺形成清晰取舍，头灯不再因可读性被迫关闭。
 ## 工具动作只有内容事务显式标记时才增加极小成本，不按按键意图或镜头状态误扣。
-## 正式潜水不在水下换气，返回海面后才恢复，避免贴近水面无限续航。
+## 正式潜水仅允许有限的补给点或携带瓶换气，水面附近不会自动回血。
 ## 氧气归零不会直接扣资源，而是**强制上浮**并留一段「需要缓一缓」的冷却，
 ## 让失败有代价但不必惩罚过重。
 
@@ -33,6 +33,7 @@ const WARN_LOW := 0.35
 const WARN_CRIT := 0.15
 
 var air := MAX
+var regulator := false
 var lamp := true
 ## 水下首版不换气；离开 runtime 后由 Session/海面状态恢复为 true。
 var surface_refill_enabled := true
@@ -69,7 +70,7 @@ func drain_rate(depth: float, moving: bool, sprint: bool, tool_active := false) 
 	var rate := BASE_RATE * (1.0 + normalized_depth * DEPTH_RATE) * depth_step_factor(depth) * movement_factor
 	if tool_active:
 		rate += TOOL_COST
-	return rate
+	return rate * (0.74 if regulator else 1.0)
 
 
 ## 50 米以内为 0 档；50–70 米 1 档、70–90 米 2 档，依此类推。
@@ -124,6 +125,7 @@ func update(delta: float, depth: float, moving: bool, sprint: bool, tool_active 
 
 ## 水面补给（读档 / 重新下潜时用）。
 func refill() -> void:
+	regulator = false
 	air = MAX
 	low_warned = false
 	crit_warned = false
@@ -141,3 +143,12 @@ func summary() -> String:
 	if emptied:
 		return "氧气耗尽"
 	return "氧气 %d%%%s" % [pct, " · 头灯开" if lamp else ""]
+
+## A finite supply cannot revive a forced return or raise the capacity.
+func replenish(amount: float) -> float:
+	if emptied or air <= 0.0 or not is_finite(amount) or amount <= 0: return 0.0
+	var before := air
+	air = minf(MAX, air + amount)
+	if ratio() > WARN_CRIT: crit_warned = false
+	if ratio() > WARN_LOW: low_warned = false
+	return air - before

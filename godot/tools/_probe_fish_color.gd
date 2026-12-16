@@ -15,7 +15,7 @@ extends SceneTree
 ## （黄身紫鳍）肉眼读得非常清楚，整鱼平均却只有 32% 保持率，于是被判红。
 ## 和「成群度不能只量平均最近邻」是同一个坑：**平均值抹掉了分布**。
 ##
-## ⚠️ 只对**暖色**鱼做硬判据：冷色（银 / 蓝 / 绿 / 青）本来就读得清，不给发光。
+## ⚠️ 只对**暖色**鱼做硬判据：依据鱼种的身体底色识别暖色，不依赖材质亮度。
 ## 而且冷色的固有色饱和度本来就很低（银白 0.34），饱和度保持率对它们没意义。
 
 const PATH := "res://scenes/underwater/sunroom_region.tscn"
@@ -69,7 +69,8 @@ func _freeze_world() -> void:
 	if atmosphere != null:
 		atmosphere.set("autonomous", false)
 		atmosphere.call("sample", 0.001)
-	_scene.call("sample_underwater_optical_time", 0.001)
+	_scene.call("sample_underwater_optical_time", FREEZE_TIME)
+	preload("res://src/diving/uw_materials.gd").freeze_time(FREEZE_TIME)
 
 
 func _visible_world(emitter: Node) -> Array[Transform3D]:
@@ -111,6 +112,7 @@ func _capture(eye: Vector3, target: Vector3, file_name: String) -> Image:
 	_camera.global_position = eye
 	_camera.look_at(target)
 	_camera.make_current()
+	_scene.call("_update_underwater_view")
 	for emitter in _emitters:
 		emitter.call("sample", FREEZE_TIME)
 	for i in 6:
@@ -232,7 +234,7 @@ func run() -> void:
 		var species_id := String(emitter.get("species"))
 		var species: Dictionary = SpeciesLib.get_species(species_id)
 		var body: Color = species["body"]
-		var glow := float(species.get("glow", 0.0))
+		var warm := body.r > body.b and body.r >= body.g and body.s > 0.35
 		var world: Array[Transform3D] = _visible_world(emitter)
 		if world.is_empty():
 			continue
@@ -252,9 +254,10 @@ func run() -> void:
 		if is_inf(eye.x):
 			continue
 		var on_image := await _capture(eye, focus.origin, "%s_on" % route_name)
-		_paths.visible = false
+		# 邻近路线可能是不同鱼种；只切换当前发射器，避免把其他鱼色算进分母。
+		emitter.hide()
 		var off_image := await _capture(eye, focus.origin, "")
-		_paths.visible = true
+		emitter.show()
 		var stats: Dictionary = _fish_pixels(on_image, off_image, body)
 		var all_count: int = stats["all_count"]
 		var body_count: int = stats["body_count"]
@@ -265,12 +268,12 @@ func run() -> void:
 		var colored_share := float(body_count) / float(all_count)
 		var keep := shot.s / maxf(body.s, 0.001)
 		var drift := _hue_gap(shot.h * 360.0, body.h * 360.0)
-		print("[fish-color] %-16s %-18s 固有色 h=%3.0f s=%.2f | 主色 h=%3.0f s=%.2f 保持 %.0f%% 漂移 %4.1f° | 主色占 %3.0f%% | glow=%.2f 像素=%d/%d" % [
+		print("[fish-color] %-16s %-18s 固有色 h=%3.0f s=%.2f | 主色 h=%3.0f s=%.2f 保持 %.0f%% 漂移 %4.1f° | 主色占 %3.0f%% | 像素=%d/%d" % [
 			route_name, species_id, body.h * 360.0, body.s, shot.h * 360.0, shot.s,
-			keep * 100.0, drift, colored_share * 100.0, glow, body_count, all_count])
+			keep * 100.0, drift, colored_share * 100.0, body_count, all_count])
 		# 冷色鱼只记录、不设硬判据：它们的固有色饱和度本来就很低（银白 0.34），
 		# 饱和度保持率对它们没有意义。
-		if glow <= 0.0:
+		if not warm:
 			continue
 		warm_checked += 1
 		if keep < worst_keep:

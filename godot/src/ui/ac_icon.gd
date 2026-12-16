@@ -2,6 +2,7 @@ extends Button
 ## Procedural icon tile. All state here is presentation-only.
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const ItemDB = preload("res://src/inventory/item_db.gd")
+const FlowerSymbol = preload("res://src/ui/flower_symbol.gd")
 const FishSymbol = preload("res://src/ui/fish_symbol.gd")
 const INK := Cozy.INK
 const BLUE := Color("#4E9FC4")
@@ -194,6 +195,9 @@ func _draw_symbol(id: String, p: Vector2) -> void:
 	if FishSymbol.handles(id):
 		FishSymbol.draw(self, id, p)
 		return
+	if FlowerSymbol.handles(id):
+		FlowerSymbol.draw(self, id, p)
+		return
 	if ItemDB.is_keepsake(id):
 		var tint := ItemDB.color(id)
 		_box(Rect2(p - Vector2(25, 25), Vector2(50, 50)), tint, 13)
@@ -246,19 +250,7 @@ func _draw_symbol(id: String, p: Vector2) -> void:
 			_box(Rect2(p+Vector2(-16,-21),Vector2(32,9)),bloom,2)
 			_circle(p+Vector2(0,6),13,Color(bloom,0.35))
 			draw_line(p+Vector2(0,18),p+Vector2(0,-2),Color("#45876b"),3,true)
-			_petal_ring(p+Vector2(0,3),bloom,6,5)
-		# 花材与成束鲜花：五瓣小花，花色来自物品表，不另存一套配色。
-		"flower_blue", "flower_sun", "flower_coral", "flower_bundle":
-			var petal := ItemDB.color(id)
-			var stems := 1 if id == "flower_bundle" else 0
-			if stems == 0:
-				draw_line(p+Vector2(0,26),p+Vector2(0,2),Color("#45876b"),4,true)
-				draw_line(p+Vector2(0,12),p+Vector2(-12,2),Color("#629c67"),3,true)
-			_petal_ring(p if stems == 0 else p+Vector2(-8,-4),petal,9,5)
-			_petal_ring(p+Vector2(11,-9),petal if id != "flower_bundle" else ItemDB.color("flower_sun"),8,5)
-			if id == "flower_bundle":
-				draw_line(p+Vector2(-9,14),p+Vector2(10,24),Color("#d59bdc"),4,true)
-				draw_line(p+Vector2(-6,20),p+Vector2(3,25),Color("#c98ccf"),3,true)
+			FlowerSymbol.ring(self, p+Vector2(0,3), bloom, 6)
 		"flower_ribbon":
 			var silk := ItemDB.color(id)
 			_polygon(PackedVector2Array([p+Vector2(-26,-10),p+Vector2(-2,-2),p+Vector2(-26,10)]),silk)
@@ -323,13 +315,6 @@ func _draw_symbol(id: String, p: Vector2) -> void:
 
 func _circle(center: Vector2, radius: float, color: Color) -> void:
 	draw_circle(center,radius,color,true,-1.0,true)
-
-## 花瓣环绕的小花：先铺花瓣再叠奶白花心，任何花色都能看清轮廓。
-func _petal_ring(center: Vector2, color: Color, radius: float, petals: int) -> void:
-	for i in petals:
-		var angle := TAU * i / petals - PI / 2
-		_circle(center+Vector2(cos(angle),sin(angle))*radius*0.62,radius*0.6,color)
-	_circle(center,radius*0.42,Color("#fff3d0"))
 
 func _polygon(points: PackedVector2Array, color: Color) -> void:
 	draw_colored_polygon(points,color)

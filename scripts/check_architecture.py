@@ -17,6 +17,7 @@ RULES = [
     'navigation/water_navigation.gd', 'save/save_game.gd', 'save/snapshot_registry.gd',
     'npc/npc_catalog.gd', 'npc/npc_service.gd', 'npc/npc_relationship_graph.gd',
     'npc/npc_schedule_resolver.gd', 'npc/npc_dialogue_runner.gd', 'npc/npc_save_codec.gd',
+    'npc/npc_visits.gd', 'npc/npc_story_guide.gd', 'npc/npc_careers.gd',
     'shop/shop_catalog.gd', 'shop/shop_service.gd',
 ]
 # These two existing scripts are development probes, not loaded by the game.

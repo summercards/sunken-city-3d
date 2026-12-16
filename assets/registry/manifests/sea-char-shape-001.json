@@ -1,23 +1,53 @@
 {
   "asset_id": "SEA-CHAR-SHAPE-001",
   "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-SHAPE-001",
-  "version": "v004",
+  "version": "v007",
   "source": "godot/src/avatar/avatar_morphology.gd",
   "runtime_path": "godot/src/avatar/avatar_morphology.gd",
   "authored_files": [
     {
       "path": "godot/src/avatar/avatar_morphology.gd",
-      "sha256": "d6410d69084c48825560178b6ad01158c2411b3804fe885fea59faf91c390c44"
+      "sha256": "8bf78808ab115bde228a7ca83e76d15ca28a81956f9a032328892f9c415851e1",
+      "previous_sha256": "8c7d5c3e4d936260e2e597350e800878c26b517fe58b3fdadaa3e21dddb4988d"
     },
     {
       "path": "art_source/characters/avatar/v006/shoulder_contract.json",
       "sha256": "14815a9e58ed5d5d2152f4ed52ab26ec9b2fe305b9d673c2ab8539fa75eaf34b"
     }
   ],
-  "verification": "docs/development/2026-11-03_avatar_low_shoulders.md",
+  "verification": "docs/development/2026-12-15_avatar_unified.md",
   "source_type": "original Godot procedural source and deterministic Pillow-authored PNG masks; no Blender/GLB",
   "units": "metres / +Y up / +Z forward / root scale 1",
   "external_game_assets_used": false,
-  "self_verification": "actual mesh and skinned vertices, mixed extremes, dense action samples, real renderer and real UI input",
-  "shoulder_contract": "art_source/characters/avatar/v006/shoulder_contract.json"
+  "self_verification": "2026-12-15 SEA-AVATAR-R35: 开放领口与下摆，四体型共用固定拓扑，捏人按体型拟合。",
+  "shoulder_contract": "art_source/characters/avatar/v006/shoulder_contract.json",
+  "revision_history": [
+    {
+      "version": "v004",
+      "verification": "docs/development/2026-11-03_avatar_low_shoulders.md",
+      "authored_files": [
+        {
+          "path": "godot/src/avatar/avatar_morphology.gd",
+          "sha256": "8c7d5c3e4d936260e2e597350e800878c26b517fe58b3fdadaa3e21dddb4988d",
+          "previous_sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6"
+        },
+        {
+          "path": "art_source/characters/avatar/v006/shoulder_contract.json",
+          "sha256": "14815a9e58ed5d5d2152f4ed52ab26ec9b2fe305b9d673c2ab8539fa75eaf34b"
+        }
+      ],
+      "self_verification": "actual mesh and skinned vertices, mixed extremes, dense action samples, real renderer and real UI input"
+    },
+    {
+      "version": "v005",
+      "source_sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6",
+      "verification": "docs/development/2026-11-05_character_scale_150.md"
+    },
+    {
+      "version": "v006",
+      "source_sha256": "8c7d5c3e4d936260e2e597350e800878c26b517fe58b3fdadaa3e21dddb4988d",
+      "verification": "docs/development/2026-12-15_avatar_body.md",
+      "self_verification": "2026-12-15 SEA-AVATAR-R34: 按肩点与胸宽共同求上胸轮廓；四肢分别适配末端体积和肩口。"
+    }
+  ]
 }

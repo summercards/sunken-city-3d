@@ -70882,7 +70882,7 @@
       "version": "v003",
       "stage": "standalone_runtime_verified_provenance_and_production_pending",
       "source": "godot/scenes/underwater/sunroom_region.tscn",
-      "source_sha256": "2cd77b6a1a4cfa1e95e5ab1feeb3bab5561ef05eee0054c1a825f5d9d10190cb",
+      "source_sha256": "c2635b7270f7080143affaa04d2be0da37475e16af934ae571ee30e1c76e375d",
       "source_paths": [
         "godot/scenes/underwater/sunroom_region.tscn",
         "godot/scenes/underwater/sunroom_region/ecology.tscn",
@@ -106561,6 +106561,75 @@
       "runtime_sha256": "d2e250869e8e443411cb08d5e49309afb6e5a9feefedade87f1b67ac11ff7552",
       "prefab_sha256": "bad8b97daa85aa8bf0161f830ab8d3f7d62101f7511bdc11cdd62a25d5426a3a",
       "runtime_version": "v002"
+    },
+    {
+      "asset_id": "SEA-DIVE-ECHO-REEF-001",
+      "name": "浮标声贝与潮汐宝箱",
+      "domain": "scenes",
+      "version": "v001",
+      "asset_key": "echo_reef",
+      "stage": "source_and_export_verified",
+      "runtime_acceptance": "pending",
+      "source": "art_source/scenes/echo_reef/v001/echo_reef.blend",
+      "source_sha256": "2a8cd3d8ed52046565d736a28aa1ef10ac6a2ff81086e14eda1c2b38f192e3c3",
+      "runtime_path": "godot/assets/models/underwater/echo_reef/v001/echo_reef.glb",
+      "runtime_sha256": "d0c3db98a0654119f6454a659b904038d96d82d75eef4b50f7393b90f228b73a",
+      "prefab": "godot/scenes/underwater/echo_reef/echo_reef.tscn",
+      "prefab_sha256": "737f39de25f578fda7cc170191a30024c7c17979fc72dfe68b9856d8c9eca8cd",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "license": "original_project_geometry_and_procedural_sound",
+      "manifest": "assets/registry/manifests/echo_reef/sea-dive-echo-reef-001.json",
+      "consumer_features": [
+        "SEA-DIVE"
+      ]
+    },
+    {
+      "asset_id": "SEA-DIVE-OXYGEN-VENT-001",
+      "name": "海岩补氧裂缝",
+      "domain": "scenes",
+      "version": "v001",
+      "asset_key": "oxygen_vent",
+      "stage": "source_and_export_verified",
+      "runtime_acceptance": "pending",
+      "source": "art_source/scenes/dive_supplies/v001/oxygen_vent.blend",
+      "source_sha256": "71358f92af846ea9639da519b6847dfc1ed05b8362599fb23b3e41abff91a17f",
+      "runtime_path": "godot/assets/models/underwater/dive_supplies/v001/oxygen_vent.glb",
+      "runtime_sha256": "f37fc1224757858cf132d12f83a4842b12d2394fd6d14b1a47a8c95472cfa6e9",
+      "prefab": "godot/scenes/underwater/dive_supplies/oxygen_vent.tscn",
+      "prefab_sha256": "a753ff1f32fd4a6e564c8903b50c64514ce6c843a811d69a8851ba63b97b8632",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "license": "original_project_geometry_and_procedural_oxygen_bubbles",
+      "manifest": "assets/registry/manifests/dive_supplies/sea-dive-oxygen-vent-001.json",
+      "consumer_features": [
+        "SEA-DIVE"
+      ]
+    },
+    {
+      "asset_id": "SEA-DIVE-SUPPLY-CASE-001",
+      "name": "复古救援箱与本次下潜装备",
+      "domain": "scenes",
+      "version": "v001",
+      "asset_key": "dive_supply_case",
+      "stage": "source_and_export_verified",
+      "runtime_acceptance": "pending",
+      "source": "art_source/scenes/dive_supplies/v001/supply_case.blend",
+      "source_sha256": "7303dffc2625df5cba8e984458c03610c42548c90c3a20382ab7380d75b336ae",
+      "runtime_path": "godot/assets/models/underwater/dive_supplies/v001/supply_case.glb",
+      "runtime_sha256": "e39980a5142657f35e2248c5436fc5ed979bd46ebde86be86e9382dd1caa63a3",
+      "prefab": "godot/scenes/underwater/dive_supplies/supply_case.tscn",
+      "prefab_sha256": "024835d654ebafc59465aa89d80f1f9a95234f54db3a604cb450952caf1a5c8f",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "license": "original_project_geometry",
+      "manifest": "assets/registry/manifests/dive_supplies/sea-dive-supply-case-001.json",
+      "consumer_features": [
+        "SEA-DIVE"
+      ]
     }
   ]
 }

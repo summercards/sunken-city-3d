@@ -1,5 +1,5 @@
 extends TextureRect
-## 图标宿主：有手绘贴图就显示贴图，没有就按 `kind` 现画（目前只有鱼种）。
+## 图标宿主：有手绘贴图就显示贴图，没有就按 `kind` 现画（花材与鱼种）。
 ##
 ## 继承 TextureRect 而不是 Control：宿主原本就是 TextureRect（`expand_mode` /
 ## `stretch_mode` 的缩放规则、白底剪影着色都要它），只需要在没贴图时补一层自绘。
@@ -9,6 +9,7 @@ extends TextureRect
 ## `fish_symbol.gd` 程序化绘制。图鉴格子与详情页原来直接用 TextureRect，
 ## 结果 80 种鱼在图鉴里是空白图标（2026-12-09 实测发现的缺口）。
 const Art := preload("res://src/ui/illustrated_icons.gd")
+const FlowerSymbol := preload("res://src/ui/flower_symbol.gd")
 const FishSymbol := preload("res://src/ui/fish_symbol.gd")
 const Cozy := preload("res://src/ui/cozy_ui.gd")
 
@@ -24,15 +25,18 @@ func set_kind(value: String, as_silhouette := false) -> void:
 	silhouette = as_silhouette
 	# 手绘贴图优先；没有再判断是不是程序化鱼图标，都没有就退到动作剪影。
 	var art: Texture2D = Art.texture(kind)
-	if art == null and not FishSymbol.handles(kind):
+	if art == null and not FishSymbol.handles(kind) and not FlowerSymbol.handles(kind):
 		art = Art.texture(kind, true)
 	texture = art
-	modulate = Color.WHITE if art != null else Cozy.TEAL
+	modulate = Color.WHITE if art != null or FlowerSymbol.handles(kind) else Cozy.TEAL
 	queue_redraw()
 
 
 func _draw() -> void:
 	if texture != null:
+		return
+	if FlowerSymbol.handles(kind):
+		FlowerSymbol.draw(self, kind, size * 0.5, minf(size.x, size.y) / 58.0)
 		return
 	if not FishSymbol.handles(kind):
 		return

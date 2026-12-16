@@ -3,7 +3,7 @@ extends Control
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const Art = preload("res://src/ui/illustrated_icons.gd")
 const IconTile = preload("res://src/ui/icon_tile.gd")
-const CATEGORIES := [["overview","总目录"],["plant","种植"],["goods","物产"],["fish","鱼类"],["life","生活"]]
+const CATEGORIES := [["overview","总目录"],["plant","种植"],["goods","物产"],["fish","鱼类"],["life","生活"],["ticket","邻居"]]
 const PAGE_SIZE := 6
 signal requested(command: String)
 signal close_requested
@@ -110,10 +110,15 @@ func _button(text: String, pixels: int) -> Button:
 ## 具体鱼种没有手绘 PNG —— 80 种各画一张代价太高，体型只有 9 种、颜色在物品表里。
 func _icon(kind: String, as_silhouette := false) -> TextureRect:
 	var icon: TextureRect = IconTile.new()
-	icon.set_kind(kind, as_silhouette)
+	_set_icon(icon, kind, as_silhouette)
 	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	return icon
+
+func _set_icon(icon: IconTile, kind: String, silhouette: bool) -> void:
+	icon.set_kind(kind, silhouette)
+	# 动作图原为深底白墨，落到浅色纸面时改用深青；保留彩色物品和鱼的原色。
+	if kind in Art.ACTIONS and not kind in Art.ITEMS: icon.modulate = Cozy.TEAL
 
 func show_category(id: String) -> void:
 	category=id;page=0;selected="";_focus_area="cards";_selected_index=0;refresh();_focus_first()
@@ -185,7 +190,7 @@ func _signature(data: Dictionary, display_page: int, display_selected: String) -
 func _show_detail(row: Dictionary) -> void:
 	detail_tag.text=row.tag;detail_title.text=row.title;detail_body.text=row.body
 	detail_facts.text="\n".join(PackedStringArray(row.facts))
-	detail_icon.set_kind(str(row.icon),bool(row.get("silhouette",false)))
+	_set_icon(detail_icon, str(row.icon), bool(row.get("silhouette",false)))
 	_action=row.action;action_button.text=row.button;action_button.visible=_action!=""
 	action_button.disabled=bool(row.get("disabled",false))
 	if row.get("reason","")!="": detail_facts.text+="\n"+str(row.reason)

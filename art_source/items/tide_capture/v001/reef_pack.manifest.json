@@ -1,0 +1,45 @@
+{
+  "asset_id": "SEA-CHAR-REEF-PACK-001",
+  "name": "罗盘双瓶潜水背包",
+  "asset_key": "reef_pack",
+  "domain": "characters",
+  "category": "diving_equipment",
+  "stage": "runtime_component_verified",
+  "version": "v001",
+  "source": "art_source/items/tide_capture/v001/reef_pack.blend",
+  "source_sha256": "e28a953789043c10ef94543b39ca6370e1c279bef174e333bd96b8c92ccdd8ef",
+  "manifest": "art_source/items/tide_capture/v001/reef_pack.manifest.json",
+  "runtime_path": "godot/assets/models/items/tide_capture/v001/reef_pack.glb",
+  "runtime_sha256": "d183be20c168dc484f18035f4a06fdec29f1ab9a63a1d69a8d197b51507b0728",
+  "prefab": "godot/scenes/components/items/tide_capture/v001/reef_pack.tscn",
+  "prefab_sha256": "8464d76bde150fbe83a2b9c520e04c72139766cbf2098309b4d7ba93120f9ee9",
+  "license": "project_authored_original_geometry_and_vertex_colors",
+  "origin": "tank_center",
+  "front_axis": "-Z",
+  "collision_responsibility": "pure_visual",
+  "consumer_features": [
+    "SEA-DIVE"
+  ],
+  "units": "m",
+  "scale": 1,
+  "visual_aabb": {
+    "min": [
+      -0.20689444243907928,
+      -0.23600000143051147,
+      -0.19655971229076385
+    ],
+    "max": [
+      0.2065640240907669,
+      0.2994036376476288,
+      0.49891793727874756
+    ]
+  },
+  "triangles": 5268,
+  "controller": "godot/src/diving/capture_outfit.gd",
+  "scene": "godot/scenes/underwater/sunroom_region.tscn",
+  "socket": "DivingEquipment",
+  "animated_by": "BodyPivot",
+  "rollback": "remove capture_outfit and restore home tank",
+  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-REEF-PACK-001",
+  "verification": "docs/development/2026-12-13_capture_equipment.md"
+}

@@ -18,6 +18,10 @@
     "godot/src/navigation/landing_point.gd"
   ],
   "verification": [
+    "shore-stride",
+    "visual-shore-stride",
+    "keyboard-farm-loop",
+    "visual-keyboard-farm-loop",
     "shift-jog",
     "visual-shift-jog",
     "facing-interaction",
@@ -406,3 +410,39 @@ NPC 集成测试改为手动 `Boat.set_drive()`，通过船壳泊位触发区和
 | SEA-MOVE-R49 | `ActorController` 唯一持有 `bar_seated` 与本次 Seat/Stand/进入脚点，实际站立支撑、同层、凳外侧、接近扫掠合格才落座。凳面距自身凳底 0.72 m，独立 `bar_seated_action.gd` 屈膝坐姿随凳朝向，暂停原站立碰撞，不借划桨状态；角色通用胶囊仍 0.22/1.30 m。显式起身、方向键请求起身先重新查净空；两处候选都被堵就保留坐姿。`coffehouse-gameplay` 115/0 以真实键盘走坡往返全部四座、验证坐站及受阻，`visual-coffehouse` 25/0 含实际 E 坐姿和对白，`character-space-save` 11/0，退出码均 0。[验证与截图](../../development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师)。 |
 
 未改变玩家通用移动速度、划桨与角色比例；新版坐姿未作全体型、全部装扮或手柄表现矩阵验收。
+
+## 2026-12-13 · 岸上动作与工具
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-MOVE-R50 | `FreeWalkAction` 按地速带动步幅，反向先转、撞墙消除法向惯性、切向可走，停下平滑收脚。30/60/120 Hz 实测步行停稳分别约 233/233/225 ms，另测贴墙和 18° 坡面。 | `shore-stride`、`visual-shore-stride` |
+| SEA-MOVE-R51 | `Character` 按当前腿长补偿屈膝，测三档腿长实际鞋底。浇水复用 `SEA-ITEM-KEEPSAKE-WATERING-CAN` 的握点与视觉，不携带刚体；14 颗水滴指向对应土面。结束、打断和动作替换不残留；保留收获举物。 | `actor-presentation`、`visual-shore-stride`、`visual-keyboard-farm-loop` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-13 持具游向与倒蹼切换
+
+| 条款 ID | 当前实施与证据 |
+|---|---|
+| SEA-MOVE-R34 | 潜水动作从碰撞后的垂直速度比例还原俯仰，每帧重建完整躯干变换，不沿用上一帧的欧拉偏航；装备绕局部中心叠加，不挪动胶囊。斜潜及垂直下潜转平游的最大单帧转角分别为 1.78°、4.41°，未再出现近 180° 翻身。 |
+| SEA-MOVE-R35 | 根节点持有水平朝向，手持道具连续七段游动，稳定段躯干与面罩对实际速度的最小点积分别为 0.959、0.894。保留对齐视角按 S 的倒蹼；点击寻路和自动上浮不再被判为倒游滑行。`visual-diver-touch` 56 项，`dive-control` 490 项、`visual-dive-control` 518 项，退出码均为 0。[复现、实拍和验证范围](../../development/2026-12-13_simple_reef_and_swim.md) |
+
+## 2026-12-14 · 船票背面的画
+
+承接 SEA-MOVE-R45。旋转中心域修正见 SEA-NAV-R41。测试只传方向意图或键鼠，实际位移由胶囊执行，未恢复自动行走。`ground-space` 39/0、实窗四凳往返 165/0；`shore-stride` 76/0、实拍 83/0。见[实测记录](../../development/2026-12-14_morning.md)。
+
+## 2026-12-14 · 开场交还与首次下潜复核
+
+| 条款 ID | 既有实现与本轮证据 |
+|---|---|
+| SEA-MOVE-R52 | `Homecoming` 在开场占用期间逐物理帧提交 `story_step`，沿用限速步态，停稳后播放 `door_push`。`onboarding` 81 项通过：床边至门前约 8.44 m，手与门板最近约 0.005 m，交还后拒绝剧情行走与转身。另由 `visual-first-dive` 验证跳过序章后站在手摆主泊位、可立即入水并正常返航。两入口退出 0。只补[交还实测记录](../../development/2026-12-14_first_dive.md)，未改移动和开场代码，未逐帧穷举中途跳过。 |
+
+## 2026-12-14 · 卧室步态与推门动作
+
+承接 SEA-MOVE-R52、R13。`ActorController.story_step` 仅在标题暂停且故事占用时接受方向；复用 `FreeWalkAction`、胶囊和刹车，剧情上限 1.95 m/s，日常方向输入与速度不变。停稳后播放 `door_push`，不写根位移；无路或受阻不硬推角色。默认布局本次实走 8.438 m，最大单步 0.0329 m。日常回归 `character-motor` 44/0、`shore-stride` 76/0；动态版 `onboarding` 81/0、正式交接 67/0。旧接口失效与复测见[实测记录](../../development/2026-12-14_papercut.md)。
+
+## 2026-12-14 · 问好之后
+
+承接 SEA-MOVE-R45。`GroundSpace.native_route` 仍给意图，角色胶囊实际行走。NPC 区分实体站高与导航土面，行走中不追写根坐标。`npc-visits` 四时段、`npc-relocation` 1046/0、`npc-shop-site` 405/0。移动甲板最大小步 0.030010 m，不放宽 2 m/s 原上限。未改玩家。
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

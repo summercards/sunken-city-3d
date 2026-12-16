@@ -21,7 +21,7 @@ const FACING_TAU := 0.075
 const FACING_MIN_SPEED := 0.15
 ## 单帧最多消费的物理时间：卡顿后不要一步跨出去半米。
 const MAX_STEP := 0.05
-func step(c, delta: float) -> void:
+func step(c, delta: float, speed_limit := INF) -> void:
 	var dt := clampf(delta, 0.0, MAX_STEP)
 	if dt <= 0.000001:
 		return
@@ -40,14 +40,25 @@ func step(c, delta: float) -> void:
 			var align := clampf(vel.normalized().dot(intent), -1.0, 1.0)
 			scale = REVERSE_FLOOR + (1.0 - REVERSE_FLOOR) * (align * 0.5 + 0.5)
 		var max_speed := SPEED * (SPRINT_MULTIPLIER if c.sprint_held else 1.0)
-		target = intent * max_speed * scale
-	vel = vel.lerp(target, 1.0 - exp(-dt / (ACCEL_TAU if has_input else DECEL_TAU)))
+		target = intent * minf(max_speed, speed_limit) * scale
+	# 反向先用刹车曲线消掉旧惯性，肩膀先回转，不等胶囊倒车才转脸。
+	var reversing := has_input and vel.dot(intent) < -FACING_MIN_SPEED
+	var tau := ACCEL_TAU if has_input and not reversing else DECEL_TAU
+	vel = vel.lerp(target, 1.0 - exp(-dt / tau))
 	if not has_input and vel.length() < STOP_SPEED:
 		vel = Vector3.ZERO
-	c.move_velocity = vel
 	var actual: Vector3 = c.actor.move_on_scene(vel, dt)
+	# 只消除撞入墙面的分量；不把甲板升降、斜面或平台速度带进下一帧。
+	if c.actor.is_on_wall():
+		for i in c.actor.get_slide_collision_count():
+			var normal: Vector3 = c.actor.get_slide_collision(i).get_normal()
+			if absf(normal.y) >= cos(c.actor.floor_max_angle): continue
+			normal.y = 0.0
+			normal = normal.normalized()
+			if vel.dot(normal) < 0.0: vel = vel.slide(normal)
+	c.move_velocity = vel
 	var speed := actual.length()
-	var facing := actual if speed > FACING_MIN_SPEED else intent
+	var facing := actual if speed > FACING_MIN_SPEED and not reversing else intent
 	if facing.length_squared() > 0.0001:
 		c.actor.rotation.y = lerp_angle(c.actor.rotation.y, atan2(facing.x, facing.z), 1.0 - exp(-dt / FACING_TAU))
 	c.actor.walk_speed_ratio = clampf(speed / SPEED, 0.0, 1.50) if c.actor.ground_contact else 0.0

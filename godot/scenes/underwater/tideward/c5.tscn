@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c5.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="cutaway_tenement" type="Node3D"]
+metadata/key = "cutaway_tenement"
+metadata/asset_id = "SEA-TIDEWARD-C5"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "sealed"
+metadata/sealed_interior = true
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c5" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

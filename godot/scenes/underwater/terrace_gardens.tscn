@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/underwater/terrace_gardens.gd" id="gardens"]
+
+[node name="TerraceGardens" type="Node3D"]
+script = ExtResource("gardens")

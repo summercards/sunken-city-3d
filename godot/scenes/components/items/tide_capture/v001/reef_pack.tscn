@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/items/tide_capture/v001/reef_pack.glb" id="1_model"]
+
+[node name="ReefPack" type="Node3D"]
+metadata/asset_id = "SEA-CHAR-REEF-PACK-001"
+metadata/version = "v001"
+
+[node name="Visual" parent="." instance=ExtResource("1_model")]

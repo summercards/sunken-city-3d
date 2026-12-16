@@ -47,6 +47,9 @@ const MAGIC := 0x53414E44
 var water_level := 101.587442
 var view_depth := 10.0
 
+var _shelf_material: ShaderMaterial
+var _meadow_material: ShaderMaterial
+var _reef_material: ShaderMaterial
 var _material: ShaderMaterial
 var _stamp: Image
 var _stamp_texture: ImageTexture
@@ -79,6 +82,18 @@ func _ready() -> void:
 	MATERIAL_LIB.register_external(_material)
 	_load_baked()
 	_load_mask()
+	_build_tidepool()
+	_meadow_material=ShaderMaterial.new()
+	_meadow_material.shader=preload("res://shaders/meadow.gdshader")
+	_shelf_material=ShaderMaterial.new()
+	_shelf_material.shader=preload("res://shaders/lagoon_reef.gdshader")
+	_plant_colonies("res://assets/baked/meadow.json",preload("res://assets/models/underwater/meadow.glb"),
+		_meadow_material,["MeadowGrass","MeadowFan","MeadowKelp","MeadowReef"])
+	_plant_colonies("res://assets/baked/lagoon_reef.json",preload("res://assets/models/underwater/lagoon_reef.glb"),
+		_shelf_material,["ShelfRose","BranchPeach","DeepShelf","SeaBloom"])
+	var crabs := preload("res://src/diving/shore_crabs.gd").new()
+	crabs.name = "ShoreCrabs"
+	add_child(crabs)
 	if puffs_enabled:
 		_build_puffs()
 
@@ -114,6 +129,12 @@ func _load_mask() -> void:
 
 
 func _exit_tree() -> void:
+	if _shelf_material != null:
+		MATERIAL_LIB.unregister_external(_shelf_material)
+	if _meadow_material != null:
+		MATERIAL_LIB.unregister_external(_meadow_material)
+	if _reef_material != null:
+		MATERIAL_LIB.unregister_external(_reef_material)
 	if _material != null:
 		MATERIAL_LIB.unregister_external(_material)
 
@@ -195,6 +216,56 @@ func _load_baked() -> void:
 	_stats = {"chunks": _chunks.size(), "triangles": triangles, "vertices": vertices,
 		"area_m2": float(index.get("area_m2", 0.0)), "source": BAKED_BIN}
 	_ready_done = true
+
+
+## 烘焙落点在实际沙层三角形上。按四个象限分批，避免用全城包围盒。
+## 造型与布点源在 art_source/underwater/，四类共享材质，不参与碰撞。
+func _build_tidepool() -> void:
+	var layout: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/baked/tidepool.json"))
+	if not layout is Dictionary:
+		push_warning("海床礁园布点缺失，需重跑 lay_tidepool.py")
+		return
+	var source := preload("res://assets/models/underwater/tidepool.glb").instantiate()
+	_reef_material = ShaderMaterial.new()
+	_reef_material.shader = preload("res://shaders/tidepool.gdshader")
+	MATERIAL_LIB.register_external(_reef_material)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5295
+	var types := ["SunFan", "BellSponge", "ShellBank", "MoonDrifter"]
+	for kind in types.size():
+		var label: String = types[kind]
+		var visual := source.find_child(label, true, false) as MeshInstance3D
+		if visual == null:
+			push_error("海床模型缺少 " + label)
+			continue
+		var sectors := [[], [], [], []]
+		for site: Array in layout[label]:
+			var index := int(site[0] >= 0.0) + 2 * int(site[2] >= 0.0)
+			sectors[index].append(site)
+		for quadrant in sectors.size():
+			var sites: Array = sectors[quadrant]
+			if sites.is_empty():
+				continue
+			var batch := MultiMesh.new()
+			batch.transform_format = MultiMesh.TRANSFORM_3D
+			batch.use_custom_data = true
+			batch.mesh = visual.mesh
+			batch.instance_count = sites.size()
+			for i in sites.size():
+				var p: Array = sites[i]
+				var orientation := Basis(Vector3.UP, p[4]).scaled(Vector3.ONE * float(p[3]))
+				batch.set_instance_transform(i, Transform3D(orientation, Vector3(p[0], p[1], p[2])))
+				batch.set_instance_custom_data(i, Color(float(kind) / 3.0, rng.randf(), rng.randf(), rng.randf()))
+			var node := MultiMeshInstance3D.new()
+			node.name = "%s_%d" % [label, quadrant]
+			node.multimesh = batch
+			node.material_override = _reef_material
+			node.extra_cull_margin = 1.4
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			node.set_meta("visual_only", true)
+			add_child(node)
+	source.free()
 
 
 func _build_puffs() -> void:
@@ -418,3 +489,41 @@ func stamp_at(world: Vector3) -> float:
 ## 验收用：把压痕图整体读出来（给抓图工具画分布用）。
 func stamp_image() -> Image:
 	return _stamp
+
+## Batch by species and 32 m grid so distant meadows do not pay for all blades.
+func _plant_colonies(path:String,packed:PackedScene,mat:ShaderMaterial,types:Array) -> void:
+	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var source := packed.instantiate()
+	MATERIAL_LIB.register_external(mat)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5197
+	for kind in types.size():
+		var label: String = types[kind]
+		var visual := source.find_child(label,true,false) as MeshInstance3D
+		var cells := {}
+		for place: Array in layout[label]:
+			var key := Vector2i(floori(float(place[0])/32.),floori(float(place[2])/32.))
+			if not cells.has(key): cells[key]=[]
+			cells[key].append(place)
+		for key: Vector2i in cells:
+			var batch := MultiMesh.new()
+			batch.transform_format = MultiMesh.TRANSFORM_3D
+			batch.use_custom_data = true
+			batch.mesh = visual.mesh
+			batch.instance_count = cells[key].size()
+			for i in batch.instance_count:
+				var p: Array = cells[key][i]
+				var rot := Basis(Vector3.UP,p[4]).scaled(Vector3.ONE*float(p[3]))
+				batch.set_instance_transform(i,Transform3D(rot,Vector3(p[0],p[1],p[2])))
+				batch.set_instance_custom_data(i,Color(kind/3.,rng.randf(),rng.randf(),1.))
+			var node := MultiMeshInstance3D.new()
+			node.name = "%s_%d_%d" % [label,key.x,key.y]
+			node.multimesh=batch
+			node.material_override=mat
+			node.extra_cull_margin=.66
+			node.visibility_range_end=48. if kind<2 else 68.
+			node.visibility_range_end_margin=4.
+			node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if mat==_shelf_material else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.set_meta("visual_only",true)
+			add_child(node)
+	source.free()

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/c6.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="slender_tower" type="Node3D"]
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "sealed"
+metadata/sealed_interior = true
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="c6" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

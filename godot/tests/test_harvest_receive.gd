@@ -38,7 +38,7 @@ func capture_clip() -> void:
 	main.cam.set_process(false); main.cam.follow_enabled = false
 	main.cam.global_position = actor.global_position + Vector3(-2.6,2.4,-3.5)
 	main.cam.look_at(actor.global_position+Vector3.UP*0.95*Dimensions.SCALE); main.cam.fov = 35
-	var plot: Node3D = main.farm_field.find("platform_plot")
+	var plot: Node3D = main.farm_field.find("home_plot")
 	mature(plot,"pumpkin"); plot.perform("harvest")
 	for frame in 96:
 		if frame >= 9: actor._process(1.0/30.0)
@@ -103,9 +103,10 @@ func run() -> void:
 	actor = main.player; actor.set_process(false)
 	actor.action_started.connect(func(id,token): started.append([id,token]))
 	actor.action_finished.connect(func(id,token): finished.append([id,token]))
-	main._debug_teleport("zone5")
+	# platform_plot 只留给旧档迁移；在新档真实可种的家园菜箱验收。
+	main._place_new_traveler()
 	for i in 8: await physics_frame; await process_frame
-	var plot: Node3D = main.farm_field.find("platform_plot")
+	var plot: Node3D = main.farm_field.find("home_plot")
 	var at := plot.global_position + Vector3(0,0,0.90)
 	main.actor_controller.restore_pose({"mode":0,"player":[at.x,at.y,at.z]})
 	actor.rotation.y = PI
@@ -153,7 +154,7 @@ func run() -> void:
 		check(economy.to_dict() == business and actor.global_transform == origin,"sampling changes no business or root transform "+crop)
 		await shot(crop+"-idle")
 	# Actual mouse menu -> approach -> hold completion; no premature success prop.
-	mature(plot,"lettuce"); main._reach_cache.clear(); main.hover._reach_cache.clear()
+	mature(plot,"lettuce"); main.hover._reach_cache.clear()
 	await click_at(main.cam.unproject_position(plot.focus_position()+Vector3.UP*0.18))
 	check(main.hud.world_actions.active,"real plot click opens action bubbles")
 	await create_timer(0.35).timeout
@@ -170,20 +171,22 @@ func run() -> void:
 			main.actor_controller.tick(1.0/60.0)
 			main.interactor.active = not main.actor_controller.walking() and not main.hud.is_modal()
 			main.interactor.update(1.0/60.0,main.interactor.auto_hold)
-			if frame > 10 and main.actor_controller.auto_target == null: break
-		print("[receive-input] phase=",farm.phase(plot.plot_id)," starts=",started.size()-before," actor=",actor.global_position," state=",main.actor_controller.state_id()," target=",main.actor_controller.auto_target," blocked=",main.interactor.last_blocked," modal=",main.hud.is_modal())
+			if frame > 10 and main.interactor.command_target == null: break
+		print("[receive-input] phase=",farm.phase(plot.plot_id)," starts=",started.size()-before," actor=",actor.global_position," state=",main.actor_controller.state_id()," target=",main.interactor.command_target," blocked=",main.interactor.last_blocked," modal=",main.hud.is_modal())
 		check(farm.is_empty(plot.plot_id) and started.size() == before+1,"real menu harvest triggers exactly one receipt")
 		actor.cancel_action("test")
 	# E 只打开成熟地格菜单；真实 Enter 确认后必须等原命令完成，不能把 options 算收获。
 	mature(plot,"tomato")
-	main.interactor.cancel(); main.interactor.debug_focus(plot)
-	main.interactor.active = true; main.interactor._scan_left = 10.0
+	main.interactor.cancel()
 	# 面朝地格再按 E（SEA-INTERACT-R24）：家园泊位就在旁边，站位同时落在
 	# 种植格判定区和上船热区里，此时按面朝向仲裁。不转向的话这一下 E 会被
 	# 判成「上船」，是设计如此、不是缺陷；夹具必须把脸转过去。
 	var face: Vector3 = plot.global_position - actor.global_position
 	# 朝向判据用的是 basis.z（不是相机那种 -Z），所以正向就是 atan2(x, z)。
 	actor.rotation.y = atan2(face.x, face.z)
+	# Main 已停帧：用正式近距仲裁取得焦点，不锁死探测器的扫描计时。
+	main._process(0.0)
+	check(main.interactor.active and main.interactor.target == plot, "按 E 前真实近距焦点是家园菜箱")
 	var e_starts: int = started.size()
 	var e_business: Dictionary = economy.to_dict()
 	var e_state: Dictionary = farm.state(plot.plot_id)
@@ -212,7 +215,10 @@ func run() -> void:
 		and started.size() == e_starts and actor._item_receive.prop == null,
 		"持续 E 不穿透菜单或重复完成")
 	e_key.pressed = false; Input.parse_input_event(e_key); Input.flush_buffered_events(); await process_frame
+	# 菜单接管时先让 Main 停用交互、释放旧焦点；不能等 Enter 排队后才释放。
+	main._process(0.0)
 	main.interactor._process(0.0)
+	check(not main.interactor.active and main.interactor.target == null, "菜单接管时已释放世界焦点")
 	check(not Input.is_action_pressed("interact"), "菜单确认前已真实松开 E")
 	var harvest_selected: bool = menu.active and menu.selected_index >= 0 and menu.selected_index < menu.entries.size()
 	if harvest_selected:
@@ -232,8 +238,8 @@ func run() -> void:
 			"Enter 仅排队，接近和 hold 完成前不提前奖励或举物")
 		for frame in 900:
 			main.actor_controller.tick(1.0/60.0)
-			main.interactor.active = not main.actor_controller.walking() and not main.hud.is_modal()
-			main.interactor.update(1.0/60.0,main.interactor.auto_hold)
+			main._process(0.0)
+			main.interactor._process(1.0/60.0)
 			await physics_frame
 			await process_frame
 			if started.size() > e_starts: break
@@ -257,7 +263,7 @@ func run() -> void:
 		"等待收获动作完整结束且只结束一次，不以开菜单代替成功")
 	check(started.size() == e_starts+1 and e_events == ["harvested"]
 		and e_completed == ["options", "harvested"] and economy.count(e_item) == e_count + e_yield
-		and main.actor_controller.auto_target == null and not main.interactor.auto_hold
+		and main.interactor.command_target == null and not main.interactor.auto_hold
 		and not main.interactor.selected_command.is_valid(), "动作后续帧不重复奖励或动作，命令已释放")
 	actor.cancel_action("test"); main.interactor.cancel()
 	# Full inventory refuses without changing mature crop or starting presentation.

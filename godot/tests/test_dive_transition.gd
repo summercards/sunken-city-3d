@@ -211,6 +211,15 @@ func save_entry_capture(image: Image, key: String, target: Dictionary, metadata:
 		target.render_errors.append(key + "：入水 PNG 写入失败")
 	else:
 		report.renders.append(path)
+	# Upper middle, clear of both HUD corners, the diver and the horizon.
+	# Measure horizontal contrast, not the static vertical water gradient.
+	var contrast := 0.0
+	var pixels := 0
+	for y in range(image.get_height() / 20, image.get_height() / 5, 4):
+		for x in range(image.get_width() / 4, image.get_width() * 2 / 3, 4):
+			contrast += absf(image.get_pixel(x, y).get_luminance() - image.get_pixel(x + 24, y).get_luminance())
+			pixels += 1
+	metadata.surface_contrast = contrast / maxf(1, pixels)
 	if not target.has("entry_frames"): target.entry_frames = []
 	target.entry_frames.append({"key":key, "path":path, "metadata":metadata})
 
@@ -330,6 +339,17 @@ func assert_visual(returned := true) -> void:
 			var last: Dictionary = frames.back().metadata
 			check(float(first.t) <= 0.15 and float(last.t) >= HOME_ENTRY_TIME - 0.05,
 				"home：真实入水PNG覆盖开始至1.65s终点")
+			check(first.surface_contrast > 0.008 and last.surface_contrast > 0.008,
+				"home：主泊位自然镜头入水和交还游泳时，头顶都有横向波面明暗变化")
+			var moving_wake := false
+			for frame in frames:
+				var row: Dictionary = frame.metadata
+				var wake: Array = row.entry_wake
+				if float(wake[2]) > 0.15 and float(wake[2]) < 0.85:
+					moving_wake = absf(wake[2] - row.progress) < 0.025 and Vector2(wake[0], wake[1]).distance_to(
+						Vector2(first.position[0], first.position[2])) < 0.001
+					break
+			check(moving_wake and last.entry_wake[2] >= 0.99, "home：水面扰动跟随实际避让后的落点和入水进度，不续播")
 
 func archive_case() -> void:
 	var data: Dictionary = sample.duplicate(true)
@@ -417,6 +437,8 @@ func observe_entry_frame(draw := false) -> void:
 		if image == null or image.is_empty():
 			sample.render_errors.append("入水渲染图为空：" + str(index))
 		else:
+			var wake: Vector3 = session.runtime.get_node("Water").material_override.get_shader_parameter("entry_wake")
+			row.entry_wake = [wake.x, wake.y, wake.z]
 			row.frame = Engine.get_process_frames()
 			row.drawn = Engine.get_frames_drawn()
 			save_entry_capture.call_deferred(image, str(index), sample, row)
@@ -643,10 +665,12 @@ func round_trip(id: String, production := false) -> void:
 	check(controller.entry_effect.snapshot().active_count == 0, id + "：swim继续更新入水尾迹并自然回收至0")
 	var runtime_id: int = runtime.get_instance_id()
 	var hud = runtime.get_node_or_null("DiveMapHUD")
-	# 玩家上浮只在水面附近可用；把角色放回浅水再走真实 Esc/菜单命令。
+	# 旧图的浅水上限低于水面 3 米处；放在合法高度，避免第一帧位置夹限产生假下潜速度。
 	var here: Vector3 = runtime.dive_position()
-	runtime.dive_controller.debug_teleport(Vector3(here.x, float(runtime.dive_water_level()) - 3.0, here.z))
-	for i in 3: await process_frame
+	var shallow_y: float = runtime.dive_water_level() - 3.0 if id == "home_seabed" else runtime.MOVE_MAX_Y
+	controller.debug_teleport(Vector3(here.x, shallow_y, here.z))
+	for i in 3: await physics_frame
+	check(controller.can_request_surface() and controller.velocity.is_zero_approx(), id + "：暂停前稳定在可直接上浮的浅水区")
 	var escape := InputEventKey.new()
 	escape.keycode = KEY_ESCAPE
 	escape.pressed = true

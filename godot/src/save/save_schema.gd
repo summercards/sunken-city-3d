@@ -31,6 +31,7 @@ static func schemas() -> Dictionary:
 	boat.sizes = [0,4]
 	return {
 		"profile":object({"version":integer(1,1)}),
+		"first_days":preload("res://src/goals/first_days.gd").schema(),
 		"keepsakes": KeepsakeSnapshot.schema(),
 		# No gameplay instance limit. The storage layer's byte budget and the
 		# building admission policy protect actual serialized capacity together.
@@ -124,13 +125,17 @@ static func validate(data: Dictionary) -> String:
 	for id in rules:
 		if id == "profile" and not data.has(id): continue # explicit legacy policy at restore/decode
 		# 房间是后加的模块：decode 会给旧档补默认值，这里再放一次，避免外部快照被误判为损坏。
-		if id in ["room", "npc", "keepsakes"] and not data.has(id): continue
+		if id in ["room", "npc", "keepsakes", "first_days"] and not data.has(id): continue
 		if not data.has(id): return "Missing module: " + id
 		var error: String = preload("res://src/core/record_contract.gd").check(data[id],rules[id],id)
 		if error != "": return error
 	if data.has("profile"):
 		var profile_error: String=preload("res://src/avatar/avatar_profile.gd").validate_snapshot(data.profile)
 		if profile_error!="": return profile_error
+	if data.has("first_days"):
+		var first_error := preload("res://src/goals/first_days.gd").validate(data.first_days)
+		if first_error != "": return first_error
+		if data.first_days.stage != "inactive" and not data.get("profile",{}).get("completed",false): return "首程缺少旅人档案"
 	if data.has("npc"):
 		var npc_error: String = preload("res://src/npc/npc_save_codec.gd").validate(data.npc)
 		if npc_error != "": return npc_error

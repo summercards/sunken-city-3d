@@ -58,10 +58,14 @@ func run() -> void:
 	check(actor.animation_state() == "idle", "completed clip returns to locomotion")
 	check(actor.global_position == origin, "sampling never moves gameplay root")
 
-	for row in [["播种","planting",0.3],["浇水","watering",0.22]]:
+	for row in [["播种","planting"],["浇水","watering"]]:
 		actor.play_farm_action(row[0])
 		actor._process(0.55)
-		check(actor.animation_state() == row[1] and is_equal_approx(actor.body_pivot.rotation.x, float(row[2])), "legacy farm clip pose " + str(row[1]))
+		check(actor.animation_state() == row[1] and is_equal_approx(actor.action_progress(), 0.5), "farm clip midpoint " + str(row[1]))
+		if row[1] == "planting":
+			check(actor.body_pivot.rotation.x > 0.4 and actor.right_knee.rotation.x > 0.8 and actor.body_pivot.position.y < -0.07, "planting crouch and press")
+		else:
+			check(is_equal_approx(actor.body_pivot.rotation.x, 0.24) and actor.body_pivot.rotation.z < -0.07 and actor.right_knee.rotation.x == 0.0, "watering stays upright and tilts")
 		actor.cancel_action("test")
 
 	var interrupted: int = actor.play_action("watering")

@@ -96,14 +96,33 @@ func run() -> void:
 	await key(KEY_KP_ENTER)
 	await key(KEY_KP_ENTER)
 	check(save_calls==1 and not editor.saving and editor.next_button.has_focus(),"保存失败保留草稿并恢复重试焦点")
-	check(not main.avatar_profile.query().completed,"保存失败不提交档案")
+	check(not main.avatar_profile.query().completed and main.first_days.to_dict().stage=="inactive","保存失败不提交档案和首程状态")
 	check(main.world_clock.to_dict()==clock,"建档全程世界时间冻结")
 	reject_save=false
 	await key(KEY_KP_ENTER)
 	send(KEY_KP_ENTER,true,false,true); await process_frame; send(KEY_KP_ENTER,false)
 	await wait_phase("idle")
 	check(save_calls==2 and main.avatar_profile.query().name=="sea" and main.avatar_profile.query().appearance.hair_accessory=="ribbon","重试仅一次提交姓名与外观")
-	check(main.hud.visible and not main._title_active and main.hud.narrative_active(),"新档创建后恢复 HUD 并进入开场台词")
+	var story = main.arrival_flow.story
+	check(main._title_active and not main.hud.visible and story.beat=="office", "建档后进入深夜办公室")
+	story._process(0.5)
+	await key(KEY_KP_ENTER)
+	check(story.beat=="office" and story._art.text_complete(), "小键盘回车首击读完加班纸条")
+	await key(KEY_KP_ENTER)
+	check(story.beat=="letter","小键盘回车拆信")
+	send(KEY_ENTER,true,false,true); await process_frame; send(KEY_ENTER,false)
+	check(story.beat=="letter" and not story._art.text_complete(),"长按不补字也不跳页")
+	await key(KEY_SPACE)
+	check(story.beat=="letter" and story._art.visible_line(1)=="亲爱的sea：" and story._art.text_complete(), "空格首击补完署名和全文")
+	await key(KEY_SPACE)
+	check(story.beat=="wake","空格醒来")
+	await key(KEY_ENTER)
+	check(story.beat=="wake" and story._art.text_complete() and not main.actor_controller.walking(), "回车补字不提前迈步")
+	await key(KEY_ENTER)
+	# 真实床边步行、推门和两段圆幕在游览前，给三次物理/渲染交接留余量。
+	var until := Time.get_ticks_msec()+30000
+	while not main.hud.narrative_active() and Time.get_ticks_msec()<until: await process_frame
+	check(main._title_active and main.hud.narrative_active() and main.world_clock.to_dict()==clock,"推门发愣、台词期间世界仍暂停")
 	var dialogue=main.hud.dialogue
 	dialogue.line_label.visible_ratio=0.1
 	await key(KEY_KP_ENTER)
@@ -113,7 +132,7 @@ func run() -> void:
 	for attempt in 6:
 		if not dialogue.is_blocking(): break
 		await key(KEY_ENTER)
-	check(not dialogue.is_blocking(),"三句开场台词可全程键盘结束")
+	check(not dialogue.is_blocking() and not main._title_active and main.hud.visible and main.first_days.active(),"键盘看完三句才恢复生活与 HUD")
 	var committed: Dictionary=main.avatar_profile.query()
 	await key(KEY_ESCAPE)
 	await seek_menu("appearance")
@@ -136,6 +155,10 @@ func run() -> void:
 		var level: float=volume.value
 		await key(KEY_LEFT)
 		check(volume.value<level,"设置音量方向键调节")
+	await key(KEY_ESCAPE)
+	await seek_menu("help"); await key(KEY_ENTER)
+	var lines: Array = main.hud.menu._body.get_children().filter(func(n): return n is Label)
+	check(lines.any(func(n): return n.text.contains("Alt") and n.text.contains("潜水")) and not lines.any(func(n): return n.text.contains("按住 E")),"小手册说明船上 Alt 和点按 E")
 	await key(KEY_ESCAPE)
 	await seek_menu("reset"); await key(KEY_ENTER)
 	check(main.hud.menu.page=="reset" and main.hud.menu.buttons.cancel.has_focus(),"重置安全确认默认聚焦取消")

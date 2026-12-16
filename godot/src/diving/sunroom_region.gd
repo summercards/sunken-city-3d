@@ -30,6 +30,7 @@ const DAY_SUN_COLOR := Color(1.0, 0.955, 0.8)
 var _sun_direction := DAY_SUN_DIRECTION.normalized()
 var _sun_color := DAY_SUN_COLOR
 var _sun_strength := 1.0
+var _enamel: ShaderMaterial
 var _palette_materials: Array[ShaderMaterial] = []
 var _surface_material: ShaderMaterial
 var _sky_material: ShaderMaterial
@@ -186,6 +187,10 @@ func _apply_underwater_light() -> void:
 		mat.set_shader_parameter("sun_direction", _sun_direction)
 		mat.set_shader_parameter("sun_color", _sun_color)
 		mat.set_shader_parameter("sun_strength", _sun_strength)
+	# Align directional shadows with the shaft axis. Keep this light out of the sky pass.
+	var lateral := Vector2(_sun_direction.x, _sun_direction.z) / 1.333
+	var toward := Vector3(lateral.x, sqrt(maxf(0.01,1.0-lateral.length_squared())),lateral.y)
+	$SunRays.global_basis = Basis.looking_at(-toward, Vector3.FORWARD if toward.y>0.995 else Vector3.UP)
 	$Atmosphere.set_sunlight(_sun_strength)
 
 func _update_shaft_visibility() -> void:
@@ -225,6 +230,9 @@ func seabed_sand() -> Node:
 func _update_underwater_view() -> void:
 	var viewer_y: float = dive_position().y if _diving else $Camera.global_position.y
 	var view_depth := maxf(0.0, water_level - viewer_y)
+	# Resolved only after the collision sweep. The held opening stays at zero.
+	var phase := dive_entry_progress() if _diving and entry_verified else 0.0
+	_surface_material.set_shader_parameter("entry_wake", Vector3(_entry_start.x, _entry_start.z, phase))
 	# ShaderMaterial can return null for implicit shader defaults (notably headless).
 	var ior_override: Variant = _surface_material.get_shader_parameter("underside_sun_ior")
 	var active_ior: float = 1.333 if ior_override == null else float(ior_override)
@@ -243,7 +251,21 @@ func _update_underwater_view() -> void:
 		sand.set_view(view_depth, water_level)
 	# 天空 cubemap 已经乘 uw_depth_light 与 sun_strength；环境能量只保留一次固定的浅层基准。
 	# 不在 CPU 侧重复乘深度/夜间系数，避免 10–20m 被二次压暗；曝光、头灯和设施灯不变。
-	_environment.ambient_light_energy = 2.6 / PI
+	_environment.ambient_light_energy = 2.16 / PI
+	var daylight := _sun_strength * smoothstep(.01,.2,_sun_direction.y)
+	var attenuation := smoothstep(5.0,120.0,view_depth)
+	# 上层保留一束有方向的暖白日光。建筑材质按自己的高度校正这项相机近似。
+	var shallows := 1.0 - smoothstep(5.0, 72.0, view_depth)
+	# Keep the real directional source present in the shallow layer, but do not
+	# amplify the same 5→10m ambient sample that the sky irradiance already owns.
+	# A short, bounded lift preserves readable near-surface geometry without
+	# reversing the depth attenuation of neutral material.
+	var beam := lerpf(.82, .33, attenuation) + 0.55 * shallows
+	$SunRays.light_energy = beam * daylight
+	$SunRays.shadow_opacity = .73 + .22 * shallows
+	$SunRays.light_color = Color(1.0, .94, .82).lerp(Color(.72, .91, 1.), attenuation) * _sun_color
+	if _enamel != null:
+		_enamel.set_shader_parameter("observer_beam", beam)
 	var camera: Camera3D = $Camera
 	$Atmosphere.set_observer(camera.global_position)
 	# 仅活动地图更新共享缓存，不向海面鱼群替换材质。
@@ -283,6 +305,10 @@ func _localize_underwater_materials() -> void:
 			if not local_materials.has(key):
 				var mat := ShaderMaterial.new()
 				mat.shader = preload("res://shaders/sunroom_underwater_palette.gdshader")
+				if old.normal_enabled and old.normal_texture != null and old.resource_path == "res://assets/models/tideward/enamel.tres":
+					mat.shader = preload("res://shaders/tideward.gdshader")
+					mat.set_shader_parameter("enamel_normal", old.normal_texture)
+					_enamel = mat
 				mat.set_shader_parameter("has_palette",old.albedo_texture!=null)
 				if old.albedo_texture!=null: mat.set_shader_parameter("palette",old.albedo_texture)
 				mat.set_shader_parameter("base_color",old.albedo_color)

@@ -47,6 +47,9 @@ void fragment() {
  float daylight = sun_strength * smoothstep(0.01, 0.20, sun_direction.y);
  float shallow = exp(-solar_path * 0.042) * (1.0 - smoothstep(44.0, 72.0, depth));
  float submerged = smoothstep(0.08, 0.60, water_level - world_position.y);
- EMISSION = saturated * vec3(0.56, 0.91, 1.0) * sun_color * ink * detail * incidence
-     * shallow * submerged * daylight * caustic_gain;
+ // Concentrate the existing light instead of adding a flat glow on top of
+ // bright sunlit faces. The negative surround leaves room for ridges in ACES.
+ float focus = ink - 0.10;
+ float contrast = detail * incidence * shallow * submerged * daylight * caustic_gain;
+ ALBEDO *= max(vec3(0.0), vec3(1.0) + vec3(0.78, 1.04, 1.12) * focus * contrast * 3.0);
 }

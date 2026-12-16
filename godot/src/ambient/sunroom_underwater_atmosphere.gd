@@ -222,7 +222,8 @@ func _particle_material(is_bubble: bool) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = PARTICLE_SHADER
 	material.set_shader_parameter("bubble", is_bubble)
-	material.set_shader_parameter("opacity", 0.55 if is_bubble else 0.32)
+	material.set_shader_parameter("tidepool", true)
+	material.set_shader_parameter("opacity", 0.72 if is_bubble else 0.46)
 	material.set_shader_parameter("tint", Color(0.65, 0.90, 0.95) if is_bubble else Color(0.58, 0.82, 0.86))
 	material.set_shader_parameter("soft_contact_distance", 0.18)
 	material.set_shader_parameter("water_level", water_level)
@@ -272,7 +273,9 @@ func sample(time: float) -> void:
 	for i in _mote_specs.size():
 		var state := _mote_state(_mote_specs[i], _clock)
 		_mote_mm.set_instance_transform(i, state.transform)
-		_mote_mm.set_instance_color(i, Color(0.88, 1.0, 0.91, state.alpha))
+		var hue := Color(1.0, 0.87, 0.46) if i % 6 == 0 else Color(0.88, 1.0, 0.91)
+		hue.a = state.alpha
+		_mote_mm.set_instance_color(i, hue)
 	if not _screen_shafts:
 		for beam in _beams:
 			var material := beam.material_override as ShaderMaterial

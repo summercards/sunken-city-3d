@@ -16,6 +16,12 @@
     "godot/src/building/ui"
   ],
   "verification": [
+    "first-days",
+    "return-ticket",
+    "visual-return-ticket",
+    "pocket-services",
+    "visual-avatar",
+    "visual-formal-surface-handoff",
     "npc-conversation",
     "visual-npc-conversation",
     "keyboard-panels",
@@ -422,3 +428,33 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-UI-R62 | `character_dialogue.gd` 播放后记录会话归属，旧调用保留默认值。阿汐只操作自己取得的面板，按钮传会话及页面标记。1280×720 正式实窗已检查姓名、句子、四话题和分支页真实可见且无重叠，`visual-coffehouse` 36/0，退出 0；`coffehouse-gameplay` 165/0 通过真实键鼠。该项没有重新签署旧居民套件、手柄或其它分辨率。[界面证据与边界](../../development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。 |
+
+## 2026-12-13 · 首程便笺和生活指南
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-UI-R63 | `CharacterDialogue.page_shown` 只通知演出切回跟随；便笺不覆盖系统提示，暂停隐藏。修正帮助页点按 E、船上 Alt、手账和出货页的收货时点。暂停页纵向焦点包含滑杆。 | `keyboard-entry`、`first-days`、`visual-avatar`、`visual-pocket-services`、`visual-formal-surface-handoff` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 海岛笔记 · 邻居
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-UI-R64 | `NotebookData` 从查询快照组卡，`HUD` 只发请求，`NeighborGuide` 不抢焦点。动作图标在浅纸上用深青，空白反馈条不显示。 | `visual-return-ticket` 268/0，960×540、1280×720、1600×900 实窗；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-UI-R65 | `NpcSheet` 合并资料、送礼、请求与职业纸面；逐字与选项统一。手账从原七人状态和咖啡师事件读进度。格子、详情、商店和口袋共用花材画法。实窗走访 599/0（含三色花瓣像素）、船票 268/0、商店 53/0（成交纸底和避让）、咖啡屋 53/0。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-UI-R66 | `CharacterDialogue` 分开主要回应与问候下沿的小记、送礼等操作。问候与邀约各至多三项，主动问事才列四题。`NpcSheet` 固定页签和返回，确认仍保留一对操作。`visual-npc-visits` 682/0、`visual-npc-conversation` 670/0、`visual-coffehouse` 53/0；交谈实窗为 1280×800、1600×928、1920×928，非按文件名推算。 |
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)

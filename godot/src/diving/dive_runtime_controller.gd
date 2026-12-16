@@ -458,7 +458,9 @@ func step_swim(dt: float) -> void:
 	var face := Vector3(sin(_facing), 0.0, cos(_facing))
 	var backward_speed := -velocity.dot(face)
 	var aligned_recovery := axis.z < -0.15 and desired.normalized().dot(face) > 0.72
-	_reverse_swim = (_reverse_requested or (_reverse_swim and (axis.length_squared() < 0.001 or aligned_recovery))) and backward_speed > 0.10
+	# A click route or automatic ascent also has zero input, but isn't coasting.
+	var coasting := axis.length_squared() < 0.001 and route.is_empty() and not _auto_surface
+	_reverse_swim = (_reverse_requested or (_reverse_swim and (coasting or aligned_recovery))) and backward_speed > 0.10
 	# No dash FOV or extra oxygen while motion is reduced to a near-wall squeeze.
 	if sprinting and (velocity.length() < 0.12 or (velocity.length() < CRUISE_SPEED \
 			and (_wall_clearance < 0.90 or (next.y < -0.01 and _bottom_clearance < 0.65)))):

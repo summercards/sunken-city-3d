@@ -36,6 +36,21 @@ func configure(bag: RefCounted, exchange: Callable = Callable(), content: Varian
 func shops() -> Array:
 	return _shops.duplicate(true)
 
+## A plot card and a shop counter use the same catalog; crop IDs aren't product IDs.
+func seed_outlets() -> Dictionary:
+	var result := {}
+	for shop in _shops:
+		if not shop.enabled: continue
+		for product in shop.products:
+			if product.has("crop_id"):
+				result[product.crop_id] = {"id":shop.id, "name":shop.display_name, "product":product.id, "vendor":shop.vendor_npc_id}
+	return result
+
+func product_for(shop_id: String, key: String) -> String:
+	for row in _shop(shop_id).get("products", []):
+		if key == row.id or key == row.item or key == row.get("crop_id"): return row.id
+	return ""
+
 func _shop(shop_id: String) -> Dictionary:
 	for shop in _shops:
 		if shop.id == shop_id:

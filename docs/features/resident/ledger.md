@@ -25,7 +25,7 @@
     "godot/src/interaction/coffehouse_gameplay.gd",
     "godot/src/interaction/barista_interactable.gd"
   ],
-  "verification": ["npc-shop", "npc-rules", "npc-world", "npc-appearance", "npc-careers", "npc-performance", "npc-clock", "npc-integration", "npc-save", "npc-save-restart", "visual-npc-release", "npc-people", "npc-profile-ui", "npc-shop-site", "npc-relocation", "visual-npc-people", "npc-conversation", "visual-npc-conversation", "coffehouse-gameplay", "visual-coffehouse"]
+  "verification": ["npc-shop", "npc-rules", "npc-world", "npc-appearance", "npc-careers", "npc-performance", "npc-clock", "npc-integration", "npc-save", "npc-save-restart", "visual-npc-release", "npc-people", "npc-profile-ui", "npc-shop-site", "npc-relocation", "visual-npc-people", "npc-conversation", "visual-npc-conversation", "coffehouse-gameplay", "visual-coffehouse", "garden-npc", "return-ticket", "visual-return-ticket"]
 }
 ```
 
@@ -302,3 +302,40 @@ G03职业打捞取SalvageRewards整笔实际added/overflow/reason，无原子端
 | SEA-RESIDENT-R32 | 正式隧道木头叔交谈、问候和右侧选项接到 `NpcCareerPanel` 报价。界面仅发确认意图，沿 `building` 路由成交；没有另设商店或 NPC 持久状态。`visual-home-upgrade` 49/0、`npc-careers` 87/0，均退出 0。[记录](../../development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery)。 |
 
 五阶扩建继续通过同一职业入口，Lv.3 报价增加两间房的提示；更高阶段不可购买。新版详细证据见 [SEA-HOME-EXPANSION 独立账本](../home_expansion/ledger.md)。
+
+## 2026-12-14 · 八个人的笔迹
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-RESIDENT-R33 | 七人共 21 页写入原对白表；`NpcService.talk()` 以首次有效交谈日期发完成事件，不另存名单。阿汐画杯子，仍为设施角色，不进入七人关系图。 | `npc-people` 3054/0、`npc-rules` 655/0、`npc-careers` 87/0；[记录](../../development/2026-12-14_morning.md) |
+| SEA-RESIDENT-R34 | `NpcWorldPresenter` 从注入的现场查询复核资格；`NpcSession` 的短会话结束自动关闭。`CoffehouseGameplay` 仅完整分支发信号；坐下、选题和取消均不算。 | `garden-npc` 26/0、`visual-return-ticket` 268/0、四席实窗 165/0；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 问好之后
+
+本节覆盖旧天台部署及 R23 待收口记录。七个稳定 ID 不变；阿汐仍属坐席。新增验证入口 `npc-visits` 与 `visual-npc-visits` 沿用统一 runner。
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-RESIDENT-R23 | `npcs.json` 唯一指定职业或店铺、名称和捎信人；移除 Session、Main、职业页的重复映射。目录拒绝错配、重复和转寄环。`npc-careers` 87/0、`npc-integration` 966/0。 |
+| SEA-RESIDENT-R35 | `visits.json`、`NpcVisits` 接八场问答、16 题、32 个回答及 44 句追述。`npc-visits` 658/0。旧 252 句、28 话题、42 条看法、25 个事件仍在。`npc-people` 3054/0、`npc-rules` 655/0。 |
+| SEA-RESIDENT-R36 | 接待人只向已读完问候的收件人捎信，H/J 不交易。阿汐复用同一节目约定，不入七人关系。`npc-conversation` 608/0、`return-ticket` 239/0、四席 165/0、实窗走访 599/0。 |
+| SEA-RESIDENT-R37 | `NpcStoryGuide` 共用前置与原因，档案只回放已收录故事；小花保留原贝壳并新增木板二选一。缺料、取消、不换扣、读档和异选回看均验。`npc-save` 786/0、seed 557/0、restart 319/0。 |
+| SEA-RESIDENT-R38 | `NpcCareers` 注入业务端口，豆豆查地、小花荐花、阿店查缺、阿海整包打捞、木头叔扩建、船老大报价、灯伯回看。购买、售价、入账、船级与施工归原模块。`home-upgrade` 152/0、`b2-session` 53/0。 |
+| SEA-RESIDENT-R39 | 六组站位与实际场景脚点；桥上按原畦边站点，木工用原门前，旧别名不跨区，浮店慢步。`npc-shop-site` 405/0、`npc-relocation` 1046/0、`npc-world` 135/0、`npc-performance` 61/0。建筑与场景原样。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-14 · 居民交谈：只列当前回应
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-RESIDENT-R40 | 问候先列本人的服务与「聊聊」。只对开放委托按现有库存显示查看或交付，交完撤下；送礼须有实物、可用次数和扣料端口。`npc-profile-ui` 1524/0、`npc-visits` 736/0、`npc-integration` 958/0。 |
+| SEA-RESIDENT-R41 | `NpcSession` 只记本次真正听完的日常或节目。七人各有邀请、接受与收尾，问事再展开话题；信件与接待人各自记进度。中断可重试，答完不再邀，离开即清。`npc-conversation` 646/0、`npc-relocation` 1065/0、跨进程 seed 549/0、restart 319/0。 |
+
+以上承接 R21 的新展示，替代旧的「聊聊」长菜单。初见、自动故事、每日交谈和原有支付规则不变。
+
+[交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)
+
+## 2026-12-16 · 职业帽饰适配
+
+SEA-RESIDENT-R08：随 SEA-AVATAR-R37 的帽型重制调整小花五瓣帽饰，保留 `NpcAccessory_PetalVisor` 挂点与七人既有配置。居民外观 2491/0、集成 958/0、真实渲染 241 PNG，均退出 0；复核正侧面，帽饰已贴前檐。[实拍与未测范围](../../development/2026-12-16_avatar_hat_fit.md)

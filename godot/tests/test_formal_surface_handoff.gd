@@ -115,6 +115,38 @@ func shot(label: String) -> void:
 	check(not image.is_empty() and not camera.is_position_behind(player.global_position) and camera.is_position_in_frustum(player.global_position) and image.save_png("res://outputs/formal-handoff-"+label+".png") == OK, "real viewport: "+label)
 	await process_frame
 
+func first_dive() -> bool:
+	# Real boat shortcut and HUD return. No map preview, forced teleports or air edits.
+	var session = main.dive
+	var before := boat.global_position
+	var source: String = main._dive_source_at(before)
+	if not check(not source.is_empty() and not main.first_days.seen("plant") and not main.first_days.seen("surface"), "first voyage may dive before farming"): return false
+	await tap(KEY_ALT)
+	var menu = main.hud.world_actions
+	if not check(main.quick_tools.is_open() and menu.entries.size() == 2 and menu.entries[1].id == "dive", "boat Alt offers a dive"): return false
+	await tick(20)
+	await shot("02-quick-tools")
+	await tap(KEY_2)
+	if not check(await until(func(): return session.active and not session.switching, 1200), "enter actual dive map via shortcut"): return false
+	await tick(18)
+	check(current_scene == session.runtime and session.source_id == source and not main.is_inside_tree(), "underwater scene owns the viewport")
+	check(not main.first_days.seen("surface"), "entering alone is not a completed dive")
+	var hud = session.runtime.get_node("DiveMapHUD")
+	var surface: Button = hud.command_buttons.surface
+	if not check(surface.is_visible_in_tree() and not surface.disabled, "surfacing is available on first trip"): return false
+	await RenderingServer.frame_post_draw
+	check(root.get_texture().get_image().save_png("res://outputs/formal-handoff-02-dive.png") == OK, "real viewport: first dive")
+	var at := surface.get_global_transform_with_canvas() * (surface.size * 0.5)
+	mouse(MOUSE_BUTTON_LEFT,true,at)
+	await tick()
+	mouse(MOUSE_BUTTON_LEFT,false,at)
+	if not check(await until(func(): return not session.active and not session.switching and main.is_inside_tree(), 1500), "surface button returns to the same world"): return false
+	await tick(10)
+	check(main.first_days.seen("surface") and not main.first_days.seen("plant") and not main.first_days.pending(), "surfacing records exploration, not farm rewards")
+	check(current_scene == main and player.get_parent() == boat and camera.follow_subject == boat and boat.global_position.distance_to(before) < 0.1 and not main.input_blocked(), "surface restores live player, boat, camera and controls")
+	await shot("02-resurfaced")
+	return true
+
 func finish() -> void:
 	keys([])
 	print("[formal-surface-handoff] %d checks, %d failures" % [checks, failures])
@@ -149,7 +181,17 @@ func run() -> void:
 	editor.name_input.text = "家园试航旅人"
 	editor.name_input.text_changed.emit("家园试航旅人")
 	editor.advance(); editor.advance(); editor.advance()
-	if not check(await until(func(): return not main._title_active and main.hud.narrative_active(), 360), "normal arrival at home"):
+	if not check(await until(func(): return main.arrival_flow.phase == "story", 360), "normal arrival at home"):
+		finish(); return
+	for beat in ["office", "letter", "wake"]:
+		if not check(await until(func(): return main.arrival_flow.story.beat == beat and main.arrival_flow.story.next_button.visible, 300), beat):
+			finish(); return
+		await tap(KEY_ENTER)
+		var page = main.arrival_flow.story
+		if not check(page.beat == beat and page._art.text_complete(), "first Enter completes only " + beat):
+			finish(); return
+		await tap(KEY_ENTER)
+	if not check(await until(func(): return main._title_active and main.hud.narrative_active(), 1800), "walk out onto the real sea"):
 		finish(); return
 	for i in 12:
 		if not main.hud.narrative_active(): break
@@ -170,7 +212,7 @@ func run() -> void:
 	var screen := root.get_visible_rect().size * Vector2(0.32,0.44)
 	check(root.get_camera_3d() == camera and camera.is_processing() and camera.follow_subject == player and camera.follow_enabled, "shore follows live Explorer")
 	var start_on_shore := player.global_position
-	check(player.collision_mask == player.SCENE_GROUND_LAYER, "Explorer uses scene-owned home bodies")
+	check(player.collision_mask == (player.SCENE_GROUND_LAYER | player.DECOR_LAYER), "Explorer uses scene-owned home bodies")
 	check(not main.has_method("pick_walk_at"), "legacy click walking entry is removed")
 	check(await move_toward_point(player,berth.stand_position(),0.7,300), "walks from arrival to the actual berth")
 	# Face the boat with real movement; land focus keeps its existing arbitration.
@@ -195,8 +237,10 @@ func run() -> void:
 	if not check(player.get_parent() == boat and main.actor_controller.vessel == boat and main.actor_controller.mode() == 1 and player.collision_mask == 0, "E boards the same actor and disables ground collision"):
 		mouse(MOUSE_BUTTON_RIGHT,false,screen)
 		finish(); return
+	check(main.first_days.seen("board"), "actual boarding registers a first voyage")
 	check(camera.follow_subject == boat and camera.follow_enabled and not camera.rotating and not camera.panning and camera.global_position.distance_to(board_view) < 1.0, "boarding blends to the boat without a snap and cancels drag before mouse release")
 	mouse(MOUSE_BUTTON_RIGHT,false,screen)
+	check(main._first_note.visible and main._first_note._label.text.contains("漂流木"), "boarding immediately replaces the shore tip")
 	await shot("01-aboard")
 	var depart := boat.global_position
 	var departure_view := camera.global_position
@@ -252,6 +296,8 @@ func run() -> void:
 	await tap(KEY_F)
 	check(camera.follow_subject == boat and camera.follow_enabled, "F afloat restores boat follow")
 	await shot("02-under-way")
+	if not await first_dive():
+		finish(); return
 	# Line up clear of the outermost board, then follow the berth axis in.
 	# Use a fixed view for this leg after the orbit checks above.
 	camera.orbit_dir = Vector3(0, 0.8, 1).normalized()
@@ -275,7 +321,7 @@ func run() -> void:
 	await tick()
 	check(camera.rotating,"real middle press began a camera drag before leaving")
 	await tap(KEY_E)
-	if not check(main.actor_controller.mode() == 0 and player.get_parent() == main and player.collision_mask == player.SCENE_GROUND_LAYER, "E returns the same actor to scene ground"):
+	if not check(main.actor_controller.mode() == 0 and player.get_parent() == main and player.collision_mask == (player.SCENE_GROUND_LAYER | player.DECOR_LAYER), "E returns the same actor to scene ground"):
 		mouse(MOUSE_BUTTON_MIDDLE,false,screen)
 		finish(); return
 	check(camera.follow_subject == player and camera.follow_enabled and not camera.rotating and not camera.panning,

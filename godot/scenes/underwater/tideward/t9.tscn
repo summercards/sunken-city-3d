@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/t9.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="roof_garden_shell" type="Node3D"]
+metadata/key = "roof_garden_shell"
+metadata/asset_id = "SEA-TIDEWARD-T9"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "market"
+metadata/door = Vector3(0.0, 17.705434394397564, -0.061913535179877854)
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="t9" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

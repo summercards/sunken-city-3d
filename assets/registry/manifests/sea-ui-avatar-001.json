@@ -3,18 +3,24 @@
   "asset_ledger": "assets/registry/ledgers/ui.json#SEA-UI-AVATAR-001",
   "source": "godot/src/avatar/avatar_editor.gd",
   "runtime_path": "godot/src/avatar/avatar_editor.gd",
-  "version": "v005",
+  "version": "v006",
   "source_type": "original procedural Godot source; no Blender/GLB",
   "authored_files": [
     {
       "path": "godot/src/avatar/avatar_editor.gd",
-      "sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
-      "previous_sha256": "404316f12353f868af8c4541d1170ae9595aaad469bc6e2b89b43b711c09ab2a"
+      "sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
+      "previous_sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5",
+      "hash_history": [
+        {
+          "sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+          "note": "R36 更新前的 previous_sha256"
+        }
+      ]
     },
     {
       "path": "godot/src/avatar/avatar_session.gd",
-      "sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21",
-      "previous_sha256": "4d3ae7f18ac329abd6f23c961693eddc2fc95060da5bc1975c41372ed88b6a2a"
+      "sha256": "f65196c0afd5bfb66086c49026c7ee9f9fcf682c4b6be74228570c62c1e8f0d7",
+      "previous_sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21"
     },
     {
       "path": "godot/src/onboarding/arrival_camera.gd",
@@ -24,9 +30,24 @@
   ],
   "units": "1600x1000 responsive logical canvas",
   "consumer": "Character + AvatarSession",
-  "verification": "docs/features/onboarding/ledger.md",
+  "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
   "user_art_acceptance": "self_verified_per_user_instruction_2026-11-02",
-  "self_verification": "2026-11-04: three resolutions 1280x800/1600x1000/1920x1080; 368 real customization GUI checks and 49 new-game GUI/render checks pass; narrative input isolation, camera focus, turn interpolation and save/cancel inspected",
+  "self_verification": "2026-12-15 SEA-AVATAR-R36：发型与随身页提示帽发切换和摘帽恢复。",
   "external_game_assets_used": false,
-  "note": "2026-11-04新旅程美术/交互"
+  "note": "2026-11-04新旅程美术/交互；2026-12-13 按源登记与隔离实测更新回乡登记和首次保存两项，未重签旧镜头记录。 R36：发型与随身页提示帽发切换和摘帽恢复。",
+  "homecoming_verification": "docs/development/2026-12-13_homecoming.md",
+  "revision_history": [
+    {
+      "version": "v005",
+      "verification": "docs/features/onboarding/ledger.md",
+      "self_verification": "2026-11-04: three resolutions 1280x800/1600x1000/1920x1080; 368 real customization GUI checks and 49 new-game GUI/render checks pass; narrative input isolation, camera focus, turn interpolation and save/cancel inspected",
+      "authored_files": [
+        {
+          "path": "godot/src/avatar/avatar_editor.gd",
+          "sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5",
+          "previous_sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d"
+        }
+      ]
+    }
+  ]
 }

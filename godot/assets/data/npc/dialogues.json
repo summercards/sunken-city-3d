@@ -1,7 +1,7 @@
 {
   "schema":"sea.npc_dialogues",
   "dialogues":[
-    {"npc_id":"npc_luo_yan","intro":[{"speaker":"船老大","text":"叫我船老大就行，修船、认水路，我都干过。"},{"speaker":"船老大","text":"最近在天台这边整理工具，要修的船板先量好再拿来。"},{"speaker":"船老大","text":"还没吃饭就先吃，活儿做不完也别空着肚子。"}],"daily":[
+    {"npc_id":"npc_luo_yan","intro":[{"speaker":"船老大","text":"哎，听得见！叫我船老大就行，修船、认水路，我都干过。你手里那张纸，让我瞧瞧。"},{"speaker":"船老大","text":"哟，这张船票还在！背面那个绳结是我画的。你外婆非让我画个一拉就松的。"},{"speaker":"船老大","text":"我说那怎么拴得住船？她说，傻呀，孩子又不是回来上工的。想走就走，想回来我去接。"}],"daily":[
       {"id":"route_morning_normal","period":"morning","context":"normal","text":"早。粥我喝过了，先把这捆绳子理开。","variants":["早饭的饼有点硬，泡口热水也能吃，别扔。","刚才查了船底，没漏水，今天能省下一桶补缝料。"]},
       {"id":"route_morning_rain","period":"morning","context":"rain","text":"下雨了，湿绳子别往干工具上搭。","variants":["雨衣袖口开线了，等雨小点我补两针。","鞋底沾了水，走台阶扶一下栏杆。"]},
       {"id":"route_morning_night","period":"morning","context":"night","text":"天还黑着，先别拆那条备用缆绳。","variants":["这么早就醒了？我那杯茶还没泡开。","灯没亮全，工具先放着，磕到脚不值当。"]},
@@ -20,9 +20,9 @@
       {"id":"friends","title":"说说老熟人","pages":[{"id":"friends_1","speaker":"船老大","text":"木头叔慢是慢，做的踏板真稳。灯伯抄潮位表，专门把数字写大，省我摘眼镜凑近看。"},{"id":"friends_2","speaker":"船老大","text":"阿海检查东西细，阿店点货也细。他俩要是一起核单，我正好抽空吃顿热饭。"}]},
       {"id":"plans","title":"接下来想做什么","pages":[{"id":"plans_1","speaker":"船老大","text":"我想把备用船修出来。送货的船一检修，大家就得等，不能总靠一条船。"},{"id":"plans_2","speaker":"船老大","text":"附近几个停靠点还要重新量水深，不能照着旧图走。先绑牢了再说，这事也一样。"}]}
     ]},
-    {"npc_id":"npc_mu_he","intro":[{"speaker":"豆豆","text":"我叫豆豆，已经是大人啦，就是大家这么叫习惯了。"},{"speaker":"豆豆","text":"我在天台照看种子和菜苗，不会种也能来看看。"},{"speaker":"豆豆","text":"想试的话先种一小盆，浇多少水我写给你。"}],"daily":[
+    {"npc_id":"npc_mu_he","intro":[{"speaker":"豆豆","text":"听得见吗？我是菜园桥上的豆豆！别看我两手都是泥，这一桥的种子，哪袋借给谁我可都记得。"},{"speaker":"豆豆","text":"船票上那棵皱巴巴的生菜是我画的！我留的第一包种子泡掉了名字，你外婆说，先种一小盆试试。"},{"speaker":"豆豆","text":"长出来才知道，是你最爱吃的那种。等你收了菜，记得把最嫩的那片留给自己呀！"}],"daily":[
       {"id":"seed_morning_normal","period":"morning","context":"normal","text":"早上先摸摸土，湿着就别添水。","variants":["我早饭吃了个馒头，现在去看看那盘菜苗。","种子袋的夹子少了一个，等会儿找找是不是掉兜里了。"]},
-      {"id":"seed_morning_rain","period":"morning","context":"rain","text":"雨够大了，今天不用再提水浇。","variants":["种子盒进水就麻烦了，我先拿布盖好。","盆底的孔堵住了，得趁积水前通一通。"]},
+      {"id":"seed_morning_rain","period":"morning","context":"rain","text":"下雨也看看菜箱的牌子，写着待浇水的，别忘了补上。","variants":["种子盒进水就麻烦了，我先拿布盖好。","盆底的孔堵住了，得趁积水前通一通。"]},
       {"id":"seed_morning_night","period":"morning","context":"night","text":"天还黑，别急着给苗换盆。","variants":["我也刚醒，标签等亮一点再写，免得写串了。","那盘苗罩着呢，等天亮再掀，不用担心。"]},
       {"id":"seed_morning_friend","period":"morning","context":"friend","text":"你来啦，昨天那盆苗又长了片小叶。","variants":["帮我看一眼，这张纸上的水量我写清楚没有？","我留了只干净小盆，你想试就拿去，不着急还。"]},
       {"id":"seed_work_normal","period":"work","context":"normal","text":"土别压太实，不然水都闷在里面。","variants":["这袋种子得分小包，开大袋容易受潮。","中午吃菜我先挑老叶，嫩的再留一天。"]},
@@ -30,16 +30,16 @@
       {"id":"seed_work_night","period":"work","context":"night","text":"太暗了，分种子明天再分。","variants":["小字看得眼酸，我先把袋口夹住。","灯别贴着苗照，拿远一点，我还得给它透气。"]},
       {"id":"seed_work_friend","period":"work","context":"friend","text":"你上次提醒我少浇点，盆底果然没再积水。","variants":["小花教我用空瓶量水，比拿碗估准多了。","等这盘苗壮一点，我给你挑棵根完整的。"]},
       {"id":"seed_evening_normal","period":"evening","context":"normal","text":"种子都装回盒了，剩下的土明天再筛。","variants":["晚饭想煮点青菜，老吃干饼嗓子发干。","收工前数数夹子，省得明天又拿绳子绑袋口。"]},
-      {"id":"seed_evening_rain","period":"evening","context":"rain","text":"雨还下着，我再看看盖布有没有歪。","variants":["湿标签先摊开晾，叠在一起会粘住。","今晚不用补水，我总算能早点洗手吃饭。"]},
+      {"id":"seed_evening_rain","period":"evening","context":"rain","text":"雨还下着，我再看看盖布有没有歪。","variants":["湿标签先摊开晾，叠在一起会粘住。","别只看叶子湿不湿，菜箱上记的才准。"]},
       {"id":"seed_evening_night","period":"evening","context":"night","text":"都收好了，你也早点休息。","variants":["别半夜摸黑看苗，踩翻一盆明天得忙半天。","我把明早的水量记下了，睡一觉也不会忘。"]},
       {"id":"seed_evening_friend","period":"evening","context":"friend","text":"你看，这张标签终于没写歪，练了好几张呢。","variants":["明天要是有空，陪我找灯伯认两个旧字吧。","这点菜叶你带去加汤，我已经给自己留够了。"]}
     ],"topics":[
-      {"id":"past","title":"种子从哪儿来","pages":[{"id":"past_1","speaker":"豆豆","text":"以前我在菜圃帮工，老人教我挑籽、晒种。搬出来时，能装的东西不多，我先装了种子箱。"},{"id":"past_2","speaker":"豆豆","text":"船老大帮我搬的。有包种子泡掉了名字，我总怕糟蹋它，直到现在还没敢多种。"}]},
+      {"id":"past","title":"种子从哪儿来","pages":[{"id":"past_1","speaker":"豆豆","text":"以前我在菜圃帮工，老人教我挑籽、晒种。搬出来时，能装的东西不多，我先装了种子箱。"},{"id":"past_2","speaker":"豆豆","text":"船老大帮我搬的。第一袋没了标签的种子，长成了生菜。后来又泡坏一袋，我倒没胆子猜了。"}]},
       {"id":"daily","title":"每天怎么照料苗","pages":[{"id":"daily_1","speaker":"豆豆","text":"先看土干不干，再看盆底有没有积水，不是每天按同样的量浇。小盆和大盆也不一样。"},{"id":"daily_2","speaker":"豆豆","text":"吃完饭我会把能留的种子洗净。口袋里那些小纸片都是标签，可别一股脑拿去擦桌子。"}]},
       {"id":"friends","title":"和大家怎么相处","pages":[{"id":"friends_1","speaker":"豆豆","text":"木头叔给苗床磨过边，阿海送我旧盆，都很实用。灯伯帮我认字，认不出的就先画圈。"},{"id":"friends_2","speaker":"豆豆","text":"我以前怕小花用土太多，算过才知道几盆花用不了多少。阿店送来的防潮纸，我也收着反复用。"}]},
-      {"id":"plans","title":"想种点什么","pages":[{"id":"plans_1","speaker":"豆豆","text":"先把几种青菜轮着种，别总是一顿吃不完，下一顿又没有。得记好哪天播、哪天能摘。"},{"id":"plans_2","speaker":"豆豆","text":"那包不认得的种子也该试了。先种一小盆，剩下的封好，真认不出就请小花和灯伯一起看。"}]}
+      {"id":"plans","title":"想种点什么","pages":[{"id":"plans_1","speaker":"豆豆","text":"先把几种青菜轮着种，别总是一顿吃不完，下一顿又没有。得记好哪天播、哪天能摘。"},{"id":"plans_2","speaker":"豆豆","text":"第二袋不认得的种子也该试了。先种一小盆，剩下的封好，真认不出就请小花和灯伯一起看。"}]}
     ]},
-    {"npc_id":"npc_ji_chen","intro":[{"speaker":"阿海","text":"我是阿海，平时整理打捞上来的东西。"},{"speaker":"阿海","text":"有些旧盆和零件还能用，我先洗净，查过了再分。"},{"speaker":"阿海","text":"你要借工具先说一声，别拿到我还没检查的那箱。"}],"daily":[
+    {"npc_id":"npc_ji_chen","intro":[{"speaker":"阿海","text":"我是阿海，打捞回来的东西归我整理。先等一下……好，工具箱扣紧了。"},{"speaker":"阿海","text":"船票上这条绕了弯的虚线，是我添的。有回我没按时回来，船老大沿着这条线找了我一夜。"},{"speaker":"阿海","text":"找到我，他只顾着骂。后来再出海，船上多了一盏灯。灯伯做的，我每晚都检查两遍。"}],"daily":[
       {"id":"echo_morning_normal","period":"morning","context":"normal","text":"先看看手套漏不漏，破个小口也得补。","variants":["轴承转着没杂音，省得拆开才发现缺油。","早餐还剩半个饼，我忙完这箱就吃。"]},
       {"id":"echo_morning_rain","period":"morning","context":"rain","text":"下雨水浑，今天不急着下去。","variants":["日志先塞进干袋，工具湿了还能擦，纸泡坏就难办。","外套没干，我再拧一遍袖口。"]},
       {"id":"echo_morning_night","period":"morning","context":"night","text":"这么早？我还在找另一只手套。","variants":["天没亮先清点，少了什么等亮了找。","昨晚洗的盆还没干，先倒扣着放。"]},
@@ -58,7 +58,7 @@
       {"id":"friends","title":"平时找谁帮忙","pages":[{"id":"friends_1","speaker":"阿海","text":"木头叔修过我的工具箱，豆豆收旧盆，小花收瓶子。东西先问一圈，别急着扔。"},{"id":"friends_2","speaker":"阿海","text":"阿店点零件不含糊，这样少争账。灯伯问旧日志，我有点躲他，可他只是想让我把经过写准。"}]},
       {"id":"plans","title":"接下来整理什么","pages":[{"id":"plans_1","speaker":"阿海","text":"日志匣的扣子得修，纸夹在布包里不方便翻。修好了我想把没记清的返航记录补出来。"},{"id":"plans_2","speaker":"阿海","text":"还要给旧盆重新分类。能给大家用的摆出来，别总堆在箱底，等锈穿了才想起。"}]}
     ]},
-    {"npc_id":"npc_nan_zhi","intro":[{"speaker":"木头叔","text":"叫我木头叔吧，桌凳、木板，松了坏了都能来问。"},{"speaker":"木头叔","text":"我现在在隧道街的一楼做木工。你的太阳能木屋要扩一扩，也可以来找我。"},{"speaker":"木头叔","text":"想改什么先比个尺寸，别急着锯，料不好找。"}],"daily":[
+    {"npc_id":"npc_nan_zhi","intro":[{"speaker":"木头叔","text":"叫我木头叔吧，我在隧道街一楼做木工。太阳能木屋要扩一扩，也可以来找我。"},{"speaker":"木头叔","text":"船票上的小板凳是我画的。你外婆比了个这么高，我说，那孩子早就长大了吧？"},{"speaker":"木头叔","text":"她说，谁说给人坐的？放门边，搁一碗热汤，腾出两只手来抱人。嘿，害我白量半天。"}],"daily":[
       {"id":"joint_morning_normal","period":"morning","context":"normal","text":"木板还潮着，量尺寸得留一点余量。","variants":["早饭吃完再开锯，省得木屑落碗里。","我这铅笔又短了一截，还够画几回线。"]},
       {"id":"joint_morning_rain","period":"morning","context":"rain","text":"下雨不搬大木料，先削几个木销。","variants":["刨子收进干箱，刀口一夜就能生锈。","这把凳子别放雨里，晒干又该晃了。"]},
       {"id":"joint_morning_night","period":"morning","context":"night","text":"还看不清线，等亮点再动手。","variants":["你起得早，我连铅笔都还没找着。","胶还没干，先别坐那把新补的凳子。"]},
@@ -77,7 +77,7 @@
       {"id":"friends","title":"大家托你修什么","pages":[{"id":"friends_1","speaker":"木头叔","text":"豆豆要改苗床，小花要降低花架，阿海要修工具箱。东西都是小东西，得照各人的用法改。"},{"id":"friends_2","speaker":"木头叔","text":"船老大总催，我就让他先试承重。阿店那借物篮要提着不勒手，我准备拿圆木做提手。"}]},
       {"id":"plans","title":"最近要做哪件活","pages":[{"id":"plans_1","speaker":"木头叔","text":"先换长凳松的腿，再把灯下的通道留宽。旧尺寸不能光照抄，现在的小车可比以前宽。"},{"id":"plans_2","speaker":"木头叔","text":"我还想做个矮工具架，拿东西不用弯腰翻箱，也不挡大家走路。别急，我量量再定。"}]}
     ]},
-    {"npc_id":"npc_bai_shi","intro":[{"speaker":"灯伯","text":"我是灯伯，照看公共灯，也帮大家整理旧本子。"},{"speaker":"灯伯","text":"天台这边风大，纸别撒手，我先给你找个夹子。"},{"speaker":"灯伯","text":"有什么要借要还的，写下来，省得忘。"}],"daily":[
+    {"npc_id":"npc_bai_shi","intro":[{"speaker":"灯伯","text":"我是灯伯，照看公共灯，也帮大家整理旧本子。风大，船票借我夹一夹。"},{"speaker":"灯伯","text":"这盏灯是我画的。以前教木头叔做灯架，他把灯挂得老高，怕海上的人看不见。"},{"speaker":"灯伯","text":"你外婆让我再画一盏，矮些。喏，门边那一点黄。说是半夜回来的人，得看清钥匙孔。"}],"daily":[
       {"id":"lamp_morning_normal","period":"morning","context":"normal","text":"早上眼睛清楚，先认这几个小字。","variants":["这页纸背面还空着，留着写清单正合适。","眼镜昨晚擦过了，今天总算没花半天找。"]},
       {"id":"lamp_morning_rain","period":"morning","context":"rain","text":"先收纸，灯罩等雨小点再擦。","variants":["本子放进盒子再搬，别端着一叠淋过去。","袖口湿了别压纸上，墨迹会洇开。"]},
       {"id":"lamp_morning_night","period":"morning","context":"night","text":"灯罩还热着，等凉一点再碰。","variants":["天没亮，你先喝口热水，不急着念本子。","看不清就先圈着，别凭印象把字补上。"]},
@@ -96,12 +96,12 @@
       {"id":"friends","title":"怎么看这些年轻人","pages":[{"id":"friends_1","speaker":"灯伯","text":"豆豆认字肯问，小花会把价签写大，船老大报数太快，我还得叫他慢一点。各有各的习惯。"},{"id":"friends_2","speaker":"灯伯","text":"阿海怕我问日志，阿店嫌抄单子麻烦，木头叔倒常提醒我改旧图。人老了也得听劝。"}]},
       {"id":"plans","title":"想把哪些事补好","pages":[{"id":"plans_1","speaker":"灯伯","text":"公共灯罩得换好，借物本也得单独放。小事记清楚，就不用因为谁拿了只篮子来回问。"},{"id":"plans_2","speaker":"灯伯","text":"还想给木头叔那本尺寸册添些说明。以前只教他多宽多高，没说为什么留空，是我少讲了。"}]}
     ]},
-    {"npc_id":"npc_hua_yi","intro":[{"speaker":"小花","text":"叫我小花吧，我在天台这边摆花、育苗。"},{"speaker":"小花","text":"瓶子和盆大多是洗干净再用的，价签上写着价。"},{"speaker":"小花","text":"不买也能看，别碰倒就行，窄的地方我给你让开。"}],"daily":[
+    {"npc_id":"npc_hua_yi","intro":[{"speaker":"小花","text":"叫我小花吧。我在隧道街二楼摆花、育苗。不买也能看，靠窗这排最香。"},{"speaker":"小花","text":"船票上那只歪瓶子是我画的。阿店装糖的旧瓶，我捡来插了朵豆豆种的蓝星花。"},{"speaker":"小花","text":"你外婆说，海上家家都亮灯，怕你认错门。窗边有这么一朵蓝的，你就知道到家了。"}],"daily":[
       {"id":"flower_morning_normal","period":"morning","context":"normal","text":"早上先换瓶水，隔夜的有点浑了。","variants":["这条包装绳还能用，我重新绕一绕。","早饭吃完才想起没洗手，差点把油按价签上。"]},
       {"id":"flower_morning_rain","period":"morning","context":"rain","text":"下雨先收纸袋，花盆倒不怕这一点水。","variants":["价签得夹牢，不然一阵风又吹没了。","湿花先别包，闷在纸里容易坏。"]},
       {"id":"flower_morning_night","period":"morning","context":"night","text":"花苞还合着，不是坏了，等天亮再看。","variants":["这么早我还没换水，你先挑空瓶的样子吧。","灯不够亮，配色等会儿再配，省得拿错。"]},
       {"id":"flower_morning_friend","period":"morning","context":"friend","text":"你喜欢的矮瓶我没收箱里，等你来看看。","variants":["那条草绳我照你的样子打了结，还挺牢。","你帮我看看，价签放这里会不会被叶子挡住？"]},
-      {"id":"flower_work_normal","period":"work","context":"normal","text":"修下来的老叶别扔路上，我一会儿扫。","variants":["空瓶洗净倒扣，等干了再往里面装花。","阿店的送货单我写好了，花先在天台这里摆齐。"]},
+      {"id":"flower_work_normal","period":"work","context":"normal","text":"修下来的老叶别扔路上，我一会儿扫。","variants":["空瓶洗净倒扣，等干了再往里面装花。","阿店的送货单我写好了，花先在二楼窗边摆齐。"]},
       {"id":"flower_work_rain","period":"work","context":"rain","text":"包装纸移里面一点，别让花瓶的水蹭上。","variants":["雨没停，今天少剪几枝，先顾盆里的。","湿布和干布得分开，不然擦半天还是水。"]},
       {"id":"flower_work_night","period":"work","context":"night","text":"看不准颜色就不包了，别让人拿回去才发现错了。","variants":["剪刀收好了，桌面剩下的是绑花的绳。","这几瓶明早再换水，现在别搬来搬去碰碎了。"]},
       {"id":"flower_work_friend","period":"work","context":"friend","text":"你给的空瓶大小正好，我试了，不用再垫底。","variants":["豆豆教我少添一点土，提着轻，花也没蔫。","送阿店的托盘要擦干底，你帮我摸摸还潮不潮。"]},
@@ -110,12 +110,12 @@
       {"id":"flower_evening_night","period":"evening","context":"night","text":"夜里别搬高处那盆，明早我踩稳凳子再拿。","variants":["收摊了，桌边这只空瓶可别碰到脚。","剪下的枝我都收进桶里，明天再理。"]},
       {"id":"flower_evening_friend","period":"evening","context":"friend","text":"你要挑花可以慢慢挑，我先把空纸袋叠好。","variants":["托船送阿店的花单写完了，我不用跑过去守着。","木头叔把架子降矮了，今天我浇水总算没弄湿袖口。"]}
     ],"topics":[
-      {"id":"past","title":"以前卖过花吗","pages":[{"id":"past_1","speaker":"小花","text":"在花摊帮过忙，洗瓶、修枝、算纸和绳的成本。刚开始包得松，一提起来花就往下掉。"},{"id":"past_2","speaker":"小花","text":"搬来只带几盆母株。豆豆说天台有日照，我就想试着摆摊，可头几天怕大家嫌我占种菜的土。"}]},
+      {"id":"past","title":"以前卖过花吗","pages":[{"id":"past_1","speaker":"小花","text":"在花摊帮过忙，洗瓶、修枝、算纸和绳的成本。刚开始包得松，一提起来花就往下掉。"},{"id":"past_2","speaker":"小花","text":"搬来只带几盆母株。豆豆说隧道街二楼那扇窗一天能晒满半日，我就想试着摆摊，可头几天怕大家嫌我占种菜的土。"}]},
       {"id":"daily","title":"旧瓶旧纸怎么用","pages":[{"id":"daily_1","speaker":"小花","text":"空瓶先查裂口，有尖边的不能给客人。包装绳拆开绕好，干净纸裁短一点还能包小束。"},{"id":"daily_2","speaker":"小花","text":"不是见什么都留。发霉的纸就不要了，洗不净的瓶也别硬用。省料不能省到让人难受。"}]},
-      {"id":"friends","title":"花摊都受过谁的帮忙","pages":[{"id":"friends_1","speaker":"小花","text":"船老大帮我捎瓶子，阿海找旧杯子，木头叔改花架。灯伯写的价签大，隔几步也能看清。"},{"id":"friends_2","speaker":"小花","text":"豆豆跟我一起算过用土。阿店愿意代摆花，就是怕水碰干货，我们约好我在天台装盘，再托船送过去。"}]},
-      {"id":"plans","title":"花摊接下来怎么弄","pages":[{"id":"plans_1","speaker":"小花","text":"先把花盆排水弄好，再分清哪瓶留天台、哪瓶托船给阿店。货单写清，我不用跨海跑来跑去。"},{"id":"plans_2","speaker":"小花","text":"想再做几张能反复用的价签。有人只想买一小枝，也好明明白白地挑，不必怕问价。"}]}
+      {"id":"friends","title":"花摊都受过谁的帮忙","pages":[{"id":"friends_1","speaker":"小花","text":"船老大帮我捎瓶子，阿海找旧杯子，木头叔改花架。灯伯写的价签大，隔几步也能看清。"},{"id":"friends_2","speaker":"小花","text":"豆豆跟我一起算过用土。阿店愿意代摆花，就是怕水碰干货，我们约好我在二楼装盘，再托船送过去。"}]},
+      {"id":"plans","title":"花摊接下来怎么弄","pages":[{"id":"plans_1","speaker":"小花","text":"先把花盆排水弄好，再分清哪瓶留二楼、哪瓶托船给阿店。货单写清，我不用跨海跑来跑去。"},{"id":"plans_2","speaker":"小花","text":"想再做几张能反复用的价签。有人只想买一小枝，也好明明白白地挑，不必怕问价。"}]}
     ]},
-    {"npc_id":"npc_bao_he","intro":[{"speaker":"阿店","text":"嗨，你好！叫我阿店就行。我从南边的海域漂流过来，带了一船日用补给。"},{"speaker":"阿店","text":"这家海上小店会在这里待上一阵子。缺什么就来找我，没事也欢迎来聊聊天。"},{"speaker":"阿店","text":"种子、土壤和日常要用的东西，我都整理好了。你需要什么吗？"}],"daily":[
+    {"npc_id":"npc_bao_he","intro":[{"speaker":"阿店","text":"嗨，我是阿店！从南边漂来，带了一船种子、土壤和日用补给。缺什么，写这儿。"},{"speaker":"阿店","text":"咦，船票上那张小货单？你外婆来买糖，我顺手画的。她要了八颗，一颗也不肯多拿。"},{"speaker":"阿店","text":"说是要托八个人，每人带一句话。我问带什么，她剥了颗糖塞给我：“见着了，你自然就知道啦。”"}],"daily":[
       {"id":"shelf_morning_normal","period":"morning","context":"normal","text":"先查底层纸箱干不干，再开箱点货。","variants":["早饭刚吃完，柜台这块油渍我先擦掉。","零钱点齐了，今天不用临时翻口袋找零。"]},
       {"id":"shelf_morning_rain","period":"morning","context":"rain","text":"雨飘进来了，纸箱再垫高一点。","variants":["湿伞靠外放，别挨着装纸袋的箱子。","门边有干布，手上都是水就先擦一下再翻单。"]},
       {"id":"shelf_morning_night","period":"morning","context":"night","text":"还没亮，我先点大件，小零件等会儿数。","variants":["早到的货先靠边，留条路给人走。","我这壶水刚烧好，清单还没开始核。"]},
@@ -126,12 +126,12 @@
       {"id":"shelf_work_friend","period":"work","context":"friend","text":"你抱着木板腾不开手，篮子先放柜台这边。","variants":["小花托船送来的花先放托盘，我没让她自己跑来。","你上次说字小，我找灯伯抄了大字表，好看多了。"]},
       {"id":"shelf_evening_normal","period":"evening","context":"normal","text":"我就在店边核晚间货单，点完才知道明天缺什么。","variants":["晚饭热着呢，我先把开着的箱子盖上。","篮子还差一个没还，记下来，明天再问。"]},
       {"id":"shelf_evening_rain","period":"evening","context":"rain","text":"关店前再查一遍干货箱，夜里漏雨可没人看着。","variants":["擦架布湿透了，我换一块，不然越擦越湿。","雨没停，晚间货单就在店里写，省得弄湿。"]},
-      {"id":"shelf_evening_night","period":"evening","context":"night","text":"货单核过了，今晚不再开新箱。","variants":["夜里也在店这边歇，不用找人送我回天台。","门边这捆绳是明早要用的，先别跟新货混了。"]},
+      {"id":"shelf_evening_night","period":"evening","context":"night","text":"货单核过了，今晚不再开新箱。","variants":["收摊了我也不走远，怕末班船有人来借盏灯。","门边这捆绳是明早要用的，先别跟新货混了。"]},
       {"id":"shelf_evening_friend","period":"evening","context":"friend","text":"空一格也没事，明天有人来放要借的东西。","variants":["你提醒的托盘我擦干了，明天再接小花送来的花。","今天账对上了，我能踏实吃饭，不用端碗还数东西。"]}
     ],"topics":[
-      {"id":"past","title":"怎么来浮店看店的","pages":[{"id":"past_1","speaker":"阿店","text":"以前做仓库理货，也跟船送过货。最怕到了地方才发现少一包，还得让人空等。"},{"id":"past_2","speaker":"阿店","text":"东南浮店缺人看柜台，我就搬过来了。工具、本子、铺盖都在店这边，白天晚上都不用往天台走。"}]},
+      {"id":"past","title":"怎么来浮店看店的","pages":[{"id":"past_1","speaker":"阿店","text":"以前做仓库理货，也跟船送过货。最怕到了地方才发现少一包，还得让人空等。"},{"id":"past_2","speaker":"阿店","text":"东南浮店缺人看柜台，我就搬过来了。工具、本子、铺盖都在店这边，来了就能找着我。"}]},
       {"id":"daily","title":"店里一天忙什么","pages":[{"id":"daily_1","speaker":"阿店","text":"早上看箱底有没有潮，中午核到货，晚上就在店边对货单。数小零件得趁亮，晚了真容易数错。"},{"id":"daily_2","speaker":"阿店","text":"我吃饭前先盖箱子，零钱分开码。有人问缺的东西，就让他写这儿，光答应一声容易忘。"}]},
-      {"id":"friends","title":"和天台那边怎么来往","pages":[{"id":"friends_1","speaker":"阿店","text":"船老大捎货，阿海分零件，木头叔替我修借物篮。豆豆的防潮纸和灯伯的大字表，都托送货时带。"},{"id":"friends_2","speaker":"阿店","text":"小花在天台把花摆好装盘，托船送来，我在浮店收。她不用跑过来排货，我也不用上天台找她。"}]},
+      {"id":"friends","title":"和隧道街怎么来往","pages":[{"id":"friends_1","speaker":"阿店","text":"船老大捎货，阿海分零件，木头叔替我修借物篮。豆豆的防潮纸和灯伯的大字表，都托送货时带。"},{"id":"friends_2","speaker":"阿店","text":"小花在隧道街二楼装盘，托船送来，我在浮店收。空瓶不白跑，回去时肚子里塞着我写的回信。"}]},
       {"id":"plans","title":"浮店还想添什么","pages":[{"id":"plans_1","speaker":"阿店","text":"想把常用品挪低些，抱着东西的人也拿得到。借物篮修好后单独留一格，不用次次到处翻。"},{"id":"plans_2","speaker":"阿店","text":"小花的花瓶要用隔水托盘，什么时候送、什么时候收都写好。干货不能湿，花也得有人换水，两边都得顾。"}]}
     ]}
   ]

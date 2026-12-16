@@ -187,7 +187,12 @@ const GARDEN_GREETINGS := "res://assets/data/npc/greetings.json"
 ##
 ## 原来 16 米要求把船贴到楼下才触发，玩家基本看不到。改为 32 米：
 ## 主航道正常经过就能触发，配合放大后的气泡在远处也读得清。
-const GARDEN_GREETING_RADIUS := 32.0
+const Ticket = preload("res://src/goals/return_ticket.gd")
+const GARDEN_GREETING_RADIUS: float = Ticket.HAIL_RADIUS[Ticket.GARDENER]
+var _ticket := Ticket.new()
+var _guide := preload("res://src/ui/neighbor_guide.gd").new()
+var _tracked_neighbor := ""
+var _new_greeting := ""
 ## 气泡停留秒数：从「远处看到」到「读完一句」需要更久，4.5 秒在 32 米外偏短。
 const GARDEN_GREETING_HOLD := 7.5
 var _garden_lines: Array = []
@@ -196,6 +201,7 @@ var _garden_spoken_day := -1
 var _garden_probe_cooldown := 0.0
 var shop_panel
 var npc_career_panel
+var npc_careers
 var workshop_host
 var _npc_previous_modal_query: Callable
 var _npc_previous_modal_close: Callable
@@ -231,6 +237,9 @@ var start_screen: CanvasLayer
 var avatar_profile = preload("res://src/avatar/avatar_profile.gd").new()
 var avatar_session: Node
 var arrival_flow: Node
+var first_days = preload("res://src/goals/first_days.gd").new()
+var _first_note = preload("res://src/goals/first_days_note.gd").new()
+var _note_refresh := 0.0
 var title_camera = preload("res://src/camera/title_camera.gd").new()
 var _title_active := false
 var _title_layers: Array = []
@@ -299,6 +308,7 @@ func _ready() -> void:
 	_setup_quick_tools()
 	_setup_keepsakes()
 	_setup_room_decoration()
+	_setup_first_days()
 	_setup_save_registry()
 	_setup_avatar()
 	# 提前准备漂流物和建造所需的水域占用查询。
@@ -323,7 +333,7 @@ func _ready() -> void:
 		set_physics_process(false)
 		await get_tree().physics_frame
 		await get_tree().process_frame
-		var loaded := load_game()
+		var loaded := load_game("", true)
 		set_physics_process(true)
 		# 失败只暂停原槽写入，不改用户/截图/测试选择的自动保存开关。
 		_save_protected = not loaded.get("ok",false)
@@ -577,8 +587,8 @@ func save_game(path := "", quiet := false, toast_seconds := 2.6) -> Dictionary:
 
 
 ## 读档（F9）。失败时保留当前局面，只弹提示，不把玩家踢回主菜单。
-func load_game(path := "") -> Dictionary:
-	if save_registry.is_busy(): return {"ok": false, "reason": "正在结算或过场"}
+func load_game(path := "", startup := false) -> Dictionary:
+	if _title_active or save_registry.is_busy(): return {"ok": false, "reason": "正在结算或过场"}
 	if dive != null and dive.active:
 		hud.toast("潜水时不能读档，先上浮")
 		return {"ok": false, "reason": "潜水时不能读档"}
@@ -607,6 +617,13 @@ func load_game(path := "") -> Dictionary:
 	# 存档里可能存着 0 滴水 —— 那是旧版本卡死局留下的，不该让它继续卡住。
 	if actor_controller != null and actor_controller.mode() == 0 and Economy.farm != null:
 		Economy.farm.refill()
+	# A manual load (including recovery from a backup) has no title click to
+	# dispatch the unfinished story. Never leave a pending traveler in free play.
+	if not startup and first_days.story_pending():
+		_suspend_for_avatar_or_title()
+		_place_new_traveler()
+		arrival_flow.play_story()
+		return res
 	var message := "已读档 · %s" % str(doc.get("snapshot", {}).get("saved_at", "上次进度"))
 	if doc.get("repaired", false):
 		message += " · " + str(doc.get("repair_note", "场景已改动，角色已移到安全位置"))
@@ -944,8 +961,14 @@ func _surface_movement_held() -> bool:
 		if Input.is_action_pressed(action): return true
 	return Input.is_physical_key_pressed(KEY_SHIFT)
 
+func _can_finish_stop_press() -> bool:
+	return _surface_has_focus and not _boat_wait_for_neutral and not _surface_movement_held() \
+		and not input_blocked() and not building_controller.active and not room_service.inside \
+		and actor_controller.state_id() in ["strolling", "ashore_idle"] and not get_tree().paused
+
 func _on_surface_focus_exited() -> void:
 	_surface_has_focus = false
+	if is_instance_valid(interactor): interactor.discard_stop_press()
 	_boat_wait_for_neutral = true
 	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.clear_dialogue_input()
 	if is_instance_valid(room_decoration): room_decoration.close()
@@ -1522,7 +1545,17 @@ func _setup_farm() -> void:
 func _on_farm_acted(plot_id: String, event: String, payload: Dictionary) -> void:
 	# FarmPlot emits only after a successful business command, including E.
 	# One success event owns presentation; starting a hold must not fake a reward.
-	if event in ["planted","watered","harvested"]: player.play_farm_action(event,payload)
+	if event in ["planted","watered","harvested"]:
+		var plot: Node3D = farm_field.find(plot_id)
+		var visual := payload.duplicate()
+		if is_instance_valid(plot) and actor_controller.mode() == GameState.Mode.ASHORE:
+			var soil: Vector3 = plot.crop_view().global_position
+			var offset: Vector3 = soil - player.global_position
+			if Vector2(offset.x, offset.z).length() > 0.05:
+				player.rotation.y = atan2(offset.x, offset.z)
+			visual["soil"] = soil
+		player.play_farm_action(event,visual)
+		_note_refresh = 0.0
 	match event:
 		"planted":
 			hud.toast("播下 · %s（需 %d 个浇水日）" % [
@@ -1723,13 +1756,12 @@ func _bind_occlusion_reveals() -> void:
 
 
 func _open_supply(_counter: Node3D) -> void:
-	if shop_panel != null: shop_panel.open_shop("shop_general")
-	else: hud.open_tab("shop")
+	_on_click_command("shop")
 
 
 func _open_orders(_board: Node3D) -> void:
 	if Scope.minimal():
-		shop_panel.open_shop("shop_general")
+		_on_click_command("shop")
 		return
 	if order_panel == null or order_panel.is_open():
 		return
@@ -2194,7 +2226,9 @@ func _on_click_command(command: String) -> void:
 		"close":
 			if hud.is_panel_open(): hud.toggle_panel()
 		"shop":
-			shop_panel.open_shop("shop_general")
+			hud.close_card()
+			var result: Dictionary = shop_panel.open_shop("shop_general")
+			if not result.ok: hud.toast(result.reason)
 		"bag", "notes", "plant", "build", "storage", "shipping":
 			interactor.auto_hold = false
 			cam_panel.set_open(false)
@@ -2340,6 +2374,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and not input_blocked():
 		var world_key: int = event.physical_keycode if event.physical_keycode else event.keycode
+		if world_key in [KEY_H, KEY_J] and _hail_neighbor(Ticket.GARDENER if world_key == KEY_H else Ticket.CAPTAIN):
+			get_viewport().set_input_as_handled()
+			return
 		if world_key in [KEY_T, KEY_V] and keepsakes != null and _keepsake_controls_available():
 			keepsakes.request_release(world_key == KEY_V)
 			get_viewport().set_input_as_handled()
@@ -2373,6 +2410,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	# E：与可点击的近距提示共用仲裁；普通采集仍由 Interactor 处理。
 	if event is InputEventKey and event.is_action_pressed("interact"):
+		if _walking and _can_finish_stop_press() and interactor.remember_stop_press():
+			get_viewport().set_input_as_handled()
+			return
 		var action := _near_action()
 		if str(action.get("kind", "")).begins_with("coffee_"):
 			if not interactor.waiting_for_release():
@@ -2425,7 +2465,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 ## Choose the same physical berth for click and keyboard handoffs.
 func _select_landing(hit: Dictionary) -> void:
-	var afloat := actor_controller.mode() == GameState.Mode.ON_BOAT
+	var afloat := actor_controller.mode() in [GameState.Mode.ON_BOAT, GameState.Mode.SAILING]
 	var candidate := _formal_berth_candidate(afloat, 3.0)
 	if candidate.get("zone") == hit.get("zone") and candidate.get("landing") == hit.get("landing"):
 		if _toggle_boat_by_key(): return
@@ -2520,6 +2560,9 @@ func _toggle_boat_by_key() -> bool:
 	return actor_controller.transfer_berth(action == "leave")
 
 func _on_berth_completed(afloat: bool, result: Dictionary) -> void:
+	if not afloat: first_days.mark("board")
+	_note_refresh = 0.0
+	if not _first_note.showing_gift(): _first_note.reset()
 	if afloat:
 		GameState.landing_id = result.landing
 		GameState.enter_zone(result.zone)
@@ -3218,6 +3261,7 @@ func _on_upgrade_ship() -> void:
 
 
 func _process(delta: float) -> void:
+	if _guide.visible and (_title_active or _exhausted_rest or room_controller.busy or sleep_cycle.busy or dive.switching): _guide.hide()
 	if dive != null and dive.switching: return
 	_t += delta
 	# The public CPU wave clock remains continuous even with hidden rendering.
@@ -3246,6 +3290,8 @@ func _process(delta: float) -> void:
 	var inside_room: bool = room_service != null and room_service.inside
 	props.sync_population(clock_snapshot,boat.position)
 	_tick_garden_greeting(delta)
+	_tick_first_days(delta, clock_snapshot)
+	_tick_neighbor_guide()
 	if building_controller!=null: building_controller.tick(delta)
 	weather_service.tick(delta)
 	if weather_view != null:
@@ -3275,7 +3321,11 @@ func _process(delta: float) -> void:
 			and GameState.mode == GameState.Mode.ASHORE and not input_blocked()
 	# One read-only arbitration per presentation update; actual input paths still
 	# re-query immediately and never consume a cross-frame target cache.
+	if interactor.has_stop_press():
+		if not _can_finish_stop_press(): interactor.discard_stop_press()
+		elif interactor.active: interactor.refresh_now()
 	var near_action := _near_action()
+	if interactor.has_stop_press(): interactor.finish_stop_press(delta, near_action.get("node"))
 	if prompt != null:
 		# 钓鱼期间只需要一个 E 徽标：不带文字、不带底板（用户 2026-12-09 要求）。
 		# 钓鱼的反馈交给水花 / 浮漂 / 鱼影这些世界里的东西。
@@ -3428,7 +3478,12 @@ func _execute_quick_tool(action_id: String) -> void:
 func _setup_actor_controller() -> void:
 	player.rowing_pose_query = boat.rowing_pose
 	actor_controller.mode_changed.connect(GameState.set_mode)
-	actor_controller.configure(player,boat,self,interactor,{"notify":func(text): hud.toast(text),"input_blocked":input_blocked,"berth":_formal_berth_result,"berth_completed":_on_berth_completed})
+	actor_controller.configure(player,boat,self,interactor,{
+		"notify":func(text): hud.toast(text), "input_blocked":input_blocked,
+		"story_active":func(): return _title_active and arrival_flow != null and arrival_flow.phase == "story",
+		"berth":_formal_berth_result,"berth_completed":_on_berth_completed})
+	var push = preload("res://src/player/animation/door_push.gd").new()
+	player.register_action(push.ID, push, push.DURATION)
 	GameState.mode_changed.connect(actor_controller.reconcile_mode)
 	cam.input_blocked = func(): return _title_active or _exhausted_rest or (dive!=null and dive.switching) or (sleep_cycle!=null and sleep_cycle.busy) or hud.camera_modal() or (salvage_panel!=null and salvage_panel.is_open()) or (order_panel!=null and order_panel.is_open()) or (cam_panel!=null and cam_panel.is_open()) or (grade!=null and grade.visible)
 	player.rowing_query = boat.rowing_state
@@ -3678,6 +3733,7 @@ func _setup_npc_systems() -> void:
 	shop_service.configure(Economy.inventory)
 	hud.shop_query = _legacy_shop_snapshot
 	hud.shop_buy = _legacy_shop_buy
+	hud.seed_outlets = shop_service.seed_outlets
 	npc_service.configure(_npc_world_query, Economy.inventory.exchange, Economy.inventory.remove, Economy.inventory.count)
 	shop_panel = preload("res://src/shop/shop_panel.gd").new()
 	shop_panel.name = "ShopPanel"
@@ -3688,7 +3744,9 @@ func _setup_npc_systems() -> void:
 	npc_career_panel = preload("res://src/npc/npc_career_panel.gd").new()
 	npc_career_panel.name = "NpcCareerPanel"
 	add_child(npc_career_panel)
-	npc_career_panel.configure(_npc_career_query, _npc_career_command)
+	npc_careers = preload("res://src/npc/npc_careers.gd").new(npc_service, Economy.inventory, Economy.farm,
+		Economy.ship, Economy.construction, Economy.salvage, SaveGameLib.now_seconds, room.bedroom_depth_for_level)
+	npc_career_panel.configure(npc_careers.query, _npc_career_command)
 	npc_career_panel.closed.connect(func(): _on_npc_modal_changed(false))
 	npc_service.vendor_requested.connect(_on_npc_vendor_requested)
 	assert(NpcCatalog.validate() == "", NpcCatalog.validate())
@@ -3722,6 +3780,7 @@ func _setup_npc_systems() -> void:
 		hud.dialogue = preload("res://src/ui/character_dialogue.gd").new()
 		hud.add_child(hud.dialogue)
 	npc_world_presenter.panel.set_dialogue_view(hud.dialogue)
+	npc_world_presenter.panel.session.counter_query = _npc_counter_tip
 	world_clock.changed.connect(_on_npc_clock_changed)
 	_setup_garden_greetings()
 
@@ -3732,8 +3791,14 @@ func _setup_coffehouse() -> void:
 	coffehouse_gameplay.name = "CoffehouseGameplay"
 	facility.add_child(coffehouse_gameplay)
 	coffehouse_gameplay.bind(facility, actor_controller, hud.dialogue, _coffehouse_input_available,
-		_npc_world_query, _coffehouse_presence_allowed)
+		_coffehouse_world_query, _coffehouse_presence_allowed)
 	coffehouse_gameplay.modal_changed.connect(_on_npc_modal_changed)
+
+func _coffehouse_world_query() -> Dictionary:
+	var world := _npc_world_query()
+	world.unread_ticket = first_days.active() and not first_days.seen("barista")
+	world.knows_barista = first_days.seen("barista")
+	return world
 
 func _coffehouse_presence_allowed() -> bool:
 	return not _title_active and not room_service.inside and not dive.active and not dive.switching
@@ -3806,8 +3871,7 @@ func _legacy_shop_snapshot() -> Dictionary:
 	return {"catalog":catalog, "coins":view.get("coins", 0), "display_name":view.get("display_name", "综合商店"), "caption":"种子、土壤与日常补给"}
 
 func _legacy_shop_buy(product_id: String, amount: int) -> Dictionary:
-	var aliases := {"lettuce":"general_lettuce_seed", "tomato":"general_tomato_seed", "pumpkin":"general_pumpkin_seed", "soil":"general_soil"}
-	var result: Dictionary = shop_service.buy("shop_general", str(aliases.get(product_id, product_id)), amount)
+	var result: Dictionary = shop_service.buy("shop_general", shop_service.product_for("shop_general", product_id), amount)
 	if result.ok:
 		result["event"] = "bought"
 		result["message"] = "已购入 %s ×%d" % [result.label, amount]
@@ -3880,7 +3944,7 @@ func _setup_garden_greetings() -> void:
 		push_warning("菜园桥招呼台词表格式不对：" + GARDEN_GREETINGS)
 		return
 	for row in data.get("npcs", []):
-		if row is Dictionary and str(row.get("npc_id", "")) == "npc_mu_he":
+		if row is Dictionary and str(row.get("npc_id", "")) == Ticket.GARDENER:
 			for line in row.get("lines", []):
 				if str(line).strip_edges() != "":
 					_garden_lines.append(str(line))
@@ -3912,7 +3976,7 @@ func _tick_garden_greeting(delta: float) -> void:
 	if _garden_probe_cooldown > 0.0:
 		return
 	_garden_probe_cooldown = 0.2
-	var body = npc_world_presenter.actor("npc_mu_he")
+	var body = npc_world_presenter.actor(Ticket.GARDENER)
 	if not is_instance_valid(body):
 		return
 	var traveler: Node3D = player if player != null else boat
@@ -3927,109 +3991,45 @@ func _tick_garden_greeting(delta: float) -> void:
 	_garden_bubble.speak(str(_garden_lines[index]), body, cam, GARDEN_GREETING_HOLD)
 
 
+func _npc_counter_tip(shop_id: String, npc_id: String) -> String:
+	for shop in shop_service.shops():
+		if shop.id == shop_id and shop.vendor_npc_id == npc_id: return npc_careers.counter_tip(shop)
+	return ""
+
 func _on_npc_vendor_requested(npc_id: String, shop_id: String) -> void:
 	var row: Dictionary = NpcCatalog.get_npc(npc_id)
-	if row.get("shop_id", "") != shop_id: return
+	if shop_id.is_empty() or row.get("shop_id", "") != shop_id: return
 	npc_world_presenter.cancel_session()
 	if npc_career_panel != null: npc_career_panel.close()
-	var opened: Dictionary = shop_panel.open_shop(shop_id)
+	var opened: Dictionary = shop_panel.open_shop(shop_id, npc_id)
 	if not opened.ok: hud.toast(opened.reason)
 
 func _on_npc_career_requested(npc_id: String, action_id: String) -> void:
-	var expected := {"npc_luo_yan":"ship", "npc_mu_he":"cultivation", "npc_ji_chen":"salvage", "npc_nan_zhi":"building", "npc_bai_shi":"archive"}
-	if expected.get(npc_id, "") != action_id: return
 	var result: Dictionary = npc_career_panel.open_service(npc_id, action_id)
 	if result.ok: _on_npc_modal_changed(true)
 	else: hud.toast(result.reason)
 
-func _npc_career_query(action_id: String) -> Dictionary:
-	var ids := {"ship":"npc_luo_yan", "cultivation":"npc_mu_he", "salvage":"npc_ji_chen", "building":"npc_nan_zhi", "archive":"npc_bai_shi"}
-	var npc: Dictionary = NpcCatalog.get_npc(str(ids.get(action_id, "")))
-	var result := {"ok": true, "display_name":npc.get("display_name", ""), "role":npc.get("role", "")}
-	match action_id:
-		"ship":
-			result.merge({"ship_level":Economy.ship.ship_level, "cost":Economy.ship.ship_cost(), "can_execute":Economy.ship.can_upgrade_ship(), "reason":"船已满级" if Economy.ship.ship_level >= 3 else Economy.ship.construction_missing_text(Economy.ship.ship_cost())})
-		"salvage":
-			var now := SaveGameLib.now_seconds()
-			var left: float = Economy.salvage.salvage_cooldown_left(now)
-			result.merge({"cooldown_left":left, "can_execute":left <= 0.0, "description":"委托回声整理打捞物，复用现有打捞结算。", "reason":"绞盘正在收线" if left > 0.0 else ""})
-		"cultivation":
-			var crops: Array = []
-			for id in Economy.farm.crop_definitions():
-				var crop: Dictionary = Economy.farm.crop_def(str(id))
-				crops.append({"display_name":crop.get("name",id), "growth_text":"%d个浇水日成熟" % crop.get("grow_days",3), "status_text":"收获 ×%d" % int(crop.get("yield",{}).values()[0])})
-			result["crops"] = crops
-		"building":
-			var construction = Economy.construction
-			var level: int = construction.site_level("home_cabin")
-			var working: bool = construction.is_building("home_cabin")
-			var maxed: bool = construction.site_maxed("home_cabin")
-			var cost: Dictionary = {} if working or maxed else construction.site_next_cost("home_cabin").duplicate()
-			var labels := {}
-			for id: String in cost: labels[id] = ItemDB.label(id)
-			var reason := ""
-			if maxed: reason = "一楼三房已建成。Lv.4 二楼与外观、Lv.5 海底房间尚未开放。"
-			elif not working: reason = construction.construction_missing_text(cost)
-			result.merge({"description": "我把一楼往后扩，原来的家具和摆件不用动。" if level == 1 else ("再接出阅读室和手作间，两扇门从主卧进去。" if level == 2 else "一楼三间房已经完工。"),
-				"home_level": level, "coins": Economy.inventory.count("coins"), "cost": cost,
-				"item_labels": labels, "seconds": construction.site_build_seconds("home_cabin"),
-				"next_room_depth": room.bedroom_depth_for_level(level + 1) if is_instance_valid(room) else 0.0,
-				"working": working, "seconds_left": construction.site_work_left("home_cabin"),
-				"can_execute": is_instance_valid(room) and not working and not maxed and reason.is_empty(),
-				"reason": reason if is_instance_valid(room) else "木屋室内暂不可扩建。"})
-		"archive":
-			var events: Array = npc_service.list_events()
-			for event in events: event["npc_id"] = str(event.npc_ids[0])
-			result["events"] = events
+func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
+	if _title_active or get_tree().paused or save_registry.is_busy() or sleep_cycle.busy or dive.active:
+		return {"ok":false, "reason":"现在不便办理，请稍后再试。"}
+	var result: Dictionary = npc_careers.execute(action_id, command, npc_career_panel.panel_snapshot(), _visit_destination)
+	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship"]: save_game("", true)
 	return result
 
-func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
-	match str(command.get("id", "")):
-		"upgrade_ship": return Economy.ship.upgrade_ship() if action_id == "ship" else {"ok":false,"reason":"职能不匹配"}
-		"do_salvage":
-			if action_id != "salvage": return {"ok":false,"reason":"职能不匹配"}
-			var now := SaveGameLib.now_seconds()
-			var result: Dictionary = Economy.commit_salvage_result(now, {"wood":3, "parts":2})
-			if result.ok:
-				var parts := PackedStringArray()
-				for id in result.added:
-					parts.append("%s ×%d" % [ItemDB.label(str(id)), int(result.added[id])])
-				result.message = "打捞整理完成 · " + " / ".join(parts)
-			return result
-		"shop_general":
-			npc_career_panel.close()
-			return shop_panel.open_shop("shop_general")
-		"open_plant":
-			npc_career_panel.close(); hud.open_tab("plant")
-			return {"ok":true}
-		"upgrade_home":
-			var expected_level := int(command.get("expected_level", 0))
-			var view: Dictionary = npc_career_panel.panel_snapshot() if is_instance_valid(npc_career_panel) else {}
-			if action_id != "building" or command.get("npc_id") != "npc_nan_zhi" or expected_level < 1 \
-				or not view.get("open", false) or view.get("npc_id") != "npc_nan_zhi" or not view.get("busy", false):
-				return {"ok": false, "reason": "请从木头叔的报价确认开工"}
-			if not is_instance_valid(room) or get_tree().paused or save_registry.is_busy():
-				return {"ok": false, "reason": "现在不能开工，请稍后再试"}
-			var order: Dictionary = Economy.construction.begin_site_upgrade("home_cabin", expected_level)
-			if order.ok:
-				order.message = "料收齐了，我这就开工。完工后回木屋看看。"
-				if _autosave_on: save_game("", true)
-			return order
-		"open_building":
-			npc_career_panel.close(); _on_click_command("craft")
-			return {"ok":true}
-		"open_events", "replay_event":
-			npc_career_panel.close()
-			if str(command.id) == "replay_event":
-				var event: Dictionary = NpcCatalog.get_event(str(command.get("event_id", "")))
-				if event.is_empty(): return {"ok":false,"reason":"未知档案"}
-				var opened: Dictionary = npc_world_presenter.open_npc(str(event.npc_ids[0]))
-				if not opened.ok: return opened
-				return npc_world_presenter.panel.session.command("event", {"id":str(event.id)})
-			var opened: Dictionary = npc_world_presenter.open_npc("npc_bai_shi")
-			if not opened.ok: return opened
-			return npc_world_presenter.panel.session.command("events")
-	return {"ok":false,"reason":"未知职业命令"}
+func _visit_destination(id: String, command: Dictionary) -> Dictionary:
+	npc_career_panel.close()
+	var result := {"ok":true}
+	match id:
+		"shop_general", "shop_flower": result = shop_panel.open_shop(id)
+		"open_plant": hud.open_tab("plant")
+		"open_building": _on_click_command("craft")
+		"replay_event": result = npc_world_presenter.read_archive(command.event_id)
+		"open_events":
+			result = npc_world_presenter.open_npc(command.npc_id)
+			if result.ok: result = npc_world_presenter.panel.session.command("events")
+		_: result = {"ok":false, "reason":"没有这项服务。"}
+	if not result.ok: hud.toast(result.reason)
+	return result
 
 func _on_npc_interaction_requested(npc_id: String = "") -> Dictionary:
 	# 无参调用是弱引用 ports 的命名门禁；有参通知只清世界输入，不再重复启动 NPC 业务。
@@ -4040,7 +4040,7 @@ func _on_npc_interaction_requested(npc_id: String = "") -> Dictionary:
 		if is_instance_valid(resident):
 			npc_world_presenter.face_player(npc_id, player.global_position)
 			var offset: Vector3 = resident.global_position - player.global_position
-			if Vector2(offset.x, offset.z).length_squared() > 0.0001:
+			if actor_controller.mode() == 0 and Vector2(offset.x, offset.z).length_squared() > 0.0001:
 				player.rotation.y = atan2(offset.x, offset.z)
 	return {
 		"enabled": not _title_active and not _exhausted_rest and not actor_controller.climbing() and not actor_controller.is_bar_seated()
@@ -4193,9 +4193,15 @@ func _keepsake_pocket_command(id: String, command: String) -> Dictionary:
 	return result
 
 func _setup_save_registry() -> void:
-	save_registry.busy_query = func(): return dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() or npc_service.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
+	save_registry.busy_query = func():
+		# 登记和还权两笔保存都在 story 之外；床边和门前只是临时演出站位。
+		return (arrival_flow != null and arrival_flow.phase == "story") or first_days.busy() \
+			or dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() \
+			or npc_service.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy \
+			or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
 	var schemas: Dictionary = preload("res://src/save/save_schema.gd").schemas()
 	save_registry.register("profile",avatar_profile.to_dict,avatar_profile.from_dict,schemas.profile,avatar_profile.to_dict(),avatar_profile.validate_snapshot,[avatar_profile])
+	save_registry.register("first_days",first_days.to_dict,first_days.from_dict,schemas.first_days,first_days.to_dict(),first_days.validate,[first_days])
 	save_registry.snapshot_validator = _validate_building_world
 	save_registry.register("building",building.to_dict,_restore_building,schemas.building,building.to_dict(),building.validate_layout_snapshot,[building])
 	var owners := {"economy":Economy,"gather":gather,"pickups":props,"dive":dive,"salvage":Economy.salvage,"time":world_clock,"weather":weather_service}
@@ -4298,6 +4304,11 @@ func restore_world_state(data: Dictionary) -> void:
 	GameState.enter_zone(zone_id)
 
 func _after_restore() -> void:
+	_tracked_neighbor = ""
+	_new_greeting = ""
+	_guide.hide()
+	_first_note.reset()
+	_note_refresh = 0.0
 	if is_instance_valid(room_decoration): room_decoration.close()
 	for id: String in building.take_introduced_planters():
 		Economy.farm.restore_retired_workshop_crop("dynamic/" + id)
@@ -4525,6 +4536,7 @@ func _begin_title() -> void:
 
 func _suspend_for_avatar_or_title() -> void:
 	if is_instance_valid(room_decoration): room_decoration.close()
+	interactor.discard_stop_press()
 	_title_active = true
 	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.suspend()
 	daylight_rig.apply(world_clock.query().hour)
@@ -4542,7 +4554,13 @@ func _suspend_for_avatar_or_title() -> void:
 
 func _enter_game() -> void:
 	if not _title_active: return
-	if avatar_session.active(): return
+	if avatar_session.active() or arrival_flow.phase != "idle": return
+	if not _save_protected and first_days.story_pending() and avatar_profile.query().completed:
+		if is_instance_valid(start_screen): start_screen.process_mode = Node.PROCESS_MODE_DISABLED
+		title_camera.finish(cam)
+		_place_new_traveler()
+		arrival_flow.play_story()
+		return
 	if not _save_protected and not avatar_profile.query().completed:
 		if is_instance_valid(start_screen): start_screen.process_mode=Node.PROCESS_MODE_DISABLED
 		arrival_flow.begin(cam)
@@ -4577,16 +4595,18 @@ func _setup_avatar() -> void:
 	avatar_session.profile=avatar_profile; avatar_session.player=player; avatar_session.camera=cam
 	avatar_session.save=func(): return save_game("",true)
 	add_child(avatar_session)
+	avatar_session.first_save = first_days.commit_traveler
 	avatar_session.finished.connect(func(saved: bool):
+		if avatar_session.first_creation: return
 		_resume_after_avatar_or_title()
-		if saved:
-			var traveler_name: String = str(avatar_profile.query().name)
-			if avatar_session.first_creation:
-				_play_arrival_monologue(traveler_name)
-			else:
-				hud.toast("已保存你的新模样，%s。" % traveler_name, 4.0))
+		if saved: hud.toast("已保存你的新模样，%s。" % avatar_profile.query().name, 4.0))
 	arrival_flow=preload("res://src/onboarding/arrival_flow.gd").new()
 	arrival_flow.name="ArrivalFlow"; arrival_flow.session=avatar_session
+	arrival_flow.dialogue = hud.dialogue
+	arrival_flow.rooms = room_controller
+	arrival_flow.cabin = sunroom_surface
+	arrival_flow.flock = bird_root
+	arrival_flow.finished.connect(_finish_homecoming)
 	arrival_flow.release_title_camera=func(): title_camera.finish(cam)
 	arrival_flow.place_at_dock=_place_new_traveler
 	add_child(arrival_flow)
@@ -4600,12 +4620,172 @@ func _place_new_traveler() -> void:
 	GameState.landing_id="main"; GameState.enter_zone("zone1")
 	cam.restore_follow(player); cam.apply_pose()
 
-func _play_arrival_monologue(traveler_name: String) -> void:
-	hud.show_dialogue_sequence([
-		{"speaker": traveler_name, "text": "旧城沉进水底之后，只有这座屋顶还留在海面上。木栈桥在晃，但阳光房的玻璃还是暖的。"},
-		{"speaker": traveler_name, "text": "船就系在身后的桩子上，挎包里还留着三包生菜种子和八十枚旧瓶盖。"},
-		{"speaker": traveler_name, "text": "先去屋前的培养箱把种子种下吧……从今天起，这里就是我的海上落脚处了。"}
-	])
+func _finish_homecoming() -> void:
+	first_days.begin_life()
+	_resume_after_avatar_or_title()
+	_boat_wait_for_neutral = _surface_movement_held()
+	if Input.is_action_pressed("interact"): interactor.require_release()
+	_world_press = false
+	if _autosave_on and not avatar_session.save.call().get("ok", false):
+		hud.toast("开场进度没能保存。旅人档案还在，请稍后再存一次。", 5.0)
+
+func _setup_first_days() -> void:
+	hud.add_child(_first_note)
+	hud.add_child(_guide)
+	hud.ticket_query = _ticket_snapshot
+	hud.neighbor_requested.connect(_track_neighbor)
+	_guide.unpin_requested.connect(_track_neighbor.bind(""))
+	_guide.reply.pressed.connect(_hail_neighbor.bind(Ticket.GARDENER))
+	_guide.hail.pressed.connect(_hail_neighbor.bind(Ticket.CAPTAIN))
+	npc_world_presenter.voice_available = _can_hail
+	npc_service.first_conversation_finished.connect(_greeted)
+	if is_instance_valid(coffehouse_gameplay):
+		coffehouse_gameplay.conversation_finished.connect(_coffee_finished)
+	Economy.farm.planted.connect(func(_id, _crop): first_days.mark("plant"))
+	Economy.farm.watered.connect(func(_id): first_days.mark("water"))
+	Economy.farm.harvested.connect(func(_id, _rewards): first_days.mark("harvest"))
+	Economy.daily.settled.connect(first_days.settled)
+	Economy.fishing.resolved.connect(first_days.landed_fish)
+	props.collected.connect(first_days.collected)
+	dive.exited.connect(func(): first_days.mark("surface"))
+
+func _ticket_snapshot() -> Dictionary:
+	var data := _ticket.snapshot(npc_service, first_days)
+	data.tracked = _tracked_neighbor
+	return data
+
+func _track_neighbor(id: String) -> void:
+	if not id.is_empty() and not Ticket.STOPS.has(id): return
+	_tracked_neighbor = "" if id == _tracked_neighbor else id
+	_world_press = false
+	if room_service.inside and not _tracked_neighbor.is_empty(): hud.toast("出门后就能看到指路便笺。")
+	_tick_neighbor_guide()
+
+func _greeted(id: String) -> void:
+	# NPC 还在提交交谈；只记下待展示的名字，不在信号内保存或重入业务。
+	if _tracked_neighbor == id: _tracked_neighbor = ""
+	if first_days.active(): _new_greeting = id
+
+func _coffee_finished() -> void:
+	if first_days.seen("barista"): return
+	first_days.mark("barista")
+	_greeted(Ticket.Cafe.ID)
+
+func _neighbor_target(id: String) -> Node3D:
+	var zone_id: String = Ticket.STOPS[id].zone
+	var site: Node3D = _zone_nodes.get(zone_id)
+	if not is_instance_valid(site): return null
+	if actor_controller.mode() == 0:
+		if GameState.current_zone != zone_id or id == Ticket.GARDENER: return _current_landing()
+		if id == Ticket.Cafe.ID:
+			return coffehouse_gameplay.counter_destination() if is_instance_valid(coffehouse_gameplay) else null
+	elif not Ticket.HAIL_RADIUS.has(id):
+		var dock: Node3D = site.landing_point("tunnel_floor_01" if zone_id == "tunnel_floor_01" else "main")
+		return dock.get_node_or_null("BoatPark") if dock != null else null
+	return npc_world_presenter.actor(id)
+
+func _guide_allowed() -> bool:
+	return not get_tree().paused and not input_blocked() and not room_service.inside \
+		and not dive.active and not building_controller.active and not actor_controller.is_bar_seated() \
+		and not _fishing_engaged and _pick_phase == PICK_PHASE_IDLE and actor_controller.state_id() != "boarding"
+
+func _can_hail(id: String) -> bool:
+	if not Ticket.HAIL_RADIUS.has(id) or actor_controller.state_id() != "boat_idle": return false
+	if not boat.is_still() or boat.starts_sailing() or _surface_movement_held() \
+		or interactor.acting or not _surface_has_focus or not _guide_allowed(): return false
+	var resident: Node3D = npc_world_presenter.actor(id)
+	if not is_instance_valid(resident): return false
+	var offset := resident.global_position - player.global_position
+	return Vector2(offset.x, offset.z).length() <= Ticket.HAIL_RADIUS[id] and npc_world_presenter.can_address(id)
+
+func _hail_neighbor(id: String) -> bool:
+	# The presenter rechecks the live range and controls even for a stale button.
+	var result: Dictionary = npc_world_presenter.open_npc(id, true)
+	if not result.ok: return false
+	_guide.hide()
+	if _garden_bubble != null: _garden_bubble.dismiss()
+	return true
+
+func _tick_neighbor_guide() -> void:
+	if (_tracked_neighbor.is_empty() and actor_controller.state_id() != "boat_idle") or not _guide_allowed():
+		_guide.hide()
+		return
+	var text := ""
+	var id := _tracked_neighbor
+	if not id.is_empty():
+		var target := _neighbor_target(id)
+		if is_instance_valid(target):
+			text = _ticket.bearing(id, player.global_position, target.global_position, _camera_relative(Vector2.UP),
+				actor_controller.mode() != 0, GameState.current_zone == Ticket.STOPS[id].zone)
+		else: text = "暂时找不到泊位 · 按 N 看邻居住址"
+	var speech := _garden_bubble.get_global_rect() if _garden_bubble != null and _garden_bubble.visible else Rect2()
+	var can_reply := _can_hail(Ticket.GARDENER)
+	var can_hail := _can_hail(Ticket.CAPTAIN)
+	if id == Ticket.GARDENER and can_reply: text = "已到菜园桥 · 豆豆在桥上"
+	if id == Ticket.CAPTAIN and can_hail: text = "已到左楼 · 船老大在楼顶"
+	_guide.present(text, can_reply, can_hail, speech)
+
+func _tick_first_days(delta: float, clock: Dictionary) -> void:
+	if not first_days.active(): return
+	var allowed: bool = not input_blocked() and not dive.active and not building_controller.active \
+		and not actor_controller.is_bar_seated() and not _fishing_engaged and not get_tree().paused
+	# 先听桥上的招呼，便笺保留剩余时长，待气泡收起再显示。
+	if _garden_bubble != null and _garden_bubble.visible: allowed = false
+	_first_note.tick(delta,allowed)
+	_note_refresh -= delta
+	if not allowed or _note_refresh > 0.0 or _first_note.showing_gift() or save_registry.is_busy(): return
+	_note_refresh = 0.45
+	if first_days.pending():
+		var gift: String = first_days.deliver(Economy.inventory.add_all)
+		if gift != "":
+			_first_note.show_note(gift,true)
+			if _autosave_on: save_game("",true)
+			return
+	# A full bag may postpone supplies, never the greeting or its save.
+	if not _new_greeting.is_empty():
+		var visit := _ticket_snapshot()
+		_new_greeting = ""
+		var message := "船票背面  %d / %d   ·   下一位：%s   [N]" % [visit.count, visit.rows.size(), visit.suggestion]
+		if visit.next.is_empty(): message = "八个人，八颗糖。外婆托大家带的话，我听懂了。\n“回来啦？汤还热着呢。”   [N] 外婆的船票"
+		_first_note.show_note(message, true)
+		if _autosave_on: save_game("", true)
+		return
+	if clock.day > 4 and not first_days.pending():
+		_first_note.reset()
+		return
+	var hint: String = first_days.suggestion(_first_day_view(clock))
+	if not first_days.pending() and not room_service.inside and not first_days.seen("board") \
+			and actor_controller.mode() == 0 and _tracked_neighbor.is_empty() and GameState.current_zone == "zone1":
+		hint = (hint + "\n" if not hint.is_empty() else "") + "外婆的船票   ·   按 N 翻到「邻居」，挑一位去打招呼。"
+	_first_note.show_note(hint)
+
+func _first_day_view(clock: Dictionary) -> Dictionary:
+	var farm = Economy.farm
+	var dry := false
+	var ready := false
+	var growing := false
+	var lettuce_ready := false
+	for plot in farm.plot_specs():
+		if str(plot.zone) != "zone1" or not farm.access_reason(plot.id).is_empty(): continue
+		var phase: String = farm.phase(plot.id)
+		if phase == "ready":
+			ready = true
+			lettuce_ready = lettuce_ready or farm.crop_of(plot.id) == "lettuce"
+		elif phase == "growing":
+			growing = true
+			dry = dry or farm.is_dry(plot.id)
+	var shippable := false
+	for id in Economy.inventory.all():
+		if Economy.daily.accepts(id) and Economy.inventory.count(id) > 0:
+			shippable = true
+			break
+	return {"day":clock.day, "hour":clock.hour, "inside":room_service.inside,
+		"home":GameState.current_zone == "zone1", "afloat":actor_controller.mode() in [1,2],
+		"seeds":Economy.inventory.count("lettuce_seed") > 0, "dry":dry, "ready":ready, "growing":growing,
+		"lettuce_ready":lettuce_ready, "lettuce":Economy.inventory.count("vegetable"),
+		"cargo":Economy.daily.query().expected > 0, "shippable":shippable,
+		"ladder":Economy.sunroom.ladder_repaired(), "can_fix":Economy.sunroom.can_repair_ladder(),
+		"missing":maxi(0,Economy.sunroom.LADDER_COST.wood - Economy.construction_count("wood"))}
 
 func _begin_avatar_edit() -> void:
 	if avatar_session.active() or actor_controller.mode()==3 or actor_controller.is_bar_seated(): return
@@ -4775,9 +4955,18 @@ func _setup_sleep() -> void:
 	if dive != null: dive.curtain = sleep_curtain
 	sleep_cycle.prepare = _prepare_sleep
 	sleep_cycle.return_home = _wake_at_home
+	# Sleeping again before 07:00 can make shipping run the growth pass first.
+	# Listen to the actual pass, not the result of the last (possibly skipped) call.
+	Economy.farm.growth_applied.connect(func(grew: int, ready: int):
+		_growth_at_wake = {"grew":grew, "ready":ready})
 	sleep_cycle.woke.connect(func(_snapshot):
 		_restore_sleep_ui()
-		hud.toast("早上好 · 作物已长一天 · 07:00 出货箱收货",4.0)
+		_note_refresh = 0.0
+		if not _first_note.showing_gift(): _first_note.reset()
+		var news := "早上好"
+		if _growth_at_wake.get("ready",0) > 0: news += " · 有作物成熟了"
+		elif _growth_at_wake.get("grew",0) > 0: news += " · 浇过水的作物长了一天"
+		hud.toast(news + " · 07:00 出货箱收货",4.0)
 		if _autosave_on: save_game("",true))
 
 ## SEA-ROOM 接线：状态所有者、过场控制器、入口点、床铺睡觉、界面与存档。
@@ -4854,6 +5043,7 @@ func _close_owned_modals() -> void:
 
 
 func _prepare_sleep() -> void:
+	_growth_at_wake.clear()
 	actor_controller.cancel()
 	_cancel_pending_pick()
 	_end_fishing()
@@ -4885,6 +5075,7 @@ func _restore_sleep_ui() -> void:
 	_calendar_label.visible = _sleep_calendar_visible
 	(_sunroom_facility("RoomDoor") as Node3D).show() if _sunroom_facility("RoomDoor") != null else null
 
+var _growth_at_wake := {}
 func _wake_at_home() -> void:
 	# 在屋里床上睡的人，醒来还在屋里（床边站定）；在室外被到点/体力逼着睡的人，
 	# 仍旧回太阳房入口。房间不是传送门 —— 睡觉地点决定醒来地点。

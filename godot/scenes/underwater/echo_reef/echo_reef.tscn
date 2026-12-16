@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/underwater/echo_reef/v001/echo_reef.glb" id="model"]
+[ext_resource type="Script" path="res://src/diving/echo_reef/echo_reef.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/textures/shared/sea_cozy_8x8_512.png" id="palette"]
+
+[sub_resource type="StandardMaterial3D" id="enamel"]
+albedo_texture = ExtResource("palette")
+metallic = 0.07
+roughness = 0.37
+texture_filter = 0
+
+[node name="EchoReef" type="Node3D"]
+script = ExtResource("logic")
+enamel = SubResource("enamel")
+metadata/asset_id = "SEA-DIVE-ECHO-REEF-001"
+metadata/asset_version = "v001"
+
+[node name="Visual" parent="." instance=ExtResource("model")]
+
+[node name="Crown" parent="Visual" index="0"]
+material_override = SubResource("enamel")
+
+[node name="Hull" parent="Visual" index="1"]
+material_override = SubResource("enamel")
+
+[node name="Lid" parent="Visual" index="2"]
+material_override = SubResource("enamel")
+
+[node name="Moon" parent="Visual" index="3"]
+material_override = SubResource("enamel")
+
+[node name="Prize" parent="Visual" index="4"]
+material_override = SubResource("enamel")
+
+[node name="Wings" parent="Visual" index="5"]
+material_override = SubResource("enamel")
+
+[editable path="Visual"]

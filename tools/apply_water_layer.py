@@ -164,7 +164,7 @@ def classify(asset_id):
     if NUMBERED_BUILDING_RE.fullmatch(asset_id):
         raise KeyError(asset_id)
     # 独立水下预览总成：不承担海上建筑空间职责。
-    if asset_id == 'SEA-SCENE-SUNROOM-UNDERWATER-REGION':
+    if asset_id in ('SEA-SCENE-SUNROOM-UNDERWATER-REGION', 'SEA-DIVE-ECHO-REEF-001', 'SEA-DIVE-OXYGEN-VENT-001', 'SEA-DIVE-SUPPLY-CASE-001'):
         return 'none', 'none'
     # Gift kiosk interior: inset floors and the extension belong to the host
     # facility; individual decorative furniture owns no water-space duty.

@@ -138,13 +138,13 @@
       "domain": "ui",
       "stage": "runtime_verified_reused_license_pending",
       "source": "godot/src/ui/notebook.gd",
-      "source_sha256": "d5fc5144d9ce7d9bc571ca464f5fd10e322e4dea54910586d8437e7d992716d4",
+      "source_sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
       "performance_revision_20261111": {
         "previous_sha256": "52db74c097e83f15ea0dfae083fe6093b111f8157f160af20af1100cbdf0472e",
         "verification": "docs/development/2026-11-11_performance_optimization.md",
         "review": "仅登记本轮完整显示签名去重复重建；改前LF哈希与原登记一致。UI性能19/0与keyboard-panels通过；visual-corner-notebook优化前后均92/5同名既有失败，未升级完整UI验收或授权状态。"
       },
-      "previous_source_sha256": "ef53f56513877c6ea409eb4171cc3c0dd516b3d99edc6b608be86612859e012b",
+      "previous_source_sha256": "ada8f7a3458ccb7b8472c0667a7fdc50ece6aeb2a273a6089e21a928df37494e",
       "hash_history": [
         {
           "sha256": "ef53f56513877c6ea409eb4171cc3c0dd516b3d99edc6b608be86612859e012b",
@@ -156,19 +156,34 @@
             "D:/projects/sea-work/verification/20261106-200446-keyboard-release-regression-eae88a/report.json",
             "D:/projects/sea-work/verification/20261106-203447-keyboard-final-contracts-ff6d9f/report.json"
           ]
+        },
+        {
+          "version": "v001",
+          "sha256": "d5fc5144d9ce7d9bc571ca464f5fd10e322e4dea54910586d8437e7d992716d4",
+          "verification": "docs/development/2026-11-06_keyboard_complete.md",
+          "review": "2026-12-14 变更前的分账本基线；保留既有许可与专项范围。"
+        },
+        {
+          "sha256": "ada8f7a3458ccb7b8472c0667a7fdc50ece6aeb2a273a6089e21a928df37494e",
+          "review": "99b696b2 的鱼类图鉴、IconTile 与自适应分类宽度；本轮开工时已存在，未另发版本号。"
         }
       ],
       "manifest": "assets/registry/manifests/ui_notebook_001.json",
-      "version": "v001",
+      "version": "v003",
       "runtime_path": "godot/src/ui/notebook.gd",
       "license": "project-authored layout; font SIL-OFL-1.1; reused handdrawn icons pending_provider_terms_review",
       "consumer_features": [
         "SEA-UI",
         "SEA-INVENTORY",
-        "SEA-FARM"
+        "SEA-FARM",
+        "SEA-FISHING",
+        "SEA-GOAL",
+        "SEA-RESIDENT"
       ],
-      "verification": "docs/development/2026-11-06_keyboard_complete.md",
-      "note": "本轮程序化排版和图标；复用UI-FONT-LXGW975YUAN-SC-700、UI-ACTION-HANDDRAWN-001与UI-POCKET-HANDDRAWN-001。既有图片源与授权pending不变。"
+      "verification": "docs/development/2026-12-14_neighbors.md",
+      "note": "v003 只改依赖：身份与节目、捎信提示、按商品找种子、花材共用图标。原六分页壳和原图未变，复用图标授权状态不变。",
+      "category": "ui",
+      "category_label": "界面"
     },
     {
       "asset_id": "SEA-UI-AVATAR-001",
@@ -176,7 +191,7 @@
       "domain": "ui",
       "stage": "runtime_component_verified",
       "source": "godot/src/avatar/avatar_editor.gd",
-      "source_sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+      "source_sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
       "hash_history": [
         {
           "sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
@@ -189,19 +204,31 @@
             "D:/projects/sea-work/verification/20261106-200446-keyboard-release-regression-eae88a/report.json",
             "D:/projects/sea-work/verification/20261106-203447-keyboard-final-contracts-ff6d9f/report.json"
           ]
+        },
+        {
+          "sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+          "previous_sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
+          "verification": "docs/development/2026-11-06_keyboard_complete.md",
+          "review": "2026-12-13 回乡登记文案改动前，源登记、运行清单与 HEAD 一致。"
+        },
+        {
+          "version": "v005",
+          "sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5",
+          "previous_sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+          "verification": "docs/development/2026-12-13_homecoming.md"
         }
       ],
       "manifest": "assets/registry/manifests/sea-ui-avatar-001.json",
-      "version": "v005",
+      "version": "v006",
       "runtime_path": "godot/src/avatar/avatar_editor.gd",
       "license": "project_authored_original_procedural_geometry_and_UI",
       "consumer_features": [
         "SEA-AVATAR",
         "SEA-ONBOARDING"
       ],
-      "verification": "docs/development/2026-11-06_keyboard_complete.md",
-      "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。；2026-11-04新旅程美术/交互",
-      "previous_source_sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31"
+      "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
+      "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。；2026-11-04新旅程美术/交互；2026-12-13 首次登记使用末班船与回乡文案，换装不重演。 2026-12-15 R36：发型与随身页提示帽发切换和摘帽恢复。",
+      "previous_source_sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5"
     },
     {
       "asset_id": "SEA-UI-QUICKTOOLS-BUILD-001",
@@ -262,6 +289,24 @@
       "consumer_features": ["SEA-QUICKTOOLS", "SEA-UI"],
       "verification": "docs/development/2026-11-12_quick_tools.md",
       "note": "quick_dive 图元；同一程序化源文件中的稳定绘制种类，不是独立图片，不伪造图片生成或外部授权。"
+    },
+    {
+      "asset_id": "SEA-UI-HOMECOMING-001",
+      "name": "回乡梦 · 深夜办公室与外婆的农场",
+      "domain": "ui",
+      "category": "ui",
+      "category_label": "界面",
+      "stage": "runtime_verified_license_pending",
+      "source": "godot/assets/textures/onboarding/last_ferry.png",
+      "source_sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
+      "manifest": "assets/registry/manifests/sea-ui-homecoming-001.json",
+      "version": "v003",
+      "runtime_path": "godot/assets/textures/onboarding/last_ferry.png",
+      "derived_atlas": "godot/assets/textures/onboarding/last_ferry_layers.png",
+      "license": "AI generated; commercial rights pending",
+      "consumer_features": ["SEA-ONBOARDING"],
+      "verification": "docs/development/2026-12-14_papercut.md",
+      "note": "v003 保留 v002 无字剪纸母图；本地抠取五种雨片、蜡封信、双层纸云和风车，补底与纸片同图集。DreamPaper 负责图层与移动热区，DreamArt 排字。v001、v002 历史与派生指纹见 manifest。"
     }
   ]
 }

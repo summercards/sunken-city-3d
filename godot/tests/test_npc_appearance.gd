@@ -58,17 +58,16 @@ func mesh_signature(actor) -> Array:
 			while ancestor != part:
 				if str(ancestor.name).begins_with("NpcAccessory_"): accessory = true
 				ancestor = ancestor.get_parent()
-			if accessory: continue
+			if accessory or mesh.mesh==null: continue
 			var mat = mesh.material_override
 			var tint: Variant = mat.albedo_color if mat is StandardMaterial3D else mat.get_shader_parameter("base_color")
 			result.append([Support.points(mesh,actor.body_pivot),tint])
-	for id in actor.limb_skinning.limb_ids():
-		var mesh: MeshInstance3D = actor.limb_skinning.limb_mesh(id)
-		var mat: ShaderMaterial = mesh.material_override
-		var entry: Array = [actor.limb_skinning.deformed_points(id)]
-		for key in ["skin_color","cloth_color","trouser_color","shoe_color","sleeve_end","trouser_end","shoe_start","sneakers"]:
-			entry.append(mat.get_shader_parameter(key))
-		result.append(entry)
+	var mat: ShaderMaterial = actor.limb_skinning.body_mesh().material_override
+	var entry: Array = [actor.limb_skinning.body_mesh().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]]
+	for id in actor.limb_skinning.limb_ids(): entry.append(actor.limb_skinning.deformed_points(id))
+	for key in ["base_color","striped","skin_color","cloth_color","trouser_color","shoe_color","body_scale","sleeve_end","trouser_end","shoe_start","sneakers"]:
+		entry.append(mat.get_shader_parameter(key))
+	result.append(entry)
 	return result
 
 func layout(actor) -> Array:
@@ -128,7 +127,10 @@ func test_actor(row: Dictionary, index: int, reference) -> void:
 	actor._reset_action_pose()
 	check(mesh_signature(actor) == mesh_signature(reference),"所有原生选项与独立Character真实几何材质一致 "+row.id)
 	check(actor.head_pivot.get_node("AvatarHead/Face").material_override.albedo_color == Catalog.color(report.profile.appearance,"skin"),"肤色实际材质 "+row.id)
-	check(report.geometry.hair.style == report.profile.appearance.hair_style,"发型实际模块 "+row.id)
+	var appearance: Dictionary = report.profile.appearance
+	var cut: String = {"fedora":"hat_side_part","bucket":"hat_bob","beanie":"hat_crop"}.get(appearance.hat,appearance.hair_style)
+	check(report.geometry.hair.saved_style == appearance.hair_style and report.geometry.hair.style == cut,"保存发型和当前帽发 "+row.id)
+	check(Support.meshes(actor.head_pivot,"hair").size()==1,"居民仅一套头发 "+row.id)
 	check(report.geometry.hair.minimum_skull_q >= .97,"头发不穿颅 "+row.id)
 	check(actor.hat.get_child_count()>0 or report.profile.appearance.hat=="none","帽型实际几何 "+row.id)
 	check(actor.scale == Vector3.ONE and actor.body_pivot.scale == Vector3.ONE,"根不重复乘1.5 "+row.id)
@@ -156,7 +158,17 @@ func test_actor(row: Dictionary, index: int, reference) -> void:
 		changed.morphs[morph] = 0.05 if float(changed.morphs[morph])>.5 else .95
 		reference.apply_avatar(changed)
 		reference._reset_action_pose()
-		check(mesh_signature(reference)!=baseline,"morph实际生效 "+row.id+"/"+morph)
+		if appearance.hat!="none" and morph in ["hair_length","hair_volume","hair_sweep"]:
+			check(mesh_signature(reference)==baseline,"帽发不受普通捏发影响 "+row.id+"/"+morph)
+			var bare: Dictionary = report.profile.duplicate(true)
+			bare.appearance.hat = "none"
+			reference.apply_avatar(bare); reference._reset_action_pose()
+			var bare_signature := mesh_signature(reference)
+			changed.appearance.hat = "none"
+			reference.apply_avatar(changed); reference._reset_action_pose()
+			check(mesh_signature(reference)!=bare_signature,"摘帽后捏发实际生效 "+row.id+"/"+morph)
+		else:
+			check(mesh_signature(reference)!=baseline,"morph实际生效 "+row.id+"/"+morph)
 	for action in ACTIONS:
 		var moved := false
 		var previous: Array = []

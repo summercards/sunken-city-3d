@@ -60,28 +60,42 @@ func run() -> void:
 	# 2026-11-05：睡觉从「太阳房入口的月亮点」搬到房间里的床上（SEA-ROOM）。
 	# 所以这里的入口流程拆成两步：门口点「进入房间」→ 屋里的床上点「睡到早上 06:00」。
 	# 过场本身（圆幕、时机、黑幕文字）一个字没改，断言仍然守着同一件事。
-	var doorstep=main._zone_nodes.zone1.get_node("Models/太阳能木屋/Facilities/RoomDoor")
-	main.restore_world_state({"zone":"zone1","landing":"main","mode":1})
-	check(main.validate_world_state(main.capture_world_state()).is_empty(),"sunroom doorstep is valid walkable ground")
+	var doorstep=main._sunroom_facility("RoomDoor")
+	var outside: Vector3=main.room_controller.exit_position
+	main.restore_world_state({"zone":"zone1","landing":"main","mode":0,"player":[outside.x,outside.y,outside.z]})
+	main.interactor.set_interaction_context("shore")
+	main.interactor.active=true
+	await physics_frame
+	await process_frame
+	check(main.actor_controller.mode()==0 and main.validate_world_state(main.capture_world_state()).is_empty(),"sunroom doorstep is valid walkable ground")
 	main.cam.set_process(false)
-	main.cam.global_position=Vector3(17,14,26)
-	main.cam.look_at(doorstep.global_position)
+	main.cam.global_position=outside+Vector3(6,9,11)
+	main.cam.look_at(doorstep.focus_position())
 	main.cam.fov=40
 	await process_frame
-	var door_point: Vector2=main.cam.unproject_position(doorstep.global_position+Vector3.UP*0.75)
-	check(main.hover._pick(door_point).get("node")==doorstep,"doorstep world click enters the room")
+	var door_point: Vector2=main.cam.unproject_position(doorstep.focus_position()+Vector3.UP*0.75)
+	check(main.hover._pick(door_point).get("node")==doorstep,"doorstep world pick resolves the nearby entrance")
 	main.room_controller.enter(true)
 	await process_frame
 	await process_frame
 	check(main.room_service.inside,"room is entered before sleeping")
 	var bed: Node3D=main.room.get_node("Furnishings/Bed")
+	# 主循环在这个专项中停用。按正式床边落点与手动近距规则摆好角色、同步上下文。
+	main.interactor.set_interaction_context("room")
+	main.interactor.active=true
+	var at: Vector3=main.room.wake_position()
+	main.actor_controller.restore_pose({"mode":0,"player":[at.x,at.y,at.z]})
+	await physics_frame
+	await process_frame
+	main.interactor.refresh_now()
+	check(bed in main.interactor.candidates(),"valid bedside pose reaches the bed without walking through the mattress")
 	main.cam.target=bed.global_position+Vector3.UP*0.35
 	main.cam.distance=5.2
 	main.cam.orbit_dir=Vector3(0.35,0.62,0.70).normalized()
 	main.cam.refresh()
 	main.cam.apply_pose()
 	await process_frame
-	var point: Vector2=main.cam.unproject_position(bed.global_position+Vector3.UP*0.55)
+	var point: Vector2=main.cam.unproject_position(bed.focus_position()+Vector3.UP*0.75)
 	var picked: Dictionary=main.hover._pick(point)
 	var picked_node=picked.get("node")
 	check(picked_node==bed,
@@ -113,10 +127,7 @@ func run() -> void:
 		main.interactor.active=not main.actor_controller.walking()
 		main.interactor.update(1.0/60.0,main.interactor.auto_hold)
 		if sleep.busy: break
-	# 这条断言守着 2026-11-06 的一个真实缺陷：房间放大 1.5 倍后床半长变成 1.52 米，
-	# 而接近落点写死 1.35 米 —— 角色走进床垫、被自己的床挡住、cancel，
-	# 点床边永远睡不着且没有任何报错。站位距离现在按 effective_focus_radius 推导。
-	check(sleep.busy,"world click approaches and begins sleep")
+	check(sleep.busy,"bedside world click and confirmation begin sleep")
 	if not sleep.busy:
 		print("[sleep-cycle] %d checks, %d failures" % [checks,failures])
 		quit(1)
@@ -165,6 +176,8 @@ func run() -> void:
 	check(economy.coins==coins and economy.daily.query().items.get("fish")==1,"06:00 cargo stays queued")
 	check(main.actor_controller.state_id()=="ashore_idle" and main.validate_world_state(main.capture_world_state()).is_empty(),"wake with a valid pose on walkable ground")
 	check(main.room_service.inside,"sleeping on the bed wakes you still inside the room")
+	var morning: String = main.hud.toast_snapshot().text
+	check(morning.contains("07:00") and not morning.contains("长了一天") and not morning.contains("成熟"),"empty plots do not produce a false growth notice")
 	check(saves.write("user://wake.json",main).ok,"06:00 wake save valid")
 	var saved: Dictionary=saves.read("user://wake.json").snapshot
 	check(saves.restore(main,saved).ok and economy.coins==coins,"wake save reload cannot settle early")
@@ -177,17 +190,18 @@ func run() -> void:
 	# 先离开房间：自动入睡是「在海上/甲板上到点」，不是在屋里。
 	main.room_controller.exit(true)
 	await process_frame
-	main._on_destination("zone5")
-	for i in 600:
-		main.actor_controller.tick(1.0/30.0)
-		if main.boat.starts_sailing(): break
+	main.restore_world_state({"zone":"zone1","landing":"main","mode":1})
+	main.actor_controller.request_mode(2)
+	main.boat.set_drive(Vector2.RIGHT,true)
+	check(main.boat.starts_sailing() and main.actor_controller.mode()==2,"manual rowing is active before bedtime")
 	main.hud.open_tab("shipping")
+	check(main.hud.is_panel_open(),"shipping panel is open at bedtime")
 	clock.from_dict({"day":clock.day,"seconds":22.99*3600.0,"day_length":1200.0})
 	day=clock.day
 	sleep.advance(10000.0)
 	check(sleep.busy and clock.query().hour<=23.00001,"large delta capped at 23:00, auto sleep starts")
 	check(not main.hud.is_panel_open() and not main.boat.starts_sailing(),"auto sleep closes panel and cancels sailing")
-	check(not main.ribbon.visible,"automatic sleep clears stale route preview")
+	check(main.boat.drive_dir.is_zero_approx() and main.actor_controller.state_id()=="sleeping","automatic sleep clears manual rowing input")
 	await sleep.woke
 	check(clock.day==day+1 and clock.query().hour==6.0,"automatic sleep wakes only once at 06:00")
 	check(main.capture_world_state().zone=="zone1" and main.actor_controller.mode()==0,"automatic sleep returns home")

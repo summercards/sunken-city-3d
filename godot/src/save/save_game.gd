@@ -193,7 +193,11 @@ static func _migrate_optional(snapshot: Dictionary) -> void:
 			if game.get("mode") == 0:
 				game.mode = 1
 				game.player = []
-	if not snapshot.has("profile"): snapshot.profile=preload("res://src/avatar/avatar_profile.gd").fresh(true)
+	if not snapshot.has("first_days"): snapshot.first_days=preload("res://src/goals/first_days.gd").empty()
+	# An opted-in journey was necessarily created with a real profile. Do not
+	# turn a truncated checkpoint into a completed anonymous traveler.
+	if not snapshot.has("profile") and snapshot.first_days is Dictionary and snapshot.first_days.get("stage") == "inactive":
+		snapshot.profile=preload("res://src/avatar/avatar_profile.gd").fresh(true)
 	if not snapshot.has("room"):
 		snapshot.room={"version":1,"bed":{"position":[-1.86,0.0,-1.425],"yaw":0.0},"inside":false}
 	if not snapshot.has("npc"): snapshot.npc=preload("res://src/npc/npc_save_codec.gd").empty_snapshot()

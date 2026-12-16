@@ -10,7 +10,9 @@ const Air = preload("res://src/diving/dive_air.gd")
 const Schedule = preload("res://src/time/day_schedule.gd")
 const UnderwaterSurfaceDebugScript = preload("res://src/rendering/underwater_surface_debug.gd")
 const EXPEDITION_VERSION := 1
-const DAILY_CAPS := {"wood": 2, "rope": 1, "parts": 1, "glass": 1, "pearl": 1, "fish": 2}
+const DAILY_CAPS := {"wood": 2, "rope": 1, "parts": 1, "glass": 1, "pearl": 1, "fish": 2,
+	"fish_mackerel": 3, "fish_bream": 3, "fish_puffer": 1, "fish_sea_butterfly": 1,
+	"fish_surgeon": 3, "fish_ray": 1, "fish_football": 1}
 const MAX_CONSUMED_IDS := 256
 const MAX_DAILY_NODES := 256
 const MAX_PHOTOS := 256
@@ -287,6 +289,11 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 		underwater_surface_debug.bind_runtime(runtime)
 	_install_dive_keepsakes(aligned)
 	_install_seabed_materials()
+	if aligned and map_id == "dive_home_seabed":
+		var trip := preload("res://src/diving/expedition/reef_trip.gd").new()
+		trip.name = "ReefTrip"
+		runtime.add_child(trip)
+		trip.setup(runtime, self)
 	# Preserve the established local HUD order as additional map owners mount.
 	if is_instance_valid(_dive_keepsakes): runtime.move_child(_dive_keepsakes, overlay.get_index())
 	if not production: switching = false
@@ -1023,6 +1030,10 @@ func cancel_content(token: String) -> bool:
 	return true
 
 func complete_content(token: String, reward: Dictionary, action := "") -> Dictionary:
+	return _commit_content(token, reward, action, [])
+
+
+func _commit_content(token: String, reward: Dictionary, action: String, extra_targets: Array) -> Dictionary:
 	if not content_token_valid(token, "", action):
 		return {"ok":false,"reason":"潜水内容已失效"}
 	if _expedition.consumed.has(_content_target_id):
@@ -1056,6 +1067,7 @@ func complete_content(token: String, reward: Dictionary, action := "") -> Dictio
 		var previous := _expedition.duplicate(true)
 		_content_settling = true
 		_expedition.consumed.append(_content_target_id)
+		_expedition.consumed.append_array(extra_targets)
 		for id in additions: _expedition.daily_yield[id] = additions[id]
 		var committed: bool = bool(reward_commit.call(reservation))
 		if not committed:
@@ -1071,6 +1083,41 @@ func complete_content(token: String, reward: Dictionary, action := "") -> Dictio
 	_invalidate_content()
 	return {"ok":true,"target_id":target_id,"reward":normalized.duplicate(true),
 		"daily_yield":_expedition.daily_yield.duplicate(true)}
+
+func reef_taken(key: String) -> bool:
+	_sync_expedition_epoch()
+	return _expedition.consumed.has(key)
+
+
+## Map each actual animal to one item. Validate every key and slot before one commit.
+func settle_reef(finds: Dictionary) -> Dictionary:
+	if finds.is_empty() or map_id != "dive_home_seabed":
+		return {"ok": false, "reason": "未知的水下发现"}
+	var keys := finds.keys()
+	var key := str(keys.pop_front())
+	var action := "echo" if key == "reef_echo" else "capture"
+	var reward := {}
+	var preview := DiveBag.new()
+	for row in _bag.entries(): preview.add(row.id, row.count)
+	for site in finds:
+		if not str(site).begins_with("reef_") or reef_taken(site):
+			return {"ok": false, "reason": "今日已收取"}
+		var id := str(finds[site])
+		if not preview.add(id, 1):
+			return {"ok": false, "reason": "电包空间不足，腾出空格后可重试"}
+		reward[id] = int(reward.get(id, 0)) + 1
+	if not configure_content_target(key, action, map_id, reward):
+		return {"ok": false, "reason": "无法辨认这份发现"}
+	var start := begin_content(key, action)
+	if not start.ok: return start
+	var result := _commit_content(start.token, reward, action, keys)
+	if result.ok:
+		for id in reward: _bag.add(id, reward[id])
+		bag_changed.emit()
+	else:
+		cancel_content(start.token)
+	return result
+
 
 ## 海底定点采集：产出既有海上物品，整份原子入包；每个节点每天一次。
 func collect_material(owner_map: String, key: String, item_id: String, amount: int) -> Dictionary:

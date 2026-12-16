@@ -25,7 +25,6 @@
     },
     "_begin_pick_sail": {
       "callers": [
-        "godot/tests/test_ocean_pickups.gd",
         "godot/tests/test_wood_bundles.gd",
         "godot/tools/capture_ocean_pickups.gd",
         "godot/tools/capture_pickup_progress.gd",
@@ -38,10 +37,7 @@
       ]
     },
     "_compute_reach_reason": {
-      "callers": [
-        "godot/tests/test_npc_conversation.gd",
-        "godot/tests/test_npc_integration.gd"
-      ]
+      "callers": []
     },
     "_construction_stand_point": {
       "callers": [
@@ -83,7 +79,6 @@
       "callers": [
         "godot/tests/test_keyboard_control.gd",
         "godot/tests/test_keyboard_travel.gd",
-        "godot/tests/test_npc_integration.gd",
         "godot/tests/test_rooftop_npc_access.gd",
         "godot/tools/probe_indoor_keys.gd"
       ]
@@ -106,7 +101,6 @@
         "godot/tests/test_click_controls.gd",
         "godot/tests/test_minimum_loop.gd",
         "godot/tests/test_plot_shipping_loop.gd",
-        "godot/tests/test_sleep_cycle.gd",
         "godot/tools/capture_camera_follow.gd"
       ]
     },
@@ -131,7 +125,6 @@
         "godot/tests/test_gift_kiosk.gd",
         "godot/tests/test_gift_kiosk_interior.gd",
         "godot/tests/test_minimum_loop.gd",
-        "godot/tests/test_npc_integration.gd",
         "godot/tests/test_roof_reveal.gd",
         "godot/tests/test_sea_supply.gd",
         "godot/tools/capture_floating_shop.gd",

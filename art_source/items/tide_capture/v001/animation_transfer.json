@@ -1,0 +1,32 @@
+{
+  "source": "art_source/items/tide_capture/v001/capture_actions.blend",
+  "sha256": "c9f0d3b77d467705c296f150a633c1fda73d8d1d373b768125c43fd8e6301d52",
+  "sampled_motion": "godot/src/diving/capture_motion.gd",
+  "sampled_sha256": "b16b9bc4a38b104761ca08da97642aa7f31dfa074bac5acbbaed7c10bb722723",
+  "fps": 30,
+  "controls": [
+    "arm.R.upper",
+    "arm.R.lower",
+    "arm.L.upper",
+    "HeadLook",
+    "BodyPivot",
+    "ItemSocket"
+  ],
+  "consumer": "godot/src/diving/capture_outfit.gd",
+  "validation": "docs/development/2026-12-13_capture_equipment.md",
+  "clip_end_frame": {
+    "hold": 30,
+    "aim": 36,
+    "switch": 9,
+    "cast": 17,
+    "reel": 17,
+    "caught": 19,
+    "hit": 13
+  },
+  "looping": [
+    "hold",
+    "aim"
+  ],
+  "version": "v001",
+  "rollback": "Disable home-only capture outfit"
+}

@@ -365,6 +365,669 @@
    },
    "development_record": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
    "snapshot_policy": "6 条更新、6 条新增；全部 12 路径依据 087f3367 的实际提交字节，逐一匹配对应隔离副本的导入或验收文件。未批量刷新其他条目；不签参考图授权、用户美术确认或跨端性能。"
+  },
+  "morning_20261214": {
+   "development_record": "docs/development/2026-12-14_morning.md",
+   "scope": "按逐件比对的原登记、开工副本及本轮隔离副本登记内容变化；既有状态、说明和历史证据保留原义，不代表全功能验收。水面清单检查 exit 1（16+5）；两个收藏品工具为已审阅 HEAD 字节，原编辑链 pending。",
+   "previous_resources": [
+    {
+     "path": "godot/assets/data/items.json",
+     "sha256": "3204e2a23658a39117f90b105ec5ba61c16031f60cfccd2c37a2747c83b34c4f",
+     "bytes": 6313,
+     "review": "80种鱼、原鱼补轮廓；fishing"
+    },
+    {
+     "path": "godot/assets/data/collectibles.json",
+     "sha256": "d8e92eea6a9d37ecd22f9e2bda4a23f976e9ca0d65514bd10c478dc0e5ebd321",
+     "bytes": 15407,
+     "review": "两种盒子承托；room-decoration及冷启"
+    },
+    {
+     "path": "godot/assets/materials/ocean_sky.tres",
+     "sha256": "1142658c6ac9a6b6919d81635f206db022ad86ebbb29c26321de0e02d61b49fb",
+     "bytes": 418,
+     "review": "天空着色器与云层，99b696b2；实拍仅核对画面"
+    },
+    {
+     "path": "godot/assets/materials/water.tres",
+     "sha256": "ad735816eee80356b95191356c967b7eab7fee270fd3faca471bc2f207e7117c",
+     "bytes": 4790,
+     "review": "远海及雾，99b696b2；只登记内容，water-params仍失败"
+    },
+    {
+     "path": "godot/scenes/main.tscn",
+     "sha256": "2f10aad77ef9bd8b1de76cf16fa46a05eb380322bfa94146bb52eeb88033c753",
+     "bytes": 3881117,
+     "review": "99b696b2手摆、外链顺序；52处位置及当前泊位"
+    },
+    {
+     "path": "godot/src/bootstrap/main.gd",
+     "sha256": "08e37454a026c71e8216d901528cd3cc46111b61cb2a1d1230ce5eb7ad89a965",
+     "bytes": 208963,
+     "review": "前置钓鱼、陈设、房间、职业、首程等接线；本轮开场、问候和方位"
+    },
+    {
+     "path": "godot/src/camera/orbit_camera.gd",
+     "sha256": "41667cdfcd6881c5435152796557c1d7441efa0a9099efd0a6756c6e9869ca38",
+     "bytes": 20127,
+     "review": "99b696b2远裁面；visual-avatar及交接"
+    },
+    {
+     "path": "godot/src/player/character_motor.gd",
+     "sha256": "20e3674a59d2a157c49d8538904f7f9e9144d9dec26d15b83ca9c1e4fa28874b",
+     "bytes": 3763,
+     "review": "99b696b2陈设层；房间及咖啡屋承托"
+    },
+    {
+     "path": "godot/src/economy/economy.gd",
+     "sha256": "f0c7961f0bb970fabb3df15c3c33de8f99ce9dede9dfbf89aebf51104a05a103",
+     "bytes": 18276,
+     "review": "钓鱼服务、物品及存档接线；fishing"
+    },
+    {
+     "path": "godot/src/save/save_schema.gd",
+     "sha256": "7e5c91ea85b6332580834247096c05688d96e3561cfc687c9e5cd34e5a7877b6",
+     "bytes": 16429,
+     "review": "钓鱼、出货及可选首程；save-boundaries、save-protection"
+    },
+    {
+     "path": "godot/src/ui/hud.gd",
+     "sha256": "266141bbd741858d99f7d6c4302a1f312e3d18286bb7813cec3c9c5691b9c64a",
+     "bytes": 54834,
+     "review": "前置出货价、时间与就近种植；本轮笔记命令与反馈条"
+    },
+    {
+     "path": "godot/src/keepsakes/keepsake_service.gd",
+     "sha256": "125c4364c2224c826226c9992246d87561585d637d7f9085db95feeec2517ee4",
+     "bytes": 24534,
+     "review": "陈设层和占用、快摆端口；keepsakes及room-decoration"
+    },
+    {
+     "path": "godot/src/inventory/item_db.gd",
+     "sha256": "bb28f81e8409aacc5e5ea32e6612fd1347e086179f9f430edf34b43b2b2f846b",
+     "bytes": 6725,
+     "review": "承托能力查询；room-decoration"
+    },
+    {
+     "path": "godot/src/keepsakes/keepsake_body.gd",
+     "sha256": "797fa8c07ca4fddeb72e554058f11648d394b40385dd3783db483824533c233f",
+     "bytes": 9428,
+     "review": "陈设层及开工前按面旋转；home-seabed-keepsakes"
+    },
+    {
+     "path": "godot/tests/test_room_decoration.gd",
+     "sha256": "fae432e00b9d36e1fd217b4fedf86f030ea38df51ff59da9f9541ada55182c87",
+     "bytes": 24118,
+     "review": "叠放与回收及阻挡测试"
+    },
+    {
+     "path": "godot/src/ui/pocket_service.gd",
+     "sha256": "1ad62ecbfeedbde67afdf4e54bd3555801269ed050c8ea73f6f6af311f090cc2",
+     "bytes": 19643,
+     "review": "既有收藏品售价与每日07:00文案；仅核代码差异"
+    },
+    {
+     "path": "godot/src/diving/sunroom_region_collision.gd",
+     "sha256": "551682cfeced74d95875225776c62c16efc1bb50fa2ccff006031ea0285dac8c",
+     "bytes": 12518,
+     "review": "99b696b2实例变换metadata；sunroom-collision"
+    },
+    {
+     "path": "godot/src/npc/coffehouse_barista.gd",
+     "sha256": "60a4de2a6da95102052e7273990cb802b76d107e4132a390f9eea68989c6b3d1",
+     "bytes": 10028,
+     "review": "6298fd63发型后增加杯子往事；四凳、读档"
+    },
+    {
+     "path": "godot/tests/test_keepsakes.gd",
+     "sha256": "2639be71df6884dc51cf31ae3ace61021c487d6ac150b88b01c06aa5655c1bfe",
+     "bytes": 41243,
+     "review": "站位及上浮夹具；keepsakes"
+    },
+    {
+     "path": "scripts/collectibles.py",
+     "sha256": "1d47de86af4375d8828a256bbe94d3fa182c62a22344481d3684fefcbea2f929",
+     "bytes": 50676,
+     "review": "99b696b2已入库，新增布点/价格/承托检查；工具14项、check、report"
+    },
+    {
+     "path": "scripts/collectible_dashboard.py",
+     "sha256": "516e220b219b71fffb76f9f89632c481cf3716bc14063f689124716dbc206fef",
+     "bytes": 31723,
+     "review": "99b696b2已入库，固定点、截图与价格显示；只验报表生成，原编辑链待核"
+    },
+    {
+     "path": "scripts/run_verification.py",
+     "sha256": "4eaf293c9bd8d1c1c4025d48d8f51749e3178ff6feaa8a00a0ae26f6eb8914b6",
+     "bytes": 106210,
+     "review": "船票逻辑和实窗入口"
+    },
+    {
+     "path": "godot/assets/data/npc/dialogues.json",
+     "sha256": "ace1709b5060834a65769031a5d69c1c518291c585e5d2d15498d459241a9d33",
+     "bytes": 35306,
+     "review": "七人各三页初见"
+    },
+    {
+     "path": "godot/shaders/avatar_limb.gdshader",
+     "sha256": "0f359ca91245c96cb943f256769514291fe9deb84a812274101ae9d1cf71ffef",
+     "bytes": 1961,
+     "review": "参考尺寸分色、鞋帮和鞋底"
+    },
+    {
+     "path": "godot/src/avatar/avatar_limb_skinning.gd",
+     "sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+     "bytes": 10962,
+     "review": "连续掌腕和踝足"
+    },
+    {
+     "path": "godot/src/navigation/ground_space.gd",
+     "sha256": "29907ee6483da690df8bb86fcf8b06b5430d92579266664ad8758afdbd37857d",
+     "bytes": 16129,
+     "review": "局部切分后逐顶点映射"
+    },
+    {
+     "path": "godot/src/npc/npc_panel.gd",
+     "sha256": "75bdc61668beb1fd6b74f6259737b8142594960f7111591394dd41c6e2a2cee7",
+     "bytes": 10938,
+     "review": "转交短会话"
+    },
+    {
+     "path": "godot/src/npc/npc_service.gd",
+     "sha256": "3e25c752a92909baa12482bea502109aa209433afe96c0a49069c9618f01a824",
+     "bytes": 21340,
+     "review": "首次交谈提交信号"
+    },
+    {
+     "path": "godot/src/npc/npc_session.gd",
+     "sha256": "1942ffe400bc5fe34c5250dbe895cded606a36bef18ac775ef15262a8a931bc9",
+     "bytes": 7554,
+     "review": "隔水仅交谈"
+    },
+    {
+     "path": "godot/src/npc/npc_world_presenter.gd",
+     "sha256": "4bad4222de485a86bb5bf1b72ff413348935d60ece2943373d4ca3c5b6330504",
+     "bytes": 16090,
+     "review": "注入现场可回应查询"
+    },
+    {
+     "path": "godot/src/player/character.gd",
+     "sha256": "2adb08ad1a6ef1eaf04cf769810e710a631fc6a83bdc76d80aca35343417e4ff",
+     "bytes": 27282,
+     "review": "气瓶避让后发"
+    },
+    {
+     "path": "godot/src/room/room_controller.gd",
+     "sha256": "e42d6181ab392ba5aa5ad1549d05c2b9b56df3deec5b0df6ab986e0339dd4b40",
+     "bytes": 9509,
+     "review": "演出面向出口"
+    },
+    {
+     "path": "godot/src/interaction/coffehouse_gameplay.gd",
+     "sha256": "d59d97b6a09f01166aa87c2274ffcc6e4d9d5305dadb7786ae7da6fb729c5abb",
+     "bytes": 10598,
+     "review": "吧凳目的地与完整分支信号"
+    },
+    {
+     "path": "godot/tests/test_coffehouse_gameplay.gd",
+     "sha256": "4bf2fe0109af4ae21bc504d2f4f6e121036d4dfe6ad929720347925e5ded0903",
+     "bytes": 23823,
+     "review": "物理步幅与陈设层"
+    },
+    {
+     "path": "godot/tools/verify_coffehouse_main.gd",
+     "sha256": "532d7aa8c4a9690ed5f5281c7287b4c10a2603fd7d3a30618e65a93ff9c29f03",
+     "bytes": 9392,
+     "review": "独立测量船高带与分件净空"
+    },
+    {
+     "path": "godot/tests/test_rooftop_ranch.gd",
+     "sha256": "e6e05f3b0fece10c244cd6e3fe6a6e2b2164ccb2b3895c419abfafa855c4454f",
+     "bytes": 16388,
+     "review": "真实船位和码头落脚高度"
+    },
+    {
+     "path": "godot/src/goals/first_days.gd",
+     "sha256": "56bf65235aa26cb831d72788dbb9e21b4ca1e634e1a3bc37eba4c98d16bdf1d8",
+     "bytes": 5863,
+     "review": "阿汐成功事实"
+    },
+    {
+     "path": "godot/src/onboarding/dream_art.gd",
+     "sha256": "0cad2514da7bfdb11ac0ead2af4d7f2ac0aa1f405f9235f74eb1e1d62ee9fc1c",
+     "bytes": 7886,
+     "review": "漫画采样、字幕与白光"
+    },
+    {
+     "path": "godot/src/onboarding/homecoming.gd",
+     "sha256": "662ff7251cf568b1e236564ccebcf46daed7e1b8c576751de6360a775020194f",
+     "bytes": 6618,
+     "review": "卧室、门、慢镜头和对白"
+    },
+    {
+     "path": "godot/tests/test_first_days.gd",
+     "sha256": "43b5d91f0f85982658466e2814948244d194a9f762d3b4acd34a0d393aa72330",
+     "bytes": 10308,
+     "review": "跳过及少动态恢复"
+    }
+   ]
+  },
+  "papercut_20261214": {
+   "development_record": "docs/development/2026-12-14_papercut.md",
+   "scope": "仅登记剪纸、卧室步行推门、黑色圆幕、临时镜头及其回归用例。原 status、commit、verification 和历史说明不改义；既有十条与开工副本比对，四条补录均对照隔离副本。",
+   "verified_snapshots": {
+    "story": "20261214-152138-papercut-layouts-61abd4",
+    "film": "20261214-153731-papercut-film-final-878cc0",
+    "play": "20261214-153926-papercut-handoff-b64f84",
+    "motor": "20261214-160046-papercut-motor-d095c4",
+    "daily": "20261214-160122-papercut-daily-final-b86cc4"
+   },
+   "previous_resources": [
+    {
+     "path": "godot/src/bootstrap/main.gd",
+     "sha256": "0788300a3be0463237ec996f843293e199f256951f4fe7808029bfbfd3bc9c40",
+     "bytes": 244810,
+     "content_review": "morning_20261214",
+     "review": "只装配故事占用查询与推门动作。"
+    },
+    {
+     "path": "godot/src/player/actor_controller.gd",
+     "sha256": "43535f4cd1425b39d27a06d5f1f47ad4ec60f46ead4949b68ddb6365a6c9dad6",
+     "bytes": 13510,
+     "review": "逐帧限速方向和站定转身；交还控制后拒绝故事命令。"
+    },
+    {
+     "path": "godot/src/room/room_controller.gd",
+     "sha256": "7dd6c5f0fd9197c208d254fb733991b775e7ba112f8b2e8cc5d2ab012da0e355",
+     "bytes": 9936,
+     "content_review": "morning_20261214",
+     "review": "按床位查路，门件同轴转开；全黑时构图。"
+    },
+    {
+     "path": "godot/src/onboarding/dream_art.gd",
+     "sha256": "e05cfff257958c2fc7bb57a847554f180d8ad38be3bea81a921700e4dc13559c",
+     "bytes": 2911,
+     "content_review": "morning_20261214",
+     "review": "剪纸裁幅与蜡封共用取景，移除白幕。"
+    },
+    {
+     "path": "godot/src/onboarding/homecoming.gd",
+     "sha256": "8008e4ea7cbc546eaa4398bde040e39ba9b7215e24255d6f2082ed2918455dfb",
+     "bytes": 9558,
+     "content_review": "morning_20261214",
+     "review": "床边步行、推门、黑色圆幕与背后环绕，跳过和少动态。"
+    },
+    {
+     "path": "godot/assets/textures/onboarding/last_ferry.png",
+     "sha256": "4ce71a24a00054352c197565e793da89b314a1f601cf302b6b0df95dce1afb9a",
+     "bytes": 8284297,
+     "review": "两格无字画 v001 → v002；实窗拆信，商业许可 pending。"
+    },
+    {
+     "path": "godot/tests/test_first_days.gd",
+     "sha256": "2f106b0a0f9bf9a947713c70ec4ed4382685d7021b72c0ebb93637e436947e28",
+     "bytes": 11589,
+     "content_review": "morning_20261214",
+     "review": "挪床、无路、阻挡、中断和少动态。"
+    },
+    {
+     "path": "godot/tests/test_keyboard_entry.gd",
+     "sha256": "eec8a6934d640f01d4e345184ee03fca3b3f88cb7f667b5bcb663c27dbc6a429",
+     "bytes": 9012,
+     "review": "按实际 24.6 秒演出调整等待上限为 30 秒。"
+    },
+    {
+     "path": "godot/tests/test_onboarding.gd",
+     "sha256": "c8ab595da435af2354fa90a45b80d01baa35929e0f680fa80158c7aa77564656",
+     "bytes": 9366,
+     "review": "验证地速、触门顺序、黑幕采焦和控制权。"
+    },
+    {
+     "path": "godot/tools/capture_avatar.gd",
+     "sha256": "6f06dfb21597eb646619da494d01376c88febabad5fbe7db61f7b32e1ea00c2c",
+     "bytes": 7436,
+     "review": "三档实窗和连续帧；按纹理像素复核背影，保留 0.10 阈值。"
+    }
+   ]
+  },
+  "papercut_motion_20261214": {
+   "development_record": "docs/development/2026-12-14_papercut.md",
+   "scope": "七条与开工副本及成功隔离项目逐项比对；新增脚本、UID、派生图集及导入映射。母图、原映射、场景、其他资源与既有审核组不变。",
+   "verified_snapshots": {
+    "story": "20261214-173513-paper-drift-story-a234bc",
+    "film": "20261214-173603-paper-drift-film-f90116",
+    "play": "20261214-173846-paper-drift-handoff-b7ca7f"
+   },
+   "previous_resources": [
+    {
+     "path": "godot/src/onboarding/dream_art.gd",
+     "sha256": "852cd224de77e86aff51bd1f260f3cde72ce4147ac65bd8403ecf55b8054a309",
+     "bytes": 3068,
+     "content_review": "papercut_20261214",
+     "review": "按字素排真实署名、正文和床边话；补全不跳动画时钟。"
+    },
+    {
+     "path": "godot/src/onboarding/homecoming.gd",
+     "sha256": "cd589cc732e75f30b5fe4437d9251e99f9b96a0b37b5c95f530272d7f6f81325",
+     "bytes": 14181,
+     "content_review": "papercut_20261214",
+     "review": "只接三页读字和分次推进，不改入室、走路、圆幕、背影环绕和对白。"
+    },
+    {
+     "path": "godot/tests/test_onboarding.gd",
+     "sha256": "46ddf9568a6705af384687be0debb1739ede8d6ba64c5e3f1e075b5d3e4ad7dc",
+     "bytes": 12828,
+     "content_review": "papercut_20261214",
+     "review": "字素、阅读顺序、蜡封逆变换、自然读完与首击不迈步。"
+    },
+    {
+     "path": "godot/tests/test_first_days.gd",
+     "sha256": "a7ed531a6eef1dc2ce0a1d4a48d36c66fe5d53de3dcb54474f699c5a662775ee",
+     "bytes": 14996,
+     "content_review": "papercut_20261214",
+     "review": "加读信中断、无动效全字和自然读完后出门，保留床位和阻挡。"
+    },
+    {
+     "path": "godot/tests/test_keyboard_entry.gd",
+     "sha256": "d515113981dc5b966e1d38d751bf9647412252044e8ec96438235d78ec7de8ef",
+     "bytes": 9113,
+     "content_review": "papercut_20261214",
+     "review": "小键盘、空格、回车与重复键分开验补字和翻页。"
+    },
+    {
+     "path": "godot/tests/test_formal_surface_handoff.gd",
+     "sha256": "e50509c71d4ee308c25e174d6b9bbd3ed7d3667760503f9432b7f5835ffc4dc3",
+     "bytes": 17265,
+     "review": "正式实窗逐页确认第一次回车仅补字，再推进到原有海面交接。"
+    },
+    {
+     "path": "godot/tools/capture_avatar.gd",
+     "sha256": "d783b5c2f99b76fe15a83355641e455284ca964fda601bf8073e6049c32f3eba",
+     "bytes": 13351,
+     "content_review": "papercut_20261214",
+     "review": "30 fps 连续读回、停推后五个局部与静止对照；另读档测三档鼠标与少动态。"
+    }
+   ]
+  },
+  "neighbor_visits_20261214": {
+   "development_record": "docs/development/2026-12-14_neighbors.md",
+   "scope": "七位居民、咖啡师、互动节目、捎信、条件与职业路由、站位、手账与两店。按开工前文件逐个审核，未改主场景、角色模型、存档格式及商店定价。非运行的工具只核对明确差异。",
+   "verified_snapshots": {
+    "regression": "20261214-212831-neighbors-regression-200526",
+    "life-final": "20261214-212831-neighbors-life-final-df5e81",
+    "show-final": "20261214-212831-neighbors-show-final-0af2f9",
+    "icons": "20261214-213323-neighbors-icons-5e4c1a",
+    "bloom": "20261214-213323-neighbors-bloom-443d51",
+    "receipt": "20261214-213726-neighbors-receipt-72194c",
+    "handback": "20261214-213726-neighbors-handback-cf6aa8"
+   },
+   "previous_resources": [
+    {
+     "path": "godot/src/npc/npc_catalog.gd",
+     "sha256": "b45fc56c0e9dafb1fab6642ea6055c9d3f8349ac0d78c69347d7bc722f2c6534",
+     "bytes": 19438,
+     "review": "从同一目录正反查职业，校验经营者、捎信和请求，按真实条件提示。"
+    },
+    {
+     "path": "godot/src/npc/npc_service.gd",
+     "sha256": "3a741a32a638a451df2c9087ac58e1013b9f067145ef0c42891174d81c063b82",
+     "bytes": 24233,
+     "content_review": "morning_20261214",
+     "review": "只读节目、回忆、生日与手账状态；两种材料明确选一、原子交付及真实提交结果。"
+    },
+    {
+     "path": "godot/src/npc/npc_session.gd",
+     "sha256": "abe76bbf16c07cfa052876689fb51d99e5df3f135a32fc86158e0d1fe93ededf",
+     "bytes": 8101,
+     "content_review": "morning_20261214",
+     "review": "捎信的接待者和收件人分开；档案只读、限制旧命令，按页读数据。"
+    },
+    {
+     "path": "godot/src/npc/npc_panel.gd",
+     "sha256": "defa67c91a2f52046ecca1a6d78f2ac19c1f314f37166d901224e5cc851bf902",
+     "bytes": 18644,
+     "content_review": "morning_20261214",
+     "review": "移除死分支和新旧面板重复入口，接节目、回信、礼物、缺料与锁定说明。"
+    },
+    {
+     "path": "godot/src/npc/npc_career_panel.gd",
+     "sha256": "dee8c52df525dfc990c55435c71ed29c89af9ca4b7a923b4ecef1d47ff148f05",
+     "bytes": 14232,
+     "review": "去掉五人标题副本；职业复核、收线刷新、确认和统一纸面。"
+    },
+    {
+     "path": "godot/src/npc/npc_dialogue_runner.gd",
+     "sha256": "555986496fce08168c4468d25e3f16aaca46a37f4a8a0e1565e3933826d9ef0a",
+     "bytes": 5678,
+     "review": "共享文字速度及分支终页信号，不改提交职责。 原库存长度 5678，开工副本与 HEAD 逐字节相等，实际 5907；旧 SHA 已准确，保留原长度作审核历史。"
+    },
+    {
+     "path": "godot/src/npc/coffehouse_barista.gd",
+     "sha256": "6405cdfa03706a3449a1cb754c8e3b2ec39db7071f3588d5f1571637ea532ab4",
+     "bytes": 10284,
+     "content_review": "morning_20261214",
+     "review": "保留四话题，再访开放听声辨船，按游戏日轮换。"
+    },
+    {
+     "path": "godot/src/npc/npc_anchor_hub.gd",
+     "sha256": "6d06781c59dbf71dff100dcb5ad3f79b440ebf55fce3fbab5a4c598c905d5b0a",
+     "bytes": 2196,
+     "review": "豆豆名牌用桥站，船老大与灯伯不串区，木工到门前。"
+    },
+    {
+     "path": "godot/src/npc/npc_world_ports.gd",
+     "sha256": "74920ced9f84a8775b401dbd7753b5c4910534765005afd73deab2794c0bb681",
+     "bytes": 4932,
+     "review": "实际实体胶囊下扫与走域区分；原生路径仍由 GroundSpace 持有。 原库存长度 4932，开工副本与 HEAD 逐字节相等，实际 5797；旧 SHA 已准确，保留原长度作审核历史。"
+    },
+    {
+     "path": "godot/src/npc/npc_world_presenter.gd",
+     "sha256": "28a5f8e49bb159ac20c220add78b4d23c4f6517abe1dd81c02c6e0d5dea8a940",
+     "bytes": 20002,
+     "content_review": "morning_20261214",
+     "review": "落脚和到达验证、浮店慢步、静止帧不反复投影、档案只读；听潮不浇水。"
+    },
+    {
+     "path": "godot/assets/data/npc/npcs.json",
+     "sha256": "870e45eb915046735f08fa56e0bfadd9adced04e99110ab57c828873cb3e9871",
+     "bytes": 25336,
+     "review": "七人稳定 ID，五职业、两经营、两条捎信关系，日程和现址。"
+    },
+    {
+     "path": "godot/assets/data/npc/dialogues.json",
+     "sha256": "28c9af58860f92014c20d3a016bf8b80a32a289ecd95b722f8a1e8d045feba2c",
+     "bytes": 36179,
+     "content_review": "morning_20261214",
+     "review": "修正小花、阿店、豆豆的地点、雨天、两袋种子及返航叙事。"
+    },
+    {
+     "path": "godot/assets/data/npc/requests.json",
+     "sha256": "5c8005eaf8e5714adb9f20773a2736a0d9949fd472866b84d615ded1f79ae897",
+     "bytes": 1945,
+     "review": "保留七条成本和标记，花盆另允许三块木板，明确对照种子。 原库存长度 1945，开工副本与 HEAD 逐字节相等，实际 2023；旧 SHA 已准确，保留原长度作审核历史。"
+    },
+    {
+     "path": "godot/assets/data/npc/events.json",
+     "sha256": "fa67c421263dc16c275b842d7af8915b55b10a8f9f02492f6304b43419924f97",
+     "bytes": 20861,
+     "review": "保留事件、选择、边和效果；对齐迁址、失名种袋和替代交付。 原库存长度 20861，开工副本与 HEAD 逐字节相等，实际 21089；旧 SHA 已准确，保留原长度作审核历史。"
+    },
+    {
+     "path": "godot/src/interaction/coffehouse_gameplay.gd",
+     "sha256": "e5f44dd52e42d9dfd1e938046077d0daab93ea694517bd15ff510eac03e91c5f",
+     "bytes": 10767,
+     "content_review": "morning_20261214",
+     "review": "共享字速、少动态与节目标题，原坐席输入归属不变。"
+    },
+    {
+     "path": "godot/src/ui/hud.gd",
+     "sha256": "818f5f62090e1bf21a2e6c74336939b83f4df299a393f5611f30136306289d62",
+     "bytes": 55103,
+     "content_review": "morning_20261214",
+     "review": "注入两店播种来源查询。"
+    },
+    {
+     "path": "godot/src/ui/notebook_data.gd",
+     "sha256": "a53eab4b2909c5f9eea8e2ed65ce0a4782b4ea9785fb105042aa7dc4676bfa01",
+     "bytes": 12351,
+     "review": "角色身份、节目、捎信、交付进度及作物再生和购买去处。"
+    },
+    {
+     "path": "godot/src/shop/shop_service.gd",
+     "sha256": "22d377a0a629f6ccb458b54fb1179386bbaa33f2c7e26161f950b3b8a4266389",
+     "bytes": 9459,
+     "review": "由当前目录查询种子来源和旧入口商品键。"
+    },
+    {
+     "path": "godot/src/shop/shop_panel.gd",
+     "sha256": "66b336c685811a12a4839e86efcfb10772c31df5d65edaa2514d6ad309130de2",
+     "bytes": 11694,
+     "review": "可选经营者复核，成交回执纸底与避让。 原库存长度 11694，开工副本与 HEAD 逐字节相等，实际 11813；旧 SHA 已准确，保留原长度作审核历史。"
+    },
+    {
+     "path": "godot/src/goals/return_ticket.gd",
+     "sha256": "1291d69b9596241e8131239d2f5cf578e05807ae666c2249e461d32066586e6c",
+     "bytes": 5417,
+     "review": "按稳定编号拼合邻居资料和捎信提示。"
+    },
+    {
+     "path": "godot/src/bootstrap/main.gd",
+     "sha256": "21e7b8aed38e27ecf7f563a2e79db2150e689ae95684d7d70e59821db4fae389",
+     "bytes": 245046,
+     "content_review": "papercut_20261214",
+     "review": "移除正反职业表，接入职业适配、柜台、原面板交接与阿汐回访。"
+    },
+    {
+     "path": "godot/tests/test_coffehouse_gameplay.gd",
+     "sha256": "fcbe112120b4065fa277cdc626142197788d5a075e9cb494da100540257111aa",
+     "bytes": 24434,
+     "content_review": "morning_20261214",
+     "review": "四项原话题位置与再访新增项。"
+    },
+    {
+     "path": "scripts/run_verification.py",
+     "sha256": "dc599959db9dc0c3382cf764c32d181078945fdbec83169d039b1f08a403449c",
+     "bytes": 106568,
+     "content_review": "first_dive_20261214",
+     "review": "仅新增两条 npc-visits 入口；沿用隔离运行。"
+    }
+   ]
+  },
+  "resident_chat_20261214": {
+   "development_record": "docs/development/2026-12-14_resident_chat.md",
+   "scope": "居民问候、聊天、资料纸面、捎信指路及对应验收。14 份脚本逐一对照五批隔离副本。挂接的 visits.json 另存于 sea-work/chat-1214/reviewed/ 下的同路径。保留历史状态与许可；未登记测试的前值仅为开工基线。",
+   "verified_snapshots": {
+    "controls": "20261214-225321-chat-controls-1ef9d7",
+    "answers": "20261214-225321-chat-answers-78f9ef",
+    "walk": "20261214-225502-chat-walk-b2bfb0",
+    "reload": "20261214-225502-chat-reload-bbc947",
+    "window": "20261214-225502-chat-window-2ebefe"
+   },
+   "previous_resources": [
+    {
+     "path": "godot/src/npc/npc_panel.gd",
+     "sha256": "f389bf5fa529ac64ac35aac2ac56fb80dc66b4bae649bfbbc5b1c9f6dda4d08c",
+     "bytes": 17100,
+     "content_review": "neighbor_visits_20261214",
+     "review": "问候和邀请只给当前回应；小记页签、键盘翻页和确认分层。"
+    },
+    {
+     "path": "godot/src/npc/npc_service.gd",
+     "sha256": "64859bb4ceab4e3aedf89ce6b1804946d7fba3c1988e59e95ffc8a6f39084779",
+     "bytes": 27379,
+     "content_review": "neighbor_visits_20261214",
+     "review": "用原库存、支付和次数只读判断送礼；区分听完日常、普通话题和节目。"
+    },
+    {
+     "path": "godot/src/npc/npc_session.gd",
+     "sha256": "8955abfd25236bbc23b30d0eea5ea633a937f62c8b809a5288a0af2f86d66629",
+     "bytes": 9902,
+     "content_review": "neighbor_visits_20261214",
+     "review": "按人记本次已听的日常或节目；回信和接待人独立，退出即清。"
+    },
+    {
+     "path": "godot/src/npc/npc_sheet.gd",
+     "sha256": "05338e1d7ff17b5cfa90c43e941632452e52b32f325534343581cc338a761fe9",
+     "bytes": 3408,
+     "content_review": "neighbor_visits_20261214",
+     "review": "固定页签和返回在滚动正文之外，保留职业纸面的默认按钮位置。"
+    },
+    {
+     "path": "godot/src/npc/npc_visits.gd",
+     "sha256": "dc234c1d0729c465e1bfe504d99d5ea7536c030954e0aaccbb2df0c099cae065",
+     "bytes": 3672,
+     "content_review": "neighbor_visits_20261214",
+     "review": "检查七人的邀请、接受与节目收尾字段。"
+    },
+    {
+     "path": "godot/assets/data/npc/visits.json",
+     "sha256": "c28b52bd35154ba3ee71dc989b48e36ac0d77d21c7eb6e6d44c3b2c52162b544",
+     "bytes": 14726,
+     "content_review": "neighbor_visits_20261214",
+     "review": "七位居民各加三句；原题目、分支、回访和阿汐保持原样。"
+    },
+    {
+     "path": "godot/src/ui/character_dialogue.gd",
+     "sha256": "ccb641bb0564e76da8adebe8effb7b19705c85d975ef261a20cef7dea9d67051",
+     "bytes": 11101,
+     "review": "底部次要操作独立清理；居民使用已有模态遮挡，允许点击 HUD 关闭。"
+    },
+    {
+     "path": "godot/src/goals/return_ticket.gd",
+     "sha256": "0f01be4872164d3f8afd28e3d959847e0255e55f39ca1c82a839eb0f9b03b4ef",
+     "bytes": 5956,
+     "content_review": "neighbor_visits_20261214",
+     "review": "船老大与豆豆已问候卡写出接待人、聊聊及真实捎信按钮。"
+    },
+    {
+     "path": "godot/tests/test_npc_conversation.gd",
+     "sha256": "256ee480ddf64e9fd14ed4b74db9dc1c9fafaa9504381b0554e12bcab720f4ad",
+     "bytes": 9772,
+     "content_review": "neighbor_visits_20261214",
+     "review": "从正式问候验证主次选项、日常去重和三档实际画布。"
+    },
+    {
+     "path": "godot/tests/test_npc_integration.gd",
+     "sha256": "113b9cda67274fa0e2b92f1fc2f2c167deef88bad5d4787e5a28933dddeadd35",
+     "bytes": 65248,
+     "content_review": "neighbor_visits_20261214",
+     "review": "从当前问候按真实按钮进入小记与话题。"
+    },
+    {
+     "path": "godot/tests/test_npc_relocation.gd",
+     "sha256": "6c6f3702f1c2b528f0d4aec780355ac47fcdee3d084e051cd3784804730f38bb",
+     "bytes": 3753,
+     "content_review": "neighbor_visits_20261214",
+     "review": "跨区走访检查话题退到邀约再回问候。"
+    },
+    {
+     "path": "godot/tests/test_npc_save.gd",
+     "sha256": "032cda363bc8d9cb582e37c82df9d65a2d320a658b8256ff993a3a29bcba8315",
+     "bytes": 20965,
+     "content_review": "neighbor_visits_20261214",
+     "review": "读档前用可见的聊聊入口进入未完成对白。"
+    },
+    {
+     "path": "godot/tests/test_npc_visits.gd",
+     "sha256": "e92a79824e4543df620886d0faa5f163d61b2a0045345f7eba655cf9eb9d50b8",
+     "bytes": 20522,
+     "content_review": "neighbor_visits_20261214",
+     "review": "实走邀请、取消重试、收尾、固定返回、回信、委托、手账及鼠标关闭。"
+    },
+    {
+     "path": "godot/tests/test_return_ticket.gd",
+     "sha256": "58e16499a147caa6d89971489e578356483fa2fe903e85a0ab5ac593880cbfcf",
+     "bytes": 22420,
+     "review": "问候保留服务和聊聊，关闭由 HUD 单独提供。"
+    },
+    {
+     "path": "godot/tests/test_npc_profile_ui.gd",
+     "sha256": "18167ab87ce8b919f71ddb9408e9ea6cb71ebc9786519d985ce32c0d29cc5dd7",
+     "bytes": 20572,
+     "previously_registered": false,
+     "review": "补登原有测试，覆盖全部七人小记、焦点、支付端口和周赠礼额度。"
+    }
+   ]
   }
  },
  "resources": [
@@ -551,26 +1214,44 @@
   {
    "path": "scripts/run_verification.py",
    "asset_id": null,
-   "sha256": "3dd762a76615f3bd5c1c0bb7e45306dd363b60d2bd824852753903c705ffd97b",
-   "bytes": 100574,
-   "status": "runtime_verified_coffehouse_v002",
+   "sha256": "82e20373bdf8707a9295bd64a272e79284b16c8ec3a6879405a77b5c6158ee49",
+   "bytes": 106765,
+   "status": "runtime_resource_verified",
    "owner": "SEA-QUALITY",
-   "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-   "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-   "previous_sha256": "ad5b395efc5ba5087d1f8be3ef320c04c4ececc3db35461d79b5e707df4e4628",
+   "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。 2026-12-13 仅登记五行入口增量：本轮 first-days、shore-stride、visual-shore-stride；另两行 visual-diver-touch / visual-capture-outfit 只核对路径和成功标记，不签署并行变化中的测试和海底实现；仅核对本次改动。",
+   "runtime_verification": "docs/development/2026-12-14_first_dive.md",
+   "previous_sha256": "c76614643e4d2b93e0e418f634ef4cd08301024dc9373b19b02dda5afc762516",
    "hash_history": [
     {
-     "sha256": "044a2e7d93dc794d3e7864a8035591d2a88fedc019b7b538be09afdcf3c9a156",
+     "sha256": "487899db55bd65fc4a6c0bd3be6ec44f8dbd809496765577d755cf1d36049fde",
      "previous_sha256": "f57a5894923e847539f5da903a3d9a1c47c38dd3ac69105e3e6b937ad3c6b3c1",
      "status": "runtime_integrated_verified",
      "runtime_verification": "docs/development/2026-11-30_town_building_05_v002_import.md",
      "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。",
      "review": "本次登记前的已提交基线 74db6a9f"
+    },
+    {
+     "sha256": "7a4f59e3df80d84768e80b2b7c2026f4ed947dada6ea7ed0e14ba367be15d868",
+     "bytes": 105687,
+     "previous_sha256": "ad5b395efc5ba5087d1f8be3ef320c04c4ececc3db35461d79b5e707df4e4628",
+     "status": "runtime_verified_coffehouse_v002",
+     "verification": "docs/development/2026-12-13_tide_interface.md",
+     "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+     "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+     "sha256": "c76614643e4d2b93e0e418f634ef4cd08301024dc9373b19b02dda5afc762516",
+     "previous_sha256": "7a4f59e3df80d84768e80b2b7c2026f4ed947dada6ea7ed0e14ba367be15d868",
+     "bytes": 106425,
+     "verification": "docs/development/2026-12-13_homecoming.md",
+     "runtime_verification": "docs/development/2026-12-13_homecoming.md",
+     "note": "统一 runner：注册 seabed-materials 与 visual-seabed-materials。",
+     "content_review": "morning_20261214"
     }
    ],
-   "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88",
-   "note": "统一 runner：注册 seabed-materials 与 visual-seabed-materials。",
-   "verification": "docs/development/2026-12-07_seabed_materials.md"
+   "note": "新增 visual-first-dive 入口；24 fps、保留标题，隔离新档。",
+   "verification": "docs/development/2026-12-14_first_dive.md",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/plant_authoring/trunk_path.gd",
@@ -1278,59 +1959,65 @@
   },
   {
    "path": "godot/assets/data/items.json",
-   "bytes": 6313,
-   "sha256": "3204e2a23658a39117f90b105ec5ba61c16031f60cfccd2c37a2747c83b34c4f",
+   "bytes": 28954,
+   "sha256": "09577f26f588dee9267a8d26440ac290eb80fba1438311df2281a011b07bb7c8",
    "asset_id": null,
    "status": "registered_ordinary_items",
    "previous_sha256": "510d71ac2dd49d44432a61af0468b4fac4e8b7e7147c29585623f7e0bf2df90b",
    "note": "2026-12-06：20 个收藏品基项迁入独立总表，原 24 项普通物品字段及顺序逐值不动。",
-   "verification": "docs/development/2026-12-06_collectibles.md"
+   "verification": "docs/development/2026-12-06_collectibles.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/assets/data/collectibles.json",
-   "bytes": 15407,
-   "sha256": "d8e92eea6a9d37ecd22f9e2bda4a23f976e9ca0d65514bd10c478dc0e5ebd321",
+   "bytes": 15455,
+   "sha256": "00b8ede4fd20b07ab6f0e6017523fefc60d0f86021edf6d739b3fd6249e77e61",
    "asset_id": null,
    "owner": "SEA-KEEPSAKE",
    "status": "runtime_verified_collectible_catalog",
    "note": "收藏品总表：基 ID、用途、造型重点、正式包装、潜水权重与转动动作。",
    "verification": "docs/development/2026-12-07_room_scale_globe.md",
-   "previous_sha256": "c9c5924375cad6c780eb2aa975c035a1a1072656d2f233b5206db7b822c45eff"
+   "previous_sha256": "c9c5924375cad6c780eb2aa975c035a1a1072656d2f233b5206db7b822c45eff",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/assets/data/npc/dialogues.json",
    "asset_id": null,
-   "sha256": "ace1709b5060834a65769031a5d69c1c518291c585e5d2d15498d459241a9d33",
-   "bytes": 35306,
+   "sha256": "6b584e8b042b3a5808d5b2713cc7ec41829d3a88e518d90fac31fc8e17bb1dac",
+   "bytes": 36269,
    "status": "runtime_integrated_verified",
    "previous_sha256": "df5313d7467756192126f1bdc33eba7f32a9af6f96e66c7aef8addb694ac998a",
    "note": "仅签木头叔的介绍与造房子对话入口，不扩大为全量对白验收。",
-   "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery"
+   "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/assets/data/npc/events.json",
    "asset_id": null,
-   "sha256": "fa67c421263dc16c275b842d7af8915b55b10a8f9f02492f6304b43419924f97",
-   "bytes": 20861,
+   "sha256": "cdd0ed4a7fdc9f02dadb60d482f1dfe2000b8b259cce2b081dac6c2d86944393",
+   "bytes": 21299,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/assets/data/npc/npcs.json",
    "asset_id": null,
-   "sha256": "870e45eb915046735f08fa56e0bfadd9adced04e99110ab57c828873cb3e9871",
-   "bytes": 25336,
+   "sha256": "9e648e0a61c94aacf45de39f7530578fdcd93ff044eda64eb0a70fb16a9bd1a4",
+   "bytes": 25941,
    "status": "registered_npc_round_runtime_verification_pending",
    "note": "2026-12-11 SEA-AVATAR-R31 / SEA-ASSET-R112：14 款程序化头发换成 7 款导入模型；只由 hair_fit.json 的三轴缩放与平移落座，零旋转、不改网格点。213252 六项逻辑与 212551/213930 三项实拍全 PASS。源 FBX 十款中三款内部实心未接入；fringe 槽位失效；帽檐外侧仍露发。",
-   "previous_sha256": "537b5ade3b4146e6267823d5274df4fb656bf8e715ebf5e3c3c7e76b6b4e341e"
+   "previous_sha256": "537b5ade3b4146e6267823d5274df4fb656bf8e715ebf5e3c3c7e76b6b4e341e",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/assets/data/npc/requests.json",
    "asset_id": null,
-   "sha256": "5c8005eaf8e5714adb9f20773a2736a0d9949fd472866b84d615ded1f79ae897",
-   "bytes": 1945,
+   "sha256": "fdad48afe50a0a93d4b92988ce0642ca77c638272e3d3d8bcc4b764c0c2debc9",
+   "bytes": 2064,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/assets/data/npc/residences.json",
@@ -1639,10 +2326,11 @@
   },
   {
    "path": "godot/assets/materials/ocean_sky.tres",
-   "bytes": 418,
-   "sha256": "1142658c6ac9a6b6919d81635f206db022ad86ebbb29c26321de0e02d61b49fb",
+   "bytes": 2559,
+   "sha256": "3d162ece903e373cc4aad62a745b83324377ace83b208124a93fe236fc146439",
    "asset_id": null,
-   "status": "legacy_runtime_path_recorded_asset_registration_pending"
+   "status": "legacy_runtime_path_recorded_asset_registration_pending",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/assets/materials/room/room_glass.tres",
@@ -1760,12 +2448,13 @@
   },
   {
    "path": "godot/assets/materials/water.tres",
-   "bytes": 4790,
-   "sha256": "ad735816eee80356b95191356c967b7eab7fee270fd3faca471bc2f207e7117c",
+   "bytes": 7432,
+   "sha256": "715654fab5862c9d831842950a25007d7755e091d244998e58deb148d5b37ef8",
    "asset_id": null,
    "status": "legacy_runtime_path_recorded_asset_registration_pending",
    "previous_sha256": "5dd552bacc4a2d5b41d9fbbba1bb92d6a417fcd518ea160fce9720a9ea9742b7",
-   "note": "2026-10-27 水面材质再保存：body_deep 转 float 精度、caustics_strength 0.42→0.35；只登记哈希不验收，观感验收归 SEA-OCEAN"
+   "note": "2026-10-27 水面材质再保存：body_deep 转 float 精度、caustics_strength 0.42→0.35；只登记哈希不验收，观感验收归 SEA-OCEAN",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/assets/materials/water_absorption.tres",
@@ -9785,14 +10474,15 @@
   {
    "path": "godot/scenes/main.tscn",
    "asset_id": null,
-   "sha256": "2f10aad77ef9bd8b1de76cf16fa46a05eb380322bfa94146bb52eeb88033c753",
-   "bytes": 3881117,
+   "sha256": "3ee4ebdb3165cbd73cc4054407050988d900a62c26a682023bcf2395ad00d7ed",
+   "bytes": 3883516,
    "note": "SEA-ROOM bedroom v001 runtime",
    "entry_status": "legacy_opt_in_not_default",
    "previous_sha256": "97edb30f2e429f3e269c353e4d4665a1c8b6c3b1dca95f91e9c10e5395ea710a",
    "status": "runtime_integrated_verified",
    "runtime_verification": "docs/features/world/placed_positions.md",
-   "audit_note": "2026-12-02 用户手摆：11 个海面结构与五棵香樟位置整体调整（香樟从 SeaStructures/<楼层> 移到 World 根，并新增 Camphor02/03/05 三棵「2」副本）。同日为隧道楼层区01 接入遮挡透视未改本文件。台账已按 main.tscn 实测同步，51 项 0 失败。"
+   "audit_note": "2026-12-02 用户手摆：11 个海面结构与五棵香樟位置整体调整（香樟从 SeaStructures/<楼层> 移到 World 根，并新增 Camphor02/03/05 三棵「2」副本）。同日为隧道楼层区01 接入遮挡透视未改本文件。台账已按 main.tscn 实测同步，51 项 0 失败。",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/scenes/props/reference_skiff.tscn",
@@ -10004,6 +10694,15 @@
    "verification": "docs/development/2026-11-23_facility_scene_alignment.md"
   },
   {
+   "path": "godot/shaders/avatar_cloth.gdshader",
+   "bytes": 890,
+   "sha256": "657773bd27eec37a64da24b2911f598bf63022f63c52a18730c1318eb8f48067",
+   "previous_sha256": "ef94ebb237b1dc889b81ef427655d0ef47b85b1cdba80385d8bf8c5c6bee331c",
+   "asset_id": "SEA-CHAR-AVATAR-001",
+   "status": "runtime_component_verified",
+   "content_review": "SEA-AVATAR-R34 2026-12-15"
+  },
+  {
    "path": "godot/shaders/avatar_eye.gdshader",
    "bytes": 1060,
    "sha256": "7d0382c6ddc348e5172f307e6f6d1ed5b5b1de45ef67a2eb6280d35d14fc44f9",
@@ -10013,12 +10712,13 @@
   },
   {
    "path": "godot/shaders/avatar_limb.gdshader",
-   "bytes": 1961,
-   "sha256": "0f359ca91245c96cb943f256769514291fe9deb84a812274101ae9d1cf71ffef",
+   "bytes": 3096,
+   "sha256": "f9dda369a57797a8e68a5e8352e0c6e50488d9b7a899a2a876ebe084fac215b5",
    "asset_id": "SEA-CHAR-RIG-001",
    "status": "runtime_component_verified",
-   "previous_sha256": "8244fa8a57769d082141e6a525abc730e16b97c3fb5f0e7766040206544fe6df",
-   "note": "2026-11-04新旅程美术/交互"
+   "previous_sha256": "d50b918d21c4f50bddd339a475a03b45ce99c25c7d216cb26137141431a57ac7",
+   "note": "2026-11-04新旅程美术/交互",
+   "content_review": "SEA-AVATAR-R35 2026-12-15"
   },
   {
    "path": "godot/shaders/avatar_mouth.gdshader",
@@ -10144,13 +10844,13 @@
   },
   {
    "path": "godot/src/avatar/avatar_editor.gd",
-   "bytes": 35098,
-   "sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+   "bytes": 35490,
+   "sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
    "asset_id": "SEA-UI-AVATAR-001",
    "status": "runtime_component_verified",
    "note": " 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。；2026-11-04新旅程美术/交互",
-   "previous_sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
-   "verification": "docs/development/2026-11-06_keyboard_complete.md",
+   "previous_sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5",
+   "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
    "hash_history": [
     {
      "sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
@@ -10162,8 +10862,22 @@
       "D:/projects/sea-work/verification/20261106-200446-keyboard-release-regression-eae88a/report.json",
       "D:/projects/sea-work/verification/20261106-203447-keyboard-final-contracts-ff6d9f/report.json"
      ]
+    },
+    {
+     "sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+     "bytes": 35098,
+     "previous_sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
+     "status": "runtime_component_verified",
+     "verification": "docs/development/2026-11-06_keyboard_complete.md"
+    },
+    {
+     "sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
+     "note": "R36 更新前的 previous_sha256"
     }
-   ]
+   ],
+   "owner": "SEA-AVATAR",
+   "audit_note": "2026-12-13 回乡登记与船票文案；仅核对本次改动。",
+   "content_review": "SEA-AVATAR-R36 2026-12-15"
   },
   {
    "path": "godot/src/avatar/avatar_expression.gd",
@@ -10185,55 +10899,92 @@
   },
   {
    "path": "godot/src/avatar/avatar_hair.gd",
-   "bytes": 9589,
-   "sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+   "bytes": 9028,
+   "sha256": "35ce5ccb0a886a605cfdea4f8532c49db3153d387814b94a340107d429eada94",
    "asset_id": "SEA-CHAR-HAIR-001",
    "status": "runtime_component_verified",
-   "previous_sha256": "939e0d18bf2a68ec5f950a694b81a150fbe8ed81354d3d9153e6b0c9d394bde3",
-   "note": "2026-12-12 SEA-AVATAR-R31：发型在着色器里贴合颅骨。avatar_hair_conform.gd 离线算逐顶点位移，经 UV / UV2 传给 avatar_hair.gdshader 施加；源 GLB 顶点坐标未动，源指纹继续成立。000340 六项逻辑与 000043 / 000605 三项实拍全 PASS。"
+   "previous_sha256": "c9d10b05e8ab13171e5a1163bdfcc9e0782d70ccb01a48d352f3a7176ff27ec1",
+   "note": "2026-12-12 SEA-AVATAR-R31：发型在着色器里贴合颅骨。avatar_hair_conform.gd 离线算逐顶点位移，经 UV / UV2 传给 avatar_hair.gdshader 施加；源 GLB 顶点坐标未动，源指纹继续成立。000340 六项逻辑与 000043 / 000605 三项实拍全 PASS。",
+   "hash_history": [
+    {
+     "sha256": "939e0d18bf2a68ec5f950a694b81a150fbe8ed81354d3d9153e6b0c9d394bde3",
+     "note": "R36 更新前的 previous_sha256"
+    },
+    {
+     "sha256": "e3dfa33cc6f190f4faaf8e9dac69f604444ef32f32624b65f66574f70acbd98c",
+     "note": "R37 更新前的 previous_sha256"
+    }
+   ],
+   "content_review": "SEA-AVATAR-R37 2026-12-16",
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md"
   },
   {
    "path": "godot/src/avatar/avatar_limb_skinning.gd",
-   "bytes": 10962,
-   "sha256": "1f41d6a53d375e150355e6a1026d14a82b9712779d30fb1ed670db72cbc6bc58",
+   "bytes": 21153,
+   "sha256": "78a3a0fd1a568ebf17f530e9284a3d70b0cea5068adc873866e6238e4ae4d2e1",
    "asset_id": "SEA-CHAR-RIG-001",
    "status": "runtime_component_verified",
-   "previous_sha256": "43550b216d752f190658f4b2a4ebd2fb03d947ab4714269a649392b70308f5ca",
-   "note": "2026-11-03 SEA-AVATAR-R15–R19：本轮角色定制扩充，原HEAD与登记基线精确匹配后定点更新，详见当前交付。 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新"
+   "previous_sha256": "d4e3347c39741f33ed523af6bf955addd3b291c45b8e44f5f51025b7ad97caea",
+   "note": "2026-11-03 SEA-AVATAR-R15–R19：本轮角色定制扩充，原HEAD与登记基线精确匹配后定点更新，详见当前交付。 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新",
+   "content_review": "SEA-AVATAR-R35 2026-12-15"
   },
   {
    "path": "godot/src/avatar/avatar_morphology.gd",
-   "bytes": 5225,
-   "sha256": "da0ef81304d153a82bf1fd403faefce5298ac11b1f9280f5e5620200d7055ad6",
+   "bytes": 5281,
+   "sha256": "8bf78808ab115bde228a7ca83e76d15ca28a81956f9a032328892f9c415851e1",
    "asset_id": "SEA-CHAR-SHAPE-001",
    "status": "runtime_component_verified",
-   "previous_sha256": "d6410d69084c48825560178b6ad01158c2411b3804fe885fea59faf91c390c44",
-   "note": "2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 2026-11-03 SEA-AVATAR-R25：最新低肩内收与上胸修顺，按已审阅前身定点登记。 ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新"
+   "previous_sha256": "8c7d5c3e4d936260e2e597350e800878c26b517fe58b3fdadaa3e21dddb4988d",
+   "note": "2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 2026-11-03 SEA-AVATAR-R25：最新低肩内收与上胸修顺，按已审阅前身定点登记。 ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新",
+   "content_review": "SEA-AVATAR-R35 2026-12-15"
   },
   {
    "path": "godot/src/avatar/avatar_session.gd",
-   "bytes": 4318,
-   "sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21",
+   "bytes": 4418,
+   "sha256": "f65196c0afd5bfb66086c49026c7ee9f9fcf682c4b6be74228570c62c1e8f0d7",
    "asset_id": "SEA-UI-AVATAR-001",
    "status": "runtime_component_verified",
    "note": " 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。；2026-11-04新旅程美术/交互",
-   "previous_sha256": "4d3ae7f18ac329abd6f23c961693eddc2fc95060da5bc1975c41372ed88b6a2a"
+   "previous_sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21",
+   "hash_history": [
+    {
+     "sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21",
+     "bytes": 4318,
+     "previous_sha256": "4d3ae7f18ac329abd6f23c961693eddc2fc95060da5bc1975c41372ed88b6a2a",
+     "status": "runtime_component_verified"
+    }
+   ],
+   "owner": "SEA-AVATAR",
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "audit_note": "2026-12-13 首次保存协作、失败保留草稿；仅核对本次改动。"
   },
   {
    "path": "godot/src/avatar/avatar_visual.gd",
-   "bytes": 9181,
-   "sha256": "dad86cf61240ba2e5b753d9925dab16189611e2327c5f29a07629b86e398cb60",
+   "bytes": 7027,
+   "sha256": "804500ba62147d8eb508541519677c991d2f16547cd6fb407ff09e9efc317cb8",
    "asset_id": "SEA-CHAR-AVATAR-001",
    "status": "runtime_component_verified",
    "note": "2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 2026-11-03 SEA-AVATAR-R25：最新低肩内收与上胸修顺，按已审阅前身定点登记。；2026-11-04新旅程美术/交互 ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新",
-   "previous_sha256": "25facf3925329d7a77acab163a2aac15dbc3d49b68917babf248014ad5f11beb"
+   "previous_sha256": "19ef7b5128e8dbde0f71ebc93c29347d37af041a7cfdcf48167385f6b365115e",
+   "content_review": "SEA-AVATAR-R37 2026-12-16",
+   "hash_history": [
+    {
+     "sha256": "e6988fc89f3b58b75cec6d6539f88ae5a86c0e4afeecf40949a04391523c7d6c",
+     "note": "R36 更新前的 previous_sha256"
+    },
+    {
+     "sha256": "7ebe674779181360fc37ba91660fb90840a65732344210e483361c2738e57096",
+     "note": "R37 更新前的 previous_sha256"
+    }
+   ],
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md"
   },
   {
    "path": "godot/src/bootstrap/main.gd",
    "asset_id": null,
    "status": "runtime_verified_collectible_wiring",
-   "bytes": 208963,
-   "sha256": "08e37454a026c71e8216d901528cd3cc46111b61cb2a1d1230ce5eb7ad89a965",
+   "bytes": 241102,
+   "sha256": "4472a4a92ac74da80076f2c2d85a6e75ebe838121ec53d1d17ceb8d76966c72a",
    "previous_sha256": "61c850914f13af7404105116182cd0cd9822712f70f3d4a504dcd3328bbf99a4",
    "note": "SEA-KEEPSAKE：收藏品能力装配、口袋使用分派、闹钟连接 WorldClock、地球仪转动。以上仅签本轮接线。",
    "hash_history": [
@@ -10301,7 +11052,8 @@
    "audit_note": "2026-12-06：只重签审核过的收藏品装配差异；前身与 HEAD 登记一致，现行字节与隔离验收副本一致。",
    "verification": "docs/development/2026-12-07_room_scale_globe.md",
    "runtime_verification": "docs/development/2026-12-06_collectibles.md",
-   "owner": "SEA-WORLD"
+   "owner": "SEA-WORLD",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/building/assembly_rules.gd",
@@ -10537,8 +11289,8 @@
   {
    "path": "godot/src/camera/orbit_camera.gd",
    "asset_id": null,
-   "sha256": "41667cdfcd6881c5435152796557c1d7441efa0a9099efd0a6756c6e9869ca38",
-   "bytes": 20127,
+   "sha256": "3f71443e2bc22ffdb4965d9773354a16ecc736be8ef7cce1e9f6628e979fd9db",
+   "bytes": 20340,
    "note": "SEA-ROOM bedroom v001 runtime; SEA-CAMERA-R24 optional farthest start, same zoom bounds",
    "previous_sha256": "d3eb873ac7d346a180de16402457f6fe7f179a750d6a7e73290c2a8568c4ddec",
    "verification": "docs/development/2026-12-01_camera_start_widescreen.md",
@@ -10565,7 +11317,8 @@
      "previous_sha256": "dda3e21c8657f4a106ffa8548e34901166b6910154bf7d2162c40cb94438e363",
      "review": "2026-11-09 缩放区间 13.82–35.14、显示刻度锚定 9–77.8、开局 27.9；camera 14/0 与 visual-camera-zoom 18/0 PASS"
     }
-   ]
+   ],
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/core/play_scope.gd",
@@ -10697,11 +11450,12 @@
    "path": "godot/src/navigation/ground_space.gd",
    "asset_id": null,
    "status": "reviewed_gift_kiosk_runtime_change",
-   "bytes": 16129,
-   "sha256": "29907ee6483da690df8bb86fcf8b06b5430d92579266664ad8758afdbd37857d",
+   "bytes": 16005,
+   "sha256": "7139ab8ba06be76d29f1e96e003932ec9fb65c957610d741ca0beae61350c860",
    "note": "2026-11-02 SEA-BUILDING-R27/R28/R29：梯顶续建、同高平台/自由摆位/三维通路与独立锤子确认；本轮专项实测。 ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新",
    "previous_sha256": "3699a9ebeb42179578d054d9c8f021449d8032176b4bec2acc42603158917003",
-   "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
+   "verification": "docs/development/2026-11-06_building_5m_and_ui.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/navigation/ground_space.gd.uid",
@@ -10721,13 +11475,16 @@
   {
    "path": "godot/src/npc/npc_accessories.gd",
    "asset_id": "SEA-CHAR-NPC-ACCESSORIES-001",
-   "sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
-   "bytes": 15006,
-   "status": "registered_npc_round_runtime_verification_pending",
+   "sha256": "c2f25039ea567bab38a9d76a408438035b83cd151a05ce20217a3b9e8520efa1",
+   "bytes": 15276,
+   "status": "runtime_component_verified",
    "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
    "asset_ids": [
     "SEA-CHAR-NPC-ACCESSORIES-001"
-   ]
+   ],
+   "previous_sha256": "375d991bf9cf5c5a50655f991017bffab74361bc719ba11c8152a989724925a9",
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md",
+   "content_review": "SEA-AVATAR-R37 2026-12-16"
   },
   {
    "path": "godot/src/npc/npc_accessories.gd.uid",
@@ -10766,11 +11523,12 @@
   {
    "path": "godot/src/npc/npc_career_panel.gd",
    "asset_id": null,
-   "sha256": "dee8c52df525dfc990c55435c71ed29c89af9ca4b7a923b4ecef1d47ff148f05",
-   "bytes": 14232,
+   "sha256": "1a3a07100841a081b0c9ed5feb7a6577c7cb759803c94402cf526085b6b56f07",
+   "bytes": 13054,
    "status": "runtime_integrated_verified",
    "previous_sha256": "d039f2aa6e7a71cff2c3ad5a6631695a01e0002ceac190a21a8c50a71859ffd1",
-   "runtime_verification": "docs/features/home_expansion/ledger.md"
+   "runtime_verification": "docs/features/home_expansion/ledger.md",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/npc/npc_career_panel.gd.uid",
@@ -10783,12 +11541,13 @@
   {
    "path": "godot/src/npc/npc_catalog.gd",
    "asset_id": null,
-   "sha256": "b45fc56c0e9dafb1fab6642ea6055c9d3f8349ac0d78c69347d7bc722f2c6534",
-   "bytes": 19438,
+   "sha256": "8dab3bbcddbc43284f779ba366681e682790af9e8b0aa64624dfb0c4fef1187a",
+   "bytes": 21650,
    "status": "registered_npc_round_runtime_verification_pending",
    "previous_sha256": "b02e12e8ba9fb8148666ed7426c9328dca254501dac103e51157f5e43748065d",
    "note": "2026-12-06：礼物与请求的基 ID 查询交还 ItemDB，原定义集合不变。仅核查本轮兼容改动。",
-   "verification": "docs/development/2026-12-06_collectibles.md"
+   "verification": "docs/development/2026-12-06_collectibles.md",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/npc/npc_catalog.gd.uid",
@@ -10801,10 +11560,11 @@
   {
    "path": "godot/src/npc/npc_dialogue_runner.gd",
    "asset_id": null,
-   "sha256": "555986496fce08168c4468d25e3f16aaca46a37f4a8a0e1565e3933826d9ef0a",
-   "bytes": 5678,
+   "sha256": "bde81852bb1afa02b42376b861092e776cecf0414b9a2aabc031fe840c6978af",
+   "bytes": 6437,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/npc/npc_dialogue_runner.gd.uid",
@@ -10833,10 +11593,11 @@
   {
    "path": "godot/src/npc/npc_panel.gd",
    "asset_id": null,
-   "sha256": "75bdc61668beb1fd6b74f6259737b8142594960f7111591394dd41c6e2a2cee7",
-   "bytes": 10938,
+   "sha256": "6fa0282d59fc4ff852b3650e63bb46e204bad2e632909e4bf389dad4ccba9e37",
+   "bytes": 17631,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
+   "content_review": "resident_chat_20261214"
   },
   {
    "path": "godot/src/npc/npc_panel.gd.uid",
@@ -10897,10 +11658,11 @@
   {
    "path": "godot/src/npc/npc_service.gd",
    "asset_id": null,
-   "sha256": "3e25c752a92909baa12482bea502109aa209433afe96c0a49069c9618f01a824",
-   "bytes": 21340,
+   "sha256": "1b7c0b4e9d3b7212d72c524e779e3ce9a357c79fa147ef1c3de8915887ca38a0",
+   "bytes": 27958,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
+   "content_review": "resident_chat_20261214"
   },
   {
    "path": "godot/src/npc/npc_service.gd.uid",
@@ -10913,13 +11675,14 @@
   {
    "path": "godot/src/npc/npc_session.gd",
    "asset_id": null,
-   "sha256": "1942ffe400bc5fe34c5250dbe895cded606a36bef18ac775ef15262a8a931bc9",
-   "bytes": 7554,
+   "sha256": "44952e716fd7accae104224f2e276df99794ae70ed00cbae3eaeed35997470d5",
+   "bytes": 10598,
    "status": "runtime_integrated_verified",
    "previous_sha256": "ab59ecb74d44b0a4c91a59f4ccea3fff7a8ff912fc6be7521c2727f446363cfc",
    "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery",
    "note": "2026-12-06：目录标签从 ItemDB 查询基名称，不再重复读取物品数据。仅核查本轮兼容改动。",
-   "verification": "docs/development/2026-12-06_collectibles.md"
+   "verification": "docs/development/2026-12-06_collectibles.md",
+   "content_review": "resident_chat_20261214"
   },
   {
    "path": "godot/src/npc/npc_session.gd.uid",
@@ -10932,15 +11695,16 @@
   {
    "path": "godot/src/npc/npc_world_ports.gd",
    "asset_id": null,
-   "sha256": "74920ced9f84a8775b401dbd7753b5c4910534765005afd73deab2794c0bb681",
-   "bytes": 4932,
+   "sha256": "2db7a51f21b5a299fe9a5e9825ca6682a241fa73719e36809ed0a87cfe0c220b",
+   "bytes": 7047,
    "status": "registered_npc_round_runtime_verification_pending",
    "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
    "previous_sha256": "7ec3a1733e22804bceb8a83f143b0dc95f5d21c6ec4c23a7b24b55125ee5c814",
    "previous_bytes": 2720,
    "previous_status": "registered_npc_round_runtime_verification_pending",
    "runtime_verification": "runtime_verified_npc_rooftop_20261107",
-   "audit_note": "2026-11-07 最终定点重签：批次锚点快照、别名与解析缓存、支撑校验及提供者标签端口；当前内容与正式天台验收快照一致。历史 pending 保留，独立运行证据不代签共用角色、源资产、美术或版权。"
+   "audit_note": "2026-11-07 最终定点重签：批次锚点快照、别名与解析缓存、支撑校验及提供者标签端口；当前内容与正式天台验收快照一致。历史 pending 保留，独立运行证据不代签共用角色、源资产、美术或版权。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/npc/npc_world_ports.gd.uid",
@@ -10953,15 +11717,16 @@
   {
    "path": "godot/src/npc/npc_world_presenter.gd",
    "asset_id": null,
-   "sha256": "4bad4222de485a86bb5bf1b72ff413348935d60ece2943373d4ca3c5b6330504",
-   "bytes": 16090,
+   "sha256": "12de872551a7e6c51585934deceb4218374013d319e63d1c376231408126c92d",
+   "bytes": 20763,
    "status": "registered_npc_round_runtime_verification_pending",
    "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
    "previous_sha256": "22f889f749b0f2cac8fa8bb730038dd15a7f957c41f6cfb646f250cc718ce25a",
    "previous_bytes": 11857,
    "previous_status": "registered_npc_round_runtime_verification_pending",
    "runtime_verification": "runtime_verified_npc_rooftop_20261107",
-   "audit_note": "2026-11-07 最终定点重签：低频批次与增量日程同步、服务脏标记、站定支撑检查移出逐物理帧、天台提供者标签接入；当前内容与正式天台验收快照一致。历史 pending 保留，独立运行证据不代签共用角色、源资产、美术或版权。"
+   "audit_note": "2026-11-07 最终定点重签：低频批次与增量日程同步、服务脏标记、站定支撑检查移出逐物理帧、天台提供者标签接入；当前内容与正式天台验收快照一致。历史 pending 保留，独立运行证据不代签共用角色、源资产、美术或版权。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/npc/npc_world_presenter.gd.uid",
@@ -10983,8 +11748,8 @@
   {
    "path": "godot/src/player/actor_controller.gd",
    "asset_id": "SEA-SCENE-GKS-ASSEMBLY",
-   "sha256": "43535f4cd1425b39d27a06d5f1f47ad4ec60f46ead4949b68ddb6365a6c9dad6",
-   "bytes": 13510,
+   "sha256": "0e8605c008ed8324adedd24ed05a96bd58cf6d341667f0869979055b70cb0a7d",
+   "bytes": 14464,
    "status": "runtime_verified_coffehouse_v002",
    "hash_history": [
     {
@@ -10997,7 +11762,8 @@
    "owner": "SEA-MOVE",
    "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
    "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-   "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+   "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88",
+   "content_review": "papercut_20261214"
   },
   {
    "path": "godot/src/player/actor_controller.gd.uid",
@@ -11026,12 +11792,12 @@
   },
   {
    "path": "godot/src/player/character.gd",
-   "bytes": 24973,
-   "sha256": "271ba3ca648e4c13ad2250af3533ae68ff83b7f27b7ab5890933f07c39fb4708",
+   "bytes": 27916,
+   "sha256": "a7091a78279ab0b09290cd20eef5f6e8a5b525e20a62c39f3510294ee5d9ed3a",
    "asset_id": "SEA-CHAR-RIG-001",
-   "status": "runtime_verified_coffehouse_v002",
+   "status": "runtime_resource_verified",
    "note": "2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。 2026-11-03 SEA-AVATAR-R25：最新低肩内收与上胸修顺，按已审阅前身定点登记。；2026-11-04新旅程美术/交互；2026-11-04 SEA-MOVE-R18 / SEA-NAV-R13：已核对隔离前身，座位与真实握点适配，证据见 docs/development/2026-11-04_rowing_seat_and_grips.md ; 2026-11-05 角色放大 1.5×（SCALE）审阅后刷新",
-   "previous_sha256": "27abe8a1a6b76e46d96d669ac4401a715a5bc45398d9d31032c21125c076e10a",
+   "previous_sha256": "fcd667cba7c1e5a33ccf1865d01d7ffc8ac016aaad8ff9bdd6f561bb4632314c",
    "hash_history": [
     {
      "sha256": "b3d69452c80ef713b5109030f2b75b7926090f124fa473964345f2460590f12e",
@@ -11048,19 +11814,33 @@
      "previous_sha256": "0e657e76044a358a9ff1f568bfa7965098ffd486b65a1d5c0fd00e1dfe5cd1d0",
      "status": "runtime_component_verified",
      "review": "本次登记前的已提交基线 74db6a9f"
+    },
+    {
+     "sha256": "271ba3ca648e4c13ad2250af3533ae68ff83b7f27b7ab5890933f07c39fb4708",
+     "bytes": 24973,
+     "previous_sha256": "27abe8a1a6b76e46d96d669ac4401a715a5bc45398d9d31032c21125c076e10a",
+     "status": "runtime_verified_coffehouse_v002",
+     "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+     "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    },
+    {
+     "sha256": "1a54094a9601d189d6d244398c63620785530f86aad8dc916a95df8850441397",
+     "note": "R36 更新前的 previous_sha256"
     }
    ],
    "owner": "SEA-MOVE",
-   "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-   "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-   "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+   "runtime_verification": "docs/development/2026-12-13_homecoming.md",
+   "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。 2026-12-13 走跑过渡、欢呼、农活足部与水壶生命周期；仅核对本次改动。",
+   "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
+   "content_review": "SEA-AVATAR-R36 2026-12-15"
   },
   {
    "path": "godot/src/player/character_motor.gd",
    "asset_id": "SEA-SCENE-GKS-ASSEMBLY",
-   "sha256": "20e3674a59d2a157c49d8538904f7f9e9144d9dec26d15b83ca9c1e4fa28874b",
-   "bytes": 3763,
-   "status": "reviewed_home_scene_collision_change"
+   "sha256": "65af5cead09b518112ac955f5895064ae92d1200ce584a5a268106651f5ea4b8",
+   "bytes": 3917,
+   "status": "reviewed_home_scene_collision_change",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/player/character_motor.gd.uid",
@@ -11108,10 +11888,11 @@
   {
    "path": "godot/src/room/room_controller.gd",
    "asset_id": null,
-   "sha256": "e42d6181ab392ba5aa5ad1549d05c2b9b56df3deec5b0df6ab986e0339dd4b40",
-   "bytes": 9509,
+   "sha256": "4cb3bebb882d6be037b8b73e81cf27e277ede1c3c08d1775e213250a5f7682bd",
+   "bytes": 11136,
    "note": "SEA-ROOM R26：进出房只切换室外实物，不再接管天空背景。",
-   "previous_sha256": "90c3411ab44fda50f69838d035a3720c4659c6e2547af50df564d3df8cf7f948"
+   "previous_sha256": "90c3411ab44fda50f69838d035a3720c4659c6e2547af50df564d3df8cf7f948",
+   "content_review": "papercut_20261214"
   },
   {
    "path": "godot/src/room/room_cutaway.gd",
@@ -11170,11 +11951,12 @@
    "path": "godot/src/economy/economy.gd",
    "asset_id": null,
    "owner": "SEA-BUILD",
-   "sha256": "f0c7961f0bb970fabb3df15c3c33de8f99ce9dede9dfbf89aebf51104a05a103",
-   "bytes": 18276,
+   "sha256": "96a82a5fd8f4a1bb36067679fac013bed1dbc7bb0609d522038e908a8a12e58f",
+   "bytes": 20282,
    "status": "runtime_integrated_verified",
    "note": "本轮仅签默认范围内的木屋工程计时。",
-   "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery"
+   "runtime_verification": "docs/development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/home_expansion/plan.gd",
@@ -11236,20 +12018,32 @@
   {
    "path": "godot/src/save/save_game.gd",
    "asset_id": null,
-   "sha256": "735543d55fbae2e1655f0cc8c9a712604b236119b98c641dfbebcc979e8f4fe0",
-   "bytes": 14039,
+   "sha256": "f3de39fbb18d90c92013cb9a73dc198d630026a4d0068cd46823ec99a49b63e9",
+   "bytes": 15878,
    "note": "SEA-ROOM bedroom v001 runtime；SEA-KEEPSAKE 可选 v4 模块，前身与已登记的暂存版本一致。",
-   "previous_sha256": "c28aa0e28c9b1b5ce8e99badf54fd14cbbd3e18681c481c343b25c75eeb0bba9",
-   "runtime_verification": "docs/development/2026-12-03_seabed_keepsakes.md"
+   "previous_sha256": "735543d55fbae2e1655f0cc8c9a712604b236119b98c641dfbebcc979e8f4fe0",
+   "runtime_verification": "docs/development/2026-12-13_homecoming.md",
+   "hash_history": [
+    {
+     "sha256": "735543d55fbae2e1655f0cc8c9a712604b236119b98c641dfbebcc979e8f4fe0",
+     "bytes": 14039,
+     "previous_sha256": "c28aa0e28c9b1b5ce8e99badf54fd14cbbd3e18681c481c343b25c75eeb0bba9",
+     "runtime_verification": "docs/development/2026-12-03_seabed_keepsakes.md"
+    }
+   ],
+   "owner": "SEA-SAVE",
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "audit_note": "2026-12-13 可选 first_days 迁移及档案缺失保护；仅核对本次改动。"
   },
   {
    "path": "godot/src/save/save_schema.gd",
    "asset_id": null,
-   "sha256": "7e5c91ea85b6332580834247096c05688d96e3561cfc687c9e5cd34e5a7877b6",
-   "bytes": 16429,
+   "sha256": "84b1f3deca9011498a8f95576b2d14205ebbc5cf339e1f9f3dadf35559cd9005",
+   "bytes": 17925,
    "note": "保留 v4 与可选收藏品快照；住宅未开放等级和工单在应用前拒绝。",
    "previous_sha256": "7518b82331618d5ca2338ccc398625b6e0dabfbb447b536f5afce333e4cd5bc0",
-   "verification": "docs/features/home_expansion/ledger.md"
+   "verification": "docs/features/home_expansion/ledger.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/shop/shop_catalog.gd",
@@ -11270,8 +12064,8 @@
   {
    "path": "godot/src/shop/shop_panel.gd",
    "asset_id": null,
-   "sha256": "66b336c685811a12a4839e86efcfb10772c31df5d65edaa2514d6ad309130de2",
-   "bytes": 11694,
+   "sha256": "9fb06f5f718c5f92d51ac18b9b9e83527dc6bdf50d8d56a1739bfb12b76407bf",
+   "bytes": 12272,
    "status": "registered_npc_round_runtime_verification_pending",
    "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。 2026-11-07 本轮修复定点重签：住所泊位main、职业商店输入去重、HUD商店委托与住所范围；运行/视觉仍pending，等待主线程最终合批。",
    "previous_sha256": "998c042ec0022d23b59e9056a0b0d0110ce35d368c4467211894eed13981e3f2",
@@ -11285,7 +12079,8 @@
     }
    ],
    "runtime_verification": "runtime_verified_npc_rooftop_20261107",
-   "audit_note": "2026-11-07 最终定点重签：NPC 确认键开店同帧保护，保留输入去重与独立商店面板；当前内容与正式天台验收快照一致。历史 pending 保留，独立运行证据不代签源资产、美术或版权。"
+   "audit_note": "2026-11-07 最终定点重签：NPC 确认键开店同帧保护，保留输入去重与独立商店面板；当前内容与正式天台验收快照一致。历史 pending 保留，独立运行证据不代签源资产、美术或版权。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/shop/shop_panel.gd.uid",
@@ -11298,10 +12093,11 @@
   {
    "path": "godot/src/shop/shop_service.gd",
    "asset_id": null,
-   "sha256": "22d377a0a629f6ccb458b54fb1179386bbaa33f2c7e26161f950b3b8a4266389",
-   "bytes": 9459,
+   "sha256": "e9f6e7cd6cd190b26b1ffeb54eb57395d8bb41ac87dcec96a1b67c2eb6230c9f",
+   "bytes": 10050,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。"
+   "note": "2026-11-07 本轮定点登记；不代表运行／美术验收。本轮新增文件。",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/shop/shop_service.gd.uid",
@@ -11338,8 +12134,8 @@
    "path": "godot/src/ui/hud.gd",
    "asset_id": null,
    "status": "registered_room_decoration_v001",
-   "bytes": 54834,
-   "sha256": "266141bbd741858d99f7d6c4302a1f312e3d18286bb7813cec3c9c5691b9c64a",
+   "bytes": 55188,
+   "sha256": "3d3a592437f1e2e24b0a96d7b0a3a4b743a47b32808b602bde689c1b9d145345",
    "note": "SEA-ROOM：室内装饰入口与出门同组，统一面板显隐；保留 SEA-KEEPSAKE 口袋手持操作。",
    "runtime_verification": "docs/development/2026-12-04_room_decoration.md",
    "previous_sha256": "c43e1f1187f65ae8cef2f4cc64c0593782d467322a69a4ee583aebd5047dfaa7",
@@ -11366,7 +12162,8 @@
      "previous_sha256": "b0495bfbef0b1d35f97a0edb6f798c03f3016dc5a3f1c4d4a57047b76b965e72",
      "review": "2026-12-04 SEA-ROOM：审阅卧室入口、装饰独立面板与共用界面显隐增量；不扩展其余功能的验收。"
     }
-   ]
+   ],
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/ui/room_decoration_panel.gd",
@@ -11380,11 +12177,12 @@
   {
    "path": "godot/src/keepsakes/keepsake_service.gd",
    "asset_id": null,
-   "sha256": "125c4364c2224c826226c9992246d87561585d637d7f9085db95feeec2517ee4",
-   "bytes": 24534,
+   "sha256": "bfb50ec5678817f949e4af167b6c11b221c996bb62d2d8262a9ddb668bbc1674",
+   "bytes": 26350,
    "previous_sha256": "39ef05f88b91e6aeb02be10ebec22955dfcc4f6faaca8e77d3a13a0c78781f12",
    "note": "SEA-KEEPSAKE：房间陈设与读档恢复按展示尺寸重建，能力与已注册动作仲裁。",
-   "verification": "docs/development/2026-12-07_room_scale_globe.md"
+   "verification": "docs/development/2026-12-07_room_scale_globe.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/keepsakes/keepsake_room_use.gd",
@@ -11398,17 +12196,18 @@
   {
    "path": "godot/src/inventory/item_db.gd",
    "asset_id": null,
-   "sha256": "bb28f81e8409aacc5e5ea32e6612fd1347e086179f9f430edf34b43b2b2f846b",
-   "bytes": 6725,
+   "sha256": "9fae4407396c8a77cfca110cf8ccde6453dbe9cd3538ec484a1b58de21e429a5",
+   "bytes": 7036,
    "note": "SEA-INVENTORY/SEA-KEEPSAKE：普通物品与收藏品聚合查询、稳定品相派生、海底与房间共用展示尺寸。",
    "verification": "docs/development/2026-12-07_room_scale_globe.md",
-   "previous_sha256": "a9cea1c4488c452ce55ba54aa43a2a52dd89ef44bf0686bd102c41f440a49f9a"
+   "previous_sha256": "a9cea1c4488c452ce55ba54aa43a2a52dd89ef44bf0686bd102c41f440a49f9a",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/keepsakes/dive_keepsakes.gd",
    "asset_id": null,
-   "sha256": "d21f79f8ae894232872eb8c83e49332f98bef2494d3656420885a95772bfb4aa",
-   "bytes": 28299,
+   "sha256": "5976c7e38928be3e0c5d2b9cce0b12d9aa161f31b3e1b9d250513191eaac4a47",
+   "bytes": 31149,
    "note": "SEA-KEEPSAKE：家园海底与房间共用同一展示尺寸入口。",
    "verification": "docs/development/2026-12-07_room_scale_globe.md",
    "previous_sha256": "64c354fb737e1fe575524c524acc54eda99a0ae75c45340cfc376b1a4bf6450e"
@@ -11416,11 +12215,12 @@
   {
    "path": "godot/src/keepsakes/keepsake_body.gd",
    "asset_id": null,
-   "sha256": "797fa8c07ca4fddeb72e554058f11648d394b40385dd3783db483824533c233f",
-   "bytes": 9428,
+   "sha256": "c868ac04b9dfb8c9d5cbffa25c7e52ad39ff72de0a976220a24877995f5860eb",
+   "bytes": 10413,
    "note": "SEA-KEEPSAKE：按单件正式包装路径加载、展示尺寸等比放大、转子元数据与球体旋转。",
    "verification": "docs/development/2026-12-07_room_scale_globe.md",
-   "previous_sha256": "9597da8837b226112b6b19b1d9cc9250b415f6b693dacb8486d0127ebba0a40a"
+   "previous_sha256": "9597da8837b226112b6b19b1d9cc9250b415f6b693dacb8486d0127ebba0a40a",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/keepsakes/keepsake_snapshot.gd",
@@ -11433,11 +12233,12 @@
   {
    "path": "godot/tests/test_room_decoration.gd",
    "asset_id": null,
-   "sha256": "fae432e00b9d36e1fd217b4fedf86f030ea38df51ff59da9f9541ada55182c87",
-   "bytes": 24118,
+   "sha256": "7158527d9430e4bff507675faea5f9724e5a3037e2e3135cdebcd5b2cac426c2",
+   "bytes": 29635,
    "note": "SEA-ROOM：陈设实测最长边等于展示尺寸、柜面拒绝保留库存、读档同尺寸。",
    "verification": "docs/development/2026-12-07_room_scale_globe.md",
-   "previous_sha256": "d36cd35daa45a9068eb1779f0be3543b5e1ad18894aa1267876d1ace362a8805"
+   "previous_sha256": "d36cd35daa45a9068eb1779f0be3543b5e1ad18894aa1267876d1ace362a8805",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/src/ui/launcher_icon.gd",
@@ -11795,15 +12596,16 @@
   {
    "path": "godot/src/ui/pocket_service.gd",
    "asset_id": null,
-   "sha256": "1ad62ecbfeedbde67afdf4e54bd3555801269ed050c8ea73f6f6af311f090cc2",
-   "bytes": 19643,
+   "sha256": "b376643964632289ba6eafb60085bca9f481f97986abd7c6b9957fa0b18e356c",
+   "bytes": 24710,
    "status": "registered_npc_round_runtime_verification_pending",
-   "note": "2026-11-07 本轮修复定点重签：住所泊位main、职业商店输入去重、HUD商店委托与住所范围；运行/视觉仍pending，等待主线程最终合批。"
+   "note": "2026-11-07 本轮修复定点重签：住所泊位main、职业商店输入去重、HUD商店委托与住所范围；运行/视觉仍pending，等待主线程最终合批。",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/scenes/underwater/sunroom_region.tscn",
-   "bytes": 10681,
-   "sha256": "2cd77b6a1a4cfa1e95e5ab1feeb3bab5561ef05eee0054c1a825f5d9d10190cb",
+   "bytes": 7778,
+   "sha256": "c2635b7270f7080143affaa04d2be0da37475e16af934ae571ee30e1c76e375d",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
    "status": "standalone_verified_production_and_rights_pending",
    "previous_sha256": "f499e533e9c6ef9460702e07407cf7d761c2a26886844b380024a8ef6fe8231f",
@@ -11812,8 +12614,8 @@
   },
   {
    "path": "godot/scenes/underwater/sunroom_region/keepsake_layout.tscn",
-   "bytes": 4062,
-   "sha256": "a81edca0e8367b088cd9cda8c2ce94fb95b2e18f45bf6e196c744c4aaad6debb",
+   "bytes": 4665,
+   "sha256": "c37d81eb80abdc3e1f6b143fc6b958d23a1caf0c791c859524461c8bf997b12a",
    "previous_sha256": "a4efbbe29c0479282d27a0d7608e5685bf24f4282a2e86d30c8524972e5dd000",
    "asset_id": null,
    "status": "runtime_verified_home_keepsake_layout",
@@ -11829,11 +12631,13 @@
   },
   {
    "path": "godot/src/diving/sunroom_region.gd",
-   "bytes": 36989,
-   "sha256": "d13642810a46be83930b96dcff2a158e7e67d4788750d8aa2b460b9d7487a548",
+   "bytes": 41120,
+   "sha256": "81a7d59bd074c5be9659396ea093321f852fc225ce8e3ca58761b02d605872d4",
+   "previous_sha256": "8bdca7e29e721e171f1cf9934adc3ebc25c7fa50716d698c07b47537f01b66fa",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "runtime_verified_sealed_interior_20261108",
-   "audit_note": "2026-11-08 水下建筑封闭（v006 封闭版 / v008 高楼版）后的实测哈希。"
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "audit_note": "2026-12-16 入水 wake 绑定碰撞解析的安全入水点，并降低浅层 SunRays 重复增益；不改水位、海上波场或潜水状态机。",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md"
   },
   {
    "path": "godot/src/ambient/sunroom_underwater_ecology.gd",
@@ -11844,10 +12648,13 @@
   },
   {
    "path": "godot/shaders/sunroom_underwater_surface.gdshader",
-   "bytes": 725,
-   "sha256": "f2a1dd6e215c92ffc753decc589d077e3adf8862acba8e238eaeafc5d52a3aee",
+   "bytes": 1279,
+   "sha256": "156de50c0ceb2ed363d568ad00ed527314aad46e66004bc4d324299d675bb7d6",
+   "previous_sha256": "9433859a442f91643099852ccbfb09cca469ae73913e4c6fcaae75b141f189f2",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "standalone_verified_production_and_rights_pending"
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "audit_note": "家园水面背面接入既有入水 progress 的局部 wake；不新增状态或海水时钟。",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md"
   },
   {
    "path": "godot/shaders/sunroom_underwater_lamp.gdshader",
@@ -11865,24 +12672,28 @@
   },
   {
    "path": "godot/src/ambient/sunroom_underwater_atmosphere.gd",
-   "bytes": 18139,
-   "sha256": "5c70072c20dc93ace6abc00a2ed1c7fdd92f4402210c17e349ff8ee26e113e0d",
+   "bytes": 18256,
+   "sha256": "8d7bb8914013dfa37613bf970caefcdce6bd59da0b5de7395bd0eb5e03c33978",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
    "status": "standalone_verified_production_and_rights_pending"
   },
   {
    "path": "godot/src/diving/sunroom_region_collision.gd",
-   "bytes": 12518,
-   "sha256": "551682cfeced74d95875225776c62c16efc1bb50fa2ccff006031ea0285dac8c",
+   "bytes": 17123,
+   "sha256": "ab371d85ae932725720f400ac56312be373a0234be24f1b43214a9f77e4cf191",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "standalone_verified_production_and_rights_pending"
+   "status": "standalone_verified_production_and_rights_pending",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/shaders/sunroom_underwater_palette.gdshader",
-   "bytes": 2468,
-   "sha256": "d2c002ad35c425bc80556cf56981da395d5598dc8a5365ec41195ccb39716d66",
+   "bytes": 2684,
+   "sha256": "dbe99d5f2519c6d43a92acfc447f823cdc629e4e646c4e0e855c65ba98d523b6",
+   "previous_sha256": "d2c002ad35c425bc80556cf56981da395d5598dc8a5365ec41195ccb39716d66",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "standalone_verified_production_and_rights_pending"
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "audit_note": "焦散改为局部 ALBEDO 调制，避免水下建筑整面 EMISSION；零日照规则不变。",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md"
   },
   {
    "path": "godot/shaders/sunroom_underwater_beam.gdshader",
@@ -11893,10 +12704,13 @@
   },
   {
    "path": "godot/shaders/sunroom_underwater_particles.gdshader",
-   "bytes": 2217,
-   "sha256": "23393aa40aa6719dd013a5c37972df3bdb4f8bce7c14979b9127cf58381aca6f",
+   "bytes": 3998,
+   "sha256": "a32c89fba15f080f12394351ea2904480df0ef86ce54634cbe9b83030d6e14d5",
+   "previous_sha256": "f2c833479a10089733460bb0fdcc82545d86890e080268a65868a63af1dbf06c",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "standalone_verified_production_and_rights_pending"
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "audit_note": "保留既有泡尘数量与世界空间运动，只补小粒子亚像素抗锯齿。",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md"
   },
   {
    "path": "godot/shaders/sunroom_underwater_sky.gdshader",
@@ -11907,10 +12721,13 @@
   },
   {
    "path": "godot/shaders/sunroom_underwater_fog.gdshader",
-   "bytes": 4307,
-   "sha256": "0d5f107d2be5690b5e11eb64ea1e6807c2bf3e533668a47e353e0a078b4a6bb8",
+   "bytes": 5187,
+   "sha256": "18dbbfb7589a081ee096c26e1adce1bb2e184423bd83ad034dab48e24fca7e87",
+   "previous_sha256": "470176061dfb89c170f20c5ccaf7c0f6d857aad9b93d317c0cafbced8442fd30",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "standalone_verified_production_and_rights_pending"
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "audit_note": "Forward+ 光束采样提升到12步，浅层加入稳定抖动与近端权重；兼容分支和零日照关闭保持。",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md"
   },
   {
    "path": "godot/shaders/sunroom_underwater_color.gdshaderinc",
@@ -11921,11 +12738,12 @@
   },
   {
    "path": "godot/tests/test_sunroom_underwater_region.gd",
-   "bytes": 16950,
-   "sha256": "49e0c088a91e8b0547a7e376a7530c0ccd9ba4336bca90b635b7caa4c6c1a2ca",
+   "bytes": 22587,
+   "sha256": "c6860b062aedae6f684575d60ba5bed1ec35740c2a4e294891aabc34f10b796b",
    "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
-   "status": "runtime_verified_sealed_interior_20261108",
-   "audit_note": "2026-11-08 水下建筑封闭（v006 封闭版 / v008 高楼版）后的实测哈希。"
+   "status": "runtime_verified_scenic_schools_20261214",
+   "audit_note": "2026-12-14 家园景观鱼群逐鱼运动、路径水深与南街实拍。区域逻辑 131 项、渲染 175 项通过。",
+   "verification": "docs/development/2026-12-14_home_scenic_schools.md"
   },
   {
    "path": "godot/tests/test_sunroom_underwater_collision.gd",
@@ -12257,8 +13075,8 @@
   {
    "path": "godot/scenes/underwater/sunroom_region/sunken_city_layout.tscn",
    "asset_id": null,
-   "sha256": "b4ffdd5b012200f468d41cf6cb17df33944ba41ec664cd5695777a0fde42f831",
-   "bytes": 137876,
+   "sha256": "483802f63ba965c1a6ca79809dbe4c8114bb566744139421c1c2fe9ea5b8dc0a",
+   "bytes": 145056,
    "status": "runtime_verified_sealed_interior_20261108",
    "audit_note": "2026-11-08 水下建筑封闭（v006 封闭版 / v008 高楼版）后的实测哈希。"
   },
@@ -15621,14 +16439,15 @@
   },
   {
    "path": "tools/apply_water_layer.py",
-   "sha256": "467ec9f61abc4b21da81152ba7ddc0361cc5c7632a6ee4bee080300f5faf4639",
-   "bytes": 15965,
+   "sha256": "9ef884ff530c11dd4b3f7e6bd310c6fafdb8a148a5bdd184e919be008f5cf8e7",
+   "bytes": 17568,
    "asset_id": null,
    "owner": "SEA-ASSET",
    "status": "runtime_verified_rooftop_ranch_v014",
    "audit_note": "保留既有分类记录。2026-11-23 新增 SEA-SCENE-ORF7- 水上总成及部件分类，独立花草不承担水层空间职责。 2026-11-28 补小镇建筑05总成、水上和水下分件的分类，复核派生视图。 2026-11-27 隧道楼层区03 的运行时验证仍走本工具（证据 docs/development/2026-11-27_tunnel_floor_03_runtime.md）。 本行哈希对应 HEAD 提交字节；本地工作副本另有未提交改动（16740 字节），未随工作副本重算，待提交后重新登记。",
    "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md",
-   "source_verification": "docs/development/2026-11-28_town_building_05.md"
+   "source_verification": "docs/development/2026-11-28_town_building_05.md",
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
   },
   {
    "path": "godot/scenes/components/minimal_main/deck.tscn",
@@ -17855,11 +18674,22 @@
   },
   {
    "path": "godot/src/farming/farm.gd",
-   "bytes": 18676,
-   "sha256": "a756ab88ae101d470d38b0c5ceed4430be1115135b6603f7c0a82a60ef74ad4e",
-   "verification": "docs/development/2026-11-23_workshop_dock.md",
+   "bytes": 18839,
+   "sha256": "11ee4175cf3605a420fc7f2f0f1d2ba020ae76057ad8f1b827244d0378fb78f8",
+   "verification": "docs/development/2026-12-13_homecoming.md",
    "asset_id": null,
-   "status": "runtime_resource_verified"
+   "status": "runtime_resource_verified",
+   "previous_sha256": "a756ab88ae101d470d38b0c5ceed4430be1115135b6603f7c0a82a60ef74ad4e",
+   "hash_history": [
+    {
+     "sha256": "a756ab88ae101d470d38b0c5ceed4430be1115135b6603f7c0a82a60ef74ad4e",
+     "bytes": 18676,
+     "status": "runtime_resource_verified",
+     "verification": "docs/development/2026-11-23_workshop_dock.md"
+    }
+   ],
+   "owner": "SEA-FARM",
+   "audit_note": "2026-12-13 仅实际日生长发布生长和成熟数量；仅核对本次改动。"
   },
   {
    "path": "godot/src/navigation/berth_transfer.gd",
@@ -19520,10 +20350,11 @@
   {
    "path": "godot/tests/test_rooftop_ranch.gd",
    "asset_id": null,
-   "sha256": "e6e05f3b0fece10c244cd6e3fe6a6e2b2164ccb2b3895c419abfafa855c4454f",
-   "bytes": 16388,
+   "sha256": "e80113f6c7f996df8f74e2128fd05c583a46f1b96816fe348ed03cdbf0be0159",
+   "bytes": 16778,
    "status": "runtime_verified_rooftop_ranch_v014",
-   "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md"
+   "runtime_verification": "docs/development/2026-11-24_rooftop_ranch_submerged.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/assets/models/facilities/rooftop_ranch/v011/base_slab.glb",
@@ -20073,10 +20904,11 @@
    "path": "godot/src/npc/npc_anchor_hub.gd",
    "asset_id": null,
    "owner": "SEA-RESIDENT",
-   "sha256": "6d06781c59dbf71dff100dcb5ad3f79b440ebf55fce3fbab5a4c598c905d5b0a",
-   "bytes": 2196,
+   "sha256": "e102a2c433a7e156d82d8a3b5d9c59c18734a2d88d366b28e861b18573437ce4",
+   "bytes": 2763,
    "status": "runtime_verified_tunnel_residents",
-   "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md"
+   "runtime_verification": "docs/development/2026-12-03_tunnel_floor_01_polish.md",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/scenes/town/town_harbor.tscn",
@@ -26749,13 +27581,14 @@
    "path": "godot/src/interaction/coffehouse_gameplay.gd",
    "asset_id": null,
    "owner": "SEA-INTERACT",
-   "sha256": "d59d97b6a09f01166aa87c2274ffcc6e4d9d5305dadb7786ae7da6fb729c5abb",
-   "bytes": 10598,
+   "sha256": "53258366df31a850ea215a78564de0ae5c1f9ea8c0b4e1a4309be4a7d7e6499e",
+   "bytes": 10957,
    "status": "runtime_verified_coffehouse_axi",
    "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
    "audit_note": "2026-12-05 阿汐：独立设施会话、上下文冻结、过期按钮过滤和恢复；正式四席验收 165/0。",
    "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
-   "previous_sha256": "6a062ce337413e9063f074ebab96508b486b5f9844ce9b4aa0a6c6b13285343f"
+   "previous_sha256": "6a062ce337413e9063f074ebab96508b486b5f9844ce9b4aa0a6c6b13285343f",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/interaction/coffehouse_gameplay.gd.uid",
@@ -26772,12 +27605,22 @@
    "path": "godot/src/interaction/interactor.gd",
    "asset_id": null,
    "owner": "SEA-INTERACT",
-   "sha256": "15b895ac095ad63e573a90d1462f92c5f17167ecccff971a83ecc562f3335611",
-   "bytes": 19622,
-   "status": "runtime_verified_coffehouse_v002",
-   "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
-   "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。",
-   "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+   "sha256": "3c9b2026b9243b4ab7a6fcff30cdd35dffc70c5cfbff630981b5378046ba83a2",
+   "bytes": 21846,
+   "status": "runtime_resource_verified",
+   "runtime_verification": "docs/development/2026-12-13_homecoming.md",
+   "audit_note": "2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。 2026-12-13 停车按键与同帧触发器可达检查；仅核对本次改动。",
+   "previous_sha256": "15b895ac095ad63e573a90d1462f92c5f17167ecccff971a83ecc562f3335611",
+   "hash_history": [
+    {
+     "sha256": "15b895ac095ad63e573a90d1462f92c5f17167ecccff971a83ecc562f3335611",
+     "bytes": 19622,
+     "status": "runtime_verified_coffehouse_v002",
+     "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第六轮放大加宽四座位与咖啡师",
+     "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
+    }
+   ],
+   "verification": "docs/development/2026-12-13_homecoming.md"
   },
   {
    "path": "godot/src/player/animation/bar_seated_action.gd",
@@ -26827,13 +27670,14 @@
    "path": "godot/tests/test_coffehouse_gameplay.gd",
    "asset_id": null,
    "owner": "SEA-QUALITY",
-   "sha256": "4bf2fe0109af4ae21bc504d2f4f6e121036d4dfe6ad929720347925e5ded0903",
-   "bytes": 23823,
+   "sha256": "3678579b40e55eb6a65888d29f56a0025e229422143a295baad9df3f6a6f5523",
+   "bytes": 24600,
    "status": "runtime_verified_coffehouse_axi",
    "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
    "audit_note": "2026-12-05 阿汐：实测时段、行走、阻挡、四席分支、隐藏和存读档；165/0、exit 0。",
    "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
-   "previous_sha256": "0b984cb6801d36e377ba5f38407dabfa024ad9b2cb2e6d70b0f58377bd4b6381"
+   "previous_sha256": "0b984cb6801d36e377ba5f38407dabfa024ad9b2cb2e6d70b0f58377bd4b6381",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/tests/test_coffehouse_gameplay.gd.uid",
@@ -26911,8 +27755,8 @@
    "path": "godot/tools/verify_coffehouse_main.gd",
    "asset_id": null,
    "owner": "SEA-QUALITY",
-   "sha256": "532d7aa8c4a9690ed5f5281c7287b4c10a2603fd7d3a30618e65a93ff9c29f03",
-   "bytes": 9392,
+   "sha256": "cfff3ab104988523c4db6dc1f2543f953c0c69082f25a0545207a573294965d1",
+   "bytes": 11447,
    "status": "runtime_verified_coffehouse_v003",
    "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第八轮咖啡棕船身与随风挂件",
    "audit_note": "2026-12-06：区分 v003 外观与 v002 物理布局，保留实摆变换和原泊位回归。",
@@ -26924,7 +27768,8 @@
      "status": "runtime_verified_coffehouse_v002",
      "commit": "0f39239bc6c595d9326ab85645f7f7a5e9b28c88"
     }
-   ]
+   ],
+   "content_review": "morning_20261214"
   },
   {
    "path": "godot/tools/verify_coffehouse_scene.gd",
@@ -26949,12 +27794,13 @@
    "path": "godot/src/npc/coffehouse_barista.gd",
    "asset_id": null,
    "owner": "SEA-RESIDENT",
-   "sha256": "60a4de2a6da95102052e7273990cb802b76d107e4132a390f9eea68989c6b3d1",
-   "bytes": 10028,
+   "sha256": "9c8c98e1c94e990c652c5e69d13ce6cf06080d49f6f7a696c98d8c057af68554",
+   "bytes": 10804,
    "status": "runtime_verified_coffehouse_axi",
    "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
    "audit_note": "2026-12-05 阿汐：复用原角色外观，增加定时工作、走动、接待和本地话题。仅登记本轮实现，不发新角色资产 ID。",
-   "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+   "commit": "a5208032659e05d33731c27ac5fe7ef909d88086",
+   "content_review": "neighbor_visits_20261214"
   },
   {
    "path": "godot/src/npc/coffehouse_barista.gd.uid",
@@ -26971,12 +27817,23 @@
    "path": "godot/src/ui/character_dialogue.gd",
    "asset_id": null,
    "owner": "SEA-UI",
-   "sha256": "bcbdc944b7301ecb54187b6c171f06bc13abaebdc39b405ac924b7d37faf5640",
-   "bytes": 11046,
-   "status": "runtime_verified_coffehouse_axi",
-   "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
-   "audit_note": "2026-12-05 补登记共用对话框的本次会话归属改动。仅签咖啡屋实窗及通过的相关回归；原居民实景对话套件仍受历史屋顶夹具阻断。",
-   "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+   "sha256": "73dc46ff28f8584c0c0b6e61f175a5c80e38fc6b5563b16c7bfc573193d01b1a",
+   "bytes": 11879,
+   "status": "runtime_resource_verified",
+   "runtime_verification": "docs/development/2026-12-13_homecoming.md",
+   "audit_note": "2026-12-05 补登记共用对话框的本次会话归属改动。仅签咖啡屋实窗及通过的相关回归；原居民实景对话套件仍受历史屋顶夹具阻断。 2026-12-13 叙事页切换事件；仅核对本次改动。",
+   "previous_sha256": "bcbdc944b7301ecb54187b6c171f06bc13abaebdc39b405ac924b7d37faf5640",
+   "hash_history": [
+    {
+     "sha256": "bcbdc944b7301ecb54187b6c171f06bc13abaebdc39b405ac924b7d37faf5640",
+     "bytes": 11046,
+     "status": "runtime_verified_coffehouse_axi",
+     "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
+     "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+    }
+   ],
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "content_review": "resident_chat_20261214"
   },
   {
    "path": "godot/assets/models/facilities/coffehouse/hull_shell/v003/hull_shell.glb",
@@ -27047,27 +27904,30 @@
   {
    "path": "godot/tests/test_keepsakes.gd",
    "asset_id": null,
-   "sha256": "2639be71df6884dc51cf31ae3ace61021c487d6ac150b88b01c06aa5655c1bfe",
-   "bytes": 41243,
+   "sha256": "081fb60f5a67ff2e96afb79d4810212aa0f762a4d24c3395025544dafa04b6d2",
+   "bytes": 41807,
    "note": "SEA-KEEPSAKE：转子网格独立、球体绕登记球心转动、破损无入口及既有交互回归。",
-   "verification": "docs/development/2026-12-07_room_scale_globe.md"
+   "verification": "docs/development/2026-12-07_room_scale_globe.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "scripts/collectibles.py",
    "asset_id": null,
-   "sha256": "1d47de86af4375d8828a256bbe94d3fa182c62a22344481d3684fefcbea2f929",
-   "bytes": 50676,
+   "sha256": "572473a77db2ac2ea55a4e8d591be6393179369337c3c92acef664b02d1c4be1",
+   "bytes": 54621,
    "note": "SEA-KEEPSAKE：单件制作总控；新增转子契约、扫掠包络与实测尺寸输出。",
-   "verification": "docs/development/2026-12-07_room_scale_globe.md"
+   "verification": "docs/development/2026-12-07_room_scale_globe.md",
+   "content_review": "morning_20261214"
   },
   {
    "path": "scripts/collectible_dashboard.py",
    "asset_id": null,
-   "sha256": "516e220b219b71fffb76f9f89632c481cf3716bc14063f689124716dbc206fef",
-   "bytes": 31723,
+   "sha256": "6a7727dd0499dfbff594307c480fe3ccec2951cf4682ac5a4eb0632fb4fa63d4",
+   "bytes": 35826,
    "previous_sha256": "50d63e912fd4bfd9de419ea4f1aa286828c5ed6cdffe3f7a1b4185ba938c48ad",
    "note": "SEA-KEEPSAKE：离线总览；尺寸列、设计资料反链、底座能力筛选和独立转子登记。",
-   "verification": "docs/development/2026-12-06_collectibles.md#collectibles-reference-update"
+   "verification": "docs/development/2026-12-06_collectibles.md#collectibles-reference-update",
+   "content_review": "morning_20261214"
   },
   {
    "path": "tools/blender/export_collectible.py",
@@ -27121,40 +27981,40 @@
   {
    "path": "godot/src/diving/seabed_materials.gd",
    "asset_id": null,
-   "sha256": "c520cbfaa93ed1ee3efdaaf6b534b16fc02f57e4415e05bace3378b4aa9d96ab",
-   "bytes": 6359,
+   "sha256": "36ae1f4252cff55c19c0112720aba12b9042b04adf8a1ca644319c87134f1e23",
+   "bytes": 7257,
    "note": "SEA-DIVE：家园海底泥土堆与种子袋的时间、提示与 G 采集入口。",
    "verification": "docs/development/2026-12-07_seabed_materials.md"
   },
   {
    "path": "godot/src/diving/dive_session.gd",
    "asset_id": null,
-   "sha256": "fe9487c4fcd8c035317b6baecec3830a801cce8e74ff7672ddfdfc01ab497adf",
-   "bytes": 54204,
-   "note": "SEA-DIVE：海底定点采集的原子奖励事务、每日 key 记录与快照校验。",
-   "verification": "docs/development/2026-12-07_seabed_materials.md"
+   "sha256": "61c27bc0984916758d68dff49f95dc3ea1df7a046fb57be593599054b4306282",
+   "bytes": 61013,
+   "note": "海底采集、单鱼与大潮网多目标原子结算、每日记录和存档。",
+   "verification": "docs/development/2026-12-14_first_dive.md"
   },
   {
    "path": "godot/src/diving/dive_map_hud.gd",
    "asset_id": null,
-   "sha256": "a149b6e5c70339e4589c48bd06c81f7bc876192c18e408296541812e4231d046",
-   "bytes": 14629,
-   "note": "SEA-DIVE：采集提示复用同一行 HUD。",
-   "verification": "docs/development/2026-12-07_seabed_materials.md"
+   "sha256": "f34336891046f0fef1a1cab07eab04bce0291ecff57b4bcd8e632d936057ea34",
+   "bytes": 16009,
+   "note": "SEA-DIVE 潜水状态、键鼠交互、电包详情和暂停。",
+   "verification": "docs/development/2026-12-14_first_dive.md"
   },
   {
    "path": "godot/scenes/underwater/sunroom_region/material_layout.tscn",
    "asset_id": null,
-   "sha256": "2b8869dbd2ae6d8e16d11b2da769c3eab0f2b10a2b3097a0d4087f80b74772b0",
-   "bytes": 1700,
+   "sha256": "99b25764325fcacdedc028af589ec95bfe4d6a51c8d983cfcbc966b01b33dfef",
+   "bytes": 1592,
    "note": "SEA-DIVE：六处泥土与种子定点。",
    "verification": "docs/development/2026-12-07_seabed_materials.md"
   },
   {
    "path": "godot/tests/test_seabed_materials.gd",
    "asset_id": null,
-   "sha256": "5e22f567057f2a6595aa69bcdde12e7b55a542f1ac9018e24c00ad3aa6ec3c44",
-   "bytes": 12250,
+   "sha256": "20fb7ca2e381225d13c6e8a239cc751c394363574798d090afdbb39d1239d263",
+   "bytes": 17885,
    "note": "SEA-DIVE：采集成败、每日一次、快照校验与实窗取景。",
    "verification": "docs/development/2026-12-07_seabed_materials.md",
    "previous_sha256": "21d1fbce436aa346da5ced091e1cf6d4441fa8014f0b95f4f845a224353e41f1"
@@ -27264,13 +28124,30 @@
    "note": "2026-12-11 SEA-AVATAR-R31 / SEA-ASSET-R112：14 款程序化头发换成 7 款导入模型；只由 hair_fit.json 的三轴缩放与平移落座，零旋转、不改网格点。213252 六项逻辑与 212551/213930 三项实拍全 PASS。源 FBX 十款中三款内部实心未接入；fringe 槽位失效；帽檐外侧仍露发。"
   },
   {
+   "path": "godot/src/avatar/avatar_hat.gd",
+   "bytes": 4959,
+   "sha256": "abcc11f91911a3ba150f46433d49132ed97eb1ffa3888a7b19e6f48f3039f1de",
+   "asset_id": "SEA-CHAR-AVATAR-001",
+   "status": "runtime_component_verified",
+   "content_review": "SEA-AVATAR-R37 2026-12-16",
+   "verification": "docs/development/2026-12-16_avatar_hat_fit.md"
+  },
+  {
    "path": "godot/shaders/avatar_hair.gdshader",
-   "bytes": 2415,
-   "sha256": "c095a5ed976fbe1141c976dbf9a981d6a6f49e4ceff49fe87ab40a06ff433693",
+   "bytes": 1050,
+   "sha256": "584b03c78a0ccecdfa83d1d1f19641fd3a83eb0d2c8740a265228c563de6664d",
    "asset_id": "SEA-CHAR-HAIR-001",
    "status": "runtime_component_verified",
    "note": "2026-12-12 SEA-AVATAR-R31：发型在着色器里贴合颅骨。avatar_hair_conform.gd 离线算逐顶点位移，经 UV / UV2 传给 avatar_hair.gdshader 施加；源 GLB 顶点坐标未动，源指纹继续成立。000340 六项逻辑与 000043 / 000605 三项实拍全 PASS。",
-   "previous_sha256": "50c118c562e8c6a85721b40c3901dd9974c7aa34de948a5ff171239149dd5a94"
+   "previous_sha256": "c095a5ed976fbe1141c976dbf9a981d6a6f49e4ceff49fe87ab40a06ff433693",
+   "hash_history": [
+    {
+     "sha256": "50c118c562e8c6a85721b40c3901dd9974c7aa34de948a5ff171239149dd5a94",
+     "note": "R36 更新前的 previous_sha256"
+    }
+   ],
+   "content_review": "SEA-AVATAR-R36 2026-12-15",
+   "verification": "docs/development/2026-12-15_avatar_hat_hair.md"
   },
   {
    "path": "godot/assets/models/avatar/hair/hair_fit.json",
@@ -27339,10 +28216,1499 @@
   {
    "path": "godot/src/avatar/avatar_hair_conform.gd",
    "asset_id": "SEA-CHAR-HAIR-001",
-   "sha256": "00a119a561296da3f3639bbcb6537a21916b100df40606a8292108b6bfcc1395",
-   "bytes": 13023,
+   "sha256": "89b10c7cf08831c3150274ef12159a30e67938d893f23654b43f31d23b08a551",
+   "bytes": 20443,
    "status": "runtime_component_verified",
-   "note": "2026-12-12 SEA-AVATAR-R31：发型在着色器里贴合颅骨。avatar_hair_conform.gd 离线算逐顶点位移，经 UV / UV2 传给 avatar_hair.gdshader 施加；源 GLB 顶点坐标未动，源指纹继续成立。000340 六项逻辑与 000043 / 000605 三项实拍全 PASS。"
+   "note": "2026-12-12 SEA-AVATAR-R31：贴合位移加位移场平滑与「护栏↔翻面修复」交替收敛，并把耳朵作为障碍物（不再收进耳朵里）；新增 56 项 hair_conform 断言。125511 六项逻辑与 125812 三项实拍全 PASS。",
+   "previous_sha256": "00a119a561296da3f3639bbcb6537a21916b100df40606a8292108b6bfcc1395"
+  },
+  {
+   "path": "godot/assets/models/underwater/echo_reef/v001/echo_reef.glb",
+   "asset_id": "SEA-DIVE-ECHO-REEF-001",
+   "owner": "SEA-DIVE",
+   "sha256": "d0c3db98a0654119f6454a659b904038d96d82d75eef4b50f7393b90f228b73a",
+   "bytes": 1238480,
+   "status": "source_and_export_verified"
+  },
+  {
+   "path": "godot/assets/models/underwater/echo_reef/v001/echo_reef.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "b607730639a51518f37ec1b6f25760a5a30196eb417017694180f2b2beefddfd",
+   "bytes": 1181,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/underwater/echo_reef/echo_reef.tscn",
+   "asset_id": "SEA-DIVE-ECHO-REEF-001",
+   "owner": "SEA-DIVE",
+   "sha256": "737f39de25f578fda7cc170191a30024c7c17979fc72dfe68b9856d8c9eca8cd",
+   "bytes": 1263,
+   "status": "source_and_export_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/reef_pack.glb",
+   "asset_id": "SEA-CHAR-REEF-PACK-001",
+   "owner": "SEA-DIVE",
+   "sha256": "d183be20c168dc484f18035f4a06fdec29f1ab9a63a1d69a8d197b51507b0728",
+   "bytes": 237624,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/reef_pack.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "1908c3a081d6d0f36b836d574c7ba7cb6e7b31d1115f45ba3bdedebc1e1bb8e5",
+   "bytes": 1179,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/components/items/tide_capture/v001/reef_pack.tscn",
+   "asset_id": "SEA-CHAR-REEF-PACK-001",
+   "owner": "SEA-DIVE",
+   "sha256": "8464d76bde150fbe83a2b9c520e04c72139766cbf2098309b4d7ba93120f9ee9",
+   "bytes": 307,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/coral_leviathan.glb",
+   "asset_id": "SEA-CHAR-CORAL-LEVIATHAN-001",
+   "owner": "SEA-DIVE",
+   "sha256": "6f494fd51dc8c42d42876cdaebcbea0decf11d15773036c19b0d282f6e6a7fac",
+   "bytes": 474032,
+   "status": "runtime_component_verified",
+   "verification": "docs/development/2026-12-13_reef_trip.md"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/coral_leviathan.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e2cd0ef58828e187db64f61ba34472e4cdb8c8145eaebaa5aeadd2d9a5ec1647",
+   "bytes": 1185,
+   "status": "import_settings",
+   "verification": "docs/development/2026-12-13_reef_trip.md"
+  },
+  {
+   "path": "godot/scenes/underwater/fauna/coral_leviathan.tscn",
+   "asset_id": "SEA-CHAR-CORAL-LEVIATHAN-001",
+   "owner": "SEA-DIVE",
+   "sha256": "a39556279e177f7a657d93ed8fad154235bce9dd382047ca03fcbfd82e21cfbd",
+   "bytes": 461,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/lantern_hare.glb",
+   "asset_id": "SEA-CHAR-LANTERN-HARE-001",
+   "owner": "SEA-DIVE",
+   "sha256": "d5b07eaaaccfbc9ec82c0c871ad6232618787e15bb12373d8096d543575e1561",
+   "bytes": 267160,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/lantern_hare.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "940fca1de1b42ba4044338f238f98cfc3414cfb97c130a9195b9908caa3c1470",
+   "bytes": 1176,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/underwater/fauna/lantern_hare.tscn",
+   "asset_id": "SEA-CHAR-LANTERN-HARE-001",
+   "owner": "SEA-DIVE",
+   "sha256": "2c938be032b381b8ceae30e7138f0a1538942d617651ec17776062e4b159ce86",
+   "bytes": 452,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/shell_puffer.glb",
+   "asset_id": "SEA-CHAR-SHELL-PUFFER-001",
+   "owner": "SEA-DIVE",
+   "sha256": "57135d045be65b89ce9e6f3fec1f3358b6c02fd21051ab0ff879476aa0ca2857",
+   "bytes": 338000,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/shell_puffer.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "4238831464092bb6278d1ca81f6b815ebce2be90d353492ac7039d251510ca53",
+   "bytes": 1175,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/underwater/fauna/shell_puffer.tscn",
+   "asset_id": "SEA-CHAR-SHELL-PUFFER-001",
+   "owner": "SEA-DIVE",
+   "sha256": "e49e19d56b936a0e0bb89cf81247eac2782e27115d7fd4a8bd26557b1d9af085",
+   "bytes": 452,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/aurora_jelly.glb",
+   "asset_id": "SEA-CHAR-AURORA-JELLY-001",
+   "owner": "SEA-DIVE",
+   "sha256": "8736ba90af61cf23799a804a22769cfb00a7f9a07a0be4a9c4d014e6ebf98ef1",
+   "bytes": 486380,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/fauna/v001/aurora_jelly.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "09daa5931496d106d762995f54937aa3148fa8423807870fe228165ee51774aa",
+   "bytes": 1175,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/underwater/fauna/aurora_jelly.tscn",
+   "asset_id": "SEA-CHAR-AURORA-JELLY-001",
+   "owner": "SEA-DIVE",
+   "sha256": "5f525af62c85010b22788c1ac4a96734605522daf70371572df1d80e2920f587",
+   "bytes": 452,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/bubble_ring.glb",
+   "asset_id": "SEA-ITEM-BUBBLE-RING-001",
+   "owner": "SEA-DIVE",
+   "sha256": "c395448f3b7778e95e91c0403860d578cc696c9755526c5933fbd8d3aa865861",
+   "bytes": 327596,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/bubble_ring.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "0f55af71e9fb9f1dbbf4e86285d29a144ddbda06f71553a856f8a4e6a149bcca",
+   "bytes": 1186,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/components/items/tide_capture/v001/bubble_ring.tscn",
+   "asset_id": "SEA-ITEM-BUBBLE-RING-001",
+   "owner": "SEA-DIVE",
+   "sha256": "676f0aaba846da8f8d2b4c829e51f552cee2c8568247709e77d3da9f0cec894c",
+   "bytes": 479,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/tide_net.glb",
+   "asset_id": "SEA-ITEM-TIDE-NET-001",
+   "owner": "SEA-DIVE",
+   "sha256": "2c06a987d89825438616a4abbd4662d3f4165dee86f738189ccede1e0944b6cb",
+   "bytes": 430432,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/tide_net.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "5f4136d12c401a07c49d5f44da836230d3eb37d696357eb5e244f8de68c7439e",
+   "bytes": 1177,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/components/items/tide_capture/v001/tide_net.tscn",
+   "asset_id": "SEA-ITEM-TIDE-NET-001",
+   "owner": "SEA-DIVE",
+   "sha256": "4cce98acc3dbb03090ce821d430bd3f478d353fec256655b6f54f72a198c6c93",
+   "bytes": 473,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/echo_bell.glb",
+   "asset_id": "SEA-ITEM-ECHO-BELL-001",
+   "owner": "SEA-DIVE",
+   "sha256": "899e591d13c95bb8ed8669b4a3a5e8f7c210504daca74b51ddafd3760442c194",
+   "bytes": 330388,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/echo_bell.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "546182e5222467c5ac604c8189ccb0c27dbc42d06d41ec4c0480fe5a0307c3f8",
+   "bytes": 1179,
+   "status": "import_settings"
+  },
+  {
+   "path": "godot/scenes/components/items/tide_capture/v001/echo_bell.tscn",
+   "asset_id": "SEA-ITEM-ECHO-BELL-001",
+   "owner": "SEA-DIVE",
+   "sha256": "c188c3fafcc38b1d4a8b6038322019ec656892b9d6754210aba115b549c29f3c",
+   "bytes": 473,
+   "status": "runtime_component_verified"
+  },
+  {
+   "path": "godot/src/diving/fauna/pelagic_visual.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "d328dbea109176055d92c9889cea8437bfa8e0fa142f18e5805425da23b2b662",
+   "bytes": 1566,
+   "status": "runtime_component_verified",
+   "asset_ids": [
+    "SEA-CHAR-CORAL-LEVIATHAN-001",
+    "SEA-CHAR-LANTERN-HARE-001",
+    "SEA-CHAR-SHELL-PUFFER-001",
+    "SEA-CHAR-AURORA-JELLY-001"
+   ]
+  },
+  {
+   "path": "godot/src/diving/fauna/pelagic_visual.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e66ec970886ac3097b08eef8bb4ea8ea90567581fa7c4cc6e82e4c9640b8e923",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "asset_ids": [
+    "SEA-CHAR-CORAL-LEVIATHAN-001",
+    "SEA-CHAR-LANTERN-HARE-001",
+    "SEA-CHAR-SHELL-PUFFER-001",
+    "SEA-CHAR-AURORA-JELLY-001"
+   ]
+  },
+  {
+   "path": "godot/shaders/fauna/pelagic.gdshader",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "354b55b3bc5e3410fc8ae43ef002064917ef582dc6e6febdded207fced980483",
+   "bytes": 847,
+   "status": "runtime_component_verified",
+   "asset_ids": [
+    "SEA-CHAR-CORAL-LEVIATHAN-001",
+    "SEA-CHAR-LANTERN-HARE-001",
+    "SEA-CHAR-SHELL-PUFFER-001",
+    "SEA-CHAR-AURORA-JELLY-001"
+   ],
+   "verification": "docs/development/2026-12-13_reef_trip.md"
+  },
+  {
+   "path": "godot/shaders/fauna/pelagic.gdshader.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "cde2d1e8ea9edd6bf90f435fde3f5de216f2f07e5dd5ca88b81c208eca0752e1",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "asset_ids": [
+    "SEA-CHAR-CORAL-LEVIATHAN-001",
+    "SEA-CHAR-LANTERN-HARE-001",
+    "SEA-CHAR-SHELL-PUFFER-001",
+    "SEA-CHAR-AURORA-JELLY-001"
+   ]
+  },
+  {
+   "path": "godot/src/diving/capture_motion.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "b16b9bc4a38b104761ca08da97642aa7f31dfa074bac5acbbaed7c10bb722723",
+   "bytes": 13781,
+   "status": "runtime_component_verified",
+   "asset_ids": [
+    "SEA-CHAR-REEF-PACK-001",
+    "SEA-ITEM-REEF-SPEARGUN-001",
+    "SEA-ITEM-TIDE-NET-001",
+    "SEA-ITEM-ECHO-BELL-001"
+   ]
+  },
+  {
+   "path": "godot/src/diving/capture_motion.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "890a2244fc58dbabc653a5c5a5d4f38c10741cd111a37670aa94783ec9bd8eb7",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "asset_ids": [
+    "SEA-CHAR-REEF-PACK-001",
+    "SEA-ITEM-REEF-SPEARGUN-001",
+    "SEA-ITEM-TIDE-NET-001",
+    "SEA-ITEM-ECHO-BELL-001"
+   ]
+  },
+  {
+   "path": "godot/src/diving/capture_outfit.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "6c2ccf13ac31c1721d6c66fa099d310a5181f837415b7a7fd3847d2377034301",
+   "bytes": 7161,
+   "verification": "docs/development/2026-12-14_first_dive.md",
+   "status": "runtime_component_verified",
+   "asset_ids": [
+    "SEA-CHAR-REEF-PACK-001",
+    "SEA-ITEM-REEF-SPEARGUN-001",
+    "SEA-ITEM-TIDE-NET-001",
+    "SEA-ITEM-ECHO-BELL-001"
+   ]
+  },
+  {
+   "path": "godot/src/diving/capture_outfit.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e3cf35cd2d6b5bd333574d87775619758d4ea6c462bb90b7d25ea54d47ac5c61",
+   "bytes": 19,
+   "status": "stable_script_uid",
+   "asset_ids": [
+    "SEA-CHAR-REEF-PACK-001",
+    "SEA-ITEM-REEF-SPEARGUN-001",
+    "SEA-ITEM-TIDE-NET-001",
+    "SEA-ITEM-ECHO-BELL-001"
+   ]
+  },
+  {
+   "path": "godot/src/diving/echo_reef/echo_reef.gd",
+   "asset_id": "SEA-DIVE-ECHO-REEF-001",
+   "owner": "SEA-DIVE",
+   "sha256": "285975a3cee43e73ae0eb16ce46628330b5531ac7e366faaf182a4f893e5a304",
+   "bytes": 5372,
+   "status": "source_and_export_verified"
+  },
+  {
+   "path": "godot/src/diving/echo_reef/echo_reef.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "d7ce7ea418619747f85ac7efbe368e7971bf1815191671ccce6c253df73615f2",
+   "bytes": 20,
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/src/diving/sunroom_diver_visual.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "d429d59bfa5387b0061a62321335d9296a76c7ec0e362a728902f210ebe4e292",
+   "bytes": 7862,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/scenes/underwater/sunroom_region/fish_paths.tscn",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "31f2723c9a3e0570151a6ee6008162803f4a5a55a3786a8a8fe9f9c6324c3227",
+   "bytes": 60619,
+   "verification": "docs/development/2026-12-14_home_scenic_schools.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_encounter.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "4eec524d26e5c4e43048f4c8786cfeed669b5e9ecb18fb5af815b015c9d23fec",
+   "bytes": 6502,
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_encounter.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "b54cd40a26b31eac71960a391760db996972147e5a6952c9190f0293cefd37d1",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_fish.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "36dd815c7e12bdea1b376f8f1b692b4f9334c61ab9d8041b0f1eedf67c3a0e67",
+   "bytes": 1083,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_fish.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "7b2eec7c05f9e9774d778497befb4abaf6f87c5e1d4a523eeabb989c5a906259",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_guide.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "2d1fa0126605f88f9647c8d857318aed96232c25606bbfbbc312df2a3fa6a20c",
+   "bytes": 9951,
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_guide.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "6e7615ae7bf4c568cc904432453a585b401c8da7b87e979e6cd24e88748a53e7",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_trip.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "334c3c3c55e1e62ae0d3a2c8ff7d8e27bc39eb68e168dbc82dd8c33be240be38",
+   "bytes": 10770,
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_trip.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "eb5066be41e64091f5c8b40719f81a72a7aa33eeba39527113682114267e0cfe",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/dive_air.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "d70f5cdd799a0027b64cb866fe272192a78b14119e6a412fe011ae33d3e7a5ff",
+   "bytes": 5647,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/assets/models/underwater/dive_supplies/v001/oxygen_vent.glb",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "f37fc1224757858cf132d12f83a4842b12d2394fd6d14b1a47a8c95472cfa6e9",
+   "bytes": 321500,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/assets/models/underwater/dive_supplies/v001/oxygen_vent.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "14642e404f933ab4af5986cf3aa5b72e25774c1319c8ab62b8da6a63f4a6a31f",
+   "bytes": 1192,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/assets/models/underwater/dive_supplies/v001/supply_case.glb",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e39980a5142657f35e2248c5436fc5ed979bd46ebde86be86e9382dd1caa63a3",
+   "bytes": 650140,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/assets/models/underwater/dive_supplies/v001/supply_case.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "5bbc4a418dca728d83ba0dc9867afddef46b0b178b70aa0ddfd0be69b070b882",
+   "bytes": 1192,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/dive_supplies/oxygen_vent.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "3209a1e68aa066fa2c96ed68dc66ac142dfa5c86f3210474911789fb98c9eb49",
+   "bytes": 1736,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/dive_supplies/oxygen_vent.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "48297a728a38ff340af8a91990996ed23b6c086acc80127e4f8a24274bfae3d3",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/dive_supplies/supply_case.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "43d8751067d7ada4bc605fd835c3e7bc60083351c013c99e3854ed064512a85e",
+   "bytes": 2471,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/dive_supplies/supply_case.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "5aa83e1f4d74855a4814feb0a5bfc4e973d38068c4b290f2b11a8ea26f04777c",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/shaders/dive_supplies/oxygen_vent.gdshader",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "14a34d9066a7c2e1e26f67f8fb67b5d5023279638d58c19b39edf20b8ecaa225",
+   "bytes": 1995,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/shaders/dive_supplies/oxygen_vent.gdshader.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "fe8d3d011736711a213a971052047c51bfa23a88f85f0f40075270c0c573fab8",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/scenes/underwater/dive_supplies/oxygen_vent.tscn",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "a753ff1f32fd4a6e564c8903b50c64514ce6c843a811d69a8851ba63b97b8632",
+   "bytes": 587,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/scenes/underwater/dive_supplies/supply_case.tscn",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "024835d654ebafc59465aa89d80f1f9a95234f54db3a604cb450952caf1a5c8f",
+   "bytes": 1215,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_salvage.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "79331dadeb7bf7897400c92d86db07c78863eba18cb8a13f41a1ec89039d8a83",
+   "bytes": 8712,
+   "verification": "docs/development/2026-12-13_simple_reef_and_swim.md"
+  },
+  {
+   "path": "godot/src/diving/expedition/reef_salvage.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "5f2c3b3a85b4b38f26d9470673ebbe9ca54c556b313d6bb96cb50063c71bcf71",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/diver_touch.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "bd183e476582e78fe3e69462fdb8766eb7539e7025c4c766ba0469a9158926ad",
+   "bytes": 9136,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/diver_touch.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "9d6b3cbe91c8a258dd47534b7416f41b7f607db5f5e071fcfe799b9dfb7e22bb",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/diver_touch_keys.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "4a717de57fd8261629fbff3c0cb53d31bfddb300ae9d936544b76043b2c4ca61",
+   "bytes": 12748,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/diver_touch_keys.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "9fcaeef5af1e3a2f039ce61b41d8e1a00beebf6c638f0ad1b9ffde7473774193",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-13_dive_salvage.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_button.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "269dc8e668d9db08772d192135ea00a888e6eb552a11436f9ede828b4f370fa8",
+   "bytes": 3902,
+   "verification": "docs/development/2026-12-14_dive_surface_icons.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_button.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "6d6c7b0da8e1b3ca116e47c68cbc068179177489cc0ad9a9ba72db1fad79fdb9",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_tide_interface.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_catch.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "7e112a1cbf5a7c5956916ec488c18dafca7d9c77a6947c792e7c283900fd4b61",
+   "bytes": 2618,
+   "verification": "docs/development/2026-12-14_dive_surface_icons.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_catch.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "7001cace8864c76204b9e4aa981548b6d4ed91fba11fc069fc7355615ac78736",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_tide_interface.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_icons.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "2f9fc42f96206616b37ace4d9a5d0134f885755f270a014ced8399028c7b01d5",
+   "bytes": 3971,
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_icons.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e8aa8645dd202e4ac270ffb5acd824b1f85f3d0fce46c38e64893f19fa56d8f1",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_tide_interface.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_ink.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e0415cbbd469619a8b97a6878278dc4f37bec6924024d4fcb832e360107014e1",
+   "bytes": 2669,
+   "verification": "docs/development/2026-12-14_dive_surface_icons.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_ink.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "cb1427855a2be2ce7f2c62baadec5d34a6a36f229e6644567b16a36204a176a9",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_tide_interface.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_paper.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "14945a07bc5668966034e4fe20699f8e414849c56a8b6890d9c798b2ae9820aa",
+   "bytes": 6471,
+   "verification": "docs/development/2026-12-14_dive_surface_icons.md"
+  },
+  {
+   "path": "godot/src/diving/ui/tide_paper.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "8536b38cdc3c53d71195ac36cc5d62c7c56833c34183348dfc67313bc754bc0f",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_tide_interface.md"
+  },
+  {
+   "path": "godot/tests/test_tide_interface.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "8a1399a2309967300dcf66ee938d010208be63e3e60c9d257985ed057aee4f8b",
+   "bytes": 14830,
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_tide_interface.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "0fc5a058fd5093585fd13f4d3d4909ce76b757a395c2b30d1148bed9010fa50c",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_tide_interface.md"
+  },
+  {
+   "path": "godot/src/goals/first_days.gd",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "f639cd8723bf61772a8a0b3946e49bef6b8e74a8442bb42bf6f22c1af1475852",
+   "bytes": 5874,
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "content_review": "morning_20261214"
+  },
+  {
+   "path": "godot/src/goals/first_days.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "780cf812afb3cd9f7c93624daf28ec014a6402a7136f47e763857cbe5922a376",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/src/goals/first_days_note.gd",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "1e4d73180a13e41e15b4960078be3cb26167ef549e54cf5463195e3848bfd6bd",
+   "bytes": 1689,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/src/goals/first_days_note.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "4aa68334bcb873d107e3b5af8a38666ff626b7bf3d29af4b77db5547515b0fd1",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/src/onboarding/dream_art.gd",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "881263331279c4c9b6068f2dc83308e4ab4530385a56ad8818c989a54d328f24",
+   "bytes": 4008,
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/src/onboarding/dream_art.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "0cb644c4733b4e56c9311429f2febc5b1642775ec52c470494f95b1d00470db6",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/src/onboarding/homecoming.gd",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "898fde2eb634dadeaff5cad723f8b161fdf667bbf886448b18a0abb71bfe0a53",
+   "bytes": 14469,
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/src/onboarding/homecoming.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "d94e12e59fc303a0a6fcac065d288768e109a1562083110109fcf809c9456a1f",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/tests/test_first_days.gd",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "d64cb687b722dd018cbe5933dfa87d030b45a90ca1cf36cf8c4307d5b949355e",
+   "bytes": 15249,
+   "verification": "docs/development/2026-12-13_homecoming.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/tests/test_first_days.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "14e5719217e91a0e52afa76f9d64b5dd777f8e098d7debf6dfa3b0e5f8e48ca9",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/tests/test_shore_stride.gd",
+   "asset_id": null,
+   "owner": "SEA-MOVE",
+   "sha256": "fcd780aa86890fc7ff943ae4733163aaf340ebf2af8f06120bceb47ed33369ec",
+   "bytes": 11423,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/tests/test_shore_stride.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-MOVE",
+   "sha256": "9b82872aa773bfb830fcf7178a6f9eff7e41a58d855c193bb41d737dcd9d2398",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-13_homecoming.md"
+  },
+  {
+   "path": "godot/src/goals/return_ticket.gd",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "1cc779bacdf118c7e7eb0cea3b3e106ff416fca24ff2cb23d536e1df5802fbf1",
+   "bytes": 6002,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "resident_chat_20261214"
+  },
+  {
+   "path": "godot/src/goals/return_ticket.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-GOAL",
+   "sha256": "b7fdbcf5ed5ffaa9305de2f0ac6f86d64ed666ae3b10b2ee1863038a5727dbc2",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/src/ui/neighbor_guide.gd",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "sha256": "1ed3bdc01077f5a6ea3251df6c37cf7ef63a1a185e2c2837fcfd70a859cb16dd",
+   "bytes": 2152,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/src/ui/neighbor_guide.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "sha256": "af807a5ef7a654d65dad564bd6be516d43c8ca4ae27c675cec8ce5d4dd411d1c",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/tests/test_return_ticket.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "0514b68396dd298e7ee8617994f0d7f85a304376999802c048a565d96cd36903",
+   "bytes": 22483,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "resident_chat_20261214"
+  },
+  {
+   "path": "godot/tests/test_return_ticket.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "fc3e30b616db1b1e0b8ac813b42846eb4e7c3cb985759efa908d238304029f1a",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/assets/textures/onboarding/last_ferry.png",
+   "asset_id": "SEA-UI-HOMECOMING-001",
+   "owner": "SEA-ONBOARDING",
+   "sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
+   "bytes": 7041727,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "papercut_20261214"
+  },
+  {
+   "path": "godot/assets/textures/onboarding/last_ferry.png.import",
+   "asset_id": "SEA-UI-HOMECOMING-001",
+   "owner": "SEA-ONBOARDING",
+   "sha256": "81c231e9d0accab403c046067d6a4448a83647701b11be59268490bc838dbd39",
+   "bytes": 961,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/src/ui/notebook_data.gd",
+   "asset_id": "UI-NOTEBOOK-001",
+   "owner": "SEA-UI",
+   "sha256": "e858f4e97d2b9fc4b8ba0f583440aa6048d35fd289d336efbb468e655cfa205b",
+   "bytes": 12963,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "neighbor_visits_20261214"
+  },
+  {
+   "path": "godot/src/ui/notebook.gd",
+   "asset_id": "UI-NOTEBOOK-001",
+   "owner": "SEA-UI",
+   "sha256": "c4b4046774bf60e472f26cba12bc460dc73229155725fb3295876b05b611a112",
+   "bytes": 13519,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/src/onboarding/arrival_flow.gd",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "8bbbe166c3fcc19f00ce2551b943a27b43430b55c1d406655cc20c2d476f04df",
+   "bytes": 1462,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/tests/test_neon_roof_access.gd",
+   "asset_id": null,
+   "owner": "SEA-NAV",
+   "sha256": "30df654861951ea366446f1838d310999bf1edd7f2df05a89a5c74824022191c",
+   "bytes": 10255,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/tests/test_formal_surface_handoff.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "dfdc8a5a1fb21ea24416e9ae7b2e542b919facae801547d21eb0655501ecf1c2",
+   "bytes": 17448,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/tests/test_keyboard_entry.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "0ff3211c9805bdc271215802cbf99903f9b2753687b7d9bbc976b7789f0b3311",
+   "bytes": 9608,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/tests/test_onboarding.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "378570cc38b3ad27a74e30816f462f639ac5c4de2edd0f7f43d0f9fb81cf4632",
+   "bytes": 15505,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/tests/test_ground_space.gd",
+   "asset_id": null,
+   "owner": "SEA-NAV",
+   "sha256": "d0d4e7cb9f03d7f25e3c4f42e2a4f82c6c3b8410b7fa632b404fa784fa1f3a1a",
+   "bytes": 12267,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/tests/test_harvest_receive.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "a082c6352dfa505a02fe6eaf0ca872cf942756253d9f9b8a875947f2aa12c8f1",
+   "bytes": 18851,
+   "verification": "docs/development/2026-12-14_morning.md"
+  },
+  {
+   "path": "godot/tests/test_npc_appearance.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "11181e8d2754e48a20471296a92942857494c78fb0e886a384bae625acba9c78",
+   "bytes": 14851,
+   "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
+   "previous_sha256": "56033d427e5fe7d0d33d915fc892c10383b98d9feb3d54f963219207b0e775a7",
+   "content_review": "SEA-AVATAR-R36 2026-12-15",
+   "hash_history": [
+    {
+     "sha256": "3eab9ad957d55a95e2bbd5f6973712d798485e046d5f1836d41621fe853c2d13",
+     "note": "R36 更新前的 previous_sha256"
+    }
+   ]
+  },
+  {
+   "path": "godot/tests/test_avatar_skinning.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "4694f8deb683b38de2e4ab94f640f0db59f7de0e8bcfa8bd6244ef156cc635fb",
+   "bytes": 19751,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "previous_sha256": "4218e7c651e4d60c49ac57728404bf34dde1b06e7091fc4032e0e2c806001182",
+   "content_review": "SEA-AVATAR-R35 2026-12-15"
+  },
+  {
+   "path": "godot/tools/capture_avatar.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "0ed8aa0babe98a152e1a4fcdfa668323b85a1a7c66f263df83eb95cf4a0955d9",
+   "bytes": 18655,
+   "verification": "docs/development/2026-12-14_morning.md",
+   "content_review": "papercut_motion_20261214"
+  },
+  {
+   "path": "godot/src/player/actions/free_walk_action.gd",
+   "asset_id": null,
+   "owner": "SEA-MOVE",
+   "sha256": "ffd3deaa7b474207b8f328cee661c8a5fe2f2adb156659b0d2af2996a440fb9e",
+   "bytes": 3681,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_20261214",
+   "note": "新增可选限速；未传时保持日常速度。",
+   "previous_sha256": "53c3c84d1464c2613930295f331e6d581acdd9aef8ba10605c53077a2b0b8112",
+   "previous_snapshot": "20261214-051115-morning-journey-07371f"
+  },
+  {
+   "path": "godot/src/player/animation/door_push.gd",
+   "asset_id": null,
+   "owner": "SEA-MOVE",
+   "sha256": "8a8a15bbe39d4f2b234ab0471fe60765f777daceaddc631f0d8406466b23bad6",
+   "bytes": 789,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_20261214",
+   "note": "1.38 秒单次表现采样；不写根位移。"
+  },
+  {
+   "path": "godot/src/player/animation/door_push.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-MOVE",
+   "sha256": "44711edcb7855d2a219dbecea20b92c506f4763fc87d11a4cdc22e44e47f0763",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_20261214",
+   "note": "独立导入的脚本 UID。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/tests/test_character_motor.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "c751aee8a97b7dd0e8cc41ff67be3d84d5903be654239b086f4b97f355458574",
+   "bytes": 11004,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_20261214",
+   "note": "改测正式场景碰撞、键盘加速、取消和泊位，保留 0.06 m 误差。",
+   "previous_sha256": "af53bf54beb95aa7da920ae10800f733a617907268614b5c2217ece0d75e6212",
+   "previous_snapshot": "20261214-153926-papercut-daily-26079d"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/reef_speargun.glb",
+   "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+   "owner": "SEA-DIVE",
+   "sha256": "d362ab95792bf368c3b0f5ddfe898828c1194eecf8abb76e4c742315b4ebfa79",
+   "bytes": 190764,
+   "status": "runtime_component_verified",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/scenes/components/items/tide_capture/v001/reef_speargun.tscn",
+   "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+   "owner": "SEA-DIVE",
+   "sha256": "9e4d8a95736c5178ac7da011983a944598908483248c6927585ad7533e305f28",
+   "bytes": 498,
+   "status": "runtime_component_verified",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/assets/models/items/tide_capture/v001/reef_speargun.glb.import",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "bd9134e881f26b924b8a96097c8e1c2c410aea69f3f6ce5fc86870c2734ee66b",
+   "bytes": 1192,
+   "status": "import_settings",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/diving/flying_fish_motion.gd",
+   "asset_id": "SEA-ITEM-REEF-SPEARGUN-001",
+   "owner": "SEA-DIVE",
+   "sha256": "563da4c2a865577cf21e6df6722b5abb6300f862aa548731cbbb2d1ba1265fab",
+   "bytes": 9159,
+   "status": "runtime_component_verified",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/diving/flying_fish_motion.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "20b3e4d728262d20304eceaad8ad3698756cb2f2ffaef14c66e0863506f4dc91",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_first_dive.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "83e8e5da6e7fe19be6f377eed78c683e5e3eaad365423ce015bc9a6ac7096587",
+   "bytes": 11867,
+   "status": "verification_script",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_first_dive.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "27333c0ce89e1a67f53d0a4112f46716551c79833bd3e8fb9af1532282b7abbd",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_reef_trip.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "e3e6d433dbfcbb0209e49398cc0a21889bb9f1166722acfade84a8a6f097231e",
+   "bytes": 18373,
+   "status": "verification_script",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_reef_trip.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "64433046405637d43eb0c02b747597e3e86e550500135e1df52cc396633cb68a",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_capture_outfit.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "06b73a9ef8de43c27d37f46e0c535cf254b0d58a5d535c1101c41174d4986ad5",
+   "bytes": 5343,
+   "status": "verification_script",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_capture_outfit.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "90db3ead93f6335ed357055a76feb3f3278e77bfe47753dbb517ca5f3b813a2e",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/tests/test_underwater_experience.gd",
+   "bytes": 91268,
+   "sha256": "7d8e0c32640cda9f6b026a044c57a373571d397b0d9a51ac5bad03041b5706fa",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md",
+   "audit_note": "2026-12-16 入水水面与水下逐层光学专项定点登记；不批量刷新其他运行资源。",
+   "previous_sha256": "4f91754da589bd47ff05e44452bb5b506a02672985516b9656f110211e3eb327"
+  },
+  {
+   "path": "godot/tests/test_underwater_experience.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "b281878af8a778826d327626d94b59df2b8d69a9608f32bf0fb5e61c36ff90fe",
+   "bytes": 20,
+   "status": "stable_script_uid",
+   "verification": "docs/development/2026-12-14_first_dive.md"
+  },
+  {
+   "path": "godot/src/onboarding/dream_paper.gd",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "f213e60d17dff46e317368cbed5b5984ff7cc3852046334efa4174905db719a8",
+   "bytes": 3967,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_motion_20261214",
+   "note": "位图补底、雨片窗内裁切、蜡封和热区、两层纸云与风车绕轴。"
+  },
+  {
+   "path": "godot/src/onboarding/dream_paper.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-ONBOARDING",
+   "sha256": "873687f566a13037376f3c658401911983b026ed1749277cb4a7b0594217349e",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_motion_20261214",
+   "note": "独立导入生成的脚本 UID。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/assets/textures/onboarding/last_ferry_layers.png",
+   "asset_id": "SEA-UI-HOMECOMING-001",
+   "owner": "SEA-ONBOARDING",
+   "sha256": "98887cdbaa62f594a6c9e172f666241f7ebb0a6b46b5874b4b0d8823b00da152",
+   "bytes": 1908003,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_motion_20261214",
+   "note": "从 v002 原图本地拆层并补底；v003 透明派生图集，不是另一份源资产。"
+  },
+  {
+   "path": "godot/assets/textures/onboarding/last_ferry_layers.png.import",
+   "asset_id": "SEA-UI-HOMECOMING-001",
+   "owner": "SEA-ONBOARDING",
+   "sha256": "bef9a043f1149146310e13b759fcae936d6a19276426ba0d31b0acef54585c6d",
+   "bytes": 982,
+   "verification": "docs/development/2026-12-14_papercut.md",
+   "content_review": "papercut_motion_20261214",
+   "note": "透明图集导入映射，独立导入核对。"
+  },
+  {
+   "path": "godot/src/npc/npc_careers.gd",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "4abd230e56fa65388404202fac5d8abfa757d11b016901bac9266dd3a6f17f52",
+   "bytes": 9053,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "注入职业报价、原业务命令和柜台建议，不持有交易状态。"
+  },
+  {
+   "path": "godot/src/npc/npc_visits.gd",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "e64007f53ff1ebc40b52f1633599751c42f4fc484e06a36a453285d2a11523a0",
+   "bytes": 3711,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "节目和个人回话内容、引用校验与确定性选取。"
+  },
+  {
+   "path": "godot/src/npc/npc_story_guide.gd",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "2008cc8e23e55f6cd898b249f8d038f4262e8e960d43b882f6c6325ae5469f97",
+   "bytes": 2064,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "日程与故事开放规则共享同一前置判定。"
+  },
+  {
+   "path": "godot/src/npc/npc_sheet.gd",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "bce173f9f4a1bfce1694dff13609c35e3b9b7af3e543ae0f6f6a6b13595daae2",
+   "bytes": 4223,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "资料与职业面板的同一纸面和焦点组件。"
+  },
+  {
+   "path": "godot/assets/data/npc/greetings.json",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "0dd635bc8d3dae7db967f2a6aa3ac6803391c6ddcff3c962f9a0776b606d191a",
+   "bytes": 1271,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "桥上气泡不再要求上楼，不泄露未执行的试种状态。",
+   "previous_sha256": "195111631cfab0539b7873fad94aa14787e104b3926e7d9e1db618a30f3af8f1"
+  },
+  {
+   "path": "godot/assets/data/npc/visits.json",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "1de0a664cc6a97ee7a28c78a22ca3f3e0be71959f3bd48d39ae60c5206b094c3",
+   "bytes": 16178,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "八节目、两题轮换、32 种回答、44 条分支呼应与生日送礼。"
+  },
+  {
+   "path": "godot/src/ui/ac_icon.gd",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "sha256": "6ab4ca60c5eabf67ba83a92ccb8d02ea315d0615897f656105774efa4e3c069b",
+   "bytes": 14909,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "花种与成品花材共用花瓣绘制。",
+   "previous_sha256": "da8e2f6dd35be732726b603bd1ecf18d1ccea421b24199bd3e2b51a67dcd20e9"
+  },
+  {
+   "path": "godot/src/ui/icon_tile.gd",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "sha256": "46d19a2a00b3fe243c913fea7478120e4cfa7329e1e8bc094d6336ac7dce7030",
+   "bytes": 2259,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "手账格和详情增加花材回退。",
+   "previous_sha256": "ff1d6509efc6af3cfac8e9efc87236dd884921adb83d586159a3d732a8e39369"
+  },
+  {
+   "path": "godot/src/ui/flower_symbol.gd",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "sha256": "afbb053486a8836556fa1f646b4b4eeb9ccd22884c119b863be1816bc7017cea",
+   "bytes": 1393,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "抽取原有花材、花束和种袋共用花瓣，不新增素材。"
+  },
+  {
+   "path": "godot/src/ship/ship_service.gd",
+   "asset_id": null,
+   "owner": "SEA-SHIP",
+   "sha256": "bbce86cdf02ca81c32be9fb812d0e99ba08700e5eec27f8c8d8ed1d20a755a62",
+   "bytes": 1976,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "提取船级上限唯一判定，沿用原等级与支付。",
+   "previous_sha256": "3c5c9d100786dd13918f8accfb8b4c010369151b11cf18ebbbd99a76f0922248"
+  },
+  {
+   "path": "godot/src/salvage/salvage_rewards.gd",
+   "asset_id": null,
+   "owner": "SEA-SALVAGE",
+   "sha256": "f246a5afe195a6ae5ad94bebd2551e502e9154e49680802af113500941aeea36",
+   "bytes": 3271,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "标准打捞份额复用，不改数值和原子提交。",
+   "previous_sha256": "7acf5466e0cadb30a7c842eb3a6b85e4a797d55f65a7a6b725efbff79c807e49"
+  },
+  {
+   "path": "godot/tests/test_npc_visits.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "f848221a983f61c2533ce5208c1bc9703103d213ca7111947a1378866498b244",
+   "bytes": 24153,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "新增正式互动/实窗/分支/交付/跨天/站点检查。"
+  },
+  {
+   "path": "godot/tests/test_b2_session.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "180632e574c1552395e0f4b66e6ba194b3a511631cb20a8862286129c824fb28",
+   "bytes": 7426,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "打捞原子事务从注入适配器复验，不借无凭证面板命令。",
+   "previous_sha256": "bec0c4b02a912c52f34903c45ffc52cbf0da103a480fec926b43cf8d8bce323f"
+  },
+  {
+   "path": "godot/tests/test_npc_shop_site.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "21628a7e7dec77c624277297274f56d2901ba50fe3b3ed15dd8e7e2fd4fd086b",
+   "bytes": 11352,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "六组站点实走落位后再量升沉，保留原阈值。",
+   "previous_sha256": "8e302049e3208fa5ad185d8baccbda8f258b7c13e392c2da3e66f8347c2386a4"
+  },
+  {
+   "path": "godot/tests/test_npc_relocation.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "acf11de7fc08f885b9b732e83332993fb8b35992541de7545985dca14faa0d9e",
+   "bytes": 3898,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "按现行五人近距、两人喊话复查所有话题与两店。",
+   "previous_sha256": "4e1afc5b12e1bcbfd900d9085d42830922a84aaa9a188b6927a5f565390535cb"
+  },
+  {
+   "path": "godot/tests/test_npc_conversation.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "87c1385a312ff545ab905bf1d00337f62398f26448fc1584161f04c12901b6bb",
+   "bytes": 12173,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "实走与喊话、打字、会话及确认新旧按钮验证。",
+   "previous_sha256": "f6170e155186feea1c51a702f16d5a92dc3280b789f60ab9e6b863ddb1abc3ee"
+  },
+  {
+   "path": "godot/tests/test_npc_integration.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "feefa1d9d78631901a4fd760f0f49dcc2d3c27ad623709d8fa6966a3bed0896a",
+   "bytes": 65252,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "现行手摆站点、实航、胶囊与职业和故事端到端验证。",
+   "previous_sha256": "106a18619d5d47730c371eb051f500d6ca61d0d772c086eb3276e1bdfac1af54"
+  },
+  {
+   "path": "godot/tests/test_npc_save.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "a36365879d80c34f2756f9c856e2d485f6b9f163698705f65394129b6f6ff36a",
+   "bytes": 20965,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "resident_chat_20261214",
+   "note": "实体支撑和真实施工前置及坏档、跨进程。",
+   "previous_sha256": "860b4e61f4700330a129fb434133eb1110e36f4942b3035a77c0692f33c35cef"
+  },
+  {
+   "path": "godot/tools/capture_shop_grid.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "7b00e8367d8762d3a12a04abf48797f18cc56b06b297e345511450a95a14177f",
+   "bytes": 7225,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "验证成交回执背景和余额、关闭键互不覆盖。",
+   "previous_sha256": "6c5419a7036b057bbb2b2e29c549f00fc9624854e1a4b921456e355290a96d4e"
+  },
+  {
+   "path": "scripts/check_architecture.py",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "361979a6a3a5e80ee9d44b658f91a6b807aed98b10541f2b8cde81287028ac5b",
+   "bytes": 4220,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "增加三份不可回读场景的独立居民规则检查。",
+   "previous_sha256": "70b541a0dd1a609750c3f125c351eee3fa510ee256e469669aca4951c6b99046"
+  },
+  {
+   "path": "godot/src/npc/npc_careers.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "e4a2c97d0af1ada8c21422a2d6a8dd4dbfe1a487bfa4ea2bd48525dbb46be01c",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "来自独立引擎导入的脚本标识。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/src/npc/npc_sheet.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "8bf74c61a0dbe9730ec85f3c27342c442023f81e565a881c87d9c845115ddb9b",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "来自独立引擎导入的脚本标识。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/src/npc/npc_story_guide.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "9fc30a11b9a2607cc605d693f552e884c499f30a5c3135c291cd5061e829bccb",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "来自独立引擎导入的脚本标识。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/src/npc/npc_visits.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-RESIDENT",
+   "sha256": "7b93a1fd6ae817ddd91d8d761318bdef4b343cf7cc846535ddc324cc921924ba",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "来自独立引擎导入的脚本标识。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/src/ui/flower_symbol.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-UI",
+   "sha256": "baffc10d59e436b10897c79cb460b8bffbc9ed8c97032907e45abd663cab005e",
+   "bytes": 19,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "来自独立引擎导入的脚本标识。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/tests/test_npc_visits.gd.uid",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "fde4750978d3e1a5e8e89e192480d4dca84f94806a388b214eb427e04e1229de",
+   "bytes": 20,
+   "verification": "docs/development/2026-12-14_neighbors.md",
+   "content_review": "neighbor_visits_20261214",
+   "note": "来自独立引擎导入的脚本标识。",
+   "status": "stable_script_uid"
+  },
+  {
+   "path": "godot/tests/test_npc_profile_ui.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "25a6a8d5fa40a1b48889e4a4e8927d4ef1210f85825b85880b6208b2d2f040ec",
+   "bytes": 23119,
+   "verification": "docs/development/2026-12-14_resident_chat.md",
+   "content_review": "resident_chat_20261214",
+   "note": "补登原有测试，覆盖全部七人小记、焦点、支付端口和周赠礼额度。"
+  },
+  {
+   "path": "godot/shaders/uw_surface_shared.gdshaderinc",
+   "bytes": 12332,
+   "sha256": "0a2d0faccd974a1894616478b197265f2ff43c440760e52c6dbb1c65e833443c",
+   "asset_id": null,
+   "owner": "SEA-OCEAN",
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md",
+   "audit_note": "2026-12-16 入水水面与水下逐层光学专项定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/shaders/uw_water_color.gdshaderinc",
+   "bytes": 8403,
+   "sha256": "bdc27023e7dec660e3200df263d5c8108b3bb79ba94c789553257bef16387e1f",
+   "asset_id": null,
+   "owner": "SEA-OCEAN",
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md",
+   "audit_note": "2026-12-16 入水水面与水下逐层光学专项定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/shaders/uw_ceiling.gdshader",
+   "bytes": 793,
+   "sha256": "96993f9f169784a716e0b9a18a5dc8b71958432f85cc39dfe0a2cb0c3f27a530",
+   "asset_id": null,
+   "owner": "SEA-OCEAN",
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md",
+   "audit_note": "2026-12-16 入水水面与水下逐层光学专项定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/tests/test_dive_transition.gd",
+   "bytes": 50579,
+   "sha256": "a3379ac081cc0e37064b6ba3812c6f622e63ace63dc908ac0100416490fcbf4d",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "status": "runtime_verified_underwater_entry_optics_20261216",
+   "verification": "docs/development/2026-12-16_underwater_entry_surface_optics.md",
+   "audit_note": "2026-12-16 入水水面与水下逐层光学专项定点登记；不批量刷新其他运行资源。"
   }
  ]
 }

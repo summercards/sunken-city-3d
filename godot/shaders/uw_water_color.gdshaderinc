@@ -32,12 +32,15 @@ vec3 uw_display_to_hdr(vec3 c) {
 float uw_depth_light(float depth) {
     // Keep deep water luminous instead of sinking to near-black: the far
     // water should still read as bright turquoise, only dimmed by the column.
-    return mix(1.0, 0.76, smoothstep(5.0, 120.0, max(depth, 0.0)));
+    return mix(1.0, 0.76, smoothstep(2.0, 120.0, max(depth, 0.0)));
 }
 // Sky-source ambient energy is not a reliable scale for sky irradiance.
 // Apply the artistic shallow-water lift once, in the cubemap itself.
 float uw_irradiance_gain(float depth) {
-    return mix(1.8, 0.34, smoothstep(5.0, 120.0, max(depth, 0.0)))
+    // Begin the shallow attenuation just below the surface. Starting at 5m
+    // made the 5→10m layer numerically flat even though deeper water faded;
+    // the first dive should still gain light while descending, not plateau.
+    return mix(1.8, 0.34, smoothstep(2.0, 120.0, max(depth, 0.0)))
         * mix(0.32, 1.0, sun_strength);
 }
 

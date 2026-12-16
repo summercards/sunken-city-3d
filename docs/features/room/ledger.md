@@ -37,6 +37,9 @@
   ],
   "verification": [
     "room",
+    "onboarding",
+    "first-days",
+    "visual-avatar",
     "visual-room",
     "sleep-cycle",
     "visual-sleep-cycle",
@@ -210,3 +213,13 @@
 | SEA-ROOM-R29 | `room_scene.gd` 以原壳体为基准调整后部空间，修正实体、可走面、摆件地面与取景，不动根和家具。`visual-home-upgrade` 实测两档的楼板承托、后墙碰撞、角色胶囊进入和读档可逆；`room` 768/0、`room-decoration` 119/0，均退出 0。[记录](../../development/2026-11-06_room_scale_isolation.md#home-upgrade-delivery)。 |
 
 本条上表为「三级只扩深」的历史证据；现行 Lv.3 保留该主卧净深，并在原后沿外接双房间。新版接线、陈设兼容及实测见 [SEA-HOME-EXPANSION 独立账本](../home_expansion/ledger.md)。
+
+## 2026-12-14 · 首晨借用正式卧室
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-ROOM-R30 | `RoomController.face_exit()` 从室内落脚点朝向入口，复用现有进入、床边唤醒、退出命令。 | `room` 768/0、`room-decoration` 119/0、冷启 9/0、`visual-avatar` 75/0；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 从当前床位走到门前
+
+承接 SEA-ROOM-R30。`path_to_exit()` 查询当前床位至门前的净空和路线，取代只转向的 `face_exit()`。`DoorLeaf` 按接触时点转动门扇、两根压条及把手，退出或跳过时复原；门框和碰撞不动。全黑后换景，`before_open` 在开圈采焦前构图。挪床、无路、临时障碍和中断见 `first-days` 185/0、实拍 `visual-avatar` 138/0；日常 `room` 768/0、装修 119/0、装修冷启 9/0、睡眠 46/0。见[实测记录](../../development/2026-12-14_papercut.md)。

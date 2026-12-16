@@ -35,8 +35,11 @@ func salvage_cooldown_left(now: float) -> float:
 func commit_salvage(now: float, haul: Dictionary) -> Dictionary:
 	return commit_salvage_result(now, haul).added
 
+func standard_haul() -> Dictionary:
+	return {"wood": 3, "parts": 2}
+
 func do_salvage(now: float) -> Dictionary:
-	return commit_salvage(now, {"wood": 3, "parts": 2})
+	return commit_salvage(now, standard_haul())
 
 ## 详细结果不混入奖励字典，避免旧caller把ok/reason当资源处理。
 ## overflow表示整笔未入账奖励，不是允许丢弃的部分产出。

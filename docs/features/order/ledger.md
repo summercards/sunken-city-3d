@@ -17,6 +17,8 @@
     "godot/assets/data/trade_board.json"
   ],
   "verification": [
+    "first-days",
+    "pocket-services",
     "management",
     "modules",
     "framework-integration",
@@ -137,3 +139,17 @@ SEA-ORDER-R09/R10：稳定出货箱模型与交互同锚点；当前实体点击
 
 - 隔离证据：`sea-work/verification/20261209-171014-collectible-shipping-3c10ce/report.json`（交易、存档）；`sea-work/verification/20261209-171139-collectible-shipping-integration-367cfd/report.json`（界面复测）。覆盖全部已登记收藏品三品相的资格及倍率、代表物品放入/取回/包满拒绝、06:59 前不付款、07:00 清货与历史收据、恢复后同晨不重复付款、合法与非法出货档；界面专项通过选择/按钮事件验证品相单价、待收金额和存取。
 - 首次新增界面鼠标断言 54/10、exit 1；改用明确格选择与按钮事件后 57/0、exit 0。未签收藏品真实鼠标命中与视觉布局；原有鱼/作物/仓储鼠标断言继续通过。`minimum-loop` 在 `test_minimum_loop.gd:45` 调用不存在的 `main.plan_route_to` 后超时，exit 124；不属于本条已通过的证据，也未修改其他功能。无预期故障豁免。登记头 partial 不变；只读 `check_feature_contracts.py` exit 1（23 issues，运行资源哈希漂移及派生索引待同步，无新增条款承接报错）；主文档/派生索引、资源哈希由主线程统一处理。
+
+## 2026-12-13 · 当天早起出货
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-ORDER-R14 | 正式出货箱与手账统一为每天 07:00。生菜路线实测为第 4 天 06:00 收 2 份、装 1 份，07:00 加 6 瓶盖；重复通知不多付。番茄种子由 SEA-GOAL 监听首笔非零收据后赠送，未改售价和订单端口。 | `first-days`、`pocket-services`、`visual-pocket-services` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 问好之后
+
+承接 SEA-ORDER-R12/R14。补给入口复用 ShopPanel 和 ShopService，旧键由真实目录解析。捎信与 NPC 材料请求不写订单，不引入新账或更改 07:00 出货。`pocket-services` 57/0、`first-days` 185/0、`shop-rules` 252/0。
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

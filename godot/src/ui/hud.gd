@@ -23,6 +23,9 @@ var zones: Node
 var game_state: Node
 ## 海上地图的「你在哪」：返回 {"zone": String, "position": Vector3}。由 Main 注入。
 var player_query: Callable
+var ticket_query: Callable
+var seed_outlets: Callable
+signal neighbor_requested(id: String)
 ## SEA-UI: one physical card; gameplay mutations only through existing commands.
 signal dive_pressed
 signal build_pressed
@@ -498,7 +501,7 @@ func _refresh_panel() -> void:
 				store.pressed.connect(func(): _farm_action(func() -> Dictionary: return economy.storage.deposit(item_id,1)))
 				_tab_body.add_child(store)
 				if economy.daily.accepts(item_id):
-					var ship := _plain_button("放入出货箱 · 明早卖出")
+					var ship := _plain_button("放入出货箱 · 07:00 收货")
 					ship.disabled = economy.count(item_id) == 0
 					ship.pressed.connect(func(): _farm_action(func() -> Dictionary: return economy.daily.deposit(item_id,1)))
 					_tab_body.add_child(ship)
@@ -727,7 +730,7 @@ func _flush_refresh() -> void:
 func _process(delta: float) -> void:
 	if _root.size != _layout_size: _layout()
 	corner.status.visible=not _panel_open and not _external_modal and not menu.active and not _diving
-	_panel_feedback.visible=_panel_open and not menu.active and not _external_modal
+	_panel_feedback.visible=_panel_open and not notebook.visible and not _panel_feedback.text.is_empty() and not menu.active and not _external_modal
 	corner.place(_root.size)
 	if notebook.visible:
 		_note_tick+=delta
@@ -833,7 +836,7 @@ func _refresh_plant() -> void:
 		buy.pressed.connect(func(): _farm_action(func() -> Dictionary: return farm.buy_seed(chosen)))
 		row.add_child(buy)
 	if Scope.minimal():
-		var shipping := _row("收获放进出货箱，明天早上卖出", "查看出货箱", true)
+		var shipping := _row("收获放进出货箱，每天 07:00 收货", "查看出货箱", true)
 		shipping.button.pressed.connect(func(): open_tab("shipping"))
 		_tab_body.add_child(shipping.box)
 	else:
@@ -844,11 +847,11 @@ func _refresh_plant() -> void:
 		var exchange := _row("旧种子 ×%d" % economy.count("seed"), "换生菜种子", true)
 		exchange.button.pressed.connect(func() -> void: _farm_action(func() -> Dictionary: return farm.exchange_seed()))
 		_tab_body.add_child(exchange.box)
-	_tab_body.add_child(_label("选择种子后点地格操作；每天浇一次，缺水只停长。", 10, INK))
+	_tab_body.add_child(_label("走近菜箱，按 E 选种或浇水。每天浇一次，缺水只停长。", 10, INK))
 	for spec_row in farm.plot_specs():
 		if not Scope.zone_enabled(str(spec_row.zone)): continue
 		var id := str(spec_row.id)
-		var line := _row(_plot_line(id), "前往操作", true)
+		var line := _row(_plot_line(id), "就近操作", true)
 		line.button.pressed.connect(func() -> void:
 			_toggle_panel()
 			plot_focus_requested.emit(id))
@@ -1075,10 +1078,15 @@ func _pocket_command(id: String, action: String) -> void:
 		"store": _farm_action(func() -> Dictionary: return economy.storage.deposit(id,1))
 
 func _notebook_snapshot() -> Dictionary:
-	return preload("res://src/ui/notebook_data.gd").entries(economy,calendar_query.call() if calendar_query.is_valid() else {})
+	return preload("res://src/ui/notebook_data.gd").entries(economy,
+		calendar_query.call() if calendar_query.is_valid() else {}, ticket_query.call() if ticket_query.is_valid() else {},
+		seed_outlets.call() if seed_outlets.is_valid() else {})
 
 func _notebook_command(command: String) -> void:
-	if command.begins_with("plot:"):
+	if command.begins_with("visit:"):
+		close_card()
+		neighbor_requested.emit(command.trim_prefix("visit:"))
+	elif command.begins_with("plot:"):
 		close_card();plot_focus_requested.emit(command.trim_prefix("plot:"))
 	elif command=="map": open_tab("map")
 	else: command_requested.emit(command)

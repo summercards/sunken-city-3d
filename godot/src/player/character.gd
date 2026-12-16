@@ -47,7 +47,7 @@ func apply_avatar(profile: Dictionary) -> void:
 	var appearance: Dictionary=profile.get("appearance",AvatarCatalog.defaults())
 	_avatar_factors=Morphology.factors(_avatar_morphs,appearance)
 	if body_pivot != null:
-		_avatar_visual.apply(self,appearance,_avatar_morphs,_avatar_factors)
+		_avatar_visual.apply(self,appearance,_avatar_morphs,_avatar_factors,not _diving)
 		Morphology.apply(self,_avatar_factors)
 		set_meta("avatar_morphs",_avatar_morphs.duplicate(true))
 
@@ -67,6 +67,30 @@ func set_preview_yaw(value: float) -> void:
 
 func trigger_customize_pulse() -> void:
 	_customize_pulse = 1.0
+
+var _cheer_left := 0.0
+
+func celebrate() -> void:
+	_cheer_left = 0.92
+
+func end_celebration() -> void:
+	if _cheer_left > 0.0 and _action == "idle": _reset_action_pose()
+	_cheer_left = 0.0
+
+func _cheer(delta: float) -> void:
+	if _action != "idle":
+		_cheer_left = 0.0
+		return
+	_cheer_left = maxf(0.0, _cheer_left - delta)
+	var t := 1.0 - _cheer_left / 0.92
+	var reach := smoothstep(0.05,0.32,t) * (1.0 - smoothstep(0.62,1.0,t))
+	var lift := sin(PI * clampf((t-0.12)/0.55,0.0,1.0))
+	body_pivot.position.y = 0.16 * lift - 0.035 * sin(t*PI*3.0)
+	body_pivot.rotation.x = -0.08 * reach
+	left_arm.rotation.z = -lerpf(float(_avatar_factors.arm_rest), 2.38, reach)
+	right_arm.rotation.z = -left_arm.rotation.z
+	left_elbow.rotation.x = -0.48 * reach
+	right_elbow.rotation.x = -0.48 * reach
 
 func preview_expression(id: String, duration:=2.8) -> void:
 	_avatar_visual.expression.preview(id,duration)
@@ -99,6 +123,7 @@ var walk_speed_ratio := 0.0
 var _walk_phase := 0.0
 var _sprinting := false
 var _run_blend := 0.0
+var gait_weight := 0.0
 const RUN_BLEND_TAU := 0.12
 ## 轻跑步频相对走路的**总**倍率固定为 1.15：地速倍率已经由 `walk_speed_ratio`
 ## 带进来了，这里只把「额外补足到 15%」折算成当前地速倍率的除数。
@@ -237,7 +262,8 @@ func build() -> void:
 	var tank_mi := MeshInstance3D.new()
 	tank_mi.mesh = tank
 	tank_mi.material_override = _mat(Color("#c4d5cb"), true)
-	tank_mi.position = Vector3(0, 0.56, -0.205)*Dimensions.SCALE
+	# 让瓶顶止于肩胛，不顶进最大头围的后发；前后间隙仍由体型适配。
+	tank_mi.position = Vector3(0, 0.48, -0.205)*Dimensions.SCALE
 	gear.add_child(tank_mi)
 
 	mask = Node3D.new()
@@ -334,7 +360,15 @@ func _knee(parent: Node3D, name: String) -> Node3D:
 	return knee
 
 func sync_visual_pose() -> void:
-	if limb_skinning != null: limb_skinning.sync_pose()
+	if limb_skinning == null: return
+	# Foot is forward of the ankle. Roll the marker and its fin together around
+	# the heel on a kick; derive from rest so repeated syncs cannot accumulate.
+	var rest := Vector3(0, -Dimensions.SHIN * float(_avatar_factors.leg_length), 0.025 * Dimensions.SCALE)
+	var lever := Vector3(0, 0, rest.z + 0.020 * Dimensions.SCALE)
+	for knee in [left_knee, right_knee]:
+		var foot := knee.get_node("Foot") as Node3D
+		foot.position = rest + (foot.basis * lever - lever) * smoothstep(0.0, 0.65, foot.rotation.x)
+	limb_skinning.sync_pose()
 
 
 func set_walking(on: bool) -> void:
@@ -386,8 +420,7 @@ func set_diving(on: bool) -> void:
 		gear.visible = on
 	if mask:
 		mask.visible = on
-	if hat:
-		hat.visible = _hat_visible_before_diving if not on else false
+	_avatar_visual.set_hat_visible(self, not on and _hat_visible_before_diving, _avatar_morphs)
 	if on and left_knee != null: _ensure_dive_fins()
 	for fin in _dive_fins: fin.visible = on
 	if not on:
@@ -454,8 +487,10 @@ func play_action(action_id: String, context: Dictionary = {}) -> int:
 	if result.is_empty(): return 0
 	set_sprinting(false)
 	_item_receive.clear()
+	_actions.watering.clear()
 	_reset_action_pose()
 	if action_id == "harvesting": _item_receive.prepare(self,str(context.get("crop","lettuce")))
+	if action_id == "watering": _actions.watering.prepare(self, context.get("soil", Vector3.INF))
 	_farm_action_left = _action_playback.remaining()
 	_action = action_id
 	_last_action = ""
@@ -470,6 +505,7 @@ func cancel_action(reason: String = "cancelled") -> bool:
 	_farm_action_left = 0.0
 	if previous.is_empty(): return false
 	_item_receive.clear()
+	_actions.watering.clear()
 	_reset_action_pose()
 	_action = _base_action
 	_action_events.append({"kind":"cancelled","id":previous.id,"token":previous.token,"reason":reason})
@@ -478,6 +514,22 @@ func cancel_action(reason: String = "cancelled") -> bool:
 
 func action_progress() -> float: return _action_playback.progress()
 func action_playback() -> Dictionary: return _action_playback.capture()
+
+## Bend about the hips, not the soles. Use the traveler's current leg lengths;
+## only BodyPivot and the local joint poses move, never the collision capsule.
+func ground_farm_stance(knee_angle: float) -> void:
+	var hip := Vector3.UP * left_leg.position.y
+	var thigh := Basis(Vector3.RIGHT, -0.5 * knee_angle)
+	var upper := body_pivot.basis.inverse() * thigh
+	left_leg.basis = upper
+	right_leg.basis = upper
+	for knee in [left_knee, right_knee]:
+		knee.rotation.x = knee_angle
+		knee.get_node("Foot").rotation.x = -0.5 * knee_angle
+	var foot: Vector3 = left_knee.get_node("Foot").position
+	var ankle_at_rest := hip + left_knee.position + foot
+	var ankle_bent := body_pivot.basis * hip + thigh * (left_knee.position + left_knee.basis * foot)
+	body_pivot.position = ankle_at_rest - ankle_bent
 
 func _reset_action_pose() -> void:
 	if body_pivot == null: return
@@ -523,11 +575,18 @@ func _process(delta: float) -> void:
 	_action = str(playback.id) if not playback.is_empty() else _base_action
 	_farm_action_left = _action_playback.remaining()
 	if _last_action != _action:
-		_reset_action_pose()
-		body_pivot.rotation.y = preserved_yaw
+		# Idle eases every walking joint to rest. Keep the outgoing step instead of
+		# snapping all ten joints to neutral on the first stationary frame.
+		if not (_last_action == "walking" and _action == "idle"):
+			_reset_action_pose()
+			body_pivot.rotation.y = preserved_yaw
 		_last_action = _action
 	# 步频只在本帧真的在走路时推进；其余状态冻结相位，切回走路时从脚下开始。
 	if _action == "walking":
+		# Blend amplitude independently of cadence. A wall stops the phase now;
+		# the lifted foot settles over the next few presentation samples.
+		var amplitude := smoothstep(0.0,0.72,walk_speed_ratio)
+		gait_weight = lerpf(gait_weight, amplitude, 1.0-exp(-delta/0.045))
 		var target_blend := 1.0 if _sprinting and walk_speed_ratio > 0.001 else 0.0
 		_run_blend = lerpf(_run_blend, target_blend, 1.0 - exp(-delta / RUN_BLEND_TAU))
 		if walk_speed_ratio > 0.001:
@@ -536,6 +595,7 @@ func _process(delta: float) -> void:
 			_walk_phase = fmod(_walk_phase + delta * phase_rate, TAU)
 	else:
 		_walk_phase = 0.0
+		gait_weight = 0.0
 		_sprinting = false
 		_run_blend = 0.0
 	# 潜水输入由控制器每帧提交；只有真正处于 swimming 表现状态时才追赶目标并推进相位。
@@ -559,6 +619,7 @@ func _process(delta: float) -> void:
 			rate *= lerpf(1.0, 0.72, swim_reverse) * lerpf(1.0, 1.12, swim_sprint_blend)
 			_swim_phase = fposmod(_swim_phase + delta * rate, TAU)
 	_actions[_action].sample(self,delta)
+	if _cheer_left > 0.0: _cheer(delta)
 	_apply_keepsake_pose(delta)
 	var visible_progress:=action_progress()
 	if not playback.is_empty(): visible_progress=clampf((float(playback.elapsed)+delta)/float(playback.duration),0.0,1.0)
@@ -568,6 +629,7 @@ func _process(delta: float) -> void:
 		_farm_action_left = _action_playback.remaining()
 		if not completed.is_empty():
 			_item_receive.clear()
+			_actions.watering.clear()
 			_action_events.append({"kind":"finished","id":completed.id,"token":completed.token})
 			_flush_action_events()
 	sync_visual_pose()

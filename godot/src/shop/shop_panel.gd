@@ -60,20 +60,20 @@ func _disconnect_inventory() -> void:
 func _on_inventory_changed(_first: Variant=null,_second: Variant=null) -> void:
 	if is_open() and not _purchasing: _refresh()
 
-func open_shop(shop_id: String) -> Dictionary:
+func open_shop(shop_id: String, vendor_id := "") -> Dictionary:
 	_ensure_ui()
 	if _service==null or _inventory==null: return {"ok":false,"reason":"商店面板尚未接入服务和背包"}
 	if _service.inventory!=_inventory: return {"ok":false,"reason":"商店与面板必须使用同一个背包"}
-	var result: Dictionary=_service.open_shop(shop_id)
+	var result: Dictionary=_service.open_shop(shop_id, vendor_id)
 	if not result.ok:
-		if is_open(): _feedback.text=result.reason
+		if is_open(): _feedback_text(result.reason)
 		return result
 	if is_open(): close()
 	_shop_id=shop_id
 	_opened_frame=Engine.get_process_frames()
 	_selected_id=""
 	_amount=1
-	_feedback.text=""
+	_feedback_text("")
 	# 首件商品即为当前选中项，但不开气泡：与背包一致，选中之后才确认进入操作。
 	_view.selected_pool=1
 	_view.selected_index=0
@@ -149,7 +149,7 @@ func handle_input(event: InputEvent) -> bool:
 			else: _view.move_action_selection(signi(step))
 		elif event.shift_pressed:
 			var reason: String=_view.keyboard_sort(step)
-			if reason!="": _feedback.text=reason
+			if reason!="": _feedback_text(reason)
 		else: _view.move_selection(step)
 		_sync_controls()
 	elif key in [KEY_PAGEUP,KEY_PAGEDOWN]:
@@ -235,14 +235,14 @@ func _operate(product_id: String,action: String,amount: int) -> void:
 	var result: Dictionary=_service.buy(_shop_id,product_id,amount,"panel:%s:%s" % [get_instance_id(),_sequence])
 	_purchasing=false
 	if result.ok:
-		_feedback.text="已购入 %s × %d · 花费 %d 瓶盖" % [result.label,result.amount,result.total_cost]
+		_feedback_text("已购入 %s × %d · 花费 %d 瓶盖" % [result.label,result.amount,result.total_cost])
 		_view.cancel_actions()
 		_view.buy_amount=1
 		_refresh()
 		for tile in _view.slots[0]:
 			if str(tile.get_meta("item_id"))==str(result.item): tile.highlight()
 	else:
-		_feedback.text=str(result.get("reason","交易未完成"))
+		_feedback_text(str(result.get("reason","交易未完成")))
 		_refresh()
 
 func _sort(from_id: String,to_id: String) -> void:
@@ -278,11 +278,19 @@ func _ensure_ui() -> void:
 	_feedback.add_theme_font_override("font",Cozy.ui_font());_feedback.add_theme_font_size_override("font_size",21)
 	_feedback.add_theme_color_override("font_color",Cozy.INK)
 	_feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_feedback.position=Vector2(360,629);_feedback.size=Vector2(620,52)
+	_feedback.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	_feedback.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_feedback.add_theme_stylebox_override("normal", Cozy.surface(Cozy.CREAM, 20))
+	_feedback.hide()
 	_view.add_child(_feedback)
 	_close_button=CloseButton.new();_close_button.name="CloseShop";_close_button.pressed.connect(close)
 	_overlay.add_child(_close_button)
 	get_viewport().size_changed.connect(_place)
+
+func _feedback_text(text: String) -> void:
+	_feedback.text = text
+	_feedback.visible = not text.is_empty()
+	_place()
 
 func _place() -> void:
 	if _overlay==null: return
@@ -293,6 +301,8 @@ func _place() -> void:
 	_view.position=((vp-board*fit)*0.5).floor()
 	_title.reset_size()
 	_title.position.x=board.x-_title.size.x-24
-	_feedback.position=Vector2(360,board.y-61)
+	var start := maxf(360, _wallet.position.x + _wallet.get_combined_minimum_size().x + 12)
+	_feedback.position = Vector2(start, board.y-62)
+	_feedback.size = Vector2(board.x-CloseButton.DIAMETER-32-start, 48)
 	# 关闭圆键贴在面板右下角内侧，和背包/服务面板一致，不飘到视口角落。
 	_close_button.position=_view.position+Vector2(board.x-CloseButton.DIAMETER-18,board.y-CloseButton.DIAMETER-14)*fit

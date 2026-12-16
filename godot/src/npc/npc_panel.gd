@@ -3,7 +3,10 @@ extends CanvasLayer
 signal action_requested(npc_id: String, action_id: String)
 signal modal_changed(active: bool)
 const Cozy = preload("res://src/ui/cozy_ui.gd")
+const Sheet = preload("res://src/npc/npc_sheet.gd")
+var _sheet: Sheet
 const Session = preload("res://src/npc/npc_session.gd")
+const Runner = preload("res://src/npc/npc_dialogue_runner.gd")
 const DialogueView = preload("res://src/ui/character_dialogue.gd")
 var session = Session.new()
 var dialogue_view
@@ -66,8 +69,8 @@ func _conversation_option(action: String, payload: Dictionary) -> void:
 	if int(payload.get("render_serial", -1)) != _render_serial: return
 	_command(action, payload, _render_serial)
 
-func open_npc(npc_id: String) -> Dictionary:
-	return session.open(npc_id)
+func open_npc(npc_id: String, voice_only := false) -> Dictionary:
+	return session.open(npc_id, voice_only)
 
 func cancel_session() -> void:
 	session.cancel()
@@ -88,7 +91,8 @@ func _on_modal(active: bool) -> void:
 		_page_stamp = ""
 		_typing_elapsed = 0.0
 	else:
-		for button in _buttons: button.release_focus()
+		for button in _buttons:
+			if is_instance_valid(button) and button.is_inside_tree(): button.release_focus()
 		if is_instance_valid(dialogue_view) and dialogue_view.conversation_mode: dialogue_view.close_line()
 	modal_changed.emit(active)
 
@@ -121,12 +125,16 @@ func handle_input(event: InputEvent) -> bool:
 		KEY_ESCAPE:
 			if frame == _activation_frame: return true
 			_activation_frame = frame
-			if session.section == "home": session.cancel()
+			if session.section == "home" and not session.in_relay(): session.cancel()
 			else: session.back()
 		KEY_UP, KEY_LEFT:
 			_move_focus(-1)
 		KEY_DOWN, KEY_RIGHT:
 			_move_focus(1)
+		KEY_PAGEUP, KEY_PAGEDOWN:
+			if _paper.visible and session.section in Session.NOTES:
+				var page := maxi(1, int(_scroll.size.y) - 36)
+				_scroll.scroll_vertical += page if key == KEY_PAGEDOWN else -page
 		KEY_TAB:
 			_move_focus(-1 if event.shift_pressed else 1)
 		KEY_ENTER, KEY_KP_ENTER, KEY_E, KEY_SPACE:
@@ -151,76 +159,35 @@ func _process(delta: float) -> void:
 	var state: Dictionary = session.service.dialogue_state()
 	if not state.get("active", false) or not state.get("typing", false) or _text == null: return
 	_typing_elapsed += delta
-	_text.visible_characters = mini(_text.text.length(), int(_typing_elapsed * 32.0))
+	_text.visible_characters = Runner.visible_letters(_text.text, _typing_elapsed, Cozy.motion_enabled)
 	if _text.visible_characters >= _text.text.length() and _activation_frame != Engine.get_process_frames():
 		_activation_frame = Engine.get_process_frames()
 		session.command("advance", {"session_id": state.session_id})
 
 func _ensure_ui() -> void:
 	if _overlay != null: return
-	_overlay = Control.new()
-	_overlay.name = "NpcOverlay"
-	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_overlay)
-	var theme := Theme.new()
-	theme.default_font = Cozy.ui_font()
-	theme.default_font_size = 22
-	_overlay.theme = theme
-	var shade := ColorRect.new()
-	_shade = shade
-	shade.color = Color(0.12, 0.19, 0.18, 0.27)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_overlay.add_child(shade)
-	var paper := PanelContainer.new()
-	_paper = paper
-	paper.name = "ResidentPaper"
-	paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	paper.anchor_left = 0.16
-	paper.anchor_right = 0.84
-	paper.anchor_top = 0.08
-	paper.anchor_bottom = 0.92
-	_overlay.add_child(paper)
-	Cozy.apply(paper)
-	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 12)
-	paper.add_child(layout)
-	_title = _label(layout, "", 32)
-	_identity = _label(layout, "", 22)
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	layout.add_child(_scroll)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	_scroll.add_child(_body)
-	_overlay.hide()
+	_sheet = Sheet.new(self, "NpcOverlay")
+	_overlay = _sheet.overlay
+	_paper = _sheet.paper
+	_shade = _sheet.shade
+	_title = _sheet.title
+	_identity = _sheet.identity
+	_scroll = _sheet.scroll
+	_body = _sheet.body
 
 func _label(parent: Node, value: String, font_size := 22) -> Label:
-	var label := Label.new()
-	label.text = value
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", Cozy.INK)
-	parent.add_child(label)
-	return label
+	return Sheet.label(parent, value, font_size)
 
 func _button(text: String, action: String, payload: Dictionary = {}, disabled := false) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.disabled = disabled
+	var placement := Sheet.Placement.BODY
+	if action in Session.NOTES: placement = Sheet.Placement.TAB
+	elif action == "back" and session.confirmation.is_empty(): placement = Sheet.Placement.FOOTER
+	var button := _sheet.button(text, disabled, action == "back", placement)
 	button.set_meta("npc_action", action)
 	button.set_meta("npc_payload", payload.duplicate(true))
 	var stamped := payload.duplicate(true)
 	stamped["npc_id"] = session.npc_id
 	button.pressed.connect(_command.bind(action, stamped, _render_serial))
-	_body.add_child(button)
-	Cozy.apply(button)
 	_buttons.append(button)
 	return button
 
@@ -236,61 +203,39 @@ func _render() -> void:
 	_ensure_ui()
 	_render_serial += 1
 	_buttons.clear()
-	_scroll.scroll_vertical = 0
 	_text = null
-	for child in _body.get_children():
-		_body.remove_child(child)
-		child.queue_free()
+	_sheet.clear()
 	var state: Dictionary = session.snapshot()
 	_overlay.visible = state.get("open", false)
 	if not state.get("open", false): return
 	var npc: Dictionary = state.npc
 	_title.text = "%s · %s" % [npc.display_name, npc.role]
-	_identity.text = "关系心  %d / 10   ·   亲近度 %d\n常在  %s" % [npc.runtime.hearts, npc.runtime.affinity, state.home]
+	_identity.text = "%d / 10 心   ·   亲近度 %d   ·   常在  %s" % [npc.runtime.hearts, npc.runtime.affinity, state.home]
+	if not state.relay.is_empty(): _identity.text += "   ·   由%s捎信" % state.relay
 	var dialogue: Dictionary = state.dialogue
-	var conversational: bool = dialogue.get("active", false) or (state.section in ["home", "services", "chat", "topics"] and state.confirmation.is_empty())
+	var conversational: bool = dialogue.get("active", false) or (state.section in ["home", "chat", "topics"] and state.confirmation.is_empty())
 	_paper.visible = not conversational
 	_shade.visible = not conversational
 	if conversational:
 		_render_conversation(state)
 		return
 	if is_instance_valid(dialogue_view) and dialogue_view.conversation_mode: dialogue_view.close_line()
-	if dialogue.get("active", false):
-		_render_dialogue(dialogue)
-	elif not state.confirmation.is_empty():
+	if not state.feedback.is_empty(): Sheet.label(_body, state.feedback, 22, Color("#285e53"))
+	if not state.confirmation.is_empty():
 		_label(_body, state.confirmation.text, 26)
 		_button("确认送出" if state.confirmation.kind == "gift" else "确认交付", "confirm")
 		_button("暂不送出" if state.confirmation.kind == "gift" else "暂不交付", "back")
 	else:
+		if state.section in Session.NOTES:
+			for tab in [["人物", "profile"], ["故事", "events"], ["关系", "relationships"]]:
+				_button(tab[0], tab[1], {}, state.section == tab[1])
 		match state.section:
-			"home":
-				_button("聊一会儿", "talk")
-				_button("认识一下", "profile")
-				_button("聊点别的", "topics")
-				_button("居民故事", "events")
-				_button("送一份礼物", "gifts")
-				_button("帮忙与交付", "requests")
-				_button("关系网", "relationships")
-				_button("经营与服务", "services")
 			"profile": _render_profile(state.profile)
-			"topics":
-				if state.topics.is_empty(): _label(_body, "这会儿还没想好聊什么。")
-				for topic in state.topics: _button(str(topic.title), "topic", {"id": topic.id})
 			"events": _render_events(state.events)
 			"gifts": _render_gifts(state.gifts)
 			"requests": _render_requests(state.requests)
-			"relationships":
-				_render_relationships(state.relationships, state.events)
-				_render_social_notes(state.profile.get("social_notes", []))
-			"services":
-				if npc.has("shop_id"):
-					_button("逛逛花店" if npc.shop_id == "shop_flower" else "逛逛综合商店", "vendor")
-				elif not state.function.is_empty():
-					_button(str(state.function[1]), "function")
-				_label(_body, "也可以先回去聊一会儿。")
-		if state.section != "home": _button("返回", "back")
-		_button("告别", "close")
-	if state.feedback != "": _label(_body, state.feedback)
+			"relationships": _render_relationships(state.relationships, state.events)
+		_button("返回", "back")
 	for button in _buttons:
 		if not button.disabled:
 			button.grab_focus()
@@ -300,7 +245,7 @@ func _render() -> void:
 func _render_conversation(state: Dictionary) -> void:
 	var dialogue: Dictionary = state.dialogue
 	var options: Array = []
-	var text := session.greeting()
+	var text := ""
 	var speaker := str(state.npc.display_name)
 	var page_label := ""
 	var typing := false
@@ -313,63 +258,71 @@ func _render_conversation(state: Dictionary) -> void:
 		text = str(dialogue.page.text)
 		speaker = str(dialogue.page.speaker)
 		typing = bool(dialogue.typing)
-		page_label = "%d / %d" % [int(dialogue.index) + 1, int(dialogue.total)]
+		if dialogue.get("replay", false): page_label = "回看"
+		elif str(dialogue.get("dialogue_id", "")).ends_with("_program"): page_label = Session.Visits.line(session.npc_id, "program")
+		elif not dialogue.get("linear", true): page_label = "居民故事"
+		else: page_label = "%d / %d" % [int(dialogue.index) + 1, int(dialogue.total)]
 		if not typing and dialogue.page.has("choices"):
 			for choice in dialogue.page.choices:
 				options.append({"text":choice.text, "action":"choice", "payload":{"id":choice.id, "session_id":dialogue.session_id}})
-		advance_label = "继续 ▸" if int(dialogue.index) + 1 < int(dialogue.total) else "嗯，听完了"
+		advance_label = "显示全文" if typing else ("继续 ▸" if dialogue.get("has_next", int(dialogue.index) + 1 < int(dialogue.total)) else "嗯，听完了")
 	elif state.section == "topics":
 		text = "想聊点什么？"
 		for topic in state.topics: options.append({"text":topic.title, "action":"topic", "payload":{"id":topic.id}})
-		options.append({"text":"返回", "action":"home"})
+		options.append({"text":"返回", "action":"back", "footer":true})
 	elif state.section == "chat":
-		text = "别急，咱们慢慢聊。"
-		for entry in [["随便聊聊","talk"], ["聊点别的","topics"], ["居民故事","events"], ["送一份礼物","gifts"],
-			["有事要帮忙吗？","requests"], ["认识一下","profile"], ["说说大家","relationships"], ["返回","home"]]:
-			options.append({"text":entry[0], "action":entry[1]})
+		text = state.invitation
+		if not state.program.is_empty(): options.append({"text":state.program, "action":"program"})
+		options.append({"text":"想问你点事", "action":"topics"})
+		if not state.recipient.is_empty():
+			options.append({"text":"给%s捎信" % state.recipient, "action":"relay"})
+		options.append({"text":"返回", "action":"back", "footer":true})
 	else:
-		if state.npc.has("shop_id"): options.append({"text":"商店", "action":"vendor"})
+		text = state.greeting
+		page_label = str(state.npc.role)
+		if state.npc.has("shop_id"): options.append({"text":state.npc.get("service_label", "商店"), "action":"vendor"})
 		elif not state.function.is_empty(): options.append({"text":state.function[1], "action":"function"})
 		options.append({"text":"聊聊", "action":"chat"})
-		options.append({"text":"退出", "action":"close"})
+		for request in state.requests:
+			if request.runtime.status == "open":
+				options.append({"text":"交付委托" if request.can_fulfill else "查看委托", "action":"requests"})
+				break
+		options.append({"text":"邻居小记", "action":"profile", "footer":true})
+		if state.can_gift: options.append({"text":"送礼", "action":"gifts", "footer":true})
+		if not state.relay.is_empty(): options.append({"text":"回到" + str(state.relay), "action":"back", "footer":true})
+	if not state.relay.is_empty(): speaker += " · %s捎来的信" % state.relay
+	if not dialogue.get("active", false) and not state.feedback.is_empty(): text = state.feedback
 	for option in options:
 		var payload: Dictionary = option.get("payload", {}).duplicate(true)
 		payload["npc_id"] = session.npc_id
 		payload["render_serial"] = _render_serial
 		option["payload"] = payload
-	dialogue_view.present_conversation(speaker, text, page_label, typing, options, advance_label)
+	dialogue_view.present_conversation(speaker, text, page_label, typing, options, advance_label, &"resident")
 	_text = dialogue_view.line_label
 	if dialogue_view.close_button.visible: _buttons.append(dialogue_view.close_button)
 	_buttons.append_array(dialogue_view.choice_buttons)
+	_buttons.append_array(dialogue_view.footer_buttons)
 	for button in _buttons:
 		if not button.disabled:
 			button.grab_focus()
 			break
 
-func _render_dialogue(state: Dictionary) -> void:
-	var page: Dictionary = state.page
-	var stamp := "%s:%s:%s" % [state.session_id, state.index, state.typing]
-	if stamp != _page_stamp:
-		_typing_elapsed = 0.0
-		_page_stamp = stamp
-	_label(_body, "%s    %d / %d%s" % [page.speaker, int(state.index) + 1, state.total, " · 回看" if state.replay else ""], 24)
-	_text = _label(_body, page.text, 26)
-	_text.custom_minimum_size.y = 150
-	_text.visible_characters = 0 if state.typing else -1
-	if state.typing:
-		_button("读完这句话", "advance", {"session_id": state.session_id})
-	elif page.has("choices"):
-		for choice in page.choices:
-			_button(choice.text, "choice", {"id": choice.id, "session_id": state.session_id})
-	else:
-		_button("继续" if int(state.index) + 1 < int(state.total) else "听完了", "advance", {"session_id": state.session_id})
-	_button("结束交谈", "back")
-
 func _render_events(events: Array) -> void:
 	if events.is_empty(): _label(_body, "暂时没有故事。")
-	for event in events:
-		var suffix := " · 已完成，可回看" if event.completed else (" · 可以开始" if event.available else " · " + str(event.reason))
-		_button(str(event.title) + suffix, "event", {"id": event.id}, not event.available)
+	for kind in ["personal", "relationship"]:
+		var index := 0
+		for event in events:
+			if event.kind != kind: continue
+			if index == 0: _label(_body, "自己的故事" if kind == "personal" else "两个人的故事", 24)
+			index += 1
+			var title := str(event.title) if event.available else "第 %d 段" % index
+			if kind == "relationship" and not event.available:
+				for person in event.npc_ids:
+					if person == session.npc_id: continue
+					var partner: Dictionary = session.service.npc_snapshot(person)
+					if partner.get("runtime", {}).get("met", false): title = "和" + str(partner.display_name)
+			var status := "回看" if event.completed else ("可以听了" if event.available else str(event.reason))
+			_button(title + "   ·   " + status, "event", {"id":event.id}, not event.available)
 
 func _render_gifts(gifts: Dictionary) -> void:
 	if not gifts.get("ok", false):
@@ -388,39 +341,45 @@ func _render_gifts(gifts: Dictionary) -> void:
 func _render_requests(requests: Array) -> void:
 	if requests.is_empty(): _label(_body, "暂时没有开启的请求，先听听居民的故事吧。")
 	for request in requests:
-		var costs: Array[String] = []
-		for item in request.costs: costs.append("%s × %d" % [session.item_label(item), request.costs[item]])
-		_label(_body, "%s\n%s\n所需：%s" % [request.get("title", request.id), request.get("description", request.get("followup", "")), "、".join(costs)])
-		var completed: bool = request.runtime.status == "completed"
-		_button("已完成" if completed else ("交付物品" if request.can_fulfill else "物品不足或交付端口未就绪"), "request", {"id": request.id}, not request.can_fulfill or completed)
+		_label(_body, request.title, 26)
+		if request.runtime.status == "completed":
+			_label(_body, "第 %d 天已交付。下次再来听听后续吧。" % request.runtime.completed_day)
+			continue
+		_label(_body, request.description)
+		for option in request.options:
+			var text := "交付 · " + str(option.price) if option.available else "%s   /   %s" % [option.price, option.need]
+			_button(text, "request", {"id":request.id, "alternative":option.alternative}, not option.available)
 
 func _render_profile(character: Dictionary) -> void:
 	var profile: Dictionary = character.get("profile", {})
 	if profile.is_empty(): _label(_body, "还没来得及细聊。")
-	_label(_body, "称呼\n" + str(character.get("display_name", session.service.npc_snapshot(session.npc_id).display_name)))
+	_label(_body, "认识一下", 26)
 	for field in [["age_range", "年纪"], ["personality", "性格"], ["past", "以前"],
 		["arrival_reason", "为什么来这里"], ["short_term_wish", "眼下的愿望"],
 		["habit", "平时的习惯"], ["catchphrase", "常说的话"]]:
 		var value := str(profile.get(field[0], ""))
-		if not value.is_empty(): _label(_body, "%s\n%s" % [field[1], value])
+		if not value.is_empty(): _label(_body, "%s   ·   %s" % [field[1], value])
 	# secret_or_regret 属于剧情内容，不作为初次认识时的公开资料。
 	_render_social_notes(character.get("social_notes", []))
 
 func _render_social_notes(notes: Array) -> void:
 	if notes.is_empty(): return
 	_label(_body, "说起大家", 24)
+	var unknown := false
 	for note in notes:
 		var other: Dictionary = session.service.npc_snapshot(str(note.get("npc_id", "")))
 		if not other.get("runtime", {}).get("met", false):
-			_label(_body, "还没认识的人 · 等见过面再聊。")
+			unknown = true
 			continue
-		_label(_body, "%s\n%s" % [other.display_name, note.get("text", "")])
+		_label(_body, "%s   ·   %s" % [other.display_name, note.get("text", "")])
+	if unknown: _label(_body, "还没认识的人 · 等见过面再聊。")
 
 func _render_relationships(edges: Array, events: Array) -> void:
+	var unknown := false
 	for edge in edges:
 		if session.npc_id not in [edge.from, edge.to]: continue
 		if not edge.known:
-			_label(_body, "尚未相识的关系 · 等待了解")
+			unknown = true
 			continue
 		var left: Dictionary = session.service.npc_snapshot(edge.from)
 		var right: Dictionary = session.service.npc_snapshot(edge.to)
@@ -436,3 +395,4 @@ func _render_relationships(edges: Array, events: Array) -> void:
 			_label(_body, "后来商量的办法\n" + str(edge.reconcile))
 		elif not str(edge.get("reconcile", "")).is_empty():
 			_label(_body, "以后怎么办 · 还没听他们说起。")
+	if unknown: _label(_body, "尚未相识的关系 · 等待了解")

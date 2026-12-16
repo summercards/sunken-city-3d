@@ -15,6 +15,9 @@
     "godot/src/save"
   ],
   "verification": [
+    "first-days",
+    "return-ticket",
+    "onboarding",
     "management",
     "framework-modules",
     "framework-integration",
@@ -296,3 +299,29 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-SAVE-R31 | 隔离槽实测不保存工作状态或分支，保存不改变座位及对白；不存在的槽位保留当前页；成功读 v4 档恢复原安全站姿、释放本地对白、用恢复时刻重新决定工作时段。`coffehouse-gameplay` 165/0、`character-space-save` 11/0、`save-boundaries` 180/0，退出均 0。未改保存格式、注册表或正式玩家槽位；不重新签署旧 NPC 存档或所有恢复故障。[验证与范围](../../development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐)。 |
+
+## 2026-12-13 · 新旅程与旧档
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-SAVE-R32 | `SaveGame`、`SaveSchema`、`SnapshotRegistry` 接入 `first_days` v1。缺模块按 inactive 恢复；真实旧档可补默认档案，已有 story/life 却缺档案则拒绝。确认建档失败回滚、未来模块保护、奖励进行中拒存、重复读档不补发及归档重置。 | `first-days`、`save-boundaries`、`save-reset`、`save-corrupt-seed` / `save-protection` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 问候进度与开场检查点
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-SAVE-R33 | 开场未完成仍从已提交的 story 重进；`FirstDays` 只扩展成功事件白名单，拒绝 false 或非法补给。业务提交后再处理提示和自动保存，读档清现场提示。 | `save-boundaries` 190/0、`first-days` 97/0、`return-ticket` 239/0、`save-protection` exit 0；[记录](../../development/2026-12-14_morning.md) |
+
+## 2026-12-14 · 逐字与门口状态不进档
+
+承接 SEA-SAVE-R33。根 v4、首程 v1 不变。加载未完成的 `story` 从加班页重播，使用已登记姓名；不持久化纸片时钟、显示字数、卧室脚位、临时门件或对白。完成和跳过均沿用 `life` 交接，不复制问候进度。日常回归 `save-boundaries` 190/0、`return-ticket` 239/0；动态版 `first-days` 185/0，另在 `visual-avatar` 隔离读档重测鼠标与少动态。见[实测记录](../../development/2026-12-14_papercut.md)。
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 实施与实测 |
+|---|---|
+| SEA-SAVE-R34 | 根 v4、npc v1 和 first_days v1 不变。实测读档不会重开捎信；档案异选不重写原决定。`npc-save` 786/0、seed 557/0、restart 319/0、`save-boundaries` 190/0、`b2-transactions` 165/0；验证目录已隔离。 |
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

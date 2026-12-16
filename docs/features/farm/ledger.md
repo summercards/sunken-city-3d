@@ -18,6 +18,8 @@
     "godot/scenes/props/farm_cell.tscn"
   ],
   "verification": [
+    "first-days",
+    "shore-stride",
     "keyboard-farm-loop",
     "visual-keyboard-farm-loop",
     "keyboard-travel",
@@ -188,3 +190,17 @@ b2-transactions103/0、farming35/0、farm-day-change23/0与modules101/0已PASS/e
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-FARM-R19 | 用原档副本恢复两株旧生菜并核对生长和浇水，太阳房菜箱原作物同步通过核对。 [交付和验证](../../development/2026-11-23_workshop_dock.md#起始种植区与四轮胎护舷)。 |
+
+## 2026-12-13 · 生菜与实际种植位置
+
+| 对应设计条款 | 当前实施状态 | 实测入口 |
+|---|---|---|
+| SEA-FARM-R20 | 按木屋 `home_plot`、工坊六份 `dynamic/` 实例验证。播种和浇水的成功反馈唯一来自 `FarmPlot.acted`，成功事件副本带实际土面。`Farm.growth_applied` 只在实际日生长时发出；重复调用不重发。三次浇水、实际睡眠、满包拒绝、收获再播与相邻格不误操作通过。 | `farming`、`farm-day-change`、`keyboard-farm-loop`、`visual-keyboard-farm-loop`、`first-days` |
+
+[隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-14 · 问好之后
+
+承接 SEA-FARM-R20 的只读投影。豆豆的种植记录与小花荐花查实际品种、首熟、地块与产量。手账保留再生间隔，标明种子来源，雨天不虚报已浇。未改生产生长或收成。`flower-crops` 1233/0、`first-days` 185/0、`npc-integration` 966/0。
+
+[本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)

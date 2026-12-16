@@ -1,0 +1,62 @@
+{
+  "asset_id": "SEA-DIVE-OXYGEN-VENT-001",
+  "name": "海岩补氧裂缝",
+  "domain": "scenes",
+  "asset_key": "oxygen_vent",
+  "feature": "SEA-DIVE",
+  "version": "v001",
+  "stage": "source_and_export_verified",
+  "runtime_acceptance": "visual-reef-trip and dive-supplies passed, 2026-12-13",
+  "source": "art_source/scenes/dive_supplies/v001/oxygen_vent.blend",
+  "source_sha256": "71358f92af846ea9639da519b6847dfc1ed05b8362599fb23b3e41abff91a17f",
+  "source_recipe": "art_source/scenes/dive_supplies/v001/oxygen_vent.py",
+  "component_plan": "art_source/scenes/dive_supplies/v001/oxygen_vent_plan.json",
+  "runtime_path": "godot/assets/models/underwater/dive_supplies/v001/oxygen_vent.glb",
+  "runtime_sha256": "f37fc1224757858cf132d12f83a4842b12d2394fd6d14b1a47a8c95472cfa6e9",
+  "scene": "godot/scenes/underwater/dive_supplies/oxygen_vent.tscn",
+  "script": "godot/src/diving/dive_supplies/oxygen_vent.gd",
+  "shader": "godot/shaders/dive_supplies/oxygen_vent.gdshader",
+  "shader_sha256": "14a34d9066a7c2e1e26f67f8fb67b5d5023279638d58c19b39edf20b8ecaa225",
+  "license": "original_project_geometry_and_procedural_oxygen_bubbles",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "palette_sha256": "6906f7284161e58b5c1733fa00591d309ce8d5b5aac7e458e9679513bd4e50a1",
+  "runtime_palette": "godot/assets/textures/shared/sea_cozy_8x8_512.png",
+  "uv": "PaletteUV",
+  "palette_margin_px": 13,
+  "slots": [
+    "SEA_Matte"
+  ],
+  "components": {
+    "Vent": {
+      "triangles": 4792,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "min": [
+        -1.7,
+        0,
+        -1.283
+      ],
+      "max": [
+        1.702,
+        1.022,
+        1.2
+      ]
+    }
+  },
+  "bubbles": {
+    "count": 104,
+    "mesh": "shared billboard quad",
+    "stop_fade_s": 1.4
+  },
+  "roll_back": "Remove visual instance and its interaction from dive scene.",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DIVE-OXYGEN-VENT-001",
+  "prefab": "godot/scenes/underwater/dive_supplies/oxygen_vent.tscn",
+  "prefab_sha256": "a753ff1f32fd4a6e564c8903b50c64514ce6c843a811d69a8851ba63b97b8632",
+  "script_sha256": "3209a1e68aa066fa2c96ed68dc66ac142dfa5c86f3210474911789fb98c9eb49",
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none"
+}

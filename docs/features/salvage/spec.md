@@ -17,7 +17,7 @@
 |---|---|
 | SEA-SALVAGE-R01 | 下钩深度、收线张力和准确度决定结果；断线和主动取消有明确结束语义。 |
 | SEA-SALVAGE-R02 | 奖励与冷却只在结算点提交，反复触发不能领取多次。 |
-| SEA-SALVAGE-R03 | 没有种子和海贝时仍可用打捞获取基础建设材料。 |
+| SEA-SALVAGE-R03 | 没有种子和瓶盖时仍可用打捞获取基础建设材料。 |
 | SEA-SALVAGE-R04 | 结算冷却由独立服务拥有；恢复相对剩余时间，不在表现层重复发奖。 |
 
 ## 所有者、接口与数据
@@ -55,3 +55,9 @@
 commit_salvage_result(now,haul)返回详情 `{ok,added,overflow,reason}`；last_result返回副本，overflow为整笔未入账奖励，不是允许部分丢弃。receive_all回调可返回bool或含ok/reason字典；这里不是要求Inventory.add_all改返回类型。只在整笔入账成功后提交16秒冷却并发salvage_ready，拒绝不耗冷却；is_busy覆盖入账→冷却→事件，阻止同步重入和中间保存。旧caller可继续commit_salvage，仅返回实际added，拒绝为空；生产NPC反馈取详细结果，不按预期奖励虚报。
 
 SeaProps复合箱使用自己的receive_all和目标提交锁，单资源legacy give兼容边界不能混称为salvage旧give被接受。根v4/salvage.left不变，状态不升级；0/1/2格、复合奖励及未决证据见[B2主记录](../../development/2026-11-13_engine_deep_audit.md#b2-业务事务与空间修复最终回填2026-11-14)。
+
+## 2026-12-14 · 问好之后
+
+| 条款 ID | 规则与验收 |
+|---|---|
+| SEA-SALVAGE-R05 | 阿海的标准委托预览与实际交付使用同一标准打捞清单；预检整包，成交以原子端口实际返回为准，冷却按真实剩余秒数刷新。与玩家亲自操作绞盘的收获判定分开。 |

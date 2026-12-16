@@ -63,11 +63,9 @@ func body_contract() -> void:
 		for build in [0.0,.5,1.0]:
 			actor.apply_avatar(Support.profile({"body_type":kind},{"body_build":build}))
 			actor._reset_action_pose()
-			var pelvis: MeshInstance3D=actor.body_pivot.get_node("AvatarBody/Pelvis")
-			var solid:=Support.shirt_solid(pelvis,actor.body_pivot)
-			var shirt: MeshInstance3D=actor.body_pivot.get_node("AvatarBody/Shirt")
-			var shirt_solid:=Support.shirt_solid(shirt,actor.body_pivot)
-			check(solid.bounds.end.y>shirt_solid.bounds.position.y+.02*k,"pelvis overlaps shirt hem "+kind+str(build))
+			var regions: Dictionary = actor.limb_skinning.body_surface_data().regions
+			var hem: PackedInt32Array = regions.Shirt.hem
+			check(hem.size()==32 and hem==regions.Pelvis.hem and Array(hem).all(func(index): return regions.Shirt.ids.has(index) and regions.Pelvis.ids.has(index)),"shared waist "+kind+str(build))
 			for limb in ["arm.L","arm.R"]:
 				var data: Dictionary=actor.limb_skinning.surface_data(limb)
 				var points: PackedVector3Array=actor.limb_skinning.deformed_points(limb)
@@ -76,18 +74,14 @@ func body_contract() -> void:
 					if ring.distance>=.005*k and ring.distance<=.115*k: centers.append(ring_center(points,ring))
 				var error:=0.0
 				for c in centers: error=maxf(error,c.distance_to(Geometry3D.get_closest_point_to_segment(c,centers[0],centers[-1])))
-				check(error<.001,"actual upper-arm centreline straight "+limb+kind+str(build)+" err="+str(error))
-				var contact:=0
-				for i in points.size():
-					if data.uv2[i].x>=-.01*k and data.uv2[i].x<.025*k and Support.shirt_depth(points[i],shirt_solid)>.0005*k: contact+=1
-				check(contact>3,"actual sleeve overlaps torso socket "+limb+kind+str(build)+" contacts="+str(contact))
-			for limb in ["leg.L","leg.R"]:
-				var data: Dictionary=actor.limb_skinning.surface_data(limb)
-				var points: PackedVector3Array=actor.limb_skinning.deformed_points(limb)
-				var contact:=0
-				for i in points.size():
-					if data.uv2[i].x<=.025*k and Support.shirt_depth(points[i],solid)>.001*k: contact+=1
-				check(contact>12,"actual thigh attached inside pelvis "+limb+kind+str(build)+" contacts="+str(contact))
+				check(centers.size()>=3 and error<.001,"actual upper-arm centreline straight "+limb+kind+str(build)+" err="+str(error))
+			for limb in actor.limb_skinning.limb_ids():
+				var region: Dictionary = regions[limb]
+				var trunk: Dictionary = regions.Shirt if limb.begins_with("arm") else regions.Pelvis
+				var shared := 0
+				for index in region.port:
+					if trunk.ids.has(index) and region.ids.has(index): shared+=1
+				check(shared==24,"shared torso boundary "+limb+kind+str(build))
 	# Independent sliders alter the actual mesh while leaving other axes intact.
 	for id in ["head_width","arm_girth","leg_length"]:
 		var samples: Array=[]
@@ -118,9 +112,9 @@ func body_contract() -> void:
 		var points: PackedVector3Array=actor.limb_skinning.deformed_points(limb)
 		var near:=Vector3.ZERO; var far:=Vector3.ZERO
 		for ring in data.rings:
-			if absf(float(ring.distance)-.005*k)<.00001: near=ring_center(points,ring)
-			if absf(float(ring.distance)-.025*k)<.00001: far=ring_center(points,ring)
-		var socket:=near-(far-near)*.25
+			if absf(float(ring.distance)-.05*k)<.00001: near=ring_center(points,ring)
+			if absf(float(ring.distance)-.08*k)<.00001: far=ring_center(points,ring)
+		var socket:=near-(far-near)*(.05/.03)
 		check(absf(absf(socket.x)-.145*k)<.015*k,"red-line actual socket horizontal "+limb+" x="+str(socket.x))
 		check(absf(socket.y-.741*k)<.010*k,"red-line actual socket lowered "+limb+" y="+str(socket.y))
 		for ring in data.rings:

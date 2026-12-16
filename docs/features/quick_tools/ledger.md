@@ -17,7 +17,8 @@
   ],
   "verification": [
     "quick-tools",
-    "visual-quick-tools"
+    "visual-quick-tools",
+    "visual-formal-surface-handoff"
   ]
 }
 ```
@@ -51,3 +52,7 @@
 - 2026-11-12：创建独立规格与账本；登记 R01–R10，状态 `partial`，verification 使用 `quick-tools`、`visual-quick-tools`，等待主线程测试回填。
 - 2026-11-12 加固回填前修订：纠正自动航线与手动驾驶减速、手摆场景资源与运行时节点的口径；R01/R06承接 duplicate Alt/echo、会话 token、取消退场及读档立即失效加固，补记失败过程与 final-d51e92 加固前证据；当时release待主线程最终复验，未运行sync/测试。
 - 2026-11-12 最终验收回填：据release-913ecd正式报告登记8入口PASS、116/0与266/0等实际结果及30张PNG产出，逐R行替换已覆盖项的待主测，保留未覆盖依赖边界；状态更新为implemented（已实现待完整验收），用户最终美术确认/手柄/各体型仍pending。人工目检限主线程已审图片；全局sync/check最终结果待主线程独立补充，本次不运行sync/测试。
+
+## 2026-12-13 · 首航的潜水入口
+
+承接 SEA-QUICKTOOLS-R09。`visual-formal-surface-handoff` 实窗从船上按 Alt、数字 2 进入真实海底，点击上浮回船。未执行旧快捷环全套或完整钓获链。[实测与范围](../../development/2026-12-13_homecoming.md)。

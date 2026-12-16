@@ -43,7 +43,7 @@ func configure(actor, id: String) -> void:
 			_lantern(_cloth_mount(actor, f, "LampBadge", -.065, true))
 			_book(_cloth_mount(actor, f, "ArchiveBook", -.08, false))
 		"petal_visor":
-			_visor(_mount(actor.hat, "PetalVisor", Vector3(0,.243,.20), false))
+			_visor(_mount(actor.hat, "PetalVisor", Vector3.ZERO, false))
 			_shears(_cloth_mount(actor, f, "PruningShears", -.085, false))
 		"stock_clip":
 			_clip(_cloth_mount(actor, f, "CargoTagClip", -.065, true))
@@ -94,13 +94,13 @@ func _mesh(parent: Node3D, id: String, mesh: Mesh, color: Color, pos: Vector3, s
 	parent.add_child(node)
 	return node
 
-func _blob(p: Node3D, id: String, c: Color, pos: Vector3, size: Vector3) -> void:
+func _blob(p: Node3D, id: String, c: Color, pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> void:
 	var mesh := SphereMesh.new()
 	mesh.radius = 1.0
 	mesh.height = 2.0
 	mesh.radial_segments = 20
 	mesh.rings = 12
-	_mesh(p,id,mesh,c,pos,size)
+	_mesh(p,id,mesh,c,pos,size,rot)
 
 func _box(p: Node3D, id: String, c: Color, pos: Vector3, size: Vector3, rot := Vector3.ZERO) -> void:
 	var mesh := BoxMesh.new()
@@ -244,13 +244,18 @@ func _book(p: Node3D) -> void:
 	_box(p,"BookRetainer",LEATHER,Vector3(.018,-.030,.071),Vector3(.017,.155,.009))
 
 func _visor(p: Node3D) -> void:
-	# 在现有bucket檐上接五片花瓣；不另造穿过头颅的帽盘。
+	# Five overlapping petals follow the sloping front arc of the canvas brim.
 	for i in 5:
-		var x := (i-2)*.072
-		var z := .075-.025*absf(i-2)
-		_blob(p,"Petal%d"%i,ROSE.lightened(.035*(i%2)),Vector3(x,0,z),Vector3(.058,.016,.117))
-		_line(p,"PetalSeam%d"%i,PAPER,Vector3(x,.016,z-.025),Vector3(x,.016,z+.068),.0015)
-	_line(p,"VisorBinding",ROSE.darkened(.2),Vector3(-.185,-.005,-.010),Vector3(.185,-.005,-.010),.009)
+		var a := (i-2)*.258
+		var radial := Vector3(sin(a),0,cos(a))
+		var base := radial*.264 + Vector3.UP*(.162-.008*absf(a))
+		var tip := radial*.357 + Vector3.UP*(.131-.014*absf(a))
+		var center := (base+tip)*.5
+		_blob(p,"Petal%d"%i,ROSE.lightened(.065*(i%2)),center,Vector3(.048,.012,.057),Vector3(.32,a,0))
+		_line(p,"PetalSeam%d"%i,PAPER,base.lerp(tip,.22)+Vector3.UP*.012,base.lerp(tip,.80)+Vector3.UP*.012,.0015)
+		if i>0:
+			var previous := Vector3(sin(a-.258)*.264,.162-.008*absf(a-.258),cos(a-.258)*.264)
+			_line(p,"VisorBinding%d"%i,ROSE.darkened(.2),previous,base,.006)
 
 func _shears(p: Node3D) -> void:
 	_tab(p)

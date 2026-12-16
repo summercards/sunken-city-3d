@@ -130,6 +130,10 @@ func run() -> void:
 	await press(KEY_ENTER)
 	ok(bag.count("flower_seed_blue") == 3 and bag.count("coins") == coins_before - 24, "真实购买扣款并入包")
 	ok(panel._feedback.text.contains("已购入") and panel.is_open(), "购买反馈可读且不关店")
+	var receipt: Label = panel._feedback
+	var style := receipt.get_theme_stylebox("normal") as StyleBoxFlat
+	ok(receipt.is_visible_in_tree() and style != null and style.bg_color.a > 0.95 and style.bg_color.get_luminance() - receipt.get_theme_color("font_color").get_luminance() > 0.45, "购买反馈有独立高对比纸底")
+	ok(not receipt.get_global_rect().intersects(panel._wallet.get_global_rect()) and not receipt.get_global_rect().intersects(panel._close_button.get_global_rect()), "成交回执不遮挡余额和关闭键")
 	await shot("purchase")
 
 	panel.close()

@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Only explicit character dialogue uses this bottom panel. System notices use HUD.toast.
 ## Supports single lines and multi-line narrative sequences with indie typewriter reveal.
 signal closed
+signal page_shown(index: int)
 signal conversation_advance
 signal conversation_option(action: String, payload: Dictionary)
 const Cozy = preload("res://src/ui/cozy_ui.gd")
@@ -22,6 +23,8 @@ var conversation_owner: StringName = &""
 var choice_panel: PanelContainer
 var choice_buttons: Array[Button] = []
 var _choice_body: VBoxContainer
+var _footer: HBoxContainer
+var footer_buttons: Array[Button] = []
 
 func is_blocking() -> bool:
 	return not conversation_mode and is_instance_valid(panel) and panel.visible and _queue.size() > 1
@@ -73,9 +76,10 @@ func _ready() -> void:
 	line_label.add_theme_font_size_override("font_size", 24)
 	line_label.add_theme_color_override("font_color", Cozy.INK)
 	body.add_child(line_label)
-	var footer := HBoxContainer.new()
-	footer.alignment = BoxContainer.ALIGNMENT_END
-	body.add_child(footer)
+	_footer = HBoxContainer.new()
+	_footer.alignment = BoxContainer.ALIGNMENT_END
+	_footer.add_theme_constant_override("separation", 12)
+	body.add_child(_footer)
 	close_button = Button.new()
 	close_button.text = "继续"
 	close_button.custom_minimum_size = Vector2(126, 40)
@@ -88,7 +92,7 @@ func _ready() -> void:
 	close_button.add_theme_stylebox_override("hover", Cozy.surface(Cozy.GOLD, 18))
 	close_button.add_theme_stylebox_override("pressed", Cozy.surface(Cozy.MINT, 18))
 	close_button.pressed.connect(_advance)
-	footer.add_child(close_button)
+	_footer.add_child(close_button)
 	choice_panel = PanelContainer.new()
 	choice_panel.name = "ConversationChoices"
 	choice_panel.set_meta("cozy_skip", true)
@@ -133,7 +137,8 @@ func present_conversation(speaker: String, text: String, page: String, typing: b
 	if _reveal_tween and _reveal_tween.is_valid(): _reveal_tween.kill()
 	if _entry_tween and _entry_tween.is_valid(): _entry_tween.kill()
 	_queue.clear()
-	_input_shield.show()
+	# 居民自己的全屏 NpcOverlay 在 HUD 下方拦截世界输入，不能再把右下角的关闭键盖住。
+	_input_shield.visible = owner != &"resident"
 	panel.custom_minimum_size.x = 880
 	line_label.custom_minimum_size.x = 816
 	panel.reset_size()
@@ -145,6 +150,7 @@ func present_conversation(speaker: String, text: String, page: String, typing: b
 	close_button.set_meta("npc_action", "advance")
 	close_button.visible = options.is_empty()
 	choice_buttons.clear()
+	_clear_footer()
 	for child in _choice_body.get_children():
 		_choice_body.remove_child(child)
 		child.queue_free()
@@ -154,24 +160,37 @@ func present_conversation(speaker: String, text: String, page: String, typing: b
 		button.text = str(option.text)
 		button.set_meta("npc_action", str(option.action))
 		button.set_meta("npc_payload", option.get("payload", {}).duplicate(true))
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.custom_minimum_size = Vector2(216, 42)
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var secondary: bool = option.get("footer", false)
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.custom_minimum_size = Vector2(126, 40) if secondary else Vector2(216, 42)
+		if not secondary:
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.add_theme_font_override("font", _font)
-		button.add_theme_font_size_override("font_size", 22)
+		button.add_theme_font_size_override("font_size", 20 if secondary else 22)
 		for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			button.add_theme_color_override(key, Cozy.INK)
-		button.add_theme_stylebox_override("normal", Cozy.surface(Color(0,0,0,0), 16))
+		button.add_theme_stylebox_override("normal", Cozy.surface(Color("#eee8d5") if secondary else Color.TRANSPARENT, 16))
 		button.add_theme_stylebox_override("hover", Cozy.surface(Cozy.GOLD, 16))
 		button.add_theme_stylebox_override("focus", Cozy.surface(Cozy.GOLD, 16))
 		button.pressed.connect(func(): conversation_option.emit(str(option.action), option.get("payload", {})))
-		_choice_body.add_child(button)
-		choice_buttons.append(button)
-	choice_panel.visible = not options.is_empty()
+		if secondary:
+			_footer.add_child(button)
+			footer_buttons.append(button)
+		else:
+			_choice_body.add_child(button)
+			choice_buttons.append(button)
+	choice_panel.visible = not choice_buttons.is_empty()
 	panel.modulate.a = 1.0
 	panel.show()
 	_place()
 	_place.call_deferred()
+
+func _clear_footer() -> void:
+	for button in footer_buttons:
+		_footer.remove_child(button)
+		button.queue_free()
+	footer_buttons.clear()
 
 func _panel_input(event: InputEvent) -> void:
 	if conversation_mode and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -183,6 +202,7 @@ func show_line(speaker: String, text: String) -> void:
 	show_sequence([{"speaker": speaker, "text": text}])
 
 func show_sequence(lines: Array) -> void:
+	_clear_footer()
 	conversation_mode = false
 	conversation_owner = &""
 	choice_panel.hide()
@@ -223,6 +243,7 @@ func _present_current() -> void:
 	var current: Dictionary = _queue[_index]
 	speaker_label.text = "✦  " + str(current.speaker)
 	line_label.text = str(current.text)
+	page_shown.emit(_index)
 	var total := _queue.size()
 	page_label.text = ("%d / %d" % [_index + 1, total]) if total > 1 else ""
 	close_button.text = "下一步 ▸" if _index + 1 < total else "开始生活" if total > 1 else "继续"
@@ -257,6 +278,7 @@ func close_line() -> void:
 	if _entry_tween and _entry_tween.is_valid(): _entry_tween.kill()
 	line_label.visible_ratio = 1.0
 	_queue.clear()
+	_clear_footer()
 	_index = 0
 	panel.hide()
 	choice_panel.hide()

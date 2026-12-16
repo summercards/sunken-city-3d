@@ -1,0 +1,163 @@
+extends RefCounted
+## Stateless adapter for the five professions. Only the respective injected
+## service can price, debit or deliver. No world nodes, modal or save state.
+const Catalog = preload("res://src/npc/npc_catalog.gd")
+const Items = preload("res://src/inventory/item_db.gd")
+const Scope = preload("res://src/core/play_scope.gd")
+const HOME := "home_cabin"
+const COMMANDS := {
+	"ship":["upgrade_ship"], "salvage":["do_salvage"], "building":["upgrade_home", "open_building"],
+	"cultivation":["open_plant", "shop_general", "shop_flower"], "archive":["open_events", "replay_event"]
+}
+var _residents
+var _bag
+var _farm
+var _ship
+var _construction
+var _salvage
+var _clock: Callable
+var _depth: Callable
+
+func _init(residents, bag, farm, ship, construction, salvage, clock: Callable, depth: Callable) -> void:
+	_residents = residents
+	_bag = bag
+	_farm = farm
+	_ship = ship
+	_construction = construction
+	_salvage = salvage
+	_clock = clock
+	_depth = depth
+
+func query(action: String) -> Dictionary:
+	var id := Catalog.provider_of(action)
+	if id.is_empty() or not COMMANDS.has(action): return {"ok":false, "reason":"找不到这份工作"}
+	var npc := Catalog.snapshot_npc(id)
+	var result := {"ok":true, "display_name":npc.display_name, "role":npc.role}
+	match action:
+		"ship":
+			var maxed: bool = _ship.maxed()
+			var cost: Dictionary = {} if maxed else _ship.ship_cost().duplicate()
+			result.merge({"ship_level":_ship.ship_level, "maxed":maxed, "cost":cost, "item_labels":_labels(cost),
+				"description":"我把价钱和用料一块儿写了。想清楚再动工，不着急。" if not maxed else "船已经收拾到最好了。剩下的航程交给你。",
+				"can_execute":_ship.can_upgrade_ship(), "reason":"" if maxed else _ship.construction_missing_text(cost)})
+		"salvage":
+			var now := float(_clock.call())
+			var haul: Dictionary = _salvage.standard_haul()
+			var fits: bool = _bag.can_add_all(haul)
+			var ready: bool = _salvage.can_salvage(now)
+			result.merge({"cooldown_left":_salvage.salvage_cooldown_left(now), "can_execute":ready and fits,
+				"description":"这趟能分出%s。先腾好地方，我再给你搬。" % _items(haul),
+				"reason":"绞盘还在收线。" if not ready else ("" if fits else "背包放不下这一整份，先腾点地方吧。")})
+		"cultivation": result.merge(_crop_advice())
+		"building": result.merge(_quote_home())
+		"archive":
+			var records := []
+			for event in _residents.list_events():
+				if not event.completed: continue
+				var names := PackedStringArray()
+				for person in event.npc_ids: names.append(Catalog.snapshot_npc(person).display_name)
+				records.append({"id":event.id, "npc_id":event.npc_ids[0], "completed":true, "title":event.title,
+					"byline":"   /   %s · 第 %d 天" % ["、".join(names), event.record.day]})
+			result.merge({"events":records, "description":"等你听完谁的故事，我就在这里夹一张书签。" if records.is_empty() else "纸页能翻回去。再选个别的回答也好，当年那句话我替你留着。"})
+	return result
+
+## Read-only replies for the two shops. The caller supplies their open catalog,
+## never price or purchase authority. Use the player's actual bag and growing days.
+func counter_tip(shop: Dictionary) -> String:
+	if not shop.get("enabled", false): return ""
+	if shop.get("kind") == "flower":
+		var quickest := ""
+		var days := 0
+		for product in shop.products:
+			if not product.has("crop_id"): continue
+			var duration: int = _farm.grow_days(product.crop_id)
+			if quickest.is_empty() or duration < days:
+				days = duration
+				quickest = _farm.crop_name(product.crop_id)
+		return "想早点看见花？试试%s，照你现在的种法，浇足 %d 天就能开。" % [quickest, days] if not quickest.is_empty() else ""
+	if shop.get("kind") == "general":
+		for request in _residents.list_requests():
+			if request.runtime.status != "open" or request.can_fulfill or not _residents.has_talked(request.npc_id): continue
+			for product in shop.products:
+				if not request.costs.has(product.item): continue
+				var amount := int(request.costs[product.item]) - int(_bag.count(product.item))
+				if amount > 0: return "我帮你对过货单了。给%s的%s还差 %d 份，店里有，不急着买。" % [Catalog.snapshot_npc(request.npc_id).display_name, product.label, amount]
+		var left: int = _bag.capacity() - _bag.slots_used()
+		return "你包里还有 %d 个空格。要给人捎东西，留一格在手边。" % left if left > 0 else "你包里的格子都占了。能叠的还能叠，添新东西前可得先腾一格。"
+	return ""
+
+func _labels(cost: Dictionary) -> Dictionary:
+	var result := {}
+	for item in cost: result[item] = Items.label(item)
+	return result
+
+func _items(amounts: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for item in amounts: parts.append("%s ×%d" % [Items.label(item), amounts[item]])
+	return "、".join(parts)
+
+func _crop_advice() -> Dictionary:
+	var dry := 0
+	var ready := 0
+	var empty := 0
+	for row in _farm.plot_specs():
+		if not Scope.zone_enabled(row.zone) or _farm.access_reason(row.id) != "": continue
+		if _farm.is_dry(row.id): dry += 1
+		elif _farm.phase(row.id) == "ready": ready += 1
+		elif _farm.is_empty(row.id): empty += 1
+	var advice := "浇过的就让它睡一觉，明早再看。"
+	if dry > 0: advice = "先给那 %d 格干土浇水，水壶还剩 %d 份。" % [dry, _farm.watering_can]
+	elif empty > 0: advice = "还空着 %d 格。先挑一包手边有的种子吧。" % empty
+	if ready > 0: advice = "有 %d 格可以收啦！记得给背包留点位置。" % ready + (advice if dry > 0 else "")
+	var crops := []
+	for id in _farm.crop_definitions():
+		var crop: Dictionary = _farm.crop_def(id)
+		crops.append({"display_name":"%s种子 ×%d" % [crop.name, _bag.count(crop.seed)],
+			"growth_text":"%d 个浇水日" % _farm.grow_days(id), "status_text":"首收 " + _items(_farm.yield_of(id))})
+	return {"crops":crops, "description":advice, "flower_vendor":not Catalog.provider_of("shop_flower").is_empty()}
+
+func _quote_home() -> Dictionary:
+	var level: int = _construction.site_level(HOME)
+	var working: bool = _construction.is_building(HOME)
+	var maxed: bool = _construction.site_maxed(HOME)
+	var cost: Dictionary = {} if working or maxed else _construction.site_next_cost(HOME).duplicate()
+	var reason := ""
+	if maxed: reason = "一楼三房已建成。Lv.4 二楼与外观、Lv.5 海底房间尚未开放。"
+	elif not working: reason = _construction.construction_missing_text(cost)
+	var description := "我把一楼往后扩，原来的家具和摆件不用动。" if level == 1 else "再接出阅读室和手作间，两扇门从主卧进去。"
+	return {"description":"一楼三间房都做好了。还想搭个水上平台的话，翻翻手册。" if maxed else description,
+		"home_level":level, "coins":_bag.count("coins"), "cost":cost, "item_labels":_labels(cost),
+		"seconds":_construction.site_build_seconds(HOME), "next_room_depth":_depth.call(level + 1) if _depth.is_valid() and not maxed else 0.0,
+		"working":working, "seconds_left":_construction.site_work_left(HOME),
+		"can_execute":_depth.is_valid() and not working and not maxed and reason.is_empty(),
+		"reason":reason if _depth.is_valid() else "木屋室内暂不可扩建。"}
+
+func commission_salvage() -> Dictionary:
+	var result: Dictionary = _salvage.commit_salvage_result(_clock.call(), _salvage.standard_haul())
+	if result.ok: result.message = "打捞整理完成 · " + _items(result.added)
+	return result
+
+func execute(action: String, command: Dictionary, panel: Dictionary, navigate: Callable) -> Dictionary:
+	var id := str(command.get("id", ""))
+	var npc := str(command.get("npc_id", ""))
+	if not panel.get("open", false) or not panel.get("busy", false) or panel.get("npc_id") != npc or panel.get("action_id") != action \
+		or npc.is_empty() or Catalog.provider_of(action) != npc or id not in COMMANDS.get(action, []):
+		return {"ok":false, "reason":"请从这位邻居的服务页重新选择。"}
+	match id:
+		"upgrade_ship":
+			if panel.view.get("ship_level") != _ship.ship_level: return {"ok":false, "reason":"船级变了，请重新看一下用料。"}
+			var upgraded: Dictionary = _ship.upgrade_ship()
+			if upgraded.ok: upgraded.message = "船修好啦！现在是 Lv.%d。" % upgraded.level
+			return upgraded
+		"do_salvage": return commission_salvage()
+		"upgrade_home":
+			var level := int(command.get("expected_level", 0))
+			if not _depth.is_valid() or level < 1 or panel.view.get("home_level") != level: return {"ok":false, "reason":"请重新查看扩建报价。"}
+			var order: Dictionary = _construction.begin_site_upgrade(HOME, level)
+			if order.ok: order.message = "料收齐了，我这就开工。完工后回木屋看看。"
+			return order
+		"replay_event":
+			var event := Catalog.get_event(str(command.get("event_id", "")))
+			if event.is_empty() or command.get("event_npc_id") != event.npc_ids[0] or not _residents.has_record(event.id):
+				return {"ok":false, "reason":"这段故事尚未收录。"}
+	return navigate.call(id, command)

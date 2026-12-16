@@ -29,6 +29,8 @@
     "tools/blender/underwater_seaweed/make_seaweed_atlas.py",
     "godot/tools/build_seabed_sand.gd",
     "godot/tools/build_fish_paths.gd",
+    "godot/tools/tideward_review.gd",
+    "godot/tests/test_home_single_fish.gd",
     "godot/tools/_probe_fish_schools.gd",
     "godot/tools/_probe_fish_color.gd",
     "godot/tools/_probe_fish_sweep.gd",
@@ -48,15 +50,29 @@
     "godot/tools/_probe_moss_bury.gd",
     "godot/tools/_probe_wall_growth.gd",
     "godot/tools/_probe_wall_clearance.gd",
-    "godot/tests/test_sunroom_ambience.gd"
+    "godot/tests/test_sunroom_ambience.gd",
+    "art_source/items/tide_capture/v001/reef_speargun",
+    "godot/scenes/components/items/tide_capture/v001/reef_speargun.tscn",
+    "godot/tests/test_first_dive.gd",
+    "godot/tests/test_reef_trip.gd",
+    "godot/tests/test_capture_outfit.gd",
+    "godot/tests/test_tide_interface.gd"
   ],
   "verification": [
+    "visual-first-dive",
+    "visual-reef-trip",
+    "visual-capture-outfit",
+    "visual-diver-touch",
+    "visual-tide-interface",
+    "dive-supplies",
     "dive-control",
     "visual-dive-control",
     "dive-transition",
     "visual-dive-transition",
     "sunroom-collision",
     "sunroom-ambience",
+    "visual-home-single-fish",
+    "visual-tideward",
     "visual-sunroom-fish-schools",
     "visual-sunroom-fish-color",
     "visual-sunroom-seaweed-wall",
@@ -623,3 +639,103 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 - **沙地苔藓 357 / 360 株被沙埋掉**：「脚下有没有看得见的沙」那一项查不出这个（苔藓贴着铺装、沙在它头顶 0.09 m 时那一项是绿的）。→ 根落沙面 + 新增「根不低于沙面」断言（R124）。
 
 未完成边界：同上一节全部保留（未接旧九图、不参与捕鱼/图鉴/存档、无性能实测、沙斑内部 609 个点、跨群鱼偶发擦身而过）。新增两条：巨藻与苔藓只有 6 丛 / 10 丛，是否需要再加要等玩家实际观感；巨藻 20–32 m 的摆幅是按长海带相对摆幅等比放大的，没有单独做流体手感标定。
+
+## 2026-12-13 家园海底旧社区重制
+
+旧城本地布局更换全部 423 个模型实例，独立重做木屋水下基座。原手摆变换和潜水深度保留。75 栋建筑中 27 栋开放、48 栋封闭，另有 3 个小亭。原有跨地图组件继续服务其他区域。美术流程、验证口径和视频见[开发记录](../../development/2026-12-13_tideward.md)。
+
+## 2026-12-13 沙床、海草群落和近岸动物
+
+家园新增 12 条近底及沿街鱼群路线、36 只沙蟹与 2,394 个低草、扇藻、褐藻和礁石实例。沙纹和建筑积沙统一，水体灯光保持原配置。见[生态验收](../../development/2026-12-13_tideward.md#生态验收)。
+
+## 2026-12-13 珍珠沙路 · 珊瑚与光照试版
+
+保留 120 米可游深度、波纹范围和分层衰减边界。新增 172 组珊瑚与阶状礁石，按沙层采样，保留螃蟹和采集物周围净空。详见[参数与验收](../../development/2026-12-13_pearl.md)。
+
+## 2026-12-13 蓝灰社区与珊瑚受光
+
+阳光房下方六层空廊封闭，探索楼入口全保留。建筑共用图集更新为低对比蓝灰窗墙，屋顶采用分枝、海扇和层片造型。光照参数及实机证据见[本轮记录](../../development/2026-12-13_blue_harbour.md)。
+
+## 2026-12-13 浅海日光与鱼群
+
+建筑按表面水深接受折射日光，焦散接受屋檐遮挡。上层楼群增设 17 丛珊瑚、9 条鱼群路线及 3 只海龟。保留水面范围和水深边界。详见[同机位对照、参数和验收](../../development/2026-12-13_daylight.md)。
+
+## 2026-12-13 鱼群受光
+
+家园游鱼移除常亮补色，使用带阴影的日照、鱼鳞角度反光及潜水头灯。仅近景鱼群投影。详见[受光参数与黑底测试](../../development/2026-12-13_fish_light.md)。
+
+## 2026-12-13 室内探索和采集物
+
+更新 11 套建筑室内与 26 个固定采集点。家园海底采用独立的拾取展示尺寸。详见[动线、参数和验收](../../development/2026-12-13_exploration.md)。
+
+## 2026-12-13 沉没后的陈设
+
+旧市场去除对称布局，调整室内家具、街边设施与采集物的倾覆姿态。保留 27 栋探索动线。见[参数与实机检查](../../development/2026-12-13_drift.md)。
+
+## 2026-12-13 单鱼捕捉和三声贝
+
+| 编号 | 实现 | 验证 |
+| --- | --- | --- |
+| SEA-DIVE-R126 | 家园 46 条环境路径按单鱼展示，十只交互生物各用自己的发现记录。取代家园 R96、R110、R114 的密集鱼群要求。 | visual-home-single-fish 828 次抽查、sunroom-ambience 640 项和 sunroom-underwater 131 项通过。 |
+| SEA-DIVE-R127 | 以网内实际鱼数结算，单鱼不倍增。 | visual-reef-trip 59 项通过，包含两种鱼交错入网、单鱼入网、容量拒收和取消。 |
+| SEA-DIVE-R128 | 鲸鳐预警、躲避、铃网环配合和三声贝宝箱。 | 实机验证受击、打断、错序恢复、开盖和重复领奖拒绝。 |
+| SEA-DIVE-R129 | 新装备与七段动作接入原角色。 | 装备独立检查 41 项通过。完整记录见 [本次制作和验收](../../development/2026-12-13_reef_trip.md)。 |
+
+## 2026-12-13 原地拾取与潜次补给
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R130 | 命中和实际拾取分开，每条鱼独立结算。 | visual-reef-trip 109 项通过，验证远处不可拾取、命中停留、苏醒、逐条入包和声贝近取。 |
+| SEA-DIVE-R131 | 四裂缝、六补给箱、两种强化和氧气瓶。 | dive-supplies 19 项通过，实际返航后再次入水，临时道具全部清空。 |
+| SEA-DIVE-R132 | 真实地板检测、接触姿态和交互动作。 | visual-diver-touch 32 项通过，整段复核见 [验收记录](../../development/2026-12-13_dive_salvage.md)。 |
+
+## 2026-12-13 潜水界面与点选
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R133 | 潜水界面采用单色剪影与高明度彩色底板、气泡氧气条和独立暂停卡。 | 检查低氧、实际头灯状态、暂停、返航和三种窗口尺寸。 |
+| SEA-DIVE-R134 | 场景标记支持点选靠近、再次点击执行，工具共用键鼠命令。 | 实机验证点击目标、实际导航、到达未入包、确认拾取、开箱和补氧。 |
+| SEA-DIVE-R135 | 八格电包改用按需展开、物件预览和丢弃确认。 | visual-tide-interface 99 项通过，含取消丢弃及库存扣除。[录像和验证记录](../../development/2026-12-13_tide_interface.md) |
+
+## 2026-12-13 游向与家园单次命中
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R136 | 以实际位移决定游向，逐帧重建躯干姿态，装备只叠加局部动作。主动倒蹼保留，点选路线或自动上浮接手时退出倒游。 | `visual-diver-touch` 56 项、`visual-capture-outfit` 41 项通过。七段连续 497 帧，垂直下潜转平游最大单帧转角由 179.58° 降至 4.41°。 |
+| SEA-DIVE-R137 | 空手点鱼或对准按 J 即出环。三工具一次有效命中，逐只闪圈、响提示音、六种生物各自反应。点空水仍导航；点远处手形只靠近，近身确认才入包。 | `visual-reef-trip` 106 项、`visual-tide-interface` 107 项通过，覆盖双鱼同网、水母伞部点选与侧标、苏醒、合堆、容量和同日重建。 |
+| SEA-DIVE-R138 | 家园声呐只列九只生物和三声贝遗迹。移除家园鲸鳐遭遇和连用工具条件，保留组件，其他海域未投放。 | 原遭遇位置持具不触发战斗或额外扣氧；声贝可独立解谜并近取珍珠。`visual-home-single-fish` 46 路 828 个样本、`dive-supplies` 19 项通过。 |
+
+以上入口退出码均为 0。原故障、复测、截图与未测范围见[游向和捕鱼实机记录](../../development/2026-12-13_simple_reef_and_swim.md)。
+
+## 2026-12-14 家园景观鱼群恢复
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R139 | 纠正 R126、R138 的景观单尾限制。`FishPaths` 按日光版恢复 46 路、17 种、442 群、4,188 尾，不进入可捕目标集合。4 条旧求解路线绕行，另 7 条只平移群心；金色观赏鱼在浅层减少鳞面反光，不补自发光。 | `sunroom-ambience` 733 项，`visual-home-single-fish` 828 组分档样本，`visual-sunroom-fish-schools` 154 项（46/46 逐路成像、六时刻 24,537 个位置零接触），`visual-sunroom-fish-color` 43 项。正式区域逻辑 131、碰撞 1,254、真实渲染 175 项。`visual-tideward` 八镜头 960 帧。最终各入口均退出 0。 |
+
+初次实拍 41 尾接触及暖色复测失败均已留档；最终无预期故障或脚本错误。未做性能、连续跨群穷举、其他海域及捕捉专项。详见[复现、修正、截图与 40 秒实录](../../development/2026-12-14_home_scenic_schools.md)。
+
+## 2026-12-14 潜水图标与海面一致
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R140 | 潜水常驻图标按海面背包缩放，浅色剪影、细内圈和轻投影，选中工具为暖金底。按键说明移到悬停，简化氧气条、场景标记、电包和暂停卡。保留原点击范围、数量、动作和两档预警。 | `godot/tests/test_tide_interface.gd` 的 `visual-tide-interface` 实拍 186 项，1280×720 下海上与水下背包内圈均 45 px，三工具 45–46 px。圆外留白点击、三种窗口、补氧和八格电包均通过。`seabed-materials` 106、`home-seabed-keepsakes` 563、`dive-maps` 926、`dive-transition` 508、`visual-dive-maps` 938 项。以上均退出 0，无预期或非预期脚本错误。旧海面快捷工具测试的两处船只接口错误单列于[实拍对照与验收记录](../../development/2026-12-14_dive_surface_icons.md)。 |
+
+## 2026-12-14 主泊位首潜与飞鱼渔枪
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R141 | 家园第一格默认选中飞鱼渔枪 `SEA-ITEM-REEF-SPEARGUN-001`，替换泡泡环入口。低持、预备、抬手和收势单独采样；单颗泡泡跟随出手，命中反应和近取时不跳到下一条鱼。空手点鱼或按 J 可直接捕捉，按 X 仍能取消。网和铃沿用原动作。 | `visual-capture-outfit` 50、`visual-diver-touch` 56、`visual-tide-interface` 187、`visual-reef-trip` 121 项，实拍均退出 0。原生挂点、游向、近取、网捕两条、解谜和三档窗口通过。 |
+| SEA-DIVE-R142 | 主泊位下方新增三条独立普通鱼。家园九条普通鱼、三只奇异生物和一处声贝遗迹；三种普通鱼各三条日配额。观赏鱼走原 46 路，不参与结算。 | `visual-first-dive` 完整实录 82 项退出 0：首屏全可点，键鼠各捕一条，逐条近取，电包、上浮、同日船位再入和动作侧拍通过。三条鱼各巡游五圈，共 2,888 个离散净空样本。全种收齐和超额快照拒绝由 `visual-reef-trip` 覆盖。 |
+
+[实录、模型与验收明细](../../development/2026-12-14_first_dive.md)。景观鱼旧计数断言已按 R139 修正。单独的 `visual-underwater-experience` 环境光学检查改前、改后均 534 项中 10 项失败，退出 1，187 张 PNG 逐字节一致；不计入通过项。未测试触屏、手柄及性能。
+
+## 2026-12-16 入水水面背面与逐层透光
+
+| 编号 | 变更 | 验收 |
+| --- | --- | --- |
+| SEA-DIVE-R143 | 共享水面背面复用真实海上波场和 `large_wave_normals.gb`，新增移动细法线、Snell 透射窗口及 facet/fold 浅层动态；按实际相机水深、视线距离、太阳方向和日照衰减，不改水上波场、船只吃水或潜水状态机。 | `water-entry-depth-curve` 的 `visual-underwater-experience` 629 项退出 0；家园 1.35/3/10/20m 透光 lift 为 0.14983/0.12784/0.04132/0，time0→time2 动态差分为 0.12781/0.08489/0.02815/0；旧海域同项退出 0。 |
+| SEA-DIVE-R144 | 家园一次性入水 wake 绑定碰撞解析后的 `_entry_start.xz`，只在 readiness 验证后随 `dive_entry_progress()` 播放，phase=1 后停止；wake 不拥有位置、速度、状态机、Air 或额外时钟，旧海域传零值。 | `water-entry-depth-curve` 的 `visual-dive-transition` 414 项退出 0：入水首帧/中段/末帧 surface contrast 为 0.0531/0.0900/0.0809，中段 `entry_wake.z≈0.505`，结束 `entry_wake.z=1.0`，结束后不续播。 |
+| SEA-DIVE-R145 | 唯一 `WaterFogPass` 使用真实水位、真实不透明深度和折射太阳方向；Forward+ 水下光束 12 步，浅层稳定抖动和近端权重；焦散集中改 `ALBEDO`，小粒子保留数量与世界空间运动并补亚像素抗锯齿。 | `water-entry-optics-integration` 中 `underwater-surface-debug`、`sunroom-underwater`、`visual-sunroom-underwater`、`sunroom-collision` 分别 PASS，退出码均 0。`water-params` 仍失败，为既有调参面板与 shader 清单差异（原版16项、吸收式5项），不归本轮水下视觉实现。 |
+
+[入水水面与水下光学开发记录](../../development/2026-12-16_underwater_entry_surface_optics.md)。最终专项不签低端设备、连续运行性能、完整路线人工体验、触屏/手柄、真实游戏视频和用户最终美术确认；Godot 的 agent_radius、Control anchor、ObjectDB 泄漏警告单列，不伪称零警告。

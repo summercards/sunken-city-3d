@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/t3.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="rounded_corner" type="Node3D"]
+metadata/key = "rounded_corner"
+metadata/asset_id = "SEA-TIDEWARD-T3"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "sealed"
+metadata/sealed_interior = true
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="t3" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

@@ -103,6 +103,18 @@ func _placement(main: Node, site: Node3D, authored_transform: Transform3D) -> vo
 		if not other.has_area():
 			continue
 		var gap := _rect_gap(own, other)
+		if gap < MIN_STRUCT_GAP:
+			# The union box of an entire street includes empty water between its
+			# buildings. Keep the same 3 m clearance against every visible mesh.
+			var parts: Array[Node] = child.find_children("*", "MeshInstance3D", true, false)
+			if child is MeshInstance3D: parts.append(child)
+			var nearest := INF
+			for part: MeshInstance3D in parts:
+				if not part.is_visible_in_tree() or part.mesh == null: continue
+				var bounds: AABB = (main.global_transform.affine_inverse() * part.global_transform) * part.mesh.get_aabb()
+				var footprint := Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z))
+				nearest = minf(nearest, _rect_gap(own, footprint))
+			if is_finite(nearest): gap = nearest
 		if gap < worst_gap:
 			worst_gap = gap
 			worst_name = String(child.name)
@@ -153,15 +165,40 @@ func _navigation(site: Node3D, stand: Vector3, data: Dictionary) -> void:
 	_check(bedroom.is_finite() and ground.native_route(stand, bedroom).is_empty(), "主场景拒绝从泊位导航进入封闭卧室")
 
 
+# The upper flare can sit above the boat after the site is scaled. Measure the
+# visible hull intersecting the actual world-space contact band, independently
+# of BlockerSet. Return a local box for the same 10 cm coverage sampler.
+func _contact_bounds(site: Node3D) -> Rect2:
+	var hull := Verify.component(site, "hull_shell")
+	var bounds := Rect2()
+	var have_point := false
+	var low := Plane(Vector3.DOWN, -Boat.WATER_LEVEL)
+	var high := Plane(Vector3.UP, Boat.WATER_LEVEL + Blocking.BAND_HEIGHT)
+	for part: MeshInstance3D in hull.find_children("*", "MeshInstance3D", true, false):
+		if part.mesh == null or not part.is_visible_in_tree(): continue
+		var faces := part.global_transform * part.mesh.get_faces()
+		for i in range(0, faces.size(), 3):
+			var section := Geometry3D.clip_polygon(faces.slice(i, i+3), low)
+			if section.size() < 3: continue
+			for vertex in Geometry3D.clip_polygon(section, high):
+				var p := site.to_local(vertex)
+				var xz := Vector2(p.x, p.z)
+				bounds = bounds.expand(xz) if have_point else Rect2(xz, Vector2.ZERO)
+				have_point = true
+	return bounds
+
+
 func _water(main: Node, site: Node3D, landing: Node3D, data: Dictionary) -> void:
 	# 读取主场景已经发布的形状；不手动重算以免掩盖主场景漏登记。
 	var shapes: Array = main._water_shapes()
 	var rects: Array = site.water_block_rects
 	var regions := Blocking.footprints(site, data)
 	if _check(not rects.is_empty() and not regions.is_empty(), "主场景生成了本设施水面阻挡"):
-		var hull_ratio := Blocking.coverage(rects, site, regions.hull)
+		var contact := _contact_bounds(site)
+		var hull_ratio := Blocking.coverage(rects, site, contact) if contact.has_area() else 0.0
 		var dock_ratio := Blocking.coverage(rects, site, regions.dock)
-		_check(hull_ratio >= 0.80 and dock_ratio >= 0.90, "船壳／低踏台覆盖率分别为 %.1f%%／%.1f%%" % [100.0 * hull_ratio, 100.0 * dock_ratio])
+		print("  船壳全高包络覆盖 %.1f%%；世界船高带包络 %s" % [100.0 * Blocking.coverage(rects, site, regions.hull), contact])
+		_check(hull_ratio >= 0.80 and dock_ratio >= 0.90, "船高带内船壳／低踏台覆盖率分别为 %.1f%%／%.1f%%" % [100.0 * hull_ratio, 100.0 * dock_ratio])
 		var dock: Rect2 = regions.dock
 		var center := dock.get_center()
 		var point := site.to_global(Vector3(center.x, 0.0, center.y))

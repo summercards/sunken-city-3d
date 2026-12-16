@@ -5,7 +5,7 @@
    {"id":"open","speaker":"船老大","text":"以前每到一个停靠点，我就在绳上打个结记着。后来和阿海闹了别扭，这段就没接着记。"},
    {"id":"choice","speaker":"船老大","text":"这根旧绳，你说我还留着吗？","choices":[{"id":"keep","text":"留着，没记的那段也不用剪。","next":"keep"},{"id":"new","text":"先从现在这个停靠点记起。","next":"new"}]},
    {"id":"keep","speaker":"船老大","text":"行，先收着，等弄明白了再补。","next":"end"},
-   {"id":"new","speaker":"船老大","text":"也好，你替我按住这头，我打个新结。","next":"end"},
+   {"id":"new","speaker":"船老大","text":"也好。头一个新结就记你回来的这一天。","next":"end"},
    {"id":"end","speaker":"船老大","text":"眼下得先固定回程浮标，还差两段缆绳，方便时帮我留着。","next":""}],"effects":{"requests":["request_route_rope"]}},
   {"id":"route_2","kind":"personal","title":"和阿海核对旧图","npc_ids":["npc_luo_yan"],"conditions":{"affinity":500,"events":["route_1"],"requests":["request_route_rope"]},"pages":[
    {"id":"open","speaker":"船老大","text":"浮标绑好了。旧图上这几行是阿海写的，我一直没找他核对，拖着也不是个事。"},
@@ -13,10 +13,10 @@
    {"id":"invite","speaker":"船老大","text":"好，给他留支笔，不光让他听我说。","next":""},
    {"id":"letter","speaker":"船老大","text":"我先写自己记得的潮位，没看见的就不乱猜。","next":""}]},
   {"id":"route_3","kind":"personal","title":"重写停靠表","npc_ids":["npc_luo_yan"],"conditions":{"affinity":800,"events":["route_2","relation_old_route"]},"pages":[
-   {"id":"open","speaker":"船老大","text":"新图我加了停靠时间，送货的人能看明白在哪儿等、等多久。"},
-   {"id":"end","speaker":"船老大","text":"阿海把潮位补上了，那根旧绳我也留着。以后有事先说清，别又各猜各的。","next":""}]},
+   {"id":"open","speaker":"船老大","text":"停靠表最后一行，我原来写的是「末班」。想了想，改成「见到灯再走」。"},
+   {"id":"end","speaker":"船老大","text":"阿海把潮位补上了，那根旧绳绕在图筒上。以后有事先说清，别又各猜各的。","next":""}]},
   {"id":"seed_1","kind":"personal","title":"标签泡掉的种子","npc_ids":["npc_mu_he"],"conditions":{"affinity":200},"pages":[
-   {"id":"open","speaker":"豆豆","text":"这袋种子名字泡掉了。我怕种错，一直收着，可总收着也不知道它是什么。"},
+   {"id":"open","speaker":"豆豆","text":"还记得船票上那棵生菜吗？那是第一袋。这一袋的字也叫水洗掉了，可它闻着有点甜。"},
    {"id":"choice","speaker":"豆豆","text":"万一不是我记得的那种菜呢？","choices":[{"id":"observe","text":"先用一小格土试种。","next":"observe"},{"id":"record","text":"先写未知，长出来再核对。","next":"record"}]},
    {"id":"observe","speaker":"豆豆","text":"嗯，少播几粒，剩下的封好。","next":"end"},
    {"id":"record","speaker":"豆豆","text":"对，不认识就先不填名字，免得后面的人也弄错。","next":"end"},
@@ -55,8 +55,8 @@
    {"id":"meaning","speaker":"木头叔","text":"我只背了数字，还真没问过推车的人。","next":""},
    {"id":"adapt","speaker":"木头叔","text":"好，两张图摊开，现在的小车也拉来量量。","next":""}]},
   {"id":"joint_3","kind":"personal","title":"给小车留好通道","npc_ids":["npc_nan_zhi"],"conditions":{"affinity":800,"events":["joint_2","relation_lamp_promise"]},"pages":[
-   {"id":"open","speaker":"木头叔","text":"通道留出来了，凳脚也磨平了。人坐得下，小车也推得进来。"},
-   {"id":"end","speaker":"木头叔","text":"以后尺寸不合适就再改。你画草图不用怕歪，先把想怎么用说清。","next":""}]},
+   {"id":"open","speaker":"木头叔","text":"通道留出来了，凳脚也磨平了。刚才推车的人没喊「让一让」，倒停下来坐了一会儿。"},
+   {"id":"end","speaker":"木头叔","text":"以后尺寸不合适就再改。你家的草图，先把哪儿想坐、哪儿想晒太阳画给我瞧瞧。","next":""}]},
   {"id":"lamp_1","kind":"personal","title":"旧本上的留灯时间","npc_ids":["npc_bai_shi"],"conditions":{"affinity":200},"pages":[
    {"id":"open","speaker":"灯伯","text":"旧本里写着灯留到最后一人回来，没写谁定的，也没日期。这事还得问问大家。"},
    {"id":"choice","speaker":"灯伯","text":"先把这条记在哪儿合适？","choices":[{"id":"wall","text":"贴灯旁，让大家补充。","next":"wall"},{"id":"book","text":"放进能接着写的本子。","next":"book"}]},
@@ -69,22 +69,22 @@
    {"id":"learn","speaker":"灯伯","text":"对，我先听他怎么摆凳子，不急着说他做错了。","next":""},
    {"id":"renew","speaker":"灯伯","text":"写清谁改的、为什么改，后来的人才不用瞎猜。","next":""}]},
   {"id":"lamp_3","kind":"personal","title":"今天的新记录","npc_ids":["npc_bai_shi"],"conditions":{"affinity":800,"events":["lamp_2","relation_lamp_promise"]},"pages":[
-   {"id":"open","speaker":"灯伯","text":"今天记了新凳子的尺寸、回船时间，还有谁借了篮子。都是小事，可得有人记。"},
-   {"id":"end","speaker":"灯伯","text":"旧本子继续收着，新事也往下写。你看见漏的就提醒我，不用等什么大事。","next":""}]},
+   {"id":"open","speaker":"灯伯","text":"给你看，今天这页有三种笔迹。凳子的尺寸是木头叔写的，靠岸的钟点是阿海写的。最底下那个圈，是我。"},
+   {"id":"end","speaker":"灯伯","text":"从前我一个人写到半夜。如今只消核对一遍，画个圈，就能早些去看灯了。","next":""}]},
   {"id":"flower_1","kind":"personal","title":"不敢摆出去的花","npc_ids":["npc_hua_yi"],"conditions":{"affinity":200},"pages":[
    {"id":"open","speaker":"小花","text":"花配好了，我还没敢摆出去。怕大家说土该用来种菜，不该拿来种花。"},
    {"id":"choice","speaker":"小花","text":"要不先留着自己看？","choices":[{"id":"door","text":"摆出来，先听听大家怎么说。","next":"door"},{"id":"grow","text":"带种子去跟豆豆商量。","next":"grow"}]},
    {"id":"door","speaker":"小花","text":"行，我放几个空瓶，喜欢什么样的也能自己挑。","next":"end"},
    {"id":"grow","speaker":"小花","text":"好，我们一起算用多少土，比我干着急强。","next":"end"},
-   {"id":"end","speaker":"小花","text":"花盆还缺三枚贝壳垫底，先把积水的问题弄好。","next":""}],"effects":{"requests":["request_flower_pot"]}},
+   {"id":"end","speaker":"小花","text":"盆底又积水了。能给我留三枚贝壳吗？要是有三块木板，做个沥水架也行。","next":""}],"effects":{"requests":["request_flower_pot"]}},
   {"id":"flower_2","kind":"personal","title":"给花写两张标签","npc_ids":["npc_hua_yi"],"conditions":{"affinity":500,"events":["flower_1"],"requests":["request_flower_pot"]},"pages":[
    {"id":"open","speaker":"小花","text":"盆底不积水了。豆豆拿名册来对，里面记的蓝花跟这盆很像。"},
    {"id":"choice","speaker":"小花","text":"标签按旧名字写，还是写现在常叫的？","choices":[{"id":"both","text":"两个都写，方便大家认。","next":"both","effects":{"edges":{"edge_seed_flower":10}}},{"id":"remember","text":"先请豆豆说说以前那种花。","next":"remember","effects":{"edges":{"edge_seed_flower":5}}}]},
    {"id":"both","speaker":"小花","text":"我换张宽点的纸，挤着写又看不清。","next":""},
    {"id":"remember","speaker":"小花","text":"我留一小束给她，让她拿回去对照着看。","next":""}]},
   {"id":"flower_3","kind":"personal","title":"花摊慢慢摆稳了","npc_ids":["npc_hua_yi"],"conditions":{"affinity":800,"events":["flower_2","relation_seed_color","relation_shop_supply"]},"pages":[
-   {"id":"open","speaker":"小花","text":"天台这边有人挑花，托船送阿店那边的也有人拿。空瓶收回来了，还能洗净接着用。"},
-   {"id":"end","speaker":"小花","text":"我不替大家先挑好了，想买一枝还是一束都行。花摊能这么做下去，我就踏实了。","next":""}]},
+   {"id":"open","speaker":"小花","text":"二楼这边有人挑花，托船送阿店那边的也有人拿。空瓶收回来了，还能洗净接着用。"},
+   {"id":"end","speaker":"小花","text":"我不替大家先挑好了，想买一枝还是一束都行。有个小姑娘挑了半天，挑走一只瓶子，说家里那朵花终于有地方放啦。","next":""}]},
   {"id":"shelf_1","kind":"personal","title":"店里缺个空篮子","npc_ids":["npc_bao_he"],"conditions":{"affinity":200},"pages":[
    {"id":"open","speaker":"阿店","text":"东西摆满了，有人来借空篮子却找不出来。我只顾备货，没想到这件小事。"},
    {"id":"choice","speaker":"阿店","text":"要不要再添一层架子？","choices":[{"id":"leave","text":"先空一格放借用的东西。","next":"leave"},{"id":"listen","text":"让大家在门边写还缺什么。","next":"listen"}]},
@@ -94,7 +94,7 @@
   {"id":"shelf_2","kind":"personal","title":"花瓶水别碰干货","npc_ids":["npc_bao_he"],"conditions":{"affinity":500,"events":["shelf_1"],"requests":["request_shelf_basket"]},"pages":[
    {"id":"open","speaker":"阿店","text":"篮子还回来时多了一枝花，我差点照零散货记进单子。原来是人家顺手送的。"},
    {"id":"choice","speaker":"阿店","text":"小花托人问能不能代摆半格花，我就怕瓶子漏水，弄潮了纸袋。","choices":[{"id":"tray","text":"一起商量做个隔水托盘。","next":"tray","effects":{"edges":{"edge_flower_shelf":10}}},{"id":"rotate","text":"先写清送花、收花和擦水时间。","next":"rotate","effects":{"edges":{"edge_flower_shelf":5}}}]},
-   {"id":"tray","speaker":"阿店","text":"有托盘我就放心些，她在天台备好，托船送来，我在店里接。","next":""},
+   {"id":"tray","speaker":"阿店","text":"有托盘我就放心些，她在二楼备好，托船送来，我在店里接。","next":""},
    {"id":"rotate","speaker":"阿店","text":"我把担心的写给她，送货时带回话，别让她白跑。","next":""}]},
   {"id":"shelf_3","kind":"personal","title":"借物那格留空也行","npc_ids":["npc_bao_he"],"conditions":{"affinity":800,"events":["shelf_2","relation_shop_supply"]},"pages":[
    {"id":"open","speaker":"阿店","text":"今天货架上共享那格空着，借物篮还没还，我没再塞货进去。小花在货单上也说留着就好。"},
@@ -112,14 +112,14 @@
    {"id":"together","speaker":"木头叔","text":"我写宽度，你写为什么这么留，往后就好查了。","next":""},
    {"id":"residents","speaker":"灯伯","text":"行，字不用写得好，说明白哪儿不方便就成。","next":""}]},
   {"id":"relation_seed_color","kind":"relationship","title":"菜和花分好种植格","npc_ids":["npc_mu_he","npc_hua_yi"],"conditions":{"events":["seed_2","flower_2"],"edge":{"id":"edge_seed_flower","min":60},"weather":["clear","cloudy"],"hour_from":6,"hour_to":17},"pages":[
-   {"id":"open","speaker":"豆豆","text":"那包种子真长成花了。我之前只顾怕菜不够，没跟你算过用土，就先说种花占地方。"},
-   {"id":"answer","speaker":"小花","text":"咱把菜的收成和花期排开看看。花盆用的土不多，贝壳垫底也能省一点。"},
+   {"id":"open","speaker":"豆豆","text":"第二包种子真长成花了。我之前只顾怕菜不够，没跟你算过用土，就先说种花占地方。"},
+   {"id":"answer","speaker":"小花","text":"咱把菜的收成和花期排开看看。盆底架高了，土也不用填那么满。"},
    {"id":"choice","speaker":"豆豆","text":"第一格的账怎么记？","choices":[{"id":"names","text":"菜收多少、花开什么色都记。","next":"names","effects":{"edges":{"edge_seed_flower":15,"edge_seed_lamp":5}}},{"id":"seeds","text":"留一角收种，明年还能用。","next":"seeds","effects":{"edges":{"edge_seed_flower":10}}}]},
    {"id":"names","speaker":"小花","text":"好，标签分开写，摘菜和剪花都好认。","next":""},
    {"id":"seeds","speaker":"豆豆","text":"我备好干袋，等种子熟透再收，不急着全剪掉。","next":""}]},
   {"id":"relation_shop_supply","kind":"relationship","title":"说好两边的送花办法","npc_ids":["npc_hua_yi","npc_bao_he"],"conditions":{"events":["flower_2","shelf_2"],"edge":{"id":"edge_flower_shelf","min":45},"hour_from":10,"hour_to":17},"pages":[
    {"id":"open","speaker":"阿店","text":"我从浮店这边捎了单子：隔水托盘和擦水布备好了，花送来我就放半格，干货挪远点。"},
-   {"id":"answer","speaker":"小花","text":"我也回张单：花在天台这里装好，托船送去，枯叶先清掉，不让你收一箱水。"},
+   {"id":"answer","speaker":"小花","text":"我也回张单：花在隧道街二楼装好，托船送去，枯叶先清掉，不让你收一箱水。"},
    {"id":"choice","speaker":"阿店","text":"这格的牌子写什么？我照回单做。","choices":[{"id":"share","text":"需要的拿走，多余的留下。","next":"share","effects":{"edges":{"edge_flower_shelf":20}}},{"id":"ask","text":"没找着的东西，在这里写。","next":"ask","effects":{"edges":{"edge_flower_shelf":15}}}]},
    {"id":"share","speaker":"小花","text":"我把这句抄在送货单上，第一瓶花也一起送，摆在哪边都不用我跑过去。","next":""},
    {"id":"ask","speaker":"阿店","text":"好，我在店边留支笔，回单送来就按这句写，不再预先把格子印满。","next":""}]}

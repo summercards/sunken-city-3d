@@ -71,9 +71,9 @@ func _ready() -> void:
 	badge_col.add_theme_constant_override("separation", 4)
 	badge_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left_badge.add_child(badge_col)
-	var eyebrow:=_label("S E A  ·  太阳房主泊位 · 登岸记录" if first_creation else "S E A  ·  旅 人 档 案",20,Color("#f5eedc"))
+	var eyebrow:=_label("S E A  ·  昨夜的末班船  /  回乡登记" if first_creation else "S E A  ·  旅 人 档 案",20,Color("#f5eedc"))
 	badge_col.add_child(eyebrow)
-	var title:=_label("旧城沉入海底之后，\n这座屋顶迎来了新的主人。" if first_creation else "整理行装，\n换一身出海的模样。",32,Cozy.CREAM)
+	var title:=_label("外婆寄来一张旧船票。\n这回，轮到我回家了。" if first_creation else "整理行装，\n换一身出海的模样。",32,Cozy.CREAM)
 	badge_col.add_child(title)
 	var hint_pill := PanelContainer.new()
 	hint_pill.position = Vector2(96, 816)
@@ -220,9 +220,10 @@ func render() -> void:
 	back_button=_button("← 返回上一步" if step>0 else ("慢慢想，不着急" if first_creation else "取消修改"),Vector2(238,54),false,Color("#eee9d5"))
 	back_button.disabled=step==0 and first_creation; footer.add_child(back_button); buttons.back=back_button
 	back_button.pressed.connect(back)
-	next_button=_button(("盖章生效 · 开启生活" if first_creation else "保存我的模样") if step==2 else "下一步 →",Vector2(360,54),false,Cozy.GOLD)
+	next_button=_button(("盖章 · 回家睡个好觉" if first_creation else "保存我的模样") if step==2 else "下一步 →",Vector2(360,54),false,Cozy.GOLD)
 	footer.add_child(next_button); buttons.next=next_button; next_button.pressed.connect(advance)
 	if step==0: _update_name_error()
+	if step==1: _preview_status("")
 	_bind_keyboard_focus()
 	var desired_focus := "body"
 	if step == 1 and (group_id not in ["body","top","bottom","shoes"] or (group_id=="body" and subsection_id=="head")):
@@ -269,7 +270,7 @@ func _tab_focus(reverse: bool) -> void:
 	controls[posmod(index+(-1 if reverse else 1),controls.size())].grab_focus()
 
 func _name_page(content: VBoxContainer) -> void:
-	content.add_child(_label("潮水退去后，这座太阳能木屋成了你的新落脚处。\n在旅人日志上写下你的名字吧。",23,Cozy.DIM))
+	content.add_child(_label("船票背面有一行小字：「累了，就回来睡一觉。」\n在旅人日志上写下你的名字吧。" if first_creation else "想换个称呼吗？\n在旅人日志上写下你的名字吧。",23,Cozy.DIM))
 	var card := PanelContainer.new()
 	var card_style := Cozy.surface(Color("#f3eedc"), 22)
 	card_style.shadow_size = 0
@@ -515,8 +516,15 @@ func _changed() -> void:
 			var b: Button=_option_buttons[id][option_id]; var active: bool=selected.id==option_id
 			_style_selection(b,active); b.tooltip_text=title+"："+b.text+("（已选择）" if active else "")
 	_update_history_buttons()
-	if is_instance_valid(status): status.text="已在左侧同步预览；可继续细调或进入下一步确认。"; status.add_theme_color_override("font_color",Cozy.TEAL)
+	_preview_status("已在左侧同步预览；可继续细调或进入下一步确认。")
 	_emit_preview(draft)
+
+func _preview_status(message: String) -> void:
+	if not is_instance_valid(status): return
+	if group_id in ["hair","extras"] and Catalog.effective(draft.appearance).hat != "none":
+		message = "帽子自带发型，发色可调。摘帽后显示你选的发型和发饰。"
+	status.text = message
+	status.add_theme_color_override("font_color",Cozy.TEAL)
 
 func _update_history_buttons() -> void:
 	if buttons.has("undo"): buttons.undo.disabled=_undo.is_empty() or saving

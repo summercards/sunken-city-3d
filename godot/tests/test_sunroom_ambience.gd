@@ -138,9 +138,11 @@ func _check_fish_emitters() -> void:
 		for child in path_node.get_children():
 			if child.has_method("statistics"):
 				emitters.append(child)
-	check(emitters.size() >= 4, "至少四条鱼群路线（实际 %d）" % emitters.size())
+	check(root_node.get_meta("visual_only", false) == true, "FishPaths 只负责观赏，不是捕获目标")
+	check(emitters.size() == 46, "家园景观路线齐全（实际 %d）" % emitters.size())
 
 	var total_fish := 0
+	var total_schools := 0
 	var species_seen := {}
 	for emitter in emitters:
 		var stats: Dictionary = emitter.statistics()
@@ -154,6 +156,10 @@ func _check_fish_emitters() -> void:
 		check(path_length >= 20.0, "%s 路线不是一小段（%.1f m）" % [path_name, path_length])
 		species_seen[str(stats["species"])] = true
 		total_fish += count
+		total_schools += int(stats["school_count"])
+		check(int(stats["school_size"]) > 1 and int(stats["school_count"]) < count,
+			path_name + " 景观鱼按群游动")
+		check(int(stats["school_overlaps"]) == 0, "%s 同群间距采样失败 %d 尾" % [path_name, stats["school_overlaps"]])
 
 		# 冻结时钟后核对：每条鱼都落在「路径 + 散布包络」里，朝向跟着切线。
 		emitter.set("autonomous", false)
@@ -221,6 +227,8 @@ func _check_fish_emitters() -> void:
 			camera.make_current()
 			emitter.call("sample", 3.7)
 			var lod: Array = emitter.statistics()["lod_visible"]
+			check(int(lod[0]) + int(lod[1]) + int(lod[2]) == fish_positions.size(),
+				path_name + " 三档合计等于未淡出的鱼数")
 			if distance < 10.0:
 				near_counts = lod
 			else:
@@ -230,7 +238,8 @@ func _check_fish_emitters() -> void:
 		emitter.set("preview_time", -1.0)
 		emitter.set("autonomous", true)
 
-	check(total_fish >= 100, "鱼群总数够看（%d 条）" % total_fish)
+	check(total_fish == 4188 and total_schools == 442,
+		"家园 46 条景观路线共 4188 尾、442 群（实际 %d 尾、%d 群）" % [total_fish, total_schools])
 	check(species_seen.size() >= 3, "至少三种鱼（实际 %d）" % species_seen.size())
 	# 12-10 第二轮扩充：17 个鱼种全部出场、体长跨度真的拉开。
 	# 没有这两条，鱼种表被改回清一色 0.3 m 也没人知道。
