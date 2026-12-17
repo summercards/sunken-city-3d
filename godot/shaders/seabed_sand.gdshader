@@ -27,33 +27,21 @@ uniform float glint_density : hint_range(0.0, 0.5) = 0.10;
 // 颗粒对比度（0 = 完全均匀，1 = 沙粒分明）。
 uniform float grain_contrast : hint_range(0.0, 3.0) = 1.0;
 uniform float grain_scale : hint_range(0.2, 4.0) = 1.0;
-// 沙面反照率的**逐通道**增益。⚠️ 不是美术偏好，是实测反推。
-//
-// ⚠️⚠️ 定值 (1.4, 1.2, 1.15)，依据 `tools/_probe_sand_match.gd`（**与本文件同步**）：
-//   上一轮定的是 (3.8, 1.8, 1.7)，那是按「浅米色 TARGET (0.74, 0.66, 0.50)」扫出来的
-//   （`tools/_probe_sand_tune.gd`）—— **目标本身错了**。在 111 m 深的青绿水体里，
-//   红通道推到 3.8 倍会让沙面比同水层的铺装亮太多、暖太多，
-//   实拍读成「贴上去的一块暖色补丁」（用户 2026-12-11 反馈：「沙床的材质和周围环境不匹配」）。
-//   沙面该追求的是**与同一水层里的铺装同调**，不是「在空气里好看的浅米色」。
-//
-//   实测（12 m 俯视机位，玩家第三人称量级；沙面占画面 26.6%，读数差 0.641）：
+// 沙面反照率的**逐通道**增益。⚠️ 不是美术偏好，是实拍反推。
+// 目标：与同一水层里的铺装同光，不是「在空气里好看的浅米色」。
+//   2026-12-11 曾用 (3.8,1.8,1.7) 按浅米色目标标定，深水里读成暖色补丁；
+//   随后用 (1.4,1.2,1.15) 压低了红通道。
+//   2026-12-16 在当前深海环境重新实拍（12 m 俯视 + 1.5 m 近景）：
 //     gain            沙面出屏               亮/周围   色相差
-//     (3.8, 1.8, 1.7) (0.737, 0.691, 0.557)  1.55     0.432   ← 旧值，补丁
-//     (2.4, 1.6, 1.5) (0.624, 0.660, 0.521)  1.43     0.312
-//     (2.0, 1.7, 1.5) (0.583, 0.674, 0.522)  1.44     0.230
-//     (1.6, 1.5, 1.3) (0.524, 0.642, 0.485)  1.35     0.182
-//     (1.4, 1.2,1.15) (0.481, 0.583, 0.451)  1.23     0.191   ← 现值
-//     (1.2, 1.15,1.0) (0.443, 0.571, 0.422)  1.19     0.140
-//     (1.0, 1.0, 1.0) (0.395, 0.534, 0.416)  1.11     0.106   ← 沙面读成苔地
-//   同一组在 1.5 m 近景机位下：(1.4, 1.2, 1.15) 亮/铺装 1.03、色相差 0.109；
-//   (3.8, 1.8, 1.7) 亮/铺装 1.31、色相差 0.348。
-//
-// ⚠️ 补丁感是**距离**放大的，近景测不出来：近景下沙面铺满画面，比值看起来正常；
-//   俯视下水雾按视距衰减把远处铺装压成青绿，反照率高出 3–4 倍的沙面会顶穿水雾。
-// ⚠️ 定值与**机位**绑定：换机位 / 换环境光 / 换水深 / 换 tonemap 都要重跑扫描。
+//     (1.4, 1.2,1.15) (0.379, 0.557, 0.478)  1.30     0.211   ← 旧值，仍过亮
+//     (1.0, 1.0, 1.0) (0.306, 0.515, 0.448)  1.18     0.126
+//     (0.72,0.80,0.88) (0.241, 0.465, 0.421) 1.05     0.049
+//     (0.60,0.72,0.82) (0.208, 0.442, 0.408) 0.99     0.002   ← 现值
+//     (0.50,0.64,0.76) (0.178, 0.418, 0.394) 0.92     0.043
+//   现值在 1.5 m 近景为亮/铺装 1.25、色相差 0.049；不再叠加宽域暖色自发光。
+// ⚠️ 定值与**当前深水环境**绑定：换环境光、深度或 tonemap 都要重跑 `_probe_sand_match.gd`。
 // ⚠️ 不能加 source_color：那是 sRGB→线性转换，会把乘数变成乱值。增益就是乘数。
-// ⚠️ 只能取扫描表里**实测过的那一组**，不能按两组读数插值外推。
-uniform vec3 tint_gain = vec3(1.4, 1.2, 1.15);
+uniform vec3 tint_gain = vec3(0.60, 0.72, 0.82);
 // 沙波纹强度（法线）与明暗。
 uniform float ripple_strength : hint_range(0.0, 3.0) = 1.0;
 uniform float ripple_tint : hint_range(0.0, 1.0) = 0.135;
@@ -266,16 +254,19 @@ void fragment() {
 	float bathymetry=smoothstep(5.,120.,max(0.,water_level-v_world.y));
 	float lane=smoothstep(.24,.83,drift*.51+pale*.49);
 	float shelf_light=sun_strength*mix(1.,.32,bathymetry);
-	vec3 lit=base*tint_gain*mix(vec3(.68,.86,1.14),vec3(1.14,1.22,1.38),lane);
-	vec3 pearl_bounce=lit*mix(vec3(.04,.16,.25),vec3(.73,.58,.49),lane)*shelf_light;
+	// Keep the sand at the same deep-water blue-grey as the surrounding paving.
+	// The old lane gain rose to (1.14,1.22,1.38) on pale patches; in deep water that pushed the whole sand bed above the floor.
+	vec3 sand_lane=mix(vec3(.68,.86,1.14),vec3(.94,1.0,1.04),lane);
+	vec3 lit=base*tint_gain*sand_lane;
+	// Faint silty bounce only; no broad warm self-light on open sand.
+	vec3 pearl_bounce=lit*mix(vec3(.04,.16,.25),vec3(.20,.27,.31),lane)*shelf_light*.42;
 	ALBEDO = lit;
 	ROUGHNESS = mix(0.86, 0.72, packed);
 	METALLIC = 0.0;
 	SPECULAR = 0.35;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n_w, 0.0)).xyz);
-	// ⚠️ 头灯下不跟着 tint_gain 放大：家园海底水深约 123 m，uw_emission 里焦散与闪光的
-	// shallow 系数已经是 0，剩下的只有头灯项 —— 4 倍反照率 × 头灯增益会直接烧成一片白。
-	// 沙面朝上，焦散/头灯按扰动后的世界法线给。
-	float lamp_hit = clamp(uw_lamp(n_w) * 0.75, 0.0, 1.0);
-	EMISSION = uw_emission(base * mix(tint_gain, vec3(1.0), lamp_hit), n_w)+pearl_bounce;
+	// 头灯由真实 SpotLight3D 照亮沙面，不再走 uw_emission 的附加自发光。
+	// 旧实现同时叠加两者，且在灯下把反照率从 tint_gain 抬到 1，沙面会被烧成一片白，
+	// 与同层建筑（只吃环境光与真实灯）的光亮不一致。
+	EMISSION = uw_emission_without_lamp(base * tint_gain, n_w) + pearl_bounce;
 }

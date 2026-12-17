@@ -488,3 +488,9 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
   ]
 }
 ```
+
+## 2026-12-17 · 标题与创角切换统一黑幕圆幕
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-UI-R69 | 覆盖 R21 的标题淡出/镜头过渡：`start_screen.gd` 取消 0.45 秒淡出与上移，点击「开始游戏」即进入共享 `SleepCurtain`（层级 120）无字圆幕；`main.gd` 在幕内切换新档创建/待续开场/已完成档案，再开圆幕，不再插值 `title_camera.blend`。标题自身淡入、构图与输入锁保持不变。 | `title-screen` 39/0、`visual-title-screen-day/night/dawn` 各 29/0（含圆幕 closing/closed/opening/idle 相位与灯光连续）、`iris-final-reg` onboarding 85/0 等七项全 exit 0；[开发记录](../../development/2026-12-17_iris_transition.md)。 |

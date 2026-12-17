@@ -6,6 +6,8 @@ const Push = preload("res://src/player/animation/door_push.gd")
 const PUNCHLINE := "对哦！海水已经把世界都淹没好多年了呢！太好了！不用工作了！"
 const TOUR := ["behind", "house", "sea", "birds", "reaction"]
 const LENGTH := {"behind": 2.8, "house": 5.8, "sea": 3.1, "birds": 3.0, "reaction": 1.5}
+const RISE_SECONDS := 1.85
+var _in_bed := false
 const PACE := 1.95
 const TURN_SECONDS := 0.52
 const READ_PAGES := {"office":"拆开家书", "letter":"笑醒", "wake":"去门口看看"}
@@ -30,8 +32,6 @@ var _gull: Node3D
 var _door = preload("res://src/room/room_controller.gd").DoorLeaf.new()
 var _steps: Array = []
 var _walk_start: Vector3
-var _start_eye: Vector3
-var _start_aim: Vector3
 var _start_yaw: float
 var _walk_time := 0.0
 var _walk_duration := 0.0
@@ -40,6 +40,7 @@ var _curtain_mode := -1
 
 func begin(camera: Camera3D, player: Node3D, dialogue: CanvasLayer, traveler: String) -> void:
 	layer = 105
+	process_priority = player.process_priority + 1
 	_camera = camera
 	_player = player
 	_dialogue = dialogue
@@ -103,8 +104,13 @@ func _stage(id: String) -> void:
 			_steps = rooms.path_to_exit()
 			if not _steps.is_empty(): _door.close_in(rooms.room)
 			_player.preview_expression("happy", 60.0)
-			_frame_bed(0.0)
-		"walk": _begin_walk()
+			_in_bed = not _steps.is_empty()
+			if _in_bed: _bed_pose(0.0)
+		"rise":
+			if not Cozy.motion_enabled or not _in_bed: _stage("walk")
+		"walk":
+			_leave_bed()
+			_begin_walk()
 		"door":
 			rooms.actor_controller.story_face(rooms.room.global_basis.z)
 			_player.play_action(Push.ID)
@@ -140,7 +146,6 @@ func _stage(id: String) -> void:
 
 func _begin_walk() -> void:
 	_walk_start = _player.global_position
-	_start_eye = _camera.global_position - _walk_start
 	_start_yaw = _player.body_pivot.rotation.y
 	_player.preview_expression("auto")
 	var at := _walk_start
@@ -151,9 +156,6 @@ func _begin_walk() -> void:
 	if _steps.is_empty():
 		# Legacy layouts without a safe approach: close on the actual wake point.
 		_stage("closing")
-	elif not Cozy.motion_enabled:
-		var room: Node3D = rooms.room
-		_view(room.center_position(), room.global_basis.orthonormalized() * Vector3(6.9,10.8,-6.9), 52.0)
 
 func _physics_process(delta: float) -> void:
 	if beat != "walk": return
@@ -198,6 +200,7 @@ func _release_curtain() -> void:
 func _return_to_dock() -> void:
 	if not _away_from_dock: return
 	_release_curtain()
+	_leave_bed()
 	_door.restore()
 	if rooms.is_inside(): rooms.exit(true)
 	place_at_dock.call()
@@ -209,26 +212,40 @@ func _view(target: Vector3, offset: Vector3, lens: float) -> void:
 	_camera.fov = lens
 	_camera.global_transform = Transform3D(Basis.looking_at(-offset), target + offset)
 
-func _frame_bed(t: float) -> void:
+# The collision body stays on the legal bedside tile. Pose the same traveler
+# around the hips until the feet are planted there, then resume normal strides.
+func _bed_pose(t: float) -> void:
 	var bed: Node3D = rooms.room.bed
-	_start_aim = _player.global_position.lerp(bed.global_position, 0.32) + Vector3.UP * 0.93
-	var side := bed.global_position.direction_to(_player.global_position)
-	side.y = 0.0
-	var eye: Vector3 = (side * 0.58 + rooms.room.global_basis.z.normalized()).normalized()
-	_view(_start_aim, eye * lerpf(5.7, 5.25, t) + Vector3.UP * 2.65, 42.0)
-	_player.set_preview_yaw(wrapf(atan2(eye.x, eye.z) - _player.global_rotation.y - 0.24, -PI, PI))
+	var axes := bed.global_basis.orthonormalized()
+	var landing := _player.global_position
+	var local := bed.to_local(landing)
+	var side := signf(local.x)
+	var sit := smoothstep(0.0, 0.47, t)
+	var swing := smoothstep(0.24, 0.75, t)
+	var stand := smoothstep(0.71, 1.0, t)
+	var hip: float = _player.left_leg.position.y
+	var head: float = _player.head_pivot.position.y
+	var pillow := bed.to_global(Vector3(side * 0.255, 0.62, -0.72))
+	var rest := pillow + axes.z * (head - hip)
+	rest.y = bed.to_global(Vector3(0, 0.53, 0)).y + 0.15
+	var edge := bed.to_global(Vector3(local.x, 0.53, local.z))
+	edge.y = rest.y
+	var center := rest.lerp(edge, swing)
+	center.y = lerpf(center.y, landing.y + hip, stand)
+	var yaw := lerp_angle(axes.get_euler().y, _player.global_rotation.y, swing)
+	var pitch := lerpf(-1.36, 0.10, sit) * (1.0 - stand)
+	var torso := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, pitch)
+	_player.body_pivot.global_transform = Transform3D(torso, center - torso.y * hip)
+	for leg in [_player.left_leg, _player.right_leg]:
+		leg.rotation.x = -1.48 * (1.0 - swing) - pitch
+	for knee in [_player.left_knee, _player.right_knee]:
+		knee.rotation.x = 0.65 * sin(PI * swing)
+	_player.sync_visual_pose()
 
-func _frame_walk() -> void:
-	# Swing around the traveler, not through them. Keep the exit wall in the shot.
-	var axes: Basis = rooms.room.global_basis.orthonormalized()
-	var start := axes.inverse() * _start_eye
-	var t := smoothstep(0.0, _walk_duration, _walk_time)
-	var angle := lerp_angle(atan2(start.x, start.z), 2.85, t)
-	var radius := lerpf(Vector2(start.x, start.z).length(), 3.13, t)
-	var p := _player.global_position
-	var eye := p + axes * Vector3(sin(angle)*radius, lerpf(start.y, 1.88, t), cos(angle)*radius)
-	var aim := p + (_start_aim - _walk_start).lerp(axes * Vector3(0.0, 1.16, 0.35), t)
-	_view(aim, eye - aim, lerpf(42.0, 44.0, t))
+func _leave_bed() -> void:
+	if not _in_bed: return
+	_in_bed = false
+	_bed_pose(1.0)
 
 func _frame_porch() -> void:
 	# One unbroken arc: a low shoulder reveal, then a rising pullback past the deck.
@@ -291,15 +308,15 @@ func _process(delta: float) -> void:
 			var reading: bool = not _art.text_complete()
 			_art.sample(elapsed)
 			if not next_button.visible or (reading and _art.text_complete()): _reading_button()
-			if beat == "wake" and motion: _frame_bed(smoothstep(0.0, 2.6, elapsed))
-		"walk":
-			if motion: _frame_walk()
+			if beat == "wake" and _in_bed: _bed_pose(0.0)
+		"rise":
+			_bed_pose(elapsed / RISE_SECONDS)
+			if elapsed >= RISE_SECONDS: _stage("walk")
 		"door":
-			if motion: _frame_walk()
 			var progress: float = _player.action_progress() if not _player.action_playback().is_empty() else 1.0
 			_door.open_to(smoothstep(Push.CONTACT, 1.0, progress))
 			if progress >= 1.0: _stage("closing")
-		"closing": pass
+		"walk", "closing": pass
 		"opening":
 			if motion: _frame_porch()
 			if not rooms.busy:
@@ -340,7 +357,7 @@ func advance() -> void:
 	match beat:
 		"office": _stage("letter")
 		"letter": _stage("wake")
-		"wake": _stage("walk")
+		"wake": _stage("rise")
 
 func skip() -> void:
 	if beat == "lines": _dialogue.close_line()

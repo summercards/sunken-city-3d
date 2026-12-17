@@ -15,16 +15,7 @@ const ROOM_RULES = preload("res://src/room/room_service.gd")
 const HOME_PLAN = preload("res://src/home_expansion/plan.gd")
 const REAR_WING_SCRIPT = preload("res://src/home_expansion/rear_wing.gd")
 const SHELL_DEPTH := 5.0
-const WALL_COLLISION_MESHES := ["WallWindow/Visual/后墙", "WallDoor/Visual/前墙",
-	"WallEast/Visual/东墙", "WallWest/Visual/西墙", "Porch/Visual/前厅玻璃_东",
-	"Porch/Visual/前厅玻璃_西", "Porch/Visual/前厅正面玻璃_右", "Porch/Visual/前厅正面玻璃_左"]
-
-func _collision_mesh_paths(include_rear_wall := true) -> Array[String]:
-	var paths: Array[String] = []
-	for path: String in WALL_COLLISION_MESHES:
-		if not include_rear_wall and path == "WallWindow/Visual/后墙": continue
-		paths.append(path)
-	return paths
+const PORCH_SCRIPT = preload("res://src/room/room_porch.gd")
 var _rear_extension := 0.0
 var _base_shell_poses := {}
 var _base_floor_size := Vector3.ZERO
@@ -37,42 +28,15 @@ var _cutaway_roofs: Array = []
 var _cutaway_entries: Array = []
 
 ## 进入房间后玩家出现的位置：玻璃前厅里，正对着门。先站在这儿再走进屋。
-const ENTRY_LOCAL := Vector3(0.0, 0.0, 3.25)
+const ENTRY_LOCAL := Vector3(0.0, 0.0, 4.20)
 ## 门内一步（醒来、从外面放回室内时的干净落点）。
 const INNER_LOCAL := Vector3(0.0, 0.0, 1.95)
 
 ## 玻璃前厅的顶构件名（Blender 组件里的对象名）。它们和天花一样属于「顶面」，
 ## 相机从上方看时必须一起收起，否则斜玻璃顶会把整个室内挡掉。
-const PORCH_ROOF_NAMES := ["前厅玻璃顶", "前厅檐口"]
-
-## 前厅各件的朝外法线。前厅不是「一面墙」，是四片带法线的面：
-## 正面（+Z）、东西两侧（±X）。它们和房间的墙走同一套规则 ——
-## 相机在哪一侧就收哪一片。用「整排按 Z 阈值收」的写法在转镜头时会出错：
-## 相机转到侧后方时，正面玻璃被收了、两侧玻璃却还在，
-## 于是有一片半透明的暗玻璃斜插在房间中央（实测截图里就是这样）。
-## 值 = [朝外法线, 该面到房间中心的距离]。距离必须按实际尺寸给 ——
-## 剖切判据是「相机越过这面墙没有」，用房间墙的 2.5 米套到 1.8 米进深的前厅上，
-## 侧玻璃就几乎永远收不掉。
-##   · 正面在 z≈+2.70（前厅从 +2.66 到 +4.48，正面玻璃贴着靠内那一端）；
-##   · 东西两侧玻璃在 x≈±1.72。
-const PORCH_NORMALS := {
-	"前厅正面玻璃": [Vector3(0.0, 0.0, 1.0), 2.70],
-	"前厅门洞立框": [Vector3(0.0, 0.0, 1.0), 2.70],
-	"前厅上圈梁": [Vector3(0.0, 0.0, 1.0), 2.70],
-	"前厅立柱": [Vector3(0.0, 0.0, 1.0), 2.70],
-	"前厅玻璃_东": [Vector3(1.0, 0.0, 0.0), 1.72],
-	"前厅玻璃_西": [Vector3(-1.0, 0.0, 0.0), 1.72],
-	# 侧圈梁是细长白杆，贴着玻璃内侧。不跟着收的话，镜头一低就从左下角
-	# 斜着横过整个房间（实测截图里那根白条）。
-	"前厅侧圈梁_172": [Vector3(1.0, 0.0, 0.0), 1.72],
-	"前厅侧圈梁_-172": [Vector3(-1.0, 0.0, 0.0), 1.72],
-}
-
 const WALLS := {
 	"Shell/WallWindow": Vector3(0.0, 0.0, -1.0),
 	"Shell/WallDoor": Vector3(0.0, 0.0, 1.0),
-	# 门框与门扇跟着前墙一起收：前墙藏起来之后，光留一圈门框就是悬在空中的白框。
-	"Shell/Door": Vector3(0.0, 0.0, 1.0),
 	"Shell/WallEast": Vector3(1.0, 0.0, 0.0),
 	"Shell/WallWest": Vector3(-1.0, 0.0, 0.0),
 }
@@ -135,29 +99,7 @@ func _ready() -> void:
 			roofs.append(ceiling)
 		var porch := get_node_or_null("Shell/Porch")
 		if porch != null:
-			for node in porch.find_children("*", "Node3D", true, false):
-				var label := String(node.name)
-				# The former decorative skirt is replaced by the visible, solid PorchGuard.
-				if label == "前厅裙墙":
-					node.hide()
-					continue
-				if label.begins_with("前厅顶椽"):
-					roofs.append(node)
-					continue
-				var is_roof := false
-				for prefix in PORCH_ROOF_NAMES:
-					if label.begins_with(prefix):
-						roofs.append(node)
-						is_roof = true
-						break
-				if is_roof:
-					continue
-				for prefix in PORCH_NORMALS:
-					if label.begins_with(prefix):
-						var face: Array = PORCH_NORMALS[prefix]
-						entries.append({"node": node, "normal": face[0], "offset": face[1],
-							"margin": CUTAWAY.PORCH_MARGIN, "porch": true})
-						break
+			entries.append_array(_porch_cutaway_entries(porch, roofs))
 		if is_instance_valid(rear_wing):
 			entries.append_array(rear_wing.cutaway_entries())
 			roofs.append_array(rear_wing.roof_nodes())
@@ -171,10 +113,46 @@ func _ready() -> void:
 		var floor_shape := get_node("Shell/Floor/RoomFloorCollision/Shape") as CollisionShape3D
 		_base_floor_size = (floor_shape.shape as BoxShape3D).size
 		floor_shape.shape = floor_shape.shape.duplicate()
-		_base_wall_shape = (get_node("Shell/WallCollision/Mesh") as CollisionShape3D).shape
+		_base_wall_shape = _build_wall_shape(true)
+		(get_node("Shell/WallCollision/Mesh") as CollisionShape3D).shape = _base_wall_shape
 		_base_walk_rects = get_node("WalkAreas/Walk_room_floor").rects.duplicate()
 		_base_window_light_z = _window_sun.position.z
 
+
+
+func _porch_cutaway_entries(porch: Node3D, roofs: Array) -> Array:
+	var entries: Array = []
+	for node in porch.find_children("*", "Node3D", true, false):
+		var label := String(node.name)
+		if label.begins_with("前厅顶椽") or label.begins_with("前厅玻璃顶") or label.begins_with("前厅檐口"):
+			roofs.append(node)
+			continue
+		if label.begins_with("SideGlass") or label.begins_with("SidePost") or label.begins_with("SideSill"):
+			var side_x: float = node.position.x
+			entries.append({"node": node, "normal": Vector3(1.0 if side_x > 0.0 else -1.0, 0.0, 0.0),
+				"offset": PORCH_SCRIPT.FLOOR_HALF})
+			continue
+	var front := porch.get_node_or_null("FrontDoor") as Node3D
+	if front != null:
+		# The glazed front is a low partition: keep it visible under the overhead
+		# room camera instead of treating it like a cut-away bedroom wall.
+		entries.append({"node": front, "normal": Vector3(0.0, 0.0, 1.0), "offset": PORCH_SCRIPT.FRONT_Z,
+			"interior_partition": true})
+	return entries
+
+func _build_wall_shape(include_rear_wall: bool) -> ConcavePolygonShape3D:
+	var shell := get_node("Shell") as Node3D
+	var faces := PackedVector3Array()
+	var inverse := shell.global_transform.affine_inverse()
+	for path: String in ["WallWindow/Visual/后墙", "WallDoor/Visual/前墙", "WallEast/Visual/东墙", "WallWest/Visual/西墙"]:
+		if not include_rear_wall and path == "WallWindow/Visual/后墙": continue
+		var mesh := shell.get_node(path) as MeshInstance3D
+		var pose := inverse * mesh.global_transform
+		for vertex: Vector3 in mesh.mesh.get_faces(): faces.append(pose * vertex)
+	var shape := ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(faces)
+	return shape
 
 func bedroom_depth_for_level(level: int) -> float:
 	return (SHELL_DEPTH + float(HOME_PLAN.layout(level).rear_extension)) * uniform_scale()
@@ -207,21 +185,7 @@ func set_home_upgrade_level(level: int) -> void:
 	var box := floor_shape.shape as BoxShape3D
 	box.size = Vector3(_base_floor_size.x, _base_floor_size.y, (_base_floor_size.z + extension) / depth_ratio)
 	var wall := get_node("Shell/WallCollision/Mesh") as CollisionShape3D
-	if extension <= 0.0:
-		wall.shape = _base_wall_shape
-	else:
-		var shell := get_node("Shell") as Node3D
-		var inverse := shell.global_transform.affine_inverse()
-		var faces := PackedVector3Array()
-		var include_old_rear_wall: bool = layout.rear_wing.is_empty()
-		for path: String in _collision_mesh_paths(include_old_rear_wall):
-			var mesh := shell.get_node(path) as MeshInstance3D
-			var pose := inverse * mesh.global_transform
-			for vertex: Vector3 in mesh.mesh.get_faces(): faces.append(pose * vertex)
-		var shape := ConcavePolygonShape3D.new()
-		shape.backface_collision = true
-		shape.set_faces(faces)
-		wall.shape = shape
+	wall.shape = _build_wall_shape(layout.rear_wing.is_empty())
 	_window_sun.position.z = _base_window_light_z - extension
 	_window_sun.visible = layout.rear_wing.is_empty()
 	var walk := get_node("WalkAreas/Walk_room_floor")
@@ -410,3 +374,12 @@ func bed_approach_points() -> Array:
 		return []
 	var local: Vector3 = service.bedside_point()
 	return [to_global(local)]
+
+func porch_front_z() -> float:
+	return (get_node("Shell/Porch") as Node3D).front_door_z()
+
+func porch_open(amount: float) -> void:
+	(get_node("Shell/Porch") as Node3D).open_door(amount)
+
+func porch_close() -> void:
+	(get_node("Shell/Porch") as Node3D).close_front_door()

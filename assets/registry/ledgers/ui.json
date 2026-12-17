@@ -26,7 +26,7 @@
       "domain": "ui",
       "stage": "runtime_integrated_verified",
       "source": "godot/src/ui/start_screen.gd",
-      "source_sha256": "441e1263ee365d9be9d2cedace1e3dfe5820e8454fd9ea63ab82e0f1f050fcad",
+      "source_sha256": "5b12f0e728b6e4683ecb26048a291605c5791a2c42d4247854157ff59ca85013",
       "hash_history": [
         {
           "sha256": "df5052c071d633ad541a8e6c563985f5a629458a004eab3903d60ccb6fe48d4a",
@@ -39,10 +39,16 @@
             "D:/projects/sea-work/verification/20261106-200446-keyboard-release-regression-eae88a/report.json",
             "D:/projects/sea-work/verification/20261106-203447-keyboard-final-contracts-ff6d9f/report.json"
           ]
+        },
+        {
+          "version": "v003",
+          "sha256": "441e1263ee365d9be9d2cedace1e3dfe5820e8454fd9ea63ab82e0f1f050fcad",
+          "previous_sha256": "df5052c071d633ad541a8e6c563985f5a629458a004eab3903d60ccb6fe48d4a",
+          "verification": "docs/development/2026-12-17_iris_transition.md"
         }
       ],
       "manifest": "assets/registry/manifests/ui_title_sea_001.json",
-      "version": "v003",
+      "version": "v004",
       "runtime_path": "godot/src/ui/start_screen.gd",
       "license": "project-authored layout; font SIL-OFL-1.1",
       "license_file": "godot/src/ui/fonts/OFL.txt",
@@ -51,9 +57,9 @@
         "SEA-CAMERA"
       ],
       "font_asset_id": "UI-FONT-LXGW975YUAN-SC-700",
-      "note": "程序化排字使用已有授权圆体；参考图只作为风格与构图依据，未打包参考图，也不声称采用参考图原字体。",
+      "note": "程序化排字使用已有授权圆体；参考图只作为风格与构图依据，未打包参考图，也不声称采用参考图原字体。 2026-12-17 标题进入改用共享黑幕圆幕，不再淡出/镜头过渡。",
       "verification": "docs/development/2026-11-06_keyboard_complete.md",
-      "previous_source_sha256": "df5052c071d633ad541a8e6c563985f5a629458a004eab3903d60ccb6fe48d4a",
+      "previous_source_sha256": "441e1263ee365d9be9d2cedace1e3dfe5820e8454fd9ea63ab82e0f1f050fcad",
       "revision_note": "2026-10-28: only StartGame horizontal anchor 0.66 -> 0.755; keep font, logo and reveal animation. Verified three sizes and saved-time entry; no unrelated hash refresh."
     },
     {
@@ -204,7 +210,7 @@
       "domain": "ui",
       "stage": "runtime_component_verified",
       "source": "godot/src/avatar/avatar_editor.gd",
-      "source_sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
+      "source_sha256": "70a32980d2c57d1a439d1ad290993f270aace36d80f8628da6687697aa591950",
       "hash_history": [
         {
           "sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
@@ -232,16 +238,16 @@
         }
       ],
       "manifest": "assets/registry/manifests/sea-ui-avatar-001.json",
-      "version": "v006",
+      "version": "v007",
       "runtime_path": "godot/src/avatar/avatar_editor.gd",
       "license": "project_authored_original_procedural_geometry_and_UI",
       "consumer_features": [
         "SEA-AVATAR",
         "SEA-ONBOARDING"
       ],
-      "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
-      "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。；2026-11-04新旅程美术/交互；2026-12-13 首次登记使用末班船与回乡文案，换装不重演。 2026-12-15 R36：发型与随身页提示帽发切换和摘帽恢复。",
-      "previous_source_sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5"
+      "verification": "docs/development/2026-12-17_avatar_stage.md",
+      "note": "r6 按用户最新红线：饱满A形躯干/低胯短腿、独立头横宽和臂粗、16嘴型贴图、下移帽子；原档案兼容，当前专项和真实渲染见交付。；2026-11-04新旅程美术/交互；2026-12-13 首次登记使用末班船与回乡文案，换装不重演。 2026-12-15 R36：发型与随身页提示帽发切换和摘帽恢复。 2026-12-17 R20：首次创建舞台提示改为登岸留影；首次创建独立纯色多巴胺图标暗纹舞台，既有旅人改衣不改。",
+      "previous_source_sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4"
     },
     {
       "asset_id": "SEA-UI-QUICKTOOLS-BUILD-001",

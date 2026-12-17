@@ -757,7 +757,10 @@
         "godot/tools/record_dive_entry.gd",
         "godot/src/diving/dive_runtime_controller.gd",
         "godot/src/diving/dive_danger.gd",
-        "godot/src/diving/fauna/danger_fish.gd"
+        "godot/src/diving/fauna/danger_fish.gd",
+        "godot/tools/record_seabed_polish.gd",
+        "godot/tools/_probe_sand_match.gd",
+        "godot/shaders/uw_common.gdshaderinc"
       ],
       "verification": [
         "visual-first-dive",
@@ -794,7 +797,9 @@
         "dive-progression",
         "tide-post",
         "visual-tide-post-video",
-        "seabed-materials"
+        "seabed-materials",
+        "visual-sand-match",
+        "visual-seabed-polish-video"
       ]
     },
     {

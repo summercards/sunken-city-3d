@@ -70,6 +70,8 @@ func check_bedroom_layouts() -> void:
 		elif layout == "no_route":
 			service.route_query = func(_from, _to): return []
 		read_page(scene); read_page(scene)
+		# The wake beat itself opens the bedroom; advance once more into rise/walk.
+		if scene.beat == "wake": read_page(scene)
 		var start: Vector3 = main.player.global_position
 		check(start.is_equal_approx(main.room.wake_position()), "use current wake point: " + layout)
 		if layout == "no_route":
@@ -88,7 +90,7 @@ func check_bedroom_layouts() -> void:
 			wall.global_position = start + Vector3(0, 1.0, 1.3)
 		read_page(scene)
 		var deadline := Time.get_ticks_msec()+14000
-		while scene.beat == "walk" and Time.get_ticks_msec() < deadline: await physics_frame
+		while scene.beat in ["rise", "walk"] and Time.get_ticks_msec() < deadline: await physics_frame
 		if layout == "moved":
 			check(scene.beat == "door" and main.player.global_position.distance_to(start)>1.0, "physical route from the moved bed reaches the door")
 		else:
@@ -143,10 +145,11 @@ func run() -> void:
 	check(days.active() and not main._title_active and not main.hud.menu.active,"Esc skips without leaking to pause")
 	await process_frame
 	await check_bedroom_layouts()
-	var door := main.room.get_node("Shell/Door/Visual") as Node3D
+	var front := main.room.get_node("Shell/Porch/FrontDoor") as Node3D
 	var originals := {}
-	for part in door.get_children(): originals[part] = part.transform
-	for cut in ["letter", "wake", "walk", "door", "closing", "opening", "behind", "house", "sea", "birds"]:
+	for part in front.find_children("LeftSliding", "Node3D", true, false) + front.find_children("RightSliding", "Node3D", true, false):
+		originals[part] = part.transform
+	for cut in ["letter", "wake", "rise", "walk", "door", "closing", "opening", "behind", "house", "sea", "birds"]:
 		check(main.load_game().ok and days.story_pending(), "restart at the dock for " + cut)
 		var scene = main.arrival_flow.story
 		var dock: Transform3D = main.player.global_transform
@@ -166,15 +169,18 @@ func run() -> void:
 		check(days.active() and main.cam.follow_enabled and main.cam.is_processing() and is_equal_approx(main.cam.fov, lens) and not main.input_blocked(), "Esc restores follow and input from " + cut)
 		check(not main.room_controller.busy and main.sleep_curtain.phase=="idle" and not main.sleep_curtain.visible, "Esc cancels the iris from " + cut)
 		check(main.player.action_playback().is_empty() and not main.actor_controller.walking(), "no leftover stride or reach: " + cut)
-		check(originals.keys().all(func(part): return part.transform.is_equal_approx(originals[part])), "restore panel, rails and handle: " + cut)
+		check(originals.keys().all(func(part): return part.transform.is_equal_approx(originals[part])), "restore sliding glass door leaves: " + cut)
 		await process_frame; await process_frame
 		check(main.arrival_flow.story==null and not main.sleep_curtain.visible and not main.room.visible, "stale transition cannot reopen: " + cut)
 	check(main.load_game("",true).ok and days.story_pending(),"startup restore retains unfinished checkpoint")
 	main._begin_title()
 	Cozy.motion_enabled=false
 	main._enter_game()
+	var wait_story := Time.get_ticks_msec()+6000
+	while (not is_instance_valid(main.arrival_flow.story) or main.sleep_curtain.phase!="idle") and Time.get_ticks_msec()<wait_story:
+		await process_frame
 	var story = main.arrival_flow.story
-	check(story.beat=="office" and story.next_button.visible,"reduced motion allows immediate interaction")
+	check(story!=null and story.beat=="office" and story.next_button.visible,"reduced motion allows immediate interaction")
 	for page in ["office", "letter", "wake"]:
 		check(story.beat==page and story._art.text_complete() and not story._art.visible_line(1).is_empty(), "immediately readable: " + page)
 		story._process(1.0)

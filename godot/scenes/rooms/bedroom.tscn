@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://src/room/room_scene.gd" id="room_scene"]
 [ext_resource type="Script" uid="uid://ccxkxo7n0ye11" path="res://src/navigation/walk_area.gd" id="walk"]
@@ -7,20 +7,18 @@
 [ext_resource type="Script" path="res://src/room/room_cutaway.gd" id="cutaway_script"]
 [ext_resource type="Script" path="res://src/room/room_exit_point.gd" id="exit_script"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/floor_planks.tscn" id="c_floor"]
+[ext_resource type="Script" path="res://src/room/room_porch.gd" id="porch_script"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/wall_window.tscn" id="c_wall_window"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/wall_door.tscn" id="c_wall_door"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/wall_side_e.tscn" id="c_wall_east"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/wall_side_w.tscn" id="c_wall_west"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/ceiling.tscn" id="c_ceiling"]
-[ext_resource type="PackedScene" path="res://scenes/components/room/porch_glass.tscn" id="c_porch"]
-[ext_resource type="PackedScene" path="res://scenes/components/room/door_leaf.tscn" id="c_door"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/bed.tscn" id="c_bed"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/nightstand.tscn" id="c_nightstand"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/table_lamp.tscn" id="c_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/rug.tscn" id="c_rug"]
 [ext_resource type="PackedScene" path="res://scenes/components/room/shelf.tscn" id="c_shelf"]
 
-[ext_resource type="PackedScene" path="res://scenes/components/surface_collision/room_wall_collision.scn" id="room_wall_collision"]
 
 [sub_resource type="BoxShape3D" id="Shape_nightstand"]
 size = Vector3(0.53, 0.52, 0.5)
@@ -42,25 +40,7 @@ size = Vector3(0.53, 0.78, 1.56)
 size = Vector3(5.32, 0.14, 5.32)
 
 [sub_resource type="BoxShape3D" id="PorchFloorCollision"]
-size = Vector3(3.44, 0.14, 1.82)
-
-[sub_resource type="StandardMaterial3D" id="PorchRailWood"]
-albedo_color = Color(0.70, 0.52, 0.30, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="PorchFrontRail"]
-material = SubResource("PorchRailWood")
-size = Vector3(3.44, 0.36, 0.10)
-
-[sub_resource type="BoxMesh" id="PorchSideRail"]
-material = SubResource("PorchRailWood")
-size = Vector3(0.10, 0.36, 1.77)
-
-[sub_resource type="BoxShape3D" id="PorchFrontGuard"]
-size = Vector3(3.44, 0.36, 0.10)
-
-[sub_resource type="BoxShape3D" id="PorchSideGuard"]
-size = Vector3(0.10, 0.36, 1.77)
+size = Vector3(5.0, 0.14, 2.72)
 
 [node name="Bedroom" type="Node3D"]
 transform = Transform3D(2.25, 0, 0, 0, 2.25, 0, 0, 0, 2.25, 0, 200, 0)
@@ -84,9 +64,8 @@ water_layer_role = "part"
 
 [node name="Ceiling" parent="Shell" instance=ExtResource("c_ceiling")]
 
-[node name="Porch" parent="Shell" instance=ExtResource("c_porch")]
-
-[node name="Door" parent="Shell" instance=ExtResource("c_door")]
+[node name="Porch" type="Node3D" parent="Shell"]
+script = ExtResource("porch_script")
 
 [node name="Furnishings" type="Node3D" parent="."]
 
@@ -142,7 +121,7 @@ zone_id = "room"
 surface_y = 200
 span_min = 0.0
 span_max = 3.2
-rects = [Rect2(-2.42, -2.42, 4.84, 4.84), Rect2(-0.55, 2.4, 1.1, 0.34), Rect2(-1.62, 2.7, 3.24, 1.62)]
+rects = [Rect2(-2.42, -2.42, 4.84, 4.84), Rect2(-0.55, 2.4, 1.1, 0.34), Rect2(-2.40, 2.7, 4.80, 2.52)]
 
 ; 室内灯：都挂在 home_lamps 组，由日照装置按时段自动开关 ——
 ; 白天熄、入夜渐亮，和家园其它灯同一条曲线，不另造一套亮度规则。
@@ -182,10 +161,9 @@ script = ExtResource("cutaway_script")
 
 ; 在有支撑的前厅内按 E 离开；不能靠踏出边缘触发。
 [node name="ExitPoint" type="Node3D" parent="."]
-position = Vector3(0, 0, 3.90)
+position = Vector3(0, 0, 4.78)
 script = ExtResource("exit_script")
 
-[node name="WallCollision" parent="Shell" instance=ExtResource("room_wall_collision")]
 
 [node name="RoomFloorCollision" type="StaticBody3D" parent="Shell/Floor"]
 position = Vector3(0, -0.07, 0)
@@ -196,35 +174,17 @@ collision_mask = 0
 shape = SubResource("RoomFloorCollision")
 
 [node name="PorchFloorCollision" type="StaticBody3D" parent="Shell/Porch"]
-position = Vector3(0, -0.07, 3.55)
+position = Vector3(0, -0.07, 4.02)
 collision_layer = 8192
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Shell/Porch/PorchFloorCollision"]
 shape = SubResource("PorchFloorCollision")
 
-; The low wood curb stays visible and solid even when the glass is cut away.
-[node name="PorchGuard" type="StaticBody3D" parent="Shell"]
+; Shell walls are baked into Shell/WallCollision/Mesh at runtime from the actual wall meshes.
+; The foyer perimeter uses invisible full-height blockers owned by room_porch.gd.
+[node name="WallCollision" type="StaticBody3D" parent="Shell"]
 collision_layer = 8192
 collision_mask = 0
 
-[node name="Front" type="CollisionShape3D" parent="Shell/PorchGuard"]
-position = Vector3(0, 0.18, 4.40)
-shape = SubResource("PorchFrontGuard")
-
-[node name="East" type="CollisionShape3D" parent="Shell/PorchGuard"]
-position = Vector3(1.67, 0.18, 3.535)
-shape = SubResource("PorchSideGuard")
-
-[node name="West" type="CollisionShape3D" parent="Shell/PorchGuard"]
-position = Vector3(-1.67, 0.18, 3.535)
-shape = SubResource("PorchSideGuard")
-
-[node name="RailFront" type="MeshInstance3D" parent="Shell/PorchGuard/Front"]
-mesh = SubResource("PorchFrontRail")
-
-[node name="RailEast" type="MeshInstance3D" parent="Shell/PorchGuard/East"]
-mesh = SubResource("PorchSideRail")
-
-[node name="RailWest" type="MeshInstance3D" parent="Shell/PorchGuard/West"]
-mesh = SubResource("PorchSideRail")
+[node name="Mesh" type="CollisionShape3D" parent="Shell/WallCollision"]

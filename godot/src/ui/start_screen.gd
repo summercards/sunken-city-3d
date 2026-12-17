@@ -136,10 +136,8 @@ func _start() -> void:
 	start_button.disabled = true
 	if _reveal: _reveal.kill()
 	if _pulse: _pulse.kill()
-	var fade := create_tween().set_parallel(true)
-	fade.tween_property(root_control,"modulate:a",0.0,0.45).set_trans(Tween.TRANS_SINE)
-	fade.tween_property(logo,"position:y",logo.position.y - 14.0,0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	fade.chain().tween_callback(func(): start_requested.emit())
+	# The shared black iris closes over the title; no title fade or camera move.
+	start_requested.emit()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:

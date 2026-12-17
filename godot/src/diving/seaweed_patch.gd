@@ -71,6 +71,8 @@ const MOSS_SEGMENTS := 1
 const SWAY_REFERENCE_HEIGHT := 2.6
 ## 着色器 `sway_drop` 的默认值（长海带实拍标定值）。
 const SWAY_DROP := 0.35
+## 长海带摆动比原标定慢一倍多，避免整片海带像被急流推动；巨藻保留原节奏。
+const RIBBON_SWAY_SPEED_SCALE := 0.43
 ## 逆光透射色。长海带沿用着色器默认值（亮绿）。
 const RIBBON_TRANSLUCENCY_TINT := Color(0.62, 1.0, 0.36)
 ## 巨藻的逆光透射色：褐藻门的橄榄褐黄。
@@ -599,6 +601,9 @@ func _apply_motion() -> void:
 	var twist := twist_amplitude
 	var drop := SWAY_DROP
 	var through_tint := RIBBON_TRANSLUCENCY_TINT
+	var speed_scale := 1.0
+	if kind == Kind.RIBBON:
+		speed_scale = RIBBON_SWAY_SPEED_SCALE
 	if kind == Kind.KELP:
 		# ⚠️ 着色器的摆幅是**世界空间的米数**，不是相对株高的比例。
 		# 0.34 m 摆幅对 1.4–3.6 m 的长海带正好（相对 10–24%），
@@ -620,7 +625,7 @@ func _apply_motion() -> void:
 		# （褐藻门的橄榄褐）和现有长海带都拉不开色相。
 		through_tint = KELP_TRANSLUCENCY_TINT
 	_material.set_shader_parameter("sway_amplitude", sway)
-	_material.set_shader_parameter("sway_speed", sway_speed)
+	_material.set_shader_parameter("sway_speed", sway_speed * speed_scale)
 	_material.set_shader_parameter("twist_amplitude", twist)
 	_material.set_shader_parameter("sway_drop", drop)
 	_material.set_shader_parameter("translucency", translucency)

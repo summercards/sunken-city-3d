@@ -229,3 +229,22 @@
 | 对应设计条款 | 本版实施状态 | 证据 |
 |---|---|---|
 | SEA-ROOM-R31 | 去除 `resync_inside` 的进门通知，解决恢复锁释放后回载室内档误写便笺。沿用原房间、家具和出入口。 | `room` 768/0、`room-decoration` 119/0、`ninth-picture` 32/0（含三级室内旧档和再次进门）。本轮退出 0；[验证记录](../../development/2026-12-16_keepsake_story.md#checks)（`8851844a` + 工作区）。 |
+
+## 2026-12-17 · 开场推门
+
+SEA-ROOM-R06、R07、R08。开场沿用实际布局、日常室内机位和出口。前墙剖切时临时保留半透明房门，出门或跳过时还原。[实录与验证](../../development/2026-12-17_homecoming.md)
+
+<a id="porch-sliding-glass-ledger"></a>
+## 2026-12-17 · 玄关前移与白框玻璃推拉门
+
+承接 [SEA-ROOM-R32 至 R36](spec.md#porch-sliding-glass)。本条覆盖 R04/R05/R28/R30 中旧前厅与平开门描述；历史记录保留。
+
+| 对应设计条款 | 实施与状态 | 验证与证据 |
+|---|---|---|
+| SEA-ROOM-R32 | `bedroom.tscn` 删除 `Shell/Door` 与旧 `porch_glass`/`door_leaf`/`room_wall_collision` 实例引用；`Shell/Porch` 挂 `room_porch.gd` 动态建 5.0×2.72 m 玄关、木地板、两侧玻璃与顶。 | `room` 777/0、`visual-room` 8 机位实窗 0 failures、`visual-room-orbit` 8 机位完成；[开发记录](../../development/2026-12-17_porch.md)。 |
+| SEA-ROOM-R33 | `room_porch.gd` 建 `FrontDoor` 固定扇与 `LeftSliding`/`RightSliding`，`open_door` 左右各滑 1.16 m；`room_controller.DoorLeaf` 转发开关，无旧平开门旋转。 | `room` 校验滑扇闭合/开启位置；`onboarding` 84/0、`first-days` 193/0；实窗 `visual-story-opening-video` 34/0，回看关键帧见开发记录视频。 |
+| SEA-ROOM-R34 | `PorchGuard` 为 layer 8192 无网格全高静态体三块；`bedroom.tscn` 删除旧低矮护栏网格/材质；地板碰撞扩为 5.0×2.72 m。 | `room` 777/0 检查无可见 Mesh、三块全高碰撞与后退/斜跑边界；`visual-room` 实拍确认无低木栏。 |
+| SEA-ROOM-R35 | `room_service.gd` 域 rect 改 x±2.40/z2.7–5.22、回退 z4.20、目标 z4.20、BFS 45×77；`room_scene.gd` `ENTRY_LOCAL` z4.20；`ExitPoint` z4.78。 | `room` 777/0、`onboarding` 84/0、`first-days` 193/0、`room-decoration` 119/0、`home-upgrade` 152/0。 |
+| SEA-ROOM-R36 | `_porch_cutaway_entries` 带 `interior_partition` 保留前门；`_build_wall_shape` 从实际墙网格造 ConcavePolygonShape3D；`room_cutaway.gd` 回 HEAD（去除 story_push 半透明）。 | `room` 剖切断言 777/0；`visual-room` 俯视/正面图可见白框玻璃推拉门；`keyboard-entry` 47/0、`home-upgrade` 152/0。 |
+
+未覆盖：`b2-bedside` 旧夹具仍调用已退役 `ActorController.approach`（exit 124 / 失败标签「床碰撞层真实启用」），本轮未改生产 API、不计通过；旧 `probe_surface_collision_authoring.gd` 未同步新前厅路径；全量逐章视频未重录。退出码与失败修复明细见[开发记录](../../development/2026-12-17_porch.md)。

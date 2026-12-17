@@ -172,7 +172,7 @@ func run() -> void:
 	check(room.global_basis.get_scale().is_equal_approx(Vector3.ONE * (1.5 * 1.5)), "房间在上一版基础上线性放大 50%，三轴一致")
 	var floor_area: Node3D = room.get_node("WalkAreas/Walk_room_floor")
 	check(absf(floor_area.surface_y - room.global_position.y) < 0.01, "站立面高度取自房间世界高度")
-	check(room.area_at(room.to_global(Vector3(0, 0, 5.0)), 0.6) == null, "前厅外的空中不是可走面")
+	check(room.area_at(room.to_global(Vector3(0, 0, 5.6)), 0.6) == null, "玄关外的空中不是可走面")
 	check(room.area_at(room.global_position + Vector3(0, 0.05, 0), 0.5) != null, "室内中心是可走面")
 	var door = main._zone_nodes.zone1.get_node_or_null("Models/太阳能木屋/Facilities/RoomDoor")
 	check(door != null, "太阳房入口节点存在")
@@ -266,6 +266,14 @@ func run() -> void:
 	birds.set_hour(6.5)
 	await settle(1)
 	check(not birds.visible, "屋里跨到次日 06:30（鸟本该起飞）仍然不可见")
+	check(room.get_node_or_null("Shell/Door") == null, "卧室与玄关之间不再保留第二扇室内门")
+	var porch_root: Node3D = room.get_node("Shell/Porch")
+	check(porch_root.get_node_or_null("FrontDoor/LeftSliding") != null and porch_root.get_node_or_null("FrontDoor/RightSliding") != null,
+		"玄关正前方由两扇白框玻璃推拉门封闭")
+	var guard := porch_root.get_node_or_null("PorchGuard")
+	check(guard != null and guard.find_children("*", "MeshInstance3D", true, false).is_empty()
+		and guard.find_children("*", "CollisionShape3D", true, false).size() == 3,
+		"玄关外沿使用不可见的全高碰撞，没有低矮可见栏杆")
 	for path in ["Shell/WallWindow", "Shell/Porch"]:
 		var pane := _glass_material(room.get_node(path))
 		check(pane != null and bool(pane.get_shader_parameter("interior_glass"))
@@ -280,31 +288,22 @@ func run() -> void:
 	# 会导致感觉被空气墙挡住」，就是缺了这一条。
 	check(room.to_local(main.player.global_position).z > 2.6, "进屋时角色站在前厅（局部 z > 2.6）")
 	check(room.get_node("Shell/WallDoor").visible, "人还在前厅时 +Z 前墙必须可见，不能收成空气墙")
-	var porch_shown: Array = []
 	var porch_now: Node3D = room.get_node("Shell/Porch")
-	for node in porch_now.find_children("*", "Node3D", true, false):
-		var label := String(node.name)
-		for prefix in room.PORCH_NORMALS:
-			if label.begins_with(prefix) and node.visible:
-				porch_shown.append(label)
-			break
-	# 玻璃前厅遮的是「镜头与地板之间」，和墙是两件事：相机在前厅前上方时照旧整排收，
-	# 只留一堵带门洞的墙给人看「从这里进去」。
-	check(porch_shown.is_empty(), "人还在前厅时玻璃/门框/裙墙照旧整排收起")
-	# 走进室内之后，剖切恢复「只缺朝镜头那一面」。
+	var front_door: Node3D = porch_now.get_node("FrontDoor")
+	check(room.to_local(main.player.global_position).z > 2.6, "进屋时角色站在加大的玄关里（局部 z > 2.6）")
+	check(room.get_node("Shell/WallDoor").visible, "人还在玄关时 +Z 前墙必须可见，不能收成空气墙")
+	check(front_door.visible and porch_now.get_node("SideWest/SideGlassWest").visible and porch_now.get_node("SideEast/SideGlassEast").visible,
+		"人站在玄关时白框玻璃推拉门和两侧玻璃可见")
+	var west_glass: Node3D = porch_now.get_node("SideWest/SideGlassWest")
+	var east_glass: Node3D = porch_now.get_node("SideEast/SideGlassEast")
+	# 走进室内之后：前墙收起，但玄关正面是低矮玻璃隔断，保留可见以便看出出入口。
 	var inner_at: Vector3 = room.inner_position()
 	main.actor_controller.restore_pose({"mode": 0, "player": [inner_at.x, inner_at.y, inner_at.z]})
 	await settle(4)
 	check(room.to_local(main.player.global_position).z < 2.5, "走进室内后角色局部 z < 2.5")
 	check(not room.get_node("Shell/WallDoor").visible, "走进室内后 +Z 前墙按剖切收起")
-	porch_shown.clear()
-	for node in porch_now.find_children("*", "Node3D", true, false):
-		var label := String(node.name)
-		for prefix in room.PORCH_NORMALS:
-			if label.begins_with(prefix) and node.visible:
-				porch_shown.append(label)
-			break
-	check(porch_shown.is_empty(), "走进室内后前厅整排收起（只在镜头与屋子之间）")
+	check(front_door.visible, "室内俯视仍能看见玄关前方的白框玻璃推拉门")
+	check(west_glass.visible and east_glass.visible, "正面俯视时两侧玻璃仍保持可见")
 
 	# ---- 房间里的镜头自由：能转、能拉近拉远，但不能把自己转丢 -------------------
 	var home_dir: Vector3 = main.cam.orbit_dir
@@ -353,21 +352,8 @@ func run() -> void:
 			if room.get_node(path).visible:
 				visible_walls += 1
 		check(visible_walls == 3, "绕到%s侧时正好三面墙可见、朝向镜头的那一面收起" % str(case[1]))
-		check(offset.z > 2.4 or room.get_node("Shell/Porch").get_children().size() > 0, "前厅实例一直在场景里")
-		if offset.z > 2.4:
-			# 站在前厅前面：玻璃、立柱、裙墙、圈梁全都压在镜头与室内之间。
-			# 按名字前缀判，不按父子关系 —— 前厅的构件都嵌在 GLB 的
-			# `Visual` 节点下，`get_parent()` 指向的是 Visual，不是 Porch。
-			var porch_left: Array = []
-			var porch_root: Node3D = room.get_node("Shell/Porch")
-			for node in porch_root.find_children("*", "Node3D", true, false):
-				var label := String(node.name)
-				for prefix in room.PORCH_NORMALS:
-					if label.begins_with(prefix) and node.visible:
-						porch_left.append(label)
-					break
-			check(porch_left.is_empty(),
-				"相机站在前厅前侧时，前厅构件全部收起（不留暗板）：%s" % str(porch_left))
+		check(front_door.visible, "环绕室内时玄关玻璃推拉门保持可见")
+		check(room.get_node("Shell/Porch").visible, "玄关结构一直在场景里")
 
 	# 复位成默认机位，后面的剖切断言按 +Z 侧的构图来判。
 	main.room_controller._apply_room_camera()
@@ -381,7 +367,7 @@ func run() -> void:
 	check(room.get_node("Shell/WallWindow").visible, "对面带窗的后墙可见")
 	check(cam_offset.z > 0.0 and room.get_node("Shell/WallWindow").visible, "相机确实在 +Z 一侧")
 	check(not room.get_node("Shell/Ceiling").visible, "俯视机位下天花收起，否则整屋看不见")
-	check(room.get_node("Shell/Porch").visible, "玻璃前厅在剖切下仍然可见")
+	check(front_door.visible and room.get_node("Shell/Porch").visible, "玄关玻璃推拉门在剖切下仍然可见")
 	# 反过来把相机放到后墙外侧，藏起来的应该换成后墙。
 	main.cam.global_position = centre + Vector3(0.0, 6.0, -8.0)
 	await settle(3)
@@ -417,7 +403,7 @@ func run() -> void:
 	# 2026-11-11 用户报「屋里没有出去的操作热区、键盘出不去」就是这一条。
 	main.set_physics_process(false)
 	for direction: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3(1, 0, 1).normalized(), Vector3.BACK]:
-		var start: Vector3 = room.inner_position() if direction == Vector3.BACK else room.to_global(Vector3(0, 0, 3.8))
+		var start: Vector3 = room.inner_position() if direction == Vector3.BACK else room.to_global(Vector3(0, 0, 4.4))
 		main.actor_controller.restore_pose({"mode": 0, "player": [start.x, start.y, start.z]})
 		var lowest := 0.0
 		for frame in 130:
@@ -427,10 +413,10 @@ func run() -> void:
 			main.actor_controller.tick(1.0 / 60.0)
 			lowest = minf(lowest, main.player.global_position.y - room.global_position.y)
 		var feet: Vector3 = room.to_local(main.player.global_position)
-		check(lowest > -0.02 and main.player.ground_contact and absf(feet.x) < 1.62 and feet.z < 4.40,
-			"前厅朝 %s 持续小跑仍有支撑，不能走出边缘" % str(direction))
+		check(lowest > -0.02 and main.player.ground_contact and absf(feet.x) < 2.52 and feet.z < 5.30,
+			"玄关朝 %s 持续小跑仍有支撑，不能穿过全高阻挡" % str(direction))
 		if direction == Vector3.BACK:
-			check(feet.z > 4.15, "从卧室穿过真实门槛，在出口护栏前停住")
+			check(feet.z > 4.95 and feet.z > 4.32, "从卧室穿过无门通道走到玄关尽头推拉门前停住")
 	main.actor_controller.cancel()
 	main.set_physics_process(true)
 	await settle(2)

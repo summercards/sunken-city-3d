@@ -112,3 +112,30 @@
   ]
 }
 ```
+
+## 2026-12-17 · 自家卧室醒来
+
+SEA-ONBOARDING-R16 更新。仅在卧室内沿用日常房间机位。按玩家当前床位与朝向仰卧、坐起、下床，再沿可走路径推门。圆幕闭合后恢复原门外分镜及对白。[实录与验证](../../development/2026-12-17_homecoming.md)
+
+<a id="porch-sliding-glass"></a>
+## 2026-12-17 · 玄关推拉门开场
+
+承接 SEA-ONBOARDING-R19（取代 R16 中半透明门扇与旧平开门描述）。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R19 | `homecoming.gd` 保留床上仰卧、坐起下床与日常室内机位；`room_controller.gd` 选路到玄关前端，`DoorLeaf` 驱动 `room_porch.gd` 两扇玻璃推拉门滑开；`test_onboarding.gd` 改用 `LeftSliding`/`RightSliding` 检测；`test_first_days.gd` 接受 wake→rise/walk 节拍。 | `onboarding` 84/0 exit 0（`porch-final-2`）、`first-days` 193/0 exit 0、`keyboard-entry` 47/0 exit 0、`room` 777/0；实窗 `visual-story-opening-video` 34/0 exit 0（`porch-film-final`）。[实录与验收视频](../../development/2026-12-17_porch.md) |
+
+未另跑 `visual-avatar` 全套换装截图；`b2-bedside` 为既有旧接口超时，不计通过。旧片与旧账保留不改。
+
+## 2026-12-17 · 角色创建独立舞台
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R20 | 首次创建时由 `avatar_session.gd` 挂载独立 `creation_stage.gd`：珊瑚橙纯色背景平面、金黄手绘图标暗纹平铺缓慢漂移/呼吸（`creation_stage_backdrop.gdshader`），独立环境与灯光；`main.gd` 通过注入端口暂时隐藏实时世界节点并恢复；编辑器首建提示改为登岸留影。既有旅人改衣、存档与真实世界不动。 | `visual-avatar-stage` 15/0 实窗、`onboarding` 84/0、`first-days` 193/0、`keyboard-entry` 47/0、`avatar` 185/0、`visual-formal-surface-handoff` 67/0 均退出 0；旧开场录制另见新版视频。 |
+
+## 2026-12-17 · 进入游戏与完成创建统一黑幕圆幕
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R21 | `sleep_curtain.gd` 层级升至 120 覆盖标题/对白/编辑界面；`start_screen.gd` 点击不再淡出，立刻触发进入；`main.gd._enter_game` 统一 `cover_blank → 切换标题/创建/开场 → uncover_blank`，新档创建在圆幕全开后 `avatar_flow.reveal_editor()`；`avatar_session.gd` 完成首建先合幕再清舞台、恢复原相机并在全黑中 `finished.emit`，展开期间暂停开场纸页计时；`arrival_flow.gd` 新增 `reveal_editor` 与圆幕期间 story 计时保持。既有旅人改衣取消/保存仍走原保持实时世界的路径，不改既有玩法、存档、任务、地图与场景。 | `iris-final-reg`：onboarding 85/0、first-days 193/0、keyboard-entry 47/0、avatar 185/0、avatar-restart 8/0、title-screen 39/0、sleep-cycle 46/0；`visual-title-screen-day/night/dawn` 各 29/0；`iris-titles-2` title-screen 39/0 + 三档 29/0；`iris-visual` visual-avatar-stage 15/0、visual-formal-surface-handoff 67/0、visual-avatar 141/0；`iris-film` visual-story-opening-video 34/0，全片见 [验收视频](../../development/2026-12-17_iris_transition.md)。 |

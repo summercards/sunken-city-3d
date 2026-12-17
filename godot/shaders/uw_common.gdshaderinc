@@ -99,18 +99,22 @@ float uw_sparkle() {
 // （three 的 MeshStandardMaterial 对 DoubleSide 也做 `gl_FrontFacing ? n : -n`）。
 // 不取反的话，双面的海床/岩盆从内侧看会让「只有朝上的面才有焦散高光」整片失效，
 // 岩壁会变成一块没有明暗变化的灰板。
-vec3 uw_emission(vec3 base, vec3 n_w) {
+vec3 uw_emission_without_lamp(vec3 base, vec3 n_w) {
 	float depth = max(0.0, water_level - v_world.y);
 	float atten = mix(1.0, 0.18, smoothstep(65.0, 170.0, dive_depth));
 	float shallow = 1.0 - smoothstep(12.0, 55.0, depth);
 	float lit_top = max(n_w.y, 0.0);
 	float light = uw_light() * caustic_gain;
-	// 头灯不受深度衰减影响（否则深沟里开灯也看不见），反而在深处更明显。
-	float lamp = uw_lamp(n_w) * lamp_gain * mix(0.85, 1.35, smoothstep(25.0, 150.0, depth));
 	return emissive_color * emissive_strength
 		+ base * vec3(0.45, 1.0, 0.88) * light * atten * shallow * sun_strength
-		+ vec3(0.5, 0.65, 0.5) * uw_sparkle() * lit_top * shallow * 0.16 * caustic_gain * sun_strength
-		+ base * lamp_color * lamp;
+		+ vec3(0.5, 0.65, 0.5) * uw_sparkle() * lit_top * shallow * 0.16 * caustic_gain * sun_strength;
+}
+
+vec3 uw_emission(vec3 base, vec3 n_w) {
+	float depth = max(0.0, water_level - v_world.y);
+	// 头灯不受深度衰减影响（否则深沟里开灯也看不见），反而在深处更明显。
+	float lamp = uw_lamp(n_w) * lamp_gain * mix(0.85, 1.35, smoothstep(25.0, 150.0, depth));
+	return uw_emission_without_lamp(base, n_w) + base * lamp_color * lamp;
 }
 
 // 双面法线：背面翻转，正面原样。

@@ -183,3 +183,14 @@ RoomBed.approach_path(start,goal)是可选公开端口，返回含实际起终�
 | 条款 ID | 现行规则与验收标准 |
 |---|---|
 | SEA-ROOM-R31 | `RoomController.entered` 只表示一次完成的进屋。恢复室内档时只重建原室内状态，不触发扩屋回访；离开再进才算。展示用预览、收起和非法陈设不发摆放成功事件。 |
+
+<a id="porch-sliding-glass"></a>
+## 2026-12-17 · 玄关前移与白框玻璃推拉门
+
+| 条款 ID | 现行规则与验收标准 |
+|---|---|
+| SEA-ROOM-R32 | 卧室与前厅之间不设门扇：取消 `Shell/Door` 与门扇剖切临时半透明方案，卧室前墙保留原门洞并与玄关直接连通。前厅改为独立玄关：局部宽 5.0 m（x ±2.5）、深 2.72 m（后沿 z 2.66 接卧室门洞，前沿地板至 z 5.38），木地板纵板、两侧与屋顶浅色玻璃、奶白木框、玻璃顶与檐口/顶椽。整体局部尺寸挂在原 `Bedroom` 根下，世界 transform 不变。 |
+| SEA-ROOM-R33 | 玄关正面 `Shell/Porch/FrontDoor` 使用与外部木屋一致的白框浅色玻璃推拉门：两侧固定玻璃扇，中间两扇 `LeftSliding` / `RightSliding` 可滑动，开门量 0..1 时左扇向左、右扇向右各滑 1.16 m，关闭复位。玻璃沿用 `room_porch_glass.tres`（interior_glass），框为奶白 `SEA_Room_Porch_Frame`。 |
+| SEA-ROOM-R34 | 玄关外围阻挡为不可见全高实体：`PorchGuard` 无可见 MeshInstance，前、东、西三块厚度 0.12 m、高 3.20 m 的 BoxShape3D 位于碰撞层 8192；不再使用可见低矮木护栏或裙墙阻挡。`PorchFloorCollision` 覆盖 5.0×2.72 m。玻璃立面本身是玩家看到的边界。 |
+| SEA-ROOM-R35 | 可走面与域覆盖扩大后的玄关：WalkArea 前厅 rect 为 x ±2.40、z 2.7–5.22；`RoomService` 可走域边界、无候选回退点、`path_to_exit()` 终点（推拉门前 0.44 m）与网格求路范围同步，旧床/前厅退路不穿新边界；`ENTRY_LOCAL` z 4.20、`ExitPoint` z 4.78。 |
+| SEA-ROOM-R36 | 室内剖切保留正面推拉门可见（`interior_partition`），两侧玻璃/立柱/侧槛按 ±X 法线剖切，顶椽/玻璃顶/檐口归屋顶剖切；卧室四面墙碰撞由运行时按实际墙体网格生成，不依赖旧 `room_wall_collision.scn`。旧 `porch_glass.tscn`、`door_leaf.tscn` 源资产与登记保留但不再被 `bedroom.tscn` 引用。R04/R05 的前厅尺寸、斜面顶、旧门洞与整座前厅收起规则，以及 R28 的木护栏、R30 的旧门扇转动描述由本条取代，其余门窗光、通行与剖切原则沿用。 |

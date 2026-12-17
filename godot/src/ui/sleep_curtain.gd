@@ -22,7 +22,8 @@ var openness := 1.0:
 		if iris != null: iris.set_shader_parameter("openness",openness)
 
 func _ready() -> void:
-	layer = 100
+	# Topmost transition overlay: must cover title, dialogue and avatar editor layers.
+	layer = 120
 	shade = ColorRect.new()
 	shade.set_meta("cozy_skip",true)
 	shade.color = Color.BLACK

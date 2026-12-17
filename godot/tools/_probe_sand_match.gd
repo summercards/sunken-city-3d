@@ -59,15 +59,14 @@ const RING_WIDTH := 4
 
 ## 扫描的增益。
 const GAINS: Array[Vector3] = [
-	Vector3(3.8, 1.8, 1.7),   # 上一轮标定（浅米色目标）—— 已知读成补丁
-	Vector3(2.4, 1.6, 1.5),
-	Vector3(2.0, 1.7, 1.5),
-	Vector3(1.8, 1.4, 1.3),
-	Vector3(1.6, 1.5, 1.3),
 	Vector3(1.4, 1.2, 1.15),
-	Vector3(1.2, 1.15, 1.0),
-	Vector3(1.1, 1.05, 1.0),
 	Vector3(1.0, 1.0, 1.0),
+	Vector3(0.85, 0.90, 0.94),
+	Vector3(0.72, 0.80, 0.88),
+	Vector3(0.60, 0.72, 0.82),
+	Vector3(0.50, 0.64, 0.76),
+	Vector3(0.40, 0.56, 0.70),
+	Vector3(0.32, 0.48, 0.64),
 ]
 
 
@@ -239,7 +238,7 @@ func run() -> void:
 		# 色相差：红/绿比的差值（绝对值）。
 		var hue_gap := absf(mean.r / maxf(mean.g, 0.001) - under_mean.r / maxf(under_mean.g, 0.001))
 		# 匹配误差：明度比偏离 1.25（略亮）+ 色相差。
-		var error := absf(ratio - 1.25) * 1.0 + hue_gap * 1.2
+		var error := absf(ratio - 1.03) * 1.0 + hue_gap * 1.2
 		print("[sm] 近景 tint_gain=(%.2f, %.2f, %.2f)  沙面=(%.3f, %.3f, %.3f)  红/绿=%.2f  亮度=%.3f  亮/铺装=%.2f  色相差=%.3f  误差=%.3f  过曝=%.1f%%"
 			% [gain.x, gain.y, gain.z, mean.r, mean.g, mean.b, mean.r / maxf(mean.g, 0.001), luma, ratio, hue_gap, error, clipped * 100.0])
 		if error < best_error and clipped < 0.01:
@@ -300,7 +299,7 @@ func run() -> void:
 		var ring_luma := _luma(ring)
 		var ratio := luma / maxf(ring_luma, 0.001)
 		var hue_gap := absf(mean.r / maxf(mean.g, 0.001) - ring.r / maxf(ring.g, 0.001))
-		var error := absf(ratio - 1.15) * 1.0 + hue_gap * 1.2
+		var error := absf(ratio - 1.03) * 1.0 + hue_gap * 1.2
 		print("[sm] 俯视 tint_gain=(%.2f, %.2f, %.2f)  沙面=(%.3f, %.3f, %.3f)  红/绿=%.2f  亮度=%.3f  | 周围铺装=(%.3f, %.3f, %.3f)  红/绿=%.2f  亮度=%.3f  | 亮/周围=%.2f  色相差=%.3f  误差=%.3f"
 			% [gain.x, gain.y, gain.z, mean.r, mean.g, mean.b, mean.r / maxf(mean.g, 0.001), luma,
 				ring.r, ring.g, ring.b, ring.r / maxf(ring.g, 0.001), ring_luma, ratio, hue_gap, error])

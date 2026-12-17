@@ -38,6 +38,10 @@ func run() -> void:
 	root.content_scale_size=Vector2i(1600,1000)
 	main=load("res://scenes/main.tscn").instantiate();root.add_child(main)
 	main._autosave_on=false
+	# Cold boot with a saved slot awaits two frames before loading and opening the title.
+	for frame in 12:
+		if main._title_active and main.start_screen!=null: break
+		await process_frame
 	var clock: Dictionary=main.world_clock.to_dict()
 	check(main._title_active and main.start_screen!=null,"cold boot shows start screen")
 	check(main.avatar_profile.query().completed,"saved-time fixture is a completed player profile")
@@ -77,16 +81,19 @@ func run() -> void:
 	var button: Button=main.start_screen.start_button
 	var point: Vector2=button.get_global_transform_with_canvas()*(button.size*0.5)
 	var motion:=InputEventMouseMotion.new();motion.position=point;root.push_input(motion,true);await process_frame
+	var entry_phases: Array = []
+	main.sleep_curtain.phase_changed.connect(func(value: String): entry_phases.append(value))
 	for pressed in [true,false]:
 		var click:=InputEventMouseButton.new();click.button_index=MOUSE_BUTTON_LEFT;click.position=point;click.pressed=pressed
 		root.push_input(click,true);await process_frame
 	check(main.start_screen._entering,"actual start click reaches the start button")
 	var continuous:=true
-	for i in 130:
+	for i in 260:
 		await process_frame
 		continuous=continuous and lighting()==title_light
-		if not main._title_active:break
-	check(not main._title_active and main.start_screen==null,"actual start click completes the camera transition")
+		if not main._title_active and main.sleep_curtain.phase=="idle":break
+	check(not main._title_active and main.start_screen==null and main.sleep_curtain.phase=="idle","actual start click completes the shared black iris transition")
+	check(entry_phases==["closing","closed","opening","idle"],"title entry closes and opens the shared black iris")
 	check(continuous and lighting()==title_light,"sun, sea and house lights stay identical through entry")
 	check(main.world_clock.to_dict()==clock,"transition preserves restored save time")
 	check(main.hud.visible and main.cam.process_mode!=Node.PROCESS_MODE_DISABLED,"game camera and HUD resume")

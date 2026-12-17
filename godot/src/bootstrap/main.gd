@@ -4553,6 +4553,7 @@ func _begin_title() -> void:
 			room_controller.exit(true)
 		else:
 			room_controller.resync_outside()
+	if is_instance_valid(sleep_curtain): sleep_curtain.cancel_blank()
 	_suspend_for_avatar_or_title()
 	title_camera.begin(cam)
 	start_screen = preload("res://src/ui/start_screen.gd").new()
@@ -4571,6 +4572,9 @@ func _suspend_for_avatar_or_title() -> void:
 	Economy.ticking = false
 	interactor.active = false
 	for node in find_children("*","CanvasLayer",true,false):
+		# The shared black iris stays alive on top of the title so game entry
+		# can close/open it; it is hidden while idle.
+		if node == sleep_curtain: continue
 		_title_layers.append({"node":node,"visible":node.visible,"process_mode":node.process_mode})
 		node.hide()
 		node.process_mode = Node.PROCESS_MODE_DISABLED
@@ -4578,24 +4582,42 @@ func _suspend_for_avatar_or_title() -> void:
 	props.hide()
 	props.process_mode = Node.PROCESS_MODE_DISABLED
 
+var _entering_game := false
+
 func _enter_game() -> void:
-	if not _title_active: return
+	if not _title_active or _entering_game: return
 	if avatar_session.active() or arrival_flow.phase != "idle": return
-	if not _save_protected and first_days.story_pending() and avatar_profile.query().completed:
-		if is_instance_valid(start_screen): start_screen.process_mode = Node.PROCESS_MODE_DISABLED
+	_entering_game = true
+	if is_instance_valid(start_screen): start_screen.process_mode = Node.PROCESS_MODE_DISABLED
+	# Enter with the shared black iris (no camera-move transition): the circle
+	# closes over the title, the destination is switched under black, then the
+	# circle opens onto the new screen.
+	var use_iris := is_instance_valid(sleep_curtain) and sleep_curtain.has_method("cover_blank")
+	if use_iris:
+		await sleep_curtain.cover_blank()
+	var fresh_creation: bool = not _save_protected and not bool(avatar_profile.query().completed)
+	var pending_story: bool = not _save_protected and first_days.story_pending() and bool(avatar_profile.query().completed)
+	if is_instance_valid(start_screen):
+		start_screen.hide()
+		start_screen.process_mode = Node.PROCESS_MODE_DISABLED
+	if fresh_creation:
+		# arrival_flow.begin() calls release_title_camera (restores camera) and
+		# starts the standalone creation stage with no camera-move tween.
+		arrival_flow.begin(cam)
+	elif pending_story:
 		title_camera.finish(cam)
 		_place_new_traveler()
 		arrival_flow.play_story()
-		return
-	if not _save_protected and not avatar_profile.query().completed:
-		if is_instance_valid(start_screen): start_screen.process_mode=Node.PROCESS_MODE_DISABLED
-		arrival_flow.begin(cam)
-		return
-	var transition := create_tween()
-	transition.tween_method(func(value: float): title_camera.blend(cam,value),0.0,1.0,1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	transition.tween_callback(func():
+	else:
 		title_camera.finish(cam)
-		_resume_after_avatar_or_title())
+		_resume_after_avatar_or_title()
+	if use_iris:
+		await sleep_curtain.uncover_blank()
+	if fresh_creation:
+		# The editor appears once the circle is fully open; phase becomes editing
+		# only then, so real mouse/key input cannot land while the iris is visible.
+		arrival_flow.reveal_editor()
+	_entering_game = false
 
 func _resume_after_avatar_or_title() -> void:
 	for entry in _title_layers:
@@ -4620,6 +4642,8 @@ func _setup_avatar() -> void:
 	avatar_session.name="AvatarSession"
 	avatar_session.profile=avatar_profile; avatar_session.player=player; avatar_session.camera=cam
 	avatar_session.save=func(): return save_game("",true)
+	avatar_session.stage_world=Callable(self,"_set_creation_world_hidden")
+	avatar_session.curtain=sleep_curtain
 	add_child(avatar_session)
 	avatar_session.first_save = first_days.commit_traveler
 	avatar_session.finished.connect(func(saved: bool):
@@ -4636,6 +4660,33 @@ func _setup_avatar() -> void:
 	arrival_flow.release_title_camera=func(): title_camera.finish(cam)
 	arrival_flow.place_at_dock=_place_new_traveler
 	add_child(arrival_flow)
+
+## First-creation studio isolation: suspend visible live-world nodes while the
+## standalone backdrop is shown and restore their exact visible/process state.
+## Only presentation is touched; gameplay state, clock and save stay untouched.
+var _creation_hidden_world: Array = []
+
+func _set_creation_world_hidden(hidden: bool) -> void:
+	if hidden:
+		if not _creation_hidden_world.is_empty(): return
+		if world_root != null:
+			for child in world_root.get_children():
+				if child.name in ["Interior","VegetationWind"]: continue
+				if child is Node3D or child is CanvasLayer:
+					_creation_hidden_world.append({"node":child,"visible":child.visible,"process":child.process_mode})
+					child.visible = false
+		for child in get_children():
+			if child is not Node3D or child == cam or child == player or child == world_root: continue
+			if child == player or child.is_ancestor_of(player): continue
+			_creation_hidden_world.append({"node":child,"visible":child.visible,"process":child.process_mode})
+			child.visible = false
+	else:
+		for entry in _creation_hidden_world:
+			var node = entry.node
+			if is_instance_valid(node):
+				node.visible = bool(entry.visible)
+				node.process_mode = int(entry.process)
+		_creation_hidden_world.clear()
 
 func _place_new_traveler() -> void:
 	var landing = _zone_nodes.zone1.landing_point("main")

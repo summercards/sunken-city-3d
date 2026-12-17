@@ -91,7 +91,7 @@ func film_paper(story) -> int:
 	for frame in 1400:
 		await RenderingServer.frame_post_draw
 		var id: String = story.beat
-		if id=="walk":
+		if id=="rise":
 			check(last=="wake" and compared==["office","letter"] and ok and written>380,"paper to physical walk, 30 fps frames: "+str(written))
 			return frame
 		if id not in ["office","letter","wake"]: break
@@ -128,7 +128,7 @@ func film_paper(story) -> int:
 func film(story, offset: int) -> void:
 	var folder := "res://outputs/porch"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
-	var marks := {"walk":[0.9,2.5,4.35], "door":[0.46,0.78,1.10], "closing":[0.51], "opening":[0.46], "behind":[0.1,2.5], "house":[1.6,3.2,5.6], "sea":[1.6], "birds":[1.6], "reaction":[0.55]}
+	var marks := {"rise":[0.1,0.9,1.5], "walk":[0.9,2.5,4.35], "door":[0.46,0.78,1.10], "closing":[0.51], "opening":[0.46], "behind":[0.1,2.5], "house":[1.6,3.2,5.6], "sea":[1.6], "birds":[1.6], "reaction":[0.55]}
 	var seen := []
 	var half := []
 	var black := false
@@ -203,7 +203,7 @@ func check_reading(story) -> void:
 			await click_at(story._art.size*Vector2(0.71,0.78))
 			check(story.beat=="letter","click the painted seal to open the inheritance letter")
 		else: await click(story.next_button)
-	check(story.beat=="walk", "second bedside click starts walking")
+	check(story.beat=="rise", "second bedside click starts getting up")
 
 func run() -> void:
 	main=load("res://scenes/main.tscn").instantiate(); root.add_child(main)

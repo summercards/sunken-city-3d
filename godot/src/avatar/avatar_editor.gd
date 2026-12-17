@@ -84,7 +84,7 @@ func _ready() -> void:
 	hint_style.content_margin_top = 6; hint_style.content_margin_bottom = 6
 	hint_pill.add_theme_stylebox_override("panel", hint_style)
 	canvas.add_child(hint_pill)
-	var hint:=_label("身后的阳光房与培养箱，正等待你安顿下来。",20,Cozy.CREAM)
+	var hint:=_label("这是属于你的登岸留影，选好模样就出发吧。" if first_creation else "身后的阳光房与培养箱，正等待你安顿下来。",20,Cozy.CREAM)
 	hint_pill.add_child(hint)
 	var controls:=HBoxContainer.new(); controls.position=Vector2(138,874); controls.add_theme_constant_override("separation",12); canvas.add_child(controls)
 	for row in [["rotate_left","↺ 向左转",-PI/6],["front","◎ 正面",DEFAULT_YAW],["rotate_right","向右转 ↻",PI/6]]:

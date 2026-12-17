@@ -219,39 +219,32 @@ func wake_in_room() -> void:
 	_apply_room_camera()
 
 
-## 只返回从真实床边到门板前的导航意图。旧档退到前厅时不倒穿关上的门。
+## 只返回从真实床边到玄关玻璃推拉门前的导航意图。旧档退到前厅时不倒穿关上的门。
 func path_to_exit() -> Array:
 	if busy or not is_inside(): return []
 	var start: Vector3 = actor_controller.actor.global_position
 	var forward: Vector3 = room.inner_position().direction_to(room.entry_position())
-	var goal: Vector3 = room.to_global(Vector3(0, 0, DoorLeaf.HINGE.z)) - forward * 0.57
+	var goal: Vector3 = room.to_global(Vector3(0.0, 0.0, room.porch_front_z() - 0.44))
 	if (goal - start).dot(forward) < 0.0: return []
 	return room.bed.approach_path(start, goal)
 
 
-## SEA-SCENE-BDR-008 在源文件中敞开 168°。四个活动件共用模型空间，
-## 只在故事期间绕铰边反旋；不改门框、门槛、碰撞或资源本身。
+## 玄关尽头白框玻璃推拉门：开场推门时两扇移门左右滑开，
+## 出门或跳过时关回。门扇、门框与阻挡归 room_porch，不在这里另存一份状态。
 class DoorLeaf:
-	const HINGE := Vector3(-0.585, 0, 2.54)
-	var _poses := {}
+	const FRONT_Z := 5.30
+	var _porch: Node3D
 
 	func close_in(interior: Node3D) -> void:
-		var model := interior.get_node("Shell/Door/Visual")
-		for id in ["门扇", "门扇压条_34", "门扇压条_127", "门把手"]:
-			var part := model.get_node(NodePath(id)) as Node3D
-			_poses[part] = part.transform
-		open_to(0.0)
+		_porch = interior.get_node_or_null("Shell/Porch")
+		if _porch != null: _porch.close_front_door()
 
 	func open_to(amount: float) -> void:
-		var rotation := Basis(Vector3.UP, deg_to_rad(168.0) * (1.0 - amount))
-		var turn := Transform3D(rotation, HINGE - rotation * HINGE)
-		for part in _poses:
-			if is_instance_valid(part): part.transform = turn * _poses[part]
+		if is_instance_valid(_porch): _porch.open_door(amount)
 
 	func restore() -> void:
-		for part in _poses:
-			if is_instance_valid(part): part.transform = _poses[part]
-		_poses.clear()
+		if is_instance_valid(_porch): _porch.close_front_door()
+		_porch = null
 
 
 func _ensure_bedside_wiring() -> void:

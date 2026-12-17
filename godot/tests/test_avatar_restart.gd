@@ -27,6 +27,8 @@ func run() -> void:
 	check(p.design_refs.get("top")=="design:future/sea-001" and p.extensions.diy.revision==7,"cold startup preserves future DIY references")
 	check(main.player.get_meta("avatar_appearance")==p.appearance,"actual actor renders restored profile")
 	main._begin_title(); main._enter_game()
-	await create_timer(1.3).timeout
-	check(not main._title_active and not main.avatar_session.active(),"completed profile bypasses new character creation")
+	var deadline := Time.get_ticks_msec() + 5000
+	while Time.get_ticks_msec() < deadline and (main._title_active or main.avatar_session.active() or main.sleep_curtain.phase != "idle"):
+		await process_frame
+	check(not main._title_active and not main.avatar_session.active() and main.sleep_curtain.phase == "idle","completed profile bypasses new character creation through the shared black iris")
 	print("[avatar-restart] %d checks, %d failures" % [checks,failures]); quit(0 if failures==0 else 1)

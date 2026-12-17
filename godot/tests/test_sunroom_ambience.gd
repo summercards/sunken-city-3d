@@ -421,6 +421,22 @@ func _check_seaweed() -> void:
 					roof_off_sand += 1
 
 	check(total >= 300, "海草总株数够铺开（%d 株 / %d 块）" % [total, chunks])
+	# 长海带单独减速，宽叶巨藻与苔藓维持原节奏。
+	var ribbon_speed := -1.0
+	var kelp_speed := -1.0
+	var moss_speed := -1.0
+	for patch: Node3D in patches:
+		var material := patch.get("_material") as ShaderMaterial
+		if material == null: continue
+		var speed := float(material.get_shader_parameter("sway_speed"))
+		match int(patch.get("kind")):
+			0: ribbon_speed = speed
+			1: kelp_speed = speed
+			2: moss_speed = speed
+	check(absf(ribbon_speed - 0.62 * 0.43) < 0.0005,
+		"长海带摆动速度为原值的 0.43 倍（实测 %.4f）" % ribbon_speed)
+	check(absf(kelp_speed - 0.62) < 0.0005 and absf(moss_speed - 0.62) < 0.0005,
+		"宽叶巨藻与苔藓摆动速度不变（%.4f / %.4f）" % [kelp_speed, moss_speed])
 	check(sand_total > 0, "街面沙地丛合计 %d 株" % sand_total)
 	check(visible_all == sand_total, "街面沙地丛每一株脚下都有看得见的沙（%d / %d）" % [visible_all, sand_total])
 	check(worst_gap >= -0.02, "沙面从未低于株位地面（最低 %.3f m）" % worst_gap)

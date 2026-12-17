@@ -3,12 +3,12 @@
   "asset_ledger": "assets/registry/ledgers/ui.json#SEA-UI-AVATAR-001",
   "source": "godot/src/avatar/avatar_editor.gd",
   "runtime_path": "godot/src/avatar/avatar_editor.gd",
-  "version": "v006",
+  "version": "v007",
   "source_type": "original procedural Godot source; no Blender/GLB",
   "authored_files": [
     {
       "path": "godot/src/avatar/avatar_editor.gd",
-      "sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
+      "sha256": "70a32980d2c57d1a439d1ad290993f270aace36d80f8628da6687697aa591950",
       "previous_sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5",
       "hash_history": [
         {
@@ -19,7 +19,7 @@
     },
     {
       "path": "godot/src/avatar/avatar_session.gd",
-      "sha256": "f65196c0afd5bfb66086c49026c7ee9f9fcf682c4b6be74228570c62c1e8f0d7",
+      "sha256": "4a0e0d68af2750791df8a9835dc9a42620fb1147153686ac1075e3cffffec485",
       "previous_sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21"
     },
     {
@@ -30,11 +30,11 @@
   ],
   "units": "1600x1000 responsive logical canvas",
   "consumer": "Character + AvatarSession",
-  "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
+  "verification": "docs/development/2026-12-17_avatar_stage.md",
   "user_art_acceptance": "self_verified_per_user_instruction_2026-11-02",
-  "self_verification": "2026-12-15 SEA-AVATAR-R36：发型与随身页提示帽发切换和摘帽恢复。",
+  "self_verification": "2026-12-17 R20：首次创建换用独立珊瑚橙纯色平面与手绘图标暗纹舞台；visual-avatar-stage 15/0、onboarding 84/0、first-days 193/0、keyboard-entry 47/0、avatar 185/0；既有旅人编辑保留实景肖像。",
   "external_game_assets_used": false,
-  "note": "2026-11-04新旅程美术/交互；2026-12-13 按源登记与隔离实测更新回乡登记和首次保存两项，未重签旧镜头记录。 R36：发型与随身页提示帽发切换和摘帽恢复。",
+  "note": "2026-11-04新旅程美术/交互；2026-12-13 按源登记与隔离实测更新回乡登记和首次保存两项，未重签旧镜头记录。 R36：发型与随身页提示帽发切换和摘帽恢复。 2026-12-17 R20：首次创建独立舞台；既有编辑不改。",
   "homecoming_verification": "docs/development/2026-12-13_homecoming.md",
   "revision_history": [
     {

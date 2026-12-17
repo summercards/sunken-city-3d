@@ -790,3 +790,28 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
   ]
 }
 ```
+
+
+## 2026-12-16 · 长海带减速与沙面受光校正
+
+| 对应设计条款 | 本版实施 | 验收 |
+|---|---|---|
+| SEA-DIVE-R151 | `SeaweedPatch._apply_motion()` 仅对 `Kind.RIBBON` 乘 `RIBBON_SWAY_SPEED_SCALE=0.43`，长海带 `sway_speed` 0.62 → 0.2666；摆幅、压低、扭转参数保持，巨藻与苔藓仍为 0.62。 | `sunroom-ambience` 735/0，新增分形态速度断言；`visual-sunroom-seaweed-layout` 69/0，逐丛 41 与 2326 株仍全部种上，`visual-tideward` 44 帧/exit0。`visual-sunroom-seaweed-kinds` 11 项中墙面苔藓临时样本只种上 3/低于 12，exit1 单列不签通过。 |
+| SEA-DIVE-R152 | `seabed_sand.gdshader` 的深水增益从 `(1.4,1.2,1.15)` 改为 `(0.60,0.72,0.82)`，色带亮端收敛为 `(0.94,1.0,1.04)`，暖色宽域自发光削弱并收紧；新增 `uw_emission_without_lamp()`，沙面只接受真实 SpotLight3D，不再叠加 `uw_emission` 的附加头灯自发光或在灯下抬反照率。`uw_emission` 对其它实体逐项保持原公式。 | 实窗 `visual-sand-match` exit0，12 m 俯视沙面/同层铺装亮度比 1.30→0.99、红绿差 0.211→0.002，1.5 m 近景 1.25、色差 0.049；`visual-home-seabed-keepsakes` 579/0、`visual-seabed-materials` 107/0、`sunroom-ambience` 735/0。实机录像 383 帧见[长海带与沙面校验记录](../../development/2026-12-16_seabed_kelp_sand.md)。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "visual-sand-match",
+    "visual-seabed-polish-video"
+  ],
+  "code_paths": [
+    "godot/tools/record_seabed_polish.gd",
+    "godot/tools/_probe_sand_match.gd",
+    "godot/shaders/uw_common.gdshaderinc"
+  ]
+}
+```

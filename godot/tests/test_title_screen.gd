@@ -48,8 +48,10 @@ func run() -> void:
 		click.pressed = pressed
 		root.push_input(click,true)
 		await process_frame
-	await create_timer(1.9).timeout
-	check(not main._title_active and main.start_screen==null,"actual start click enters world")
+	var deadline := Time.get_ticks_msec() + 5000
+	while Time.get_ticks_msec() < deadline and (main._title_active or main.start_screen != null or main.sleep_curtain.phase != "idle" or main.sleep_curtain.visible):
+		await process_frame
+	check(not main._title_active and main.start_screen==null and main.sleep_curtain.phase=="idle" and not main.sleep_curtain.visible,"actual start click enters world through the shared black iris")
 	var cam: OrbitCam = main.cam
 	check(is_equal_approx(cam.fov,46.0), "title hands off to selected outdoor lens")
 	check(is_equal_approx(cam.distance,cam.zoom_max) and absf(cam.global_position.distance_to(cam._cur_target)-cam.zoom_max)<.01 and absf(rad_to_deg(asin(cam.global_basis.z.y))-38.0)<.05, "continuing traveler enters at the far outdoor pose")

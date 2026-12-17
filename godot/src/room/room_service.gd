@@ -209,7 +209,7 @@ func _inside_walk_domain(point: Vector2, inset: float) -> bool:
 	var rects := [
 		Rect2(-2.42, -2.42, 4.84, 4.84),
 		Rect2(-0.55, 2.4, 1.1, 0.34),
-		Rect2(-1.62, 2.7, 3.24, 1.62),
+		Rect2(-2.40, 2.7, 4.80, 2.52),
 	]
 	var contained := false
 	for rect: Rect2 in rects:
@@ -219,8 +219,8 @@ func _inside_walk_domain(point: Vector2, inset: float) -> bool:
 		return false
 	var boundary := PackedVector2Array([
 		Vector2(-2.42, -2.42), Vector2(2.42, -2.42), Vector2(2.42, 2.42),
-		Vector2(0.55, 2.42), Vector2(0.55, 2.7), Vector2(1.62, 2.7),
-		Vector2(1.62, 4.32), Vector2(-1.62, 4.32), Vector2(-1.62, 2.7),
+		Vector2(0.55, 2.42), Vector2(0.55, 2.7), Vector2(2.40, 2.7),
+		Vector2(2.40, 5.22), Vector2(-2.40, 5.22), Vector2(-2.40, 2.7),
 		Vector2(-0.55, 2.7), Vector2(-0.55, 2.42), Vector2(-2.42, 2.42)])
 	for index in boundary.size():
 		if Geometry2D.get_closest_point_to_segment(point, boundary[index], boundary[(index + 1) % boundary.size()]).distance_to(point) < inset:
@@ -240,7 +240,7 @@ func bedside_path(start: Vector2, goal: Vector2) -> Array:
 
 
 func _route_to_door(start: Vector2, bed_center: Vector2, yaw: float) -> Array:
-	return _clear_route(start, Vector2(0.0, 3.25), bed_center, yaw)
+	return _clear_route(start, Vector2(0.0, 4.20), bed_center, yaw)
 
 
 func _clear_route(start: Vector2, goal: Vector2, bed_center: Vector2, yaw: float) -> Array:
@@ -255,7 +255,7 @@ func _clear_route(start: Vector2, goal: Vector2, bed_center: Vector2, yaw: float
 		return direct
 	var step := BEDSIDE_ROUTE_STEP
 	var origin := Vector2(-2.2, -2.2)
-	var size := Vector2i(45, 65)
+	var size := Vector2i(45, 77)
 	var start_cell := Vector2i(roundi((start.x - origin.x) / step), roundi((start.y - origin.y) / step))
 	var goal_cell := Vector2i(roundi((goal.x - origin.x) / step), roundi((goal.y - origin.y) / step))
 	if not _route_cell_open(start_cell, origin, step, bed_center, yaw) or not _route_cell_open(goal_cell, origin, step, bed_center, yaw):
@@ -327,7 +327,7 @@ func _route_point_open(point: Vector2, bed_center: Vector2, yaw: float) -> bool:
 func bedside_point() -> Vector3:
 	var candidates := bedside_candidates()
 	if candidates.is_empty():
-		return Vector3(0.0, 0.0, 3.25)
+		return Vector3(0.0, 0.0, 4.20)
 	var point: Vector2 = candidates[0].point
 	return Vector3(point.x, bed_position.y, point.y)
 

@@ -1531,13 +1531,13 @@
   {
    "path": "scripts/run_verification.py",
    "asset_id": null,
-   "sha256": "864a310306fe190bcfe9ab530eb03cf300ee1b9f579e69995dc85060f5d83950",
-   "bytes": 108673,
-   "status": "registered_tide_post_20261216",
+   "sha256": "3ed062ba88449156dea36a0c65cdc813d5f51e78aa3f9eb4322fff0271757445",
+   "bytes": 109576,
+   "status": "runtime_verified_avatar_stage_20261217",
    "owner": "SEA-QUALITY",
-   "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。 2026-12-13 仅登记五行入口增量：本轮 first-days、shore-stride、visual-shore-stride；另两行 visual-diver-touch / visual-capture-outfit 只核对路径和成功标记，不签署并行变化中的测试和海底实现；仅核对本次改动。",
-   "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
-   "previous_sha256": "5d2659d34392837bd4c4e37fb1ef043f0034b87f65071870da83c98651aeb8af",
+   "audit_note": "2026-12-02 登记05通行、区01水花及既有隧道透视隔离验收。 2026-12-05 咖啡屋 v002：先审阅并提交 0f39239b，再按已提交原始字节登记；Godot 路径与相应隔离验收副本一致，仅签本设施及坐席接线，不签参考图授权、用户美术确认或旧居民存档。 2026-12-13 仅登记五行入口增量：本轮 first-days、shore-stride、visual-shore-stride；另两行 visual-diver-touch / visual-capture-outfit 只核对路径和成功标记，不签署并行变化中的测试和海底实现；仅核对本次改动。 2026-12-17 仅登记首建独立舞台增量。",
+   "runtime_verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "previous_sha256": "06d541a6b470c2f2ec950d2f8f70b24b5ef7872864b89bc788fab6d62dd45573",
    "hash_history": [
     {
      "sha256": "487899db55bd65fc4a6c0bd3be6ec44f8dbd809496765577d755cf1d36049fde",
@@ -1575,10 +1575,25 @@
      "note": "新增 visual-first-dive 入口；24 fps、保留标题，隔离新档。",
      "content_review": "neighbor_visits_20261214",
      "commit": "8851844ab4a36978563d510e08973f64427b7ee2"
+    },
+    {
+     "sha256": "864a310306fe190bcfe9ab530eb03cf300ee1b9f579e69995dc85060f5d83950",
+     "bytes": 108673,
+     "previous_sha256": "5d2659d34392837bd4c4e37fb1ef043f0034b87f65071870da83c98651aeb8af",
+     "status": "registered_tide_post_20261216",
+     "verification": "docs/development/2026-12-16_tide_post.md",
+     "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
+     "note": "新增六项入口与重启配对。仅本次增量，历史范围见审核组。"
+    },
+    {
+     "sha256": "06d541a6b470c2f2ec950d2f8f70b24b5ef7872864b89bc788fab6d62dd45573",
+     "bytes": 109576,
+     "note": "新增 visual-sand-match、visual-seabed-polish-video 两个隔离入口；仅登记本次变更。 主线逐章实录：新增 visual-story-opening-video、visual-story-duals-video，保留标题入口需独占 --；仅签本轮录像工具与入口增量。",
+     "verification": "docs/development/2026-12-16_story_clips.md"
     }
    ],
-   "note": "新增六项入口与重启配对。仅本次增量，历史范围见审核组。",
-   "verification": "docs/development/2026-12-16_tide_post.md",
+   "note": "新增 visual-avatar-stage 入口；仅本次增量。",
+   "verification": "docs/development/2026-12-17_avatar_stage.md",
    "content_review": "tide_post_20261216"
   },
   {
@@ -10976,11 +10991,21 @@
   {
    "path": "godot/scenes/rooms/bedroom.tscn",
    "asset_id": "SEA-SCENE-BDR-000",
-   "sha256": "80bb3e0628a58b3d19946fe7b2b4814171fb25e0f650a54ed5dc2e1f38db1771",
-   "bytes": 9581,
-   "note": "SEA-ROOM R26–R28：房间放大 50%，后窗日光，前厅实体护栏与安全出门热区。",
-   "previous_sha256": "efb7217e7e0d5b7afdd7f8465d96cc261223d8b618f2b77591eaed02e35fdccc",
-   "verification": "docs/features/room/ledger.md#room-sunlight-safe-exit-ledger"
+   "sha256": "36fd3de3df56849a515fbb9338ebdac96f91af928b604c8155ac6318e877fcf3",
+   "bytes": 8055,
+   "note": "玄关前移与程序化白框玻璃推拉门；移除旧平开门、旧低栏和旧前厅/墙碰撞实例引用；不可见全高 PorchGuard；床到门口与出门热区同步。",
+   "previous_sha256": "80bb3e0628a58b3d19946fe7b2b4814171fb25e0f650a54ed5dc2e1f38db1771",
+   "verification": "docs/development/2026-12-17_porch.md",
+   "hash_history": [
+    {
+     "sha256": "80bb3e0628a58b3d19946fe7b2b4814171fb25e0f650a54ed5dc2e1f38db1771",
+     "bytes": 9581,
+     "note": "SEA-ROOM R26–R28：房间放大 50%，后窗日光，前厅实体护栏与安全出门热区。",
+     "verification": "docs/features/room/ledger.md#room-sunlight-safe-exit-ledger"
+    }
+   ],
+   "content_review": "porch_sliding_door_20261217",
+   "status": "runtime_verified_porch_sliding_door_20261217"
   },
   {
    "path": "godot/scenes/vegetation_authoring/proton_rooftop_preview.tscn",
@@ -11174,13 +11199,13 @@
   },
   {
    "path": "godot/src/avatar/avatar_editor.gd",
-   "bytes": 35490,
-   "sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
+   "bytes": 35576,
+   "sha256": "70a32980d2c57d1a439d1ad290993f270aace36d80f8628da6687697aa591950",
    "asset_id": "SEA-UI-AVATAR-001",
-   "status": "runtime_component_verified",
-   "note": " 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。；2026-11-04新旅程美术/交互",
-   "previous_sha256": "d9e784367a93733f6bbb00e8c401a47bf98a8aaec6ad84c7cc7de96e76317eb5",
-   "verification": "docs/development/2026-12-15_avatar_hat_hair.md",
+   "status": "runtime_verified_avatar_stage_20261217",
+   "note": "首建提示改为登岸留影；既有旅人编辑保留原提示。",
+   "previous_sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
+   "verification": "docs/development/2026-12-17_avatar_stage.md",
    "hash_history": [
     {
      "sha256": "f8b19049be78e875ff900d3cb334da25f6d405d42f3569ba55b712bd2b0a3f31",
@@ -11203,10 +11228,16 @@
     {
      "sha256": "be07271de48e0077ae4656ccf78b4e151fa5b275ee54baebc26c1db99de1758d",
      "note": "R36 更新前的 previous_sha256"
+    },
+    {
+     "sha256": "d9eed76c67e0dae57e9b7b765a274e233a8a56ccdd9beb1c4bce98f6638b0ab4",
+     "bytes": 35576,
+     "note": " 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。 2026-11-03 SEA-AVATAR-R22–R24：本轮轮廓/嘴型/帽位修订，精确审阅前身后登记。；2026-11-04新旅程美术/交互",
+     "verification": "docs/development/2026-12-15_avatar_hat_hair.md"
     }
    ],
    "owner": "SEA-AVATAR",
-   "audit_note": "2026-12-13 回乡登记与船票文案；仅核对本次改动。",
+   "audit_note": "2026-12-13 回乡登记与船票文案；仅核对本次改动。 2026-12-17 仅登记首建独立舞台增量。",
    "content_review": "SEA-AVATAR-R36 2026-12-15"
   },
   {
@@ -11269,24 +11300,67 @@
    "content_review": "SEA-AVATAR-R35 2026-12-15"
   },
   {
+   "path": "godot/src/avatar/creation_stage.gd",
+   "asset_id": null,
+   "owner": "SEA-AVATAR",
+   "sha256": "53740427576b60bb1ea11db1f2246835b775c9c103c1abbb130ee73eee028f26",
+   "bytes": 7002,
+   "status": "runtime_verified_avatar_stage_20261217",
+   "verification": "docs/development/2026-12-17_avatar_stage.md",
+   "note": "首建独立舞台：珊瑚橙纯色墙/地面、手绘图标图集暗纹平铺着色器与独立工作室环境/灯光；不改玩法。"
+  },
+  {
+   "path": "godot/shaders/creation_stage_backdrop.gdshader",
+   "asset_id": null,
+   "owner": "SEA-AVATAR",
+   "sha256": "180cd41f55e9bec7a4c14b4b0f6bdff58e185de7d581b37f30cadca951b75f07",
+   "bytes": 1536,
+   "status": "runtime_verified_avatar_stage_20261217",
+   "verification": "docs/development/2026-12-17_avatar_stage.md",
+   "note": "首建独立舞台背景着色器：纯色底+暗纹图标平铺漂移呼吸，unshaded、仅用于独立舞台。"
+  },
+  {
+   "path": "godot/tools/capture_avatar_stage.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "fbb6ff395ce6ca398faeee8dafd5a81cc99148823a4a40629aa716fde68e1c5e",
+   "bytes": 3103,
+   "status": "runtime_verified_avatar_stage_20261217",
+   "verification": "docs/development/2026-12-17_avatar_stage.md",
+   "note": "visual-avatar-stage 实窗检查独立舞台、暗纹动效、世界隐藏与恢复。"
+  },
+  {
    "path": "godot/src/avatar/avatar_session.gd",
-   "bytes": 4418,
-   "sha256": "f65196c0afd5bfb66086c49026c7ee9f9fcf682c4b6be74228570c62c1e8f0d7",
+   "bytes": 6486,
+   "sha256": "2b57a9dd8a41b3bdee45eaa597cbeba02b0f7ed906dc110a03f6b5c4e931ef1a",
    "asset_id": "SEA-UI-AVATAR-001",
-   "status": "runtime_component_verified",
-   "note": " 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。；2026-11-04新旅程美术/交互",
-   "previous_sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21",
+   "status": "runtime_verified_iris_transition_20261217",
+   "note": "首建进入不再镜头推近、完成创建改用共享黑幕圆幕收放切换；既有旅人改衣保留原逻辑。",
+   "previous_sha256": "4a0e0d68af2750791df8a9835dc9a42620fb1147153686ac1075e3cffffec485",
    "hash_history": [
     {
      "sha256": "198b8e9f4a20a30dd3f6e529adae8a3d29a212eedc9e65e8682051f645d67c21",
      "bytes": 4318,
      "previous_sha256": "4d3ae7f18ac329abd6f23c961693eddc2fc95060da5bc1975c41372ed88b6a2a",
      "status": "runtime_component_verified"
+    },
+    {
+     "sha256": "f65196c0afd5bfb66086c49026c7ee9f9fcf682c4b6be74228570c62c1e8f0d7",
+     "bytes": 5562,
+     "note": " 2026-11-03 SEA-AVATAR-R20/R21：已审阅图形表情和连续衔接修订，当前证据见开发记录。；2026-11-04新旅程美术/交互",
+     "verification": "docs/development/2026-12-13_homecoming.md"
+    },
+    {
+     "sha256": "4a0e0d68af2750791df8a9835dc9a42620fb1147153686ac1075e3cffffec485",
+     "bytes": 5562,
+     "note": "首建创建独立纯色图标暗纹舞台并注入世界隐藏端口；离开/销毁恢复；既有编辑不改。",
+     "verification": "docs/development/2026-12-17_avatar_stage.md",
+     "status": "runtime_verified_avatar_stage_20261217"
     }
    ],
    "owner": "SEA-AVATAR",
-   "verification": "docs/development/2026-12-13_homecoming.md",
-   "audit_note": "2026-12-13 首次保存协作、失败保留草稿；仅核对本次改动。"
+   "verification": "docs/development/2026-12-17_iris_transition.md",
+   "audit_note": "2026-12-13 首次保存协作、失败保留草稿；仅核对本次改动。 2026-12-17 仅登记首建独立舞台增量。"
   },
   {
    "path": "godot/src/avatar/avatar_visual.gd",
@@ -11312,11 +11386,11 @@
   {
    "path": "godot/src/bootstrap/main.gd",
    "asset_id": null,
-   "status": "registered_tide_post_20261216",
-   "bytes": 248276,
-   "sha256": "49ba85e1570910c8945a6bd664e9d789e58cf3b2ecf07cae9751c7fb6b45f4c2",
-   "previous_sha256": "8ba80232c12bb420cb2d051511770b99c9d34dd289317f9dea9ffc4c09a12d77",
-   "note": "手记事件、职业、存读与回访接线。仅本次增量，历史范围见审核组。",
+   "status": "runtime_verified_iris_transition_20261217",
+   "bytes": 250571,
+   "sha256": "ff0559dd6563fa7cfc0564c1184886d8d2aad8cfecbca59e9c51246f90064eee",
+   "previous_sha256": "65be0df39a196967b20829e5ec583a9db8acb933d31df5559beeb11176db4920",
+   "note": "标题/新档/待续开场进入统一走共享黑幕圆幕；首建编辑在开幕后出现；不改玩法/存档。",
    "hash_history": [
     {
      "sha256": "1273a08f5f8724da9f07bb23da802bd036feb797c45f8a3b7ee0a7d932a8047e",
@@ -11377,10 +11451,23 @@
      "runtime_verification": "docs/development/2026-12-04_coffehouse.md#第七轮咖啡师阿汐",
      "audit_note": "2026-12-05 阿汐：核对已提交字节，仅签咖啡屋时钟和天气注入、输入及恢复接线。",
      "commit": "a5208032659e05d33731c27ac5fe7ef909d88086"
+    },
+    {
+     "sha256": "49ba85e1570910c8945a6bd664e9d789e58cf3b2ecf07cae9751c7fb6b45f4c2",
+     "bytes": 249586,
+     "note": "手记事件、职业、存读与回访接线。仅本次增量，历史范围见审核组。",
+     "verification": "docs/development/2026-12-16_tide_post.md"
+    },
+    {
+     "sha256": "65be0df39a196967b20829e5ec583a9db8acb933d31df5559beeb11176db4920",
+     "bytes": 249586,
+     "note": "仅新增首建舞台期间临时隐藏/恢复可见世界节点的注入端口；玩法/时钟/存档未改。",
+     "verification": "docs/development/2026-12-17_avatar_stage.md",
+     "status": "runtime_verified_avatar_stage_20261217"
     }
    ],
-   "audit_note": "2026-12-06：只重签审核过的收藏品装配差异；前身与 HEAD 登记一致，现行字节与隔离验收副本一致。",
-   "verification": "docs/development/2026-12-16_tide_post.md",
+   "audit_note": "2026-12-06：只重签审核过的收藏品装配差异；前身与 HEAD 登记一致，现行字节与隔离验收副本一致。 2026-12-17 仅登记首建独立舞台增量。",
+   "verification": "docs/development/2026-12-17_iris_transition.md",
    "runtime_verification": "docs/development/2026-12-16_keepsake_story.md",
    "owner": "SEA-WORLD",
    "content_review": "tide_post_20261216"
@@ -12228,25 +12315,69 @@
    "previous_sha256": "c9e5293266f1e9bf63b5bbda5c0067ec6b1867ccc9641a2f78ee52eb94e92e42"
   },
   {
+   "path": "godot/src/room/room_porch.gd",
+   "asset_id": null,
+   "owner": "SEA-ROOM",
+   "sha256": "0a5f17f678e158e792c47af9b94c8521a3ee1bc5d6724c8f2bf78809490a9315",
+   "bytes": 8696,
+   "status": "runtime_verified_porch_sliding_door_20261217",
+   "verification": "docs/development/2026-12-17_porch.md",
+   "content_review": "porch_sliding_door_20261217",
+   "note": "程序化搭建扩大玄关：木地板、两侧/顶玻璃、白框玻璃推拉门滑开 API 与不可见全高 PorchGuard；不改外部模型，不另发生产 AssetID。"
+  },
+  {
    "path": "godot/src/room/room_controller.gd",
    "asset_id": null,
-   "sha256": "18da8b1491ea39083799c19f1df130e475d0bed5dc062a738ff7b24c1f49d26a",
-   "bytes": 11213,
-   "note": "室内读档不冒充主动回访。仅本次增量，历史范围见审核组。",
-   "previous_sha256": "4cb3bebb882d6be037b8b73e81cf27e277ede1c3c08d1775e213250a5f7682bd",
-   "content_review": "ninth_picture_20261216",
-   "verification": "docs/development/2026-12-16_keepsake_story.md",
-   "status": "runtime_verified_ninth_picture_20261216",
-   "owner": "SEA-ROOM"
+   "sha256": "b02dfeccf7c9b4a0860ab9ad7dc1b62df1733fc5f31f88b5e0ceb8565da8c2f9",
+   "bytes": 10895,
+   "note": "开场选路至玄关推拉门前；DoorLeaf 转发 FrontDoor 滑门开合，去除旧平开门旋转与半透明补丁。",
+   "previous_sha256": "b06566e988e4f328b8853979f3559e8257785737dfd4070d31345fabb77dad96",
+   "content_review": "porch_sliding_door_20261217",
+   "verification": "docs/development/2026-12-17_porch.md",
+   "status": "runtime_verified_porch_sliding_door_20261217",
+   "owner": "SEA-ROOM",
+   "hash_history": [
+    {
+     "sha256": "18da8b1491ea39083799c19f1df130e475d0bed5dc062a738ff7b24c1f49d26a",
+     "bytes": 11213,
+     "note": "室内读档不冒充主动回访。仅本次增量，历史范围见审核组。",
+     "previous_sha256": "4cb3bebb882d6be037b8b73e81cf27e277ede1c3c08d1775e213250a5f7682bd",
+     "verification": "docs/development/2026-12-16_keepsake_story.md",
+     "status": "runtime_verified_ninth_picture_20261216"
+    },
+    {
+     "sha256": "b06566e988e4f328b8853979f3559e8257785737dfd4070d31345fabb77dad96",
+     "bytes": 11710,
+     "note": "自家床上醒来、室内日常机位与推门可见性，保留室外演出。",
+     "verification": "docs/development/2026-12-17_homecoming.md"
+    }
+   ]
   },
   {
    "path": "godot/src/room/room_cutaway.gd",
    "asset_id": null,
    "sha256": "6e3a4797d7b3f58554d6ae5c76d125ccfa4245d1a059dd4a2e650e7f80df50b8",
    "bytes": 8648,
-   "note": "SEA-ROOM：保持局部空间剖切阈值；Lv.3 门楣和隔墙剖切不改变碰撞。",
-   "previous_sha256": "af635b4a220673f5f9c932d8b889140326a24bae617f128fb23fa80a39477e54",
-   "verification": "docs/features/home_expansion/ledger.md"
+   "note": "撤回开场 story_push 半透明特例，恢复 HEAD 剖切逻辑；新玄关前门可见性由 room_scene.gd interior_partition 负责。",
+   "previous_sha256": "bb169a9cf0411c42e30a799b6b1c0fdd10f2b28861467f3df0cd818c8c54fe37",
+   "verification": "docs/development/2026-12-17_porch.md",
+   "hash_history": [
+    {
+     "sha256": "6e3a4797d7b3f58554d6ae5c76d125ccfa4245d1a059dd4a2e650e7f80df50b8",
+     "bytes": 8648,
+     "note": "SEA-ROOM：保持局部空间剖切阈值；Lv.3 门楣和隔墙剖切不改变碰撞。",
+     "previous_sha256": "af635b4a220673f5f9c932d8b889140326a24bae617f128fb23fa80a39477e54",
+     "verification": "docs/features/home_expansion/ledger.md"
+    },
+    {
+     "sha256": "bb169a9cf0411c42e30a799b6b1c0fdd10f2b28861467f3df0cd818c8c54fe37",
+     "bytes": 8679,
+     "note": "自家床上醒来、室内日常机位与推门可见性，保留室外演出。",
+     "verification": "docs/development/2026-12-17_homecoming.md"
+    }
+   ],
+   "content_review": "porch_sliding_door_20261217",
+   "status": "runtime_verified_porch_sliding_door_20261217"
   },
   {
    "path": "godot/src/room/room_decoration_controller.gd",
@@ -12276,11 +12407,21 @@
   {
    "path": "godot/src/room/room_scene.gd",
    "asset_id": null,
-   "sha256": "57053cee5f59f99b6787da6fcd8956b1e90b3975c73a1333941642e1ff6716d6",
-   "bytes": 17351,
-   "note": "SEA-ROOM：按完工等级投影旧主卧与新后翼，保持原房根和陈设坐标。",
-   "previous_sha256": "f4f617dbe442b0431dcb9e74a1d1c3b369c33333470f3e350236ff9becc8c9e3",
-   "verification": "docs/features/home_expansion/ledger.md"
+   "sha256": "a7e4172354f984241340fda7486e72824f8d52d92348cb1e4386bd4a867ea65c",
+   "bytes": 15921,
+   "note": "新玄关剖切条目（顶/侧/前门分区）；墙碰撞按实际墙网运行时生成；入口点 z4.20；移除旧前厅/门常量与引用。",
+   "previous_sha256": "57053cee5f59f99b6787da6fcd8956b1e90b3975c73a1333941642e1ff6716d6",
+   "verification": "docs/development/2026-12-17_porch.md",
+   "hash_history": [
+    {
+     "sha256": "57053cee5f59f99b6787da6fcd8956b1e90b3975c73a1333941642e1ff6716d6",
+     "bytes": 17351,
+     "note": "SEA-ROOM：按完工等级投影旧主卧与新后翼，保持原房根和陈设坐标。",
+     "verification": "docs/features/home_expansion/ledger.md"
+    }
+   ],
+   "content_review": "porch_sliding_door_20261217",
+   "status": "runtime_verified_porch_sliding_door_20261217"
   },
   {
    "path": "godot/src/construction/construction_service.gd",
@@ -12356,9 +12497,21 @@
   {
    "path": "godot/src/room/room_service.gd",
    "asset_id": null,
-   "sha256": "038d36a45862dee59a3466f03614442c8e4a57982e6798ce46dd3b90a7b17255",
+   "sha256": "9c71b1a15793196a327658c23f9444cda1f735348ac8bf2f28149cf73b914df5",
    "bytes": 15292,
-   "note": "SEA-ROOM R27：无场景装配时的默认尺度与正式房间一致。"
+   "note": "可走域与回退点扩展至前移玄关（x±2.40、z2.7–5.22），门口终点 z4.20，床到门 BFS 网格 45×77。",
+   "previous_sha256": "038d36a45862dee59a3466f03614442c8e4a57982e6798ce46dd3b90a7b17255",
+   "hash_history": [
+    {
+     "sha256": "038d36a45862dee59a3466f03614442c8e4a57982e6798ce46dd3b90a7b17255",
+     "bytes": 15292,
+     "note": "SEA-ROOM R27：无场景装配时的默认尺度与正式房间一致。",
+     "verification": ""
+    }
+   ],
+   "verification": "docs/development/2026-12-17_porch.md",
+   "content_review": "porch_sliding_door_20261217",
+   "status": "runtime_verified_porch_sliding_door_20261217"
   },
   {
    "path": "godot/src/save/save_game.gd",
@@ -12617,9 +12770,21 @@
   {
    "path": "godot/src/ui/sleep_curtain.gd",
    "asset_id": null,
-   "sha256": "23f4895dbad7514e252dcbe2b2f45292f09873558bc7a6519157c65b93bf7f23",
-   "bytes": 4181,
-   "note": "SEA-ROOM bedroom v001 runtime"
+   "sha256": "b258c6b9557f570ea9b1d154fafc68abe5ac50b2cdd5076f718367a7e283046f",
+   "bytes": 4935,
+   "note": "黑幕圆幕层级升至120，覆盖标题/对白/编辑界面；复用无字cover_blank/uncover_blank。",
+   "previous_sha256": "23f4895dbad7514e252dcbe2b2f45292f09873558bc7a6519157c65b93bf7f23",
+   "hash_history": [
+    {
+     "sha256": "23f4895dbad7514e252dcbe2b2f45292f09873558bc7a6519157c65b93bf7f23",
+     "bytes": 4181,
+     "note": "SEA-ROOM bedroom v001 runtime",
+     "verification": "",
+     "status": null
+    }
+   ],
+   "verification": "docs/development/2026-12-17_iris_transition.md",
+   "status": "runtime_verified_iris_transition_20261217"
   },
   {
    "path": "godot/src/world/neon_garden_quarter.gd",
@@ -29420,10 +29585,19 @@
    "path": "godot/src/onboarding/homecoming.gd",
    "asset_id": null,
    "owner": "SEA-ONBOARDING",
-   "sha256": "898fde2eb634dadeaff5cad723f8b161fdf667bbf886448b18a0abb71bfe0a53",
-   "bytes": 14469,
-   "verification": "docs/development/2026-12-13_homecoming.md",
-   "content_review": "papercut_motion_20261214"
+   "sha256": "63f105ee6990950df26702b90315ebdacf08f4931b11bb5235404fecd94764af",
+   "bytes": 14820,
+   "verification": "docs/development/2026-12-17_homecoming.md",
+   "content_review": "papercut_motion_20261214",
+   "hash_history": [
+    {
+     "sha256": "898fde2eb634dadeaff5cad723f8b161fdf667bbf886448b18a0abb71bfe0a53",
+     "bytes": 14469,
+     "verification": "docs/development/2026-12-13_homecoming.md"
+    }
+   ],
+   "previous_sha256": "898fde2eb634dadeaff5cad723f8b161fdf667bbf886448b18a0abb71bfe0a53",
+   "note": "自家床上醒来、室内日常机位与推门可见性，保留室外演出。"
   },
   {
    "path": "godot/src/onboarding/homecoming.gd.uid",
@@ -29437,10 +29611,33 @@
    "path": "godot/tests/test_first_days.gd",
    "asset_id": null,
    "owner": "SEA-GOAL",
-   "sha256": "d64cb687b722dd018cbe5933dfa87d030b45a90ca1cf36cf8c4307d5b949355e",
-   "bytes": 15249,
-   "verification": "docs/development/2026-12-13_homecoming.md",
-   "content_review": "papercut_motion_20261214"
+   "sha256": "df1439cd32355141d7538260288d14b3351f430f962320e5383156f5354f46ea",
+   "bytes": 15711,
+   "verification": "docs/development/2026-12-17_iris_transition.md",
+   "content_review": "porch_sliding_door_20261217",
+   "hash_history": [
+    {
+     "sha256": "d64cb687b722dd018cbe5933dfa87d030b45a90ca1cf36cf8c4307d5b949355e",
+     "bytes": 15249,
+     "verification": "docs/development/2026-12-13_homecoming.md"
+    },
+    {
+     "sha256": "be37fe3b62673233752da5bc28ea1b62e8bcf2fb842348140debd7baf2c5fbdc",
+     "bytes": 15267,
+     "note": "自家床上醒来、室内日常机位与推门可见性，保留室外演出。",
+     "verification": "docs/development/2026-12-17_homecoming.md"
+    },
+    {
+     "sha256": "c493b35cb571e5bb90cf025abe41c35e4579a358425fa8176249b6cba90f07e9",
+     "bytes": 15497,
+     "note": "适配 wake→rise/walk 新节拍与推拉门滑动位置检查。",
+     "verification": "docs/development/2026-12-17_porch.md",
+     "status": "runtime_verified_porch_sliding_door_20261217"
+    }
+   ],
+   "previous_sha256": "c493b35cb571e5bb90cf025abe41c35e4579a358425fa8176249b6cba90f07e9",
+   "note": "适配圆幕展开后故事纸页计时与等待。",
+   "status": "runtime_verified_iris_transition_20261217"
   },
   {
    "path": "godot/tests/test_first_days.gd.uid",
@@ -29567,9 +29764,21 @@
    "path": "godot/src/onboarding/arrival_flow.gd",
    "asset_id": null,
    "owner": "SEA-ONBOARDING",
-   "sha256": "8bbbe166c3fcc19f00ce2551b943a27b43430b55c1d406655cc20c2d476f04df",
-   "bytes": 1462,
-   "verification": "docs/development/2026-12-14_morning.md"
+   "sha256": "ef632d9cb8a9cc25db83b1a97d4d7275baf81ffa34aa59782257b1fbbf6f1cb4",
+   "bytes": 2636,
+   "verification": "docs/development/2026-12-17_iris_transition.md",
+   "previous_sha256": "8bbbe166c3fcc19f00ce2551b943a27b43430b55c1d406655cc20c2d476f04df",
+   "hash_history": [
+    {
+     "sha256": "8bbbe166c3fcc19f00ce2551b943a27b43430b55c1d406655cc20c2d476f04df",
+     "bytes": 1462,
+     "note": "",
+     "verification": "docs/development/2026-12-14_morning.md",
+     "status": null
+    }
+   ],
+   "note": "新增reveal_editor供圆幕全开后显示编辑；story在圆幕收放期间暂停计时。",
+   "status": "runtime_verified_iris_transition_20261217"
   },
   {
    "path": "godot/tests/test_neon_roof_access.gd",
@@ -29601,10 +29810,33 @@
    "path": "godot/tests/test_onboarding.gd",
    "asset_id": null,
    "owner": "SEA-QUALITY",
-   "sha256": "378570cc38b3ad27a74e30816f462f639ac5c4de2edd0f7f43d0f9fb81cf4632",
-   "bytes": 15505,
-   "verification": "docs/development/2026-12-14_morning.md",
-   "content_review": "papercut_motion_20261214"
+   "sha256": "63bf6af4c03da05e8f35ceb78191cc8860467beff51acec7850c73d306488940",
+   "bytes": 16833,
+   "verification": "docs/development/2026-12-17_iris_transition.md",
+   "content_review": "porch_sliding_door_20261217",
+   "hash_history": [
+    {
+     "sha256": "378570cc38b3ad27a74e30816f462f639ac5c4de2edd0f7f43d0f9fb81cf4632",
+     "bytes": 15505,
+     "verification": "docs/development/2026-12-14_morning.md"
+    },
+    {
+     "sha256": "065f83536ad6a638bd9b106b75dbb5bf920666eb994c12aa7a96e090800a2a1d",
+     "bytes": 16057,
+     "note": "自家床上醒来、室内日常机位与推门可见性，保留室外演出。",
+     "verification": "docs/development/2026-12-17_homecoming.md"
+    },
+    {
+     "sha256": "be7bfa04b6431c6382e65f1025c745521e583cccc71f32c4ce8b157e2231cf3b",
+     "bytes": 16409,
+     "note": "开场验收改用 FrontDoor 左右滑扇与推开手距检查。",
+     "verification": "docs/development/2026-12-17_porch.md",
+     "status": "runtime_verified_porch_sliding_door_20261217"
+    }
+   ],
+   "previous_sha256": "be7bfa04b6431c6382e65f1025c745521e583cccc71f32c4ce8b157e2231cf3b",
+   "note": "断言首次进入圆幕closing、提交圆幕closing/closed/opening/idle；等待异步入口。",
+   "status": "runtime_verified_iris_transition_20261217"
   },
   {
    "path": "godot/tests/test_ground_space.gd",
@@ -29652,10 +29884,19 @@
    "path": "godot/tools/capture_avatar.gd",
    "asset_id": null,
    "owner": "SEA-QUALITY",
-   "sha256": "0ed8aa0babe98a152e1a4fcdfa668323b85a1a7c66f263df83eb95cf4a0955d9",
-   "bytes": 18655,
-   "verification": "docs/development/2026-12-14_morning.md",
-   "content_review": "papercut_motion_20261214"
+   "sha256": "24793553d9dd1e5615132acd5838a35c4c93c1ae82d34e25a29759b481d8abb0",
+   "bytes": 18680,
+   "verification": "docs/development/2026-12-17_homecoming.md",
+   "content_review": "papercut_motion_20261214",
+   "hash_history": [
+    {
+     "sha256": "0ed8aa0babe98a152e1a4fcdfa668323b85a1a7c66f263df83eb95cf4a0955d9",
+     "bytes": 18655,
+     "verification": "docs/development/2026-12-14_morning.md"
+    }
+   ],
+   "previous_sha256": "0ed8aa0babe98a152e1a4fcdfa668323b85a1a7c66f263df83eb95cf4a0955d9",
+   "note": "自家床上醒来、室内日常机位与推门可见性，保留室外演出。"
   },
   {
    "path": "godot/src/player/actions/free_walk_action.gd",
@@ -30589,6 +30830,66 @@
    "verification": "docs/development/2026-12-16_tide_post.md",
    "status": "registered_tide_post_20261216",
    "content_review": "tide_post_20261216"
+  },
+  {
+   "path": "godot/shaders/seabed_sand.gdshader",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "766046981551b712298fe06535266b1be55140bdb7432bbbc0879742fa24e8ad",
+   "bytes": 14008,
+   "status": "runtime_verified_seabed_kelp_sand_20261216",
+   "verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "audit_note": "2026-12-16 家园长海带减速与海底沙面亮度校准定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/shaders/uw_common.gdshaderinc",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "b50c0de90386a1d832a81f89d4dc150739046fd3bf477c023cbbcf0ad5a803ba",
+   "bytes": 5625,
+   "status": "runtime_verified_seabed_kelp_sand_20261216",
+   "verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "audit_note": "2026-12-16 家园长海带减速与海底沙面亮度校准定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/src/diving/seaweed_patch.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "ff918ccb7014d2d10fb04b35e28a45a274894b954af860640199c33604c1997b",
+   "bytes": 62551,
+   "status": "runtime_verified_seabed_kelp_sand_20261216",
+   "verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "audit_note": "2026-12-16 家园长海带减速与海底沙面亮度校准定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/tools/_probe_sand_match.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "d6cf394781128e2c14beb19339aa82cea098c9ee596cd99bc7e02c56160d6b23",
+   "bytes": 20667,
+   "status": "runtime_verified_seabed_kelp_sand_20261216",
+   "verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "audit_note": "2026-12-16 家园长海带减速与海底沙面亮度校准定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/tests/test_sunroom_ambience.gd",
+   "asset_id": null,
+   "owner": "SEA-DIVE",
+   "sha256": "4dcc0fd50c22c317eac884da7450a12c0a23545887c998d14354c2b63a749040",
+   "bytes": 30864,
+   "status": "runtime_verified_seabed_kelp_sand_20261216",
+   "verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "audit_note": "2026-12-16 家园长海带减速与海底沙面亮度校准定点登记；不批量刷新其他运行资源。"
+  },
+  {
+   "path": "godot/tools/record_seabed_polish.gd",
+   "asset_id": null,
+   "owner": "SEA-QUALITY",
+   "sha256": "6c333db3e7ef23be257261b5f1ebcafdb21e1efac77dfbe5ef6844c15dcb1741",
+   "bytes": 7399,
+   "verification": "docs/development/2026-12-16_seabed_kelp_sand.md",
+   "status": "runtime_verified_seabed_kelp_sand_20261216",
+   "note": "隔离实窗连续录制长海带摆动、巨藻形态及沙面与铺装亮度对照；只读正式场景，不写存档。"
   }
  ]
 }

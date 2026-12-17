@@ -45,6 +45,9 @@ TESTS = {
     'visual-tide-post-video': ('tools/record_tide_post.gd', r'\[tide-post-video\] [1-9]\d* checks, 0 failures'),
     'visual-keepsake-story-video': ('tools/record_keepsake_story.gd', r'\[keepsake-story-video\] [1-9]\d* checks, 0 failures'),
     'visual-dive-entry-video': ('tools/record_dive_entry.gd', r'\[dive-entry-video\] [1-9]\d* checks, 0 failures'),
+    'visual-seabed-polish-video': ('tools/record_seabed_polish.gd', r'\[seabed-polish-video\] [1-9]\d* checks, 0 failures'),
+    'visual-story-opening-video': ('tools/record_story_opening.gd', r'\[story-opening-video\] [1-9]\d* checks, 0 failures'),
+    'visual-story-duals-video': ('tools/record_story_duals.gd', r'\[story-duals-video\] [1-9]\d* checks, 0 failures'),
     'dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'visual-dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'reef-clearance': ('tools/reef_clearance.gd', r'\[reef-clearance\] ok'),
@@ -55,6 +58,7 @@ TESTS = {
     'visual-diver-touch': ('tests/test_diver_touch.gd', r'\[diver-touch\] [1-9]\d* checks, 0 failures'),
     'visual-capture-outfit': ('tests/test_capture_outfit.gd', r'\[capture-outfit\] [1-9]\d* checks, 0 failures'),
     'visual-tideward': ('tools/tideward_review.gd', r'\[tideward\] 27 lots, [1-9]\d* frames'),
+    'visual-sand-match': ('tools/_probe_sand_match.gd', r'\[sm\] 俯视机位自检通过'),
     'sunroom-collision': ('tests/test_sunroom_underwater_collision.gd', r'\[sunroom-collision\] \d+ checks, 0 failures'),
     'sunroom-underwater': ('tests/test_sunroom_underwater_region.gd', r'\[sunroom-underwater\] \d+ checks, 0 failures'),
     'visual-sunroom-underwater': ('tests/test_sunroom_underwater_region.gd', r'\[sunroom-underwater\] \d+ checks, 0 failures'),
@@ -542,6 +546,7 @@ TESTS.update({
     'shore-stride': ('tests/test_shore_stride.gd', r'\[shore-stride\] [1-9]\d* checks, 0 failures'),
     'visual-shore-stride': ('tests/test_shore_stride.gd', r'\[shore-stride\] [1-9]\d* checks, 0 failures'),
     'visual-avatar': ('tools/capture_avatar.gd', r'\[avatar-render\] \d+ checks, 0 failures'),
+    'visual-avatar-stage': ('tools/capture_avatar_stage.gd', r'\[avatar-stage-render\] [1-9]\d* checks, 0 failures'),
     'save-reset': ('tests/test_save_reset.gd', r'\[save-reset\] \d+ checks, 0 failures'),
     # 重置存档的两屏：暂停菜单入口 + 确认页。只抓图，确认那一下归 save-reset。
     'visual-save-reset': ('tools/capture_save_reset.gd', r'\[save-reset-render\] 0 failures'),
@@ -1141,7 +1146,7 @@ def main():
                 cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
-                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video') else '60']
+                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-story-opening-video', 'visual-story-duals-video') else '60']
         if args.compile_only and name == 'editor-workshop-surface':
             cmd = [exe, '--headless', '--path', str(project), '--check-only', '--script', 'res://addons/building_workshop/surface_paint_verification.gd']
             marker = r'Godot Engine v'
@@ -1158,12 +1163,15 @@ def main():
                 cmd.append('--check-only')
                 marker = r'Godot Engine v'
             cmd += ['--script', 'res://' + script]
-        if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff', 'visual-first-dive'}:
+        if 'title-screen' not in name and name not in {'visual-formal-default-launch', 'visual-formal-surface-handoff', 'visual-first-dive', 'visual-story-opening-video'}:
             if '--' not in cmd: cmd.append('--')
             cmd.append('--skip-title')
+        if name == 'visual-story-opening-video' and '--' not in cmd:
+            cmd.append('--')
         if name in ('ninth-picture', 'ninth-picture-seed', 'ninth-picture-restart'):
             cmd += ['--nosave', '--picture-phase=' + name]
-        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video'):
+        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-seabed-polish-video', 'visual-story-opening-video', 'visual-story-duals-video'):
+            if '--' not in cmd: cmd.append('--')
             cmd.append('--nosave')
         if name == 'build-attachment-library':
             if '--' not in cmd: cmd.append('--')
