@@ -107,7 +107,7 @@
       "domain": "ui",
       "stage": "runtime_verified_reused_license_pending",
       "source": "godot/src/ui/corner_hud.gd",
-      "source_sha256": "0e723f06b4a2980697b0ae1a79524cf60f5a25bd7dafd57b6d247a533e11ea21",
+      "source_sha256": "a4d498f1b9435020a16a18d589e2f5bbcdc6004bec834c5045454b55ebad9682",
       "manifest": "assets/registry/manifests/ui_hud_corners_001.json",
       "version": "v003",
       "runtime_path": "godot/src/ui/corner_hud.gd",
@@ -121,7 +121,7 @@
         "SEA-BUILDING",
         "SEA-ENERGY"
       ],
-      "verification": "docs/development/2026-11-01_energy_fishery_and_join.md",
+      "verification": "docs/development/2026-12-20_four_seasons.md",
       "note": "本轮程序化排版和图标；复用UI-FONT-LXGW975YUAN-SC-700、UI-ACTION-HANDDRAWN-001与UI-POCKET-HANDDRAWN-001。既有图片源与授权pending不变。 v002仅按用户后续要求改月日显示占位、瓶盖28px、右下角色定位圆图标和移除停止行动；既有图像与授权不变。；2026-10-29 SEA-BUILDING新增设置右侧第八个建造入口，visual-building真实鼠标与渲染通过。 v003：右下角加体力条（SEA-ENERGY-R06），压在锁定视角圆按钮上方 12px、右对齐同一边距；新增 godot/src/ui/stamina_bar.gd 复用同一套奶油/青绿配色。原有排版与图标不变。",
       "previous_sources": [
         {
@@ -135,6 +135,11 @@
           "source_sha256": "4098523212cd585a7c0f30215b019bd4a5554ba8182fbe327a323e89e83db521",
           "version": "v001",
           "verification": "docs/development/2026-10-28_corner_hud_notebook.md"
+        },
+        {
+          "source": "godot/src/ui/corner_hud.gd",
+          "source_sha256": "0e723f06b4a2980697b0ae1a79524cf60f5a25bd7dafd57b6d247a533e11ea21",
+          "verification": "docs/development/2026-11-01_energy_fishery_and_join.md"
         }
       ]
     },
@@ -144,7 +149,8 @@
       "domain": "ui",
       "stage": "runtime_verified_reused_license_pending",
       "source": "godot/src/ui/notebook.gd",
-      "source_sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
+      "source_sha256": "d6ea498915fcd264e90e08c124aea03bc7e03c82e4d1d1302be4e7bb9313b737",
+      "keeper_letter_20261219": {"previous_sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485", "verification": "docs/development/2026-12-19_harbor_life.md"},
       "performance_revision_20261111": {
         "previous_sha256": "52db74c097e83f15ea0dfae083fe6093b111f8157f160af20af1100cbdf0472e",
         "verification": "docs/development/2026-11-11_performance_optimization.md",
@@ -187,7 +193,7 @@
         }
       ],
       "manifest": "assets/registry/manifests/ui_notebook_001.json",
-      "version": "v005",
+      "version": "v006",
       "runtime_path": "godot/src/ui/notebook.gd",
       "license": "project-authored layout; font SIL-OFL-1.1; reused handdrawn icons pending_provider_terms_review",
       "consumer_features": [
@@ -199,7 +205,7 @@
         "SEA-RESIDENT",
         "SEA-QUEST"
       ],
-      "verification": "docs/development/2026-12-16_tide_post.md",
+      "verification": "docs/development/2026-12-19_harbor_life.md",
       "note": "仅更新手记依赖，支持完好件当面成交及陈设；六页与许可状态不变。",
       "category": "ui",
       "category_label": "界面"
@@ -319,20 +325,20 @@
       "source": "godot/assets/textures/onboarding/last_ferry.png",
       "source_sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
       "manifest": "assets/registry/manifests/sea-ui-homecoming-001.json",
-      "version": "v003",
+      "version": "v004",
       "runtime_path": "godot/assets/textures/onboarding/last_ferry.png",
       "derived_atlas": "godot/assets/textures/onboarding/last_ferry_layers.png",
       "license": "AI generated; commercial rights pending",
       "consumer_features": ["SEA-ONBOARDING"],
-      "verification": "docs/development/2026-12-14_papercut.md",
-      "note": "v003 保留 v002 无字剪纸母图；本地抠取五种雨片、蜡封信、双层纸云和风车，补底与纸片同图集。DreamPaper 负责图层与移动热区，DreamArt 排字。v001、v002 历史与派生指纹见 manifest。"
+      "verification": "docs/development/2026-12-17_dream_layers.md",
+      "note": "v004 保留 v002 无字剪纸母图；Nano Banana 3 每格一份任务共 2 次拆成 12 张 2048×1152 对齐透明图层（办公室 6 层、农场 6 层），农场睡狗替换为蜷睡橘猫；DreamPaper 负责剪纸横向挪入、持续运动、关键脉冲与信封热区，DreamArt 排字。v001、v002 历史与 v003 派生图集指纹见 manifest。"
     },
     {
       "asset_id": "UI-TIDE-RECEIVER-001",
       "domain": "ui",
       "version": "v001",
       "source": "godot/src/ui/tide_receiver.gd",
-      "source_sha256": "8252e451371047713897fa07d72882abaf14653c0336948f6b8d32c55a2ae48e",
+      "source_sha256": "9c647178e34a8629271c7d24f0cd5a7e4d1e7bfa41732207f6ab001f3a4fea77",
       "manifest": "assets/registry/manifests/ui_tide_receiver_001.json",
       "runtime_path": "godot/src/ui/tide_receiver.gd",
       "name": "潮汐通信 TR-07",
@@ -344,7 +350,71 @@
         "SEA-QUEST",
         "SEA-UI"
       ],
-      "verification": "docs/development/2026-12-16_tide_post.md"
+      "verification": "docs/development/2026-12-20_four_seasons.md",
+      "previous_sources": [
+        {
+          "source": "godot/src/ui/tide_receiver.gd",
+          "source_sha256": "8252e451371047713897fa07d72882abaf14653c0336948f6b8d32c55a2ae48e",
+          "verification": "docs/development/2026-12-16_tide_post.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "UI-HOME-ILLUSTRATIONS-001",
+      "source_id": "UI-HOME-ILLUSTRATIONS-001-SRC-V001",
+      "name": "培育项目与五封家书插画",
+      "domain": "ui",
+      "category": "ui",
+      "category_label": "界面",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ui/project_icon.gd",
+      "source_sha256": "7821f0fd6faa2b29b635c281953894c8201041b7c2b02ecbd26fb0bb4170333c",
+      "manifest": "assets/registry/manifests/home/ui-home-illustrations-001.json",
+      "runtime_path": "godot/src/ui/project_icon.gd",
+      "consumer_features": [
+        "SEA-UI"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md"
+    },
+    {
+      "asset_id": "UI-HOME-LETTER-001",
+      "source_id": "UI-HOME-LETTER-001-SRC-V001",
+      "name": "小满来信页",
+      "domain": "ui",
+      "category": "ui",
+      "category_label": "界面",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/building/ui/grove_page.gd",
+      "source_sha256": "05402900bb5e01efd2f5af25f2c285290f7fc2a4fa81d04d671a52a9adf1276b",
+      "manifest": "assets/registry/manifests/home/ui-home-letter-001.json",
+      "runtime_path": "godot/src/building/ui/grove_page.gd",
+      "consumer_features": [
+        "SEA-BUILDING"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md"
+    },
+    {
+      "asset_id": "UI-HOME-RANCH-001",
+      "source_id": "UI-HOME-RANCH-001-SRC-V001",
+      "name": "留种、制肥与鸟巢操作页",
+      "domain": "ui",
+      "category": "ui",
+      "category_label": "界面",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ui/ranch_panel.gd",
+      "source_sha256": "8c6153c702de61035fdfea86bd43b505fa292dc8f5204cb981e5400a64f7a77c",
+      "manifest": "assets/registry/manifests/home/ui-home-ranch-001.json",
+      "runtime_path": "godot/src/ui/ranch_panel.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md"
     }
   ]
 }

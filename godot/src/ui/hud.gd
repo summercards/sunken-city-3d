@@ -12,6 +12,7 @@ var shop_buy: Callable
 var owned_modal_query: Callable
 var owned_modal_close: Callable
 var owned_modal_input: Callable
+var owned_modal_dim_query: Callable
 var owned_modal_camera_query: Callable
 var keepsake_options: Callable
 var keepsake_command: Callable
@@ -25,6 +26,21 @@ var game_state: Node
 var player_query: Callable
 var ticket_query: Callable
 var seed_outlets: Callable
+## SEA-QUEST-R09：返回未解锁功能的「原因与下一步」；已解锁或尚未注入时返回空串。由 Main 注入。
+var journey_query: Callable
+## SEA-QUEST-R10：返回笔记总目录的「入门小任务」卡片（无待办时返回空字典）。由 Main 注入。
+var journey_tasks_query: Callable
+var festival_query: Callable
+signal festival_requested
+var sea_lights_query: Callable
+signal sea_lights_requested
+var ranch_query: Callable
+signal ranch_letter_requested
+signal gardener_letter_requested
+## SEA-QUEST-R10：返回当前显示的入门小任务（无待办时返回空字典）。由 Main 注入。
+var journey_task_query: Callable
+var _journey_task_card: PanelContainer
+var _journey_task_label: Label
 signal neighbor_requested(id: String)
 signal story_requested(command: String)
 ## SEA-UI: one physical card; gameplay mutations only through existing commands.
@@ -151,18 +167,44 @@ func _ready() -> void:
 	notebook.requested.connect(_notebook_command)
 	world_actions=preload("res://src/ui/world_action_bubbles.gd").new()
 	add_child(world_actions);world_actions.notify=toast
+	_journey_task_card = PanelContainer.new()
+	_journey_task_card.name = "JourneyTaskCard"
+	_journey_task_card.set_meta("cozy_skip", true)
+	_journey_task_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var task_paper := Cozy.surface(Color("#fff7ddf5"), 18)
+	task_paper.border_color = Color("#8bc9b0")
+	task_paper.border_width_left = 6
+	task_paper.shadow_size = 6
+	task_paper.content_margin_left = 20
+	task_paper.content_margin_right = 20
+	task_paper.content_margin_top = 12
+	task_paper.content_margin_bottom = 12
+	_journey_task_card.add_theme_stylebox_override("panel", task_paper)
+	_journey_task_label = Label.new()
+	_journey_task_label.add_theme_font_override("font", _font)
+	_journey_task_label.add_theme_font_size_override("font_size", 19)
+	_journey_task_label.add_theme_color_override("font_color", Color("#205553"))
+	_journey_task_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_journey_task_label.custom_minimum_size = Vector2(360, 0)
+	_journey_task_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_journey_task_card.add_child(_journey_task_label)
+	_root.add_child(_journey_task_card)
+	_journey_task_card.hide()
 	for id in ["plant","build","save","load","camera","grade"]: command_buttons[id] = _panel.tiles[id]
 	corner=preload("res://src/ui/corner_hud.gd").new();corner.font=_font;_root.add_child(corner)
 	_launch=corner.toolbar;_world_actions=corner.actions;_res_label=corner.balance;clock_label=corner.clock_label
 	for id in corner.buttons: command_buttons[id]=corner.buttons[id]
 	corner.requested.connect(func(id):
 		if id=="system": menu.show_menu()
-		elif id=="dive": dive_pressed.emit()
+		elif id=="dive":
+			if not _feature_allowed("diving"): return
+			dive_pressed.emit()
 		elif id=="map": open_tab("map")
 		else: command_requested.emit(id))
 	_dive_btn = _plain_button("潜水",true)
 	_root.add_child(_dive_btn);_dive_btn.hide()
-	_dive_btn.pressed.connect(func(): dive_pressed.emit())
+	_dive_btn.pressed.connect(func():
+		if _feature_allowed("diving"): dive_pressed.emit())
 	if Scope.minimal():
 		# 潜水已开放；其余未上线入口仍在最小循环里禁用。
 		for id in _panel.tiles:
@@ -300,6 +342,10 @@ func _layout() -> void:
 	var dive_h: float = _dive_status.get_theme_font_size("font_size")*1.35
 	_dive_status.position=Vector2(34,140+maxf(12,dive_h*0.2))
 	_toast_box.size=Vector2(480,0)
+	if _journey_task_card != null:
+		var task_fit := minf(1.0, minf(_root.size.x / 1600.0, _root.size.y / 1000.0))
+		_journey_task_card.scale = Vector2.ONE * task_fit
+		_journey_task_card.position = Vector2(36, 170)
 	_layout_notice()
 	_zoom.position=Vector2((_root.size.x-_zoom.get_combined_minimum_size().x)/2,_root.size.y-80)
 
@@ -331,7 +377,8 @@ func refresh_corner_visibility() -> void:
 	_launch.visible = unobscured and not _room_mode
 	_world_actions.visible = _launch.visible
 	if _room_exit != null: _room_exit.visible = unobscured and _room_mode
-	if _room_decorate != null: _room_decorate.visible = unobscured and _room_mode
+	if _room_decorate != null: _room_decorate.visible = unobscured and _room_mode and lock_text("room_decorate") == ""
+	refresh_feature_locks()
 	var editor_has_close := is_instance_valid(_room_decoration_view) and _room_decoration_view.visible
 	_hints.visible = (_panel_open or _external_modal) and not editor_has_close and (menu == null or not menu.active)
 
@@ -350,6 +397,7 @@ func is_room_mode() -> bool:
 ## 任何盖在 3D 上的半透明层都会改它下面每一个像素的色相与亮度 —— 在那上面
 ## 调出来的数值，一关面板就不成立。
 func set_external_modal(on: bool, dim := true) -> void:
+	if on and owned_modal_dim_query.is_valid(): dim = dim or owned_modal_dim_query.call()
 	if _external_modal == on and _external_dim == dim: return
 	_external_modal=on
 	if on: corner.set_expanded(false)
@@ -394,8 +442,16 @@ func back() -> void:
 		_tab="manual";_panel.show_grid(1);_layout()
 	else: close_card()
 
+func _feature_allowed(feature: String) -> bool:
+	var reason := lock_text(feature)
+	if reason == "": return true
+	toast(reason)
+	return false
+
 func open_tab(tab: String) -> void:
 	if not Scope.command_enabled(tab): return
+	var feature := {"storage": "storage", "shop": "shop_general", "build": "craft"}.get(tab, "") as String
+	if feature != "" and not _feature_allowed(feature): return
 	corner.set_expanded(false)
 	world_actions.close(true)
 	if _panel_open and tab != _tab and tab != "bag": _history.append(_tab)
@@ -444,6 +500,20 @@ func _toggle_panel() -> void:
 	_open_tween.tween_method(func(value): _backdrop.material.set_shader_parameter("strength",value),0.0,1.0,0.22)
 
 func _refresh_panel() -> void:
+	var locked_feature: String = str({"storage": "storage", "shop": "shop_general", "build": "craft"}.get(_tab, ""))
+	if locked_feature != "" and lock_text(locked_feature) != "":
+		for node in _tab_body.get_children():
+			_tab_body.remove_child(node);node.queue_free()
+		_build_rows.clear();_plant_rows.clear()
+		_pocket_mode = false;_service_mode = false
+		notebook.visible = false;pockets.visible = false;services.visible = false
+		_panel.visible = true
+		_panel.show_detail({"storage": "背包与仓储", "shop": "家园补给", "build": "建造计划"}.get(_tab, _tab), true)
+		var locked_info := _label(lock_text(locked_feature), 18, INK)
+		locked_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		locked_info.custom_minimum_size.x = 560
+		_tab_body.add_child(locked_info)
+		_layout();return
 	if Scope.minimal() and calendar_query.is_valid():
 		_panel.status.text = "%s   ·   水壶 %d / 12" % [calendar_query.call().text,economy.farm.watering_can]
 	if _tab_body == null: return
@@ -531,6 +601,8 @@ func _style_details(node: Node) -> void:
 
 func _activate(id: String) -> void:
 	if not Scope.command_enabled(id): return
+	if id == "dive" and not _feature_allowed("diving"): return
+	if id == "build" and not _feature_allowed("craft"): return
 	match id:
 		"load": menu.show_menu("load")
 		"plant","build","save","camera","grade": command_requested.emit(id)
@@ -697,6 +769,58 @@ func note_zoom(ratio: float) -> void:
 func set_follow_locked(on: bool) -> void:
 	corner.set_follow_locked(on)
 
+## 按主线解锁进度刷新入口状态：侧栏图标置灰并写明线索，面板内点未解锁页签给出原因。
+func refresh_feature_locks() -> void:
+	# 主线未解锁的功能入口整体隐藏，解锁后才出现；不显示灰色占位按钮。
+	if corner != null and corner.buttons != null:
+		var base_hints := {"shop": "商店", "storage": "仓库", "craft": "建造手册", "dive": "潜水"}
+		for pair in [["shop", "shop_general"], ["storage", "storage"], ["craft", "craft"], ["dive", "diving"]]:
+			var kind := str(pair[0])
+			if not corner.buttons.has(kind): continue
+			var button: BaseButton = corner.buttons[kind]
+			var locked := lock_text(str(pair[1])) != ""
+			button.visible = not locked
+			button.modulate = Color.WHITE
+			button.tooltip_text = str(base_hints.get(kind, ""))
+	if _panel != null and _panel.tiles != null:
+		for pair in [["build", "craft"], ["storage", "storage"], ["dive", "diving"]]:
+			var tile_id := str(pair[0])
+			if not _panel.tiles.has(tile_id): continue
+			_panel.tiles[tile_id].visible = lock_text(str(pair[1])) == ""
+	if _room_decorate != null:
+		_room_decorate.disabled = false
+		_room_decorate.modulate = Color.WHITE
+		_room_decorate.tooltip_text = "装饰卧室 · I"
+	if _dive_btn != null:
+		# 该按钮初始即隐藏（旧调试用），这里只同步可用性，不改它的显隐。
+		_dive_btn.disabled = lock_text("diving") != ""
+		_dive_btn.tooltip_text = ""
+	refresh_journey_task()
+
+func refresh_journey_task() -> void:
+	if _journey_task_card == null or _journey_task_label == null: return
+	if not journey_task_query.is_valid():
+		_journey_task_card.hide()
+		return
+	var value: Variant = journey_task_query.call()
+	if not value is Dictionary or (value as Dictionary).is_empty():
+		_journey_task_card.hide()
+		return
+	var task: Dictionary = value
+	var pending := int(task.get("pending", 1))
+	var text := "小任务 · %s" % str(task.get("title", ""))
+	if pending > 1: text += "（共 %d 项待完成）" % pending
+	text += "\n" + str(task.get("guide", ""))
+	_journey_task_label.text = text
+	_journey_task_card.reset_size()
+	_journey_task_card.visible = not _panel_open and not _external_modal and not _diving and not narrative_active()
+
+func lock_text(feature: String) -> String:
+	if journey_query.is_valid():
+		var value: Variant = journey_query.call(feature)
+		if value is String: return value
+	return ""
+
 ## Read-only presentation snapshot for diagnostics; never exposes mutable owner state.
 func presentation_snapshot() -> Dictionary:
 	return {"open":_panel_open,"page":_panel.page,"diving":_diving,"depth":_depth,"oxygen":_air_ratio,"clock":"—","tide":"—","turning":_panel.turning}
@@ -747,7 +871,7 @@ func _process(delta: float) -> void:
 	_toast_tag.modulate=_toast_box.modulate
 	_zoom_left=maxf(0,_zoom_left-delta)
 	_zoom.visible=_zoom_left>0 and not _panel_open and not _external_modal and not menu.active and not narrative_active()
-	_tick_build_rows();_tick_plant_rows()
+	_tick_build_rows();_tick_plant_rows();refresh_journey_task()
 
 func _item_tile(id: String, count: int) -> Button:
 	var tile := preload("res://src/ui/ac_icon.gd").new()
@@ -791,7 +915,10 @@ func _refresh_storage() -> void:
 	tip.custom_minimum_size = Vector2(300, 0)
 	_tab_body.add_child(tip)
 
-	if economy.facility_unlocked("warehouse"):
+	if lock_text("storage") != "":
+		var locked := _row(lock_text("storage"), "尚未解锁", false)
+		_tab_body.add_child(locked.box)
+	elif economy.facility_unlocked("warehouse"):
 		var deposit := _row("材料仓库 %d/48 格 · 建设自动取料" % economy.warehouse.slots_used(), "材料一键入库", true)
 		deposit.button.pressed.connect(func() -> void: _farm_action(economy.deposit_materials))
 		_tab_body.add_child(deposit.box)
@@ -811,7 +938,7 @@ func _refresh_plant() -> void:
 	_plant_rows.clear()
 	if economy.farm == null: return
 	var farm = economy.farm
-	_tab_body.add_child(_label("第 %d 天 · 水壶 %d/%d · 瓶盖 %d" % [farm.day, farm.watering_can, farm.WATER_CAPACITY, economy.coins], 12, INK))
+	_tab_body.add_child(_label("%s · 水壶 %d/%d · 瓶盖 %d" % [preload("res://src/time/world_clock.gd").date_text(farm.day), farm.watering_can, farm.WATER_CAPACITY, economy.coins], 12, INK))
 	var rest := _row("睡一觉即换天：浇过水的作物醒来长一天，07:00 出货箱收货", "睡到06:00", true)
 	rest.button.pressed.connect(func() -> void: rest_requested.emit())
 	_tab_body.add_child(rest.box)
@@ -819,7 +946,7 @@ func _refresh_plant() -> void:
 	refill.button.pressed.connect(func() -> void: _farm_action(func() -> Dictionary: return farm.refill()))
 	_tab_body.add_child(refill.box)
 	var crops := HBoxContainer.new();crops.add_theme_constant_override("separation",16);_tab_body.add_child(crops)
-	for crop_id in farm.crop_definitions():
+	for crop_id in farm.available_crops():
 		var crop: Dictionary=farm.crop_def(crop_id)
 		var chosen := str(crop_id)
 		var panel := PanelContainer.new();panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -1063,7 +1190,7 @@ func _pocket_options(id: String) -> Array:
 	var options: Array = keepsake_options.call(id) if keepsake_options.is_valid() else []
 	if str(ItemDBLib.get_item(id).get("category",""))=="seed": options.append({"id":"plant","label":"去种植"})
 	if economy.daily.accepts(id): options.append({"id":"ship","label":"放入出货箱"})
-	options.append({"id":"store","label":"存入保管仓库"})
+	if lock_text("storage") == "": options.append({"id":"store","label":"存入保管仓库"})
 	return options
 
 func _pocket_command(id: String, action: String) -> void:
@@ -1077,12 +1204,51 @@ func _pocket_command(id: String, action: String) -> void:
 	match action:
 		"plant": command_requested.emit("plant")
 		"ship": _farm_action(func() -> Dictionary: return economy.daily.deposit(id,1))
-		"store": _farm_action(func() -> Dictionary: return economy.storage.deposit(id,1))
+		"store":
+			if not _feature_allowed("storage"): return
+			_farm_action(func() -> Dictionary: return economy.storage.deposit(id,1))
 
 func _notebook_snapshot() -> Dictionary:
-	return preload("res://src/ui/notebook_data.gd").entries(economy,
+	var data: Dictionary = preload("res://src/ui/notebook_data.gd").entries(economy,
 		calendar_query.call() if calendar_query.is_valid() else {}, ticket_query.call() if ticket_query.is_valid() else {},
 		seed_outlets.call() if seed_outlets.is_valid() else {})
+	# 未解锁功能的卡片/按钮不在笔记里出现；已解锁后原有内容原样恢复。
+	if lock_text("shop_general") != "":
+		for key in ["overview", "life", "plant"]:
+			var kept: Array = []
+			for row in data.get(key, []):
+				if str(row.get("action", "")) == "shop":
+					if str(row.get("id", "")) == "trade": continue
+					row["action"] = ""; row["button"] = ""
+				kept.append(row)
+			data[key] = kept
+	if lock_text("storage") != "":
+		for key in ["overview", "life"]:
+			data[key] = data.get(key, []).filter(func(row): return str(row.get("action", "")) != "storage")
+	if festival_query.is_valid():
+		var invitation: Dictionary = festival_query.call()
+		data["life"].push_front(invitation)
+		data["overview"].insert(1,invitation)
+	if sea_lights_query.is_valid():
+		var lights: Dictionary = sea_lights_query.call()
+		if not lights.is_empty():
+			data["life"].insert(1,lights)
+			data["overview"].insert(2,lights)
+	if ranch_query.is_valid():
+		var ranch_card: Dictionary = ranch_query.call()
+		if not ranch_card.is_empty():
+			data["life"].push_front(ranch_card)
+			data["overview"].append(ranch_card)
+	if lock_text("fishery") == "" and economy.fishery.unlocked:
+		data["life"].append(preload("res://src/ui/notebook_data.gd").card(
+			"fishery", "家园渔场", "fish", "可收 %d / %d 条" % [economy.fishery.pending,economy.fishery.CAPACITY],
+			"家园打捞台", "每四个游戏小时增加三条鱼。收满就会停下，记得带够背包空间。",
+			["整批带走，背包装不下就先留在渔场。"], "map","打开航海图"))
+	if journey_tasks_query.is_valid():
+		var tasks: Variant = journey_tasks_query.call()
+		if tasks is Dictionary and not (tasks as Dictionary).is_empty():
+			data["overview"].append(tasks)
+	return data
 
 func _notebook_command(command: String) -> void:
 	if command.begins_with("story:"):
@@ -1093,6 +1259,18 @@ func _notebook_command(command: String) -> void:
 		neighbor_requested.emit(command.trim_prefix("visit:"))
 	elif command.begins_with("plot:"):
 		close_card();plot_focus_requested.emit(command.trim_prefix("plot:"))
+	elif command=="gardener_letter":
+		close_card()
+		gardener_letter_requested.emit()
+	elif command=="sea_lights":
+		close_card()
+		sea_lights_requested.emit()
+	elif command=="festival":
+		close_card()
+		festival_requested.emit()
+	elif command=="ranch_letter":
+		close_card()
+		ranch_letter_requested.emit()
 	elif command=="map": open_tab("map")
 	else: command_requested.emit(command)
 
@@ -1113,6 +1291,7 @@ func _service_snapshot(service: String) -> Dictionary:
 		else:
 			# 未注入时仅保留孤立测试使用的旧路径。
 			for crop in economy.farm.crop_definitions():
+				if economy.farm.has_method("crop_access_reason") and economy.farm.crop_access_reason(crop) != "": continue
 				var definition: Dictionary=economy.farm.crop_def(crop)
 				var seed_id:=str(definition.seed)
 				var price:=int(definition.seed_price)

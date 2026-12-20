@@ -1,10 +1,15 @@
 extends Node3D
-## 家园海底的泥土堆与种子袋：世界里的可采集物，拾取后进既有海上物品。
-## 不新建背包物品、不复制库存；每日按节点 key 记录一次，交给 DiveSession 结算与保存。
+## 街道泥土堆、种子袋与沿支撑面爬行的海虫共用一个采集入口。
+## 每日按节点 key 记录一次，交给 DiveSession 结算与保存。
 
 const Items = preload("res://src/inventory/item_db.gd")
 const REACH := 2.6
-const LABELS := {"soil": "土壤", "seed": "种子"}
+const WORM_REACH := 3.6
+const PROPS := {
+	"soil": preload("res://scenes/components/items/seabed_materials/v001/soil_pile.tscn"),
+	"seed": preload("res://scenes/components/items/seabed_materials/v001/seed_cache.tscn"),
+	"sea_worm": preload("res://scenes/underwater/sea_worm.tscn"),
+}
 ## 世界展示尺寸：最长可见边。模型本身保持原尺寸，只缩放海底实例，
 ## 与收藏品「海底可辨认」的取景标准一致；背包物品数量与资产不变。
 const DISPLAY_SPAN := {"soil": 1.04, "seed": .76}
@@ -98,7 +103,7 @@ func _spawn() -> void:
 			if marker == null: continue
 			var item_id := str(marker.get_meta("item_id", ""))
 			var key := str(marker.get_meta("key", marker.name)).to_lower()
-			if not LABELS.has(item_id) or key.is_empty():
+			if not PROPS.has(item_id) or key.is_empty():
 				push_warning("Invalid seabed material marker: %s" % str(marker.get_path()))
 				continue
 			_nodes.append({"key": key, "item_id": item_id, "amount": maxi(1, int(marker.get_meta("amount", 1))),
@@ -106,14 +111,21 @@ func _spawn() -> void:
 			if _taken.is_valid() and bool(_taken.call(_map_id, key)): continue
 			var body := _make_prop(item_id, key)
 			if body == null: continue
+			if item_id == "sea_worm":
+				body.set_meta("habitat", marker.get_meta("habitat"))
+			body.transform = global_transform.affine_inverse() * marker.global_transform
 			add_child(body)
-			body.global_transform = marker.global_transform
 			_bodies.append(body)
 
 
+func matches_site(key: String, item_id: String, amount: int) -> bool:
+	for row in _nodes:
+		if row.key == key: return row.item_id == item_id and row.amount == amount
+	return false
+
+
 func _make_prop(item_id: String, key: String) -> Node3D:
-	var path := "res://scenes/components/items/seabed_materials/v001/%s.tscn"
-	var scene: PackedScene = load(path % ("soil_pile" if item_id == "soil" else "seed_cache"))
+	var scene: PackedScene = PROPS[item_id]
 	if scene == null:
 		push_warning("Missing seabed material prop for " + item_id)
 		return null
@@ -121,6 +133,7 @@ func _make_prop(item_id: String, key: String) -> Node3D:
 	body.name = "Material_" + key
 	body.set_meta("material_key", key)
 	body.set_meta("material_item", item_id)
+	if item_id == "sea_worm": return body # Walking rig already uses metres.
 	var visual := body.get_node_or_null("Visual") as Node3D
 	if visual != null:
 		var span := maxf(float(DISPLAY_SPAN.get(item_id, 1.0)), 0.05)
@@ -156,12 +169,14 @@ func _visual_size(root: Node3D) -> float:
 func _nearest() -> Node3D:
 	var origin: Vector3 = _map.call("dive_position")
 	var best: Node3D
-	var distance := REACH * REACH
+	var distance := INF
 	for body in _bodies:
 		if not is_instance_valid(body): continue
-		var point := body.global_position + Vector3.UP * 0.22
+		var moving := body.has_method("pickup_position")
+		var reach := WORM_REACH if moving else REACH
+		var point: Vector3 = body.pickup_position() if moving else body.global_position + Vector3.UP * 0.22
 		var d := origin.distance_squared_to(point)
-		if d >= distance: continue
+		if d > reach * reach or d >= distance: continue
 		# 隔着墙体或台阶时不提示，避免隔空采集。
 		var hit := get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(origin, point, 1))
@@ -174,7 +189,10 @@ func _nearest() -> Node3D:
 func _set_near(body: Node3D) -> void:
 	if _near == body: return
 	_near = body
-	_hint = "" if body == null else "[G] 采集 · " + LABELS.get(str(body.get_meta("material_item", "")), "")
+	_hint = ""
+	if body != null:
+		var item := str(body.get_meta("material_item", ""))
+		_hint = "[G] 抓海虫" if item == "sea_worm" else "[G] 采集 · " + Items.label(item)
 
 
 func _collect_near() -> void:
@@ -191,7 +209,7 @@ func _collect_near() -> void:
 	_bodies.erase(_near)
 	_near.queue_free()
 	_set_near(null)
-	_notify.call("已采集：%s ×%d" % [LABELS.get(item_id, item_id), amount])
+	_notify.call("抓到一条海虫" if item_id == "sea_worm" else "已采集：%s ×%d" % [Items.label(item_id), amount])
 
 
 func pickup_hint() -> String:
@@ -200,6 +218,8 @@ func pickup_hint() -> String:
 
 func pickup_anchor() -> Vector3:
 	if pickup_hint().is_empty(): return Vector3.INF
+	if _near.has_method("pickup_position"):
+		return _near.pickup_position() + Vector3.UP * 0.62
 	var span := float(_near.get_meta("display_span", 1.0))
 	return _near.global_position + Vector3.UP * (0.85 * span)
 

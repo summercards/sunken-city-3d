@@ -3,7 +3,7 @@ extends "res://tests/test_home_seabed_keepsakes.gd"
 const Session = preload("res://src/diving/dive_session.gd")
 const Danger = preload("res://src/diving/dive_danger.gd")
 const Air = preload("res://src/diving/dive_air.gd")
-const OFFSHORE := Vector3(150,1.12,-75)
+const LEGACY_ZONE5 := Vector3(150,1.12,-75)
 var _level := 1
 
 
@@ -91,7 +91,7 @@ func _tick(seconds: float) -> void:
 
 
 func _shark() -> void:
-	if not await enter(OFFSHORE,"zone5","dive_zone5"): return
+	if not await enter(LEGACY_ZONE5,"zone5","dive_zone5",true): return
 	var c = map.dive_controller
 	c.set_physics_process(false)
 	var start: Vector3 = map.dive_position()
@@ -144,11 +144,14 @@ func _shark() -> void:
 
 func verify_game() -> void:
 	_profiles()
+	main.journey.begin_new_journey()
+	main.journey.grant(["diving"])
 	session.gear_query = func() -> int: return _level
 	if not await enter(HOME_ENTRY,"home_seabed",HOME): return
 	_level = 2
 	check(session.gear_status().level == 1 and map.get_node("DiveMapHUD").gear.level == 1, "入水锁定等级和 HUD")
 	await _roof()
+	check(not main.journey.has_plan(), "拿到泥仍在水下，不提前发旧屋图")
 	var reachable := 0
 	for row in authored_rows():
 		var target: Vector3 = row.body.focus_point()
@@ -164,6 +167,7 @@ func verify_game() -> void:
 	map.dive_move(Vector3.DOWN)
 	check(map.dive_position().is_equal_approx(under), "限深外恢复不穿墙回拉，也不再下潜")
 	if not await surface(): return
+	check(main.journey.has_plan() and main.tide_post.has_mail("plan_salt") and not main.journey.is_unlocked("craft"), "带泥浮上海面，先留图，再认识木头叔")
 	if not await enter(HOME_ENTRY,"home_seabed",HOME): return
 	check(session.material_taken(HOME,"soil_roof"), "同日再次下水不刷新泥")
 	_depth(110,Vector2(-90,0))

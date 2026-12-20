@@ -132,7 +132,7 @@ var _result := {}
 var _busy := false
 var _rng := RandomNumberGenerator.new()
 var ports: Dictionary = {}
-## 钓点上下文：{"only":[...], "exclude":[...], "habitat":"sea", "month":1, "hour":12.0}
+## 钓点上下文：{"only":[...], "exclude":[...], "habitat":"sea", "season":"spring", "hour":12.0}
 ## 交给 FishCatalog.roll 收窄鱼池；主场景每竿抛竿前按落水点与时钟填好。
 ## 只在区域没有预锁渔获时用（区域有锁定时这条鱼已经存在了，不再按此刻的时钟过滤）。
 var spot_context: Dictionary = {}

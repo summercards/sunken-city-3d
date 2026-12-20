@@ -3,6 +3,7 @@ extends Control
 signal requested(command: String)
 signal closed
 
+const Clock := preload("res://src/time/world_clock.gd")
 const UiFont = preload("res://src/ui/ui_font.gd")
 const CASE_SIZE := Vector2(844, 604)
 const SLOTS := 5
@@ -398,8 +399,8 @@ func _draw_header() -> void:
 			_device.draw_rect(Rect2(784, 140 + top, 5, length), SECONDARY)
 	else:
 		var row := _current()
-		_text(_device, str(row.sender), 269, 97, 242, 21, INK)
-		_text(_device, "第 %d 天" % row.day, 519, 97, 125, 19, SECONDARY, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(_device, str(row.sender), 269, 97, 166, 21, INK)
+		_text(_device, Clock.date_text(row.day), 444, 97, 200, 19, SECONDARY, HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in 4:
 		_device.draw_rect(Rect2(671 + 8 * i, 102 - i * 5, 5, 5 + i * 5), INK)
 	_device.draw_rect(Rect2(719, 87, 42, 20), INK, false, 3)
@@ -423,8 +424,8 @@ func _draw_slot(slot: Button, i: int) -> void:
 		slot.draw_rect(Rect2(10, 28, 7, 7), ink)
 	_mail(slot, Vector2(26, 20), not row.unread, ink if row.unread else muted)
 	_text(slot, str(row.title), 82, 31, 346, 22, ink)
-	_text(slot, str(row.sender), 445, 31, 142, 19, muted)
-	_text(slot, "第 %d 天" % row.day, 590, 31, 112, 18, muted, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(slot, str(row.sender), 432, 31, 94, 19, muted)
+	_text(slot, Clock.date_text(row.day), 532, 31, 170, 18, muted, HORIZONTAL_ALIGNMENT_RIGHT)
 	if not selected and i < SLOTS - 1:
 		slot.draw_rect(Rect2(8, 62, 702, 1), Color("143f3936"))
 

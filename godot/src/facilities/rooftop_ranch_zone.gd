@@ -1,6 +1,8 @@
 @tool
 extends "res://src/world/zone_scene.gd"
 
+signal repair_finished(area: StringName)
+
 const LAYOUT := preload("res://scenes/components/facilities/rooftop_ranch/v012/repair_layout.json")
 const ConstructionAnimation := preload("res://src/building/construction_animation.gd")
 const CONSTRUCTION := &"construction"
@@ -12,9 +14,11 @@ const SAFETY_GUARD_BELOW := 0.40 # Reach the lower side of the raised west terra
 
 @onready var _player: AnimationPlayer = $BuildingAnimation
 @onready var _ground: Node3D = $WalkAreas/Walk_rooftop_ranch_access
+var repair_allowed: Callable
 var _done := {}
 var _running := &""
 var _parts: Dictionary = {}
+var _damaged: Dictionary = {}
 var _floors: Array[CollisionShape3D] = []
 var _guards_by_area: Dictionary = {}
 
@@ -45,6 +49,10 @@ func _ready() -> void:
 				continue
 			var node := get_node(NodePath("Models/" + part.node)) as Node3D
 			parts.append(node)
+			# A damaged tile can be visible without offering any support.
+			var body := node.get_node_or_null("Solid") as StaticBody3D
+			_damaged[node] = {"pose": node.transform, "visible": node.visible,
+				"layer": body.collision_layer if body != null else 0}
 			if area == CONSTRUCTION:
 				_add_construction(clip, node, part.states, start)
 				continue
@@ -67,7 +75,12 @@ func _ready() -> void:
 func can_repair(area: StringName) -> bool:
 	if _running != &"" or _done.has(area) or not _player.has_animation(area):
 		return false
+	if repair_allowed.is_valid() and not repair_allowed.call():
+		return false
 	return area != CONSTRUCTION or _done.size() == LAYOUT.data.clips.size() - 1
+
+func repairing() -> bool:
+	return _running != &""
 
 func play_repair(area: StringName) -> bool:
 	if not can_repair(area):
@@ -81,6 +94,75 @@ func repair_progress(area: StringName) -> StringName:
 	if _done.has(area):
 		return &"complete"
 	return &"playing" if area == _running else &"ready"
+
+## Reproject an already validated save, including a slot switch during a clip.
+## Sample only the end pose, without elapsed playback or repair_finished events.
+func restore_repairs(completed: Array) -> void:
+	var target := {}
+	for area in completed:
+		target[StringName(area)] = true
+	if _running == &"" and target == _done:
+		return
+	_player.stop(true)
+	_running = &""
+	_done = target
+	for area: String in _parts:
+		if _done.has(area):
+			# Use the actual animation mixer for correct nonuniform scale on
+			# both rotation tracks (masonry) and scale-only drops (plants).
+			_player.assigned_animation = area
+			_player.seek(_player.get_animation(area).length, true, true)
+			_player.stop(true)
+			_settle_area(area)
+			continue
+		var growth := _ruin_growth(area)
+		if growth != null:
+			growth.show()
+		for node: Node3D in _parts[area]:
+			var original: Dictionary = _damaged[node]
+			node.transform = original.pose
+			node.visible = original.visible
+			var body := node.get_node_or_null("Solid") as StaticBody3D
+			if body != null:
+				body.collision_layer = original.layer
+				body.force_update_transform()
+	_make_safety_guards()
+	_update_walk_surface()
+	rebuild_ground(_ground)
+
+func _state_pose(state: Array) -> Transform3D:
+	var p: Array = state[1]
+	var q: Array = state[2]
+	var s: Array = state[3]
+	return Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized())
+		.scaled_local(Vector3(s[0], s[1], s[2])), Vector3(p[0], p[1], p[2]))
+
+## Snapshot validation precedes restoration. Test only the candidate's settled
+## deck triangles; the actor capsule is checked again after applying the save.
+func supports_saved(point: Vector3, completed: Array) -> bool:
+	if not point.is_finite() or completed.is_empty():
+		return false
+	var above := point + Vector3.UP * 0.45
+	var below := point - Vector3.UP * 0.45
+	for part: Dictionary in LAYOUT.data.placements:
+		if part.area not in completed or not str(part.key).begins_with("deck_tile_"):
+			continue
+		var settled: Array = part.states.back()
+		if not settled[4]:
+			continue
+		var floor := $Models.get_node(NodePath(str(part.node) + "/Solid/Floor")) as CollisionShape3D
+		var solid := floor.get_parent() as StaticBody3D
+		var pose: Transform3D = $Models.global_transform * _state_pose(settled) * solid.transform * floor.transform
+		var faces := (floor.shape as ConcavePolygonShape3D).get_faces()
+		for i in range(0, faces.size(), 3):
+			var a := pose * faces[i]
+			var b := pose * faces[i + 1]
+			var c := pose * faces[i + 2]
+			if absf((b - a).cross(c - a).normalized().y) < 0.94:
+				continue
+			if Geometry3D.segment_intersects_triangle(above, below, a, b, c) != null:
+				return true
+	return false
 
 func restored_footing(saved_point: Vector3, actor: CharacterBody3D) -> Vector3:
 	var transfer := preload("res://src/navigation/berth_transfer.gd").new()
@@ -104,25 +186,24 @@ func _ruin_growth(area: StringName) -> Node3D:
 ## removed only when that tile's repair clip finishes; it never fills the hole or
 ## changes the authored walk surface.
 func _make_safety_guards() -> void:
-	var holder := Node3D.new()
-	holder.name = "DamagedRoofSafetyGuards"
-	# Use Models coordinates without putting the guards in the water-blocker scan.
-	holder.transform = $Models.transform
-	add_child(holder)
+	var holder := get_node_or_null("DamagedRoofSafetyGuards") as Node3D
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "DamagedRoofSafetyGuards"
+		# Use Models coordinates without putting the guards in the water-blocker scan.
+		holder.transform = $Models.transform
+		add_child(holder)
 	for part: Dictionary in LAYOUT.data.placements:
 		var settled: Array = part.states.back()
 		if not str(part.key).begins_with("deck_tile_") or not settled[4]:
+			continue
+		if holder.has_node(NodePath(part.node)):
 			continue
 		var floor := $Models.get_node(NodePath(str(part.node) + "/Solid/Floor")) as CollisionShape3D
 		var solid := floor.get_parent() as StaticBody3D
 		if solid.collision_layer != 0:
 			continue
-		var p: Array = settled[1]
-		var q: Array = settled[2]
-		var s: Array = settled[3]
-		var pose := Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized())
-			.scaled_local(Vector3(s[0], s[1], s[2])), Vector3(p[0], p[1], p[2]))
-		pose = pose * solid.transform * floor.transform
+		var pose := _state_pose(settled) * solid.transform * floor.transform
 		var faces := (floor.shape as ConcavePolygonShape3D).get_faces()
 		var bounds := AABB(pose * faces[0], Vector3.ZERO)
 		for vertex in faces:
@@ -160,6 +241,7 @@ func _add_guard_shape(body: StaticBody3D, name: String, size: Vector3, offset: V
 func _disable_safety_guards(area: StringName) -> void:
 	for guard: StaticBody3D in _guards_by_area.get(area, []):
 		guard.collision_layer = 0
+		guard.get_parent().remove_child(guard)
 		guard.queue_free()
 	_guards_by_area.erase(area)
 
@@ -179,9 +261,7 @@ func _add_construction(clip: Animation, node: Node3D, states: Array, start: int)
 			clip.track_insert_key(reveal, time, true)
 			break
 
-func _finish_repair(area: StringName) -> void:
-	if area != _running:
-		return
+func _settle_area(area: StringName) -> void:
 	var growth := _ruin_growth(area)
 	if growth != null:
 		growth.hide()
@@ -189,11 +269,19 @@ func _finish_repair(area: StringName) -> void:
 		var solid := node.get_node_or_null("Solid") as StaticBody3D
 		if solid != null:
 			solid.collision_layer = ACTOR_SOLID if node.visible else 0
+			# The next snapshot owner checks the player capsule in this same frame.
+			solid.force_update_transform()
 	_disable_safety_guards(area)
+
+func _finish_repair(area: StringName) -> void:
+	if area != _running:
+		return
+	_settle_area(area)
 	_done[area] = true
 	_update_walk_surface()
 	rebuild_ground(_ground)
 	_running = &""
+	repair_finished.emit(area)
 
 func _update_walk_surface() -> void:
 	var faces := PackedVector3Array()

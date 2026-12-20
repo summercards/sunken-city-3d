@@ -1,6 +1,7 @@
 extends Node
 ## Session flow only; the clock owns time, injected commands own actor/UI changes.
 signal woke(snapshot: Dictionary)
+const Clock := preload("res://src/time/world_clock.gd")
 const Schedule = preload("res://src/time/day_schedule.gd")
 var clock: RefCounted
 var curtain: CanvasLayer
@@ -33,7 +34,7 @@ func request(automatic := false, from_exhaustion := false) -> void:
 	await curtain.cover("夜深了，回家休息" if automatic else "晚安，明天见")
 	clock.wake_to_morning()
 	return_home.call()
-	await curtain.uncover("第 %d 天 · 早上 06:00" % int(clock.query().day))
+	await curtain.uncover("%s · 早上 06:00" % Clock.date_text(clock.query().day))
 	clock.paused = was_paused
 	busy = false
 	woke.emit(clock.query())

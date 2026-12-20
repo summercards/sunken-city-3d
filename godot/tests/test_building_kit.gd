@@ -13,7 +13,7 @@ func check(ok: bool,label: String) -> void:
 ## fresh test platform at an arbitrary spot; the on-foot join rule is covered by
 ## test_building_join.gd, which exercises the real approach path.
 func build(kind: String,x: float,z: float,support: String="",height: float=0.0,origin: String="boat") -> String:
-	# 这条用例要把 32 件挨个建一遍（SEA-ENERGY 之后每件 4 点体力，一天只有 100），
+	# 这条用例要把 33 件挨个建一遍（SEA-ENERGY 之后每件 4 点体力，一天只有 100），
 	# 它测的是承载与拼装，不是体力经济：每次放置前回满，体力本身由 test_energy.gd 验。
 	if econ != null: econ.energy.refill()
 	var result: Dictionary=main.building.begin({"kind":kind,"px":x+SHIFT.x,"pz":z+SHIFT.y,"py":height,"support":support,"turn":0,"origin":origin})
@@ -22,24 +22,29 @@ func build(kind: String,x: float,z: float,support: String="",height: float=0.0,o
 	main.building.tick(30);return str(result.id)
 func run() -> void:
 	main=load("res://scenes/main.tscn").instantiate();root.add_child(main)
-	main._autosave_on=false;main.set_process(false);main.cam.set_process(false)
+	main._autosave_on=false;main.set_process(false);main.set_physics_process(false);main.cam.set_process(false)
+	main.journey.grant_all()
 	econ=root.get_node("Economy");econ.set_process(false);econ.inventory.set_count("wood",2000)
-	var structures:=0;var decorations:=0
+	var structures:=0;var decorations:=0;var docks:=0
 	for kind: String in Catalog.RECIPES:
 		if not Catalog.is_kit(kind): continue
-		if Catalog.RECIPES[kind].group=="structure": structures+=1
+		if Catalog.is_dock(kind): docks+=1
+		elif Catalog.RECIPES[kind].group=="structure": structures+=1
 		else: decorations+=1
 		var pack=load(Catalog.RECIPES[kind].prefab);check(pack is PackedScene,"standalone prefab "+kind)
 		var node=pack.instantiate();root.add_child(node)
 		check(not node.find_children("*","MeshInstance3D",true,false).is_empty(),"visual geometry "+kind)
 		if Catalog.RECIPES[kind].profile=="lamp": check(node.get_node_or_null("WarmLamp")!=null,"real lamp "+kind)
 		node.queue_free()
-	check(structures>=10 and decorations==10,"structure catalog and ten props")
-	check(structures+decorations==32,"22 legacy and 10 new kit definitions")
+	check(structures==22 and decorations==10 and docks==1,"structure catalog and ten props")
+	check(structures+decorations+docks==33,"22 legacy, 10 new kit definitions and dock")
 	main.building_controller.recipe="oil_lamp";main.building_controller.build_level=0
-	var fixed_request: Dictionary=main.building_controller._furnishing_request(Vector2(0,0))
-	check(fixed_request.support=="@base" and main.building.geometry_reason(fixed_request)=="","original fixed deck accepts new component")
-	check(main.building.can_place({"kind":"oil_lamp","px":-2.15,"pz":-1.28,"py":0,"support":"@base","turn":0})!="","original planted cells remain occupied")
+	var starter: Dictionary=Catalog.starter_rows().front()
+	main.building_controller._rows_cache=main.building.layout()
+	var fixed_request: Dictionary=main.building_controller._furnishing_request(Catalog.footprint_rect(starter).get_center())
+	check(fixed_request.support==starter.id and main.building.geometry_reason(fixed_request)=="","original fixed deck accepts new component")
+	var soil: Dictionary=main.building.query().filter(func(row): return row.kind == "planter").front()
+	check(main.building.can_place({"kind":"oil_lamp","px":soil.px,"pz":soil.pz,"py":0,"support":soil.support,"turn":0})!="","original planted cells remain occupied")
 	var legacy: Dictionary={"id":"built_900","kind":"deck","x":8,"z":8,"px":0.0,"pz":0.0,"turn":0,"support":"","left":0.0}
 	var tile:=Catalog.footprint_rect(legacy)
 	var near_edge:=Vector2(tile.end.x+2+.5,tile.get_center().y+.7)
@@ -47,23 +52,24 @@ func run() -> void:
 	check(is_equal_approx(Catalog.footprint_rect(snapped).position.x,tile.end.x),"4x4 cursor snaps to exact old deck edge")
 	check(main.building.geometry_reason({"kind":"oil_lamp","px":tile.get_center().x,"pz":tile.get_center().y,"py":0,"support":"missing","turn":0})!="","missing old-deck support still refused")
 	main.building_controller.recipe=""
-	var old_result: Dictionary=main.building.begin({"kind":"deck","x":3,"z":0})
+	var old_result: Dictionary=main.building.begin({"kind":"deck","x":60,"z":44,"origin":"boat"})
 	check(old_result.get("ok",false),"legacy board still builds in the real home world")
 	main.building.tick(30)
 	if old_result.get("ok",false):
 		main.building_controller.recipe="wall"
 		main.building_controller._rows_cache=main.building.query()
-		var old_wall: Dictionary=main.building_controller._furnishing_request(Vector2(4.3,-1.2875))
-		check(is_equal_approx(old_wall.pz,-1.3) and old_wall.support==old_result.id and main.building.geometry_reason(old_wall)=="","structure preview freely snaps by 0.1m on a legacy board")
+		var middle := Catalog.footprint_rect(main.building.row(old_result.id)).get_center()
+		var old_wall: Dictionary=main.building_controller._furnishing_request(middle)
+		check(is_equal_approx(old_wall.pz,snappedf(middle.y,0.1)) and old_wall.support==old_result.id and main.building.geometry_reason(old_wall)=="","structure preview freely snaps by 0.1m on a legacy board")
 		main.building_controller.recipe=""
-		var on_old: Dictionary=main.building.begin({"kind":"oil_lamp","px":4.3,"pz":-1.28,"py":0,"support":old_result.id,"turn":0})
+		var on_old: Dictionary=main.building.begin({"kind":"oil_lamp","px":middle.x,"pz":middle.y,"py":0,"support":old_result.id,"turn":0})
 		check(on_old.get("ok",false),"old constructed board really accepts a new lamp")
 		main.building.tick(30)
-		var actual_snap: Dictionary=Catalog.snap_foundation("raft_4x4",Vector2(7.6,-.8),0,main.building.query())
+		var actual_snap: Dictionary=Catalog.snap_foundation("raft_4x4",middle+Vector2(2+Catalog.TILE.x*.5,.21),0,main.building.query())
 		var next_result: Dictionary=main.building.begin(actual_snap)
 		check(next_result.get("ok",false),"snapped 4x4 builds flush beside the old board")
 		main.building.tick(30)
-		check(not main.building_world.area.path_between(Catalog.ORIGIN+Vector3(2,0,0),main.building_world.position_for(actual_snap)).is_empty(),"real home old/new seam is walkable")
+		check(not main.building_world.area.path_between(Catalog.ORIGIN+Vector3(middle.x,0,middle.y),main.building_world.position_for(actual_snap)).is_empty(),"real home old/new seam is walkable")
 	var base:=build("raft_4x4",20,0)
 	var second_base:=build("raft_4x4",20,4)
 	check(main.building.can_place({"kind":"raft_4x4","px":20+SHIFT.x,"pz":SHIFT.y,"py":0,"turn":0})!="","duplicate foundation denied")
@@ -78,25 +84,37 @@ func run() -> void:
 	var sole_post:=build("post",30,0,sole_base)
 	build("upper_floor",30,0,sole_post,2.8)
 	check(main.building.can_remove(sole_post)!="","cannot remove floor support")
-	var lamp:=build("oil_lamp",19,-1,floor_id,2.8)
+	# 现有立灯有实体碰撞，留出楼梯正前方的落脚位。
+	var lamp:=build("oil_lamp",19.55,-1.45,floor_id,2.8)
 	check(main.building_world.node_for(lamp)!=null and main.building_world.node_for(lamp).global_position.y>4.0,"lamp stands on upper floor")
 	var saved: Dictionary=main.building.to_dict()
-	check(main.building.validate_snapshot(saved)=="","save validates stacked layout")
+	check(main.building.validate_layout_snapshot(saved)=="","save validates stacked layout")
 	var reverse: Dictionary=saved.duplicate(true);reverse.instances.reverse()
-	check(main.building.validate_snapshot(reverse)=="","support validation independent of record order")
-	var zone=main._zone_nodes.zone5
+	check(main.building.validate_layout_snapshot(reverse)=="","support validation independent of record order")
 	var from:=Catalog.ORIGIN+Vector3(19+SHIFT.x,0,5+SHIFT.y)
 	var to:=Catalog.ORIGIN+Vector3(19+SHIFT.x,2.8,-1+SHIFT.y)
 	check(main.building_world.contains_saved(to,main.building.query()),"upper floor saved pose")
 	var route: Array=main.building_world._assembly_walk.path_between(from,to)
 	check(not route.is_empty(),"real navigation connects stairs to upper floor")
 	root.get_node("GameState").enter_zone("zone5")
+	# 独立扩建平台使用自己的泊位，避免读档走旧孤岛回船迁移。
+	var dock_id := build("workshop_dock",20,7.25)
+	if dock_id == "": main.queue_free();await process_frame;quit(1);return
+	var landing: String = main.building_access.dock_id(dock_id)
+	var park: Marker3D = main.building_access.landing_node(landing).get_node("BoatPark")
+	main.boat.place_at(park.global_position,park.global_rotation.y)
+	root.get_node("GameState").landing_id = landing
 	main.actor_controller.restore_pose({"mode":0,"player":[from.x,from.y,from.z]})
 	for i in 3: await physics_frame
-	check(main.actor_controller.start_walk(main.building_world._assembly_walk,to),"actor accepts upper-floor route")
-	for i in 1500:
+	for i in 320:
+		await physics_frame
+		var delta: Vector3=to-main.player.global_position
+		delta.y=0
+		if delta.length()<.08: break
+		main.actor_controller.set_move_intent(delta.normalized())
+		if i==0: check(main.actor_controller.walking(),"actor accepts manual stair input")
 		main.actor_controller.tick(1.0/60)
-		if not main.actor_controller.walking(): break
+	main.actor_controller.set_move_intent(Vector3.ZERO)
 	print("[kit-climb] route=",route," at=",main.player.global_position," goal=",to," state=",main.actor_controller.state_id())
 	check(main.player.global_position.distance_to(to)<.15,"real capsule climbs stairs to upstairs")
 	var root_save=preload("res://src/save/save_game.gd")
@@ -115,7 +133,7 @@ func run() -> void:
 		econ.farm.watering_can=1;main.building_world.node_for(barrel).interact(main.player)
 		check(econ.farm.watering_can==12,"water barrel invokes farm refill port")
 	Catalog.RECIPES.oil_lamp.active=false
-	check(main.building.validate_snapshot(main.building.to_dict())=="","retired recipe still restores existing objects")
+	check(main.building.validate_layout_snapshot(main.building.to_dict())=="","retired recipe still restores existing objects")
 	check(not main.building.begin({"kind":"oil_lamp","px":199,"pz":159,"py":2.8,"support":floor_id,"turn":0}).ok,"retired content cannot be newly built")
 	Catalog.RECIPES.oil_lamp.active=true
 	# Finish every catalog entry through the real service/world adapter, including
@@ -175,8 +193,8 @@ func run() -> void:
 		if Catalog.is_kit(row.kind) and row.left<=0: built_kinds[row.kind]=true
 	for kind: String in Catalog.RECIPES:
 		if Catalog.is_kit(kind): check(built_kinds.has(kind),"catalog entry finishes in the real game world "+kind)
-	check(built_kinds.size()==32,"all 32 entries finish in the real game world")
-	check(main.building.validate_snapshot(main.building.to_dict())=="","full 32-component world retains a valid save")
+	check(built_kinds.size()==33,"all 33 entries finish in the real game world")
+	check(main.building.validate_layout_snapshot(main.building.to_dict())=="","full 33-component world retains a valid save")
 	main.building_controller.open();check(main.building_controller.book.recipe_buttons.has("roof_flat"),"book discovers legacy content")
 	check(not main.building_controller.book.recipe_buttons.roof_flat.visible and not Catalog.enabled("roof_flat"),"legacy card stays hidden without disabling its API")
 	check(main.building_controller.book.recipe_buttons.has("roof_flat_5x5"),"book discovers new content")

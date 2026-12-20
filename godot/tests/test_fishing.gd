@@ -301,6 +301,23 @@ func rules_case() -> void:
 			season_hits = false
 	check(season_hits, "context.month + hour 只抽当季当时的鱼")
 
+	# The player's codex and the fishing pool share each whole season.
+	check(Catalog.seasons_text([12.0,1.0,2.0,3.0])=="春、冬" and Catalog.seasons_text([])=="全年",
+		"跨年鱼群的图鉴只列季节")
+	for season in ["spring","summer","autumn","winter"]:
+		var expected: bool = season in ["spring","winter"]
+		var sample := Catalog.roll(rng, {"only":["fish_sea_butterfly"], "season":season, "hour":12.0})
+		check(expected == (sample=="fish_sea_butterfly"),"海蝴蝶按整季出没 "+season)
+		for water in ["sea","mouth","pier"]:
+			var varied := true
+			for hour in range(24):
+				var species := Catalog.roll(rng, {"habitat":water, "season":season, "hour":float(hour)})
+				if species.is_empty() or Catalog.entry(species).habitat!=water: varied=false
+			check(varied,"每个小时都能钓到相应栖息地的鱼 "+water+" "+season)
+	check(Catalog.roll(rng, {"only":["fish_puffer"], "season":"winter", "hour":12.0})==""
+		and Catalog.roll(rng, {"only":["fish_puffer"], "season":"winter", "hour":22.0})=="fish_puffer",
+		"季节与跨午夜时段共同生效")
+
 	# 完整成功一竿：抛竿 → 游过 → 探饵 → 咬饵 → 提竿（挣扎）→ 举鱼待选 → 收回包裹。
 	var service = make_service()
 	var results: Array = []

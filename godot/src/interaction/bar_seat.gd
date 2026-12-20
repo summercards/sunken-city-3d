@@ -13,8 +13,8 @@ func configure(stool_node: Node3D, use_query: Callable, command: Callable) -> vo
 	id = "coffehouse/" + String(stool.name)
 	label = "吧台座位"
 	verb = "坐下"
-	# 精确资格以 Stand 周围 0.65 米为准；触发器只做覆盖该范围的粗筛。
-	focus_radius = 1.32
+	# 触发器中心在凳面，粗筛包括凳面至 Stand 的间距和站点外侧接近范围。
+	focus_radius = 1.75
 	focus_anchor = "node"
 	auto_radius = false
 	seat_marker = stool.get_node("Seat") as Marker3D

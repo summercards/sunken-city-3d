@@ -4,7 +4,8 @@ const Art = preload("res://src/diving/ui/tide_icons.gd")
 const P = preload("res://src/diving/ui/tide_ink.gd")
 const COLORS := {"fish_mackerel":"528fac","fish_bream":"da8056","fish_surgeon":"6887b2",
 	"fish_football":"438f83","fish_puffer":"d47884","fish_sea_butterfly":"9c85b9",
-	"fish_ray":"5e92b6","pearl":"d47791","nutrient_mud":"899343","soil":"b17d54","seed":"75a363"}
+	"fish_ray":"5e92b6","pearl":"d47791","nutrient_mud":"899343","soil":"b17d54","seed":"75a363",
+	"sea_worm":"e57453"}
 
 
 static func paint(c: Control, id: String, center: Vector2, size: float, bg := P.IVORY, selected := false) -> void:
@@ -12,6 +13,21 @@ static func paint(c: Control, id: String, center: Vector2, size: float, bg := P.
 	var ink := P.IVORY if selected else Color(COLORS.get(id,"558fa0"))
 	var m := Art.Mark.new(c,center,size,ink,bg)
 	match id:
+		"sea_worm":
+			m.line(13,21,9,9,3)
+			m.line(21,20,25,7,3)
+			m.dot(9,9,3)
+			m.dot(25,7,3)
+			m.line(18,26,29,30,15)
+			m.line(29,30,30,43,14)
+			m.line(30,43,41,50,12)
+			m.line(41,50,52,45,9)
+			m.line(52,45,57,35,6)
+			m.dot(16,26,13)
+			m.dot(11,25,2,true)
+			m.dot(20,25,2,true)
+			m.line(26,37,33,36,3,true)
+			m.line(36,49,39,44,3,true)
 		"fish_mackerel":
 			m.poly([3,35,14,26,24,23,35,14,35,24,49,29,61,19,57,32,61,43,48,36,34,40,29,47,24,41,12,40])
 		"fish_bream":

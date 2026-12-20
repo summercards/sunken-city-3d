@@ -23,7 +23,7 @@ func focus_position() -> Vector3:
 	return (model.global_position if is_instance_valid(model) else global_position) + focus_offset
 
 func can_interact() -> bool:
-	return is_instance_valid(model) and model.is_visible_in_tree() and is_visible_in_tree() and bool(available.call())
+	return is_visible_in_tree() and available.is_valid() and activate.is_valid() and bool(available.call())
 
 func interact(_actor: Node3D) -> Dictionary:
 	if can_interact(): return activate.call()

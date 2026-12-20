@@ -446,3 +446,17 @@ NPC 集成测试改为手动 `Boat.set_drive()`，通过船壳泊位触发区和
 承接 SEA-MOVE-R45。`GroundSpace.native_route` 仍给意图，角色胶囊实际行走。NPC 区分实体站高与导航土面，行走中不追写根坐标。`npc-visits` 四时段、`npc-relocation` 1046/0、`npc-shop-site` 405/0。移动甲板最大小步 0.030010 m，不放宽 2 m/s 原上限。未改玩家。
 
 [本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+## 2026-12-19 · 自建楼梯坡顶
+
+补充 SEA-MOVE-R12 / R15。实际胶囊沿 5 米梯走到接缝时，斜面和上平台边缘可能同时接触，普通步速下会原地踏步。CharacterMotor 仅在有向上意图、站在可行走陡坡且整帧停住时尝试沿切面移动，仍走胶囊扫掠，不改胶囊、楼层高度或障碍层。按物理帧复验普通上下楼、并排梯横穿及三层读档返程。见[实测记录](../../development/2026-12-19_home_projects.md)。
+
+## 2026-12-19 · 咖啡屋入座与换座
+
+接 [SEA-MOVE-R53](spec.md#coffee-seats-20261219)。[实测与录像](../../development/2026-12-19_coffee_seats.md)
+
+| 对应设计条款 | 实施与边界 | 验证 |
+|---|---|---|
+| SEA-MOVE-R53 | ActorController 允许从 strolling 入座，清空移动意图和速度。吧凳专用脚点检查使用五个有效支撑样本的最高面校验胶囊，保留同层、外侧、扫掠和起身净空。泊位继续使用原中心高度。 | coffehouse-gameplay 206/0，含 52 个站位采样、挡路与悬空。shore-stride 76/0，formal-facility-berths 106/0，均退出 0。 |
+
+补充 SEA-MOVE-R53。回看第一席录像发现，五点采样恰好落到板缝倒角时仍会误拒绝。仅对吧凳容许高差在 4 厘米内的倒角，仍要求五点都有支撑且至少两点平整。斜走 24 个物理帧每帧都能选中。最终 coffehouse-gameplay 207/0、formal-facility-berths 106/0、coffehouse-main 33/0，均退出 0。

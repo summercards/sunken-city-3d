@@ -10,6 +10,26 @@ extends "res://src/ambient/scene_component.gd"
 ## 否则摆尾摆不出来。首版旧实现把 18 条挤在 ±1.2 m 的方框里，俯视看就是一团；
 ## 现在每个个体有自己的地盘，最近间距不小于 min_gap_for()，群是散开的。
 const Geometry = preload("res://src/ambient/animal_mesh.gd")
+const FishMeshes = preload("res://src/diving/fish_mesh_library.gd")
+const SpeciesLib = preload("res://src/diving/fish_species.gd")
+const SWIM_SHADER = preload("res://shaders/fish_surface_ornament.gdshader")
+
+## 海面观赏群改用海底同款网格（sea_fish.fbx，GPU 摆尾着色器）。
+## 每群 3–4 条，色彩高饱和，沉到浪面下 1.6–2.8 m（不再贴着水膜）。
+const SURFACE_SPECIES := [
+	"sunset_butterfly", "blue_tang", "clown_reef", "violet_anthias", "gold_anthias",
+	"ocean_angelfish", "crimson_snapper", "emerald_wrasse", "jade_trevally", "rose_sprite",
+]
+## 经过水面折射 + 吸收（absorption_color 1.0/0.45/0.2）后仍要鲜艳：
+## 体色选抗蓝偏色的品红 / 紫 / 珊瑚红 / 亮橙，鳍用柠檬黄；每组两色鱼交替，3–4 条。
+const SURFACE_VIVID := [
+	[Color("ff3fa8"), Color("b23cff")],
+	[Color("ff2e55"), Color("ff2ef0")],
+	[Color("ff3fa8"), Color("ff2e55")],
+	[Color("ff2ef0"), Color("ffc400")],
+	[Color("ff3fa8"), Color("ff8a00")],
+	[Color("ff2e55"), Color("b23cff")],
+]
 
 ## 网页版水下鱼群配色（underwater-art.js 按群轮换）。
 ## 网页版是直接 PBR，Godot 这边过了 ACES + 深度雾，同样的 hex 出来会偏淡偏白，
@@ -77,6 +97,37 @@ var fin_transforms: Array[Transform3D] = []
 var elapsed := 0.0
 var _parts: Dictionary = {}
 var _water: MeshInstance3D
+var _seabed := false
+var _seabed_species := ""
+var _seabed_body_len := 0.4
+var _seabed_half_height := 0.21
+var _seabed_palette: Dictionary = {}
+var _swim_material: ShaderMaterial
+
+
+func _uses_seabed() -> bool:
+	return palette == "surface" and profile == "flat"
+
+
+func _surface_vivid() -> Dictionary:
+	if _seabed_palette.is_empty():
+		var index := absi(int(seed_value) * 7 + int(palette_index) * 3) % SURFACE_VIVID.size()
+		var pair: Array = SURFACE_VIVID[index]
+		_seabed_palette = {
+			"body": pair[0] as Color,
+			"body_alt": pair[1] as Color,
+			"belly": Color("fff2d8"),
+			"fin": Color("ffe83a"),
+			"stripe": Color("ffb000"),
+		}
+	return _seabed_palette
+
+
+func _surface_species() -> String:
+	if _seabed_species.is_empty():
+		var index := absi(int(seed_value) * 3 + int(palette_index)) % SURFACE_SPECIES.size()
+		_seabed_species = SURFACE_SPECIES[index]
+	return _seabed_species
 
 
 func _ready() -> void:
@@ -90,11 +141,13 @@ func _ready() -> void:
 func build() -> void:
 	if not members.is_empty():
 		return
+	if _uses_seabed():
+		_build_seabed()
+		return
 	var colors := resolved_colors()
 	var body_color: Color = colors[0]
-	# 水面群在水面上方被阳光直照，再加自发光就会整条抬成灰白；
-	# 只有水下群需要一点自发光去抵水色吸收。
-	var glow := 0.0 if palette == "surface" else 0.22
+	# 观赏鱼一律不自发光：亮度交给真实场景光照，夜里随环境一起暗下去。
+	var glow := 0.0
 	_add_part("Body", Geometry.fish_hull(profile), body_color, glow)
 	# 奶白背脊斑只给水下群（网页版 underwater-art.js 才有）。
 	# 水面群是俯视机位，那块高光会整个盖在鱼背上，整条鱼读成灰白 ——
@@ -142,6 +195,103 @@ func build() -> void:
 	sample(0.0)
 
 
+## 海面观赏群：海底同款网格 + GPU 摆尾着色器，每群 3–4 条高饱和鱼。
+func _build_seabed() -> void:
+	_seabed = true
+	var species := _surface_species()
+	var vivid := _surface_vivid()
+	var info := SpeciesLib.get_species(species)
+	_seabed_body_len = float(info["length"])
+	_swim_material = ShaderMaterial.new()
+	_swim_material.shader = SWIM_SHADER
+	var swim := SpeciesLib.get_swim(species)
+	var rate := SpeciesLib.swim_rate(species)
+	_swim_material.set_shader_parameter("body_color", vivid["body"])
+	_swim_material.set_shader_parameter("alt_body_color", vivid["body_alt"])
+	_swim_material.set_shader_parameter("belly_color", vivid["belly"])
+	_swim_material.set_shader_parameter("fin_color", vivid["fin"])
+	_swim_material.set_shader_parameter("back_color", (vivid["body"] as Color).darkened(0.28))
+	_swim_material.set_shader_parameter("stripe_color", vivid["stripe"])
+	_swim_material.set_shader_parameter("stripe_amount", 0.55)
+	_swim_material.set_shader_parameter("stripe_frequency", 2.5)
+	_swim_material.set_shader_parameter("wag_amp", float(swim["amp"]))
+	_swim_material.set_shader_parameter("wag_period", float(swim["period"]) / rate)
+	_swim_material.set_shader_parameter("wag_wavenumber", float(swim["wavenumber"]))
+	_swim_material.set_shader_parameter("wag_envelope_power", float(swim["envelope"]))
+	var bounds := FishMeshes.body_bounds()
+	_seabed_half_height = (bounds[1] as Vector3).y
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_custom_data = true
+	multimesh.mesh = FishMeshes.mesh(0)
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "Body"
+	instance.multimesh = multimesh
+	instance.material_override = _swim_material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(instance)
+	_parts["Body"] = instance
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var gaps := min_gap_for(count)
+	var placements := Geometry.school_offsets(count, spread_radius, 0.62, gaps, rng)
+	for i in count:
+		var tint: Color = vivid["body"] if i % 2 == 0 else vivid["body_alt"]
+		# 让每条鱼体型接近 0.5–0.72 m：小鱼种按比例放大，观赏群读得清。
+		var target_len := maxf(_seabed_body_len, 0.50)
+		members.append({
+			"offset": placements[i],
+			"phase": rng.randf() * TAU,
+			"tilt": rng.randf() * TAU,
+			"squash": rng.randf_range(0.80, 1.10),
+			"speed": rng.randf_range(0.85, 1.15),
+			"scale": target_len * size_scale * rng.randf_range(0.90, 1.05),
+			"color": tint,
+			# 按个体序在沉深区间内等距分布再小幅抖动，保证整群有可见纵深层次。
+			"depth": clampf(lerpf(submerge_min, submerge_max, (float(i) + 0.5) / float(count)) + rng.randf_range(-0.08, 0.08), submerge_min, submerge_max),
+		})
+	multimesh.instance_count = count
+	instance.set_meta("part_color", vivid["body"])
+	sample(0.0)
+
+
+## 海面观赏群采样：椭圆巡游 + 朝向切线（海底网格吻端朝 -Z）+ GPU 摆尾。
+func _sample_seabed(t: float) -> void:
+	elapsed = t
+	transforms.clear()
+	fin_transforms.clear()
+	var body_mm: MultiMesh = (_parts["Body"] as MultiMeshInstance3D).multimesh
+	var origin := global_position
+	for i in members.size():
+		var m: Dictionary = members[i]
+		var offset: Vector3 = m["offset"]
+		var member_phase: float = m["phase"]
+		var a: float = t * swim_speed * float(m["speed"]) + member_phase + phase \
+			+ sin(t * 0.55 + member_phase * 1.7) * 0.30
+		var orbit := orbit_radius * float(m["squash"]) * size_scale
+		var local := _offset_at(a, m, orbit)
+		var px: float = offset.x + local.x
+		var pz: float = offset.z + local.z
+		var scale_value: float = m["scale"]
+		var py: float = offset.y + sin(t * 0.7 + member_phase) * bob
+		if ride_water and _water != null:
+			var surface: float = _water.sample_surface(Vector2(origin.x + px, origin.z + pz)).x
+			py = submerged_y(surface, float(m["depth"]), scale_value)
+		var ahead := _offset_at(a + 0.06, m, orbit)
+		var step := ahead - local
+		# 海底网格吻端朝 -Z：-Z 轴指向行进方向，即绕 Y 转 atan2(-step.x, -step.z)。
+		var yaw := atan2(-step.x, -step.z) if step.length_squared() > 0.000001 else 0.0
+		var basis := Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * scale_value)
+		var xf := Transform3D(basis, Vector3(px, py, pz))
+		transforms.append(xf)
+		fin_transforms.append(xf)
+		body_mm.set_instance_transform(i, xf)
+		var alt := 1.0 if not (m["color"] as Color).is_equal_approx(_surface_vivid()["body"]) else 0.0
+		body_mm.set_instance_custom_data(i, Color(fposmod(member_phase / TAU, 1.0), float(m["speed"]), alt, 0.0))
+	(_parts["Body"] as MultiMeshInstance3D).set_meta("instance_transforms", transforms.duplicate())
+
+
 ## 每个部件的实例色。身体和尾鳍跟随个体色（尾鳍**不提亮**：
 ## 色板已经为过水面做过提饱和，尾鳍再 lightened 会顶到 1.0，上屏读成白色三角），
 ## 眼睛固定深色、背斑固定奶白，不随配色走。
@@ -160,16 +310,26 @@ func _instance_color(key: String, body: Color) -> Color:
 ## 这里必须乘 size_scale。上一轮写死 1.0 m，鱼缩到一半后间距相对体型翻倍，
 ## 10 条小鱼摊在 4 m 地盘里就成了点缀水面的散点，读不出"一群"。
 func min_gap_for(total: int) -> float:
+	if _uses_seabed():
+		var fish_length := maxf(_surface_fish_length(), 0.50) * size_scale
+		return maxf(fish_length * (1.9 if total <= 3 else 1.65), 0.55 if total <= 3 else 0.50)
 	var body_length := 0.60 * size_scale
 	if total <= 3:
 		return body_length * 1.85
 	return body_length * 1.70
 
 
+func _surface_fish_length() -> float:
+	return SpeciesLib.get_species(_surface_species())["length"] * size_scale
+
+
 ## 本群实际使用的颜色集合。水面群 3 色，水下群仍按网页版整群一色轮换。
 func resolved_colors() -> Array:
 	match palette:
 		"surface":
+			if _uses_seabed():
+				var vivid := _surface_vivid()
+				return [vivid["body"], vivid["fin"], vivid["stripe"]]
 			var out: Array = []
 			for hex in SURFACE_SETS[palette_index % SURFACE_SETS.size()]:
 				out.append(Color(hex))
@@ -194,6 +354,8 @@ func set_water(water: MeshInstance3D) -> void:
 ## 口径：鱼最高点 = 浪面 - depth。半个体高要乘实际实例缩放，
 ## 否则个体 scale 0.72–1.0 的差异会让大一号的那条露出背脊。
 func submerged_y(surface: float, depth: float, scale_mul: float) -> float:
+	if _uses_seabed():
+		return surface - (depth + _seabed_half_height * scale_mul)
 	var half: float = Geometry.fish_half_height(profile) * scale_mul * size_scale
 	return surface - (depth + half)
 
@@ -208,6 +370,8 @@ func submerged_y(surface: float, depth: float, scale_mul: float) -> float:
 ## 自定义 shader 的 COLOR 拿不到实例色 —— 这里若给白 albedo + 顶点色，
 ## 整群鱼会变成白鱼（实测）。群内多色只在 surface 上用（StandardMaterial3D）。
 func apply_underwater_materials(lib: Script) -> void:
+	if _seabed:
+		return
 	for key in _parts:
 		var part: MultiMeshInstance3D = _parts[key]
 		var part_color: Color = part.get_meta("part_color")
@@ -234,6 +398,9 @@ func _offset_at(a: float, m: Dictionary, orbit: Vector2) -> Vector3:
 
 func sample(t: float) -> void:
 	if _parts.is_empty():
+		return
+	if _seabed:
+		_sample_seabed(t)
 		return
 	elapsed = t
 	transforms.clear()

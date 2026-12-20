@@ -84,3 +84,21 @@ modules101/0、framework-modules52/0、npc-careers87/0等相关回归PASS/exit0�
 | SEA-SHIP-R05 | `ShipService.maxed()` 为报价和支付共用上限判定，满级不再显示假报价。职业命令核对操作者、活动面板与原船级，使用实际瓶盖与物料名。`npc-careers` 87/0、`npc-integration` 966/0、实窗捎信报价。未改船体。 |
 
 [本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+<a id="far-seas"></a>
+## 2026-12-20 · 升级船只与远航（规划）
+
+[远海设计稿](../dive/far_seas.md) · [核对与验收计划](../../development/2026-12-20_far_seas.md)。仅登记设计，实施状态保持 partial。
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-SHIP-R06 | 规划中，未实现 | 待验同一位置升级前后、扣款失败、满级、读档与三级航速。 |
+
+<a id="expedition-kit"></a>
+## 2026-12-20 · 远航与随身装备（规划）
+
+[整备与成长设计](../dive/expedition_loadout.md) · [设计核对](../../development/2026-12-20_expedition_kit.md)
+
+| 条款 | 实施状态与后续核对 |
+|---|---|
+| SEA-SHIP-R07 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |

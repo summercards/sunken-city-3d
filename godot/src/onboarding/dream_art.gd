@@ -45,13 +45,13 @@ func start_page(id: String) -> void:
 			_line("农场继承通知书", Vector2(1064,212), 37, VERMILION, Rect2(1034,157,524,286))
 			_line("亲爱的%s：" % traveler, Vector2(1066,258), 26)
 			_line("恭喜！外婆的整座农场归你啦。", Vector2(1066,297), 27)
-			_line("良田八十亩，果树一百棵，另附睡狗一只。", Vector2(1066,337), 25)
+			_line("良田八十亩，果树一百棵，另附睡猫一只。", Vector2(1066,337), 25)
 			_line("※ 每天早上五点，记得起来挤牛奶。", Vector2(1066,399), 24, VERMILION)
 			_pen += 0.20
 			_line("辞职！我现在就……", Vector2(95,591), 36, INK, Rect2(68,540,396,78))
 		"wake":
 			_line("昨夜 21:40 的船票   /   目的地：外婆家", Vector2(94,755), 24, VERMILION, Rect2(66,706,593,137))
-			_line("我有农场啦！……狗呢？", Vector2(94,811), 37)
+			_line("我有农场啦！", Vector2(94,811), 37)
 	if not Cozy.motion_enabled: _shown = _times.size()
 	queue_redraw()
 
@@ -88,12 +88,14 @@ func sample(seconds: float) -> void:
 			reveal_all()
 		return
 	elapsed = seconds
-	var before := _shown
 	while not text_complete() and seconds >= _times[_shown]: _shown += 1
-	if before != _shown or beat != "wake": queue_redraw()
+	queue_redraw()
 
 func hits_letter(point: Vector2) -> bool:
-	return beat == "office" and Paper.hits_letter(point, size, elapsed)
+	return beat == "office" and Paper.hits_letter(point, size, elapsed, Cozy.motion_enabled)
+
+func letter_point() -> Vector2:
+	return Paper.envelope_point(size, elapsed, Cozy.motion_enabled)
 
 func _draw() -> void:
 	if _lines.is_empty(): return

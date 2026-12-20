@@ -16,6 +16,8 @@
     "godot/src/building/ui"
   ],
   "verification": [
+    "season-festivals",
+    "visual-four-seasons",
     "first-days",
     "return-ticket",
     "visual-return-ticket",
@@ -55,7 +57,12 @@
     "visual-close-hint",
     "visual-recipe-cards",
     "coffehouse-gameplay",
-    "visual-coffehouse"
+    "visual-coffehouse",
+    "ranch-life",
+    "home-projects",
+    "canopy",
+    "visual-ranch-life-video",
+    "visual-canopy"
   ]
 }
 ```
@@ -494,3 +501,71 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 | 对应设计条款 | 本版实施与边界 | 验证 |
 |---|---|---|
 | SEA-UI-R69 | 覆盖 R21 的标题淡出/镜头过渡：`start_screen.gd` 取消 0.45 秒淡出与上移，点击「开始游戏」即进入共享 `SleepCurtain`（层级 120）无字圆幕；`main.gd` 在幕内切换新档创建/待续开场/已完成档案，再开圆幕，不再插值 `title_camera.blend`。标题自身淡入、构图与输入锁保持不变。 | `title-screen` 39/0、`visual-title-screen-day/night/dawn` 各 29/0（含圆幕 closing/closed/opening/idle 相位与灯光连续）、`iris-final-reg` onboarding 85/0 等七项全 exit 0；[开发记录](../../development/2026-12-17_iris_transition.md)。 |
+
+## 家园经营页与完工对白
+
+[设计与实测](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-UI-R70 | HUD 按当前模态转发关闭、输入和背景请求。RanchPanel、BuildingBook、GroveStory 复用已有组件。ranch-life、home-projects、canopy、npc-integration、visual-ranch-life-video、visual-canopy。 |
+
+## 家书按入口返回
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-UI-R71 | HUD、Notebook、BuildingBook、GrovePage、CharacterDialogue。visual-corner-notebook、canopy、visual-canopy。 |
+
+## 2026-12-20 · 小满的介绍和回信
+
+[实机验收和版本说明](../../development/2026-12-20_xiaoman.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-UI-R72 | HUD、Notebook、CharacterDialogue、GrovePage。canopy、visual-canopy 和 visual-seabed-materials 覆盖首次读信、对话、寄件与观察。 |
+
+## 2026-12-20 · 先给菜搭个家
+
+[跨系统设计](../../systems/garden_to_home.md) · [实施与验收](../../development/2026-12-20_garden_home.md)
+
+| 条款 | 当前实现与核对入口 |
+|---|---|
+| SEA-UI-R73 | BuildingBook 和 BuildingController。building-ui-unified、home-projects、visual-home-projects-video。 |
+| SEA-UI-R74 | NotebookData、PlotActionPanel、RanchPanel、GroveStory。ranch-life、canopy、npc-careers、visual-canopy。 |
+
+<a id="expedition-kit"></a>
+## 2026-12-20 · 远航与随身装备（规划）
+
+[整备与成长设计](../dive/expedition_loadout.md) · [设计核对](../../development/2026-12-20_expedition_kit.md)
+
+| 条款 | 实施状态与后续核对 |
+|---|---|
+| SEA-UI-R75 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-UI-R76 | 已实现。CornerHUD、TideReceiver、NotebookData、HUD 与共用对白。验证鼠标、键盘、中断和补提醒。[四季验收](../../development/2026-12-20_four_seasons.md) |
+
+## 2026-12-20 · 从摆桌到散席
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-UI-R77 | 已实现。SeasonGathering 和 GroveStory 共用笔记动作及对白，料理特写与视角还原走同一相机。[实机与回归](../../development/2026-12-20_festival_tables.md) |
+
+## 2026-12-20 · 从楼顶亮到海面
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-UI-R78 | 已实现。HUD、GroveStory、SeasonGathering，实测卡片、键鼠、取消与重复赴约。[海边验收](../../development/2026-12-20_shore_lights.md) |
+
+## 2026-12-20 · 家园四季与冬夜引航
+
+[家园设计](../../systems/ranch.md) · [本版证据](../../development/2026-12-20_home_review.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-UI-R79 | SeasonGathering 的 sea_invitation 和 visit 同源。共用笔记、对话和原镜头归还。家书与项目图分别登记 UI-HOME-LETTER-001、UI-HOME-ILLUSTRATIONS-001，现场操作为 UI-HOME-RANCH-001。 |

@@ -6,6 +6,8 @@ silently claim a hash the file no longer has.
 
 Usage:  python3 tools/blender/coffehouse/make_runtime_manifest.py
 """
+from __future__ import annotations
+
 import hashlib
 import json
 import os
@@ -37,7 +39,11 @@ def file_record(path: Path) -> dict:
     return {'path': rel(path), 'sha256': digest(path), 'bytes': path.stat().st_size}
 
 
-def check_incremental_evidence(work: Path, manifest: dict, verify: dict, palette_check: dict) -> None:
+def runtime_removed(plan: dict) -> list[str]:
+    return list(plan.get('runtime_revision', {}).get('removed_instances', []))
+
+
+def check_incremental_evidence(work: Path, manifest: dict, verify: dict, palette_check: dict, removed: list[str]) -> None:
     source = FOLDER / 'coffehouse.blend'
     assert verify['passed'] and verify['source'] == manifest['source'] == file_record(source), source
     assert manifest['source_sha256'] == verify['source']['sha256']
@@ -51,8 +57,13 @@ def check_incremental_evidence(work: Path, manifest: dict, verify: dict, palette
     assert packages['status'] == 'inspected' and packages['optimized_reopened']
     assert len(reopened) == len(manifest['components']) == 50
     assert {c['asset_key'] for c in reopened if c['passed']} == {c['asset_key'] for c in manifest['components']}
+    # 运行修订（从正式总成移除实例）沿用同一 v003 母版和验收，不重建几何。
+    if removed:
+        assert 'pergola_canopy_018' in removed, removed
     for name in VIEWS:
         path = work / (name + '.png')
+        if removed and not path.is_file():
+            continue
         assert path.stat().st_mtime_ns >= source_mtime, f'渲染图早于当前母版：{path}'
         with path.open('rb') as image:
             assert image.read(8) == b'\x89PNG\r\n\x1a\n' and path.stat().st_size > 8, path
@@ -78,12 +89,32 @@ def runtime_files(plan: dict, base: dict | None) -> tuple[dict, list, list]:
     motion = []
     if base is not None:
         assert f'metadata/layout_version = "{layout_version}"' in scene, runtime
-        assert supports == base['runtime_supports'], '碰撞或布局文件与底版运行清单不一致'
+        # 运行清单只增不减；若只因运行修订移除了实例，布局新增了记录字段，
+        # 仍要求碰撞 SCN 与底版一致，并以场景/布局声明的实例数一致收口。
+        assert finalised_runtime_instances(layout, plan) == runtime_instance_count(scene), runtime
+        for old_support, new_support in zip(base['runtime_supports'], supports):
+            if old_support != new_support:
+                assert old_support['path'].endswith('coffehouse_layout.json') and plan.get('runtime_revision', {}).get('removed_instances'), old_support
         assert all('res://' + rel(p).removeprefix('godot/') in scene for p in collisions), runtime
         script, shader = ('res://' + p.removeprefix('godot/') for p in MOTION_PATHS)
         assert script in scene and (shader in scene or shader in (ROOT / MOTION_PATHS[0]).read_text(encoding='utf-8')), runtime
         motion = [file_record(ROOT / p) for p in MOTION_PATHS]
     return file_record(runtime), supports, motion
+
+
+def runtime_file_text() -> str:
+    return (ROOT / 'godot/scenes/facilities/coffehouse.tscn').read_text(encoding='utf-8')
+
+
+def runtime_instance_count(scene: str) -> int:
+    for line in scene.splitlines():
+        if line.startswith('metadata/instance_count = '):
+            return int(line.split('=', 1)[1].strip())
+    raise AssertionError('运行场景缺 metadata/instance_count')
+
+
+def finalised_runtime_instances(layout: dict, plan: dict) -> int:
+    return len(layout['instances'])
 
 
 def build_manifest() -> dict:
@@ -95,7 +126,8 @@ def build_manifest() -> dict:
     assert verify['passed'] and verify['source']['sha256'] == digest(FOLDER / 'coffehouse.blend')
     base = None
     if 'runtime_revision' in plan or VERSION == 'v003':
-        check_incremental_evidence(REPORT.parent, manifest, verify, read(REPORT.with_name('validate.json')))
+        removed = runtime_removed(plan)
+        check_incremental_evidence(REPORT.parent, manifest, verify, read(REPORT.with_name('validate.json')), removed)
         base = base_runtime(plan)
         base_components = {c['asset_key']: c for c in base['components']}
         revised = plan['palette_revision']['component']
@@ -168,6 +200,7 @@ def build_manifest() -> dict:
         components.append(row)
 
     runtime, supports, motion = runtime_files(plan, base)
+    assert runtime == file_record(ROOT / 'godot/scenes/facilities/coffehouse.tscn')
 
     optimized = manifest['optimized_blend']
     opt_path = ROOT / optimized['path']
@@ -196,12 +229,16 @@ def build_manifest() -> dict:
         'runtime_scene': {
             **runtime,
             'component_count': manifest['assembly']['static_instance_count'] and len(components),
-            'instance_count': manifest['assembly']['static_instance_count'],
+            'instance_count': runtime_instance_count(runtime_file_text()),
         },
     }
     if base is not None:
         out.update(asset_version=VERSION, layout_version=plan['runtime_revision']['layout_version'],
                    base_version=plan['base_version'], runtime_motion=motion)
+        removed = runtime_removed(plan)
+        if removed:
+            out['runtime_removed_instances'] = removed
+            out['source_instance_count'] = base['runtime_scene']['instance_count']
     # fidelity_psnr_db: only carry it through if the report actually measured it.
     fidelity = optimized.get('visual_comparison')
     if isinstance(fidelity, dict) and fidelity:

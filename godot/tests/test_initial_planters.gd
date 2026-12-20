@@ -1,8 +1,8 @@
 extends SceneTree
-## Initial six soil cells use their stable scene IDs and the real mouse/menu chain.
+## The six starter planters use persisted construction IDs and the real mouse/menu chain.
 ## Runtime fixtures add seeds only after checking the unmodified starting inventory.
 const Save = preload("res://src/save/save_game.gd")
-const IDS := ["platform_plot","platform_plot:1","platform_plot:2","platform_plot:3","platform_plot:4","platform_plot:5"]
+const IDS := ["dynamic/built_1","dynamic/built_2","dynamic/built_3","dynamic/built_4","dynamic/built_5","dynamic/built_6"]
 var checks := 0
 var failures := 0
 var main
@@ -20,19 +20,18 @@ func check(ok: bool, label: String) -> void:
 func click_at(point: Vector2) -> void:
 	for pressed in [true,false]:
 		var event := InputEventMouseButton.new()
-		event.button_index=MOUSE_BUTTON_LEFT;event.position=point;event.pressed=pressed
+		event.button_index=MOUSE_BUTTON_LEFT;event.position=point;event.global_position=point;event.pressed=pressed
 		root.push_input(event,true)
 		await process_frame
 
 func settle_action() -> void:
 	await create_timer(0.24).timeout
-	for frame in 2400:
+	for frame in 240:
 		main.actor_controller.tick(1.0/60.0)
 		main.interactor.active=not main.actor_controller.walking() and not main.hud.is_modal()
 		main.interactor.update(1.0/60.0,main.interactor.auto_hold)
-		if frame>10 and main.actor_controller.auto_target==null: break
+		if frame>10 and main.actor_controller.state_id()=="ashore_idle": break
 	await process_frame
-	print("[initial-planter-settled] actor=",main.player.global_position," state=",main.actor_controller.state_id()," target=",main.actor_controller.auto_target," walk_target=",main.actor_controller.walk_target)
 
 func find_action(label: String) -> Button:
 	if not main.hud.world_actions.active: return null
@@ -50,6 +49,8 @@ func choose(label: String) -> void:
 
 func select_plot(plot: Node3D) -> void:
 	main.hud.close_card();main.hud.world_actions.close(true)
+	standing(plot.global_position + Vector3(0,0.01,0.55))
+	await physics_frame
 	await process_frame
 	var reason: String=main._land_reach_reason(plot)
 	check(reason=="","initial cell reachable "+str(plot.plot_id)+" "+reason)
@@ -58,7 +59,6 @@ func select_plot(plot: Node3D) -> void:
 	check(hit.get("node")==plot,"screen ray selects independent cell "+str(plot.plot_id))
 	await click_at(at)
 	check(main.hud.world_actions.active,"real world click opens menu "+str(plot.plot_id))
-	print("[initial-planter-input] id=",plot.plot_id," actor=",main.player.global_position," state=",main.actor_controller.state_id()," anchors=",plot.get_meta("approach_points",[]))
 
 func screenshot(label: String) -> void:
 	if DisplayServer.get_name()=="headless": return
@@ -70,7 +70,8 @@ func screenshot(label: String) -> void:
 
 func standing(at: Vector3) -> void:
 	main.actor_controller.restore_pose({"mode":0,"player":[at.x,at.y,at.z]})
-	main._reach_cache.clear();main.hover._reach_cache.clear()
+	main.interactor.set_interaction_context("shore")
+	main.interactor.active=true
 
 func run() -> void:
 	main=load("res://scenes/main.tscn").instantiate();root.add_child(main)
@@ -80,14 +81,14 @@ func run() -> void:
 	economy=root.get_node("Economy");economy.set_process(false);farm=economy.farm
 	for i in 8: await physics_frame;await process_frame
 	check(economy.count("lettuce_seed")==3,"new game still starts with only three lettuce seeds")
-	check(main.building.query().is_empty(),"initial scene cells are not duplicate refundable DIY instances")
+	check(main.building.query().size()==6 and main.farm_field.find("platform_plot")==null,"six starter planters replace the retired starter cells")
 	var initial: Dictionary=Save.encode(main)
-	var fixed: Array=[]
+	var starter: Array=[]
 	for id: String in IDS:
 		var plot: Node3D=main.farm_field.find(id)
-		check(plot!=null,"initial stable scene cell registered "+id)
+		check(plot!=null,"initial stable dynamic cell registered "+id)
 		if plot==null: continue
-		fixed.append(plot)
+		starter.append(plot)
 		check(not farm.spec(id).is_empty() and farm.access_reason(id)=="","initial cell is immediately unlocked "+id)
 		check(initial.economy.farm.plots.has(id) and str(initial.economy.farm.plots.get(id,{}).get("crop","missing"))=="","new snapshot explicitly contains empty cell "+id)
 		var anchors: Array=plot.get_meta("approach_points",[])
@@ -96,70 +97,71 @@ func run() -> void:
 		for point: Vector3 in anchors:
 			if point.distance_to(plot.global_position)<0.01: has_center=true
 		check(has_center,"passable initial cell includes centre operation point "+id)
-	check(fixed.size()==6,"exactly six stable original cells are available")
-	if fixed.size()!=6:
+	check(starter.size()==6,"exactly six stable original cells are available")
+	if starter.size()!=6:
 		finish();return
 	var written: Dictionary=Save.write("user://initial-six-empty.json",main)
 	check(written.get("ok",false),"save new game with six explicit empty states")
-	# A legacy save contains only the original first ID. Preserve all crop fields,
-	# fill the other authored cells, and retain the same scene models and IDs.
+	# A legacy save only knows the first fixed bed. Restore that plant to the
+	# first new planter and keep all crop data when the field is rebuilt.
 	var legacy: Dictionary=initial.duplicate(true)
 	var legacy_crop: Dictionary={"crop":"tomato","remaining":2.0,"total":3.0,"water":1.0,"harvests":1}
+	legacy.building=main.building.empty_snapshot()
 	legacy.economy.farm.plots={"platform_plot":legacy_crop.duplicate(true)}
 	check(Save.restore(main,legacy).get("ok",false),"restore legacy snapshot with only the original first plot")
-	check(farm.state("platform_plot")==legacy_crop,"legacy crop/water/remaining/total/harvests preserved exactly")
+	check(farm.state(IDS[0])==legacy_crop and farm.is_empty("platform_plot"),"legacy crop/water/remaining/total/harvests preserved exactly")
 	for id: String in IDS:
 		check(farm.to_dict().plots.has(id),"legacy restore fills initial state "+id)
+	starter.clear()
+	for id: String in IDS: starter.append(main.farm_field.find(id))
 	var before_rebuild: Dictionary=farm.to_dict()
 	for repeat in 2:
 		main.farm_field.build();main.building_world.sync()
 		for id: String in IDS: farm.register_plot(farm.spec(id))
 	check(farm.to_dict()==before_rebuild,"repeated field rebuild and plot registration retain crop state")
 	for i in IDS.size():
-		check(main.farm_field.find(IDS[i])==fixed[i],"rebuild retains original model instance "+str(IDS[i]))
+		check(main.farm_field.find(IDS[i])==starter[i],"rebuild retains original model instance "+str(IDS[i]))
 	check(Save.restore(main,initial).get("ok",false),"restore unmodified new-game inventory and empty cells")
 	check(economy.count("lettuce_seed")==3,"compatibility checks preserve starting seed quantity")
 	# Only this isolated test fixture supplies enough seeds to exercise all six.
 	economy.inventory.set_count("lettuce_seed",9)
 	main._debug_teleport("zone5")
 	main.cam.set_process(false);main.cam.follow_enabled=false
-	for i in 12:
-		main.cam.global_position=Vector3(16,12,27);main.cam.look_at(Vector3(22,1.2,16));main.cam.fov=40
+	starter.clear()
+	for id: String in IDS: starter.append(main.farm_field.find(id))
+	var target: Vector3=starter[0].global_position.lerp(starter[-1].global_position,0.5)
+	for i in 6:
+		main.cam.global_position=target+Vector3(-3,11,9);main.cam.look_at(target);main.cam.fov=40
 		await process_frame
-	var starts: Array=[Vector3.ZERO,Vector3(25,1.48,16),Vector3(22,1.48,13.5),Vector3(22,1.48,18.3),Vector3(19.1,1.48,16),Vector3(24,1.48,17.45)]
-	for i in fixed.size():
-		var plot: Node3D=fixed[i]
-		if i==0:
-			main.actor_controller.restore_pose({"mode":1})
-			main._reach_cache.clear();main.hover._reach_cache.clear()
-		else: standing(starts[i])
+	check(main._land_reach_reason(starter[0])!="","cannot interact from the boat")
+	for plot: Node3D in starter:
 		await select_plot(plot)
 		check(farm.is_empty(plot.plot_id),"click does not plant automatically "+str(plot.plot_id))
 		await choose("种植")
 		check(find_action("生菜")!=null,"seed picker is explicit for "+str(plot.plot_id))
 		await choose("生菜")
 		check(farm.crop_of(plot.plot_id)=="lettuce","real menu plants initial cell "+str(plot.plot_id))
-		check(main.actor_controller.state_id()=="ashore_idle" and main.actor_controller.auto_target==null,"approach completes once "+str(plot.plot_id))
+		check(main.actor_controller.state_id()=="ashore_idle" and main.actor_controller.interaction_target==null,"interaction completes once "+str(plot.plot_id))
 	check(economy.count("lettuce_seed")==3,"six real plant actions consume exactly six fixture seeds")
 	var refills:=0
 	for day in 3:
-		for plot: Node3D in fixed:
+		for plot: Node3D in starter:
 			await select_plot(plot)
 			var water_action: String="补水并浇水" if find_action("补水并浇水")!=null else "浇水"
 			if water_action=="补水并浇水": refills+=1
 			await choose(water_action)
 			check(farm.phase(plot.plot_id)=="growing" and float(farm.state(plot.plot_id).water)==1.0,"real menu waters cell "+str(plot.plot_id)+" day "+str(day))
 		main.world_clock.rest_to_morning()
-		for plot: Node3D in fixed: plot._sync(0.0)
+		for plot: Node3D in starter: plot._sync(0.0)
 	check(refills==1,"eighteen waterings include one real refill-and-water action at original capacity")
-	for plot: Node3D in fixed: check(farm.phase(plot.plot_id)=="ready","three watered mornings mature initial cell "+str(plot.plot_id))
-	standing(Vector3(22,1.48,16))
+	for plot: Node3D in starter: check(farm.phase(plot.plot_id)=="ready","three watered mornings mature initial cell "+str(plot.plot_id))
+	standing(target+Vector3.LEFT*2.5)
 	await screenshot("six-ready")
 	var ready: Dictionary=Save.encode(main)
 	check(Save.write("user://initial-six-ready.json",main).get("ok",false),"save all six mature initial plots")
 	var vegetables: int=economy.count("vegetable")
-	for i in fixed.size():
-		var plot: Node3D=fixed[i]
+	for i in starter.size():
+		var plot: Node3D=starter[i]
 		await select_plot(plot)
 		check(farm.phase(plot.plot_id)=="ready" and economy.count("vegetable")==vegetables+i*2,"mature click waits for explicit harvest "+str(plot.plot_id))
 		if i==0: await screenshot("harvest-menu")

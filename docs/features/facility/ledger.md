@@ -87,3 +87,9 @@ configure / build_facility / facility_unlocked / to_dict / from_dict；sites_cha
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-FACILITY-R05 | 绞盘、升级牌及养殖台菜箱在各自设施场景装配。打捞台局部平移探针同时验证泊位、船壳触发器、绞盘热区及实体支撑。收鱼按钮实窗 36/0，房间 761/0。[开发记录](../../development/2026-11-23_facility_scene_alignment.md)。 |
+
+## 2026-12-19 · 家园牧场
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-FACILITY-R6 | journey、ranch-life，旧完整配置未复验。[本次范围与实测](../../development/2026-12-19_ranch_life.md) |

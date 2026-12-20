@@ -20,13 +20,35 @@ const CatalogLib = preload("res://src/crops/crop_catalog.gd")
 var ports: RefCounted
 ## 品种数据归 SEA-CROP：本模块只查询数值，不拥有作物定义，也不碰作物模型。
 var catalog: CatalogLib
+var _crop_access: Callable
 
 func configure(boundary: RefCounted) -> void:
 	assert(boundary.is_configured(), "Farming requires configured inventory/progression ports")
 	ports = boundary
 
+## Only new sowing and seed purchases need a lesson. Existing plots, inventory
+## and restored crops must always resolve against the full catalogue.
+func set_crop_access(query: Callable) -> void:
+	_crop_access = query
+
+func crop_access_reason(crop_id: String) -> String:
+	return str(_crop_access.call(crop_id)) if _crop_access.is_valid() else ""
+
+func available_crops() -> Dictionary:
+	var result := crop_definitions()
+	for id in result.keys():
+		if crop_access_reason(id) != "": result.erase(id)
+	return result
+
+func empty_seed_hint() -> String:
+	for id in crops:
+		if ports.inventory.count(crops[id].seed) <= 0: continue
+		var reason := crop_access_reason(id)
+		if reason != "": return reason
+	return "背包里没有种子，可到商店购买"
+
 func select_crop(crop_id: String) -> bool:
-	if not crops.has(crop_id): return false
+	if not crops.has(crop_id) or crop_access_reason(crop_id) != "": return false
 	selected_crop = crop_id
 	plots_changed.emit()
 	return true
@@ -150,6 +172,8 @@ func blocked_reason(plot_id: String) -> String:
 		"empty":
 			var c := crop_def(selected_crop)
 			if c.is_empty(): return "请选择作物"
+			var lesson := crop_access_reason(selected_crop)
+			if lesson != "": return lesson
 			if ports.inventory.count(str(c.seed)) < 1: return "缺少" + crop_name(selected_crop) + "种子，可在种植页购买"
 		"growing":
 			if not is_dry(plot_id): return "今天已浇水，休息后生长"
@@ -161,7 +185,7 @@ func blocked_reason(plot_id: String) -> String:
 
 func status_text(plot_id: String) -> String:
 	match phase(plot_id):
-		"empty": return "空地 · 待播" + crop_name(selected_crop)
+		"empty": return "空地 · 待播" + crop_name(selected_crop) if crop_access_reason(selected_crop)=="" else "空地 · 请选择种子"
 		"ready": return crop_name(crop_of(plot_id)) + " · 可收获"
 		_: return "%s · 还需 %d 天 · %s" % [crop_name(crop_of(plot_id)), int(ceil(float(state(plot_id).remaining))), "待浇水" if is_dry(plot_id) else "今日已浇"]
 
@@ -178,6 +202,8 @@ func plant(plot_id: String, crop_id: String) -> Dictionary:
 	if not is_empty(plot_id): return {"blocked":"这格已经种上了"}
 	var c := crop_def(crop_id)
 	if c.is_empty(): return {"blocked":"没有这种作物"}
+	var lesson := crop_access_reason(crop_id)
+	if lesson != "": return {"blocked":lesson}
 	var tired := _energy_reason("plant")
 	if tired != "": return {"blocked":tired}
 	_busy = true
@@ -318,6 +344,8 @@ func refill() -> Dictionary:
 ## 不然"加到 5 包、扣了瓶盖、只塞进去 2 包"这种半途失败最难解释。
 func buy_seed(crop_id: String, amount := 1) -> Dictionary:
 	if _busy: return {"blocked":"种植正在结算"}
+	var lesson := crop_access_reason(crop_id)
+	if lesson != "": return {"blocked":lesson}
 	_busy = true
 	amount = maxi(1, amount)
 	var c := crop_def(crop_id)
@@ -342,6 +370,8 @@ func buy_seed(crop_id: String, amount := 1) -> Dictionary:
 	return {"message":"买到 %d 包%s种子" % [amount, crop_name(crop_id)]}
 
 func exchange_seed() -> Dictionary:
+	var lesson := crop_access_reason("lettuce")
+	if lesson != "": return {"blocked":lesson}
 	if not ports.inventory.can_add("lettuce_seed",1): return {"blocked":"背包已满"}
 	if ports.exchange.is_valid():
 		var payment: Dictionary = ports.exchange.call({"seed":1}, {"lettuce_seed":1})

@@ -6,8 +6,7 @@ const FishCatalog = preload("res://src/fishing/fish_catalog.gd")
 
 ## 鱼类图鉴按栖息地分三段，段内按鱼种表顺序（即动森图鉴编号 → legacy → 其余）。
 const FISH_GROUPS := [["sea", "开阔海面"], ["mouth", "近岸水道"], ["pier", "栈桥边"]]
-## 月份写成「1–3 月」这种区间段，连续的月份合并，缺的用逗号列。
-const MONTH_NAMES := ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"]
+const Clock = preload("res://src/time/world_clock.gd")
 
 static func entries(economy: Node, calendar: Dictionary, ticket := {}, outlets := {}) -> Dictionary:
 	var farm=economy.farm
@@ -15,7 +14,8 @@ static func entries(economy: Node, calendar: Dictionary, ticket := {}, outlets :
 	var plants: Array=[]
 	var goods: Array=[]
 	var plots: Array=[]
-	for id in farm.crop_definitions():
+	var known: Dictionary = farm.available_crops()
+	for id in known:
 		var crop: Dictionary=farm.crop_def(id)
 		var yield_text: PackedStringArray=[]
 		for item in farm.yield_of(id): yield_text.append("%s ×%d" % [Items.label(item),int(farm.yield_of(id)[item])])
@@ -30,12 +30,17 @@ static func entries(economy: Node, calendar: Dictionary, ticket := {}, outlets :
 		plants.append(card("crop/"+id,crop.name,icon,"种子 ×%d" % economy.count(crop.seed),
 			"作物资料", "浇水后睡一觉，缺水只暂停生长。%s\n\n种子来源：%s" % [after,outlet.get("name", "暂未上架")],
 			["首熟  %d 个浇水日" % farm.grow_days(id),"收获  "+"、".join(yield_text),"种子  %d 瓶盖 / 包" % int(crop.seed_price)], action, button))
+	var dry := 0
+	var ripe := 0
 	for row in farm.plot_specs():
 		if not Scope.zone_enabled(str(row.zone)): continue
 		var id:=str(row.id)
 		var state: Dictionary=farm.state(id)
 		var crop: Dictionary=farm.crop_def(str(state.crop))
 		var reason: String=farm.access_reason(id)
+		if reason.is_empty():
+			if farm.phase(id) == "ready": ripe += 1
+			elif farm.is_dry(id): dry += 1
 		var status: String=reason if reason!="" else farm.status_text(id)
 		var icon: String=str(crop.get("yield",{"vegetable":0}).keys()[0])
 		plots.append(card("plot/"+id,row.name,icon,status,"种植记录",
@@ -53,7 +58,7 @@ static func entries(economy: Node, calendar: Dictionary, ticket := {}, outlets :
 			["背包  ×%d" % economy.count(id),"仓库  ×%d" % economy.warehouse.count(id),"出货单价  %d 瓶盖" % Items.sell_price(id)],"shipping","查看出货箱"))
 	var today: Array=[
 		card("today","海上的今天","sleep",str(calendar.get("text","日历")),"今日概况","06:00 醒来，昨天浇过水的菜长一天；07:00 收货员来取货。\n\n慢慢照料，享受今天的海风。",["瓶盖  %d" % economy.count("coins"),"背包  %d / %d 格" % [economy.inventory.slots_used(),economy.inventory.capacity()]],"category:plant", "查看种植与照料"),
-		card("garden","我的小菜园","vegetable","%d 块种植格" % plots.size(),"种植目录","作物资料与每一块种植格的状态，都收在种植分页里。",["水壶  %d / %d" % [farm.watering_can,farm.WATER_CAPACITY],"种子种类  %d" % farm.crop_definitions().size()],"category:plant","翻到种植"),
+		card("garden","我的小菜园","vegetable","待浇 %d 格 · 可收 %d 格" % [dry,ripe],"种植目录","家里和制造区共 %d 格。睡前记得浇水，收成可以等到背包有空位再摘。" % plots.size(),["水壶  %d / %d" % [farm.watering_can,farm.WATER_CAPACITY],"种子种类  %d" % known.size()],"category:plant","翻到种植"),
 		card("shipment","早七点的出货","shipping","待收 %d 瓶盖" % pending.expected,"收货记录","收货员每天07:00收走箱内货物，结算前可以取回。",_receipt(pending),"shipping","查看出货箱"),
 		card("pocket","随身的小宝贝","bag","%d / %d 格" % [economy.inventory.slots_used(),economy.inventory.capacity()],"背包记录","随身物品按真实堆叠占格；瓶盖不占格。\n\n多余的物品可以存进保管仓库。",["仓库  %d / %d 格" % [economy.warehouse.slots_used(),economy.warehouse.capacity()]],"bag","打开背包")]
 	var life: Array=[
@@ -129,7 +134,7 @@ static func fish_cards(economy: Node) -> Array:
 				facts.append("最大克数  %s" % FishCatalog.weight_text(float(record.get("best_weight_g", 0.0))))
 			else:
 				facts.append("还没有钓到过")
-			facts.append("出没  " + _months_text(months))
+			facts.append("出没  " + FishCatalog.seasons_text(months))
 			facts.append("时段  " + _hours_text(hours))
 			facts.append("栖息  " + str(group[1]))
 			facts.append("售价  %d 瓶盖" % Items.sell_price(id))
@@ -142,52 +147,6 @@ static func fish_cards(economy: Node) -> Array:
 			entry["silhouette"] = not caught
 			rows.append(entry)
 	return rows
-
-
-## 月份的可读写法：连续的合并成区间（1–3 月），不连续的逐段列。
-##
-## 按**环形**合并而不是按数字排序后合并：动森里跨年的出没季（11–4 月）很常见，
-## 数字排序会把它拆成「1–4 月、11–12 月」两段，读起来像两个不相干的季节。
-static func _months_text(months: Array) -> String:
-	var present: Array[bool] = []
-	present.resize(13)
-	present.fill(false)
-	var total := 0
-	for month in months:
-		var value := int(month)
-		if value >= 1 and value <= 12 and not present[value]:
-			present[value] = true
-			total += 1
-	if total >= 12 or total == 0:
-		return "全年"
-	# 找起点：某个月在表里、但它的前一个月不在。从那里开始往后数才不会把跨年的段切断。
-	var origin := 1
-	for month in range(1, 13):
-		if present[month] and not present[posmod(month - 2, 12) + 1]:
-			origin = month
-			break
-	var parts: Array = []
-	var run_start := -1
-	var previous := -1
-	for offset in 12:
-		var month := posmod(origin - 1 + offset, 12) + 1
-		if present[month]:
-			if run_start == -1:
-				run_start = month
-			previous = month
-		elif run_start != -1:
-			parts.append(_month_span(run_start, previous))
-			run_start = -1
-			previous = -1
-	if run_start != -1:
-		parts.append(_month_span(run_start, previous))
-	return "、".join(PackedStringArray(parts))
-
-
-static func _month_span(start: int, stop: int) -> String:
-	if start == stop:
-		return "%s月" % MONTH_NAMES[start - 1]
-	return "%s–%s月" % [MONTH_NAMES[start - 1], MONTH_NAMES[stop - 1]]
 
 
 ## 时段的可读写法：跨零点的写成「下午4点 – 次日上午9点」。
@@ -216,7 +175,7 @@ static func _clock_text(hour: int) -> String:
 
 static func _receipt(pending: Dictionary) -> Array:
 	var receipt: Dictionary=pending.receipt
-	return ["结算前可随时取回货物"] if receipt.is_empty() else ["上次收货  第%d天" % int(receipt.day),"上次收入  %d 瓶盖" % int(receipt.income)]
+	return ["结算前可随时取回货物"] if receipt.is_empty() else ["上次收货  "+Clock.date_text(int(receipt.day)),"上次收入  %d 瓶盖" % int(receipt.income)]
 
 static func card(id: String, title: String, icon: String, subtitle: String, tag: String, body: String, facts: Array, action: String, button: String) -> Dictionary:
 	return {"id":id,"title":title,"icon":icon,"subtitle":subtitle,"tag":tag,"body":body,"facts":facts,"action":action,"button":button}

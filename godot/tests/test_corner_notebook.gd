@@ -16,8 +16,14 @@ func click(control: Control) -> void:
 		var event:=InputEventMouseButton.new();event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down;event.position=at
 		root.push_input(event,true);await process_frame
 func key(code: int) -> void:
-	var event:=InputEventKey.new();event.keycode=code;event.physical_keycode=code;event.pressed=true
-	root.push_input(event,true);await process_frame
+	for down in [true,false]:
+		var event:=InputEventKey.new();event.keycode=code;event.physical_keycode=code;event.pressed=down
+		root.push_input(event,true);await process_frame
+func actor_state() -> Dictionary:
+	var state: Dictionary = main.actor_controller.snapshot()
+	state["move_intent"] = main.actor_controller.move_intent
+	state["interaction_target"] = main.actor_controller.interaction_target
+	return state
 func move(at: Vector2) -> void:
 	# The same injected pointer query drives hover and landing animation. Synthetic
 	# viewport events do not move Windows' persistent global cursor position.
@@ -40,7 +46,7 @@ func run() -> void:
 	main._process(0.0);await create_timer(0.4).timeout
 	hud._toast_left=0;hud._toast_box.hide();hud._zoom_left=0
 	check(main._calendar_label==hud.clock_label,"single calendar output is now inside the status card")
-	check(hud.clock_label.text.contains("2月10日") and hud.clock_label.text.contains("09:15"),"saved day 41 appears as February 10 without changing time")
+	check(hud.clock_label.text.contains("第1年 夏13日") and hud.clock_label.text.contains("09:15"),"saved day 41 appears as summer 13 without changing time")
 	check(hud.corner.status.is_ancestor_of(hud._res_label) and hud.corner.status.is_ancestor_of(hud.clock_label),"time and balance share one compact region")
 	check(hud.corner.status.get_theme_stylebox("panel") is StyleBoxEmpty,"status has no backplate")
 	check(hud._res_label.get_theme_font("font")==preload("res://src/ui/cozy_ui.gd").world_font(),"status preserves original bold round font")
@@ -78,40 +84,56 @@ func run() -> void:
 			await shot("notebook-plant-%dx%d-p%d" % [extent.x,extent.y,page+1])
 			if page<pages-1: await click(note.next)
 		check(note.next.disabled,"last page disables next")
+		await key(KEY_PAGEUP)
+		check(note.page==pages-2 and note.cards[0].has_focus(),"Page Up turns one page and focuses its first card")
+		var first: String = note.selected
+		await key(KEY_RIGHT)
+		check(note.page==pages-2 and note.cards[1].has_focus() and note.selected!=first,"right key selects the next card on this page")
 		await key(KEY_LEFT)
-		check(note.page==pages-2,"left key turns one page")
+		check(note.page==pages-2 and note.cards[0].has_focus() and note.selected==first,"left key returns to the first card")
+		await key(KEY_PAGEDOWN)
+		check(note.page==pages-1 and note.next.disabled,"Page Down returns to the last page")
 		await key(KEY_ESCAPE)
 		check(not hud.is_panel_open() and not hud.menu.active,"Esc returns to world")
 	# Actual routes, not a cosmetic menu.
 	root.size=Vector2i(1600,1000);await process_frame
 	main._process(0.0)
 	check(not hud.corner.buttons.follow.selected,"camera icon shows manual observation state")
-	var target_before_lock=main.actor_controller.auto_target
+	var before_lock := actor_state()
 	await click(hud.corner.buttons.follow)
 	main._process(0.0);main.cam._process(0.1)
 	check(main.cam.follow_enabled and hud.corner.buttons.follow.selected,"real camera-lock click restores follow and updates icon")
-	check(main.cam.target.distance_to(main.player.global_position+Vector3.UP*main.BodyScale.CAMERA_FOCUS)<0.001,"camera follows the real player position")
-	check(main.actor_controller.auto_target==target_before_lock,"camera icon does not issue a world movement target")
+	check(main.player.get_parent()==main.boat and main.cam.follow_subject==main.boat,"camera locks to the boat carrying the player")
+	var aim: Vector3 = main.boat.global_position + Vector3.UP * main.BodyScale.CAMERA_FOCUS
+	check(main.cam.target.distance_to(aim)<0.001,"camera aims at the boat's world-space focus after relocking")
+	check(actor_state()==before_lock,"camera icon does not move the actor or start an interaction")
 	await shot("hud-follow-locked")
 	main.cam._begin_pan(Vector2(600,400));main.cam._drag_pan(Vector2(650,400));main.cam._end_drag()
 	main._process(0.0)
 	check(not main.cam.follow_enabled and not hud.corner.buttons.follow.selected,"manual pan releases follow and refreshes icon")
 	main.cam.target=Vector3(3,3,4);main.cam.distance=62;main.cam.refresh()
 	await create_timer(0.2).timeout
+	var opened_shops: Array[String] = []
+	main.shop_panel.opened.connect(func(id: String): opened_shops.append(id), CONNECT_ONE_SHOT)
 	for service in ["bag","shop","storage","shipping"]:
 		await click(hud.corner.menu_button);await create_timer(0.12).timeout
 		print("[launcher-probe] ",service," expanded=",hud.corner.expanded," button=",hud.corner.buttons[service].get_global_rect()," paused=",paused)
 		await click(hud.corner.buttons[service]);await create_timer(0.2).timeout
-		print("[launcher-probe] result tab=",hud._tab," open=",hud.is_panel_open())
-		check(hud._tab==service and hud.is_panel_open(),"launcher routes to actual "+service)
-		hud.close_card()
+		if service=="shop":
+			check(opened_shops==["shop_general"] and main.shop_panel.is_open() and not hud.is_panel_open(),"launcher opens the standalone general shop")
+			main.shop_panel.close()
+		else:
+			var shown: bool = hud.pockets.is_visible_in_tree() if service=="bag" else hud.services.is_visible_in_tree() and hud.services.mode==service
+			check(hud.is_panel_open() and shown,"launcher routes to actual "+service)
+			hud.close_card()
+		await process_frame
 	await click(hud.corner.menu_button);await key(KEY_ESCAPE)
 	check(not hud.corner.expanded and not hud.menu.active,"first Esc collapses menu without pausing")
 	await click(hud.corner.menu_button);await move(Vector2(550,950))
-	var target_before=main.actor_controller.auto_target
+	var before_dismiss := actor_state()
 	for down in [true,false]:
 		var event:=InputEventMouseButton.new();event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down;event.position=Vector2(550,950);root.push_input(event,true);await process_frame
-	check(not hud.corner.expanded and main.actor_controller.auto_target==target_before,"outside click dismisses without moving player")
+	check(not hud.corner.expanded and actor_state()==before_dismiss and not hud.world_actions.is_open(),"outside click dismisses without moving player or opening world actions")
 	await key(KEY_N)
 	check(hud.notebook.visible,"N opens notes")
 	await click(hud.notebook.categories.overview)
@@ -125,7 +147,7 @@ func run() -> void:
 	hud.menu.close_menu();check(hud.notebook.visible,"continue restores notes")
 	hud.close_card()
 	# Proximity, both easing directions and stable target IDs.
-	var markers=main.get_node("LandingMarkers")
+	var markers=main.markers
 	main._process(0.0)
 	await move(Vector2(1500,950));await process_frame
 	var marker: Dictionary={}

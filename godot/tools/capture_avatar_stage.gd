@@ -38,6 +38,9 @@ func run() -> void:
 	var mat: ShaderMaterial = stage.backdrop_material()
 	check(mat != null and mat.shader.resource_path.ends_with("creation_stage_backdrop.gdshader"), "unshaded backdrop shader active")
 	check(mat.get_shader_parameter("icon_grid") == Vector2(70.0, 40.0), "icon tile grid wraps the 7x4 atlas")
+	var fmat: ShaderMaterial = stage.floor_material()
+	check(fmat != null and fmat.shader.resource_path.ends_with("creation_stage_backdrop.gdshader") 		and fmat.get_shader_parameter("icon_atlas") != null 		and fmat.get_shader_parameter("base_color") == mat.get_shader_parameter("base_color") 		and fmat.get_shader_parameter("pattern_color") == mat.get_shader_parameter("pattern_color") 		and fmat.get_shader_parameter("icon_grid") != mat.get_shader_parameter("icon_grid"),
+		"floor uses the same patterned backdrop shader as the wall")
 	check(mat.get_shader_parameter("icon_atlas") != null and stage.atlas_cells() >= 28, "hand-drawn icon atlas tiled")
 	var first_time: float = stage.motion_time()
 	var a: Image = await shot("name")

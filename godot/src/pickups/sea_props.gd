@@ -344,11 +344,7 @@ func _process(delta: float) -> void:
 		# Public nearest/pick queries read these roots. Keep their locations current
 		# even though expensive fish part/ripple/rotation submissions are suppressed.
 		for crate in crates:
-			var base: Vector3 = crate.base
-			var phase: float = crate.phase
-			crate.root.position = Vector3(base.x + sin(_t * 0.24 + phase) * 0.45, WATER_LEVEL + sin(_t * 1.15 + phase) * 0.07, base.z + cos(_t * 0.19 + phase) * 0.45)
-			crate.root.rotation.y = crate.yaw + sin(_t * 0.3 + phase) * 0.35
-			crate.root.rotation.z = sin(_t * 0.9 + phase) * 0.05
+			_float_crate(crate)
 		for school in schools:
 			var base: Vector3 = school.base
 			var phase: float = school.phase
@@ -365,18 +361,25 @@ func _process(delta: float) -> void:
 				if is_same(schedule,_pending): _spawn_crate()
 				else: _spawn_school()
 
+func _float_crate(c: Dictionary) -> void:
+	var phase: float = c.phase
+	var base: Vector3 = c.base
+	var root: Node3D = c.root
+	var x := base.x + sin(_t * 0.24 + phase) * 0.45
+	var z := base.z + cos(_t * 0.19 + phase) * 0.45
+	var yaw := float(c.yaw) + sin(_t * 0.3 + phase) * 0.35
+	var wave := Vector3(sin(_t * 1.15 + phase) * 0.07, 0.0, 0.0)
+	if water_surface != null:
+		wave = water_surface.sample_surface(Vector2(x, z))
+	var slope := Vector2(wave.y, wave.z).rotated(yaw)
+	root.position = Vector3(x, WATER_LEVEL + wave.x, z)
+	root.rotation = Vector3(-atan(slope.y), yaw, atan(slope.x))
+
+
 func _animate_population(delta: float) -> void:
 	for c in crates:
-		var phase: float = c.phase
-		var base: Vector3 = c.base
+		_float_crate(c)
 		var root: Node3D = c.root
-		root.position = Vector3(
-			base.x + sin(_t * 0.24 + phase) * 0.45,
-			WATER_LEVEL + sin(_t * 1.15 + phase) * 0.07,
-			base.z + cos(_t * 0.19 + phase) * 0.45
-		)
-		root.rotation.y = c.yaw + sin(_t * 0.3 + phase) * 0.35
-		root.rotation.z = sin(_t * 0.9 + phase) * 0.05
 		var ring: MeshInstance3D = c.ring
 		if ring != null:
 			# Follow water independently of the floating crate's roll/bob.

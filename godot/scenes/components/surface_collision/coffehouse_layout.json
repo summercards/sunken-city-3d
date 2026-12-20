@@ -980,27 +980,6 @@
       ]
     },
     {
-      "node": "pergola_canopy_018",
-      "asset_key": "pergola_canopy",
-      "group": "Structure",
-      "basis": [
-        1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "origin": [
-        0.0,
-        8.777999877929688,
-        -0.0
-      ]
-    },
-    {
       "node": "pergola_frame_017",
       "asset_key": "pergola_frame",
       "group": "Structure",
@@ -1462,5 +1441,8 @@
         -2.309999942779541
       ]
     }
+  ],
+  "runtime_removed_instances": [
+    "pergola_canopy_018"
   ]
 }

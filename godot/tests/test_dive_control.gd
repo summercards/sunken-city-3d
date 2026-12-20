@@ -153,7 +153,7 @@ func test_input_map() -> void:
 			check(exists, "%s：物理按键 %s" % [action, OS.get_keycode_string(code)])
 
 func old_map(id: String):
-	var entry: Dictionary = Catalog.get_map(id)
+	var entry: Dictionary = Catalog.preview_map(id)
 	var packed := load(str(entry.scene_path)) as PackedScene
 	check(packed != null, id + "：场景可加载")
 	if packed == null:
@@ -1033,8 +1033,8 @@ func run() -> void:
 	if economy != null:
 		economy.set_process(false)
 		economy.set_physics_process(false)
-	check(Catalog.source_ids().size() == 9, "九个旧source_ids完整覆盖")
-	for id in Catalog.source_ids():
+	check(Catalog.retired_ids().size() == 9, "九个历史地图的控制器夹具完整覆盖")
+	for id in Catalog.retired_ids():
 		var map = old_map(id)
 		if map == null:
 			continue

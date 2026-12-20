@@ -272,23 +272,22 @@ func check_rooftop_anchors() -> void:
 	for id in Catalog.ids():
 		check(Catalog.get_npc(id).display_name == NAMES[id] and world.actor(id).display_name == NAMES[id], "正式目录与世界姓名一致 " + id)
 		if id == "npc_mu_he":
-			# 她的天台站台仍在场景里（用户没删），但当前日程已指向霓虹花园，
-			# 所以断言的是「不在天台日程里」，不是「场景里没有她的 Marker」。
+			# 日程仍指向霓虹花园，原天台站位复用给小满，不重复生产豆豆。
 			var muhe_routes: Array = []
 			for rule in Catalog.get_npc(id).get("schedule", []):
 				muhe_routes.append(str(rule.anchor))
 			check(not muhe_routes.has("anchor_planter") and muhe_routes.has("residence_garden_bridge_social")
-				and muhe_routes.has("residence_garden_bridge_door") and owners.has(id),
+				and muhe_routes.has("residence_garden_bridge_door") and not owners.has(id) and owners.has("npc_xiaoman"),
 				"豆豆的日程锚点已指向霓虹花园菜园桥 " + id)
 			continue
 		check(owners.has(id) == (id in ["npc_ji_chen", "npc_bai_shi"]),
-			"天台仅阿海、灯伯及豆豆保留站台 " + id)
+			"天台仅阿海、灯伯及小满保留站台 " + id)
 	for anchor in sea_provider.anchor_snapshot().values():
 		check(anchor.npc_id == "npc_bao_he" and anchor.zone_id == "sea_supply"
 			and anchor.ground_space == sea_site.ground_space and anchor.support_frame == sea_site.get_node("Objects")
 			and anchor.position.distance_to(anchor.ground.surface_point(anchor.position)) < 0.003,
 			"阿店锚点复用浮店支撑 " + anchor.anchor_id)
-	check(provider.home_labels().size() == 8, "七人标签来自聚合 provider（天台3+隧道2+浮店1+菜园桥1+左楼顶1，含豆豆保留站台）")
+	check(provider.home_labels().size() == 8, "七人及苗圃标签来自聚合 provider（天台3+隧道2+浮店1+菜园桥1+左楼顶1）")
 
 func floor_hit(point: Vector3, site: Node3D) -> Dictionary:
 	# 日程 Marker 要有所属楼板；不能假设每个标记同时是可恢复的玩家站位。

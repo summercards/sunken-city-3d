@@ -157,7 +157,9 @@ uniform float sun_lobe_gain : hint_range(5.0, 400.0, 1.0) = 60.0;
 group_uniforms;
 
 group_uniforms ripples;
-uniform bool ripples_enabled = true;
+// 2026-12-18：出厂关闭贴图描出的墨线网络——近处才出现的白色等高线在镜头拉远时
+// 又会消失，观感像水面上有会凭空出现/消失的裂纹。保留参数与面板开关，默认不画。
+uniform bool ripples_enabled = false;
 // RGB is the ink colour, A the layer opacity. A is not the water's transparency.
 uniform vec4 ripple_color : source_color = vec4(0.85, 0.95, 0.90, 0.45);
 // How much of the network stays alive at once. Not the white-pixel fraction.
@@ -248,6 +250,7 @@ group_uniforms;
 
 varying vec3 v_world;
 varying vec2 wake_slope;
+varying float resolved_swell;
 // Static carriers only. Every clock stays in the fragment so a long-running
 // time does not lose precision in an interpolant.
 varying vec2 v_normal_uv;
@@ -280,6 +283,7 @@ vec3 noise_grad(vec2 p) {
 }
 #include "res://shaders/ocean_foam.gdshaderinc"
 #include "res://shaders/contact_foam.gdshaderinc"
+#include "res://shaders/ocean_weather.gdshaderinc"
 
 vec2 flow_forward() {
 	float angle = radians(mod(flow_direction_degrees, 360.0));
@@ -390,7 +394,8 @@ void vertex() {
 	wake_slope = vec2(
 		wake_sample(p + vec2(0.12, 0.0)) - wake_sample(p - vec2(0.12, 0.0)),
 		wake_sample(p + vec2(0.0, 0.12)) - wake_sample(p - vec2(0.0, 0.12))) / 0.24;
-	VERTEX.y += ocean_sample(p).x + bow_height(p) + wake_height + shore_height(p);
+	resolved_swell = 1.0 - smoothstep(77.0, 240.0, length(VERTEX.xz));
+	VERTEX.y += (ocean_sample(p).x + bow_height(p) + wake_height + shore_height(p)) * resolved_swell;
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 
 	// Affine world projections belong here; only clocks stay in the fragment.
@@ -410,25 +415,30 @@ void vertex() {
 void fragment() {
 	vec2 p = v_world.xz;
 	vec3 wave = ocean_sample(p);
+	float developed = developed_sea();
+	wave *= mix(1.0, resolved_swell, developed);
 	vec2 slope = wave.yz + wake_slope;
 	slope += vec2(shore_height(p + vec2(0.10, 0.0)) - shore_height(p - vec2(0.10, 0.0)),
 		shore_height(p + vec2(0.0, 0.10)) - shore_height(p - vec2(0.0, 0.10))) / 0.20;
-	// Ripple octaves stretched across the wind, the way wind chop actually forms:
-	// ridges run perpendicular to travel, not as round blobs. Fine detail fades
-	// much earlier so it cannot alias into sparkle.
 	float view_dist = length(VERTEX);
-	float fade_mid = 1.0 - smoothstep(70.0, 200.0, view_dist);
-	float fade_fine = 1.0 - smoothstep(14.0, 46.0, view_dist);
-	add_ripple(p, normalize(vec2(0.94, 0.34)), 0.52, 0.26, 0.08, detail_broad * 0.30, 1.0, slope);
-	add_ripple(p, normalize(vec2(0.80, 0.60)), 1.30, 0.79, 0.30, detail_mid * 0.051, fade_mid, slope);
-	add_ripple(p, normalize(vec2(0.99, 0.10)), 5.00, 3.50, 0.85, detail_fine * 0.0165, fade_fine, slope);
-	// Relief field: the same octaves at the same spatial frequencies, read as
-	// height. Because it is noise rather than a wave sum there is no lattice to
-	// alias into banding at any camera angle.
 	float relief_h = 0.0;
-	add_relief(p, normalize(vec2(0.94, 0.34)), 0.52, 0.26, 0.08, detail_broad * 0.30, 1.0, relief_h);
-	add_relief(p, normalize(vec2(0.80, 0.60)), 1.30, 0.79, 0.30, detail_mid * 0.051, fade_mid, relief_h);
-	add_relief(p, normalize(vec2(0.99, 0.10)), 5.00, 3.50, 0.85, detail_fine * 0.0165, fade_fine, relief_h);
+	// Keep the original calm-water detail at rest. Fade it out completely
+	// before the wind chop and real swell dominate the image.
+	if (developed < 1.0) {
+		vec2 geometry_slope = slope;
+		float fade_mid = 1.0 - smoothstep(70.0, 200.0, view_dist);
+		float fade_fine = 1.0 - smoothstep(14.0, 46.0, view_dist);
+		add_ripple(p, normalize(vec2(0.94, 0.34)), 0.52, 0.26, 0.08, detail_broad * 0.30, 1.0, slope);
+		add_ripple(p, normalize(vec2(0.80, 0.60)), 1.30, 0.79, 0.30, detail_mid * 0.051, fade_mid, slope);
+		add_ripple(p, normalize(vec2(0.99, 0.10)), 5.00, 3.50, 0.85, detail_fine * 0.0165, fade_fine, slope);
+		// Relief field: the same octaves at the same spatial frequencies, read as
+		// height. Because it is noise rather than a wave sum there is no lattice to
+		// alias into banding at any camera angle.
+		add_relief(p, normalize(vec2(0.94, 0.34)), 0.52, 0.26, 0.08, detail_broad * 0.30, 1.0, relief_h);
+		add_relief(p, normalize(vec2(0.80, 0.60)), 1.30, 0.79, 0.30, detail_mid * 0.051, fade_mid, relief_h);
+		add_relief(p, normalize(vec2(0.99, 0.10)), 5.00, 3.50, 0.85, detail_fine * 0.0165, fade_fine, relief_h);
+		slope = mix(slope, geometry_slope, developed);
+	}
 	slope += vec2(bow_height(p + vec2(0.08, 0.0)) - bow_height(p - vec2(0.08, 0.0)),
 		bow_height(p + vec2(0.0, 0.08)) - bow_height(p - vec2(0.0, 0.08))) / 0.16;
 	for (int i = 0; i < 8; i++) {
@@ -443,17 +453,19 @@ void fragment() {
 			slope += rel / max(dist, 0.01) * cos(ring * 14.0) * envelope * 0.055;
 		}
 	}
-	vec3 normal = normalize(vec3(-slope.x * normal_lighting, 1.0, -slope.y * normal_lighting));
+	float rain_rim = weather_chop(p, wave, view_dist, slope);
+	float tilt_gain = mix(normal_lighting, min(1.14, normal_lighting * 2.28), developed);
+	vec3 normal = normalize(vec3(-slope.x * tilt_gain, 1.0, -slope.y * tilt_gain));
 
 	// The normal strip is sampled twice, moving apart: a single scrolling layer
 	// would read as a conveyor belt. Neutral 0.5/0.5 decodes to zero tilt.
-	if (surface_normal_strength > 0.0) {
+	if (surface_normal_strength > 0.0 && developed < 1.0) {
 		vec2 drift = vec2(u_time * flow_speed * 0.06, u_time * flow_speed * 0.025);
 		vec2 a = texture(large_wave_normals, v_normal_uv - drift).rg;
 		vec2 b = texture(large_wave_normals, v_normal_uv + drift * 0.73 + vec2(0.37, 0.61)).rg;
 		vec2 strip = a + b - vec2(1.0);
 		vec2 across = vec2(-v_flow_forward.y, v_flow_forward.x);
-		vec2 tilt = (v_flow_forward * strip.x + across * strip.y) * surface_normal_strength;
+		vec2 tilt = (v_flow_forward * strip.x + across * strip.y) * surface_normal_strength * (1.0-developed);
 		normal = normalize(normal + vec3(tilt.x, 0.0, tilt.y) * normal.y);
 	}
 
@@ -548,10 +560,17 @@ void fragment() {
 	}
 
 	// ---- sky and sun, screen-blended so they cannot wash the body out -------
-	// 外海深蓝区适度收敛浅青掠射反射，防止深海蓝被 screen-blend 洗浅发灰。
-	float outer_refl_atten = mix(1.0, 0.42, outer_sea_mask);
-	vec3 reflected_surface = sky_at(reflect(-to_eye, normal))
-		* (pow(grazing, fresnel_power) * reflection_strength * outer_refl_atten);
+	// Resolve the sky on short offshore facets as well as long crests. Keep
+	// the authored harbour curve and taper small facets before the horizon.
+	float offshore = outer_sea_mask * smoothstep(3.0, 11.0, vertical_depth);
+	float close_sea = offshore * (1.0 - smoothstep(78.0, 230.0, view_dist));
+	vec3 facet = normalize(vec3(normal.xz * (1.0 + close_sea * 0.84 * (1.0-developed)), normal.y)).xzy;
+	float surface_grazing = 1.0 - clamp(dot(facet, to_eye), 0.0, 1.0);
+	float fresnel = pow(grazing, fresnel_power);
+	float sea_fresnel = 0.045 + 0.68 * pow(surface_grazing, max(fresnel_power * 0.48, 0.5));
+	vec3 reflected_surface = sky_at(reflect(-to_eye, facet))
+		* (mix(fresnel, sea_fresnel, offshore) * reflection_strength)
+		* (1.0 - developed * (1.0 - smoothstep(85.0, 300.0, view_dist)));
 	if (sun_highlight_strength > 0.0) {
 		reflected_surface += sun_color * sun_lobe(normal, to_eye, normal_view) * sun_highlight_strength;
 	}
@@ -582,7 +601,7 @@ void fragment() {
 	if (relief_enabled) {
 		// At grazing angles the reflection term already does this job, and adding
 		// to it reads as film grain over the horizon.
-		float relief_fade = 1.0 - smoothstep(60.0, 170.0, view_dist);
+		float relief_fade = (1.0-developed) * (1.0 - smoothstep(60.0, 170.0, view_dist));
 		float h = clamp(relief_h / 0.55 * relief_gain, -1.0, 1.0);
 		float lit = smoothstep(0.02, 0.90, h);
 		float trough = smoothstep(0.02, 0.90, -h);
@@ -591,6 +610,7 @@ void fragment() {
 		color = clamp(color, vec3(0.0), vec3(1.0));
 	}
 
+	color = weather_body(color, wave, view_dist, smoothstep(3.0, 11.0, vertical_depth), slope, to_eye, p, normal, sky_horizon_color, sky_top_color);
 	// ---- ripple network ----------------------------------------------------
 	if (ripples_enabled && ripple_coverage > 0.0 && ripple_width_multiplier > 0.0
 		&& ripple_color.a > 0.0) {
@@ -656,8 +676,10 @@ void fragment() {
 		clamp(contact * contact_foam_strength * contact_foam_color.a, 0.0, 1.0));
 
 	// ---- remaining foam: swell tops, thin solids, boat wake ---------------
-	float foam = max(crest_foam(p, shore_d, view_dist, wave.x),
+	float foam = max(crest_foam(p, shore_d, view_dist, wave.x) * (1.0 - developed),
 		contact_edge(p, thickness, view_dist));
+	float rain_and_caps = max(rain_rim, breaking_caps(p, wave, shore_d, view_dist));
+	foam = max(foam, rain_and_caps);
 	vec3 trail = wake_profile(p);
 	trail.x += (noise(p * 1.15 + vec2(u_time * 0.07, 0.0)) - 0.5) * (0.14 + trail.y * 0.025);
 	float trail_width = 0.035 + trail.y * 0.006;
@@ -669,7 +691,7 @@ void fragment() {
 	// tune it; it is `source_color`, so the resource stores the sRGB form of the
 	// linear 0.96/0.985/1.0 that was hard-coded here.
 	vec2 vessel_foam=boat_water_foam(p);
-	float vessel_mask=max(vessel_foam.x,vessel_foam.y);
+	float vessel_mask = weather_hull(p, wave, vessel_foam, developed);
 	foam=max(foam,vessel_mask);
 	color = mix(color, foam_color, clamp(foam, 0.0, 0.96));
 
@@ -700,7 +722,7 @@ void fragment() {
 	// illuminate the water albedo and its world-space optical normal.
 	float night_depth = 1.0 - exp(-vertical_depth / max(night_depth_distance, 0.01));
 	ALBEDO = mix(night_albedo, night_deep_albedo, night_depth) * world_night;
-	ALBEDO=mix(ALBEDO,vec3(.72,.84,.88)*world_night,vessel_mask*.72*world_night);
+	ALBEDO=mix(ALBEDO,vec3(.72,.84,.88)*world_night,max(vessel_mask,rain_and_caps)*.72*world_night);
 	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
 	vec3 emission = color * exposure_comp * emission_gain;
 	// Interleaved gradient noise: a stable, high-frequency, camera-static pattern

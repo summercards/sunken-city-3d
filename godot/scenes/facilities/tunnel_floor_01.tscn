@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/world/blocker_set.gd" id="blocker"]
+[ext_resource type="PackedScene" path="res://scenes/decorations/animals/tunnel_roof_gulls.tscn" id="tunnel_gulls"]
 [ext_resource type="Script" path="res://src/navigation/walk_area.gd" id="walk"]
 [ext_resource type="Script" path="res://src/world/zone_scene.gd" id="zone"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/tunnel_floor_01/v007/rail_access_stair.tscn" id="rail_stair"]
@@ -4218,6 +4219,9 @@ span_min = 5.06
 span_max = 5.38
 scene_collision = true
 rects = [Rect2(-1.78, -19.59, 3.56, 29.42), Rect2(-1.78, 14.73, 3.56, 7.66)]
+
+[node name="TunnelRoofGulls" parent="." instance=ExtResource("tunnel_gulls")]
+position = Vector3(7.32, 29.66, -0.66)
 
 ; 保留原楼梯模型，以连续的 StairCoreWalkPatch 碰撞替换旧的三块碰撞。
 [node name="Piece0" parent="StreetAndRail/stair_core_272/Solid" index="0"]

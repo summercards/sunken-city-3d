@@ -1,0 +1,30 @@
+{
+  "asset_id": "SEA-DECO-HORIZON-GULLS",
+  "name": "远海三方海鸥群",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-HORIZON-GULLS",
+  "source": "godot/scenes/decorations/animals/sea_horizon_gulls.tscn",
+  "source_sha256": "4218800b169da29f1c71e0c121d9f01def6891c7e6b7816330f4cc06a4a742f8",
+  "prefab": "godot/scenes/decorations/animals/sea_horizon_gulls.tscn",
+  "prefab_sha256": "4218800b169da29f1c71e0c121d9f01def6891c7e6b7816330f4cc06a4a742f8",
+  "runtime_path": "godot/scenes/decorations/animals/sea_horizon_gulls.tscn",
+  "runtime_sha256": "4218800b169da29f1c71e0c121d9f01def6891c7e6b7816330f4cc06a4a742f8",
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "visual_only": true,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "placement_water_layer": "surface",
+  "collision": false,
+  "interactive": false,
+  "emission": false,
+  "dependencies": [
+    "godot/src/ambient/building_gull_flock.gd",
+    "godot/src/ambient/bird.gd",
+    "godot/scenes/decorations/animals/bird.tscn"
+  ],
+  "license": "pending_legacy_provenance_review",
+  "note": "three distant-sea flocks: north 16, west 14, south 18"
+}

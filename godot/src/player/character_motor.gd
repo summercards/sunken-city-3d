@@ -61,6 +61,16 @@ func move_on_scene(horizontal: Vector3, delta: float) -> Vector3:
 	move_and_slide()
 	ground_contact = is_on_floor()
 	var actual := get_real_velocity()
+	# At a ramp crest the capsule may touch both the slope and a deck edge.
+	# If slide cancelled all forward travel, sweep the same input along the
+	# walkable tangent. A wall, ceiling or the underside still blocks the sweep.
+	if delta > 0.0 and ground_contact and actual.length_squared() < 0.0001 and horizontal.length_squared() > 0.01:
+		var normal := get_floor_normal()
+		if normal.y >= cos(floor_max_angle) and normal.y < 0.85 and horizontal.dot(normal) < -0.01:
+			var tangent := horizontal.slide(normal) * delta
+			var before := global_position
+			move_and_collide(tangent, false, safe_margin)
+			actual = (global_position - before) / delta
 	return Vector3(actual.x, 0.0, actual.z)
 
 func carry_ground_support(offset: Vector3) -> void:

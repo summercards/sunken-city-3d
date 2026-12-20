@@ -116,7 +116,7 @@ state/spec/crop_def/plot_specs/crop_definitions 深副本；debug_set_growth 仅
 
 | 对应设计条款 | 当前实施状态 | 证据 |
 |---|---|---|
-| SEA-FARM-R09 | 已实现；单一种子也弹二级并标数量 | `dock-seed` 5 项断言；`visual-plot-menu` 真实点击两张截图 |
+| SEA-FARM-R22 | 已实现；单一种子也弹二级并标数量 | `dock-seed` 5 项断言；`visual-plot-menu` 真实点击两张截图 |
 | SEA-FARM-R10 | 已实现；簇按包围盒夹取 | `visual-plot-menu` 锚点居中与靠边两种情况 |
 
 [本轮记录](../../development/2026-10-28_dock_seed_weather_asset_fix.md)。
@@ -132,7 +132,7 @@ state/spec/crop_def/plot_specs/crop_definitions 深副本；debug_set_growth 仅
 
 | 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
 |---|---|---|
-| SEA-FARM-R11 | 已实现；相关专项通过，详细范围以交付记录为准 | [本轮交付](../../development/2026-10-28_building_delivery.md) |
+| SEA-FARM-R23 | 已实现；相关专项通过，详细范围以交付记录为准 | [本轮交付](../../development/2026-10-28_building_delivery.md) |
 
 ## 2026-11-01 作物按「天」结算
 
@@ -227,3 +227,20 @@ b2-transactions103/0、farming35/0、farm-day-change23/0与modules101/0已PASS/e
   ]
 }
 ```
+
+## 2026-12-19 · 家园牧场
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-FARM-R24 | initial-planters、walk-on-planters、building-integration、farm-day-change、ranch-life。[本次范围与实测](../../development/2026-12-19_ranch_life.md) |
+
+重号对照。旧 R09 中的单种子选择移至 R22，旧 R11 中的完成建造后登记种植区移至 R23。旧交付引用按章节主题查阅，原 R09 的生长与 R11 的动态地格管理编号保留。
+
+## 2026-12-20 · 先给菜搭个家
+
+[跨系统设计](../../systems/garden_to_home.md) · [实施与验收](../../development/2026-12-20_garden_home.md)
+
+| 条款 | 当前实现与核对入口 |
+|---|---|
+| SEA-FARM-R25 | FarmModel.available_crops 与 crop_access_reason 接入旅程。farming、journey、tide-post。 |
+| SEA-FARM-R26 | farming、farm-day-change、journey、home-projects 覆盖读取、变更与完工。 |

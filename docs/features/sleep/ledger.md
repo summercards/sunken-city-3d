@@ -85,3 +85,9 @@ b2-session51/0覆盖三类22:59自动睡醒后closed、旧回调无库存变化�
 | SEA-SLEEP-R07 | 床边点击或键盘确认，保留真实圆幕和室内醒来。船上到点停止推进并回家。即使前一天 07:00 前再次睡觉，补结算先调用 Farm 时也按实际生长事件显示晨报，不以第二次被跳过的结果覆盖。空地不提示生长。 | `sleep-cycle`、`visual-sleep-cycle`、`visual-keyboard-farm-loop` |
 
 [隔离报告、实拍、失败修复与未测范围](../../development/2026-12-13_homecoming.md)。仅承接本轮条款，不升级整个功能的验收状态。
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-SLEEP-R08 | 已实现。SleepCycle、WorldClock，sleep-cycle 和 season-festivals。[四季验收](../../development/2026-12-20_four_seasons.md) |

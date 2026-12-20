@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ambient/building_gull_flock.gd" id="gull"]
+
+[node name="TunnelRoofGulls" type="Node3D"]
+script = ExtResource("gull")
+flight_center = Vector3(0, 0, 0)
+radius = Vector2(36, 23)
+altitude = 31.5
+count = 16
+speed = 0.34
+phase_offset = 0.7
+seed_offset = 2
+plumage_order = PackedStringArray("white", "silver", "cream", "storm", "charcoal", "rose", "white", "silver")
+size_min = 0.9
+size_max = 1.45
+shape_order = PackedStringArray("gull", "glider", "tern", "petrel", "gull", "glider")
+altitude_spread = 6.5
+orbit_flip_count = 1
+flock_seed = 4127
+asset_id = "SEA-DECO-TUNNEL-ROOF-GULLS"
+instance_id = "surface/gull/flock/tunnel_roof_gulls"
+metadata/visual_only = true
+metadata/water_layer = "surface"
+metadata/water_layer_role = "none"
+metadata/owner_scope = "tunnel_floor_01_roof_sky"

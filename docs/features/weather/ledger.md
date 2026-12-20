@@ -11,12 +11,17 @@
   "owner": "WeatherService / WeatherPresenter",
   "code_paths": [
     "godot/src/weather",
-    "godot/assets/data/weather.json"
+    "godot/assets/data/weather.json",
+    "godot/shaders/sea_rain.gdshader",
+    "godot/tests/test_sea_weather.gd",
+    "godot/tools/record_sea_weather.gd"
   ],
   "verification": [
     "framework-modules",
     "framework-integration",
     "daylight",
+    "sea-weather",
+    "visual-sea-weather",
     "visual-weather"
   ]
 }
@@ -115,3 +120,12 @@ HEAD 上同样失败，属 `99b696b2` 新增 `outer_sea_*` / `haze_*` 未登记�
 
 [本轮记录](../../development/2026-12-11_outer_sea_color_type_crash.md)。
 
+
+## 2026-12-20 · 分区天气与海浪
+
+[海况与调节](../weather/sea_regions.md) · [核验记录](../../development/2026-12-20_sea_weather.md)
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-WEATHER-R09 | 已接入。sea-weather 覆盖 25 区、分步、读档、切区与风向。 |
+| SEA-WEATHER-R10 | 已接入。visual-sea-weather 检查自动过渡、切区、海雾、船位和夜雨。 |

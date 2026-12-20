@@ -26,10 +26,12 @@ const SUN_KEYS := [
 const ENV_KEYS := [
 	"ambient_light_energy", "ambient_light_color", "background_energy_multiplier",
 	"fog_light_color", "fog_light_energy", "fog_sky_affect", "adjustment_contrast",
+	"fog_depth_begin", "fog_depth_end", "fog_depth_curve", "fog_density",
 ]
 const WATER_KEYS := [
 	"sky_top_color", "sky_horizon_color", "sky_ground_color", "sky_sun_glow",
 	"sun_color", "sun_direction", "sun_highlight_strength",
+	"haze_start", "haze_falloff", "haze_strength", "reflection_strength",
 	# 日间水体颜色也随时段走；日间为 `ALBEDO = 0` + `EMISSION`，夜间为真实受光PBR。
 	# 日间层的
 	# 输出，一个像素都不接收灯光 —— 不动这几项的话，夜里建筑全暗了、
@@ -131,6 +133,8 @@ var _hour := 9.0
 var _sun_basis := Basis.IDENTITY
 var _water_bases := {}
 var _applied := false
+var _sea_weather := Vector4.ZERO # 超出晴天的风、云、雨、雾，均已平滑。
+var _cloud_offset := Vector2.ZERO
 
 # ---- 分时段偏移 -------------------------------------------------------------
 #
@@ -144,7 +148,7 @@ var _applied := false
 var _offsets := {}
 var _season := Slots.DEFAULT_SEASON
 var _weather := Slots.DEFAULT_WEATHER
-## 不归本装置管的键（泛光、遮蔽、雾起止这些）的原始值。
+## 不归本装置管的键（泛光、遮蔽这些）的原始值。
 ## 这些键本装置从不写，若每帧拿场景当前值再加差值，会一帧加一次越拖越远；
 ## 所以第一次见到时抓一份，之后一直以它为底。
 var _offset_origin := {}
@@ -300,6 +304,10 @@ func _capture_env() -> void:
 		"fog_light_color": _env.fog_light_color,
 		"fog_light_energy": _env.fog_light_energy,
 		"fog_sky_affect": _env.fog_sky_affect,
+		"fog_depth_begin": _env.fog_depth_begin,
+		"fog_depth_end": _env.fog_depth_end,
+		"fog_depth_curve": _env.fog_depth_curve,
+		"fog_density": _env.fog_density,
 	}
 
 
@@ -359,6 +367,8 @@ func adopt(target: String, key: String, value: Variant) -> void:
 func suspend() -> void:
 	_suspended = true
 	_write_base()
+	if _sky is OceanSkyMaterial:
+		(_sky as OceanSkyMaterial).set_sea_weather(Vector4.ZERO, Vector2.ZERO)
 
 
 func resume() -> void:
@@ -375,8 +385,7 @@ func is_suspended() -> bool:
 ## 当前场景属于哪个季节、什么天气。面板按这两个维度分组存偏移；
 ## 运行时只应用「当前季节 + 当前天气」那一套，其它组合存着不生效。
 ##
-## 季节暂时固定：项目还没有季节推进规则，这里不发明一个。等季节系统上线，
-## 把 `season` 交给它就够了 —— 四季的偏移已经按季节分好类存着了。
+## Main 传入 WorldClock 的当前季节。预览期间也保留真实值，退出预览就能回到当天。
 func set_scene_context(season: String, weather: String) -> void:
 	var changed := season != _season or weather != _weather
 	_season = season if Slots.SEASON_ORDER.has(season) else Slots.DEFAULT_SEASON
@@ -605,7 +614,7 @@ func natural_of(full: String) -> Variant:
 ## 加差值之前的「原值」。
 ##
 ## 归本装置管的键每帧都由 `_apply_*` 重写，读出来就是本帧的干净值 —— 直接用。
-## 不归本装置管的键（泛光、遮蔽、雾起止）本装置从不写，场景里一直是同一个数；
+## 不归本装置管的键（泛光、遮蔽）本装置从不写，场景里一直是同一个数；
 ## 若每帧在当前值上再加差值，会一帧加一次越拖越远，所以抓一份原始值缓存住。
 func _offset_base(target: String, prop: String) -> Variant:
 	if owns(target, prop):
@@ -767,6 +776,19 @@ func _factors(hour: float) -> Dictionary:
 
 # ---- 输出 -------------------------------------------------------------------
 
+## Main 在 apply 之前提交快照。只积分风引起的位移，换向和变速不会重排整片云。
+func set_sea_weather(snapshot: Dictionary, delta: float) -> void:
+	var wind := clampf(float(snapshot.get("wind", 0.2)), 0.0, 1.0)
+	_sea_weather = Vector4(
+		clampf((wind - 0.2) / 0.8, 0.0, 1.0),
+		clampf(float(snapshot.get("cloud", 0.0)), 0.0, 1.0),
+		clampf(float(snapshot.get("rain", 0.0)), 0.0, 1.0),
+		clampf(float(snapshot.get("mist", 0.0)), 0.0, 1.0)
+	)
+	var direction: Vector2 = snapshot.get("wind_dir", Vector2.RIGHT)
+	_cloud_offset += direction * (wind * 0.095 * maxf(delta, 0.0))
+
+
 func apply(hour: float) -> void:
 	if _preview_hour >= 0.0:
 		hour = _preview_hour
@@ -777,6 +799,7 @@ func apply(hour: float) -> void:
 	var h := fposmod(hour,24.0)
 	if h >= 7.0 and h <= 11.0:
 		_write_base()
+		_apply_sea_weather()
 		_apply_offsets(hour)
 		return
 	var f := _factors(hour)
@@ -792,6 +815,7 @@ func apply(hour: float) -> void:
 	_apply_env(f)
 	_apply_sky(f)
 	_apply_water(f)
+	_apply_sea_weather(1.0 - float(f.night))
 	_apply_offsets(hour)
 	_applied = true
 
@@ -856,6 +880,10 @@ func _apply_env(f: Dictionary) -> void:
 	# 雾是否盖到天空：白天让它跟着海面融进地平线；夜里天空本身已经够暗，
 	# 再让雾压上去会把仅剩的一点星光也糊掉，所以夜间收一点。
 	_env.fog_sky_affect = clampf(float(base["fog_sky_affect"]) * (1.0 - 0.4 * night), 0.0, 1.0)
+	_env.fog_depth_begin = float(base["fog_depth_begin"])
+	_env.fog_depth_end = float(base["fog_depth_end"])
+	_env.fog_depth_curve = float(base["fog_depth_curve"])
+	_env.fog_density = float(base["fog_density"])
 
 
 ## 天空盒。玩家抬头看到的那片天 —— 这里不改，傍晚的天空就还是正午的蓝。
@@ -970,6 +998,8 @@ func _apply_water(f: Dictionary) -> void:
 			continue
 		var value: Variant = base[key]
 		match key:
+			"haze_start", "haze_falloff", "haze_strength", "reflection_strength":
+				_water.set_shader_parameter(key, value)
 			"night_albedo", "night_roughness", "night_deep_albedo", "night_depth_distance", "night_shallow_opacity":
 				_water.set_shader_parameter(key,value)
 			"sky_top_color":
@@ -1028,10 +1058,89 @@ func _apply_water(f: Dictionary) -> void:
 				var r := body.r * illum * (1.0 - NIGHT_WATER_SHIFT * 0.5 * wet_night)
 				var g := body.g * illum * (1.0 - NIGHT_WATER_SHIFT * 0.3 * wet_night)
 				var b := body.b * illum * (1.0 + NIGHT_WATER_SHIFT * 0.25 * wet_night)
-				_water.set_shader_parameter(key, Color(clampf(r, 0.0, 1.0), clampf(g, 0.0, 1.0), clampf(b, 0.0, 1.0), 1.0))
+				# 外海参数是线性 vec3。写回 Color 会让渲染器再按 sRGB 解码一次。
+				var rgb := Vector3(clampf(r, 0.0, 1.0), clampf(g, 0.0, 1.0), clampf(b, 0.0, 1.0))
+				if key == "outer_sea_color":
+					_water.set_shader_parameter(key, rgb)
+				else:
+					_water.set_shader_parameter(key, Color(rgb.x, rgb.y, rgb.z))
 
 
-## 把当前时变值整体铺回基准 —— 只在 `suspend()` 里用。
+## 当帧昼夜色 → 天气 → 面板偏移。保留明暗关系，尤其不能给夜景叠一层白雾。
+static func _marine_tint(source: Color, amount: float, brightness: float) -> Color:
+	var gray := source.get_luminance() * brightness
+	return source.lerp(Color(gray * 0.88, gray, gray * 1.06, source.a), amount)
+
+
+func _apply_sea_weather(day: float = 1.0) -> void:
+	if _sky is OceanSkyMaterial:
+		(_sky as OceanSkyMaterial).set_sea_weather(_sea_weather, _cloud_offset)
+	if _sea_weather == Vector4.ZERO:
+		return
+	var wind := _sea_weather.x
+	var cloud := _sea_weather.y
+	var rain := _sea_weather.z
+	var mist := _sea_weather.w
+	var storm := maxf(rain, wind * cloud)
+	var shade := clampf(cloud * 0.62 + storm * 0.34 + mist * 0.34, 0.0, 1.0)
+	var veil := clampf(mist + rain * 0.36 + cloud * 0.10, 0.0, 1.0)
+	var direct := 1.0 - shade * 0.86
+	# 漫射补光也照在船舷上，厚云下收暗日间补光，但不压黑夜间月色。
+	var diffuse := 1.0 - storm * 0.21 - cloud * 0.07 - shade * day * 0.19
+	if is_instance_valid(_sun):
+		_sun.light_energy *= direct
+		_sun.shadow_opacity *= 1.0 - shade * 0.88
+		_sun.light_color = _marine_tint(_sun.light_color, shade * 0.62, 1.0)
+	if is_instance_valid(_water_moon):
+		_water_moon.light_energy *= 1.0 - shade * 0.56
+	for entry in _fill_lights:
+		entry.node.light_energy *= diffuse
+	if _sky != null:
+		for key in ["sky_top_color", "sky_horizon_color", "ground_horizon_color", "ground_bottom_color"]:
+			_sky_write(key, _marine_tint(_sky_read(key), shade, 1.08 - 0.28 * storm))
+	if _sky is OceanSkyMaterial:
+		for key in ["cloud_lit", "cloud_mid", "cloud_shade"]:
+			_sky_write(key, _marine_tint(_sky_read(key), shade * 0.84, 1.0 - storm * 0.21))
+		_sky_write("star_strength", float(_sky_read("star_strength")) * direct)
+		_sky_write("haze_strength", lerpf(float(_sky_read("haze_strength")), 1.0, veil))
+		_write_haze(_marine_tint(_sky_read("haze_color"), shade, 1.07 - 0.23 * storm))
+	if _env != null:
+		_env.ambient_light_energy *= diffuse
+		_env.ambient_light_color = _marine_tint(_env.ambient_light_color, shade * 0.65, 1.0)
+		_env.background_energy_multiplier *= 1.0 - storm * 0.13
+		# 深度雾覆盖船与地标。低角度的水面还会使用自己的距离雾。
+		_env.fog_depth_begin = lerpf(_env.fog_depth_begin, 14.0, 1.0 - pow(1.0 - veil, 2.0))
+		_env.fog_depth_end = lerpf(_env.fog_depth_end, 145.0, veil)
+		_env.fog_depth_curve = lerpf(_env.fog_depth_curve, 0.85, veil)
+		_env.fog_density = lerpf(_env.fog_density, 0.92, veil)
+		if _sky is OceanSkyMaterial:
+			_env.fog_light_color = _env.fog_light_color.lerp(_sky_read("haze_color"), shade)
+	_apply_weather_reflection(shade, direct, storm, veil)
+
+
+func _apply_weather_reflection(shade: float, direct: float, storm: float, veil: float) -> void:
+	if not is_instance_valid(_water):
+		return
+	var base: Dictionary = _base[TARGET_WATER]
+	for key in ["sky_top_color", "sky_horizon_color", "sky_ground_color"]:
+		if base.has(key):
+			var reflected := _as_colour(_water.get_shader_parameter(key))
+			_water.set_shader_parameter(key, _marine_tint(reflected, shade, 1.08 - 0.17 * storm))
+	for key in ["sky_sun_glow", "sun_highlight_strength"]:
+		if base.has(key):
+			_water.set_shader_parameter(key, float(_water.get_shader_parameter(key)) * direct)
+	# 水体天气色只在 ocean_weather.gdshaderinc 按浪面计算，避免双重衰减。
+	if base.has("reflection_strength"):
+		_water.set_shader_parameter("reflection_strength", float(base.reflection_strength) * (1.0 - storm * 0.05))
+	if base.has("haze_start"):
+		_water.set_shader_parameter("haze_start", lerpf(float(base.haze_start), 18.0, 1.0 - pow(1.0 - veil, 3.0)))
+	if base.has("haze_falloff"):
+		_water.set_shader_parameter("haze_falloff", lerpf(float(base.haze_falloff), 70.0, 1.0 - pow(1.0 - veil, 2.0)))
+	if base.has("haze_strength"):
+		_water.set_shader_parameter("haze_strength", lerpf(float(base.haze_strength), 0.98, veil))
+
+
+## 把当前时变值整体铺回基准，供上午和挂起写盘使用。
 func _write_base() -> void:
 	RenderingServer.global_shader_parameter_set("world_daylight", 1.0)
 	RenderingServer.global_shader_parameter_set("world_night", 0.0)
@@ -1055,6 +1164,10 @@ func _write_base() -> void:
 		_env.fog_light_color = e["fog_light_color"]
 		_env.fog_light_energy = float(e["fog_light_energy"])
 		_env.fog_sky_affect = float(e["fog_sky_affect"])
+		_env.fog_depth_begin = float(e["fog_depth_begin"])
+		_env.fog_depth_end = float(e["fog_depth_end"])
+		_env.fog_depth_curve = float(e["fog_depth_curve"])
+		_env.fog_density = float(e["fog_density"])
 		_env.adjustment_contrast = e["adjustment_contrast"]
 	if _sky != null and not _base[TARGET_SKY].is_empty():
 		for key in _base[TARGET_SKY]:

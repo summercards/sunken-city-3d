@@ -19,6 +19,7 @@ const RenderFlagsLib = preload("res://src/rendering/render_flags.gd")
 const OrbitCamScript = preload("res://src/camera/orbit_camera.gd")
 const WaterSurfaceScript = preload("res://src/rendering/water_surface.gd")
 const GullFlockScript = preload("res://src/ambient/building_gull_flock.gd")
+const GullGroupScript = preload("res://src/ambient/gull_flock_group.gd")
 const HUDScript = preload("res://src/ui/hud.gd")
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const MarkersScript = preload("res://src/ui/landing_markers.gd")
@@ -173,6 +174,7 @@ var _autosave_left := AUTOSAVE_SECONDS
 var _autosave_on := true
 var _save_protected := false
 var save_registry = preload("res://src/save/snapshot_registry.gd").new()
+var festivals := preload("res://src/facilities/season_gathering.gd").new()
 var world_clock = preload("res://src/time/world_clock.gd").new()
 var weather_service = preload("res://src/weather/weather_service.gd").new()
 var npc_service = NpcServiceScript.new()
@@ -208,12 +210,17 @@ var receiver = preload("res://src/ui/tide_receiver.gd").new()
 var mail_key := Button.new()
 var _mail_day := 0
 var ninth_picture = preload("res://src/goals/ninth_picture.gd").new()
+## 新手旅程功能解锁进度（SEA-QUEST-R09）。默认为既有旅程全解锁；新旅程建档成功时重置并按主线随行解锁。
+var home_projects = preload("res://src/building/home_projects.gd").new()
+var ranch = preload("res://src/facilities/ranch_controller.gd").new()
+var journey = preload("res://src/goals/journey_progress.gd").new()
 var workshop_host
 var _npc_previous_modal_query: Callable
 var _npc_previous_modal_close: Callable
 var _npc_previous_modal_input: Callable
 var _npc_previous_modal_camera_query: Callable
 var weather_view: Node2D
+var _sea_home: Vector2
 ## 昼夜光照。时段不再靠屏幕叠加伪造，而是真的去动太阳、环境光、天空与水面反射；
 ## 资源里的值是它的09:00基准，见 `src/rendering/daylight_rig.gd`。
 ## 不写 `DaylightRig` 类型注解：新脚本首次导入前全局类名还没注册，
@@ -315,6 +322,7 @@ func _ready() -> void:
 	_setup_keepsakes()
 	_setup_room_decoration()
 	_setup_first_days()
+	_setup_ranch()
 	_setup_save_registry()
 	_setup_avatar()
 	# 提前准备漂流物和建造所需的水域占用查询。
@@ -1058,6 +1066,11 @@ func _near_action() -> Dictionary:
 				return {"kind": "boat_leave", "node": landing}
 		elif is_instance_valid(boat):
 			return {"kind": "boat_board", "node": boat}
+	# 收步和停稳的第一帧，普通探测器可能仍关闭。坐席独立复核脚下的真实位置。
+	if (_walking or not interactor.active) and actor_controller.mode() == GameState.Mode.ASHORE \
+			and is_instance_valid(coffehouse_gameplay) and not room_service.inside:
+		var seat: Node3D = coffehouse_gameplay.approach_seat(interactor)
+		if seat != null: return {"kind": "coffee_sit", "node": seat}
 	if interactor.active and is_instance_valid(interactor.target):
 		var spot: Node3D = interactor.target
 		if spot.get_meta("coffehouse_action", false):
@@ -1295,7 +1308,16 @@ func _setup_birds() -> void:
 	# 鸟群自己不记时间；读档/睡觉/跨日都走同一条 `changed` 通道。
 	var hour := float(world_clock.query().get("hour", 12.0))
 	for node in find_children("*", "Node", true, false):
-		if node.has_method("set_hour") and node.get_script() == GullFlockScript:
+		if node.has_method("set_hour") and node.get_script() == GullGroupScript:
+			if node.get_parent() != null and node.get_parent().get_script() == GullGroupScript:
+				continue
+			node.set_hour(hour)
+			var groupclock: Callable = func(snapshot: Dictionary, flock: Node) -> void:
+				if is_instance_valid(flock): flock.set_hour(float(snapshot.get("hour", 12.0)))
+			world_clock.changed.connect(groupclock.bind(node))
+		elif node.has_method("set_hour") and node.get_script() == GullFlockScript:
+			if node.get_parent() != null and node.get_parent().get_script() == GullGroupScript:
+				continue
 			node.set_hour(hour)
 			var gullclock: Callable = func(snapshot: Dictionary, flock: Node) -> void:
 				if is_instance_valid(flock): flock.set_hour(float(snapshot.get("hour", 12.0)))
@@ -1688,15 +1710,18 @@ func _setup_trade() -> void:
 
 ## 家园补给站 → 渔场（SEA-AQUA-R04）。只转发一次命令，规则在 FisheryModel。
 func _upgrade_fishery() -> Dictionary:
+	if not journey.is_unlocked("fishery"): return {"blocked": journey.lock_reason("fishery")}
 	return Economy.fishery.upgrade()
 
 func _open_fishery_construction(_board: Node3D) -> void:
+	if not _journey_allows("fishery"): return
 	if not Economy.fishery.unlocked:
 		actor_controller.complete_interaction()
 		hud.open_aqua_upgrade(_upgrade_fishery)
 
 func _request_fishery_harvest() -> void:
 	if input_blocked(): return
+	if not _journey_allows("fishery"): return
 	var reason: String = Economy.fishery.harvest_reason()
 	if reason == "": reason = _land_reach_reason(_fishery_harvest)
 	if reason != "":
@@ -1705,6 +1730,7 @@ func _request_fishery_harvest() -> void:
 	_interact_here(_fishery_harvest,_harvest_fishery)
 
 func _harvest_fishery() -> Dictionary:
+	if not journey.is_unlocked("fishery"): return {"blocked": journey.lock_reason("fishery")}
 	var result: Dictionary = Economy.fishery.harvest()
 	if result.has("fish"):
 		pickup_progress.receive({"fish":int(result.fish)})
@@ -1715,9 +1741,9 @@ func _harvest_fishery() -> Dictionary:
 func _on_fishery_changed() -> void:
 	var unlocked: bool = Economy.fishery.unlocked
 	if trade_board != null:
-		trade_board.visible = not unlocked
+		trade_board.visible = not unlocked and journey.is_unlocked("fishery")
 	if salvage_winch != null:
-		salvage_winch.visible = not unlocked and Scope.command_enabled("salvage")
+		salvage_winch.visible = not unlocked and Scope.command_enabled("salvage") and journey.is_unlocked("salvage")
 	if _fishery_visual != null: _fishery_visual.apply_upgrade(unlocked)
 	if _fishery_schools != null: _fishery_schools.visible = unlocked
 	if _fishery_harvest != null: _fishery_harvest.refresh()
@@ -1819,6 +1845,7 @@ func _load_json(path: String) -> Dictionary:
 
 func _open_salvage(_winch: Node3D) -> void:
 	if Scope.minimal(): return
+	if not _journey_allows("salvage"): return
 	if salvage_panel == null or salvage_panel.is_open():
 		return
 	salvage_panel.begin()
@@ -1900,7 +1927,7 @@ func _activate_near_action() -> void:
 func _update_pointer_ui() -> void:
 	if hover == null:
 		return
-	if markers != null: markers.visible = not hud.is_panel_open() and not hud.menu.active and not hud.menu.external_open()
+	if markers != null: markers.visible = hud.visible and not hud.is_modal() and not hud.menu.active and not hud.menu.external_open()
 	var panel_open: bool = (hud != null and hud.is_modal()) \
 		or (hud != null and hud.world_actions.is_open()) \
 		or (salvage_panel != null and salvage_panel.is_open()) \
@@ -2015,6 +2042,7 @@ func _setup_grade() -> void:
 		add_child(grade)
 	# 面板的「测试」页（SEA-TOOL）不会自己去摸 Economy / 世界时间 / 天气 ——
 	# 那几个状态各有所有者，测试工具只拿到一份端口。缺哪个，页面就把那一组禁用。
+	grade.sea_page.bind(_sea_weather_readout, weather_service.preset, weather_service.override_conditions)
 	grade.set_test_ports({
 		"catalog": Callable(self, "_debug_catalog"),
 		"count": func(id: String) -> int: return Economy.count(id),
@@ -2025,7 +2053,14 @@ func _setup_grade() -> void:
 		"set_weather": func(kind: String) -> bool: return weather_service.set_weather(kind),
 		"energy": func() -> Dictionary: return {"current": Economy.energy.current, "maximum": Economy.energy.maximum},
 		"refill_energy": func() -> void: Economy.energy.refill(),
+		"journey": func() -> Dictionary: return journey.summary(),
+		"unlock_all": Callable(self, "_debug_unlock_all"),
 	})
+
+
+## 测试页「一键解锁全部」（SEA-TOOL）：只调用 SEA-QUEST 的公开 grant_all → 触发同一套入口刷新。
+func _debug_unlock_all() -> void:
+	journey.grant_all()
 
 
 ## 测试页的可加物品清单。直接读物品表，不另立一份「测试专用资源列表」——
@@ -2084,7 +2119,7 @@ func _setup_props() -> void:
 ## 一个钓点区域预锁的渔获：`{"species": 鱼种ID, "length_cm": 体长}`。
 ##
 ## 栖息地看这个点「背离船」方向往外探到第一处岸有多远（与 `_fishing_spot_context` 同一算式），
-## 月份与时段取世界时钟此刻。池为空（这一档此刻没有鱼出没）时返回空字典 ——
+## 季节与时段取世界时钟此刻。池为空（这一档此刻没有鱼出没）时返回空字典 ——
 ## 规则层会退回抛竿时现 roll，黑影按中等体型给，不会凭空造一条不存在的鱼。
 ##
 ## 鱼群位置是固定的、船可以停在任意一侧，所以「背离船」取**离船心最远的那个方向**：
@@ -2095,7 +2130,7 @@ func _fishing_catch_for(point: Vector2, _slot: String) -> Dictionary:
 	var clock: Dictionary = world_clock.query()
 	var context := {
 		"habitat": FishCatalog.habitat_at(point.x, point.y, away, navigation.is_open_water),
-		"month": int(clock.get("month", 1)),
+		"season": clock.season,
 		"hour": float(clock.get("hour", 12.0)),
 	}
 	var rng := RandomNumberGenerator.new()
@@ -2179,6 +2214,9 @@ func _setup_hud() -> void:
 	hud.player_query = func() -> Dictionary:
 		if player == null: return {}
 		return {"zone":GameState.current_zone,"position":player.global_position}
+	hud.journey_query = _journey_lock_text
+	hud.journey_task_query = _journey_active_task
+	hud.journey_tasks_query = _journey_tasks_card
 	hud.bind_models()
 	hud.command_requested.connect(_on_click_command)
 	hud.dive_pressed.connect(_on_dive)
@@ -2200,6 +2238,129 @@ func _setup_hud() -> void:
 
 
 ## 所有按钮和快捷键共享命令入口，取消不留下待执行动作。
+## 命令/入口到主线功能的映射；未列出的命令属于基础生活或工程入口，不受随行解锁限制。
+func _command_feature(command: String) -> String:
+	match command:
+		"craft": return "craft"
+		"shop": return "shop_general"
+		"storage": return "storage"
+		"room_decorate": return "room_decorate"
+	return ""
+
+func _journey_lock_text(feature: String) -> String:
+	return journey.lock_reason(feature)
+
+func _journey_allows(feature: String) -> bool:
+	var reason: String = journey.lock_reason(feature)
+	if reason.is_empty(): return true
+	if hud != null: hud.toast(reason)
+	return false
+
+func _after_journey_changed() -> void:
+	if building_controller != null and building_controller.book != null: building_controller.refresh_recipe_access()
+	if hud != null:
+		if hud.has_method("refresh_corner_visibility"): hud.refresh_corner_visibility()
+		elif hud.has_method("refresh_feature_locks"): hud.refresh_feature_locks()
+	_on_fishery_changed()
+
+## 同一帧里首谈可能同时触发 NPC 本领与来信解锁；合并成一条提示，避免互相覆盖。
+var _pending_unlocks: Array[String] = []
+var _unlock_notice_queued := false
+
+func _queue_unlock_notice(ids: Array) -> void:
+	if ids.is_empty(): return
+	for raw in ids:
+		var id := str(raw)
+		if not _pending_unlocks.has(id): _pending_unlocks.append(id)
+	if not _unlock_notice_queued:
+		_unlock_notice_queued = true
+		call_deferred("_flush_unlock_notice")
+
+func _flush_unlock_notice() -> void:
+	_unlock_notice_queued = false
+	if _pending_unlocks.is_empty(): return
+	var ids: Array = _pending_unlocks.duplicate()
+	_pending_unlocks.clear()
+	if hud != null and not _title_active and not save_registry.is_restoring():
+		hud.toast(_unlocked_text(ids), 3.4)
+
+func _unlock_for_npc(npc_id: String) -> void:
+	_queue_unlock_notice(journey.unlock_for_npc(npc_id))
+
+func _unlock_for_letter(letter_id: String) -> void:
+	_queue_unlock_notice(journey.unlock_for_letter(letter_id))
+
+func _unlocked_text(ids: Array) -> String:
+	var names: PackedStringArray = []
+	for id in ids:
+		var row: Dictionary = journey.FEATURES.get(str(id), {})
+		names.append(str(row.get("label", id)))
+	var message := "解锁：" + "、".join(names)
+	if ids.has("craft") and not journey.is_unlocked("ranch"):
+		message += "\n小满寄来一封信，夹在海岛笔记（N）的生活页。"
+	return message
+
+## SEA-QUEST-R10：解锁后附带的入门小任务——HUD 常驻卡片与笔记总目录卡片。
+func _journey_active_task() -> Dictionary:
+	var task: Dictionary = journey.active_task()
+	if task.is_empty(): return {}
+	task["pending"] = journey.pending_tasks().size()
+	return task
+
+func _journey_tasks_card() -> Dictionary:
+	var rows: Array = journey.pending_tasks()
+	if rows.is_empty(): return {}
+	var current: Dictionary = rows[0]
+	var body := "刚解锁的「%s」先试一次：%s" % [str(current.get("label", "")), str(current.get("guide", ""))]
+	var facts: Array = ["小任务 · %s" % str(current.get("title", "")), "完成后自动收起，接着提示下一项。"]
+	if rows.size() > 1:
+		body += "\n\n之后还有：" + "、".join(PackedStringArray(rows.slice(1, rows.size()).map(func(r): return str(r.get("title", "")))))
+		facts.append("待完成 %d 项" % rows.size())
+	return preload("res://src/ui/notebook_data.gd").card("journey_tasks", "小任务", "hand",
+		str(current.get("title", "入门小任务")), "主线随行解锁",
+		body, facts, "", "")
+
+func _complete_journey_task(feature: String) -> void:
+	if not journey.complete_task(feature): return
+	var row: Dictionary = journey.TASKS.get(feature, {})
+	if hud != null and not _title_active and not save_registry.is_restoring():
+		hud.toast("小任务完成 · %s" % str(row.get("title", feature)), 3.0)
+	if hud != null and hud.has_method("refresh_corner_visibility"): hud.refresh_corner_visibility()
+
+func _setup_journey_tasks() -> void:
+	# 每个完成条件都只读所属所有者的公开事件；失败、未解锁或重复都不凑数。
+	if Economy.fishing != null:
+		Economy.fishing.resolved.connect(func(result: Dictionary) -> void:
+			if not str(result.get("caught", "")).is_empty(): _complete_journey_task("fishing"))
+	dive.exited.connect(func() -> void: _complete_journey_task("diving"))
+	if building != null:
+		building.completed.connect(func(_id: String) -> void: _complete_journey_task("craft"))
+	if Economy.storage != null:
+		Economy.storage.resources_changed.connect(func() -> void:
+			if not Economy.warehouse.all().is_empty(): _complete_journey_task("storage"))
+	if keepsakes != null:
+		keepsakes.room_item_placed.connect(func(_item_id: String) -> void: _complete_journey_task("room_decorate"))
+	if is_instance_valid(coffehouse_gameplay):
+		coffehouse_gameplay.conversation_finished.connect(func() -> void: _complete_journey_task("coffeehouse"))
+	if shop_service != null:
+		shop_service.purchase_completed.connect(func(shop_id: String, _product_id: String, _amount: int, _cost: int) -> void:
+			if shop_id == "shop_flower": _complete_journey_task("shop_flower")
+			elif shop_id == "shop_general": _complete_journey_task("shop_general"))
+	if Economy.salvage != null:
+		Economy.salvage.salvage_ready.connect(func() -> void: _complete_journey_task("salvage"))
+	if npc_careers != null:
+		npc_careers.keepsake_sold.connect(func(_item_id: String) -> void: _complete_journey_task("archive"))
+	if Economy.construction != null:
+		Economy.construction.site_work_finished.connect(func(id: String, _level: int) -> void:
+			if id == "home_cabin": _complete_journey_task("home_expand"))
+	if Economy.ship != null:
+		Economy.ship.upgraded.connect(func(_level: int) -> void: _complete_journey_task("ship_upgrade"))
+	if Economy.fishery != null:
+		Economy.fishery.changed.connect(func() -> void:
+			if Economy.fishery.unlocked: _complete_journey_task("fishery"))
+	journey.task_completed.connect(func(_feature: String) -> void:
+		if hud != null and hud.has_method("refresh_corner_visibility"): hud.refresh_corner_visibility())
+
 func _cancel_action() -> void:
 	if hud != null: hud.world_actions.close(true)
 	actor_controller.cancel()
@@ -2212,6 +2373,8 @@ func _on_click_command(command: String) -> void:
 	if _title_active or (sleep_cycle != null and sleep_cycle.busy): return
 	if building_controller!=null and building_controller.active and command not in ["craft","save"]: building_controller.close()
 	if not Scope.command_enabled(command): return
+	var locked_feature := _command_feature(command)
+	if locked_feature != "" and not _journey_allows(locked_feature): return
 	if actor_controller.is_bar_seated() and command in ["craft", "building_workshop", "appearance"]:
 		hud.toast("请先从吧凳起身")
 		return
@@ -2235,8 +2398,8 @@ func _on_click_command(command: String) -> void:
 			if hud.is_panel_open(): hud.toggle_panel()
 		"shop":
 			hud.close_card()
-			var result: Dictionary = shop_panel.open_shop("shop_general")
-			if not result.ok: hud.toast(result.reason)
+			var result: Dictionary = _open_journey_shop("shop_general")
+			if not result.get("ok", false): hud.toast(str(result.get("reason", "")))
 		"bag", "notes", "plant", "build", "storage", "shipping":
 			interactor.auto_hold = false
 			cam_panel.set_open(false)
@@ -2286,6 +2449,9 @@ func _on_click_command(command: String) -> void:
 ## 按下必须发生在世界里；拖出去再拖回来也仍是拖动。
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(interactor): interactor.observe_interact_release(event)
+	if event is InputEventKey and (not event.pressed or event.echo) and ranch.story.handle_key(event):
+		get_viewport().set_input_as_handled()
+		return
 	# IslandMenu routes fresh modal presses; this path also sees releases and echoes.
 	if event is InputEventKey and is_instance_valid(coffehouse_gameplay):
 		if coffehouse_gameplay.is_talking() and _surface_movement_held(): _boat_wait_for_neutral = true
@@ -2404,7 +2570,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if world_key == KEY_K:
-			if not actor_controller.is_bar_seated(): building_controller.open_keyboard()
+			if not actor_controller.is_bar_seated():
+				if _journey_allows("craft"): building_controller.open_keyboard()
 			get_viewport().set_input_as_handled()
 			return
 		if world_key == KEY_Q and actor_controller.mode() == 0:
@@ -2664,9 +2831,12 @@ func _boat_shortcut_text(arbitrated: Variant = null) -> String:
 		"boat_board": return "上船"
 		"boat_leave": return "上岸"
 		"pick": return "钓鱼" if str(action.get("pick", {}).get("type", "")) == "fish" else "打捞"
-		"coffee_sit": return "坐下 · 吧台座位"
+		"coffee_sit":
+			if interactor.active and not _walking and coffehouse_gameplay.approach_seat(interactor, action.node) != null:
+				return "坐下 · Q 切换座位"
+			return "坐下 · 吧台座位"
 		"coffee_talk": return "与%s交谈 · Q 切换起身" % action.get("name", "咖啡师")
-		"coffee_stand": return "起身 · Q 切换交谈"
+		"coffee_stand": return "起身 · 咖啡屋已打烊" if action.get("closed", false) else "起身 · Q 切换交谈"
 		"spot": return ""
 	return ""
 
@@ -2890,6 +3060,7 @@ func _fishing_anchor() -> Vector3:
 ## 这里原样交给规则层 —— 玩家看到的那片黑影多大，钓上来的就是多大那条。
 ## 成功返回空串，失败返回原因。
 func _start_fishing(school: Dictionary = {}) -> String:
+	if not journey.is_unlocked("fishing"): return journey.lock_reason("fishing")
 	var reason := _fishing_block_reason()
 	if reason != "":
 		return reason
@@ -2900,7 +3071,7 @@ func _start_fishing(school: Dictionary = {}) -> String:
 	if anchor == Vector3.INF:
 		return "这里离岸太近，划到开阔水面再抛竿"
 	# 出没条件按这一竿的落水点与此刻的时钟定：栖息地看落水点离岸多远，
-	# 月份与时段取世界时钟。区域没有预锁渔获（旧档）时规则层按它现 roll。
+	# 季节与时段取世界时钟。区域没有预锁渔获（旧档）时规则层按它现 roll。
 	Economy.fishing.spot_context = _fishing_spot_context(anchor)
 	Economy.fishing.lock_catch(str(target.get("species", "")), float(target.get("length_cm", 0.0)))
 	var blocked: String = Economy.fishing.cast()
@@ -2915,7 +3086,7 @@ func _start_fishing(school: Dictionary = {}) -> String:
 	return ""
 
 
-## 这一竿的出没条件：栖息地（落水点离岸距离）+ 月份 + 时段。
+## 这一竿的出没条件：栖息地（落水点离岸距离）+ 季节 + 时段。
 ##
 ## 落水点已经在 `_fishing_anchor()` 里确认是开阔水面，所以「往外探到第一处不是水」
 ## 得到的是船对面那一侧的岸 —— 贴着栈桥停船时栈桥就在船另一侧，判定才对得上。
@@ -2924,7 +3095,7 @@ func _fishing_spot_context(anchor: Vector3) -> Dictionary:
 	var clock: Dictionary = world_clock.query()
 	return {
 		"habitat": FishCatalog.habitat_at(anchor.x, anchor.z, away, navigation.is_open_water),
-		"month": int(clock.get("month", 1)),
+		"season": clock.season,
 		"hour": float(clock.get("hour", 12.0)),
 	}
 
@@ -3154,6 +3325,7 @@ func _home_seabed_anchor() -> Vector3:
 ## 调试入口（`--salvage`）：忽略距离，直接开面板。
 func _try_salvage() -> void:
 	if Scope.minimal(): return
+	if not _journey_allows("salvage"): return
 	var now := Time.get_ticks_msec() / 1000.0
 	if not Economy.can_salvage(now):
 		hud.toast("绞盘还在收线 · %.0f 秒" % Economy.salvage_cooldown_left(now))
@@ -3163,6 +3335,7 @@ func _try_salvage() -> void:
 
 func _on_dive() -> void:
 	if _title_active or dive.switching or actor_controller.is_bar_seated(): return
+	if not _journey_allows("diving"): return
 	if boat.starts_sailing():
 		hud.toast("先靠岸或停船再潜水")
 		return
@@ -3202,6 +3375,7 @@ func _on_focus_site(id: String) -> void:
 
 func _on_build_facility(id: String) -> void:
 	if Scope.minimal(): return
+	if not _journey_allows("storage"): return
 	var r: Dictionary = Economy.build_facility(id)
 	if r.ok:
 		hud.toast("建成 · %s" % r.name)
@@ -3266,6 +3440,7 @@ func _cancel_exhausted_rest() -> void:
 
 func _on_upgrade_ship() -> void:
 	if Scope.minimal(): return
+	if not _journey_allows("ship_upgrade"): return
 	var r: Dictionary = Economy.upgrade_ship()
 	if r.ok:
 		hud.toast("小船升到 Lv.%d" % int(r.level))
@@ -3294,7 +3469,7 @@ func _process(delta: float) -> void:
 	if not _exhausted_rest and not room_controller.busy and not sleep_cycle.busy and Economy.energy.is_empty():
 		_on_energy_exhausted()
 	if room_controller.busy or _exhausted_rest: return
-	sleep_cycle.advance(delta)
+	if not festivals.visiting(): sleep_cycle.advance(delta)
 	if sleep_cycle.busy:
 		if building_controller!=null and building_controller.active: building_controller.close()
 		return
@@ -3307,10 +3482,11 @@ func _process(delta: float) -> void:
 	_tick_first_days(delta, clock_snapshot)
 	_tick_neighbor_guide()
 	if building_controller!=null: building_controller.tick(delta)
+	weather_service.set_region(_weather_source())
 	weather_service.tick(delta)
 	if weather_view != null:
 		var weather_snapshot: Dictionary = weather_service.query()
-		weather_view.present(clock_snapshot,weather_snapshot,dive.active)
+		_present_sea_weather(clock_snapshot, weather_snapshot, delta)
 		# 连续时间仍驱动屋内日照；HUD 仅在显示文字改变时提交。
 		if daylight_rig != null:
 			daylight_rig.apply(clock_snapshot.hour)
@@ -3352,6 +3528,10 @@ func _process(delta: float) -> void:
 		if not _fishing_engaged and near_action.is_empty() and actor_controller.mode() in [0, 1, 2]:
 			var berth_denial := _formal_berth_result(actor_controller.mode() != 0)
 			prompt.unavailable_hint = str(berth_denial.get("reason", ""))
+			if is_instance_valid(coffehouse_gameplay) and actor_controller.mode() == 0 and _coffehouse_input_available() \
+					and coffehouse_gameplay.closed_nearby(player.global_position):
+				prompt.enabled = true
+				prompt.unavailable_hint = coffehouse_gameplay.CLOSED
 		prompt.update_from(interactor)
 	_update_pointer_ui()
 	_update_near_interaction(near_action)
@@ -3450,6 +3630,7 @@ func _setup_quick_tools() -> void:
 	quick_tools.context_query = _quick_tools_context
 	quick_tools.execute = _execute_quick_tool
 	quick_tools.notify = func(text: String): hud.toast(text)
+	quick_tools.option_enabled = func(feature: String) -> bool: return journey.is_unlocked(feature)
 	add_child(quick_tools)
 
 func _quick_tools_context() -> Dictionary:
@@ -3479,7 +3660,7 @@ func _execute_quick_tool(action_id: String) -> void:
 		"build":
 			if snapshot.context == "land": _on_click_command("craft")
 		"demolish":
-			if snapshot.context == "land": building_controller.open_demolition()
+			if snapshot.context == "land" and _journey_allows("craft"): building_controller.open_demolition()
 		"fish":
 			if snapshot.context != "boat": return
 			# Alt 环「钓鱼」= 抛竿。2026-12-10 起**必须**在钓点区域内：附近没有鱼影
@@ -3538,18 +3719,38 @@ func _setup_ladders() -> void:
 	bottom.attach(climb, top)
 	top.attach(climb, bottom)
 
+func _weather_source() -> String:
+	if room_service != null and room_service.inside: return "home_seabed"
+	var point: Vector3 = player.global_position if actor_controller.mode() == GameState.Mode.ASHORE else boat.global_position
+	return _dive_source_at(point)
+
+func _sea_weather_readout() -> Dictionary:
+	var reading: Dictionary = weather_service.query()
+	var region := preload("res://src/diving/dive_map_catalog.gd").get_map(reading.region)
+	reading.area_name = "阳光小屋" if reading.region == "home_seabed" else region.get("label", "外海")
+	return reading
+
+func _present_sea_weather(clock: Dictionary, snapshot: Dictionary, delta: float) -> void:
+	var hidden: bool = dive.active or (room_service != null and room_service.inside)
+	weather_view.present(clock, snapshot, hidden)
+	if daylight_rig != null: daylight_rig.set_sea_weather(snapshot, delta)
+	if water_node != null and water_node.has_method("set_sea_state"):
+		water_node.set_sea_state(snapshot, snapshot.wind_dir, _sea_home)
+
 func _setup_calendar() -> void:
 	var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/world_time.json"))
 	world_clock.configure(config.get("clock",{}))
 	world_clock.changed.connect(func(snapshot: Dictionary):
 		props.sync_population(snapshot,boat.position)
-		Economy.sunroom.set_calendar_day(int(snapshot.get("day", 1))))
+		Economy.sunroom.set_calendar_day(int(snapshot.get("day", 1)))
+		if daylight_rig != null and daylight_rig.season()!=snapshot.season:
+			daylight_rig.set_scene_context(snapshot.season, weather_service.kind))
 	Economy.fishery.observe(world_clock.query())
 	world_clock.changed.connect(Economy.fishery.observe)
 	if Scope.minimal():
 		Economy.daily.observe(world_clock.query())
 		world_clock.changed.connect(Economy.daily.observe)
-		Economy.daily.settled.connect(func(receipt: Dictionary): hud.toast("收货员已收走货物 · 瓶盖 +%d" % receipt.income if receipt.income>0 else "第 %d 天 · 新的一天，记得照料作物" % receipt.day,4.0))
+		Economy.daily.settled.connect(func(receipt: Dictionary): hud.toast("收货员已收走货物 · 瓶盖 +%d" % receipt.income if receipt.income>0 else "%s · 新的一天，记得照料作物" % world_clock.date_text(receipt.day),4.0))
 	weather_service.configure(_load_json("res://assets/data/weather.json"))
 	hud.calendar_query=world_clock.query
 	hud.weather_query=weather_service.query
@@ -3559,6 +3760,8 @@ func _setup_calendar() -> void:
 	add_child(layer)
 	weather_view = preload("res://src/weather/weather_presenter.gd").new()
 	layer.add_child(weather_view)
+	weather_view.mount_surface(self, WATER_LEVEL)
+	_sea_home = preload("res://src/diving/dive_grid.gd").CENTER
 	_calendar_label = hud.clock_label
 	_calendar_label.text = world_clock.query().text + " · " + weather_service.query().label
 	_setup_daylight()
@@ -3575,10 +3778,11 @@ func _setup_daylight() -> void:
 	# 水面会换方案，所以给的是查询而不是材质本身；换过之后装置自己重抄基准。
 	daylight_rig.capture(self, _active_water_mat)
 	# 分时段偏移按「季节 + 天气」分组：天气一变就换一套偏移，不用等面板开着。
-	daylight_rig.set_scene_context(daylight_rig.season(), weather_service.kind)
+	daylight_rig.set_scene_context(world_clock.query().season, weather_service.kind)
 	weather_service.changed.connect(func(_snapshot: Dictionary) -> void:
 		if daylight_rig != null:
-			daylight_rig.set_scene_context(daylight_rig.season(), weather_service.kind))
+			daylight_rig.set_scene_context(world_clock.query().season, weather_service.kind))
+	_present_sea_weather(world_clock.query(), weather_service.query(), 0.0)
 	daylight_rig.apply(world_clock.query().hour)
 
 func _setup_building() -> void:
@@ -3600,6 +3804,7 @@ func _setup_building() -> void:
 		preload("res://src/building/building_catalog.gd").starter_rows())
 	building.from_dict(building.empty_snapshot())
 	building.take_introduced_planters()
+	building.set_recipe_access(journey.recipe_access_reason)
 	building_world.configure(building,_zone_nodes.zone5,_zone_nodes.zone5.walk_areas[0],farm_field,_bind_constructed_plot,func():
 		navigation.invalidate()
 		props.ocean.invalidate()
@@ -3622,6 +3827,7 @@ func _setup_building() -> void:
 	building_controller=preload("res://src/building/building_controller.gd").new();add_child(building_controller)
 	building_controller.configure(building,building_world,cam,hud,Economy.inventory.all,actor_controller.cancel,
 		_construction_in_reach, _construction_actor_state)
+	building_controller.book.set_recipe_hint(journey.recipe_hint)
 	# 拆除（锤子）钮在屋里收起：房间里既有建造也没有可拆的东西，
 	# 一颗点不出任何结果的锤子只是噪声（2026-11-06 用户截图右上角那颗）。
 	building_controller.demolition.launcher_visibility_query=func(): return not _title_active and not get_tree().paused and not _exhausted_rest and not room_service.inside and (sleep_cycle==null or not sleep_cycle.busy) and building_controller.active and actor_controller.mode()!=3
@@ -3637,7 +3843,11 @@ func _construction_in_reach(request: Dictionary) -> bool:
 	var origin: Vector3 = boat.global_position if afloat else player.global_position
 	var local: Vector3 = origin - catalog.ORIGIN
 	var distance: float = catalog.rect_distance(catalog.footprint_rect(request), Vector2(local.x, local.z))
-	return distance <= (3.0 if afloat else 2.0) and absf(local.y - catalog.elevation(request)) <= 3.1
+	if distance > (3.0 if afloat else 2.0): return false
+	if absf(local.y - catalog.elevation(request)) <= 3.1: return true
+	if afloat: return false
+	var support: Dictionary = building.row(str(request.get("support","")))
+	return preload("res://src/building/assembly_rules.gd").reachable_from_below(request,support,local.y)
 
 func _construction_actor_state() -> Dictionary:
 	var mode: int = actor_controller.mode()
@@ -3740,11 +3950,21 @@ func _validate_building_world(snapshot: Dictionary) -> String:
 	# clock, never against the already-running world clock.
 	var dive_error: String = dive.validate_snapshot(snapshot.get("dive", {}), snapshot.get("time", {}))
 	if dive_error != "": return dive_error
-	return validate_world_state(snapshot.game,snapshot.building.instances,bool(snapshot.economy.get("fishery",{}).get("unlocked",false)))
+	var party_error := festivals.Festivals.validate(snapshot.festivals,int(snapshot.time.day))
+	if party_error!="": return party_error
+	var ranch_error: String = ranch.Service.validate(snapshot.ranch, int(snapshot.time.day))
+	if ranch_error != "": return ranch_error
+	var host_error: String = ranch.Service.validate_host(snapshot.ranch, snapshot.building.instances)
+	if host_error != "": return host_error
+	return validate_world_state(snapshot.game, snapshot.building.instances,
+		bool(snapshot.economy.get("fishery",{}).get("unlocked",false)), snapshot.ranch.completed,
+		int(snapshot.ranch.get("grove",{}).get("stage",0)))
 
 func _setup_npc_systems() -> void:
 	# NPC 与商店仍各自持有业务，Main 只注入端口与转发公开事件。
 	shop_service.configure(Economy.inventory)
+	Economy.farm.set_crop_access(journey.crop_access_reason)
+	shop_service.set_crop_access(Economy.farm.crop_access_reason)
 	hud.shop_query = _legacy_shop_snapshot
 	hud.shop_buy = _legacy_shop_buy
 	hud.seed_outlets = shop_service.seed_outlets
@@ -3792,6 +4012,9 @@ func _setup_npc_systems() -> void:
 		# 霓虹花园屋顶：船员站在派生屋顶面上，不能复用花园桥那一个站点。
 		get_node_or_null("World/SeaStructures/neon_garden_quarter/RoofNpcStations")])
 	npc_world_presenter.configure(npc_service, anchor_hub, _npc_world_query, _on_npc_interaction_requested)
+	npc_world_presenter.setup_gardener(stations)
+	npc_world_presenter.setup_barista(get_node_or_null("World/SeaStructures/coffehouse/BaristaStand") as Marker3D,
+		_coffehouse_world_query, _coffehouse_presence_allowed)
 	if hud.dialogue == null:
 		hud.dialogue = preload("res://src/ui/character_dialogue.gd").new()
 		hud.add_child(hud.dialogue)
@@ -3806,8 +4029,9 @@ func _setup_coffehouse() -> void:
 	coffehouse_gameplay = preload("res://src/interaction/coffehouse_gameplay.gd").new()
 	coffehouse_gameplay.name = "CoffehouseGameplay"
 	facility.add_child(coffehouse_gameplay)
-	coffehouse_gameplay.bind(facility, actor_controller, hud.dialogue, _coffehouse_input_available,
-		_coffehouse_world_query, _coffehouse_presence_allowed)
+	coffehouse_gameplay.bind(facility, npc_world_presenter.actor(coffehouse_gameplay.BARISTA_ID),
+		actor_controller, hud.dialogue, _coffehouse_input_available,
+		_coffehouse_world_query, _coffehouse_presence_allowed, world_clock)
 	coffehouse_gameplay.modal_changed.connect(_on_npc_modal_changed)
 
 func _coffehouse_world_query() -> Dictionary:
@@ -3821,10 +4045,14 @@ func _coffehouse_presence_allowed() -> bool:
 	return not _title_active and not room_service.inside and not dive.active and not dive.switching
 
 func _coffehouse_input_available() -> bool:
+	if not journey.is_unlocked("coffeehouse"): return false
 	return _surface_has_focus and _coffehouse_presence_allowed() and not get_tree().paused \
 		and not input_blocked() and not building_controller.active
 
 func _activate_coffee_action(action: Dictionary) -> void:
+	if not journey.is_unlocked("coffeehouse"):
+		hud.toast(journey.lock_reason("coffeehouse"))
+		return
 	if not _coffehouse_input_available(): return
 	var result: Dictionary
 	if action.kind == "coffee_stand":
@@ -3833,6 +4061,9 @@ func _activate_coffee_action(action: Dictionary) -> void:
 		var spot: Node3D = action.get("node")
 		if not is_instance_valid(spot): return
 		result = spot.interact(interactor)
+		if result.get("event") == "bar_seated" and _surface_movement_held():
+			# 入座前按住的方向不能让角色下一帧直接起身。
+			_boat_wait_for_neutral = true
 	interactor.require_release()
 	if result.has("blocked"): hud.toast(str(result.blocked))
 	if prompt != null: prompt.focus_changed(null)
@@ -3905,10 +4136,12 @@ func _npc_world_query() -> Dictionary:
 	return snapshot
 
 func _npc_owned_modal() -> bool:
+	if ranch.modal_active(): return true
 	if receiver.visible and receiver.is_inside_tree(): return true
 	return (is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking()) or (npc_world_presenter != null and npc_world_presenter.is_modal()) or (shop_panel != null and shop_panel.is_open()) or (npc_career_panel != null and npc_career_panel.is_open()) or (_npc_previous_modal_query.is_valid() and _npc_previous_modal_query.call())
 
 func _npc_close_modal() -> void:
+	if ranch.modal_active(): ranch.close_modal(); return
 	if receiver.visible: receiver.close(); return
 	if is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking(): coffehouse_gameplay.close_dialogue()
 	elif shop_panel != null and shop_panel.is_open(): shop_panel.close()
@@ -3917,6 +4150,7 @@ func _npc_close_modal() -> void:
 	elif _npc_previous_modal_close.is_valid(): _npc_previous_modal_close.call()
 
 func _npc_modal_input(event: InputEvent) -> bool:
+	if ranch.modal_active(): return ranch.handle_input(event)
 	if receiver.visible: return false # receiver owns its key events
 	if event is InputEventKey and is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking():
 		if _surface_movement_held(): _boat_wait_for_neutral = true
@@ -4016,15 +4250,34 @@ func _npc_counter_tip(shop_id: String, npc_id: String) -> String:
 		if shop.id == shop_id and shop.vendor_npc_id == npc_id: return npc_careers.counter_tip(shop)
 	return ""
 
+func _shop_feature(shop_id: String) -> String:
+	return "shop_flower" if shop_id == "shop_flower" else "shop_general"
+
+func _open_journey_shop(shop_id: String, npc_id := "") -> Dictionary:
+	var feature := _shop_feature(shop_id)
+	if not _journey_allows(feature): return {"ok": false, "reason": journey.lock_reason(feature)}
+	if npc_id == "": return shop_panel.open_shop(shop_id)
+	return shop_panel.open_shop(shop_id, npc_id)
+
 func _on_npc_vendor_requested(npc_id: String, shop_id: String) -> void:
 	var row: Dictionary = NpcCatalog.get_npc(npc_id)
 	if shop_id.is_empty() or row.get("shop_id", "") != shop_id: return
 	npc_world_presenter.cancel_session()
 	if npc_career_panel != null: npc_career_panel.close()
-	var opened: Dictionary = shop_panel.open_shop(shop_id, npc_id)
+	var opened: Dictionary = _open_journey_shop(shop_id, npc_id)
 	if not opened.ok: hud.toast(opened.reason)
 
+func _career_feature(action_id: String) -> String:
+	match action_id:
+		"ship": return "ship_upgrade"
+		"salvage": return "salvage"
+		"building": return "home_expand"
+		"archive": return "archive"
+	return ""
+
 func _on_npc_career_requested(npc_id: String, action_id: String) -> void:
+	var feature := _career_feature(action_id)
+	if feature != "" and not _journey_allows(feature): return
 	var result: Dictionary = npc_career_panel.open_service(npc_id, action_id)
 	if result.ok: _on_npc_modal_changed(true)
 	else: hud.toast(result.reason)
@@ -4032,6 +4285,13 @@ func _on_npc_career_requested(npc_id: String, action_id: String) -> void:
 func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
 	if _title_active or get_tree().paused or save_registry.is_busy() or sleep_cycle.busy or dive.active:
 		return {"ok":false, "reason":"现在不便办理，请稍后再试。"}
+	var feature := _career_feature(action_id)
+	if feature != "" and not journey.is_unlocked(feature):
+		return {"ok": false, "reason": journey.lock_reason(feature)}
+	if action_id == "archive" and not journey.is_unlocked("archive"):
+		return {"ok": false, "reason": journey.lock_reason("archive")}
+	if action_id == "salvage" and not journey.is_unlocked("salvage"):
+		return {"ok": false, "reason": journey.lock_reason("salvage")}
 	var result: Dictionary = npc_careers.execute(action_id, command, npc_career_panel.panel_snapshot(), _visit_destination)
 	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship", "repair_confirm", "sell_confirm"]: save_game("", true)
 	return result
@@ -4040,11 +4300,15 @@ func _visit_destination(id: String, command: Dictionary) -> Dictionary:
 	npc_career_panel.close()
 	var result := {"ok":true}
 	match id:
-		"shop_general", "shop_flower": result = shop_panel.open_shop(id)
+		"shop_general", "shop_flower": result = _open_journey_shop(id)
 		"open_plant": hud.open_tab("plant")
 		"open_building": _on_click_command("craft")
-		"replay_event": result = npc_world_presenter.read_archive(command.event_id)
+		"replay_event":
+			if not _journey_allows("archive"): return {"ok": false, "reason": journey.lock_reason("archive")}
+			result = npc_world_presenter.read_archive(command.event_id)
+			if result.get("ok", false): _complete_journey_task("archive")
 		"open_events":
+			if not _journey_allows("archive"): return {"ok": false, "reason": journey.lock_reason("archive")}
 			result = npc_world_presenter.open_npc(command.npc_id)
 			if result.ok: result = npc_world_presenter.panel.session.command("events")
 		_: result = {"ok":false, "reason":"没有这项服务。"}
@@ -4212,11 +4476,59 @@ func _keepsake_pocket_command(id: String, command: String) -> Dictionary:
 		result.message = message
 	return result
 
+func _setup_ranch() -> void:
+	add_child(ranch)
+	ranch.configure(_zone_nodes.rooftop_ranch, hud, {
+		"crop_access":journey.crop_access_reason,
+		"grove_view":func():
+			var at: Vector3 = player.global_position
+			return Vector4(at.x,at.y,at.z,world_clock.seconds/3600.0),
+		"day":func(): return world_clock.day,
+		"allowed":func(): return journey.is_unlocked("ranch"),
+		"craft":func(): return journey.is_unlocked("craft"),
+		"at_desk":func(): return _land_reach_reason(_zone_nodes.rooftop_ranch.get_node("RepairPrompts/construction")) == "",
+		"roof_ready":func(id: String):
+			var row: Dictionary = building.row(id)
+			return row.get("kind","") == "roof_flat_5x5" and row.left <= 0,
+		"count":Economy.inventory.count, "can_add":Economy.inventory.can_add,
+		"exchange":Economy.inventory.exchange}, Economy.farm.crop_definitions())
+	hud.owned_modal_dim_query = func(): return ranch.panel.visible
+	ranch.repaired.connect(_complete_journey_task.bind("ranch"))
+	ranch.roots_set.connect(journey.found_in_attic)
+	ranch.notice.connect(hud.toast)
+	ranch.modal_changed.connect(func(active: bool):
+		_on_npc_modal_changed(active)
+		_set_hud_close_visible(not active or ranch.story.observing()))
+	add_child(home_projects)
+	home_projects.configure(building_controller, ranch, _zone_nodes.rooftop_ranch, Economy.fishery, {
+		"unlocked":journey.is_unlocked, "count":Economy.inventory.count, "near":func(spot): return _land_reach_reason(spot) == "",
+		"fish_spot":func(): return _fishery_harvest if Economy.fishery.unlocked else trade_board,
+		"upgrade":func(): hud.open_aqua_upgrade(_upgrade_fishery),
+		"collect":_harvest_fishery})
+	save_registry.restored.connect(home_projects.refresh)
+	world_clock.day_changed.connect(func(_day): home_projects.refresh())
+	hud.ranch_query = ranch.card
+	hud.ranch_letter_requested.connect(home_projects.read_letter)
+	npc_world_presenter.ranch_requested.connect(ranch.greet)
+	ranch.story.introduced.connect(_unlock_for_npc.bind("npc_xiaoman"))
+	hud.gardener_letter_requested.connect(ranch.greet)
+	journey.changed.connect(ranch.refresh)
+	world_clock.day_changed.connect(ranch.new_day)
+
+	add_child(festivals)
+	festivals.configure(_zone_nodes.rooftop_ranch,_zone_nodes.zone1,water_node,world_clock,ranch.story,hud,_festival_available,ranch.service)
+	save_registry.restored.connect(festivals.refresh)
+
+func _festival_available() -> bool:
+	return not _title_active and not sleep_cycle.busy and not dive.active and not dive.switching \
+		and not room_service.inside and not room_controller.busy and not building_controller.active \
+		and not get_tree().paused and not save_registry.is_restoring() and not ranch.modal_active()
+
 func _setup_save_registry() -> void:
 	save_registry.busy_query = func():
 		# 登记和还权两笔保存都在 story 之外；床边和门前只是临时演出站位。
 		return (arrival_flow != null and arrival_flow.phase == "story") or first_days.busy() \
-			or dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() \
+			or ranch.busy() or dive.active or dive.switching or Economy.daily.is_settling() or Economy.is_busy() \
 			or npc_service.is_busy() or npc_careers.is_busy() or tide_post.is_busy() or keepsake_repairs.is_busy() or props.is_busy() or keepsakes.is_busy() or sleep_cycle.busy \
 			or room_controller.busy or _exhausted_rest or building.busy() or actor_controller.climbing()
 	var schemas: Dictionary = preload("res://src/save/save_schema.gd").schemas()
@@ -4224,6 +4536,11 @@ func _setup_save_registry() -> void:
 	save_registry.register("first_days",first_days.to_dict,first_days.from_dict,schemas.first_days,first_days.to_dict(),first_days.validate,[first_days])
 	save_registry.register("tide_post", tide_post.to_dict, tide_post.from_dict, schemas.tide_post,
 		tide_post.to_dict(), tide_post.validate, [tide_post])
+	if is_instance_valid(coffehouse_gameplay):
+		save_registry.register("cafe", coffehouse_gameplay.story_progress, coffehouse_gameplay.restore_stories,
+			schemas.cafe, {"next_story": 0})
+	save_registry.register("progress", journey.to_dict, journey.from_dict, schemas.progress,
+		preload("res://src/goals/journey_progress.gd").fresh(), journey.validate, [journey])
 	save_registry.register("ninth_picture", ninth_picture.to_dict, ninth_picture.from_dict, schemas.ninth_picture,
 		ninth_picture.to_dict(), ninth_picture.validate, [ninth_picture])
 	save_registry.snapshot_validator = _validate_building_world
@@ -4234,6 +4551,10 @@ func _setup_save_registry() -> void:
 		var sources: Array = owner.snapshot_event_sources() if owner.has_method("snapshot_event_sources") else [owner]
 		var validator: Callable = Callable(self, "_validate_dive_snapshot") if id == "dive" else Callable()
 		save_registry.register(id,owner.to_dict,owner.from_dict,schemas[id],owner.to_dict(),validator,sources)
+	# The shoot depends on the restored calendar. The deck must exist before placing the actor.
+	save_registry.register("festivals",festivals.events.to_dict,festivals.events.from_dict,schemas.festivals,{})
+	save_registry.register("ranch", ranch.service.to_dict, ranch.restore, schemas.ranch,
+		ranch.Service.empty(), Callable(), [ranch.service])
 	save_registry.register("game",capture_world_state,restore_world_state,schemas.game,capture_world_state(),Callable(),[GameState])
 	save_registry.register("room",room_service.to_dict,room_service.from_dict,schemas.room,room_service.to_dict(),room_service.validate_snapshot,[room_service])
 	save_registry.register("npc",npc_service.to_dict,npc_service.from_dict,schemas.npc,npc_service.to_dict(),npc_service.validate_snapshot,[npc_service])
@@ -4345,6 +4666,7 @@ func _after_restore() -> void:
 	Economy.sunroom.set_calendar_day(int(world_clock.day))
 	Economy.publish_restored()
 	# NPC movement/visual refresh is intentionally deferred until the world has restored.
+	ranch.close_modal()
 	if shop_panel != null: shop_panel.close()
 	if npc_career_panel != null: npc_career_panel.close()
 	if npc_world_presenter != null: npc_world_presenter.refresh_after_restore()
@@ -4360,21 +4682,27 @@ func _after_restore() -> void:
 		# 室外内容仍处于进屋时的隐藏状态；在这里恢复。
 		room_controller.resync_outside()
 	hud.refresh_after_restore()
+	_after_journey_changed()
 	_sync_restored_consumers()
 	# 所有 owner 和投影恢复完毕才续接，不在 Energy.from_dict 重放 exhausted。
 	if Economy.energy.is_empty(): _on_energy_exhausted()
 
 ## 只刷新表现消费者，不重发 clock.changed / weather.changed 触发经营结算。
 func _sync_restored_consumers() -> void:
+	weather_service.set_region(_weather_source(), true)
 	var clock: Dictionary = world_clock.query()
 	var weather: Dictionary = weather_service.query()
+	if weather_view != null: _present_sea_weather(clock, weather, 0.0)
 	if bird_root != null: bird_root.set_hour(float(clock.hour))
 	for node in find_children("*", "Node", true, false):
-		if node.get_script() == GullFlockScript: node.set_hour(float(clock.hour))
+		if node.get_script() == GullGroupScript:
+			if node.get_parent() == null or node.get_parent().get_script() != GullGroupScript:
+				node.set_hour(float(clock.hour))
+		elif node.get_script() == GullFlockScript and (node.get_parent() == null or node.get_parent().get_script() != GullGroupScript):
+			node.set_hour(float(clock.hour))
 	if daylight_rig != null:
-		daylight_rig.set_scene_context(daylight_rig.season(), str(weather.kind))
+		daylight_rig.set_scene_context(clock.season, str(weather.kind))
 		daylight_rig.apply(float(clock.hour))
-	if weather_view != null: weather_view.present(clock, weather, dive.active)
 	if _calendar_label != null: _calendar_label.text = str(clock.text) + " · " + str(weather.label)
 
 
@@ -4401,7 +4729,7 @@ func _exit_tree() -> void:
 	save_registry.clear()
 	navigation.shape_query = Callable()
 
-func validate_world_state(data: Dictionary, layout: Variant = null, fishery_state: Variant = null) -> String:
+func validate_world_state(data: Dictionary, layout: Variant = null, fishery_state: Variant = null, repairs: Array = [], grove_stage := 0) -> String:
 	var landing: String=str(data.get("landing","main"))
 	if building_access!=null and building_access.is_dynamic(landing):
 		if str(data.get("zone",""))!="zone5":
@@ -4424,6 +4752,9 @@ func validate_world_state(data: Dictionary, layout: Variant = null, fishery_stat
 		if not supported and zone_id == "zone5" and landing == "main" and layout != null:
 			var old_park: Array = data.get("boat", [])
 			supported = old_park.size() == 4 and _is_retired_workshop_park(old_park) and preload("res://src/building/building_catalog.gd").was_on_previous_starter(point)
+		if not supported and zone_id == "rooftop_ranch":
+			supported = _zone_nodes.rooftop_ranch.supports_saved(point, repairs) \
+				or (grove_stage>0 and ranch.garden.deck.supports_saved(point))
 		if not supported and zone_id == "zone1" and _fishery_visual != null and fishery_state != null and bool(fishery_state) != Economy.fishery.unlocked:
 			supported = _fishery_visual.supports(point, bool(fishery_state))
 		if not supported: return "Saved player is outside walkable ground"
@@ -4645,7 +4976,12 @@ func _setup_avatar() -> void:
 	avatar_session.stage_world=Callable(self,"_set_creation_world_hidden")
 	avatar_session.curtain=sleep_curtain
 	add_child(avatar_session)
-	avatar_session.first_save = first_days.commit_traveler
+	avatar_session.first_save = func(save: Callable) -> Dictionary:
+		var before_journey: Dictionary = journey.to_dict()
+		journey.begin_new_journey()
+		var result: Dictionary = first_days.commit_traveler(save)
+		if not result.get("ok", false): journey.from_dict(before_journey)
+		return result
 	avatar_session.finished.connect(func(saved: bool):
 		if avatar_session.first_creation: return
 		_resume_after_avatar_or_title()
@@ -4794,6 +5130,21 @@ func _setup_first_days() -> void:
 	Economy.fishing.resolved.connect(first_days.landed_fish)
 	props.collected.connect(first_days.collected)
 	dive.exited.connect(func(): first_days.mark("surface"))
+	# SEA-QUEST-R09：主线随行解锁。只读各所有者公开事件，不改其规则或结算。
+	npc_service.first_conversation_finished.connect(func(id: String) -> void: _unlock_for_npc(id))
+	tide_post.letter_sent.connect(func(id: String) -> void: _unlock_for_letter(id))
+	if is_instance_valid(coffehouse_gameplay):
+		coffehouse_gameplay.conversation_finished.connect(func() -> void: _unlock_for_letter("order"))
+	journey.garden_letter.connect(tide_post.garden_note)
+	Economy.farm.watered.connect(journey.tended)
+	Economy.farm.harvested.connect(journey.gathered)
+	Economy.daily.settled.connect(journey.sold_crops)
+	dive.catch_returned.connect(journey.came_ashore)
+	building.completed.connect(func(id: String):
+		journey.built_piece(str(building.row(id).get("kind",""))))
+	journey.changed.connect(_after_journey_changed)
+	_setup_journey_tasks()
+	_after_journey_changed()
 
 func _story_entered_home() -> void:
 	if not save_registry.is_restoring() and room_service.inside:
@@ -5015,7 +5366,7 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 			# 背包里有种子就一定弹二级：选哪一包、还剩几包，必须由玩家确认。
 			# 以前「只有一种就直接种」会让手里拿着三包生菜的人点一下就没得选，
 			# 也看不出刚才种掉的是哪一包。
-			options.append({"id":"plant","icon":"plant","label":"种植","blocked":access if access!="" else ("背包里没有种子，可到商店购买" if owned.is_empty() else ""),"command":func(): _open_seed_bubbles(spot, screen)})
+			options.append({"id":"plant","icon":"plant","label":"种植","blocked":access if access!="" else (Economy.farm.empty_seed_hint() if owned.is_empty() else ""),"command":func(): _open_seed_bubbles(spot, screen)})
 			# 空地才摆出「浇水 / 收获」两颗灰项，说明这格还能做什么。
 			options.append({"id":"water","icon":"water","label":"浇水","blocked":access if access!="" else "种下种子后再浇水"})
 			options.append({"id":"harvest","icon":"harvest","label":"收获","blocked":access if access!="" else "还没有成熟的作物"})
@@ -5037,6 +5388,7 @@ func _open_spot_bubbles(spot: Node3D, screen: Variant = Vector2.INF) -> void:
 				options.append({"id":"enrich","icon":"plant","label":"施营养泥","caption":"施营养泥 ×1",
 					"command":func(): _queue_plot_action(spot,"enrich","")})
 	elif spot == _fishery_harvest or spot == trade_board:
+		if not _journey_allows("fishery"): return
 		if spot == _fishery_harvest:
 			options.append({"id":"harvest","icon":"fish","label":"收获鱼类","caption":"收获 ×%d" % Economy.fishery.pending,
 				"blocked":Economy.fishery.harvest_reason(),"command":func(): _interact_here(spot,_harvest_fishery)})
@@ -5064,6 +5416,8 @@ func _land_reach_reason(spot: Node3D) -> String:
 	if not is_instance_valid(spot) or actor_controller.mode() != GameState.Mode.ASHORE:
 		return "请先上岸"
 	if spot.get_meta("coffehouse_action", false):
+		if not journey.is_unlocked("coffeehouse"): return journey.lock_reason("coffeehouse")
+		if not coffehouse_gameplay.is_open(): return coffehouse_gameplay.CLOSED
 		if actor_controller.is_bar_seated():
 			return "" if spot.can_interact() else "请先从吧凳起身"
 		return "" if spot.can_interact() and interactor.is_within_reach(spot) else "请先到吧台座位外侧"
@@ -5073,7 +5427,7 @@ func _land_reach_reason(spot: Node3D) -> String:
 
 func _owned_seeds() -> Array:
 	var result: Array=[]
-	for id in Economy.farm.crop_definitions():
+	for id in Economy.farm.available_crops():
 		if Economy.inventory.count(str(Economy.farm.crop_def(id).seed))>0: result.append(id)
 	return result
 
@@ -5212,6 +5566,7 @@ func _close_owned_modals() -> void:
 	if receiver.visible: receiver.close()
 	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.close_dialogue()
 	if is_instance_valid(room_decoration): room_decoration.close()
+	ranch.close_modal()
 	if shop_panel != null: shop_panel.close()
 	if npc_career_panel != null: npc_career_panel.close()
 	if npc_world_presenter != null: npc_world_presenter.cancel_session()

@@ -408,6 +408,7 @@
         "godot/assets/data/items.json"
       ],
       "verification": [
+        "visual-seabed-materials",
         "visual-corner-notebook",
         "management",
         "minimum-loop",
@@ -554,7 +555,10 @@
         "visual-building-ui-unified",
         "keyboard-building",
         "visual-keyboard-building",
-        "building-scale-reference"
+        "building-scale-reference",
+        "home-projects",
+        "canopy",
+        "visual-canopy"
       ]
     },
     {
@@ -709,6 +713,9 @@
       "owner": "DiveSession / DiveAir / Shared DiveRuntimeController / Map适配器",
       "code_paths": [
         "godot/src/diving",
+        "scripts/build_offshore_whiteboxes.py",
+        "godot/tools/record_offshore.gd",
+        "godot/tests/test_offshore_grid.gd",
         "godot/scenes/underwater",
         "godot/shaders/fish_swim.gdshader",
         "godot/shaders/seaweed_card.gdshader",
@@ -763,6 +770,8 @@
         "godot/shaders/uw_common.gdshaderinc"
       ],
       "verification": [
+        "seabed-materials",
+        "visual-seabed-materials",
         "visual-first-dive",
         "visual-reef-trip",
         "visual-capture-outfit",
@@ -784,6 +793,8 @@
         "visual-sunroom-seaweed-wall",
         "visual-sunroom-seaweed-kinds",
         "visual-sunroom-seaweed-layout",
+        "offshore-grid",
+        "visual-offshore",
         "dive-maps",
         "visual-dive-maps",
         "sunroom-underwater",
@@ -797,7 +808,6 @@
         "dive-progression",
         "tide-post",
         "visual-tide-post-video",
-        "seabed-materials",
         "visual-sand-match",
         "visual-seabed-polish-video"
       ]
@@ -1060,6 +1070,9 @@
         "godot/src/interaction/barista_interactable.gd"
       ],
       "verification": [
+        "season-festivals",
+        "visual-four-seasons",
+        "npc-visits",
         "npc-shop",
         "npc-rules",
         "npc-world",
@@ -1100,10 +1113,14 @@
       "status": "implemented",
       "owner": "WorldClock",
       "code_paths": [
+        "godot/tests/test_season_festivals.gd",
+        "godot/tools/record_four_seasons.gd",
         "godot/src/time/world_clock.gd",
         "godot/assets/data/world_time.json"
       ],
       "verification": [
+        "season-festivals",
+        "visual-four-seasons",
         "visual-corner-notebook",
         "framework-modules",
         "framework-integration",
@@ -1245,13 +1262,90 @@
       "owner": "WeatherService / WeatherPresenter",
       "code_paths": [
         "godot/src/weather",
-        "godot/assets/data/weather.json"
+        "godot/assets/data/weather.json",
+        "godot/shaders/sea_rain.gdshader",
+        "godot/tests/test_sea_weather.gd",
+        "godot/tools/record_sea_weather.gd"
       ],
       "verification": [
         "framework-modules",
         "framework-integration",
         "daylight",
+        "sea-weather",
+        "visual-sea-weather",
         "visual-weather"
+      ]
+    },
+    {
+      "feature_id": "SEA-RANCH",
+      "name": "楼顶花园、修复与宠物",
+      "group": "经营",
+      "dependencies": [
+        "SEA-QUEST",
+        "SEA-WORLD",
+        "SEA-BUILDING",
+        "SEA-FARM",
+        "SEA-AQUA",
+        "SEA-INVENTORY",
+        "SEA-TIME",
+        "SEA-SAVE",
+        "SEA-UI"
+      ],
+      "spec": "docs/features/ranch/spec.md",
+      "ledger": "docs/features/ranch/ledger.md",
+      "status": "implemented",
+      "owner": "RanchService 持有修复、批次、鸟巢和花园阶段，RanchController 与 HomeProjects 连接屋顶、笔记和建造手册",
+      "code_paths": [
+        "godot/src/facilities/season_gathering.gd",
+        "godot/src/facilities/season_feast.gd",
+        "godot/src/facilities/season_table.gd",
+        "godot/src/facilities/ranch_service.gd",
+        "godot/src/facilities/ranch_controller.gd",
+        "godot/src/facilities/rooftop_ranch_zone.gd",
+        "godot/src/facilities/rooftop_ranch_repair_prompt.gd",
+        "godot/src/ui/ranch_panel.gd",
+        "godot/tests/test_ranch_life.gd",
+        "godot/tools/record_ranch_life.gd",
+        "godot/src/building/home_projects.gd",
+        "godot/src/facilities/rooftop_pet_view.gd",
+        "godot/tests/test_home_projects.gd",
+        "godot/tests/home_roof_fixture.gd",
+        "godot/tools/record_home_projects.gd",
+        "godot/src/building/ui/grove_page.gd",
+        "godot/src/facilities/grove_view.gd",
+        "godot/src/facilities/grove_geometry.gd",
+        "godot/src/facilities/grove_seabirds.gd",
+        "godot/src/facilities/grove_story.gd",
+        "godot/src/facilities/grove_foliage.gdshader",
+        "godot/tests/test_canopy.gd",
+        "godot/tests/test_grove_season.gd",
+        "godot/tools/record_canopy.gd",
+        "godot/src/facilities/grove_deck.gd",
+        "godot/src/facilities/grove_colony.gd",
+        "godot/src/facilities/grove_cats.gd",
+        "godot/src/facilities/grove_letters.gd",
+        "godot/src/facilities/grove_porch.gd",
+        "godot/src/facilities/grove_trellis.gd",
+        "godot/tests/test_grove_deck.gd",
+        "godot/src/ui/project_icon.gd",
+        "godot/src/facilities/season_menu.gd",
+        "godot/src/facilities/festival_garlands.gd"
+      ],
+      "verification": [
+        "season-festivals",
+        "visual-four-seasons",
+        "ranch-life",
+        "rooftop-ranch",
+        "rooftop-ranch-safety",
+        "journey",
+        "save-reset",
+        "visual-ranch-life-video",
+        "home-projects",
+        "visual-home-projects-video",
+        "canopy",
+        "grove-season",
+        "visual-canopy",
+        "grove-deck"
       ]
     },
     {
@@ -1300,13 +1394,17 @@
       "spec": "docs/features/quest/spec.md",
       "ledger": "docs/features/quest/ledger.md",
       "status": "partial",
-      "owner": "TidePost / 生活来信与首单、NinthPicture / 第一卷手记（Main 装配）",
+      "owner": "JourneyProgress / 主线随行解锁与入门小任务、TidePost / 生活来信与首单、NinthPicture / 第一卷手记（Main 装配）",
       "code_paths": [
         "godot/src/goals/ninth_picture.gd",
         "godot/src/goals/return_ticket.gd",
         "godot/src/ui/notebook_data.gd",
         "godot/src/bootstrap/main.gd",
-        "godot/src/goals/tide_post.gd"
+        "godot/src/goals/tide_post.gd",
+        "godot/src/goals/journey_progress.gd",
+        "godot/tests/test_journey_progress.gd",
+        "godot/src/ui/hud.gd",
+        "godot/src/quick_tools/quick_tools.gd"
       ],
       "verification": [
         "ninth-picture",
@@ -1318,7 +1416,9 @@
         "visual-keepsake-story-video",
         "tide-post",
         "keepsake-buyer",
-        "visual-tide-post-video"
+        "visual-tide-post-video",
+        "journey",
+        "visual-journey-unlock-video"
       ]
     },
     {
@@ -1339,6 +1439,8 @@
         "godot/src/ui/tide_receiver.gd"
       ],
       "verification": [
+        "season-festivals",
+        "visual-four-seasons",
         "first-days",
         "return-ticket",
         "visual-return-ticket",
@@ -1379,6 +1481,11 @@
         "visual-recipe-cards",
         "coffehouse-gameplay",
         "visual-coffehouse",
+        "ranch-life",
+        "home-projects",
+        "canopy",
+        "visual-ranch-life-video",
+        "visual-canopy",
         "tide-post",
         "visual-tide-post-video"
       ]
@@ -1430,13 +1537,17 @@
       "status": "partial",
       "owner": "PlantField / Birds / VegetationWindController / VegetationPatch / ProtonScatter authoring",
       "code_paths": [
+        "godot/shaders/summer_jellies.gdshader",
         "godot/src/ambient",
         "godot/scenes/plants",
         "godot/addons/proton_scatter",
         "godot/scenes/vegetation_authoring",
-        "godot/shaders/coffehouse_breeze.gdshader"
+        "godot/shaders/coffehouse_breeze.gdshader",
+        "godot/src/ambient/festival_flotilla.gd"
       ],
       "verification": [
+        "season-festivals",
+        "visual-four-seasons",
         "plant-authoring",
         "decorations",
         "visual-decorations",
@@ -1475,6 +1586,9 @@
         "godot/src/save"
       ],
       "verification": [
+        "season-festivals",
+        "canopy",
+        "grove-season",
         "first-days",
         "return-ticket",
         "onboarding",
@@ -1640,15 +1754,17 @@
       "spec": "docs/features/tool/spec.md",
       "ledger": "docs/features/tool/ledger.md",
       "status": "implemented",
-      "owner": "ColorGradePanel（入口）/ TestToolsPage（页面）；状态仍归 SEA-INVENTORY、SEA-TIME、SEA-WEATHER、SEA-ENERGY",
+      "owner": "ColorGradePanel（入口）/ TestToolsPage（页面）；状态仍归 SEA-INVENTORY、SEA-TIME、SEA-WEATHER、SEA-ENERGY、SEA-QUEST",
       "code_paths": [
+        "godot/src/debug/sea_weather_page.gd",
         "godot/src/debug/test_tools_page.gd",
         "godot/src/rendering/color_grade_panel.gd",
         "godot/src/bootstrap/main.gd",
         "godot/tests/test_test_tools.gd"
       ],
       "verification": [
-        "test-tools"
+        "test-tools",
+        "journey"
       ]
     },
     {

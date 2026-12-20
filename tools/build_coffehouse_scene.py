@@ -126,6 +126,9 @@ def main():
     instances=cat['instances']; keys=sorted(c['asset_key'] for c in manifest['components'])
     assert cat['version']==manifest['version']==plan['version']==version
     assert len(instances)==64 and len(keys)==50 and cat['coordinate_mapping']=='(x,y,z)->(x,z,-y)'
+    removed_instances=['%s_%03d'%(row['asset_key'],int(row['instance_index'])) for row in instances
+                       if '%s_%03d'%(row['asset_key'],int(row['instance_index'])) in set(plan.get('runtime_revision',{}).get('removed_instances',[]))]
+    runtime_instances=[row for row in instances if '%s_%03d'%(row['asset_key'],int(row['instance_index'])) not in set(removed_instances)]
     deck,low=walk['deck_top'],walk['platform_top']
     assert abs(walk['body_radius']-.22)<1e-6
     rw=walk['ramp']
@@ -148,11 +151,13 @@ def main():
             'dock_center_x':walk.get('dock_center_x',1.35),'dock_outer_z':walk.get('dock_outer_z',3.44),
             'collision_suffix':collision_suffix,'instances':[]}
     for c in manifest['components']: stage_component(candidate,version,c)
-    for inst in instances:
+    for inst in runtime_instances:
         key=inst['asset_key']
         layout['instances'].append({'node':'%s_%03d'%(key,inst['instance_index']),
             'asset_key':key,'group':group_of(key),'basis':godot_basis(inst['rotation_quaternion_wxyz'],inst['scale']),
             'origin':list(godot(*inst['position_m']))})
+    if removed_instances:
+        layout['runtime_removed_instances']=removed_instances
     # When authoring, the previous collision scenes are placeholders until the
     # geometry author replaces them inside the candidate. Preserve v001 files.
     for label in ('coffehouse_actor_collision','coffehouse_hull_collision'):
@@ -172,7 +177,7 @@ def main():
         'role = "landmark"','water_layer = "amphibious"','water_layer_role = "entity"',
         'metadata/asset_id = "SEA-SCENE-CFH"',f'metadata/asset_version = "{version}"',
         'metadata/building_class = "above_water"',f'metadata/source_version = "{version}"',
-        'metadata/component_count = 50','metadata/instance_count = 64',
+        'metadata/component_count = 50','metadata/instance_count = %d'%len(runtime_instances),
         'metadata/deck_top_local = '+fmt(deck),'metadata/deck_reachable_area_m2 = '+fmt(walk['deck_reachable_area_m2']),
         'metadata/deck_unreachable_area_m2 = '+fmt(walk['deck_unreachable_area_m2']),'']
     lines += ['[node name="Visual" type="Node3D" parent="."]','']
@@ -228,7 +233,7 @@ def main():
     out=candidate/'scenes/facilities/coffehouse.tscn'
     out.write_text('\n'.join(lines)+'\n')
     print('Candidate:',out,'\nLayout:',out_layout)
-    print(f'{len(instances)} components placed; {len(deck_rects)} deck rectangles, {walk["deck_reachable_area_m2"]:.3f} m² reachable; {len(seats)} seats; dock ({center:.2f}, {low:.2f}, {stand_z:.2f})')
+    print(f'{len(runtime_instances)} components placed of {len(instances)} source instances (runtime removed: {removed_instances}); {len(deck_rects)} deck rectangles, {walk["deck_reachable_area_m2"]:.3f} m² reachable; {len(seats)} seats; dock ({center:.2f}, {low:.2f}, {stand_z:.2f})')
 
 
 if __name__=='__main__': main()

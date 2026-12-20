@@ -63,12 +63,15 @@ func allowed_fixture() -> bool:
 	return true
 
 
-func enter(point: Vector3, source: String, map_id: String) -> bool:
+func enter(point: Vector3, source: String, map_id: String, legacy_preview := false) -> bool:
 	var before: Dictionary = bag.to_dict()
-	if not check(Grid.resolve(point).get("source", "") == source, "正式水面格路由：" + source):
-		return false
-	if not check(session.request_dive(point), "Main 接受潜水请求：" + source):
-		return false
+	if legacy_preview:
+		if not check(Grid.resolve(point).is_empty() and not session.request_dive(point) and not session.switching,
+			"旧海面点在正式入口拒绝：" + source): return false
+		if not check(session.request_map_preview(point, source), "显式预览旧图：" + source): return false
+	else:
+		if not check(Grid.resolve(point).get("source", "") == source, "正式水面格路由：" + source): return false
+		if not check(session.request_dive(point), "Main 接受潜水请求：" + source): return false
 	var deadline := Time.get_ticks_msec() + 45000
 	while session.switching and Time.get_ticks_msec() < deadline:
 		await process_frame
@@ -632,7 +635,7 @@ func verify_game() -> void:
 	if not await surface():
 		return
 
-	if not await enter(LEGACY_ENTRY, "zone1", "dive_zone1"):
+	if not await enter(LEGACY_ENTRY, "zone1", "dive_zone1", true):
 		return
 	var daily: Array = runtime.fixture_state().items
 	check(map.find_child("KeepsakeLayout", true, false) == null and daily.size() in range(1, 11),

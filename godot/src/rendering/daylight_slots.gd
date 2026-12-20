@@ -15,8 +15,7 @@ extends RefCounted
 ## 的 `PRESETS[*].label` 对得上，`verify()` 会当场报出来。改预设不回来改这里，
 ## 面板就会把某一段的偏移写到相邻段上去。
 ##
-## 季节目前只是**配置分类**：项目没有季节推进系统，运行时固定用 `DEFAULT_SEASON`。
-## 四季的偏移都会存下来，等季节系统上线就能直接用 —— 这里不发明季节规则。
+## 正式季节由 WorldClock 提供。初始化时使用 DEFAULT_SEASON，面板预览不推进时间。
 
 const Presets = preload("res://src/rendering/daylight_presets.gd")
 

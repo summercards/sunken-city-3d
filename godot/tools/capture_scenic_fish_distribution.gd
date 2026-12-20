@@ -383,9 +383,9 @@ func run() -> void:
 			school_poses[name] = school.transform
 			school_sizes[name] = school.size_scale
 			total += school.count
-			check(school.size_scale >= 0.46 and school.size_scale <= 0.5, name + " 真实小鱼尺寸未放大")
+			check(school.size_scale >= 0.90 and school.size_scale <= 1.2, name + " 海底层网格体型倍率合理")
 			check(school.get("_water") == water, name + " 使用main已注入的主水")
-	check(total == 98 and schools.size() == 10, "真实10群98条")
+	check(total == 37 and schools.size() == 10, "真实10群37条（每群3–4条）")
 	if schools.size() != 10:
 		finish()
 		return

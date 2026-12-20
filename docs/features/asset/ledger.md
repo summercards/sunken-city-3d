@@ -1441,3 +1441,20 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
   ]
 }
 ```
+
+<a id="coffehouse-runtime-remove-ledger-20261218"></a>
+## 2026-12-18 · 咖啡屋运行移除布幔的资产登记
+
+接 [SEA-ASSET-R115](spec.md#coffehouse-runtime-remove-20261218)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ASSET-R115 | `art_source/scenes/coffehouse/v003/component_plan.json` 在 `runtime_revision` 追加 `removed_instances: ["pergola_canopy_018"]` 及原因；`asset_manifest.json` 的 `plan` 记录更新为当前字节；`runtime_export_manifest.json` 重新生成，场景哈希更新、`runtime_scene.instance_count` 63、`source_instance_count` 64，并登记 `runtime_removed_instances`；`scenes.json` 仅 `SEA-SCENE-CFH` 行的 `runtime_sha256`/`prefab_sha256` 更新。`SEA-SCENE-CFH-PERGOLA-CANOPY` 行、源文件、GLB、组件包装与 v001/v002 历史均保留。 | `coffehouse-import` 0 错误（50 组件、880 表面、源 64/运行 63 实例、船壳换色 15 网格）；`SEA-SCENE-CFH` 哈希与 `coffehouse.tscn` 一致。 |
+
+## 2026-12-20 · 家园四季与冬夜引航
+
+[家园设计](../../systems/ranch.md) · [本版证据](../../development/2026-12-20_home_review.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-ASSET-R116 | 新增 18 条程序源记录，补鸟屋版本、渔场场景和作物运行引用。以 [家园资产规范](../../../assets/registry/HOME.md) 与 [逐件索引](../../generated/home_assets.md) 定位。check_home_assets.py 只写派生视图。 |

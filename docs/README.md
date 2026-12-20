@@ -2,6 +2,10 @@
 
 唯一项目中控：[GDD_V1.0.md](../GDD_V1.0.md)。从主文档进入各功能的 spec.md 和 ledger.md。
 
+- [三大系统设计总览](systems/README.md)：潜水、家园牧场、建造三个大系统的系统级导读与待收口差异。
+- [远海探索设计](features/dive/far_seas.md) · [航程与深度](systems/diving.md#far-seas) · [设计核对](development/2026-12-20_far_seas.md)。四向航线、五层大图书馆、巨轮、古城与双层巨沟均为规划。
+- [家园完整设计](systems/ranch.md) · [扩种和房屋图纸](systems/garden_to_home.md) · [小满与生态乐园](systems/sea_paradise.md) · [四季与引航夜](systems/four_seasons.md)
+- [家园资产规范](../assets/registry/HOME.md) · [逐件索引](generated/home_assets.md) · [经营账本](features/ranch/ledger.md) · [本版验收](development/2026-12-20_home_review.md)
 - [工程管理规范](standards/工程管理规范.md)：文档、账本、目录与验收职责。
 - 海上建筑的新制、替换、分区修复与上下船规则见[海上建筑与设施交互规范](standards/海上建筑与设施交互规范.md)。
 - [资产账本](../assets/registry/README.md)：制作生产登记。

@@ -34,20 +34,33 @@ func inspect(vessel: Node3D, actor: CharacterBody3D, berth: Node3D, afloat: bool
 	if not target.is_finite(): return {"reason":"岸上落脚点不安全"}
 	return {"point": target, "dock_position": park_at, "dock_yaw": park.global_rotation.y}
 
-func safe_feet(actor: CharacterBody3D, anchor: Vector3, above: float, below: float) -> Vector3:
+func safe_feet(actor: CharacterBody3D, anchor: Vector3, above: float, below: float, allow_deck_seams := false) -> Vector3:
 	var collider := actor.get_node_or_null("BodyCollision") as CollisionShape3D
 	if collider == null: return Vector3.INF
 	var capsule := collider.shape as CapsuleShape3D
 	if capsule == null: return Vector3.INF
 	var space := actor.get_world_3d().direct_space_state
 	var expected := Vector3.INF
+	var highest := -INF
+	var lowest := INF
+	var bevels := 0
 	for unit: Vector3 in [Vector3.ZERO, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
 		var sample := anchor + unit * capsule.radius * 0.90
 		var ray := PhysicsRayQueryParameters3D.create(sample + Vector3.UP * above, sample - Vector3.UP * below, Motor.SCENE_GROUND_LAYER)
 		var hit := space.intersect_ray(ray)
-		if hit.is_empty() or hit.normal.y < 0.94: return Vector3.INF
+		if hit.is_empty(): return Vector3.INF
+		if hit.normal.y < 0.94:
+			# 吧台木板接缝有 45 度倒角，泊位仍要求五点都是平面。
+			if not allow_deck_seams or hit.normal.y < 0.70: return Vector3.INF
+			bevels += 1
 		if unit == Vector3.ZERO: expected = hit.position
 		elif absf(hit.position.y-expected.y) > 0.05: return Vector3.INF
+		highest = maxf(highest, hit.position.y)
+		lowest = minf(lowest, hit.position.y)
+	if allow_deck_seams:
+		# 只容许窄缝，至少两点落在平面上。用高边测胶囊，避免误撞相邻木板。
+		if bevels > 3 or (bevels > 0 and highest - lowest > 0.04): return Vector3.INF
+		expected.y = highest
 	var feet := expected + Vector3.UP * 0.01
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = capsule

@@ -9,11 +9,10 @@ const ATLAS_COLUMNS := 7
 const ATLAS_ROWS := 4
 const CELL := 128
 const PADDING := 8
-# Dopamine palette: vivid coral-orange plane with a sunny yellow watermark and a
-# slightly lighter solid floor so the traveler is clearly off the wooden deck.
+# Dopamine palette: vivid coral-orange plane with a sunny yellow watermark across
+# both the wall and the floor so the whole frame is one continuous patterned backdrop.
 const BASE_COLOR := Color("ff8765")
 const PATTERN_COLOR := Color("e8c85f")
-const FLOOR_COLOR := Color("ff8d6e")
 # Icon grid must be a multiple of the 7x4 atlas so tiles wrap without seams.
 const ICON_COLUMNS := 70
 const ICON_ROWS := 40
@@ -24,7 +23,7 @@ const FLOOR_SIZE := 90.0
 const FLOOR_LIFT := 0.006
 
 var _material: ShaderMaterial
-var _floor_material: StandardMaterial3D
+var _floor_material: ShaderMaterial
 var _wall: MeshInstance3D
 var _floor: MeshInstance3D
 var _environment: Environment
@@ -67,10 +66,17 @@ func build(player: Node3D, view_from: Vector3) -> void:
 	_wall.transform = Transform3D(facing, base - direction * WALL_BACK + Vector3.UP * WALL_CENTER_HEIGHT)
 	_wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_wall)
-	_floor_material = StandardMaterial3D.new()
-	_floor_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_floor_material.albedo_color = FLOOR_COLOR
-	_floor_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Same patterned shader as the wall so the floor never covers the backdrop
+	# with a flat color; tile density matches the wall's world-space icon size.
+	_floor_material = ShaderMaterial.new()
+	_floor_material.shader = BACKDROP_SHADER
+	_floor_material.set_shader_parameter("icon_atlas", atlas)
+	_floor_material.set_shader_parameter("base_color", BASE_COLOR)
+	_floor_material.set_shader_parameter("pattern_color", PATTERN_COLOR)
+	_floor_material.set_shader_parameter("icon_grid", Vector2(roundf(FLOOR_SIZE / (WALL_SIZE.x / float(ICON_COLUMNS))),
+		roundf(FLOOR_SIZE / (WALL_SIZE.y / float(ICON_ROWS)))))
+	_floor_material.set_shader_parameter("atlas_columns", Vector2(ATLAS_COLUMNS, ATLAS_ROWS))
+	_floor_material.set_shader_parameter("motion_time", 0.0)
 	_floor = MeshInstance3D.new()
 	_floor.name = "BackdropFloor"
 	var floor_mesh := PlaneMesh.new()
@@ -135,6 +141,9 @@ func _exit_tree() -> void:
 func backdrop_material() -> ShaderMaterial:
 	return _material
 
+func floor_material() -> ShaderMaterial:
+	return _floor_material
+
 func motion_time() -> float:
 	return _time
 
@@ -147,6 +156,8 @@ func _process(delta: float) -> void:
 	if Cozy.motion_enabled:
 		_time += delta
 	_material.set_shader_parameter("motion_time", _time)
+	if _floor_material != null:
+		_floor_material.set_shader_parameter("motion_time", _time)
 
 func _build_icon_atlas() -> ImageTexture:
 	var atlas := Image.create(CELL * ATLAS_COLUMNS, CELL * ATLAS_ROWS, false, Image.FORMAT_RGBA8)

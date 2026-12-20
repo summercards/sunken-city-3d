@@ -176,65 +176,48 @@ func walk_to(goal: Vector3, label: String, max_frames: int = 2000) -> bool:
 	if not check(start_area != null and goal_area != null, label + " 起终点有实际GroundSpace源area", area_detail): return false
 	if not check(not route.is_empty(), label + " GroundSpace.route", {"start":start, "goal":goal, "start_area":start_area, "goal_area":goal_area, "route":route}): return false
 	print("[5m-route] ", label, " start_area=", start_area, " goal_area=", goal_area, " route=", route)
-	var legs: Array = [{"area":goal_area, "goal":goal}]
+	# 正式控制器已改为手动行走。保留 GroundSpace 连通性检查，
+	# 每物理帧只由普通方向输入驱动一次真实碰撞胶囊。
+	var last := start
 	var total_travelled := 0.0
 	var total_grounded := 0
 	var max_step := 0.0
 	var peak_y := start.y
-	var leg_start := start
-	for leg_index in legs.size():
-		var leg: Dictionary = legs[leg_index]
-		var area: Node3D = leg.area
-		var leg_goal: Vector3 = leg.goal
-		var prepared: Dictionary = main.actor_controller.ground.prepare(main.actor_controller, area, leg_goal)
-		var detail := {"leg":leg_index, "area":area, "start":main.player.global_position, "goal":leg_goal, "prepare":prepared, "full_route":route, "state":main.actor_controller.state_id()}
-		if not check(bool(prepared.get("ok", false)), label + " leg%d ground.prepare实际原因" % leg_index, detail): return false
-		if not check(main.actor_controller.start_walk(area, leg_goal), label + " leg%d start_walk实际源area" % leg_index, detail): return false
-		var leg_travelled := 0.0
-		var leg_grounded := 0
-		var last: Vector3 = main.player.global_position
-		var stagnant := 0
-		for i in max_frames:
-			await physics_frame
-			main.actor_controller.tick(DT)
-			var at: Vector3 = main.player.global_position
-			walk_samples.append(at)
-			var step := at.distance_to(last)
-			leg_travelled += step
-			max_step = maxf(max_step, step)
-			peak_y = maxf(peak_y, at.y)
-			if main.player.ground_contact: leg_grounded += 1
-			stagnant = stagnant + 1 if step < 0.00001 else 0
-			last = at
-			if not main.actor_controller.walking() or stagnant >= 120: break
-		var leg_distance: float = main.player.global_position.distance_to(leg_goal)
-		var leg_near: bool = leg_distance < 0.20
-		if not main.actor_controller.walk_path.is_empty():
-			var next: Vector3 = main.actor_controller.walk_path[0]
-			print("[5m-stuck] at=", main.player.global_position, " next=", next, " body_next=", zone.ground_space.body_point(next), " normal=", zone.ground_space.area_at(next,0.5).surface_normal(next))
-		if not check(leg_near and not main.actor_controller.walking(),
-			label + " leg%d真实胶囊到达" % leg_index, {"actual":main.player.global_position, "goal":leg_goal, "distance":leg_distance, "remaining":main.actor_controller.walk_path, "area":area, "toast":main.hud._toast.text}):
-			main.actor_controller.cancel()
-			return false
-		total_travelled += leg_travelled
-		total_grounded += leg_grounded
-		leg_start = main.player.global_position
+	var stagnant := 0
+	var longest_stop := 0
+	for i in max_frames:
+		await physics_frame
+		var offset: Vector3 = goal - main.player.global_position
+		offset.y = 0.0
+		var stopping := offset.length() < 0.14
+		main.actor_controller.set_move_intent(Vector3.ZERO if stopping else offset.normalized())
+		if i == 0 and not check(main.actor_controller.walking(), label + " 接受方向输入"): return false
+		main.actor_controller.tick(DT)
+		var at: Vector3 = main.player.global_position
+		walk_samples.append(at)
+		var step := at.distance_to(last)
+		total_travelled += step
+		max_step = maxf(max_step, step)
+		peak_y = maxf(peak_y, at.y)
+		if main.player.ground_contact: total_grounded += 1
+		stagnant = stagnant + 1 if step < 0.00001 else 0
+		if not stopping: longest_stop = maxi(longest_stop, stagnant)
+		last = at
+		if not main.actor_controller.walking() or stagnant >= 120 or at.y < 0: break
+	main.actor_controller.set_move_intent(Vector3.ZERO)
 	var end: Vector3 = main.player.global_position
+	check(longest_stop < 6, label + " 持续推杆期间没有连续停住 6 帧", longest_stop)
+	if end.distance_to(goal) >= 0.20:
+		for hit in main.player.get_slide_collision_count():
+			var obstruction: KinematicCollision3D = main.player.get_slide_collision(hit)
+			print("[5m-stuck] ", obstruction.get_collider().get_path(), " normal=", obstruction.get_normal(), " at=", obstruction.get_position())
 	var ok := check(end.distance_to(goal) < 0.20 and not main.actor_controller.walking(), label + " 真实胶囊到达",
-		{"start":start, "goal":goal, "actual":end, "legs":legs.size(), "state":main.actor_controller.state_id(), "remaining":main.actor_controller.walk_path, "toast":main.hud._toast.text})
+		{"start":start, "goal":goal, "actual":end, "state":main.actor_controller.state_id(), "toast":main.hud._toast.text})
 	check(max_step < 0.20 and total_travelled >= start.distance_to(end) - 0.20 and total_grounded > 0,
-		label + " 连续物理位移且真实接地", {"travelled":total_travelled, "max_step":max_step, "grounded_frames":total_grounded, "peak_y":peak_y, "legs":legs.size()})
+		label + " 连续物理位移且真实接地", {"travelled":total_travelled, "max_step":max_step, "grounded_frames":total_grounded, "peak_y":peak_y})
 	if goal.y > start.y + 1.0: check(peak_y >= goal.y - 0.20, label + " 确实爬升而非同XZ底层", peak_y)
 	if not ok: main.actor_controller.cancel()
 	return ok
-
-func pump_pending(label: String, max_frames: int = 1600) -> bool:
-	for i in max_frames:
-		await physics_frame
-		main.actor_controller.tick(DT)
-		editor.tick(DT)
-		if editor.pending.is_empty(): break
-	return check(editor.pending.is_empty(), label + " 接近请求结束", {"pending":editor.pending, "actor":main.player.global_position, "toast":main.hud._toast.text})
 
 func standalone_and_catalog() -> bool:
 	if not check(Catalog.RECIPES.size() == 36 and is_equal_approx(Catalog.LAYER_HEIGHT, H), "36配方与新层高", Catalog.RECIPES.size()): return false
@@ -295,7 +278,8 @@ func all_ten_built() -> bool:
 
 func platform_seams() -> bool:
 	afloat()
-	legacy_board = build_request({"kind":"deck", "x":20, "z":20, "origin":"boat"})
+	# 旧测试的第 (20,20) 格已经落在手摆建筑占地。改在空海域验证整数网格。
+	legacy_board = build_request({"kind":"deck", "x":90, "z":84, "origin":"boat"})
 	if legacy_board == "": return false
 	var old_rect := Catalog.footprint_rect(main.building.row(legacy_board))
 	var request := Catalog.snap_foundation("platform_5x5", Vector2(old_rect.end.x + 0.2, old_rect.get_center().y), 0, main.building.query())
@@ -318,6 +302,17 @@ func platform_seams() -> bool:
 	await settle()
 	if not await walk_to(world(Vector3(a.get_center().x, 0, seam_z)), "旧网格→5米板实走跨缝"): return false
 	return await walk_to(world(Vector3(b.get_center().x, 0, seam_z)), "5米板→5米板实走跨缝")
+
+func check_ghost(in_range: bool) -> void:
+	var green := 0
+	var red := 0
+	for mesh: MeshInstance3D in editor.focus_ghost.find_children("*", "MeshInstance3D", true, false):
+		if mesh.material_override is StandardMaterial3D:
+			var color: Color = mesh.material_override.albedo_color
+			if color.g > color.r + 0.2: green += 1
+			else: red += 1
+	var colored := (green > 0 and red == 0) if in_range else (red > 0 and green == 0)
+	check(editor.focus_ghost.visible and colored, "近距预览为绿" if in_range else "远距预览为红", {"green_meshes":green, "red_meshes":red, "hint":editor.hint.text})
 
 func parallel_mouse_fixture() -> bool:
 	afloat()
@@ -345,36 +340,32 @@ func parallel_mouse_fixture() -> bool:
 	check(str(candidate.support) != str(parallel.left) and Catalog.stair_support_ids(candidate, main.building.query()).has(str(parallel.base)), "第二梯独立由底板承载，不独占第一梯支撑", candidate)
 	check(main.building.can_place(candidate) == "", "第二梯正式 can_place 合法", main.building.can_place(candidate))
 	if not check(is_instance_valid(editor.focus_ghost), "真实第二梯虚影存在"): return false
-	var green := 0
-	var red := 0
-	for mesh: MeshInstance3D in editor.focus_ghost.find_children("*", "MeshInstance3D", true, false):
-		if mesh.material_override is StandardMaterial3D:
-			var color: Color = mesh.material_override.albedo_color
-			if color.g > color.r + 0.2: green += 1
-			else: red += 1
-	check(editor.focus_ghost.visible and green > 0 and red == 0, "真实第二梯preview为green", {"green_meshes":green, "red_meshes":red, "hint":editor.hint.text})
-	await shot("parallel-preview", aim)
+	check_ghost(false)
 	var count_before: int = main.building.query().size()
 	var wood_before: int = econ.count("wood")
 	econ.energy.refill()
+	var start: Vector3 = main.player.global_position
+	check(not main._construction_in_reach(candidate), "第二梯最初超出施工范围")
 	await click(aim)
-	if not check(not editor.pending.is_empty() and main.actor_controller.walking(), "真实鼠标点击先接近，不直接开工", {"pending":editor.pending, "toast":main.hud._toast.text}): return false
+	check(not main.actor_controller.walking() and main.hud._toast.text.contains("请走近"), "远程点击提示手动接近且不自动行走", main.hud._toast.text)
 	check(main.building.query().size() == count_before and econ.count("wood") == wood_before, "接近前未扣费未新增实例")
 	await key(KEY_ESCAPE)
-	check(editor.pending.is_empty() and not main.actor_controller.walking(), "Esc取消真实接近请求", editor.pending)
-	for i in 12:
-		await physics_frame
-		main.actor_controller.tick(DT)
-		editor.tick(DT)
-	check(econ.count("wood") == wood_before and main.building.query().size() == count_before, "取消后继续推进也不扣费不施工")
-	econ.energy.refill()
+	check(editor.book.visible and not main.actor_controller.walking(), "Esc退出预览回手册")
+	editor.close()
+	if not await walk_to(world(Vector3(100.75, 0, 103.5)), "手动走到右梯施工位"): return false
+	check(econ.count("wood") == wood_before and main.building.query().size() == count_before, "取消后手动走近不自动扣费施工")
+	editor.open()
+	editor.select_recipe("stairs_5m")
+	editor.turn = 0
+	editor.build_level = 0.0
+	editor.manual_level = true
+	editor.snap_assist = true
 	editor.update_preview(aim)
-	var start: Vector3 = main.player.global_position
+	check(main._construction_in_reach(candidate), "靠近后施工范围有效")
+	check_ghost(true)
+	await shot("parallel-preview", aim)
 	await click(aim)
-	if not check(not editor.pending.is_empty(), "重新点击仍通过approach排队", main.hud._toast.text): return false
-	# 排队中的重复实点击不能二次提交。
 	await click(aim)
-	if not await pump_pending("第二梯实际鼠标施工"): return false
 	if not check(main.building.query().size() == count_before + 1, "到工地后只新增第二梯", main.hud._toast.text): return false
 	check(econ.count("wood") == wood_before - int(Catalog.RECIPES.stairs_5m.cost.wood), "第二梯正式开工只扣一次", {"before":wood_before, "after":econ.count("wood")})
 	check(main.player.global_position.distance_to(start) > 0.8, "开工前角色实际走到施工位", {"start":start, "end":main.player.global_position})
@@ -411,7 +402,7 @@ func parallel_walks() -> bool:
 	restore_start(world(Vector3(99.25, 0, 102.7)))
 	await settle()
 	# 同长双梯的导航漏斗可以选择共享边；用梯内真实目标明确左梯，
-	# 两段均由start_walk/胶囊执行，不修改导航path或角色姿态。
+	# 两段均由手动方向输入驱动胶囊，不改角色姿态。
 	if not await walk_to(world(Vector3(99.25, H * 0.2, 101.5)), "指定左梯内部真实爬升"): return false
 	check_stair_lane(99.25, "左梯起步")
 	if not await walk_to(world(Vector3(99.25, H, 94.5)), "并排左梯独立爬升"): return false
@@ -502,7 +493,8 @@ func farming_and_business() -> bool:
 	check(main.building.can_remove(crop_id) != "", "有作物培养土不能拆除", main.building.can_remove(crop_id))
 	restore_start(world(Vector3(100.75, 0, 102.7)))
 	await settle()
-	if not await walk_to(world(Vector3(104, H, 96)), "从梯脚实走到上层种植区"): return false
+	if not await walk_to(world(Vector3(100.75, H, 96)), "实走登上种植平台"): return false
+	if not await walk_to(world(Vector3(104, H, 96)), "实走到上层种植区"): return false
 	check(econ.farm.state("dynamic/" + crop_id) == crop_before, "真实踩踏不改crop")
 	var storage: Node = main.building_world.node_for(crate)
 	var water: Node = main.building_world.node_for(barrel)
@@ -526,6 +518,7 @@ func ask_lamp(lamp: String, aim: Vector2) -> bool:
 
 func demolition_mouse() -> bool:
 	# 当前角色从上一用例实际走到此层；新增灯避开其胶囊与家具。
+	if not await walk_to(world(Vector3(104.5, H, 95)), "走近待拆灯具"): return false
 	var lamp := build("oil_lamp", 103.5, 94, H)
 	if lamp == "": return false
 	camera_at(Vector3(111, 20, 107), Vector3(103, H, 95))
@@ -568,7 +561,7 @@ func demolition_mouse() -> bool:
 	if not await ask_lamp(lamp, aim): return false
 	econ.energy.refill()
 	await click_button(editor.demolition.yes_button)
-	if not await pump_pending("确认拆除真实接近"): return false
+	check(not main.actor_controller.walking(), "近距拆除不会触发自动行走")
 	if not check(main.building.row(lamp).is_empty(), "鼠标确认是拆回指定灯", main.hud._toast.text): return false
 	var expected: int = wood_before + int(Catalog.RECIPES.oil_lamp.cost.wood)
 	check(econ.count("wood") == expected, "确认只退款一次", {"expected":expected, "actual":econ.count("wood")})
@@ -614,6 +607,15 @@ func mixed_disk_save() -> bool:
 	editor.update_preview(main.cam.unproject_position(world(Vector3(130, 2.0 * H, 120))))
 	check(not editor.preview.is_empty() and absf(Catalog.elevation(editor.preview) - 2.0 * H) < 0.000001, "manual_level=2按2H而非2米投射", editor.preview)
 	editor.close()
+	# 独立平台须有自己的泊位。仍用起始码头编号却把船放在远处，会走旧版孤岛回船迁移。
+	var dock_id := build("workshop_dock", 130, 138.75)
+	if dock_id == "": return false
+	var landing_id: String = main.building_access.dock_id(dock_id)
+	var landing: Node3D = main.building_access.landing_node(landing_id)
+	if not check(is_instance_valid(landing), "独立三层平台附正式码头", landing_id): return false
+	var park: Marker3D = landing.get_node("BoatPark")
+	main.boat.place_at(park.global_position, park.global_rotation.y)
+	root.get_node("GameState").landing_id = landing_id
 	# 起点恢复仅设置脚下初始姿态；第三层的结果仍必须重新真实爬升取得。
 	restore_start(world(Vector3(130, 0, 132.7)))
 	await settle()
@@ -625,6 +627,7 @@ func mixed_disk_save() -> bool:
 	if not check(disk.get("ok", false), "SaveGame正式磁盘读取", disk.get("reason", "")): return false
 	var snapshot: Dictionary = disk.snapshot
 	check(str(snapshot.game.zone) == "zone5" and int(snapshot.game.mode) == 0, "磁盘快照保留建造区scope与岸上模式", snapshot.game)
+	check(snapshot.game.landing == landing_id, "保存当前三层平台的正式泊位", snapshot.game.landing)
 	var crop_row_before: Dictionary = main.building.row(crop_id)
 	var reversed: Dictionary = snapshot.duplicate(true)
 	reversed.building.instances.reverse()
@@ -636,9 +639,10 @@ func mixed_disk_save() -> bool:
 	var restored: Dictionary = Save.restore(main, reversed)
 	if not check(restored.get("ok", false), "正式整档从反序磁盘快照恢复", restored): return false
 	check(str(root.get_node("GameState").current_zone) == "zone5" and main.actor_controller.mode() == 0 and main._zone_nodes.get("zone5") == zone, "恢复后scope不把角色迁回zone1或船上")
+	check(root.get_node("GameState").landing_id == landing_id and main.building_access.landing_node(landing_id) != null, "反序恢复后能找到原泊位")
 	check(equivalent(main.building.row(crop_id), crop_row_before), "反序磁盘恢复保留种植区搬移后的坐标和py", main.building.row(crop_id))
 	check(main.player.global_position.distance_to(actor_before) < 0.20 and absf(main.player.global_position.y - Catalog.ORIGIN.y - 2.0 * H) < 0.20, "磁盘恢复仍站第三层而非底层", main.player.global_position)
-	check(equivalent(main.building.row(legacy_board), board_before) and int(board_before.x) == 20 and int(board_before.z) == 20 and not board_before.get("positioned", false), "旧board整数网格与原坐标完全保留", main.building.row(legacy_board))
+	check(equivalent(main.building.row(legacy_board), board_before) and int(board_before.x) == 90 and int(board_before.z) == 84 and not board_before.get("positioned", false), "旧board整数网格与原坐标完全保留", main.building.row(legacy_board))
 	check(equivalent(main.building.row(legacy_upper), old_before) and Catalog.same_level(Catalog.elevation(main.building.row(legacy_upper)), 2.8), "旧py2.8保留不按新层高舍入", main.building.row(legacy_upper))
 	check(equivalent(main.building.row(str(serial.top)), high_before) and Catalog.same_level(Catalog.elevation(main.building.row(str(serial.top))), 2.0 * H), "新height2H精确保留", main.building.row(str(serial.top)))
 	check(equivalent(econ.farm.state("dynamic/" + crop_id), crop_before) and main.farm_field.find("dynamic/" + crop_id) != null, "磁盘整档恢复搬移后的真实crop")
@@ -695,7 +699,10 @@ func run() -> void:
 	root.get_node("GameState").enter_zone("zone5")
 	root.get_node("GameState").landing_id = "main"
 	await process_frame
-	if not check(main.building.query().is_empty(), "隔离新局无真实存档布局"): await finish(); return
+	var initial: Array = main.building.query()
+	if not check(initial.size() == 6 and main.building.layout().size() == 11, "新局只含制造区四块木台、码头与六块培养土", initial): await finish(); return
+	for row: Dictionary in initial:
+		if not check(row.kind == "planter" and row.left == 0 and row.support.begins_with("@starter/") and econ.farm.is_empty("dynamic/" + row.id), "制造区起始培养土完工且为空", row): await finish(); return
 	var capsule: CollisionShape3D = main.player.get_node_or_null("BodyCollision")
 	if not check(main.player is CharacterBody3D and capsule != null and capsule.shape is CapsuleShape3D and not capsule.disabled, "使用正式角色真实胶囊而非测试替身"): await finish(); return
 	if not check(is_instance_valid(zone.ground_space), "正式Zone装配GroundSpace"): await finish(); return

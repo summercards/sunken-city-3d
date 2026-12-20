@@ -40,7 +40,6 @@
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/menu_board.tscn" id="menu_board"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/net_bag.tscn" id="net_bag"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pendant_lamp.tscn" id="pendant_lamp"]
-[ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pergola_canopy.tscn" id="pergola_canopy"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pergola_frame.tscn" id="pergola_frame"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/potted_plant.tscn" id="potted_plant"]
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/coffehouse/pour_over.tscn" id="pour_over"]
@@ -73,7 +72,7 @@ metadata/building_class = "above_water"
 metadata/source_version = "v003"
 metadata/layout_version = "v002"
 metadata/component_count = 50
-metadata/instance_count = 64
+metadata/instance_count = 63
 metadata/deck_top_local = 1.5876
 metadata/deck_reachable_area_m2 = 10.3104
 metadata/deck_unreachable_area_m2 = 24.5824
@@ -242,9 +241,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.008, 3.78, 1.785)
 
 [node name="pendant_lamp_051" parent="Visual/Furnishings" instance=ExtResource("pendant_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.352, 4.1496, -0.84)
-
-[node name="pergola_canopy_018" parent="Visual/Structure" instance=ExtResource("pergola_canopy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.778, 0)
 
 [node name="pergola_frame_017" parent="Visual/Structure" instance=ExtResource("pergola_frame")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.70971, 0)

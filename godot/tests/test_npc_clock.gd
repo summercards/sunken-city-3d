@@ -1,6 +1,7 @@
 extends SceneTree
 ## 仅由隔离 runner 执行；实际调用 Main，不用源码正则替代装配回归。
 const Save = preload("res://src/save/save_game.gd")
+const Barista = preload("res://src/npc/coffehouse_barista.gd")
 const Clock = preload("res://src/time/world_clock.gd")
 const Sleep = preload("res://src/time/sleep_cycle.gd")
 const SLOT := "user://npc-clock-roundtrip.json"
@@ -34,7 +35,7 @@ func file_state(path: String) -> Dictionary:
 	return {"exists": FileAccess.file_exists(path), "sha256": FileAccess.get_sha256(path) if FileAccess.file_exists(path) else ""}
 
 func positions() -> Dictionary:
-	var result := {}
+	var result := {Barista.ID: world.actor(Barista.ID).global_position, "npc_xiaoman": world.actor("npc_xiaoman").global_position}
 	for id in world.actors:
 		result[id] = world.actor(id).global_position
 	return result
@@ -139,6 +140,8 @@ func pause_and_title() -> void:
 	# 菜单依靠 SceneTree 暂停抑制调度，不把手动调用 _process 当引擎的暂停语义。
 	main.hud.menu.show_menu("pause")
 	check(paused and not main.can_process(), "正式暂停菜单阻止 Main 被引擎调度")
+	check(not world.actor(Barista.ID).can_process(), "管理器可处理暂停界面时，店员的工作和动作仍暂停")
+	check(not world.actor("npc_xiaoman").can_process(), "小满跟随游戏暂停")
 	main.set_process(true)
 	await process_frame
 	await process_frame
@@ -148,6 +151,9 @@ func pause_and_title() -> void:
 	check(not paused, "正式关闭菜单解除暂停")
 	main._begin_title()
 	check(main._title_active, "正式标题流程已进入")
+	# 返回标题会取消空白圆幕。单独检查该事件，避免混入稍后睡眠的五阶段。
+	check(phases == ["idle"], "标题重置圆幕一次 %s" % [phases])
+	phases.clear()
 	for index in 3: main._process(DELTA)
 	main.set_process(true)
 	await process_frame

@@ -1,7 +1,7 @@
 extends RefCounted
 ## 稳定来源 ID → 独立潜水场景；不持有实例、会话或进度。
 
-const _MAPS := {
+const _RETIRED := {
 	"zone1": {
 		"map_id": "dive_zone1",
 		"scene_path": "res://scenes/underwater/maps/zone1.tscn",
@@ -71,19 +71,59 @@ const HOME_SEABED := {
 }
 
 
+const _OFFSHORE := {
+	"offshore_n1": "浮箱湾",
+	"offshore_n2": "翻船坞",
+	"offshore_n3": "断锚坡",
+	"offshore_n4": "海沟巨轮",
+	"offshore_e1": "双音礁",
+	"offshore_e2": "阶梯崖",
+	"offshore_e3": "测深台",
+	"offshore_e4": "深海巨沟",
+	"offshore_s1": "钟楼街",
+	"offshore_s2": "高架书廊",
+	"offshore_s3": "塔影台",
+	"offshore_s4": "沉默之城",
+	"offshore_w1": "石刻滩",
+	"offshore_w2": "空柱庭",
+	"offshore_w3": "无声门",
+	"offshore_w4": "无人古城",
+	"offshore_ne1": "风琴石林",
+	"offshore_ne2": "悬帘裂谷",
+	"offshore_se1": "玻璃浅滩",
+	"offshore_se2": "浮翼花园",
+	"offshore_sw1": "潮池果园",
+	"offshore_sw2": "银潮回湾",
+	"offshore_nw1": "雾锚林",
+	"offshore_nw2": "蜕鳞峡",
+}
+
+
 static func source_ids() -> Array[String]:
 	var ids: Array[String] = []
-	for source_id in _MAPS:
-		ids.append(str(source_id))
+	ids.assign(_OFFSHORE.keys())
 	return ids
 
 
 static func get_map(source_id: String) -> Dictionary:
 	if source_id == "home_seabed":
 		return HOME_SEABED.duplicate(true)
-	if not _MAPS.has(source_id):
-		return {}
-	return _MAPS[source_id].duplicate(true)
+	if not _OFFSHORE.has(source_id): return {}
+	return {"map_id": "dive_" + source_id, "label": _OFFSHORE[source_id],
+		"scene_path": "res://scenes/underwater/offshore/%s.tscn" % source_id.trim_prefix("offshore_"),
+		"world_aligned": true, "offshore": true, "chest_id_base": 0}
+
+
+## 历史地图只供旧档校验与显式预览。正式入水从 get_map 选取。
+static func retired_ids() -> Array[String]:
+	var ids: Array[String] = []
+	ids.assign(_RETIRED.keys())
+	return ids
+
+
+static func preview_map(source_id: String) -> Dictionary:
+	if _RETIRED.has(source_id): return _RETIRED[source_id].duplicate(true)
+	return get_map(source_id)
 
 
 ## 阳光房附近的固定家园海域优先于普通海区；半径与几何域分开声明。
@@ -100,7 +140,7 @@ static func validate() -> String:
 	var map_ids := {}
 	var scene_paths := {}
 	for source_id in source_ids() + ["home_seabed"]:
-		var entry: Dictionary = HOME_SEABED if source_id == "home_seabed" else _MAPS[source_id]
+		var entry: Dictionary = get_map(source_id)
 		var map_id: String = entry["map_id"]
 		var scene_path: String = entry["scene_path"]
 		if map_id.is_empty() or map_ids.has(map_id):

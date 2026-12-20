@@ -1,5 +1,6 @@
 extends RefCounted
 ## Presentation only. All mutations go through the supplied command dispatcher.
+const Clock := preload("res://src/time/world_clock.gd")
 const Items = preload("res://src/inventory/item_db.gd")
 
 static func build(body: VBoxContainer, tab: String, economy: Node, perform: Callable, navigate: Callable, rest: Callable) -> void:
@@ -18,7 +19,7 @@ static func build(body: VBoxContainer, tab: String, economy: Node, perform: Call
 	body.add_child(title)
 	if tab == "shop":
 		title.text = "家园补给站 · 瓶盖 %d\n买种子 → 点种植床播种、浇水 → 早晨生长" % economy.count("coins")
-		for crop_id in economy.farm.crop_definitions():
+		for crop_id in economy.farm.available_crops():
 			var crop: Dictionary = economy.farm.crop_def(crop_id)
 			var id := str(crop_id)
 			row(body,"%s种子 ×%d · %d 个浇水日" % [crop.name,economy.count(crop.seed),crop.grow_days],"购买 1 · %d瓶盖" % crop.seed_price,
@@ -36,7 +37,7 @@ static func build(body: VBoxContainer, tab: String, economy: Node, perform: Call
 		var pending: Dictionary = economy.daily.query()
 		title.text = "出货箱 · 收货员每天早上 07:00 收走货物\n待结算 %d 瓶盖；结算前可取回。仓库里的物品不会出售。" % pending.expected
 		var receipt: Dictionary = pending.receipt
-		if not receipt.is_empty(): title.text += "\n上次：第 %d 天，收入 %d 瓶盖" % [receipt.day,receipt.income]
+		if not receipt.is_empty(): title.text += "\n上次收货  %s，收入 %d 瓶盖" % [Clock.date_text(receipt.day),receipt.income]
 		for item in economy.inventory.all():
 			var id := str(item)
 			if not economy.daily.accepts(id): continue

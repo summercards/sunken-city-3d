@@ -57,3 +57,9 @@
 ## 2026-11-05 共享植被独立分账本
 
 `ledger_index.json` 的 vegetation 域路由到 [植被独立资产账本](ledgers/vegetation.json)。当前为阳光房v002柔软草皮：草叶贴片、苔藓贴片、共用Image-2图集分别独立登记。每件可复用，源/优化源/运行路径、真实哈希、消费者与验收维度分别记录；原场景植物仍归历史场景账本，未复制或换ID。v001实体候选被用户否定，不进入正式账本。[使用方法](../../docs/features/ambient/vegetation_soft_cards.md)。
+
+## 家园资产查询
+
+[制作、分类、授权和维护规范](HOME.md) · [逐件来源和运行入口](../../docs/generated/home_assets.md) · [设计总览](../../docs/systems/ranch.md)
+
+家园跨 scenes、characters、crops、ui 等既有分账本。查询页由域账本和玩法目录生成。三种花共用脚本，六种作物都在 crops 域。楼顶生态、季节布置、海虫与家书按可复用的独立表现登记。制作与授权状态请查对应行。

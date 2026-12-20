@@ -410,3 +410,22 @@ R29/R30：正式手动推进已扫掠凸壳，仍逐步执行 WaterNavigation �
 | 对应设计条款 | 实施与边界 | 证据 |
 |---|---|---|
 | SEA-NAV-R41 | `GroundSpace` 仅改精确矩形导航投影；保留真实场景碰撞、端点容差和稀疏切分。用非正交转角、缩放、窄条、实坡、洞口及四席往返复验。 | `ground-space` 39/0、`coffehouse-main` 33/0、`coffehouse-gameplay` 165/0；[记录](../../development/2026-12-14_morning.md) |
+
+<a id="far-seas"></a>
+## 2026-12-20 · 初船离家 300 米劝返（规划）
+
+[远海设计稿](../dive/far_seas.md) · [核对与验收计划](../../development/2026-12-20_far_seas.md)。仅登记设计，实施状态保持 partial。
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-NAV-R42 | 规划中，未实现 | 待验四方向、斜向、普通及 Shift 档、连续顶边和返回再出发。 |
+| SEA-NAV-R43 | 规划中，未实现 | 待验边界附近靠泊、障碍脱困、旧档回程以及权限绕行。 |
+
+<a id="expedition-kit"></a>
+## 2026-12-20 · 远航与随身装备（规划）
+
+[整备与成长设计](../dive/expedition_loadout.md) · [设计核对](../../development/2026-12-20_expedition_kit.md)
+
+| 条款 | 实施状态与后续核对 |
+|---|---|
+| SEA-NAV-R44 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |

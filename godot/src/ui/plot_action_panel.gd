@@ -9,9 +9,9 @@ static func build(body: VBoxContainer, farm: Node, inventory: RefCounted, plot_i
 	body.add_child(status)
 	match farm.phase(plot_id):
 		"empty":
-			status.text = "选择背包里的种子 · 点击播种\n每天浇水，3个早晨后成熟；缺水只停长。"
+			status.text = "选择背包里的种子 · 点击播种\n睡前浇水，明早就会长大一点。"
 			var found := false
-			for key in farm.crop_definitions():
+			for key in farm.available_crops():
 				var crop: Dictionary = farm.crop_def(key)
 				var id := str(key)
 				var count: int = inventory.count(str(crop.seed))
@@ -28,7 +28,7 @@ static func build(body: VBoxContainer, farm: Node, inventory: RefCounted, plot_i
 				row.add_child(seed)
 				row.move_child(seed,0)
 				seed.pressed.connect(func(): perform.call("plant",id))
-			if not found: status.text += "\n背包里没有种子。可从仓库取出，或到商店购买。"
+			if not found: status.text += "\n"+farm.empty_seed_hint()
 		"growing":
 			Rows.row(body,"水壶 %d / 12 · 浇过水的土会变深" % farm.watering_can,"浇水",func(): perform.call("water",""),farm.is_dry(plot_id) and farm.watering_can>0)
 			if farm.watering_can<=0:

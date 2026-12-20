@@ -1,0 +1,33 @@
+{
+  "asset_id": "SEA-DECO-GROVE-PORCH",
+  "source_id": "SEA-DECO-GROVE-PORCH-SRC-V001",
+  "name": "晾布、补丁与临海汤桌",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "室内外陈设",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/facilities/grove_porch.gd",
+  "source_sha256": "e70b8c38a585a6ee5feeff0990af80898d39013649dd6e6a5c7b0c2abb5fda69",
+  "manifest": "assets/registry/manifests/home/sea-deco-grove-porch.json",
+  "runtime_path": "godot/src/facilities/grove_porch.gd",
+  "consumer_features": [
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "furnishing"
+  },
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-GROVE-PORCH",
+  "source_kind": "godot_procedural",
+  "feature_check": "canopy",
+  "dependencies": [
+    "godot/src/facilities/grove_foliage.gdshader",
+    "godot/src/facilities/grove_geometry.gd"
+  ]
+}

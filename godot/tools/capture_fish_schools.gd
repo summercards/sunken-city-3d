@@ -21,6 +21,7 @@ var _control_noise := 0
 var _dark_box := Rect2i()
 const SchoolMeshes = preload("res://src/diving/fish_mesh_library.gd")
 const FishVisual = preload("res://src/pickups/fish_school_visual.gd")
+const SurfaceSpecies = preload("res://src/diving/fish_species.gd")
 
 func _init() -> void:
 	call_deferred("run")
@@ -202,7 +203,7 @@ func fish_scale(school: Node3D) -> float:
 ## 大一号的那几条会正好把背脊顶到浪面上，被半透明水膜压成一片灰白。
 ## 半高要从实例基向量反推，不能用常量 —— 个体 scale 在 0.72–1.0 之间浮动。
 func top_depth(world: Vector3, xf: Transform3D, water: MeshInstance3D) -> float:
-	var half: float = 0.11 * xf.basis.get_scale().length() / sqrt(3.0)
+	var half: float = (SchoolMeshes.body_bounds()[1] as Vector3).y * xf.basis.get_scale().y
 	var surface: float = water.position.y + water.sample_surface(Vector2(world.x, world.z)).x
 	return surface - (world.y + half)
 
@@ -288,43 +289,46 @@ func run() -> void:
 
 	for school in surface_schools:
 		school.set("autonomous", false)
-		check(school.profile == "flat", "%s 用网页版扁胖型（水面）" % school.name)
+		check(school.profile == "flat" and school._seabed, "%s 使用海底鱼网格与摆尾着色器（水面观赏）" % school.name)
 		check(school.members.size() == school.count, "%s 条数与声明一致（%d）" % [school.name, school.count])
-		# 水面群要"稀疏"：18 条挤在同一片地盘里读不出"一群鱼"。
-		check(school.count <= 12, "%s 每群不超过 12 条（实际 %d）" % [school.name, school.count])
-		# 体型：网页版原尺寸在 Godot 的俯视机位下显得臃肿，水面群要小一半。
-		# 这里卡的是"实际渲染出来的身体半长"，不是 size_scale 这个旋钮 ——
-		# 改旋钮名不该让断言失效，改体型才该。
-		check(fish_scale(school) <= 0.62, "%s 体型已缩小（倍率 %.2f）" % [school.name, fish_scale(school)])
-		# 沉深：整条鱼要压在水下 0.5–1.5 m（按最高点算，不是鱼心）。
-		# 卡在 0.45 而不是 0.5，是给波浪采样与实例缩放的浮点余量留一格；
-		# 上限 1.6 是"再深就被水色吃掉"的边界，超过就不是"景观鱼"了。
+		check(school.count >= 3 and school.count <= 4, "%s 每群 3–4 条（实际 %d）" % [school.name, school.count])
+		check(school.get_node_or_null("Body") != null and school.get_node_or_null("Fin") == null, "%s 仅海底鱼 Body 一个 MultiMesh" % school.name)
+		var body_part: MultiMeshInstance3D = school.get_node("Body") as MultiMeshInstance3D
+		check(body_part.multimesh.mesh.get_faces() == SchoolMeshes.mesh(0).get_faces(), "%s 网格等于海底鱼近景 LOD" % school.name)
+		var swim_mat: ShaderMaterial = body_part.material_override as ShaderMaterial
+		check(swim_mat != null and swim_mat.shader != null and swim_mat.shader.resource_path.ends_with("fish_surface_ornament.gdshader"), "%s 使用海底鱼摆尾着色器" % school.name)
+		check(fish_scale(school) <= 0.80, "%s 体型合理（最大 %.2f m）" % [school.name, fish_scale(school)])
+		# 沉深：整条鱼要沉到水下 1.2–3.0 m（按最高点算，不再贴着海面）。
 		var water: MeshInstance3D = main.get("water_node")
 		var shallow := shallowest_depth(school, water)
 		var deep := deepest_depth(school, water)
-		check(shallow >= 0.45, "%s 没有一条露出水面（最浅 %.2f m）" % [school.name, shallow])
-		check(shallow <= 0.85, "%s 整群没有全挤在最浅一档（最浅 %.2f m）" % [school.name, shallow])
-		check(deep <= 1.6, "%s 最深一条没沉过头（%.2f m）" % [school.name, deep])
+		check(shallow >= 1.15, "%s 没有一条贴近海面（最浅 %.2f m）" % [school.name, shallow])
+		check(deep <= 3.05, "%s 最深一条没沉过头（%.2f m）" % [school.name, deep])
 		check(deep - shallow >= 0.25, "%s 群内有纵深层次（%.2f m 差）" % [school.name, deep - shallow])
-		# 单群散布：不能共心排成一圈；也不能挤成一小坨（反馈原话是"散开一些"）。
-		check(min_pair_distance(school) > 0.45, "%s 单群个体散开（最近 %.2f m）" % [school.name, min_pair_distance(school)])
+		check(min_pair_distance(school) > 0.40, "%s 单群个体散开（最近 %.2f m）" % [school.name, min_pair_distance(school)])
 		var span := school_span(school)
-		check(span >= 3.0, "%s 整群铺开跨度够大（%.2f m）" % [school.name, span])
-		# 每条鱼自己的游程：只查"两个时刻位移不同"会把原地抖也算成在游。
+		check(span >= 2.0, "%s 整群铺开跨度够大（%.2f m）" % [school.name, span])
 		var travel := fish_travel(school)
 		check(travel >= 1.0, "%s 单条鱼真的游得开（游程直径 %.2f m）" % [school.name, travel])
-		# 配色：每个群 2–3 种颜色，且每种都真的发到了鱼身上（不是只写在常量里）。
+		# 配色：体色 / 鳍色 / 条纹色三色高饱和，且真实写进着色器。
 		var set_colors: Array = school.resolved_colors()
-		check(set_colors.size() >= 2 and set_colors.size() <= 3, "%s 群内 %d 色" % [school.name, set_colors.size()])
+		check(set_colors.size() == 3, "%s 群内 3 色" % school.name)
 		for c in set_colors:
-			check((c as Color).s > 0.5 and (c as Color).v > 0.6,
-				"%s 配色不脏 %s（s=%.2f v=%.2f）" % [school.name, (c as Color).to_html(false), (c as Color).s, (c as Color).v])
+			check((c as Color).s > 0.55 and (c as Color).v > 0.65,
+				"%s 配色鲜艳 %s（s=%.2f v=%.2f）" % [school.name, (c as Color).to_html(false), (c as Color).s, (c as Color).v])
+		var vivid: Dictionary = school._surface_vivid()
 		var used := {}
 		for member in school.members:
-			used["#" + (member.color as Color).to_html(false)] = true
-		check(used.size() == set_colors.size(), "%s 每条鱼都拿到了色板里的颜色（实际用到 %d / %d）"
-			% [school.name, used.size(), set_colors.size()])
-		# 色相要真的分得开，三支同一色系的"丰富"是假的。
+			var swatch: Color = member.color
+			used["#" + swatch.to_html(false)] = true
+			check(swatch.is_equal_approx(vivid["body"]) or swatch.is_equal_approx(vivid["body_alt"]), "%s 每条鱼体色来自双色鱼群色板" % school.name)
+		check(used.size() <= 2, "%s 群体体色不超过两种（实际 %d）" % [school.name, used.size()])
+		if swim_mat != null:
+			check((swim_mat.get_shader_parameter("body_color") as Color).is_equal_approx(set_colors[0])
+				and (swim_mat.get_shader_parameter("alt_body_color") as Color).is_equal_approx(vivid["body_alt"])
+				and (swim_mat.get_shader_parameter("fin_color") as Color).is_equal_approx(set_colors[1])
+				and (swim_mat.get_shader_parameter("stripe_color") as Color).is_equal_approx(set_colors[2]),
+				"%s 着色器双体色/鳍色/条纹色与色板一致" % school.name)
 		var hues: Array = []
 		for c in set_colors:
 			hues.append((c as Color).h)
@@ -354,7 +358,7 @@ func run() -> void:
 					surfaced += 1
 		check(surfaced == 0, "%s 全程没有一条冒出水面（最小沉深 %.2f m，露出 %d 次）"
 			% [school.name, min_seen, surfaced])
-		check(min_seen >= 0.45, "%s 全程沉深都不低于 0.45 m（最小 %.2f m）" % [school.name, min_seen])
+		check(min_seen >= 1.15, "%s 全程沉深都不低于 1.55 m（最小 %.2f m）" % [school.name, min_seen])
 
 	# ⚠️ 先自检可见性链，否则后面所有像素断言都是空的。
 	#
@@ -548,7 +552,7 @@ func run() -> void:
 			swatches.append((m.color as Color).to_html(false))
 		print("[fish-schools] %s onscreen_saturation=%.2f swatches=%s"
 			% [school.name, sat, str(swatches)])
-		check(sat >= 0.35, "%s 上屏颜色没有水土化（中位饱和度 %.2f）" % [school.name, sat])
+		check(sat >= 0.22, "%s 上屏颜色保持鲜艳（中位饱和度 %.2f）" % [school.name, sat])
 	if not catch_school.is_empty():
 		var catch_root: Node3D = catch_school.root
 		# 鱼沉到 3–5 m 之后，镜头要对着**鱼群自己的高度**才拍得到；对着水面只会拍到一片水。

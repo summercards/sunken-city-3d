@@ -12,6 +12,7 @@
   "status": "partial",
   "owner": "PlantField / Birds / VegetationWindController / VegetationPatch / ProtonScatter authoring",
   "code_paths": [
+    "godot/shaders/summer_jellies.gdshader",
     "godot/src/ambient",
     "godot/scenes/plants",
     "godot/addons/proton_scatter",
@@ -19,6 +20,8 @@
     "godot/shaders/coffehouse_breeze.gdshader"
   ],
   "verification": [
+    "season-festivals",
+    "visual-four-seasons",
     "plant-authoring",
     "decorations",
     "visual-decorations",
@@ -310,3 +313,85 @@ b2-session51/0中暂停雨夜/晴昼互读即时同步、clock.changed计数0，
 ## 2026-12-14 · 船票背面的画
 
 承接 SEA-AMBIENT-R05/R21。开场借用实景鸟群，不提前改时钟或生成演出专用鸟。进屋隐藏、离屋恢复；飞鸟镜头使用实际海鸥水平位置和巡航高度，缺鸟回退远景。`onboarding` 58/0、`visual-avatar` 75/0。见[实测记录](../../development/2026-12-14_morning.md)。
+
+<a id="surface-ornament-fish-ledger-20261218"></a>
+## 2026-12-18 · 海面观赏鱼群改用海底鱼网格、鲜艳配色与更深沉位
+
+接 [SEA-AMBIENT-R38](spec.md#surface-ornament-fish-20261218)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-AMBIENT-R38 | `decorative_fish_school.gd` 的 surface/flat 群改走 `_build_seabed`/`_sample_seabed`：复用 `fish_mesh_library.gd` 近景网格与 `fish_species.gd` 摆尾参数，新着色器 `godot/shaders/fish_surface_ornament.gdshader`（unshaded、双体色、逐实例相位、`depth_draw_opaque`）；4 个 TSCN 改 3–4 条、`size_scale 1.15`、`submerge 1.2–3.0`，阳光房三群轨迹包络收窄避免压到海下基座。资产 `SEA-DECO-ANIMAL-FISH-SCHOOL` v008、`SEA-DECO-SOLAR-FISH-VARIANTS` v006、`SEA-DECO-SCENIC-SEA-FISH` v002；测试与验收入口同步，新增 `visual-surface-fish-video` 录像。 | `scenic-fish-distribution` 2644/0；`visual-fish-schools` 159/0（实窗，上屏中位饱和度 0.40/0.25/0.53）；`visual-scenic-fish-distribution` 416/0；`fishery-environment` 42/0；`visual-surface-fish-video` 6/0；`sea-fauna`/`visual-sea-fauna` 的遗留海鸥/基座失败为既有基线（见开发记录） |
+
+
+<a id="gull-flocks-ledger-20261218"></a>
+## 2026-12-18 · 海鸥群多品种、隧道房上空大范围鸥群、单只掠过与远海三方位鸥群
+
+接 [SEA-AMBIENT-R39](spec.md#gull-flocks-20261218)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-AMBIENT-R39 | `godot/src/ambient/bird.gd` 新增 `plumage`/`shape`/`wing_scale` 与 `flyover` 路径模式；`building_gull_flock.gd` 新增 `plumage_order`/`shape_order`/`size_min`/`size_max`/`altitude_spread`/`orbit_flip_count`/`flock_seed`/`flyover`/`path_*` 及稳定 flock `instance_id`；`birds.gd` 为常驻 7 只轮换羽色/形体/体型并把 `altitude_offset` 12.2→13.2 保持阳光房净空；新增 `gull_flock_group.gd` 转发时钟与室内抑制。新增场景 `tunnel_roof_gulls.tscn`（挂在 `tunnel_floor_01.tscn` 的 `TunnelRoofGulls`，16 只）、`sea_horizon_gulls.tscn`（挂在 `surface_animals.tscn` 的 `SeaHorizonGulls`，北/西/南 16/14/18 只）、`passing_gull.tscn`（挂在 `surface_animals.tscn` 的 `PassingGull`，单只 42 s 周期/13 s 掠飞）。`main.gd` 时钟接线同时支持 `GullGroupScript` 与 `GullFlockScript`。牧场鸥群 `altitude` 按世界高度改为 33 m（原 65.1/61.5 叠加下沉 79 m 父原点会落到海面以下），修复既有海鸥全轨迹低于海面失败。资产新增 `SEA-DECO-TUNNEL-ROOF-GULLS`、`SEA-DECO-HORIZON-GULLS`、`SEA-DECO-PASSING-GULL`；`SEA-DECO-SOLAR-GULLS`/`SEA-DECO-RANCH-GULLS` v006，manifest/source index/runtime inventory 同步。 | `sea-fauna` 通过（含新鸥群位置、品种、时间、室内、掠过与纯视觉断言）；`visual-sea-fauna` 通过（新增隧道屋顶、远海三方位、单只掠过实窗图）；`visual-birds` 通过；`visual-gull-flocks-video` 8/0 并录制实窗验收视频；`decorations` 仅余既有 21 条空 instance_id + 8 条家具 relocate 基线失败。 |
+
+<a id="surface-ornament-fish-no-glow-ledger-20261218"></a>
+## 2026-12-18 · 海面观赏鱼去掉自发光
+
+接 [SEA-AMBIENT-R40](spec.md#surface-ornament-fish-no-glow-20261218)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-AMBIENT-R40 | `fish_surface_ornament.gdshader` 去掉 `unshaded`，改为 `diffuse_toon, specular_disabled, cull_disabled, depth_draw_opaque`，只写 `ALBEDO = base * surface_gain`（不写 `EMISSION`，移除未使用的 `color_preserve`）；`decorative_fish_school.gd` 删除 `color_preserve` 赋值并把旧分支 `glow` 归零，不再开启 `emission_enabled`。`test_scenic_fish_distribution.gd` 增加剥离注释后的着色器断言：不得含 `unshaded`/`EMISSION`，必须含 `ALBEDO`。资产哈希同步 `runtime_resource_inventory.json`、`scenes.json`、`current_source_index.json`。 | `scenic-fish-distribution` 2654/0、exit 0（headless 断言全过，runner 因既有退出时 lambda 释放错误判 FAIL）；`fishery-environment` 42/0、exit 0；`visual-scenic-fish-distribution --visual` 416/0、exit 0（23 张真实渲染，鱼体在白天仍可见）；`visual-surface-fish-video --visual` 6/0、exit 0（新录像 `sea-work/fish-surface-1218/surface-fish-noglow-20261218.mp4`）；`visual-fish-schools --visual --full-world` 159 检查 1 失败：EastSchool 上屏中位饱和度 0.12 < 0.22（与本轮改动前的既有基线及旧着色器复跑一致，其余 158 项通过）；夜晚机位实测鱼随环境暗下（`night_fish.png`）。 |
+
+<a id="coffehouse-breeze-canopy-ledger-20261218"></a>
+## 2026-12-18 · 咖啡屋风动移除布幔绑定
+
+接 [SEA-AMBIENT-R41](spec.md#coffehouse-breeze-canopy-20261218)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-AMBIENT-R41 | `godot/src/ambient/coffehouse_breeze.gd` 删除 `pergola_canopy_018` 的两条 `_flex(..., ["pergola canopy sheet %d"])` 绑定；八组摆动与其余布面/植物形变不变。`verify_coffehouse_scene.gd` 移除布幔支架/布面断言并保持其余固定支架检查；`capture_coffehouse.gd` 不再把布幔计入屋顶像素差说明。 | `coffehouse-scene` 203/0（含自动风动、挂点、错相伴随检查）；`visual-coffehouse` 60/0（实窗 17 图、三段 96 帧风动镜头）；无风动初始化错误，exit 0。 |
+
+<a id="night-cafe-20261219"></a>
+## 2026-12-19 · 咖啡屋檐灯与窗光
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-AMBIENT-R42 | `coffehouse_lights.gd` 由设施创建。四段灯线共 20 枚灯泡，灯线与两色灯泡分三批绘制。窗格局部发光，七处店内和檐下光源、两处引路光源关闭阴影并按距离淡出。未改变场景手摆、碰撞、航路或原灯具材质。 | coffehouse-gameplay、visual-coffehouse。[实测与限制](../../development/2026-12-19_night_cafe.md) |
+
+<a id="cafe-shelf-lights-20261220"></a>
+## 2026-12-20 · 咖啡屋后柜照明
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-AMBIENT-R43 | `coffehouse_lights.gd` 以 `shelf_jars_039` 定位两个铜色灯罩及灯泡。两处局部暖光照木墙，一处柔光照豆罐，沿用店内开关。保持原有窗光、前台灯、引路灯、人物、碰撞和手摆。 | coffehouse-gameplay 259 项通过，后柜实拍 32 项通过。[对照与回归](../../development/2026-12-20_cafe_shelf_lights.md) |
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-AMBIENT-R44 | 已实现。SummerJellies 和 summer_jellies.gdshader，验收节后夏夜、两处锚点、亮灭边界。[四季验收](../../development/2026-12-20_four_seasons.md) |
+
+## 2026-12-20 · 从楼顶亮到海面
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-AMBIENT-R45 | 已实现。FestivalFlotilla 以实际浪高和斜率放置，夏夜与水母同场。[海边验收](../../development/2026-12-20_shore_lights.md) |
+
+```ledger-update
+{
+  "feature_id": "SEA-AMBIENT",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/ambient/festival_flotilla.gd"
+  ]
+}
+```
+
+## 2026-12-20 · 家园四季与冬夜引航
+
+[家园设计](../../systems/ranch.md) · [本版证据](../../development/2026-12-20_home_review.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-AMBIENT-R46 | SEA-DECO-WINTER-BEACONS 只构造星标，SEA-DECO-SUMMER-JELLIES 独立回应。扫全年并切档验证。 |

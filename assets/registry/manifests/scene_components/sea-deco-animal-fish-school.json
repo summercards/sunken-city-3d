@@ -8,12 +8,16 @@
     "subcategory": "animals"
   },
   "dependencies": [
-    "godot/src/ambient/animal_mesh.gd"
+    "godot/src/ambient/animal_mesh.gd",
+    "godot/src/diving/fish_mesh_library.gd",
+    "godot/src/diving/fish_species.gd",
+    "godot/shaders/fish_surface_ornament.gdshader"
   ],
-  "note": "运行组件登记；来源授权和交互玩法验收分别记录。",
+  "note": "运行组件登记；v008 海面观赏群改用海底鱼网格与高饱和摆尾着色器，每群 3–4 条，沉深 0.85–1.6 m。",
   "fishery_consumer": {
     "scene": "godot/scenes/zones/zone1_home_harbor.tscn",
     "node": "FisherySchools",
     "note": "独立复用surface/flat鱼群；与设施模型和奖励状态分离。"
-  }
+  },
+  "version": "v008"
 }

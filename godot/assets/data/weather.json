@@ -1,1 +1,37 @@
-{"mode":"fixed","fixed_kind":"clear","duration_seconds":240,"seed":3701,"kinds":["clear","cloudy","rain"]}
+{
+  "mode": "regional",
+  "fixed_kind": "clear",
+  "duration_seconds": 240,
+  "transition_seconds": 16,
+  "crossing_seconds": 5,
+  "seed": 3701,
+  "kinds": ["clear", "cloudy", "rain"],
+  "_note": "weights 按晴、多云、海雾、阵雨、大风浪排列，合计 100。bearing 指风吹往的方向，从正北顺时针计角度。wind、swell 为当地强度倍率。",
+  "regions": {
+    "home_seabed":  {"weights": [68,22, 4, 6, 0], "bearing": 110, "wind": 1.00, "swell": 1.00},
+    "offshore_n1":  {"weights": [38,28,19,11, 4], "bearing": 145, "wind": 1.04, "swell": 1.02},
+    "offshore_n2":  {"weights": [28,30,20,14, 8], "bearing": 152, "wind": 1.10, "swell": 1.08},
+    "offshore_n3":  {"weights": [20,27,25,14,14], "bearing": 160, "wind": 1.16, "swell": 1.15},
+    "offshore_n4":  {"weights": [13,23,30,13,21], "bearing": 168, "wind": 1.20, "swell": 1.28},
+    "offshore_e1":  {"weights": [40,24,10,19, 7], "bearing": 260, "wind": 1.07, "swell": 1.08},
+    "offshore_e2":  {"weights": [29,25,11,22,13], "bearing": 266, "wind": 1.15, "swell": 1.18},
+    "offshore_e3":  {"weights": [19,24,12,24,21], "bearing": 272, "wind": 1.22, "swell": 1.27},
+    "offshore_e4":  {"weights": [10,18,14,27,31], "bearing": 280, "wind": 1.32, "swell": 1.46},
+    "offshore_s1":  {"weights": [57,23, 6,12, 2], "bearing":  32, "wind": 0.90, "swell": 0.93},
+    "offshore_s2":  {"weights": [48,24, 8,16, 4], "bearing":  26, "wind": 0.95, "swell": 1.05},
+    "offshore_s3":  {"weights": [36,25,11,21, 7], "bearing":  16, "wind": 1.02, "swell": 1.11},
+    "offshore_s4":  {"weights": [29,21,13,28, 9], "bearing":   8, "wind": 1.09, "swell": 1.20},
+    "offshore_w1":  {"weights": [41,20,27, 9, 3], "bearing":  68, "wind": 0.94, "swell": 0.90},
+    "offshore_w2":  {"weights": [33,19,32,10, 6], "bearing":  75, "wind": 0.98, "swell": 0.96},
+    "offshore_w3":  {"weights": [26,18,36,11, 9], "bearing":  84, "wind": 1.01, "swell": 1.07},
+    "offshore_w4":  {"weights": [18,16,41,10,15], "bearing":  91, "wind": 1.06, "swell": 1.16},
+    "offshore_ne1": {"weights": [31,30,16,15, 8], "bearing": 202, "wind": 1.11, "swell": 1.09},
+    "offshore_ne2": {"weights": [14,22,21,17,26], "bearing": 218, "wind": 1.24, "swell": 1.35},
+    "offshore_se1": {"weights": [52,21, 7,16, 4], "bearing": 323, "wind": 0.92, "swell": 0.97},
+    "offshore_se2": {"weights": [26,20, 9,31,14], "bearing": 307, "wind": 1.17, "swell": 1.26},
+    "offshore_sw1": {"weights": [53,23,13, 9, 2], "bearing":  50, "wind": 0.87, "swell": 0.88},
+    "offshore_sw2": {"weights": [28,21,23,18,10], "bearing":  59, "wind": 1.01, "swell": 1.13},
+    "offshore_nw1": {"weights": [28,22,35,11, 4], "bearing": 118, "wind": 0.97, "swell": 0.99},
+    "offshore_nw2": {"weights": [17,20,34,12,17], "bearing": 133, "wind": 1.12, "swell": 1.18}
+  }
+}

@@ -34,11 +34,7 @@ func upper_restored() -> bool:
 	return stage == STAGE_RESTORED
 
 func season() -> String:
-	var month := _month_for_day(calendar_day)
-	if month in [3, 4, 5]: return "spring"
-	if month in [6, 7, 8]: return "summer"
-	if month in [9, 10, 11]: return "autumn"
-	return "winter"
+	return preload("res://src/time/world_clock.gd").calendar_date(calendar_day).season
 
 func query() -> Dictionary:
 	return {
@@ -152,12 +148,3 @@ func construction_pay(cost: Dictionary) -> bool:
 
 func construction_missing_text(cost: Dictionary) -> String:
 	return str(ports["construction_missing_text"].call(cost))
-
-static func _month_for_day(day: int) -> int:
-	var lengths := [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-	var remaining := (maxi(1, day) - 1) % 365
-	for i in lengths.size():
-		if remaining < lengths[i]:
-			return i + 1
-		remaining -= lengths[i]
-	return 1

@@ -1,0 +1,30 @@
+{
+  "asset_id": "UI-HOME-RANCH-001",
+  "source_id": "UI-HOME-RANCH-001-SRC-V001",
+  "name": "留种、制肥与鸟巢操作页",
+  "domain": "ui",
+  "category": "ui",
+  "category_label": "界面",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/ui/ranch_panel.gd",
+  "source_sha256": "8c6153c702de61035fdfea86bd43b505fa292dc8f5204cb981e5400a64f7a77c",
+  "manifest": "assets/registry/manifests/home/ui-home-ranch-001.json",
+  "runtime_path": "godot/src/ui/ranch_panel.gd",
+  "consumer_features": [
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "asset_ledger": "assets/registry/ledgers/ui.json#UI-HOME-RANCH-001",
+  "source_kind": "godot_procedural",
+  "feature_check": "ranch-life",
+  "dependencies": [
+    "godot/src/inventory/item_db.gd",
+    "godot/src/time/world_clock.gd",
+    "godot/src/ui/close_button.gd",
+    "godot/src/ui/cozy_ui.gd",
+    "godot/src/ui/icon_tile.gd",
+    "godot/src/ui/island_paper.gd"
+  ]
+}

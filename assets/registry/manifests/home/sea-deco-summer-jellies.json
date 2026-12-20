@@ -1,0 +1,33 @@
+{
+  "asset_id": "SEA-DECO-SUMMER-JELLIES",
+  "source_id": "SEA-DECO-SUMMER-JELLIES-SRC-V001",
+  "name": "夏夜发光水母群",
+  "domain": "scenes",
+  "category": "surface_animal_decoration",
+  "category_label": "水面动物装饰",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/ambient/summer_jellies.gd",
+  "source_sha256": "9630324fd4297e94a7c1d661ba0da102bfce24e6a73a1355b7ceb26bf582924d",
+  "manifest": "assets/registry/manifests/home/sea-deco-summer-jellies.json",
+  "runtime_path": "godot/src/ambient/summer_jellies.gd",
+  "consumer_features": [
+    "SEA-AMBIENT"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-SUMMER-JELLIES",
+  "source_kind": "godot_procedural",
+  "feature_check": "visual-four-seasons",
+  "dependencies": [
+    "godot/shaders/summer_jellies.gdshader",
+    "godot/src/plant_authoring/geometry.gd"
+  ]
+}

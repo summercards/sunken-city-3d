@@ -14,8 +14,51 @@ func pay(cost: Dictionary) -> bool:
 	for id in cost: balance[id]-=cost[id]
 	return true
 func _init() -> void: call_deferred("run")
+func recipe_gates() -> void:
+	var model := Service.new()
+	var access := {"open":false,"close_during_check":false}
+	var paid := []
+	var refunds := []
+	model.configure({"eligibility":func(): return "",
+		"space_reason":func(_request): return "",
+		"energy_reason":func(_action):
+			if access.close_during_check: access.open = false
+			return "",
+		"pay":func(cost): paid.append(cost); return true,
+		"refund":func(cost): refunds.append(cost); return true})
+	var deck: Dictionary = model.candidates().front()
+	var reason := "等木头叔捎信来。"
+	model.set_recipe_access(func(_kind): return "" if access.open else reason)
+	check(model.catalog().is_empty() and model.candidates().is_empty(),"新建目录和旧板候选均按旅程开放")
+	for kind: String in Catalog.RECIPES:
+		var request := {"kind":kind}
+		check(model.can_place(request)==reason and model.preview_reason(request)==reason
+			and model.preview_reason(request,true)==reason and model.begin(request).reason==reason,"所有配方均经权限复核 "+kind)
+	access.open = true
+	access.close_during_check = true
+	check(model.preview_reason(deck)=="" and model.begin(deck).reason==reason and model.query().is_empty() and paid.is_empty(),
+		"提交前权限变化不扣材料")
+	access.open = true
+	access.close_during_check = false
+	var built := model.begin(deck)
+	check(built.ok and model.catalog().size()==Catalog.RECIPES.size(),"授权后正常建造")
+	model.tick(10)
+	var spot := Catalog.tile_rect(deck.x,deck.z).get_center()
+	var planter := model.begin({"kind":"planter","support":built.id,"px":spot.x,"pz":spot.y,"turn":0})
+	check(planter.ok,"放下培养土")
+	access.open = false
+	var snapshot := model.to_dict()
+	check(model.from_dict(snapshot),"保留失去建造资格前的施工记录")
+	model.tick(10)
+	check(model.move(planter.id,{"pz":spot.y+.1}).ok and paid.size()==2,"旧物可完工和搬移")
+	var forged := deck.duplicate()
+	forged.exclude_id = planter.id
+	check(model.preview_reason(forged)==reason and not model.begin(forged).ok,"伪造搬移目标不能新建")
+	check(model.remove(planter.id).ok and refunds.size()==1,"权限不阻碍回收旧物")
+
 func run() -> void:
 	check(root.get_node_or_null("Economy")==null,"rules run without Autoload")
+	recipe_gates()
 	var service=Service.new()
 	service.configure({"eligibility":func(): return "" if allowed else "land required","space_reason":func(_r): return "","pay":pay})
 	var candidate: Dictionary=service.candidates()[0]

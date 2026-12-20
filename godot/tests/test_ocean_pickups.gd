@@ -152,32 +152,65 @@ func run() -> void:
 	main.world_clock.from_dict({"day":3,"seconds":7*3600,"day_length":1200})
 	main._update_pickup_progress(0.1)
 	check(main._pick_phase==main.PICK_PHASE_IDLE and not main.pickup_progress.bar.visible,"daily replacement cancels gathering of retired target")
-	# SEA-PICKUP-R15：打捞巡航到站**不拧正船头**。
-	# 出发朝向 0（正北）、目标在正东 → 航行中船头必然转到 ≈ -90°。
-	# 到站后若还被出发朝向拉回去，这里会读到角度继续变化（主人看到的"自动转向一下"）。
-	main.boat.place_at(Vector3(400,0,400),0.0)
-	main.boat.set_process(true)
-	main.boat.sail_to(Vector3(404,0,400),0.0,"","pickup",[],false)
-	var guard := 0
-	while main.boat.starts_sailing() and guard < 900:
-		await process_frame
-		guard += 1
-	check(not main.boat.starts_sailing(),"打捞巡航能走到站")
-	var arrive_yaw: float = main.boat.rotation.y
-	for i in 40:
-		await process_frame
-	check(absf(angle_difference(arrive_yaw,0.0)) > 0.5,"到站朝向是航行方向，不是出发朝向")
-	check(absf(angle_difference(arrive_yaw,main.boat.rotation.y)) < 0.01,"停稳后船头不再自己转")
-	check(is_zero_approx(main.boat._dock_left),"打捞到站不排队拧正船头")
-	# 反向对照：靠泊仍然要拧正，否则这条修复会把泊位朝向一起废掉。
-	main.boat.place_at(Vector3(400,0,400),0.0)
-	main.boat.sail_to(Vector3(404,0,400),0.0,"","dock",[],true)
-	guard = 0
-	while main.boat.starts_sailing() and guard < 900:
-		await process_frame
-		guard += 1
-	check(not main.boat.starts_sailing() and absf(main.boat._dock_left) > 0.5,"靠泊仍保留拧正量")
-	main.boat.set_process(false)
+	# 从北向转向东侧浮木。固定步长推进手划、松桨滑行和停船打捞。
+	sync(3,7)
+	main.actor_controller.restore_pose({"mode":1})
+	var boat = main.boat
+	var water = main.water_node
+	boat.set_physics_process(false)
+	var dt := 1.0 / 60.0
+	crate = props.crates[0]
+	var target: Vector3 = crate.root.position
+	var pick := {"type":"crate","item":crate}
+	before = economy.count("wood")
+	amount = crate.wood_amount
+	wood_slot = crate.slot
+	boat.place_at(target - Vector3.RIGHT * 6.0, 0.0)
+	main._handle_prop_click(pick)
+	check(not boat.driving() and main._pick_phase == main.PICK_PHASE_IDLE, "远点浮木不会自动行船或打捞")
+	boat.set_drive(Vector2.RIGHT * 0.30)
+	for i in 480:
+		boat._physics_process(dt)
+		if boat.position.x >= target.x - 1.2: break
+	check(boat.driving() and not boat.is_still() and props.nearest_crate(boat.position, props.PICKUP_RADIUS) == crate,
+		"手动转向并划入浮木打捞范围")
+	main._handle_prop_click(pick)
+	main._start_idle_pick()
+	check(main._pick_phase == main.PICK_PHASE_IDLE and economy.count("wood") == before, "行船中经过浮木不会直接结算或开始打捞")
+	boat.release_drive()
+	for i in 180:
+		boat._physics_process(dt)
+		if not boat.driving(): break
+	var stopped_at: Vector3 = boat.position
+	var arrive_yaw: float = boat.rotation.y
+	check(boat.is_still() and not boat.driving() and absf(angle_difference(arrive_yaw, -PI * 0.5)) < 0.05,
+		"松桨后滑行至停稳，船头朝东")
+	main._start_idle_pick()
+	check(main._pick_phase == main.PICK_PHASE_GATHERING and main._pending_pick.get("item") == crate
+		and economy.count("wood") == before, "停在浮木旁才进入打捞，完成前不入包")
+	water.set_sea_state({"swell":0.65,"wind":0.7}, Vector2.RIGHT)
+	var low := INF
+	var high := -INF
+	var yaw_error := 0.0
+	var float_error := 0.0
+	for i in 180:
+		water.time = float(i) * dt
+		boat._physics_process(dt)
+		boat._process(dt)
+		if main._pick_phase == main.PICK_PHASE_GATHERING:
+			props._float_crate(crate)
+			var p: Vector3 = crate.root.position
+			var height: float = props.WATER_LEVEL + water.sample_surface(Vector2(p.x, p.z)).x
+			float_error = maxf(float_error, absf(height - p.y))
+		main._update_pickup_progress(dt)
+		yaw_error = maxf(yaw_error, absf(angle_difference(arrive_yaw, boat.rotation.y)))
+		if i >= 30:
+			low = minf(low, boat.model.position.y)
+			high = maxf(high, boat.model.position.y)
+	check(not has_slot(wood_slot) and economy.count("wood") == before + amount and main._pick_phase == main.PICK_PHASE_IDLE,
+		"停船打捞完成后只领取目标浮木的实际产量")
+	check(float_error < 0.001 and high - low > 0.02, "打捞中的浮木贴合采样浪面，停船后船模持续起伏")
+	check(boat.position.is_equal_approx(stopped_at) and yaw_error < 0.01, "打捞和随浪起伏全程不改变船位与航向")
 	print("[ocean-pickups] %d checks, %d failures" % [checks,failures])
 	main.queue_free()
 	await process_frame

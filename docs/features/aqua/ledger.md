@@ -127,3 +127,17 @@ b2-transactions103/0含真实收获回调重入/清pending，fishery-production3
 | 条款 ID | 当前实施与证据 |
 |---|---|
 | SEA-AQUA-R12 | 岸坪实体、围网船壳阻挡、导航轮廓、收获点和鱼群随渔场实例。实测阶段切换、物理步行、岸坪家具、围网和存档 42/0，收鱼按钮与产出存档实窗 36/0。[开发记录](../../development/2026-11-23_facility_scene_alignment.md)。 |
+
+## 2026-12-19 · 家园牧场
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-AQUA-R13 | fishery、fishery-production、ranch-life。[本次范围与实测](../../development/2026-12-19_ranch_life.md) |
+
+## 2026-12-19 · 家园培育与自建屋顶
+
+[接入范围、实测与录像](../../development/2026-12-19_home_projects.md)
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-AQUA-R14 | HomeProjects 复用原升级面板和收鱼命令。home-projects、fishery、fishery-production |

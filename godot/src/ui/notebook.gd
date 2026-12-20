@@ -109,7 +109,7 @@ func _button(text: String, pixels: int) -> Button:
 ## 图标宿主：有手绘贴图走贴图，鱼种走程序化绘制（`icon_tile.gd`）。
 ## 具体鱼种没有手绘 PNG —— 80 种各画一张代价太高，体型只有 9 种、颜色在物品表里。
 func _icon(kind: String, as_silhouette := false) -> TextureRect:
-	var icon: TextureRect = IconTile.new()
+	var icon: TextureRect = preload("res://src/ui/project_icon.gd").new()
 	_set_icon(icon, kind, as_silhouette)
 	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter=Control.MOUSE_FILTER_IGNORE

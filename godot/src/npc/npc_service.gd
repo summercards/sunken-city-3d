@@ -259,6 +259,11 @@ func start_npc_dialogue(npc_id: String, kind := "daily", context: Dictionary = {
 				selected_id = entry.id
 				pages.append({"id": entry.id, "speaker": row.display_name, "text": _daily_text(entry, world)})
 	if pages.is_empty(): pages = [{"id": "fallback", "speaker": row.display_name, "text": "先在这里歇一会儿吧，等我把手边这点事做完。"}]
+	var festive := preload("res://src/npc/season_festivals.gd").greeting(npc_id,world.day)
+	if festive!="":
+		if kind=="daily": pages[0].text=festive
+		elif preload("res://src/time/world_clock.gd").calendar_date(world.day).season=="spring":
+			pages[0].text="新年好！"+pages[0].text
 	var result: Dictionary = _dialogue.start(selected_id, pages)
 	if result.ok: _pending = {"kind": kind, "npc_id": npc_id, "day": world.day}
 	return result
@@ -275,7 +280,7 @@ func start_conversation(npc_id: String) -> Dictionary:
 			return start_event(str(event.id))
 	var world := _world()
 	if not world.ok: return world
-	if posmod((npc_id + ":" + str(world.day)).hash(), 4) == 0:
+	if (int(npc.runtime.last_talk_day)!=int(world.day) and preload("res://src/npc/season_festivals.gd").greeting(npc_id,world.day)!="") or posmod((npc_id + ":" + str(world.day)).hash(), 4) == 0:
 		return start_npc_dialogue(npc_id, "daily")
 	return {"ok": true, "greeting_only": true}
 

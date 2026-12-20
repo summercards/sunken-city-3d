@@ -1,0 +1,32 @@
+{
+  "asset_id": "SEA-DECO-GROVE-COLONY",
+  "source_id": "SEA-DECO-GROVE-COLONY-SRC-V001",
+  "name": "高枝燕子与低枝金雀",
+  "domain": "scenes",
+  "category": "surface_animal_decoration",
+  "category_label": "水面动物装饰",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/facilities/grove_colony.gd",
+  "source_sha256": "6a07da3e7ad1fd6bb70220183f90d400023936df9d9a457c8b4bac0e00751a5e",
+  "manifest": "assets/registry/manifests/home/sea-deco-grove-colony.json",
+  "runtime_path": "godot/src/facilities/grove_colony.gd",
+  "consumer_features": [
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-GROVE-COLONY",
+  "source_kind": "godot_procedural",
+  "feature_check": "grove-deck",
+  "dependencies": [
+    "godot/src/facilities/grove_geometry.gd"
+  ]
+}

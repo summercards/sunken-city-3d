@@ -154,6 +154,13 @@ func _run() -> void:
 		errors.append("正式总成与运行清单的哈希不符")
 	var visual_root := site.get_node_or_null("Visual")
 	var instances: Array = catalog.get("instances", [])
+	# By user request the two pergola cloth swags were taken off the café in
+	# runtime; the v003 source keeps the component, the scene has 63 instances.
+	var removed: Dictionary = {"pergola_canopy_018": true}
+	for name: String in removed:
+		var gone: Array = visual_root.find_children(name, "Node3D", true, false) if visual_root != null else []
+		if gone.size() != 0:
+			errors.append("运行态已移除实例仍出现在正式装配：" + name)
 	var counts := {}
 	var seen: Dictionary = {}
 	for row: Dictionary in instances:
@@ -163,6 +170,8 @@ func _run() -> void:
 			errors.append("装配清单有未知组件或重复节点：" + name)
 		seen[name] = true
 		counts[key] = int(counts.get(key, 0)) + 1
+		if removed.has(name):
+			continue
 		var matches: Array = visual_root.find_children(name, "Node3D", true, false) if visual_root != null else []
 		if matches.size() != 1:
 			errors.append("实际装配实例缺失或不唯一：" + name)
@@ -180,8 +189,11 @@ func _run() -> void:
 		if not pose.basis.is_equal_approx(expected_basis):
 			errors.append("实际装配轴向与源装配不一致：%s 实测 %s 预期 %s" % [name, pose.basis, expected_basis])
 	var inst_count := instances.size()
-	if inst_count != 64 or counts != component_keys or not site.transform.is_equal_approx(Transform3D.IDENTITY):
-		errors.append("实例数量、组件分布或设施根变换不符（实例数 %d）" % inst_count)
+	var runtime_count := inst_count - removed.size()
+	if inst_count != 64 or runtime_count != 63 or counts != component_keys or not site.transform.is_equal_approx(Transform3D.IDENTITY) \
+			or str(site.get_meta("instance_count", "")) != str(runtime_count) \
+			or int(release["runtime_scene"].get("instance_count", -1)) != runtime_count:
+		errors.append("实例数量、组件分布或设施根变换不符（源实例数 %d，运行 %d）" % [inst_count, runtime_count])
 	site.free()
 	print("[coffehouse-import] components=%d surfaces=%d roles=%s master_tris=%d instances=%d max_size_err=%.4f" % [
 		checked, surfaces, str(seen_roles.keys()), total_tris, inst_count, max_size_err])

@@ -14,6 +14,17 @@ var _deck_cells: Dictionary = {}
 var _finished_tiles: Array = []
 var _starter_planters_initialized := false
 var _introduced_planters: Array[String] = []
+var _recipe_access: Callable
+
+## A journey controls only new work. Never edit the shared recipe table or
+## carry this policy into the independent save validator.
+func set_recipe_access(query: Callable) -> void:
+	_recipe_access = query
+
+func recipe_reason(kind: String) -> String:
+	if _recipe_access.is_null(): return ""
+	if not _recipe_access.is_valid(): return "图纸还在整理，稍后再来看看。"
+	return str(_recipe_access.call(kind))
 
 func configure(ports: Dictionary, fixed: Array = []) -> void:
 	for key in ["eligibility","space_reason","pay"]:
@@ -22,7 +33,12 @@ func configure(ports: Dictionary, fixed: Array = []) -> void:
 	_fixed.clear()
 	for item: Dictionary in fixed:
 		_fixed[item.id] = item.duplicate(true)
-func catalog() -> Dictionary: return Catalog.RECIPES.duplicate(true)
+func catalog() -> Dictionary:
+	var allowed := Catalog.RECIPES.duplicate(true)
+	if not _recipe_access.is_null():
+		for kind: String in Catalog.RECIPES:
+			if recipe_reason(kind) != "": allowed.erase(kind)
+	return allowed
 func query() -> Array: return _rows.duplicate(true)
 func layout() -> Array: return _fixed.values().duplicate(true) + query()
 func busy() -> bool: return _committing
@@ -47,6 +63,7 @@ func _reindex() -> void:
 ## Independent foundations are selected directly on the sea; this list only
 ## supplies useful adjacent suggestions for existing platforms.
 func candidates() -> Array:
+	if recipe_reason("deck") != "": return []
 	var cells: Dictionary={}
 	for x in 3:
 		for z in 2: cells[Vector2i(x,z)]=true
@@ -70,6 +87,10 @@ func geometry_reason(request: Dictionary, strict_join: bool=true) -> String:
 	if drift!="": return drift
 	var kind := str(request.get("kind",""))
 	if not Catalog.RECIPES.has(kind): return "未知配方"
+	var existing: Dictionary = _by_id.get(str(request.get("exclude_id","")),{})
+	if existing.get("kind","") != kind:
+		var denied := recipe_reason(kind)
+		if denied != "": return denied
 	if request.has("positioned") and (kind!="deck" or not request.positioned is bool): return "木板定位格式无效"
 	var grid:=Catalog.grid_deck(request)
 	for key in (["x","z"] if grid else ["px","pz"]):
@@ -208,10 +229,14 @@ func begin(request: Dictionary) -> Dictionary:
 	if reason!="": return {"ok":false,"reason":reason}
 	if str(request.get("exclude_id",""))!="": return {"ok":false,"reason":"搬移请使用搬移命令"}
 	if not Catalog.api_enabled(str(request.get("kind",""))): return {"ok":false,"reason":"该配方已停用"}
+	# A queued request is caller-owned, including during inventory callbacks.
+	request = request.duplicate(true)
 	reason=can_place(request)
 	if reason!="": return {"ok":false,"reason":reason}
 	var tired := _energy_blocked("build")
 	if tired!="": return {"ok":false,"reason":tired}
+	reason=recipe_reason(str(request.kind))
+	if reason!="": return {"ok":false,"reason":reason}
 	reason=Catalog.verify_content()
 	if reason!="": return {"ok":false,"reason":reason}
 	var recipe: Dictionary=Catalog.RECIPES[request.kind]

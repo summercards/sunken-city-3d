@@ -15,7 +15,7 @@
     "godot/src/inventory",
     "godot/assets/data/items.json"
   ],
-  "verification": [
+  "verification": ["visual-seabed-materials",
     "visual-corner-notebook",
     "management",
     "minimum-loop",
@@ -200,3 +200,11 @@ b2-transactions103/0、b2-pickup-transactions191/0、真实会话51/0均PASS/exi
   ]
 }
 ```
+
+## 给守巢海鸟的海虫
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-INVENTORY-R16 | items.json、illustrated_icons、TideCatch，visual-seabed-materials 及 canopy。 |

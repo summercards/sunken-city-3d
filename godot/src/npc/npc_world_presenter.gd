@@ -1,9 +1,18 @@
 extends Node3D
-## 只投影居民与日程；住所、时钟、库存和经营功能均由装配层注入。
+## 统一持有居民与岗位角色；住所、时钟、库存和经营功能均由装配层注入。
 signal npc_interaction_requested(npc_id: String)
+signal ranch_requested
 signal action_requested(npc_id: String, action_id: String)
 signal modal_changed(active: bool)
 signal schedule_fallback(npc_id: String, requested_anchor: String, fallback_anchor: String, reason: String)
+const Barista = preload("res://src/npc/coffehouse_barista.gd")
+const GARDENER_ID := "npc_xiaoman"
+const NURSERY := "residence_sunroom_greenhouse"
+const GARDENER := {"id": GARDENER_ID, "display_name": "小满", "accessory_id": "seed_pouch",
+	"appearance": {"skin": "peach", "body_type": "soft", "hair_style": "side_bun", "hair_color": "chestnut",
+		"fringe": "side", "hair_accessory": "ribbon", "eyes": "bright", "eye_color": "green", "blush": "freckles",
+		"top": "sailor", "top_color": "sage", "bottom": "shorts", "bottom_color": "cream",
+		"shoes": "boots", "shoe_color": "sunset", "hat": "none"}}
 const ActorScript = preload("res://src/npc/npc_actor.gd")
 const InteractableScript = preload("res://src/npc/npc_interactable.gd")
 const PanelScript = preload("res://src/npc/npc_panel.gd")
@@ -15,7 +24,13 @@ const DECK_PACE := 1.10
 const ARRIVAL := 0.035
 var service
 var voice_available: Callable
+# actors 与 _routes 一一对应，只收录走居民日程的角色。岗位角色共用查询入口。
 var actors: Dictionary = {}
+var _barista: Barista
+var _barista_station: Marker3D
+var _gardener: ActorScript
+var _nursery: Node3D
+var _garden_route: Dictionary = {}
 var panel
 var _ports = Ports.new()
 var _world: Dictionary = {}
@@ -144,12 +159,17 @@ func configure(npc_service, residence: Node3D, world_query: Callable = Callable(
 		interact.configure(id, str(row.display_name), str(row.get("shop_id", "")))
 		interact.npc_requested.connect(open_npc)
 		actors[id] = body
-		_routes[id] = {"spawned": false, "state": "idle", "path": [], "target": {}, "requested_anchor": "", "anchor_id": "", "action": "", "behavior": "", "behavior_left": 0.0, "fallback": false, "reason": "", "stalled": 0.0, "distance_walked": 0.0}
+		_routes[id] = _new_route()
 	_index_boundaries()
 	var clock: Variant = _ports.query("world")
 	if clock is Dictionary: notify_world(clock)
 	if not _world.is_empty(): sync_world(_world, true)
 	return {"ok": true, "actors": actors.size()}
+
+func _new_route() -> Dictionary:
+	return {"spawned": false, "state": "idle", "path": [], "target": {}, "requested_anchor": "",
+		"anchor_id": "", "action": "", "behavior": "", "behavior_left": 0.0, "fallback": false,
+		"reason": "", "stalled": 0.0, "distance_walked": 0.0}
 
 func sync_world(world: Dictionary, force := false) -> void:
 	_metrics.sync_requests += 1
@@ -163,6 +183,7 @@ func sync_world(world: Dictionary, force := false) -> void:
 	var state := _poll_service_state()
 	_carry_supports()
 	var available := _ports.begin_batch()
+	if is_instance_valid(_gardener): _sync_gardener(available)
 	var layout := _ports.layout_snapshot(available)
 	var support_changed := _check_actor_support()
 	var changed := force or _state_dirty or signature != _last_signature or state != _state_signature or layout != _last_anchors or support_changed
@@ -318,6 +339,11 @@ func _physics_process(delta: float) -> void:
 	var enabled := _enabled()
 	if not enabled and is_modal(): cancel_session()
 	_refresh_interactions()
+	if is_instance_valid(_gardener):
+		if enabled and not is_modal() and _gardener.visible:
+			_step(GARDENER_ID, delta)
+		else:
+			_stop(_gardener)
 	for id in actors:
 		var body = actors[id]
 		if not enabled or is_modal():
@@ -328,8 +354,8 @@ func _physics_process(delta: float) -> void:
 		_step(str(id), delta)
 
 func _step(id: String, delta: float) -> void:
-	var body = actors[id]
-	var route: Dictionary = _routes[id]
+	var body = actor(id)
+	var route: Dictionary = _garden_route if id == GARDENER_ID else _routes[id]
 	if not route.spawned or route.state == "blocked": return
 	if route.path.is_empty():
 		_tick_behavior(body, route, delta)
@@ -401,22 +427,25 @@ static func _behavior_presentation(action: String) -> String:
 	return ""
 
 func _halt(id: String, reason: String, hide_actor := false) -> void:
-	var route: Dictionary = _routes[id]
+	var route: Dictionary = _garden_route if id == GARDENER_ID else _routes[id]
 	route.path = []
 	route.reason = reason
 	route.state = "blocked"
 	route.fallback = true
-	_stop(actors[id])
+	var body = actor(id)
+	_stop(body)
 	if hide_actor:
-		actors[id].hide()
-		actors[id].set_grounded_motion(false)
+		body.hide()
+		body.set_grounded_motion(false)
 
 func _report(id: String, requested: String, fallback: String, reason: String) -> void:
 	schedule_fallback.emit(id, requested, fallback, reason)
-	actors[id].set_meta("npc_schedule_fallback", {"requested_anchor": requested, "fallback_anchor": fallback, "reason": reason})
+	actor(id).set_meta("npc_schedule_fallback", {"requested_anchor": requested, "fallback_anchor": fallback, "reason": reason})
 
 func _refresh_interactions() -> void:
 	var enabled := _enabled() and not is_modal()
+	if is_instance_valid(_gardener):
+		_gardener.get_node("NpcInteractable").set_available(enabled and _gardener.visible and _garden_route.spawned)
 	for id in actors:
 		var body = actors[id]
 		body.get_node("NpcInteractable").set_available(enabled and body.visible and _routes[id].spawned)
@@ -438,14 +467,116 @@ func read_archive(event_id: String) -> Dictionary:
 	if panel == null or is_modal() or not _enabled(): return {"ok":false, "reason":"现在不便翻阅档案。"}
 	return panel.session.read_archive(event_id)
 
+## 小满沿用署名站位、胶囊和交谈触发器。七人日程、社交账和存档均不扩容。
+func setup_gardener(stations: Node3D) -> void:
+	if not is_instance_valid(_gardener):
+		_gardener = ActorScript.new()
+		_gardener.name = "Npc_" + GARDENER_ID
+		_gardener.process_mode = Node.PROCESS_MODE_PAUSABLE
+		add_child(_gardener)
+		_gardener.configure(GARDENER)
+		_gardener.hide()
+		_gardener.set_grounded_motion(false)
+		var interact := InteractableScript.new()
+		interact.name = "NpcInteractable"
+		_gardener.add_child(interact)
+		interact.configure(GARDENER_ID, GARDENER.display_name)
+		interact.npc_requested.connect(_visit_gardener)
+		_garden_route = _new_route()
+	_nursery = stations.get_node_or_null(NURSERY) if is_instance_valid(stations) else null
+	_sync_gardener(_ports.anchors())
+	_refresh_interactions()
+
+func _visit_gardener(id: String) -> void:
+	if id != GARDENER_ID or not _gardener.is_visible_in_tree() or is_modal() or not _enabled(): return
+	_stop(_gardener)
+	_gardener.cancel_action("ranch_visit")
+	npc_interaction_requested.emit(id)
+	ranch_requested.emit()
+
+func _sync_gardener(available: Dictionary) -> void:
+	if not is_instance_valid(_nursery) or not _nursery.is_visible_in_tree():
+		if _gardener.visible: _halt(GARDENER_ID, "苗圃未就绪", true)
+		return
+	var hour := float(_world.get("hour", 8.0))
+	var shift := "_rest" if hour < 6.0 or hour >= 21.5 else ("_work" if hour < 11 else ("_social" if hour < 17 else ""))
+	var key := NURSERY + shift
+	var target: Dictionary = available.get(key, {})
+	if not _valid_anchor(target) or target.get("npc_id") != GARDENER_ID:
+		if _gardener.visible: _halt(GARDENER_ID, "苗圃站位失效", true)
+		return
+	if not _garden_route.spawned:
+		_gardener.set_grounded_motion(true)
+		_gardener.global_position = target.position
+		_gardener.global_rotation.y = _nursery.global_rotation.y
+		_gardener.reset_physics_interpolation()
+		_garden_route.spawned = true
+	if not Ports.supported(_gardener, target.ground):
+		_halt(GARDENER_ID, "苗圃地面失效", true)
+		return
+	if _gardener.visible and _garden_route.target == target and _garden_route.state != "blocked": return
+	_gardener.show()
+	_gardener.set_grounded_motion(true)
+	_garden_route.target = target
+	_garden_route.anchor_id = key
+	_garden_route.requested_anchor = key
+	_garden_route.behavior = "check_sprouts" if shift == "_work" else ""
+	_garden_route.behavior_left = 0.0
+	_garden_route.stalled = 0.0
+	_garden_route.state = "idle"
+	_garden_route.path = []
+	if _gardener.global_position.distance_to(target.position) > ARRIVAL:
+		_garden_route.path = _ports.path(_gardener.global_position, target, _gardener)
+		if _garden_route.path.is_empty(): _halt(GARDENER_ID, "去苗圃的路被挡住了")
+
+func setup_barista(station: Marker3D, world_query: Callable, enabled_query: Callable) -> void:
+	if not is_instance_valid(_barista):
+		_barista = Barista.new()
+		_barista.name = "Barista"
+		# Presenter 在暂停时仍处理面板，店员的物理与动作必须随游戏暂停。
+		_barista.process_mode = Node.PROCESS_MODE_PAUSABLE
+		add_child(_barista)
+		_barista.bind(world_query, enabled_query)
+		_barista.tree_entered.connect(_place_barista)
+	set_barista_station(station)
+
+func set_barista_station(station: Marker3D) -> void:
+	if is_instance_valid(_barista_station):
+		if _barista_station == station: return
+		_barista_station.tree_entered.disconnect(_place_barista)
+		_barista_station.tree_exiting.disconnect(_barista.leave_station)
+		_barista_station.visibility_changed.disconnect(_sync_barista_visibility)
+	_barista.leave_station()
+	_barista_station = station
+	if station == null: return
+	station.tree_entered.connect(_place_barista)
+	station.tree_exiting.connect(_barista.leave_station)
+	station.visibility_changed.connect(_sync_barista_visibility)
+	if station.is_inside_tree(): _place_barista()
+
+func _place_barista() -> void:
+	# 潜水返航时站点和居民分属两棵子树，等后入树的一方发信号再换算世界坐标。
+	if not _barista.is_inside_tree() or not is_instance_valid(_barista_station) or not _barista_station.is_inside_tree(): return
+	_barista.assign_station(_barista_station.global_transform)
+	_sync_barista_visibility()
+
+func _sync_barista_visibility() -> void:
+	if _barista_station.is_visible_in_tree(): _barista.enter_station()
+	else: _barista.leave_station()
+
 func actor(npc_id: String):
+	if npc_id == Barista.ID: return _barista
+	if npc_id == GARDENER_ID: return _gardener
 	return actors.get(npc_id)
 
 func face_player(npc_id: String, player_position: Vector3) -> void:
-	var body = actors.get(npc_id)
+	var body = actor(npc_id)
 	if not is_instance_valid(body): return
 	var offset: Vector3 = player_position - body.global_position
 	if Vector2(offset.x, offset.z).length_squared() < 0.0001: return
+	if npc_id == GARDENER_ID:
+		body.rotation.y = atan2(offset.x, offset.z)
+		return
 	_facing_npc = npc_id
 	_facing_yaw = atan2(offset.x, offset.z)
 

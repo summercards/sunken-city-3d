@@ -1,0 +1,36 @@
+{
+  "asset_id": "SEA-DECO-GROVE-PET",
+  "source_id": "SEA-DECO-GROVE-PET-SRC-V001",
+  "name": "小浪的停栖和绕飞装配",
+  "domain": "scenes",
+  "category": "surface_animal_decoration",
+  "category_label": "水面动物装饰",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/facilities/rooftop_pet_view.gd",
+  "source_sha256": "cbfc9f56664666354c95ed517aa15d592eded4b812b788112f751c23cb302667",
+  "manifest": "assets/registry/manifests/home/sea-deco-grove-pet.json",
+  "runtime_path": "godot/src/facilities/rooftop_pet_view.gd",
+  "consumer_features": [
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "uses_asset_ids": [
+    "SEA-SCENE-ORF2-COOP"
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-GROVE-PET",
+  "source_kind": "godot_procedural",
+  "feature_check": "home-projects",
+  "dependencies": [
+    "godot/scenes/components/facilities/rooftop_ranch/coop.tscn",
+    "godot/src/ambient/bird.gd"
+  ]
+}

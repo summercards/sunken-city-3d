@@ -5,7 +5,7 @@
   "version": "v005",
   "stage": "runtime_component_verified",
   "source": "godot/src/ambient/building_gull_flock.gd",
-  "source_sha256": "d051b71fb30102d62be195a8eceb014b8179ce5abac43da7cf5e5ebf68577278",
+  "source_sha256": "b6855b405e8ed76fc755c0630127f1e858bc7f5ae04517cd4401a8e19276bfc0",
   "prefab": "godot/scenes/decorations/animals/solar_cabin_gulls.tscn",
   "prefab_sha256": "7acad889d66bb9579a3d116e121bd4d9ae279d95c2fd35e501ef74b6669e04f1",
   "runtime_path": "godot/scenes/decorations/animals/solar_cabin_gulls.tscn",
@@ -24,8 +24,9 @@
   "interactive": false,
   "emission": false,
   "dependencies": [
-    "godot/scenes/decorations/animals/fish_school.tscn",
-    "godot/scenes/decorations/animals/bird.tscn"
+    "godot/scenes/decorations/animals/bird.tscn",
+    "godot/src/ambient/bird.gd",
+    "godot/src/ambient/birds.gd"
   ],
   "verification": [
     "D:/projects/sea-work/verification/20261106-201303-seabed-final-targeted-import-d7bc17/report.json",
@@ -34,5 +35,5 @@
   "license": "pending_legacy_provenance_review",
   "commercial_rights_status": "pending",
   "reference_rights_verified": false,
-  "note": "程序化运行装饰复用现有 fish/bird source；不创建 Blender 源，不引入玩法状态。"
+  "note": "程序化运行装饰复用现有 fish/bird source；不创建 Blender 源，不引入玩法状态。 2026-12-18 随 building_gull_flock/bird 扩展多羽色、多形体、体型与高度分层、单只掠过与绝对高度口径；太阳屋四只保持。"
 }

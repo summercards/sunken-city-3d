@@ -129,6 +129,7 @@ func _init() -> void:
 func run() -> void:
 	_catalog_tests()
 	_rule_tests()
+	_seed_lessons()
 	_token_tests()
 	await _panel_tests()
 	await _panel_input_guard_tests()
@@ -278,6 +279,21 @@ func _rule_tests() -> void:
 	check(not service.buy("shop_flower", "flower_seed_blue", 1).ok, "缺少exchange禁止半原子回退")
 	service.configure(read_only, Callable(bag, "exchange"))
 	check(service.buy("shop_flower", "flower_seed_blue", 1).ok, "可显式注入exchange端口")
+
+func _seed_lessons() -> void:
+	var bag := FakeBag.new()
+	var service := Service.new()
+	service.configure(bag)
+	var learned := ["lettuce"]
+	service.set_crop_access(func(crop_id): return "" if crop_id in learned else "先听豆豆讲一讲")
+	var before := bag.state()
+	check(service.seed_outlets().keys()==learned, "笔记只列当前种子的店铺")
+	check(service.shops()[0].products.size()==2 and service.shop_snapshot("shop_flower").products.size()==2,"花店仍出售花礼，寒暄和货架均不指向未学花种")
+	check(service.product_for("shop_general","tomato_seed")=="" and service.max_buy("shop_general","general_tomato_seed")==0,"旧商店不能绕过品种限制")
+	check(service.buy("shop_general","general_tomato_seed",1).reason=="先听豆豆讲一讲" and not service.buy("shop_flower","flower_seed_blue",1).ok,"按商品编号直接买种也重验")
+	check(bag.state()==before and bag.exchanges==0,"未学品种不扣款不占格")
+	learned.append("flower_blue")
+	check(service.shop_snapshot("shop_flower").products.front().crop_id=="flower_blue" and service.buy("shop_flower","flower_seed_blue",1).ok,"学会后无需重新配置即可购买")
 
 func _token_tests() -> void:
 	var bag: FakeBag = FakeBag.new()

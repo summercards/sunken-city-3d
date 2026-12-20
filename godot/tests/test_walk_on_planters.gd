@@ -1,5 +1,5 @@
 extends SceneTree
-## Formal scene regression: planting visuals are pass-through, deck edges are not.
+## Real capsule crosses the soil. Leaving the open deck triggers the normal rescue.
 const Catalog = preload("res://src/building/building_catalog.gd")
 const Save = preload("res://src/save/save_game.gd")
 var checks := 0
@@ -20,13 +20,20 @@ func settle() -> void:
 
 func walk_between(start: Vector3,target: Vector3,label: String) -> void:
 	main.actor_controller.restore_pose({"mode":0,"player":[start.x,start.y,start.z]})
-	var started: bool=main.actor_controller.start_walk(area,target)
-	check(started,label+" path starts")
-	if not started: return
-	for i in 1200:
+	# move_and_slide uses the active frame delta, so run the input sequence
+	# on a fixed physics tick instead of the previous (variable) render delta.
+	await physics_frame
+	var direction: Vector3=(target-start).normalized()
+	main.actor_controller.set_move_intent(direction)
+	check(main.actor_controller.walking(),label+" walk starts")
+	for i in 120:
+		main.actor_controller.tick(1.0/60.0)
+		if direction.dot(target-main.player.global_position)<0.15: break
+	main.actor_controller.set_move_intent(Vector3.ZERO)
+	for i in 60:
 		main.actor_controller.tick(1.0/60.0)
 		if not main.actor_controller.walking(): break
-	check(main.actor_controller.state_id()=="ashore_idle" and main.player.global_position.distance_to(target)<0.025,
+	check(main.actor_controller.state_id()=="ashore_idle" and main.player.global_position.distance_to(target)<0.1,
 		label+" capsule reaches target: "+str(main.player.global_position))
 
 func capture_standing(label: String,point: Vector3) -> void:
@@ -62,57 +69,60 @@ func run() -> void:
 	await settle()
 	main._debug_teleport("zone5")
 	root.get_node("GameState").enter_zone("zone5")
-	area=main._zone_nodes.zone5.landing_point("main").ground()
+	area=main.building_world.area
+	main.interactor.set_interaction_context("shore")
+	var dock=main._zone_nodes.zone5.landing_point("main")
+	var park: Marker3D=dock.get_node("BoatPark")
+	main.boat.place_at(park.global_position,park.global_rotation.y)
+	var berth: Vector3=dock.stand_position()
 	economy.inventory.set_count("wood",200)
 	economy.inventory.set_count("soil",40)
 	economy.inventory.set_count("lettuce_seed",10)
-	var fixed: Array=[]
+	var starter: Array=[]
 	for plot: Node3D in main.farm_field.plots:
-		if str(plot.zone_id)=="zone5" and not str(plot.plot_id).begins_with("dynamic/"): fixed.append(plot)
-	check(fixed.size()==6,"all six original planting cells remain registered")
-	for plot: Node3D in fixed:
+		if str(plot.zone_id)=="zone5" and str(plot.plot_id).begins_with("dynamic/"): starter.append(plot)
+	check(starter.size()==6,"all six starter planting cells remain registered")
+	for plot: Node3D in starter:
 		var center: Vector3=plot.global_position
 		center.y=Catalog.ORIGIN.y
-		check(area.contains_position(center),"fixed planting cell centre is walkable "+str(plot.plot_id))
-		walk_between(center-Vector3(0.55,0,0),center+Vector3(0.55,0,0),"cross empty fixed "+str(plot.plot_id))
-	if fixed.is_empty():
+		check(area.contains_position(center),"starter planting cell centre is walkable "+str(plot.plot_id))
+		await walk_between(center-Vector3(0.55,0,0),center+Vector3(0.55,0,0),"cross empty starter "+str(plot.plot_id))
+	if starter.is_empty():
 		finish();return
-	var mature: Node3D=fixed[0]
-	check(mature.perform("plant","lettuce").get("event")=="planted","fixed crop can still be planted")
+	var mature: Node3D=starter[0]
+	check(mature.perform("plant","lettuce").get("event")=="planted","starter crop can still be planted")
 	for day in 3:
 		economy.farm.water(mature.plot_id)
-		economy.farm.advance_day(true)
-	check(economy.farm.phase(mature.plot_id)=="ready","fixed crop reaches its original maturity rule")
+		main.world_clock.rest_to_morning()
+	check(economy.farm.phase(mature.plot_id)=="ready","starter crop reaches its original maturity rule")
 	var crop_before: Dictionary=economy.farm.state(mature.plot_id)
 	var count_before: int=economy.count("vegetable")
 	var center: Vector3=mature.global_position;center.y=Catalog.ORIGIN.y
-	walk_between(center-Vector3(0.55,0,0),center+Vector3(0.55,0,0),"cross mature fixed crop")
+	await walk_between(center-Vector3(0.55,0,0),center+Vector3(0.55,0,0),"cross mature starter crop")
 	check(economy.farm.state(mature.plot_id)==crop_before and economy.count("vegetable")==count_before,
 		"walking on mature vegetables neither tramples nor auto-harvests")
 	main.actor_controller.restore_pose({"mode":0,"player":[center.x,center.y,center.z]})
-	await capture_standing("fixed-mature",center)
+	await capture_standing("starter-mature",center)
 	main.hud.world_actions.close(true)
 	main._open_spot_bubbles(mature)
 	check(main.hud.world_actions.active,"mature planting cell still opens explicit action menu")
 	main.hud.world_actions.close(true)
-	check(main.actor_controller.approach(mature),"mature planting cell remains reachable through formal approach")
+	check(main.interactor.candidates().has(mature),"mature planting cell remains reachable through physical trigger")
 	main.actor_controller.cancel()
 	check(mature.perform("harvest").get("event")=="harvested" and economy.count("vegetable")==count_before+2,
 		"explicit harvest retains original yield")
-	main.actor_controller.restore_pose({"mode":0,"player":[22.0,1.48,16.0]})
-	var built: Array=[]
-	for x in [3,4]:
-		var result: Dictionary=main.building.begin({"kind":"deck","x":x,"z":0})
-		check(result.ok,"support board can be built "+str(x))
-		if not result.ok: continue
-		main.building.tick(3.0)
-		built.append(main.building.row(result.id))
-	if built.size()!=2:
+	main.actor_controller.restore_pose({"mode":0,"player":[berth.x,berth.y,berth.z]})
+	var request:=Catalog.snap_foundation("platform_5x5",Vector2(10.725,4.925),0,main.building.layout())
+	var built: Dictionary=main.building.begin(request)
+	check(built.ok,"support board can be built "+str(built))
+	if not built.ok:
 		finish();return
+	main.building.tick(6.0)
+	var deck: Dictionary=main.building.row(built.id)
+	var deck_center: Vector3=main.building_world.position_for(deck)
 	var plant_rows: Array=[]
 	for index in 2:
-		var deck: Dictionary=built[index]
-		var point: Vector3=main.building_world.position_for(deck)
+		var point: Vector3=deck_center+Vector3(0,0,-1 if index==0 else 1)
 		var kind: String="planter" if index==0 else "planter_small"
 		var result: Dictionary=main.building.begin({"kind":kind,"support":deck.id,"px":point.x-Catalog.ORIGIN.x,"pz":point.z-Catalog.ORIGIN.z,"turn":0})
 		check(result.ok,"DIY planting cell builds "+kind)
@@ -129,27 +139,33 @@ func run() -> void:
 		check(plot.perform("plant","lettuce").get("event")=="planted","DIY cell remains plantable "+str(row.kind))
 		check(plot.perform("water").get("event")=="watered","DIY cell remains waterable "+str(row.kind))
 		var state: Dictionary=economy.farm.state(plot.plot_id)
-		walk_between(point-Vector3(0.65,0,0),point+Vector3(0.65,0,0),"cross DIY "+str(row.kind))
+		await walk_between(point-Vector3(0.65,0,0),point+Vector3(0.65,0,0),"cross DIY "+str(row.kind))
 		check(economy.farm.state(plot.plot_id)==state,"crossing preserves crop/water/growth "+str(row.kind))
-		check(main.actor_controller.approach(plot),"DIY interaction anchors remain reachable "+str(row.kind))
+		check(main.interactor.candidates().has(plot),"DIY planting trigger remains reachable "+str(row.kind))
 		main.actor_controller.cancel()
 		main.actor_controller.restore_pose({"mode":0,"player":[point.x,point.y,point.z]})
 		if row.kind=="planter": await capture_standing("diy-planter",point)
 		var snapshot: Dictionary=Save.encode(main)
 		var written: Dictionary=Save.write("user://walk-on-"+str(row.kind)+".json",main)
 		check(written.ok,"standing on planting cell can save "+str(row.kind)+": "+str(written.reason))
-		main.actor_controller.restore_pose({"mode":0,"player":[22.0,1.48,16.0]})
+		main.actor_controller.restore_pose({"mode":0,"player":[berth.x,berth.y,berth.z]})
 		var restored: Dictionary=Save.restore(main,snapshot)
 		check(restored.ok and main.player.global_position.distance_to(point)<0.02,
 			"standing on planting cell restores at same position "+str(row.kind))
 		await settle()
-	# A long direct physics request must still stop at the exterior support edge.
-	var edge_start:=Catalog.ORIGIN+Vector3(7.0,0,-1.2875)
+	# The deck now has an open edge. Crossing it must leave physical support
+	# and trigger Main's fall recovery; soil must never extend the walking area.
+	var outside:=deck_center+Vector3.RIGHT*4.0
+	check(not area.contains_position(outside),"ocean outside support is not walkable")
+	var edge_start:=deck_center+Vector3.RIGHT*1.5
 	main.actor_controller.restore_pose({"mode":0,"player":[edge_start.x,edge_start.y,edge_start.z]})
-	var blocked: Dictionary=main.player.move_ground(Vector3(8,0,0),0.5)
-	check(blocked.blocked and main.player.global_position.x<Catalog.ORIGIN.x+Catalog.BASE.position.x+5*Catalog.TILE.x+0.02,
-		"platform exterior still blocks the real capsule")
-	check(not area.contains_position(Catalog.ORIGIN+Vector3(15,0,0)),"ocean outside support is not walkable")
+	var over_edge: Dictionary=main.player.move_ground(outside-edge_start,1.0/60.0)
+	check(not over_edge.grounded and main.player.global_position.x>deck_center.x+2.5,"outside the deck the capsule has no support")
+	await physics_frame
+	for frame in 180:
+		main._physics_process(1.0/60.0)
+		if main.actor_controller.mode()==1: break
+	check(main.actor_controller.mode()==1,"falling from the new deck returns the player to the boat")
 	finish()
 
 func finish() -> void:

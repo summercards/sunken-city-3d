@@ -15,6 +15,8 @@
     "godot/src/save"
   ],
   "verification": [
+    "season-festivals",
+    "canopy", "grove-season",
     "first-days",
     "return-ticket",
     "onboarding",
@@ -354,3 +356,72 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
   ]
 }
 ```
+
+## 2026-12-19 · 家园牧场
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-SAVE-R37 | ranch-life、save-reset。[本次范围与实测](../../development/2026-12-19_ranch_life.md) |
+
+## 2026-12-19 · 家园培育与自建屋顶
+
+[接入范围、实测与录像](../../development/2026-12-19_home_projects.md)
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-SAVE-R38 | SaveSchema 先校验建筑布局，再调用 validate_host。home-projects、save-reset、building-save-compat |
+
+## 海上乐园五期工程
+
+[实测与录像](../../development/2026-12-19_sea_paradise.md)
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-SAVE-R39 | canopy 五次真实磁盘往返、坏档拒绝和扣款回调重入校验。 |
+| SEA-SAVE-R40 | RanchService.validate 与 Main 注册顺序保证树苗按本档日号恢复。canopy 覆盖当天与次日双向读档、未来日和非法组合拒绝。[实测](../../development/2026-12-19_first_nest.md) |
+
+<a id="night-cafe-20261219"></a>
+## 2026-12-19 · 咖啡故事进度
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-SAVE-R41 | `save_schema.gd` 校验 `cafe.next_story`，`save_game.gd` 给旧档补零，Main 向快照注册表提供咖啡屋读写方法。恢复时序号按故事总数取余，重新按时钟展示店员和灯。 | coffehouse-gameplay、save-reset。[实测与限制](../../development/2026-12-19_night_cafe.md) |
+
+## 屋顶寄件和修缮日
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-SAVE-R42 | RanchService.schema、validate 与主快照注册，canopy、grove-season、save-reset。 |
+
+<a id="far-seas"></a>
+## 2026-12-20 · 远海调查与旧船位（规划）
+
+[远海设计稿](../dive/far_seas.md) · [核对与验收计划](../../development/2026-12-20_far_seas.md)。仅登记设计，实施状态保持 partial。
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-SAVE-R43 | 规划中，未实现 | 待验旧档、缺字段、未来版本、未知键、前置矛盾、跨档与失败回滚。 |
+| SEA-SAVE-R44 | 规划中，未实现 | 待验船级与旧标志不一致、界外回航、忙态、救援与正常返航。 |
+
+<a id="expedition-kit"></a>
+## 2026-12-20 · 远航与随身装备（规划）
+
+[整备与成长设计](../dive/expedition_loadout.md) · [设计核对](../../development/2026-12-20_expedition_kit.md)
+
+| 条款 | 实施状态与后续核对 |
+|---|---|
+| SEA-SAVE-R45 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-SAVE-R46 | 已实现。SaveSchema、SaveGame、SnapshotRegistry 与 SeasonFestivals，验证旧档、往返、坏档与取消。[四季验收](../../development/2026-12-20_four_seasons.md) |
+
+## 2026-12-20 · 从摆桌到散席
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-SAVE-R47 | 已实现。SaveSchema 校验字段类型范围，SeasonFestivals 校验配对、节日和日期。[实机与回归](../../development/2026-12-20_festival_tables.md) |

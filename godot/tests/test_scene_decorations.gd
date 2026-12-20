@@ -89,7 +89,8 @@ func run() -> void:
 		if d.asset_id=="SEA-DECO-ANIMAL-WHALE": whales+=1;check(box_of(n).size.length()>8,"large animal geometry")
 		if d.subcategory=="water_plants": leaves+=1
 	# 海面与潜水地图分开统计；七群潜水鱼必须真实进入 zone1 才能检查。
-	check(schools==5,"3 surface + 2 fishery schools")
+	# 海面观赏鱼已改为家园 3 + 阳光房 3 + 外海 10 + 渔场 2 共 18 群。
+	check(schools==18,"3 home + 3 solar + 10 scenic + 2 fishery schools")
 	var session = main.dive
 	check(session.runtime==null,"海面不常驻潜水地图")
 	var entered: bool=session.enter_map("zone1")
@@ -118,7 +119,7 @@ func run() -> void:
 		check(root.get_camera_3d()==main.cam,"鱼群检查后相机交还海面")
 		check(main.dive==session and not session.active and session.runtime==null,"鱼群检查后稳定会话回收 runtime")
 		check(not is_instance_valid(uw),"鱼群检查后旧 runtime 已销毁")
-	check(schools==12,"3 surface + 7 dive + 2 fishery schools")
+	check(schools==25,"18 surface/fishery + 7 dive schools")
 	check(whales==1,"one large whale")
 	check(leaves==24,"24 independent original lily leaves")
 	var migrated=main.get_node("World/Zones/Zone2YokohamaStation/WaterDecorations")

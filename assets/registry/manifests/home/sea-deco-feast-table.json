@@ -1,0 +1,32 @@
+{
+  "asset_id": "SEA-DECO-FEAST-TABLE",
+  "source_id": "SEA-DECO-FEAST-TABLE-SRC-V001",
+  "name": "四季桌椅、灯笼与浮球雪人",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "室内外陈设",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/facilities/season_table.gd",
+  "source_sha256": "ecaefe621e7212f9358a385e6e3814e7bd82972adbf7fbadb48721b1d81c06cc",
+  "manifest": "assets/registry/manifests/home/sea-deco-feast-table.json",
+  "runtime_path": "godot/src/facilities/season_table.gd",
+  "consumer_features": [
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "furnishing"
+  },
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-FEAST-TABLE",
+  "source_kind": "godot_procedural",
+  "feature_check": "visual-four-seasons",
+  "dependencies": [
+    "godot/src/facilities/grove_geometry.gd"
+  ]
+}

@@ -1,7 +1,10 @@
 extends RefCounted
 const Schedule = preload("res://src/time/day_schedule.gd")
-## Display calendar only: day 1 is January 1; a 365-day cycle needs no new save fields.
-const MONTH_LENGTHS := [31,28,31,30,31,30,31,31,30,31,30,31]
+## 年与季节只用于读数。累计 day 贯穿换季、跨年和存读档。
+const SEASONS := ["spring", "summer", "autumn", "winter"]
+const SEASON_NAMES := ["春", "夏", "秋", "冬"]
+const DAYS_PER_SEASON := 28
+const DAYS_PER_YEAR := DAYS_PER_SEASON * 4
 signal changed(snapshot: Dictionary)
 signal day_changed(day: int)
 var day := 1
@@ -39,17 +42,27 @@ func wake_to_morning() -> void:
 
 func query() -> Dictionary:
 	var hour := seconds / 3600.0
-	var date:=calendar_date(day)
-	return {"day":day,"month":date.month,"day_of_month":date.day_of_month,"hour":hour,
-		"text":"%d月%d日 %02d:%02d" % [date.month,date.day_of_month,int(hour),int(seconds/60.0)%60],
-		"daylight":clampf(sin((hour-6.0)/12.0*PI),0.0,1.0)}
+	var date := calendar_date(day)
+	date.day = day
+	date.hour = hour
+	date.text = "%s %02d:%02d" % [_format_date(date), int(hour), int(seconds / 60.0) % 60]
+	date.daylight = clampf(sin((hour - 6.0) / 12.0 * PI), 0.0, 1.0)
+	return date
 
 static func calendar_date(elapsed_day: int) -> Dictionary:
-	var remaining: int=(maxi(1,elapsed_day)-1)%365
-	for index in MONTH_LENGTHS.size():
-		if remaining<int(MONTH_LENGTHS[index]): return {"month":index+1,"day_of_month":remaining+1}
-		remaining-=int(MONTH_LENGTHS[index])
-	return {"month":1,"day_of_month":1}
+	var offset := maxi(1, elapsed_day) - 1
+	@warning_ignore("integer_division")
+	var index := (offset % DAYS_PER_YEAR) / DAYS_PER_SEASON
+	@warning_ignore("integer_division")
+	var year := offset / DAYS_PER_YEAR + 1
+	return {"year":year, "season":SEASONS[index], "season_name":SEASON_NAMES[index],
+		"season_day":offset % DAYS_PER_SEASON + 1}
+
+static func date_text(elapsed_day: int) -> String:
+	return _format_date(calendar_date(elapsed_day))
+
+static func _format_date(date: Dictionary) -> String:
+	return "第%d年 %s%d日" % [date.year, date.season_name, date.season_day]
 
 func to_dict() -> Dictionary: return {"day":day,"seconds":seconds,"day_length":day_length}
 func from_dict(data: Dictionary) -> void:

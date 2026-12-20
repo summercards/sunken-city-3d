@@ -188,7 +188,10 @@ func run() -> void:
 	check(main.daylight_rig!=null and sun_node.light_energy<=0.001,"night removes sunlight")
 	main.world_clock.seconds=32400.0
 	main._process(0.0)
-	check(absf(sun_node.light_energy-anchor_energy)<=0.001,"09:00 restores authored sunlight")
+	check(sun_node.light_energy > 0.0 and sun_node.light_energy < anchor_energy,"09:00 rain attenuates the sun")
+	main.weather_service.set_weather("clear")
+	main._process(0.0)
+	check(absf(sun_node.light_energy-anchor_energy)<=0.001,"09:00 clear restores authored sunlight")
 
 	check(economy.farm.day==int(good.economy.farm.day),"world clock does not grow crops implicitly")
 	main.queue_free()

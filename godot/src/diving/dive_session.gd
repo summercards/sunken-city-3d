@@ -171,7 +171,8 @@ func _request_entry(surface_point: Vector3, resolved: String, route: Dictionary)
 		message.emit("刚上浮，先喘口气（%.0f 秒）" % ceil(air.recover))
 		return false
 	if is_instance_valid(curtain) and curtain.phase != "idle": return false
-	if Catalog.get_map(resolved).is_empty():
+	var entry := Catalog.preview_map(resolved) if route.is_empty() else Catalog.get_map(resolved)
+	if entry.is_empty():
 		message.emit("此海域尚未配置海底地图")
 		return false
 	_entry_point = surface_point
@@ -197,7 +198,7 @@ func _enter_legacy_map(id: String, route: Dictionary = {}) -> bool:
 	if not air.can_dive():
 		message.emit("刚上浮，先喘口气（%.0f 秒）" % ceil(air.recover))
 		return false
-	var entry := Catalog.get_map(id)
+	var entry := Catalog.preview_map(id) if route.is_empty() else Catalog.get_map(id)
 	if entry.is_empty():
 		message.emit("此海域尚未配置海底地图")
 		return false
@@ -296,8 +297,13 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 	active = true
 	if production: _set_runtime_transition_frozen(true)
 	var accepted := true
+	var offshore := bool(entry.get("offshore", false))
 	if aligned:
-		accepted = runtime.begin_dive(_entry_point, route.get("bounds", Rect2()))
+		var start := _entry_point
+		if offshore:
+			var local: Vector2 = route.get("point", Grid.ENTRY.get_center())
+			start = Vector3(local.x, 0, local.y)
+		accepted = runtime.begin_dive(start, route.get("bounds", Rect2()))
 	elif not route.is_empty():
 		accepted = runtime.begin_mapped_dive(route.point, route.bounds, str(entry.label))
 	else:
@@ -308,8 +314,9 @@ func _enter_map_core(id: String, entry: Dictionary, candidate: Node3D, productio
 		return false
 	if underwater_surface_debug != null:
 		underwater_surface_debug.bind_runtime(runtime)
-	_install_dive_keepsakes(aligned)
-	_install_seabed_materials()
+	if not offshore:
+		_install_dive_keepsakes(aligned)
+		_install_seabed_materials()
 	if aligned and map_id == "dive_home_seabed":
 		var trip := preload("res://src/diving/expedition/reef_trip.gd").new()
 		trip.name = "ReefTrip"
@@ -427,7 +434,7 @@ func _begin_production_dive(id: String, route: Dictionary) -> void:
 	await _await_curtain_draw()
 	if _closing: return
 	_trace("load_begin")
-	var entry := Catalog.get_map(id)
+	var entry := Catalog.preview_map(id) if route.is_empty() else Catalog.get_map(id)
 	var path := str(entry.scene_path)
 	var error := ResourceLoader.load_threaded_request(path,"PackedScene")
 	if error != OK:
@@ -1153,8 +1160,9 @@ func collect_material(owner_map: String, key: String, item_id: String, amount: i
 	if key == "soil_roof" or item_id == "nutrient_mud":
 		if owner_map != "dive_home_seabed" or key != "soil_roof" or item_id != "nutrient_mud" or amount != 1:
 			return {"ok": false, "reason": "这处采集点无效"}
-	elif item_id not in ["soil", "seed"] or not _is_integer(amount, 1, 8) \
-			or not _valid_content_id(key, 64):
+	elif owner_map != "dive_home_seabed" or not _is_integer(amount, 1, 8) \
+			or not _valid_content_id(key, 64) or not is_instance_valid(_seabed_materials) \
+			or not _seabed_materials.matches_site(key, item_id, amount):
 		return {"ok": false, "reason": "这处采集点无效"}
 	if material_taken(owner_map, key): return {"ok": false, "reason": "今天已经采过这里了"}
 	if not _bag.can_add(item_id, amount):

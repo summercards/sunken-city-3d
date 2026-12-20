@@ -173,3 +173,9 @@ R03/R04/R13/R14：梯子修好后先启用上端落脚面，二楼休整后切�
 | SEA-SUNROOM-R24 | 去掉二楼 13 段共用栏杆的夹层玻璃，保留栏杆框、竖杆和防跌落碰撞。 | 正式主场景同机位近景、`visual-sunroom-animation` 444/0、`sunroom-surface-collision` 49/0，退出 0。[开发与验证](../../development/2026-11-23_sunroom_railing_and_plants.md)。 |
 
 R05/R06 复验。花草由 `SunroomView` 投影修缮阶段和季节。区块等级刷新跳过这批花草，读档后保留对应显隐。`sunroom-runtime` 修复前 49/5，修复后 49/0，退出 0。[复现与验证](../../development/2026-11-23_sunroom_railing_and_plants.md)。
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-SUNROOM-R25 | 已实现。SunroomService，sunroom-runtime 与 sunroom-repair。[四季验收](../../development/2026-12-20_four_seasons.md) |

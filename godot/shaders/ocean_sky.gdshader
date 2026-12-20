@@ -69,6 +69,9 @@ uniform float star_strength : hint_range(0.0, 1.0, 0.01) = 0.0;
 // 云漂移速度与相位（由 Main._process 推进）。
 uniform float cloud_speed : hint_range(0.0, 0.2, 0.001) = 0.0018;
 uniform float cloud_time = 0.0;
+// 运行时风、云、雨、雾及沿海面 XZ 积分的位移。全零即沿用晴天。
+uniform vec4 sea_weather = vec4(0.0);
+uniform vec2 weather_offset = vec2(0.0);
 
 const float TWO_PI = 6.28318530718;
 
@@ -76,6 +79,34 @@ float hash21(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
 	return fract((p3.x + p3.y) * p3.z);
+}
+
+float stratus_noise(vec2 p) {
+	vec2 cell = floor(p);
+	vec2 t = fract(p);
+	t = t * t * (3.0 - 2.0 * t);
+	return mix(mix(hash21(cell), hash21(cell + vec2(1.0, 0.0)), t.x),
+		mix(hash21(cell + vec2(0.0, 1.0)), hash21(cell + vec2(1.0)), t.x), t.y);
+}
+
+// 以水平面投影云底，远层慢、近层快。在地平线压低细节，避免薄云在远处闪烁。
+vec3 stratus(vec3 beneath, vec3 ray, float cover) {
+	vec2 plane = ray.xz / (max(ray.y, 0.0) + 0.16);
+	vec2 upper = plane - weather_offset * 0.46;
+	vec2 lower = plane - weather_offset;
+	float high = stratus_noise(upper * vec2(1.35, 2.50) + 8.6);
+	vec2 fold = vec2(lower.x * 0.81 + lower.y * 0.59, lower.y * 0.81 - lower.x * 0.59);
+	float low = stratus_noise(fold * vec2(1.8, 4.4) + high);
+	float detail = stratus_noise(lower * vec2(7.0, 12.0) + low);
+	float density = high * 0.48 + low * 0.36 + detail * 0.16;
+	float storm = max(sea_weather.z, sea_weather.x * sea_weather.y);
+	float opacity = smoothstep(0.70, 1.05, density + cover * 0.72);
+	opacity = mix(opacity, 1.0, storm * 0.86);
+	opacity *= smoothstep(0.0, 0.45, cover) * clamp(cloud_coverage * 1.18, 0.0, 1.0);
+	float light = clamp(1.15 - density - 0.19 * storm + 0.14 * (high - low), 0.0, 1.0);
+	vec3 layer = mix(cloud_shade, cloud_mid, smoothstep(0.10, 0.72, light));
+	layer = mix(layer, cloud_lit, 0.58 * smoothstep(0.55, 1.0, light));
+	return mix(beneath, layer, opacity * smoothstep(-0.01, 0.05, ray.y));
 }
 
 // 评估一层「贴图 + 法线 + 深度」厚积云带的动态重光照结果，返回 vec4(rgb, alpha)。
@@ -261,8 +292,15 @@ void sky() {
 			}
 		}
 
-		// ---- 5. 极贴海平线的清新空气雾带（无缝衔接远海，绝不洗白蓝天与云冠）--
-		float haze = exp(-max(elev, 0.0) / max(haze_height, 0.004));
+		// ---- 5. 起风出现断续的高云，雨天由低云压住原有积云及星光。----------
+		float cover = max(max(sea_weather.y, sea_weather.z), sea_weather.x * 0.54);
+		if (cover > 0.001 && clouds_enabled && cloud_coverage > 0.01 && up > -0.01) {
+			colour = stratus(colour, EYEDIR, cover);
+		}
+
+		// ---- 6. 海雾沿海平线向上扩散，色调与水面远雾保持一致。--------------
+		float height = haze_height + 0.055 * sea_weather.z + 0.18 * sea_weather.w;
+		float haze = exp(-max(elev, 0.0) / max(height, 0.004));
 		colour = mix(colour, haze_color, haze * haze_strength);
 	}
 

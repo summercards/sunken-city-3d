@@ -1,0 +1,30 @@
+{
+  "asset_id": "SEA-DECO-TUNNEL-ROOF-GULLS",
+  "name": "隧道楼层区01屋顶大范围鸥群",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-TUNNEL-ROOF-GULLS",
+  "source": "godot/scenes/decorations/animals/tunnel_roof_gulls.tscn",
+  "source_sha256": "82a4a2caf34cdcd8b38d874f7d45412ac555cc1fb2d718341b28900934998029",
+  "prefab": "godot/scenes/decorations/animals/tunnel_roof_gulls.tscn",
+  "prefab_sha256": "82a4a2caf34cdcd8b38d874f7d45412ac555cc1fb2d718341b28900934998029",
+  "runtime_path": "godot/scenes/decorations/animals/tunnel_roof_gulls.tscn",
+  "runtime_sha256": "82a4a2caf34cdcd8b38d874f7d45412ac555cc1fb2d718341b28900934998029",
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "visual_only": true,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "placement_water_layer": "surface",
+  "collision": false,
+  "interactive": false,
+  "emission": false,
+  "dependencies": [
+    "godot/src/ambient/building_gull_flock.gd",
+    "godot/src/ambient/bird.gd",
+    "godot/scenes/decorations/animals/bird.tscn"
+  ],
+  "license": "pending_legacy_provenance_review",
+  "note": "tunnel roof flock: 16 gulls, radius 36x23, world altitude 31.5-38.9"
+}

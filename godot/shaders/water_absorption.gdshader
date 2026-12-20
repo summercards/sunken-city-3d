@@ -164,6 +164,7 @@ group_uniforms;
 
 varying vec3 v_world;
 varying vec2 wake_slope;
+varying float resolved_swell;
 varying vec2 v_normal_uv;
 varying flat vec3 v_sun_dir;
 
@@ -176,6 +177,8 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
 		mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x), f.y);
 }
+
+#include "res://shaders/ocean_weather.gdshaderinc"
 
 vec2 shoreline_data(vec2 p) {
 	vec2 uv = (p - shore_bounds.xy) / max(shore_bounds.zw, vec2(1.0));
@@ -215,7 +218,8 @@ void vertex() {
 	wake_slope = vec2(
 		wake_sample(p + vec2(0.12, 0.0)) - wake_sample(p - vec2(0.12, 0.0)),
 		wake_sample(p + vec2(0.0, 0.12)) - wake_sample(p - vec2(0.0, 0.12))) / 0.24;
-	VERTEX.y += ocean_sample(p).x + bow_height(p) + wake_height;
+	resolved_swell = 1.0 - smoothstep(77.0, 240.0, length(VERTEX.xz));
+	VERTEX.y += (ocean_sample(p).x + bow_height(p) + wake_height) * resolved_swell;
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 
 	v_normal_uv = v_world.xz / max(normal_repeat_metres, 0.1);
@@ -225,6 +229,8 @@ void vertex() {
 void fragment() {
 	vec2 p = v_world.xz;
 	vec3 wave = ocean_sample(p);
+	float developed = developed_sea();
+	wave *= mix(1.0, resolved_swell, developed);
 	vec2 slope = wave.yz + wake_slope;
 
 	// Oar strokes: same ring geometry as the other scheme, so the boat's wake
@@ -243,15 +249,18 @@ void fragment() {
 			ring = max(ring, envelope);
 		}
 	}
-	vec3 normal = normalize(vec3(-slope.x * normal_lighting, 1.0, -slope.y * normal_lighting));
+	float view_range = length(VERTEX);
+	float rain_rim = weather_chop(p, wave, view_range, slope);
+	float tilt_gain = mix(normal_lighting, min(1.14, normal_lighting * 2.28), developed);
+	vec3 normal = normalize(vec3(-slope.x * tilt_gain, 1.0, -slope.y * tilt_gain));
 
 	// Two scrolling samples of the strip, moving apart. A single layer reads as
 	// a conveyor belt. Neutral 0.5/0.5 decodes to zero tilt.
-	if (normal_map_strength > 0.0) {
+	if (normal_map_strength > 0.0 && developed < 1.0) {
 		vec2 drift = vec2(u_time * scroll_speed * 0.06, u_time * scroll_speed * 0.025);
 		vec2 a = texture(normal_map, v_normal_uv - drift).rg;
 		vec2 b = texture(normal_map, v_normal_uv * scroll_scale_offset + scroll_offset + drift * 0.73).rg;
-		vec2 tilt = (a + b - vec2(1.0)) * normal_map_strength;
+		vec2 tilt = (a + b - vec2(1.0)) * normal_map_strength * (1.0-developed);
 		normal = normalize(normal + vec3(tilt.x, 0.0, tilt.y));
 	}
 
@@ -312,6 +321,7 @@ void fragment() {
 
 	color = clamp(color, vec3(0.0), vec3(1.0));
 
+	color = weather_body(color, wave, view_range, smoothstep(3.0, 11.0, vertical_depth), slope, to_eye, p, normal, fresnel_color, fresnel_color * 0.55);
 	// ---- edge foam: the reference's `edge_thickness` band -------------------
 	float edge_mask = 0.0;
 	if (edge_strength > 0.0 && edge_thickness > 0.0) {
@@ -337,7 +347,8 @@ void fragment() {
 
 	color = mix(color, edge_color, clamp(ring * ripple_ring_strength, 0.0, 1.0));
 	vec2 vessel_foam=boat_water_foam(p);
-	float vessel_mask=max(vessel_foam.x,vessel_foam.y);
+	float vessel_mask = weather_hull(p, wave, vessel_foam, developed);
+	vessel_mask = max(vessel_mask, max(rain_rim, breaking_caps(p, wave, shore.x, view_range)));
 	color=mix(color,vec3(.91,.97,1.0),vessel_mask);
 
 	// Preserve the approved absorption composition by day; at night use

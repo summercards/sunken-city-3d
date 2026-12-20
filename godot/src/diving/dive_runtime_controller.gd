@@ -189,7 +189,7 @@ func begin(payload: Dictionary = {}) -> bool:
 	_drag = false
 	_left_pressed = false
 	air.refill()
-	if air.gear_level > 0:
+	if air.gear_level > 0 and (not map.has_method("dive_danger_enabled") or map.call("dive_danger_enabled")):
 		danger = preload("res://src/diving/dive_danger.gd").new()
 		danger.name = "DiveDanger"
 		add_child(danger)

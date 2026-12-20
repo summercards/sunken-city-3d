@@ -120,7 +120,7 @@ func run() -> void:
 	swimmer.sample(0)
 	var fish_before: Transform3D = swimmer.get_node("Body").get_meta("instance_transforms")[0]
 	swimmer.sample(1.2)
-	check(swimmer.palette=="surface" and swimmer.size_scale==0.5 and swimmer.count==10 and swimmer.get_node("Body").get_meta("instance_transforms")[0]!=fish_before,"reused colourful surface fish keep their original size, palette and swimming")
+	check(swimmer.palette=="surface" and swimmer._seabed and swimmer.size_scale==1.15 and swimmer.count==3 and swimmer.get_node("Body").get_meta("instance_transforms")[0]!=fish_before,"reused seabed-mesh surface fish keep declared size, palette and swimming")
 	for time in [0.0,12.5,40.0]:
 		var inside := true
 		for school in main._fishery_schools.get_children():
@@ -129,7 +129,7 @@ func run() -> void:
 				var at: Vector3 = school.global_transform*transform.origin
 				var local: Vector3 = site.get_node("PenBounds").to_local(at)
 				var half: Vector2 = site.pen_size * 0.5 - Vector2.ONE * 0.25
-				inside = inside and absf(local.x) < half.x and absf(local.z) < half.y and at.y < 1.0
+				inside = inside and absf(local.x) < half.x and absf(local.z) < half.y and at.y < 0.5
 		check(inside,"both independent schools remain submerged within the fishing pen at "+str(time))
 	await shot("environment-upgraded")
 	main.cam.target=Vector3(-13.1,1.3,12.8)

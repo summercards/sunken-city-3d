@@ -142,7 +142,7 @@ func observe_phase(phase: String) -> void:
 			"entry_progress":float(state.get("entry_progress", -1.0)),
 			"entry_released":bool(state.get("entry_released", true)),
 			"entry_effect":state.get("entry_effect", {}),
-			"verified":bool(runtime.get("entry_verified")) if bool(Catalog.get_map(session.source_id).get("world_aligned", false)) else true,
+			"verified":bool(runtime.get("entry_verified")) if bool(Catalog.preview_map(session.source_id).get("world_aligned", false)) else true,
 			"frozen":controller.transition_frozen}
 	elif phase == "entering" and session.active:
 		var runtime = session.runtime
@@ -284,8 +284,8 @@ func begin_case(name: String) -> void:
 
 func assert_entry(id: String) -> void:
 	check(session.active and session.switching and session.source_id == id and current_scene == session.runtime
-		and session.runtime.map_id == Catalog.get_map(id).map_id
-		and session.runtime.scene_file_path == Catalog.get_map(id).scene_path
+		and session.runtime.map_id == Catalog.preview_map(id).map_id
+		and session.runtime.scene_file_path == Catalog.preview_map(id).scene_path
 		and not main.is_inside_tree(), id + "：真实切换到正确地图并仍处于 switching")
 	check(sample.has("core") and sample.core.closed and sample.core.main_detached,
 		id + "：core 提交发生在全黑且 Main 已摘树")
@@ -370,13 +370,13 @@ func request_entry(id: String, production := false) -> bool:
 		check(main._dive_source_at(point) == id, id + "：生产入口使用真实位置解析来源")
 		main._on_dive()
 		accepted = session.switching
-	elif id == "neon_garden_quarter":
-		# A real production request within F4, independent of the saved boat fixture.
+	elif id == "offshore_n1":
+		# Offset from the station so a fixed spawn cannot satisfy the projection check.
 		var grid = preload("res://src/diving/dive_grid.gd")
-		var sea := grid.world_rect(Rect2i(5, 3, 1, 1))
-		var center := sea.get_center()
-		point = Vector3(center.x, 0.0, center.y)
+		point = Vector3(36.158, 1.12, -478.187)
 		sample["mapped_entry"] = grid.resolve(point)
+		check(sample.mapped_entry.get("source") == id, "北向浮箱湾偏位选图")
+		if sample.mapped_entry.get("source") != id: return false
 		accepted = session.request_dive(point)
 	else:
 		accepted = session.request_map_preview(point, id)
@@ -517,8 +517,8 @@ func entry_motion_check(id: String) -> void:
 	if sample.has("mapped_entry"):
 		var target: Rect2 = sample.mapped_entry.bounds
 		var desired: Vector2 = sample.mapped_entry.point
-		check(target.has_point(Vector2(before.x, before.z)), id + "：在海面同名格对应的水下子格开幕")
-		check(Vector2(before.x, before.z).is_equal_approx(desired), id + "：无碰撞时保留格内相对位置")
+		check(target.has_point(Vector2(before.x, before.z)), id + "：在扇区对应的水下入口窗开幕")
+		check(Vector2(before.x, before.z).is_equal_approx(desired), id + "：保留方位与距离投影")
 	check(bool(initial_state.get("entry_released", false)), id + "：生产 Session 已自行 release_entry，测试不替它启动动画")
 	var effect_before: Dictionary = initial_state.get("entry_effect", {}).duplicate(true)
 	var point_before: Vector3 = runtime.dive_position()
@@ -621,6 +621,11 @@ func entry_motion_check(id: String) -> void:
 			and float(final.camera[1]) < water, "home：终点 FOV 向74收敛且镜头不过水面")
 		check(absf(final_t - HOME_ENTRY_TIME) <= 2.0 / float(Engine.physics_ticks_per_second),
 			"home：实际物理下沉时长1.65s，误差最多两物理帧")
+	elif id == "offshore_n1":
+		check(absf(before.y + HOME_ENTRY_START_DEPTH) < 0.05 and absf(float(final.position[1]) + HOME_ENTRY_TARGET_DEPTH) < 0.05,
+			id + "：白盒以本地海面为零，水深从 1.6 米到 4.8 米")
+		check(absf(float(final.t) - HOME_ENTRY_TIME) <= 2.0 / float(Engine.physics_ticks_per_second),
+			id + "：白盒保留 1.65 秒入水")
 	else:
 		check(absf(float(final.position[1]) - LEGACY_ENTRY_TARGET_Y) < 0.001,
 			id + "：旧图保留终点 Y=-10")
@@ -667,7 +672,7 @@ func round_trip(id: String, production := false) -> void:
 	var hud = runtime.get_node_or_null("DiveMapHUD")
 	# 旧图的浅水上限低于水面 3 米处；放在合法高度，避免第一帧位置夹限产生假下潜速度。
 	var here: Vector3 = runtime.dive_position()
-	var shallow_y: float = runtime.dive_water_level() - 3.0 if id == "home_seabed" else runtime.MOVE_MAX_Y
+	var shallow_y: float = runtime.dive_water_level() - 3.0 if Catalog.preview_map(id).get("world_aligned", false) else runtime.MOVE_MAX_Y
 	controller.debug_teleport(Vector3(here.x, shallow_y, here.z))
 	for i in 3: await physics_frame
 	check(controller.can_request_surface() and controller.velocity.is_zero_approx(), id + "：暂停前稳定在可直接上浮的浅水区")
@@ -919,6 +924,9 @@ func run() -> void:
 	archive_case()
 	await round_trip("home_seabed", true)
 	if failures: finish(); return
+	await round_trip("offshore_n1")
+	if failures: finish(); return
+	# The historic 2.2 s dive remains covered via the explicit preview only.
 	await round_trip("neon_garden_quarter")
 	if failures: finish(); return
 	# Real renderer validates both production map paths and rollback pixels.

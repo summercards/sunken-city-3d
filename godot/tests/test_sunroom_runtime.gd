@@ -99,12 +99,14 @@ func run() -> void:
 	check(economy.sunroom.stage == "restored" and not upper_floor.disabled and upper_area.active,
 		"restoration keeps the upper deck supported")
 	check_upper_support(surface, upper_floor, deck_height)
-	main._debug_set_clock(150, 9.0 * 3600.0)
+	main._debug_set_clock(28, 9.0 * 3600.0)
 	check(visible_plants(plant_anchors).size() == 56, "restored spring shows all authored plants")
-	main._debug_set_clock(280, 9.0 * 3600.0)
+	main._debug_set_clock(29, 9.0 * 3600.0)
+	check(economy.sunroom.season() == "summer" and visible_plants(plant_anchors).size()==56, "summer keeps the restored plants")
+	main._debug_set_clock(57, 9.0 * 3600.0)
 	main._sync_zone_levels()
 	check(visible_plants(plant_anchors).size() == 53, "autumn keeps pink flowers hidden after zone refresh")
-	main._debug_set_clock(5, 9.0 * 3600.0)
+	main._debug_set_clock(85, 9.0 * 3600.0)
 	main._sync_zone_levels()
 	check(visible_plants(plant_anchors).size() == 42, "winter keeps pink flowers and sprouts hidden after zone refresh")
 

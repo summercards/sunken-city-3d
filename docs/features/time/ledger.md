@@ -10,10 +10,14 @@
   "status": "implemented",
   "owner": "WorldClock",
   "code_paths": [
+    "godot/tests/test_season_festivals.gd",
+    "godot/tools/record_four_seasons.gd",
     "godot/src/time/world_clock.gd",
     "godot/assets/data/world_time.json"
   ],
   "verification": [
+    "season-festivals",
+    "visual-four-seasons",
     "visual-corner-notebook",
     "framework-modules",
     "framework-integration",
@@ -124,3 +128,30 @@ SEA-TIME-R01/R08/R09继续由同一WorldClock与预设表驱动。本轮只改SE
 [214439最终报告](../../../../sea-work/verification/20261107-214439-npc-rooftop-delivery-f2b50f/report.json)五项668/618/408/202/381 checks均0失败，总2277/0，exit0/PASS且unexpected_errors空。R12单推进与既有301/0+sleep42/0结论保留；shop最终259/0已解决七项UI失败。14PNG已产出；后续主线程原图/联系图补审与最新回归见下。当前设备59.943FPS不等于发行包/其他设备/持续性能验收。
 
 主线程最终[221054回归](../../../../sea-work/verification/20261107-221054-npc-final-regression-bc8a22/report.json)再次覆盖npc-clock301/0、sleep42/0，11专项全部PASS；[222551正式存档复验](../../../../sea-work/verification/20261107-222551-npc-final-live-worktree-6eb68a/report.json)集成/存档/跨进程均PASS。当前全局合同sync17/check18问题未擅改哈希，详[最终性能记录](../../development/2026-11-07_npc_performance_fix.md#9-主线程最终回归视觉审阅与门禁)。
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-TIME-R13 | 已实现。WorldClock、DaylightRig，检查第 112 日入睡与次年醒来。[四季验收](../../development/2026-12-20_four_seasons.md) |
+| SEA-TIME-R14 | 已实现。SeasonFestivals.calendar 和 Main 的睡眠推进，验证四季前后边界。[四季验收](../../development/2026-12-20_four_seasons.md) |
+
+## 2026-12-20 · 从摆桌到散席
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-TIME-R15 | 已实现。WorldClock 继续提供唯一日序。SeasonFestivals 只投影布置阶段与筹备中的节日。[实机与回归](../../development/2026-12-20_festival_tables.md) |
+
+## 2026-12-20 · 从楼顶亮到海面
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-TIME-R16 | 已实现。SeasonFestivals.sea_calendar 只读时钟，以实际季节日判断。[海边验收](../../development/2026-12-20_shore_lights.md) |
+
+## 2026-12-20 · 家园四季与冬夜引航
+
+[家园设计](../../systems/ranch.md) · [本版证据](../../development/2026-12-20_home_review.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-TIME-R17 | SeasonFestivals.sea_calendar 完整扫描 112 日，次年复验 19:00/23:00 边界与过期指令。 |

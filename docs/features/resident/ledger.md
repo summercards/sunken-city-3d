@@ -25,7 +25,10 @@
     "godot/src/interaction/coffehouse_gameplay.gd",
     "godot/src/interaction/barista_interactable.gd"
   ],
-  "verification": ["npc-shop", "npc-rules", "npc-world", "npc-appearance", "npc-careers", "npc-performance", "npc-clock", "npc-integration", "npc-save", "npc-save-restart", "visual-npc-release", "npc-people", "npc-profile-ui", "npc-shop-site", "npc-relocation", "visual-npc-people", "npc-conversation", "visual-npc-conversation", "coffehouse-gameplay", "visual-coffehouse", "garden-npc", "return-ticket", "visual-return-ticket"]
+  "verification": [
+    "season-festivals",
+    "visual-four-seasons",
+    "npc-visits", "npc-shop", "npc-rules", "npc-world", "npc-appearance", "npc-careers", "npc-performance", "npc-clock", "npc-integration", "npc-save", "npc-save-restart", "visual-npc-release", "npc-people", "npc-profile-ui", "npc-shop-site", "npc-relocation", "visual-npc-people", "npc-conversation", "visual-npc-conversation", "coffehouse-gameplay", "visual-coffehouse", "garden-npc", "return-ticket", "visual-return-ticket"]
 }
 ```
 
@@ -379,3 +382,70 @@ SEA-RESIDENT-R08：随 SEA-AVATAR-R37 的帽型重制调整小花五瓣帽饰，
   ]
 }
 ```
+
+<a id="coffehouse-barista-scale-ledger-20261218"></a>
+## 2026-12-18 · 阿汐抵消咖啡屋手摆缩放
+
+接 [SEA-RESIDENT-R44](spec.md#coffehouse-barista-scale-20261218)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-RESIDENT-R44 | `godot/src/npc/coffehouse_barista.gd` 在 `bind()` 中先 `_fit_world_scale()` 再 `configure(PROFILE)`：由 `parent.global_transform.basis.get_scale()` 取得咖啡屋在 `main.tscn` 中的 1.435 倍手摆缩放，将阿汐根节点局部缩放设为倒数 0.6969，世界缩放回到 1.0；原有外观、工作与对白逻辑未改。玩家侧胶囊不变，阿汐世界身高由 2.86 m 回到约 2.0 m。 | `coffehouse-gameplay` **167/0**（新增“阿汐世界缩放为 1.0 且与玩家同尺度”“顶部布幔已移除”两条），exit 0；`visual-coffehouse` 60/0 实窗核对吧台与就座画面。 |
+
+<a id="npc-ownership-20261219"></a>
+## 2026-12-19 · NPC 独立于建筑
+
+接 [SEA-RESIDENT-R45](spec.md#npc-ownership-20261219)。
+
+| 对应设计条款 | 实施与边界 | 验证 |
+|---|---|---|
+| SEA-RESIDENT-R45 | NpcWorldPresenter 创建八人，actor(id) 统一查询。七人继续由 NpcService 管理，阿汐独立执行吧台工作。移除人物取父节点及逆缩放，按站点入场快照换算路线。 | 咖啡屋 181/0，居民世界 135/0，时钟复测 305/0，性能 61/0，浮店 405/0，菜园 26/0，集成 958/0，存档 781/0，走访 1065/0。见[运行与实拍记录](../../development/2026-12-19_npc_ownership.md)。 |
+
+<a id="night-cafe-20261219"></a>
+## 2026-12-19 · 阿汐的晚班和渡船故事
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-RESIDENT-R46 | `coffehouse_barista.gd` 统一班次、问候和故事内容，`npc_world_presenter.gd` 恢复站点时同时核对当班状态。延续 R45 的独立角色和世界尺度。 | coffehouse-gameplay、npc-visits、npc-clock、ninth-picture。[实测与限制](../../development/2026-12-19_night_cafe.md) |
+
+## 灯伯看顾屋顶
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-RESIDENT-R47 | NpcService.bind_ranch_request 读取 RanchController.help_line。npc-visits、npc-rules 核对交谈与优先顺序。 |
+
+## 2026-12-20 · 常驻苗圃的小满
+
+[实机验收和版本说明](../../development/2026-12-20_xiaoman.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-RESIDENT-R48 | NpcWorldPresenter.setup_gardener、NpcInteractable、rooftop_npc_stations。npc-visits、npc-clock、npc-rules 核对 E 触发、站位、暂停与社交存档。 |
+
+## 2026-12-20 · 海上的四季
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-RESIDENT-R49 | 已实现。SeasonFestivals、NpcService 和现有角色对话，验证七人问候和次年回忆。[四季验收](../../development/2026-12-20_four_seasons.md) |
+
+## 2026-12-20 · 从摆桌到散席
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-RESIDENT-R50 | 已实现。复用 NpcDialogueRunner 的分支、会话与重复提交保护。原故事和居民岗位优先。[实机与回归](../../development/2026-12-20_festival_tables.md) |
+
+## 2026-12-20 · 从楼顶亮到海面
+
+| 规则 | 实施与验证 |
+|---|---|
+| SEA-RESIDENT-R51 | 已实现。沿用居民对白分支，开场根据家园现状问候。[海边验收](../../development/2026-12-20_shore_lights.md) |
+
+## 2026-12-20 · 家园四季与冬夜引航
+
+[家园设计](../../systems/ranch.md) · [本版证据](../../development/2026-12-20_home_review.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-RESIDENT-R52 | SeasonFestivals.WATCH 和 SHORE 提供独立对白，沿用居民选择、跳过和取消流程。小满是常驻苗圃角色 SEA-CHAR-NPC-XIAOMAN。 |

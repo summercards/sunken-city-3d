@@ -7,6 +7,7 @@ const Runner = preload("res://src/npc/npc_dialogue_runner.gd")
 const SAILOR := "npc_ji_chen"
 const FLOWER := "npc_hua_yi"
 const KEEPER := "npc_bai_shi"
+const GARDENER := "npc_xiaoman"
 const GROCER := "npc_bao_he"
 var bag
 var session
@@ -41,6 +42,7 @@ func run() -> void:
 	if not failures: await archive()
 	if not failures: await counter()
 	if not failures: await journal()
+	if not failures: await nursery()
 	print("[npc-visits] %d checks, %d failures" % [checks, failures])
 	main.queue_free()
 	await process_frame
@@ -117,8 +119,12 @@ func schedules() -> void:
 		world.sync_world(main._npc_world_query(), true)
 		for tick in 720:
 			await physics_frame
-			if tick > 15 and world.world_snapshot().residents.values().all(func(value): return value.remaining_waypoints == 0): break
+			if tick > 15 and world._garden_route.path.is_empty() and world.world_snapshot().residents.values().all(func(value): return value.remaining_waypoints == 0): break
 		anchors = hub.anchor_snapshot()
+		var key := "residence_sunroom_greenhouse" + str({7.0:"_work", 12.0:"_social", 18.0:"", 22.0:"_rest"}[hour])
+		var gardener: Node3D = world.actor(GARDENER)
+		check(anchors[key].npc_id == GARDENER and gardener.visible and gardener.global_position.distance_to(anchors[key].position) < 0.08,
+			"小满按时走到天台苗圃，豆豆继续在菜园桥 " + str(hour) + " " + str(gardener.global_position))
 		for id in Catalog.ids():
 			var row: Dictionary = world.world_snapshot().residents[id]
 			var goal: Vector3 = anchors[row.anchor_id].position
@@ -215,6 +221,9 @@ func activities() -> void:
 			check(session.npc_id == id and session.in_relay(),"letter opened for the right person")
 		var ui = main.hud.dialogue
 		check(ui.choice_buttons.size() == 2 and select("requests") == null and select("program") == null, "no empty errands or chat shortcuts " + id)
+		if id == KEEPER:
+			check(session.snapshot().home == "顶层牧场 · 灯伯的档案站", "灯伯的活动点与常驻档案站一致")
+			check(ui.line_label.text == service.welcome(KEEPER), "灯伯保留自己的问候和档案")
 		if id == FLOWER:
 			check("浇足" in ui.line_label.text,"flower advice beside the shop")
 			await shot("flower-home")
@@ -296,6 +305,48 @@ func letters() -> void:
 	await work("shop_flower")
 	check(not career.is_open() and main.shop_panel.is_open() and main.shop_panel._shop_id=="shop_flower","only the flower catalog opens")
 	main.shop_panel.close()
+	await frames()
+
+func nursery() -> void:
+	await frames()
+	main.journey.begin_new_journey()
+	var keeper: Node3D = world.actor(GARDENER)
+	var zone: Node3D = main._zone_nodes.rooftop_ranch
+	var baseline: Dictionary = service.to_dict()
+	check(keeper.get_parent() == world and keeper.get("display_name") == "小满", "苗圃岗位由居民系统持有")
+	check(keeper.global_basis.get_scale().is_equal_approx(Vector3.ONE), "世界尺寸不随建筑缩放 " + str(keeper.global_basis.get_scale()))
+	check(service.npc_snapshot(GARDENER).is_empty() and not world.actors.has(GARDENER), "小满没有第八份社交状态")
+	var park: Node3D = zone.landing_point("main").get_node("BoatPark")
+	var pos := park.global_position
+	var feet := Vector3.INF
+	for i in 16:
+		var at := keeper.global_position + Vector3.BACK.rotated(Vector3.UP, TAU * i / 16.0) * 1.05
+		feet = main._berth_transfer.safe_feet(main.player, at, 0.45, 0.45)
+		if feet.is_finite(): break
+	if not check(feet.is_finite(), "苗圃附近有可踩的玩家站位"): return
+	var pose := {"zone":"rooftop_ranch","landing":"main","mode":0,"far_sea":false,"player":[feet.x,feet.y,feet.z],"boat":[pos.x,pos.y,pos.z,park.global_rotation.y]}
+	if not check(main.validate_world_state(pose).is_empty(), "苗圃脚点可读档"): return
+	main.restore_world_state(pose)
+	var delta := keeper.global_position - feet
+	main.player.rotation.y = atan2(delta.x, delta.z)
+	await frames(12)
+	for attempt in 2:
+		var trigger := keeper.get_node("NpcInteractable")
+		for i in 7:
+			if main._near_action().get("node") == trigger: break
+			await tap(KEY_Q)
+		if not check(main._near_action().get("node") == trigger and main.interactor.is_within_reach(trigger), "真实 E 可选到小满"): return
+		await tap(KEY_E)
+		if not check(main.ranch.story.visible and not world.is_modal() and main.hud.dialogue.conversation_owner == &"ranch", "小满使用共用对话框，不开七人社交页"): return
+		if attempt == 0:
+			await tap(KEY_ESCAPE)
+			check(not main.ranch.story.visible and not main.journey.is_unlocked("ranch"), "取消交谈不解锁牧场")
+		else:
+			for page in 8:
+				if not main.ranch.story.visible: break
+				await tap(KEY_ENTER)
+			check(not main.ranch.story.visible and main.journey.is_unlocked("ranch"), "读完小满初见解锁牧场")
+	check(service.to_dict() == baseline and keeper == world.actor(GARDENER), "初见不改七人社交账，角色不重建")
 	await frames()
 
 func errands() -> void:

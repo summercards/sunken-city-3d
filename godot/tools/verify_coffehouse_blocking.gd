@@ -92,8 +92,8 @@ func _run() -> void:
 	var underwater := site.get_node_or_null("Visual/UnderwaterVisual") as Node3D
 	if _check(underwater != null and underwater.get_meta("visual_only", false), "龙骨在 visual_only 分组内"):
 		_excluded(site, underwater, water_y, "水下龙骨")
-	for prefix in ["awning", "pergola_canopy"]:
-		_excluded(site, Verify.component(site, prefix), water_y, prefix)
+	_excluded(site, Verify.component(site, "awning"), water_y, "awning")
+	_check(Verify.component(site, "pergola_canopy") == null, "按用户要求移除的顶部布幔不在正式场景")
 	# roof_slab 也包含落到甲板的承重柱；只独立测试高出阻挡带的屋面网格。
 	var roof := Verify.component(site, "roof_slab")
 	var roof_meshes := 0

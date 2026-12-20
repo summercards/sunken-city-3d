@@ -29,12 +29,22 @@ var _last_chat_day := -1
 var _activation_frame := -1
 var _held_keys: Dictionary = {}
 var _typing_time := 0.0
+var _clock: RefCounted
+var _next_story := 0
+var _reading_story := false
+var _lights := preload("res://src/ambient/coffehouse_lights.gd").new()
+const CLOSED := "咖啡屋已打烊 · 营业时间 " + Barista.HOURS
+
 
 func _ready() -> void:
 	set_process(false)
 
-func bind(facility: Node3D, controller, dialogue, interaction_allowed: Callable,
-		world_query: Callable, presence_allowed: Callable) -> void:
+func bind(facility: Node3D, barista: Barista, controller, dialogue, interaction_allowed: Callable,
+		world_query: Callable, presence_allowed: Callable, clock: RefCounted) -> void:
+	_clock = clock
+	_lights.name = "EveningLights"
+	add_child(_lights)
+	_lights.setup(facility)
 	_actor = controller
 	_dialogue = dialogue
 	_interaction_allowed = interaction_allowed
@@ -49,17 +59,16 @@ func bind(facility: Node3D, controller, dialogue, interaction_allowed: Callable,
 		seat.configure(stool, _can_sit, _sit)
 		stool.add_child(seat)
 		_seats.append(seat)
-	var marker := facility.get_node_or_null("BaristaStand") as Marker3D
-	if marker != null:
-		_barista = Barista.new()
-		_barista.name = "Barista"
-		marker.add_child(_barista)
-		_barista.bind(_read_world, _presence_allowed)
-		var talk := TalkSpot.new()
-		talk.name = "TalkInteraction"
-		talk.configure(_barista, BARISTA_ID, "%s · %s" % [BARISTA_NAME, Barista.ROLE], _can_talk, _talk)
-		marker.add_child(talk)
+	if is_instance_valid(barista):
+		_barista = barista
+		var talk := barista.get_node_or_null("TalkInteraction") as TalkSpot
+		if talk == null:
+			talk = TalkSpot.new()
+			talk.name = "TalkInteraction"
+		talk.configure(barista, BARISTA_ID, "%s · %s" % [BARISTA_NAME, Barista.ROLE], _can_talk, _talk)
+		if talk.get_parent() == null: barista.add_child(talk)
 		_barista_spot = talk
+		barista.visibility_changed.connect(_on_barista_visibility_changed)
 	_conversation.page_changed.connect(_render_dialogue)
 	_conversation.completed.connect(_on_conversation_completed)
 	_dialogue.conversation_advance.connect(_advance_dialogue)
@@ -67,14 +76,55 @@ func bind(facility: Node3D, controller, dialogue, interaction_allowed: Callable,
 	_dialogue.closed.connect(_on_dialogue_closed)
 	_actor.state_changed.connect(_on_actor_state_changed)
 	visibility_changed.connect(_on_visibility_changed)
+	_sync_hours()
+
+func is_open() -> bool:
+	return Barista.is_open(_clock.seconds / 3600.0)
+
+func _physics_process(_delta: float) -> void:
+	_sync_hours()
+
+func _sync_hours() -> void:
+	var hour: float = _clock.seconds / 3600.0
+	var serving := Barista.is_open(hour) or _talking
+	if is_instance_valid(_barista): _barista.set_on_duty(serving)
+	_lights.sync(hour, serving)
+
+func closed_nearby(point: Vector3) -> bool:
+	if is_open() or not is_visible_in_tree(): return false
+	for seat in _seats:
+		if is_instance_valid(seat) and seat.global_position.distance_squared_to(point) < 6.25:
+			return true
+	return false
+
+func story_progress() -> Dictionary:
+	return {"next_story": _next_story}
+
+func restore_stories(data: Dictionary) -> void:
+	_next_story = int(data.next_story) % Barista.STORIES.size()
 
 func counter_destination() -> Node3D:
 	return _seats.front().stand_marker if not _seats.is_empty() else null
 
+## 普通交互在行走期间关闭，吧凳仍能从脚下的真实站位直接入座。
+## 只查四把凳子，避免每步重扫所有场景交互物。
+func approach_seat(sensor: Interactor, exclude: Node3D = null) -> Node3D:
+	var nearest: Node3D
+	var best := INF
+	for spot in _seats:
+		if spot == exclude or not is_instance_valid(spot) or not is_instance_valid(spot.stand_marker): continue
+		var distance := sensor.global_position.distance_squared_to(spot.stand_marker.global_position)
+		if distance >= best or distance > _actor.BAR_ENTRY_RADIUS * _actor.BAR_ENTRY_RADIUS: continue
+		if spot.can_interact() and sensor.is_within_reach(spot):
+			best = distance
+			nearest = spot
+	return nearest
+
 func _can_sit(spot: Node3D) -> bool:
-	return _interaction_allowed.call() and _actor.bar_entry_feet(spot.seat_marker, spot.stand_marker).is_finite()
+	return is_open() and _interaction_allowed.call() and _actor.bar_entry_feet(spot.seat_marker, spot.stand_marker).is_finite()
 
 func _sit(spot: Node3D) -> Dictionary:
+	if not is_open(): return {"blocked": CLOSED}
 	if not _seats.has(spot) or not _interaction_allowed.call() or not _actor.sit_at_bar(spot.seat_marker, spot.stand_marker):
 		return {"blocked": "请走到吧凳外侧的空地上"}
 	_show_stand = false
@@ -88,19 +138,21 @@ func _current_seat() -> Node3D:
 	return null
 
 func _can_talk() -> bool:
-	return not _talking and not _dialogue.conversation_mode and _presence_allowed.call() \
+	return is_open() and not _talking and not _dialogue.conversation_mode and _presence_allowed.call() \
 		and _interaction_allowed.call() and _current_seat() != null
 
 func _talk() -> Dictionary:
+	if not is_open(): return {"blocked": CLOSED}
 	if not _can_talk(): return {"blocked": "请先坐到吧台座位上"}
 	# Freeze the hour, weather and revisit context for this whole conversation.
 	var world: Dictionary = _read_world.call()
 	_chat_day = int(world.get("day", 1))
 	_held_keys.clear()
 	if Input.is_action_pressed("interact"): _held_keys[KEY_E] = true
+	_reading_story = false
 	_talking = true
 	_activation_frame = Engine.get_process_frames()
-	var opened := _conversation.start(BARISTA_ID, Barista.conversation(world, _chat_day == _last_chat_day))
+	var opened := _conversation.start(BARISTA_ID, Barista.conversation(world, _chat_day == _last_chat_day, _next_story))
 	if not opened.ok:
 		_talking = false
 		return {"blocked": opened.reason}
@@ -131,6 +183,8 @@ func _render_dialogue(state: Dictionary) -> void:
 		_typing_time = 0.0
 	var label := "显示全文" if state.typing else ("结束交谈" if page.get("next", "") == "" else "继续")
 	var subject := Barista.Visits.line(BARISTA_ID, "program") if state.choices.get("topics") == "program" else Barista.ROLE
+	_reading_story = state.choices.get("topics") == "boat"
+	if _reading_story: subject = "《%s》" % Barista.STORIES[_next_story][0]
 	_dialogue.present_conversation(page.speaker, page.text, subject, state.typing, options, label, DIALOGUE_OWNER)
 	var buttons := _visible_buttons()
 	if not buttons.is_empty(): buttons[0].grab_focus()
@@ -168,6 +222,8 @@ func _choose_dialogue(action: String, payload: Dictionary) -> void:
 	if _take_activation(): _conversation.choose(str(payload.get("choice", "")), state.session_id)
 
 func _on_conversation_completed(_id: String) -> void:
+	if _reading_story:
+		_next_story = (_next_story + 1) % Barista.STORIES.size()
 	_last_chat_day = _chat_day
 	conversation_finished.emit()
 	close_dialogue()
@@ -186,12 +242,13 @@ func _on_dialogue_closed() -> void:
 	_conversation.cancel()
 	set_process(false)
 	_show_stand = true
+	_sync_hours()
 	_sync_guest()
 	modal_changed.emit(false)
 
 func _sync_guest() -> void:
 	if is_instance_valid(_barista):
-		var spot := _current_seat() if is_visible_in_tree() and _presence_allowed.call() else null
+		var spot := _current_seat() if _barista.is_visible_in_tree() and is_visible_in_tree() and _presence_allowed.call() else null
 		var seat: Marker3D = spot.get("seat_marker") if spot != null else null
 		_barista.set_guest(seat, _talking and seat != null)
 
@@ -200,6 +257,10 @@ func _on_actor_state_changed(previous: String, current: String) -> void:
 		close_dialogue()
 		_show_stand = false
 	_sync_guest()
+
+func _on_barista_visibility_changed() -> void:
+	if not _barista.is_visible_in_tree(): close_dialogue()
+	else: _sync_guest()
 
 func _on_visibility_changed() -> void:
 	if not is_visible_in_tree(): suspend()
@@ -217,6 +278,7 @@ func refresh_after_restore() -> void:
 	_last_chat_day = -1
 	_show_stand = false
 	if is_instance_valid(_barista): _barista.refresh_after_restore()
+	_sync_hours()
 
 func _exit_tree() -> void:
 	if is_instance_valid(_dialogue) and _dialogue.is_inside_tree(): close_dialogue()
@@ -267,13 +329,13 @@ func _move_dialogue_focus(step: int) -> void:
 	buttons[posmod(index + step, buttons.size()) if index >= 0 else 0].grab_focus()
 
 func cycle_seated_action() -> void:
-	if _actor.is_bar_seated() and is_instance_valid(_barista_spot): _show_stand = not _show_stand
+	if is_open() and _actor.is_bar_seated() and is_instance_valid(_barista_spot): _show_stand = not _show_stand
 
 func seated_action() -> Dictionary:
 	if not _actor.is_bar_seated(): return {}
 	if not _show_stand and is_instance_valid(_barista_spot) and _barista_spot.can_interact():
 		return {"kind": "coffee_talk", "node": _barista_spot, "name": BARISTA_NAME}
-	return {"kind": "coffee_stand", "node": _actor.bar_seat()}
+	return {"kind": "coffee_stand", "node": _actor.bar_seat(), "closed": not is_open()}
 
 func stand() -> Dictionary:
 	if not _interaction_allowed.call() or not _actor.stand_from_bar():

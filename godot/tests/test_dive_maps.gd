@@ -17,18 +17,17 @@ func check(ok: bool,label: String) -> void:
 		printerr("FAIL ",label)
 func _init() -> void: call_deferred("run")
 func check_grid(host: Node) -> void:
-	check(Grid.validate().is_empty(), "dive rectangles have no overlap")
-	for id: String in Grid.REGIONS:
-		check(not Catalog.get_map(id).is_empty(), "grid map is registered: " + id)
+	check(Grid.validate().is_empty(), "dive chart validates")
 	check(Grid.label(Grid.chart_cell(Vector2(-150, 50))) == "A5", "A5 chart address")
 	check(Grid.label(Grid.chart_cell(Vector2(-100, 50))) == "B5", "half-open chart edge")
-	check(host._dive_source_at(Vector3(999, 0, 999)).is_empty(), "uncharted sea has no fallback")
-	var a := Grid.resolve(Vector3(110, 0, 2))
-	var b := Grid.resolve(Vector3(160, 0, 2))
-	var c := Grid.resolve(Vector3(110, 0, 30))
-	check(a.source == "neon_garden_quarter" and a.source == b.source and a.cell != b.cell, "two garden sea cells share the same underwater region")
-	check(not a.bounds.intersects(b.bounds) and a.bounds.has_point(a.point) and b.bounds.has_point(b.point), "same underwater region has distinct matching cells")
-	check(a.cell == c.cell and a.point != c.point, "relative position within the sea cell is retained")
+	check(host._dive_source_at(Vector3(1600, 0, 0)).is_empty(), "uncharted sea has no fallback")
+	check(host._dive_source_at(Vector3(110, 0, 2)).is_empty(), "former garden cell no longer routes")
+	var a := Grid.resolve(Vector3(410, 0, 2))
+	var b := Grid.resolve(Vector3(460, 0, 2))
+	var c := Grid.resolve(Vector3(410, 0, 30))
+	check(a.source == "offshore_e1" and a.source == b.source and a.cell != b.cell, "two cells share one offshore map")
+	check(a.bounds.has_point(a.point) and b.bounds.has_point(b.point) and a.point != b.point, "different distances map to different entry points")
+	check(a.cell == c.cell and a.point != c.point, "relative position within a cell is retained")
 	var home := Grid.resolve(Vector3(7, 10, 5))
 	check(home.source == "home_seabed" and home.point == Vector2(7, 5), "home keeps world X/Z")
 
@@ -61,11 +60,12 @@ func run() -> void:
 	main.cam.set_process(false)
 	main.player.set_process(false)
 	check(Catalog.validate()=="","catalog validates")
-	check(Catalog.source_ids().size()==9,"nine stable sea-area mappings")
+	check(Catalog.source_ids().size()==24 and Catalog.retired_ids().size()==9, "offshore catalog excludes nine preview fixtures")
 	check(Catalog.get_map("unknown").is_empty(),"unknown map has no fallback")
-	var copy: Dictionary = Catalog.get_map("zone1")
+	check(Catalog.get_map("zone1").is_empty(), "retired map has no player entry")
+	var copy: Dictionary = Catalog.preview_map("zone1")
 	copy.map_id = "broken"
-	check(Catalog.get_map("zone1").map_id=="dive_zone1","catalog query returns copy")
+	check(Catalog.preview_map("zone1").map_id=="dive_zone1","preview query returns copy")
 	check(not main.has_node("Underwater") and main.dive.runtime==null,"no resident underwater geometry")
 	var source_text := FileAccess.get_file_as_string("res://scenes/main.tscn")
 	check(not source_text.contains("scenes/underwater/"),"surface scene has no packed underwater map")
@@ -87,8 +87,8 @@ func run() -> void:
 	var paths := {}
 	var all_chests := {}
 	var images := 0
-	for id in Catalog.source_ids():
-		var entry := Catalog.get_map(id)
+	for id in Catalog.retired_ids():
+		var entry := Catalog.preview_map(id)
 		check(not ids.has(entry.map_id) and not paths.has(entry.scene_path),"distinct map identity and scene "+id)
 		ids[entry.map_id]=true;paths[entry.scene_path]=true
 		check(session.enter_map(id),"enter map "+id)
@@ -155,7 +155,7 @@ func run() -> void:
 	check(not home.is_empty() and bool(home.get("world_aligned",false)),"home seabed is world aligned")
 	check(home.scene_path=="res://scenes/underwater/sunroom_region.tscn","home seabed reuses the sunroom region scene")
 	check(home.map_id=="dive_home_seabed" and home.chest_id_base==900 and home.label=="家园海底","home seabed identity and label")
-	check(Catalog.source_ids().size()==9,"home seabed does not add a sea-area mapping")
+	check(not Catalog.source_ids().has("home_seabed"), "home seabed does not add an offshore mapping")
 	var anchor: Vector3 = main._home_seabed_anchor()
 	check(main._dive_source_at(anchor)=="home_seabed","diving beside the sunroom selects home seabed")
 	check(main._dive_source_at(anchor+Vector3(0,0,-400))!="home_seabed","far water keeps its own sea area")

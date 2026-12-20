@@ -8,8 +8,8 @@ script = ExtResource("provider")
 ; 船老大 2026-11-08 迁到霓虹花园屋顶（RoofNpcStations），此处不再保留站点
 [node name="residence_sunroom_greenhouse" type="Node3D" parent="."]
 position = Vector3(-4.1, 62.24, 5.64)
-metadata/npc_id = "npc_mu_he"
-metadata/home_label = "天台草地 · 豆豆暂驻"
+metadata/npc_id = "npc_xiaoman"
+metadata/home_label = "顶层牧场 · 小满的苗圃"
 
 [node name="Home" type="Marker3D" parent="residence_sunroom_greenhouse"]
 
@@ -47,7 +47,7 @@ position = Vector3(0, 0, -0.3)
 [node name="residence_lantern_archive" type="Node3D" parent="."]
 position = Vector3(7.5, 62.24, 5.64)
 metadata/npc_id = "npc_bai_shi"
-metadata/home_label = "天台草地 · 灯伯暂驻"
+metadata/home_label = "顶层牧场 · 灯伯的档案站"
 
 [node name="Home" type="Marker3D" parent="residence_lantern_archive"]
 

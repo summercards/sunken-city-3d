@@ -3,6 +3,7 @@ extends RefCounted
 ## No world nodes, modal or save state.
 signal keepsake_sold(item_id: String)
 
+const Clock := preload("res://src/time/world_clock.gd")
 const Catalog = preload("res://src/npc/npc_catalog.gd")
 const Items = preload("res://src/inventory/item_db.gd")
 const Scope = preload("res://src/core/play_scope.gd")
@@ -68,7 +69,7 @@ func query(action: String) -> Dictionary:
 				var names := PackedStringArray()
 				for person in event.npc_ids: names.append(Catalog.snapshot_npc(person).display_name)
 				records.append({"id":event.id, "npc_id":event.npc_ids[0], "completed":true, "title":event.title,
-					"byline":"   /   %s · 第 %d 天" % ["、".join(names), event.record.day]})
+					"byline":"   /   %s · %s" % ["、".join(names), Clock.date_text(event.record.day)]})
 			result.merge({"events":records, "description":"等你听完谁的故事，我就在这里夹一张书签。" if records.is_empty() else "纸页能翻回去。再选个别的回答也好，当年那句话我替你留着。"})
 	return result
 
@@ -121,7 +122,7 @@ func _crop_advice() -> Dictionary:
 	elif empty > 0: advice = "还空着 %d 格。先挑一包手边有的种子吧。" % empty
 	if ready > 0: advice = "有 %d 格可以收啦！记得给背包留点位置。" % ready + (advice if dry > 0 else "")
 	var crops := []
-	for id in _farm.crop_definitions():
+	for id in _farm.available_crops():
 		var crop: Dictionary = _farm.crop_def(id)
 		crops.append({"display_name":"%s种子 ×%d" % [crop.name, _bag.count(crop.seed)],
 			"growth_text":"%d 个浇水日" % _farm.grow_days(id), "status_text":"首收 " + _items(_farm.yield_of(id))})

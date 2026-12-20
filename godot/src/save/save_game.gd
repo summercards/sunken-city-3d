@@ -194,6 +194,15 @@ static func _migrate_optional(snapshot: Dictionary) -> void:
 				game.mode = 1
 				game.player = []
 	if not snapshot.has("tide_post"): snapshot.tide_post=preload("res://src/goals/tide_post.gd").empty()
+	if not snapshot.has("cafe"): snapshot.cafe = {"next_story": 0}
+	if not snapshot.has("progress"): snapshot.progress=preload("res://src/goals/journey_progress.gd").legacy()
+	if not snapshot.has("festivals"): snapshot.festivals = {}
+	if not snapshot.has("ranch"):
+		snapshot.ranch = preload("res://src/facilities/ranch_service.gd").empty()
+		# Players who already met the archivist cannot replay his first greeting.
+		var progress: Variant = snapshot.progress
+		if progress is Dictionary and progress.get("unlocked") is Dictionary and progress.unlocked.get("archive") == true:
+			progress.unlocked.ranch = true
 	if not snapshot.has("ninth_picture"): snapshot.ninth_picture=preload("res://src/goals/ninth_picture.gd").empty()
 	if not snapshot.has("first_days"): snapshot.first_days=preload("res://src/goals/first_days.gd").empty()
 	# An opted-in journey was necessarily created with a real profile. Do not

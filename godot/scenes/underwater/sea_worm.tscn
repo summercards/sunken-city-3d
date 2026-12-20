@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/diving/sea_worm.gd" id="worm"]
+
+[node name="SeaWorm" type="Node3D"]
+script = ExtResource("worm")

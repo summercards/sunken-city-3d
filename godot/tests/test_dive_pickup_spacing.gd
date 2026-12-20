@@ -56,7 +56,7 @@ func _home_sites() -> PackedVector3Array:
 	check(fixed.size() == 20, "20 件手摆实物不因限密消失")
 	var materials = session.material_runtime()
 	for body in materials._bodies: fixed.append(body.global_position)
-	check(fixed.size() == 26, "六个材料点按物件数而非奖励量计")
+	check(fixed.size() == 32, "六个材料点及六处海虫按物件数而非奖励量计")
 	var trip = map.get_node("ReefTrip")
 	var vents := 0
 	for obj: Node3D in trip.salvage.stations:
@@ -74,7 +74,7 @@ func _home_sites() -> PackedVector3Array:
 		var seconds: float = air.air / air.drain_rate(map.dive_water_level() - float(map.viewer_min_y), true, true)
 		check(is_finite(length) and 2.0 * length / BUDGET_SWIM_SPEED + 8.0 < seconds, "补给往返有余氧：%s 单程 %.2fm" % [p, length])
 	fixed.append(trip.echoes.global_position)
-	check(vents == 4 and fixed.size() == 37 and trip.shells.size() == 3, "四处裂缝、六个补给箱、三声贝只计一箱")
+	check(vents == 4 and fixed.size() == 43 and trip.shells.size() == 3, "四处裂缝、六个补给箱、三声贝只计一箱")
 	return fixed
 
 func _home() -> void:
@@ -109,7 +109,7 @@ func _home() -> void:
 
 func _legacy() -> void:
 	var ids := {}
-	for source in Catalog.source_ids():
+	for source in Catalog.retired_ids():
 		if not check(session.enter_map(source), "旧海域 " + source): return
 		map = session.runtime
 		runtime = session.keepsake_runtime()

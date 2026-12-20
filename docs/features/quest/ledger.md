@@ -128,3 +128,85 @@
   ]
 }
 ```
+
+<a id="journey-unlock-ledger-20261218"></a>
+## 2026-12-18 · 主线随行解锁
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-QUEST-R09 | `JourneyProgress` 独占解锁集合：默认既有旅程/旧档全部已解锁；新旅程建档成功时重置为未解锁，按 NPC 首次问候与潮汐通信来信解锁；`Main` 接线事件与入口拦截，入口置灰并给出线索；测试页一键 `grant_all()`。| `journey`, `test-tools`, `first-days`, `tide-post`, `return-ticket`, `onboarding`, `ninth-picture` |
+
+[交付记录](../../development/2026-12-18_journey_unlock.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-QUEST",
+  "from_status": "partial",
+  "status": "partial",
+  "owner": "JourneyProgress / 主线随行解锁、TidePost / 生活来信与首单、NinthPicture / 第一卷手记（Main 装配）",
+  "code_paths": [
+    "godot/src/goals/journey_progress.gd",
+    "godot/tests/test_journey_progress.gd"
+  ],
+  "verification": [
+    "journey"
+  ]
+}
+```
+
+<a id="journey-unlock-tasks-ledger-20261218"></a>
+## 2026-12-18 · 未解锁入口隐藏与入门小任务
+
+| 对应设计条款 | 本版实施 | 验证入口 |
+|---|---|---|
+| SEA-QUEST-R10 | 侧栏/面板/卧室/Alt 环/背包/笔记里的未解锁按钮隐藏，解锁后出现；13 项功能各带一项入门小任务（HUD 常驻卡 + 笔记总目录卡），按真实完成事件推进，`progress.tasks` 持久化。 | `journey`, `visual-journey-unlock-video`, `test-tools`, `first-days` |
+
+```ledger-update
+{
+  "feature_id": "SEA-QUEST",
+  "from_status": "partial",
+  "status": "partial",
+  "owner": "JourneyProgress / 主线随行解锁与入门小任务、TidePost / 生活来信与首单、NinthPicture / 第一卷手记（Main 装配）",
+  "code_paths": [
+    "godot/src/goals/journey_progress.gd",
+    "godot/src/ui/hud.gd",
+    "godot/src/quick_tools/quick_tools.gd"
+  ],
+  "verification": [
+    "journey",
+    "visual-journey-unlock-video"
+  ]
+}
+```
+
+## 2026-12-19 · 家园牧场
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-QUEST-R11 | journey、ranch-life、fishery。[本次范围与实测](../../development/2026-12-19_ranch_life.md) |
+
+## 2026-12-20 · 屋顶来的信
+
+[实机验收和版本说明](../../development/2026-12-20_xiaoman.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-QUEST-R12 | JourneyProgress 将 npc_xiaoman 映射到 ranch。journey、ranch-life、canopy 验证权限分离、旧档迁移和介绍信取消重读。 |
+
+## 2026-12-20 · 先给菜搭个家
+
+[跨系统设计](../../systems/garden_to_home.md) · [实施与验收](../../development/2026-12-20_garden_home.md)
+
+| 条款 | 当前实现与核对入口 |
+|---|---|
+| SEA-QUEST-R13 | JourneyProgress 只读生产事件。journey、tide-post、canopy、dive-progression 检查颠倒顺序、切档和真实起因。 |
+| SEA-QUEST-R14 | TidePost.garden_note 按信件去重，两个模块均拒绝双来源。journey、tide-post、home-projects。 |
+
+<a id="expedition-kit"></a>
+## 2026-12-20 · 远航与随身装备（规划）
+
+[整备与成长设计](../dive/expedition_loadout.md) · [设计核对](../../development/2026-12-20_expedition_kit.md)
+
+| 条款 | 实施状态与后续核对 |
+|---|---|
+| SEA-QUEST-R15 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |

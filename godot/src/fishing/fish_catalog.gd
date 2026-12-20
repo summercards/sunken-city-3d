@@ -11,6 +11,7 @@ extends RefCounted
 ## 刻意不加 class_name：本工程多数规则模块用 preload 引用，只有少数核心节点用
 ## class_name；新增 class_name 要重建全局类缓存，漏了那一步会直接 parse error。
 
+const Clock := preload("res://src/time/world_clock.gd")
 const TABLE := "res://assets/data/fish.json"
 
 ## 栖息地三档。判定只看「落水点离最近水阻挡物有多远」，不需要水深或离岸距离接口
@@ -158,7 +159,24 @@ static func habitat_at(x: float, z: float, away: Vector2, is_open_water: Callabl
 	return "sea"
 
 
-## 这条鱼此刻出没吗。`month` 1–12，`hour` 0–24。
+## 原鱼种表保留月份数据。任一月出没即覆盖该季，图鉴与真实抽取共用这个判断。
+const SEASON_MONTHS := {"spring":[3,4,5], "summer":[6,7,8], "autumn":[9,10,11], "winter":[12,1,2]}
+
+static func _in_season(months: Array, season: String) -> bool:
+	if not SEASON_MONTHS.has(season): return false
+	if months.is_empty(): return true
+	for value in months:
+		if SEASON_MONTHS[season].has(int(value)): return true
+	return false
+
+static func seasons_text(months: Array) -> String:
+	var seasons := PackedStringArray()
+	for i in Clock.SEASONS.size():
+		if _in_season(months, Clock.SEASONS[i]): seasons.append(Clock.SEASON_NAMES[i])
+	return "全年" if seasons.size()==Clock.SEASONS.size() else "、".join(seasons)
+
+
+## 检查旧数据的单月条件。`month` 1–12，`hour` 0–24。
 ##
 ## hours 跨零点写成「起 > 止」（如 [16, 9] = 下午四点到次日上午九点）。
 static func is_available(id: String, month: int, hour: float) -> bool:
@@ -176,7 +194,9 @@ static func is_available(id: String, month: int, hour: float) -> bool:
 				break
 		if not hit:
 			return false
-	var hours: Array = row.get("hours", [])
+	return _within_hours(row.get("hours", []), hour)
+
+static func _within_hours(hours: Array, hour: float) -> bool:
 	if hours.size() < 2:
 		return true
 	var start := float(hours[0])
@@ -259,7 +279,8 @@ static func length_text(length_cm: float) -> String:
 ## `context` 允许收窄：
 ##   {"only": [...]}      只在这些鱼种里抽；
 ##   {"exclude": [...]}   排除这些；
-##   {"habitat": "sea"}   按栖息地过滤（配合 month / hour 一起用）；
+##   {"habitat": "sea"}   按栖息地过滤；
+##   {"season": "spring"} 游戏内季节，优先于单月数据检查；
 ##   {"month": 1..12}     出没月份过滤；
 ##   {"hour": 0..24}      出没时段过滤。
 ## 返回物品 ID；池为空时返回 ""，调用方必须处理（不能凭空给一条不存在的鱼）。
@@ -268,6 +289,7 @@ static func roll(rng: RandomNumberGenerator, context: Dictionary = {}) -> String
 	var only: Array = context.get("only", [])
 	var exclude: Array = context.get("exclude", [])
 	var habitat := str(context.get("habitat", ""))
+	var season := str(context.get("season", ""))
 	var has_month := context.has("month")
 	var has_hour := context.has("hour")
 	var month := int(context.get("month", 1))
@@ -282,8 +304,10 @@ static func roll(rng: RandomNumberGenerator, context: Dictionary = {}) -> String
 			continue
 		if habitat != "" and str(row.get("habitat", "sea")) != habitat:
 			continue
-		# 月份与时段共用同一个判定（is_available 内部两个都查），所以只要给了任一个就过滤。
-		if has_month or has_hour:
+		if not season.is_empty():
+			if not _in_season(row.get("months", []), season) or not _within_hours(row.get("hours", []), hour):
+				continue
+		elif has_month or has_hour:
 			if not is_available(id, month, hour):
 				continue
 		var weight := float(row.get("weight", 1.0))

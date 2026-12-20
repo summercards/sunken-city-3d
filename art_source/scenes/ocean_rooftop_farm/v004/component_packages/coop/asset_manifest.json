@@ -14,13 +14,28 @@
   "origin": "bottom_center",
   "instance_count": 1,
   "component_source": "art_source/scenes/ocean_rooftop_farm/v004/component_packages/coop/coop.blend",
-  "collision_owner": "future_Godot_wrapper_pending",
+  "collision_owner": "Godot coop.tscn / Blockers.mode=none",
   "geometry_fingerprint": "834a62a3891336c19f2d6f1a0d08d516256d13de4519c451c2f6099873af93c4",
   "source_version": "v004",
   "source_sha256": "1165d5888f2918cec79622c334fd1d675bf3a338ee85d6201429495b227f8e37",
   "schema": "sea.scene.component_manifest",
   "version": "v004",
   "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
-  "runtime_status": "pending",
-  "license": "pending_user_reference_rights_review"
+  "runtime_status": "runtime_integrated_rights_pending",
+  "license": "pending_user_reference_rights_review",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-ORF2-COOP",
+  "home_use": {
+    "runtime_path": "godot/assets/models/facilities/rooftop_ranch/components/coop/coop.glb",
+    "runtime_sha256": "e1fd7aed18abbb2eb85e56797c83d3be95fef176dc186271f1158fe08f5c2a7e",
+    "prefab": "godot/scenes/components/facilities/rooftop_ranch/coop.tscn",
+    "prefab_sha256": "40dede20b92490155a99872c74578e0bc4522f56dc563922f533c920e3119fdc",
+    "export_manifest": "art_source/scenes/ocean_rooftop_farm/v004/export/v004/export_manifest.json",
+    "verification": "docs/development/2026-12-20_home_review.md",
+    "license": "pending_user_reference_rights_review",
+    "note": "小浪鸟屋复用 v004 蓝舍。只核此独立件，楼体沿用 ORF7 v014。"
+  },
+  "original_export_status": {
+    "collision_owner": "future_Godot_wrapper_pending",
+    "runtime_status": "pending"
+  }
 }

@@ -2,19 +2,15 @@ extends RefCounted
 ## Production dive routing in a fixed chart. These are not surface gameplay zones.
 const CELL_M := 50
 const ORIGIN := Vector2(-150, -150)
-# Each rectangle is authored sea-space column/row indices, with an exclusive end.
-# Old scenes use the same shallow basin; this interior target is split into
-# distinct sub-cells, not repeated at the same spawn point for every sea cell.
-const BASIN_ENTRY := Rect2(-18, -24, 36, 48)
-const REGIONS := {
-	"rooftop_ranch": Rect2i(0, 0, 2, 7), # A1–B7
-	"zone2": Rect2i(2, 0, 2, 3),         # C1–D3
-	"home_seabed": Rect2i(2, 3, 2, 2),   # C4–D5
-	"zone1": Rect2i(2, 5, 2, 2),         # C6–D7
-	"zone5": Rect2i(4, 0, 4, 3),         # E1–H3
-	"neon_garden_quarter": Rect2i(4, 3, 4, 1), # E4–H4
-	"sea_supply": Rect2i(4, 4, 4, 3),    # E5–H7
-}
+const CENTER := Vector2(6.158, 1.813)
+const REGIONS := {"home_seabed": Rect2i(2, 3, 2, 2)}
+const ENTRY := Rect2(-24, 18, 48, 32)
+const DIRECTIONS := ["n", "ne", "e", "se", "s", "sw", "w", "nw"]
+const AXIS_RADII := [300, 600, 850, 1000, 1500]
+const CROSS_RADII := [300, 850, 1500]
+# A float32 world position can be a fraction of a millimetre off the exact chart line.
+const DISTANCE_EPS := 0.0002
+const ANGLE_EPS := 0.00002
 
 static func chart_cell(point: Vector2) -> Vector2i:
 	# Floor before shifting the aligned origin so points immediately west/north
@@ -22,7 +18,7 @@ static func chart_cell(point: Vector2) -> Vector2i:
 	return Vector2i((point / float(CELL_M)).floor()) - Vector2i(ORIGIN / CELL_M)
 
 static func label(cell: Vector2i) -> String:
-	if cell.x < 0 or cell.y < 0: return ""
+	if cell.x < 0 or cell.y < 0: return "(%d,%d)" % [cell.x, cell.y]
 	var column := cell.x + 1
 	var letters := ""
 	while column > 0:
@@ -34,46 +30,60 @@ static func label(cell: Vector2i) -> String:
 static func world_rect(cells: Rect2i) -> Rect2:
 	return Rect2(ORIGIN + Vector2(cells.position) * CELL_M, Vector2(cells.size) * CELL_M)
 
+# The chart starts at 335° north. The alternating 50°/40° sectors fill each quadrant.
+static func _sectors() -> Array[Dictionary]:
+	var sectors: Array[Dictionary] = []
+	var start := 0
+	for i in DIRECTIONS.size():
+		var width := 50 if i % 2 == 0 else 40
+		var radii := AXIS_RADII if i % 2 == 0 else CROSS_RADII
+		for j in range(1, radii.size()):
+			sectors.append({"source": "offshore_%s%d" % [DIRECTIONS[i], j],
+				"start": start, "width": width, "radius": [radii[j - 1], radii[j]]})
+		start += width
+	return sectors
+
+static var _chart := _sectors()
+
 static func resolve(surface_point: Vector3) -> Dictionary:
 	if not surface_point.is_finite(): return {}
 	var point := Vector2(surface_point.x, surface_point.z)
+	var dx := point.x - CENTER.x
+	var dz := point.y - CENTER.y
+	var radius := sqrt(dx * dx + dz * dz)
+	if radius > 1500.0 + DISTANCE_EPS: return {}
 	var cell := chart_cell(point)
-	for id: String in REGIONS:
-		var region: Rect2i = REGIONS[id]
-		if not region.has_point(cell): continue
-		var sea := world_rect(Rect2i(cell, Vector2i.ONE))
-		if id == "home_seabed":
-			return {"source": id, "cell": cell, "bounds": sea, "point": point}
-		var size := BASIN_ENTRY.size / Vector2(region.size)
-		var bounds := Rect2(BASIN_ENTRY.position + Vector2(cell - region.position) * size, size)
-		var ratio := (point - sea.position) / CELL_M
-		# At a representable sea point just below a high edge, the scaled local
-		# float can round to the edge itself. Keep the result in the source cell.
-		var projected := (bounds.position + ratio * size).clamp(bounds.position, bounds.end - Vector2(0.00001, 0.00001))
-		return {"source": id, "cell": cell, "bounds": bounds, "point": projected}
+	if REGIONS.home_seabed.has_point(cell):
+		return {"source": "home_seabed", "cell": cell, "bounds": world_rect(Rect2i(cell, Vector2i.ONE)), "point": point}
+	if radius <= 300.0 + DISTANCE_EPS: return {}
+	var angle := fposmod(rad_to_deg(atan2(dx, -dz)) + 25.0, 360.0)
+	if absf(angle - roundf(angle)) < ANGLE_EPS: angle = fposmod(roundf(angle), 360.0)
+	for sector: Dictionary in _chart:
+		if angle < sector.start or angle >= sector.start + sector.width: continue
+		var near_m: float = sector.radius[0]
+		var far_m: float = sector.radius[1]
+		if radius <= near_m + DISTANCE_EPS or radius > far_m + DISTANCE_EPS: continue
+		var uv := Vector2((angle - sector.start) / sector.width, clampf(inverse_lerp(near_m, far_m, radius), 0, 1))
+		return {"source": sector.source, "cell": cell, "bounds": ENTRY, "point": ENTRY.position + ENTRY.size * uv}
 	return {}
 
 static func atlas_index() -> Dictionary:
-	var regions: Array[Dictionary] = []
-	for id: String in REGIONS:
-		var tiles: Rect2i = REGIONS[id]
-		var surface := world_rect(tiles)
-		var target := surface if id == "home_seabed" else BASIN_ENTRY
-		regions.append({"source": id, "first": label(tiles.position), "last": label(tiles.end - Vector2i.ONE),
-			"columns": tiles.size.x, "rows": tiles.size.y,
-			"surface": [surface.position.x, surface.position.y, surface.size.x, surface.size.y],
-			"target": [target.position.x, target.position.y, target.size.x, target.size.y]})
-	return {"origin": [ORIGIN.x, ORIGIN.y], "cell_m": CELL_M, "regions": regions}
+	var tiles: Rect2i = REGIONS.home_seabed
+	var home := world_rect(tiles)
+	var surface := [home.position.x, home.position.y, home.size.x, home.size.y]
+	var regions: Array[Dictionary] = [{"source": "home_seabed", "first": label(tiles.position),
+		"last": label(tiles.end - Vector2i.ONE), "columns": tiles.size.x, "rows": tiles.size.y,
+		"surface": surface, "target": surface}]
+	for sector: Dictionary in _chart:
+		var first := posmod(int(sector.start) - 25, 360)
+		regions.append({"source": sector.source, "azimuth": [first, (first + sector.width) % 360],
+			"radius": sector.radius.duplicate(), "target": [ENTRY.position.x, ENTRY.position.y, ENTRY.size.x, ENTRY.size.y]})
+	return {"origin": [ORIGIN.x, ORIGIN.y], "center": [CENTER.x, CENTER.y], "cell_m": CELL_M, "regions": regions}
 
 static func validate() -> String:
-	var occupied := {}
-	for id: String in REGIONS:
-		var region: Rect2i = REGIONS[id]
-		if region.size.x < 1 or region.size.y < 1 or region.position.x < 0 or region.position.y < 0:
-			return "无效潜水格范围：" + id
-		for row in range(region.position.y, region.end.y):
-			for column in range(region.position.x, region.end.x):
-				var cell := Vector2i(column, row)
-				if occupied.has(cell): return "潜水格重复：" + label(cell)
-				occupied[cell] = id
+	var catalog := preload("res://src/diving/dive_map_catalog.gd").source_ids()
+	for sector: Dictionary in _chart:
+		if not catalog.has(sector.source): return "海域重复或未登记：" + sector.source
+		catalog.erase(sector.source)
+	if not catalog.is_empty(): return "海域没有对应坐标：" + catalog[0]
 	return ""

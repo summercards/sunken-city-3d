@@ -21,6 +21,8 @@ extends VBoxContainer
 ##   set_weather(id)         -> bool
 ##   energy()                -> {current, maximum}
 ##   refill_energy()         -> void
+##   journey()               -> {unlocked, total, all}
+##   unlock_all()            -> void
 
 const Slots = preload("res://src/rendering/daylight_slots.gd")
 const UiFontLib = preload("res://src/ui/ui_font.gd")
@@ -61,6 +63,8 @@ var _time_label: Label
 var _weather_label: Label
 var _weather_buttons := {}
 var _energy_label: Label
+var _journey_label: Label
+var _journey_button: Button
 var _hint: Label
 var _refresh_left := 0.0
 
@@ -98,6 +102,8 @@ func _bind_ports() -> void:
 # ---- 布局 -------------------------------------------------------------------
 
 func _build() -> void:
+	# 解锁组放最上面：测试页的物品格很长，放底部会被挤到屏幕外点不到。
+	_build_journey()
 	_build_currency()
 	_build_items()
 	_build_time()
@@ -217,6 +223,22 @@ func _build_energy() -> void:
 	line.add_child(pad)
 
 
+## 测试用「一键解锁全部功能」：只调用 SEA-QUEST 的公开 grant_all，
+## 解锁后立即可用全部成长入口，不写资源文件，不改存档契约以外的规则。
+func _build_journey() -> void:
+	var line := _row("解锁")
+	_journey_label = _text("—", 12, INK)
+	_journey_label.custom_minimum_size = Vector2(140, 0)
+	_journey_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	line.add_child(_journey_label)
+	_journey_button = _pill("一键解锁全部", func() -> void: unlock_all_journey(), "把主线随行解锁的功能全部开放（仅本局测试）")
+	line.add_child(_journey_button)
+	var pad := Control.new()
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(pad)
+
+
 func _row(title: String) -> HBoxContainer:
 	var line := HBoxContainer.new()
 	line.add_theme_constant_override("separation", 5)
@@ -298,6 +320,16 @@ func refresh() -> void:
 		else:
 			_energy_label.text = "未接线"
 
+	if _journey_label != null:
+		var journey_info := _port("journey")
+		var can_unlock := _port("unlock_all").is_valid()
+		if journey_info.is_valid():
+			var j: Dictionary = journey_info.call()
+			_journey_label.text = "%d / %d 已解锁%s" % [int(j.get("unlocked", 0)), int(j.get("total", 0)), "（全部）" if bool(j.get("all", false)) else ""]
+		else:
+			_journey_label.text = "未接线"
+		if _journey_button != null:
+			_journey_button.disabled = not can_unlock
 	if not wired and _hint != null:
 		_hint.text = "未接线：主场景没有注入测试端口，这一页只读。"
 
@@ -368,6 +400,15 @@ func set_weather(kind: String) -> void:
 		_note("天气切换失败：%s" % kind)
 		return
 	_note("天气已切成「%s」" % String(Slots.WEATHER_LABELS.get(kind, kind)))
+	refresh()
+
+
+func unlock_all_journey() -> void:
+	var unlock := _port("unlock_all")
+	if not unlock.is_valid():
+		return
+	unlock.call()
+	_note("已一键解锁全部成长功能")
 	refresh()
 
 

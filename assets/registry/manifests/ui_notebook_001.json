@@ -35,10 +35,10 @@
     "UI-POCKET-HANDDRAWN-001"
   ],
   "previous_verification": "docs/development/2026-12-16_keepsake_story.md",
-  "verification": "docs/development/2026-12-16_tide_post.md",
-  "version": "v005",
-  "sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
-  "scope": "仅更新手记依赖，支持完好件当面成交及陈设；六页与许可状态不变。",
+  "verification": "docs/development/2026-12-19_harbor_life.md",
+  "version": "v006",
+  "sha256": "d6ea498915fcd264e90e08c124aea03bc7e03c82e4d1d1302be4e7bb9313b737",
+  "scope": "顶层牧场图标与屋顶家书入口，共用项目插画。保留原有笔记分类、鱼种剪影和许可状态。",
   "history": [
     {
       "version": "v002",
@@ -98,6 +98,12 @@
         "path": "godot/src/goals/ninth_picture.gd",
         "sha256": "4c3cd6c4e0f0fe413ffd0077f82851d3df750681520f0a527e4373ab91b067a2"
       }
+    },
+    {
+      "version": "v005",
+      "sha256": "5876cc27b3df701c1eff86ea501da1be4542df330a9f679a738ea30de7e65485",
+      "verification": "docs/development/2026-12-16_tide_post.md",
+      "scope": "仅更新手记依赖，支持完好件当面成交及陈设；六页与许可状态不变。"
     }
   ]
 }

@@ -12,8 +12,8 @@
     },
     {
       "path": "art_source/scenes/coffehouse/v003/component_plan.json",
-      "sha256": "bb989c7e014d7452d21a0276942c61a2c470f878381c2720d0a110b7abeeaa03",
-      "bytes": 11501
+      "sha256": "2e0bb7e1d50e1bab67600b82a61e1fb263ef2892d8bba894a8d9d417da98a715",
+      "bytes": 11739
     },
     {
       "path": "art_source/scenes/coffehouse/v003/catalog.json",
@@ -1295,8 +1295,8 @@
   "runtime_supports": [
     {
       "path": "godot/scenes/components/surface_collision/coffehouse_layout.json",
-      "sha256": "8d6501a4d447d5ce174dc0e5fd3cae7f1c1e20fbc8162aab105a3bfd015b4126",
-      "bytes": 24592
+      "sha256": "7cb87cf8f5aa4035bc34d13575f1d1c1579de005b02e75096f65aaf48f67938e",
+      "bytes": 24320
     },
     {
       "path": "godot/scenes/components/surface_collision/coffehouse_actor_collision_v002.scn",
@@ -1311,10 +1311,10 @@
   ],
   "runtime_scene": {
     "path": "godot/scenes/facilities/coffehouse.tscn",
-    "sha256": "b9cf6cafaa85ab64bb3f124da8ce8488cbd8be2ff1eb599fc348be156161bef7",
-    "bytes": 23464,
+    "sha256": "2434395d1fd3f7cf82e7375c63ff3cf0a03f59ee46507ad2a59084e54d145910",
+    "bytes": 23174,
     "component_count": 50,
-    "instance_count": 64
+    "instance_count": 63
   },
   "asset_version": "v003",
   "layout_version": "v002",
@@ -1322,13 +1322,17 @@
   "runtime_motion": [
     {
       "path": "godot/src/ambient/coffehouse_breeze.gd",
-      "sha256": "3ad8edf349c155d8d16437aa62c640c8e0ce90c590fcf06006d0323d3d55a1ce",
-      "bytes": 8157
+      "sha256": "556372918a6c40d811329a7b7a3d32216b2c2e56afc9bb9344ce9806910f14c3",
+      "bytes": 7988
     },
     {
       "path": "godot/shaders/coffehouse_breeze.gdshader",
       "sha256": "41329c0ff034f77fad597f6017ec73d0214e08dadba2903fe37deb9c91826435",
       "bytes": 1531
     }
-  ]
+  ],
+  "runtime_removed_instances": [
+    "pergola_canopy_018"
+  ],
+  "source_instance_count": 64
 }

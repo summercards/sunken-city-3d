@@ -186,3 +186,11 @@ NPC独立、Shop独立；两商店11商品、三花各四stage已实现，flower
 | SEA-SHOP-R14 | 问候时按本人商店读取在售花种花期、可供应的短缺或背包空位；聊天邀请不再显示营业建议。仍须选择商店才进入原交易面板。`npc-shop` 18/0、`npc-integration` 958/0、`visual-npc-visits` 682/0。 |
 
 [交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)
+
+## 2026-12-20 · 先给菜搭个家
+
+[跨系统设计](../../systems/garden_to_home.md) · [实施与验收](../../development/2026-12-20_garden_home.md)
+
+| 条款 | 当前实现与核对入口 |
+|---|---|
+| SEA-SHOP-R15 | ShopService 注入种植查询。shop-rules、npc-careers、journey 验证目录和命令。 |

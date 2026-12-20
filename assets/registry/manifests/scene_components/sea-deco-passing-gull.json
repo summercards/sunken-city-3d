@@ -1,0 +1,30 @@
+{
+  "asset_id": "SEA-DECO-PASSING-GULL",
+  "name": "偶发掠过的单只海鸥",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-PASSING-GULL",
+  "source": "godot/scenes/decorations/animals/passing_gull.tscn",
+  "source_sha256": "f150dfc2a711358b50c75249cd34df19199dc249ddcb8a6afede59e5a0f4069c",
+  "prefab": "godot/scenes/decorations/animals/passing_gull.tscn",
+  "prefab_sha256": "f150dfc2a711358b50c75249cd34df19199dc249ddcb8a6afede59e5a0f4069c",
+  "runtime_path": "godot/scenes/decorations/animals/passing_gull.tscn",
+  "runtime_sha256": "f150dfc2a711358b50c75249cd34df19199dc249ddcb8a6afede59e5a0f4069c",
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "visual_only": true,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "placement_water_layer": "surface",
+  "collision": false,
+  "interactive": false,
+  "emission": false,
+  "dependencies": [
+    "godot/src/ambient/building_gull_flock.gd",
+    "godot/src/ambient/bird.gd",
+    "godot/scenes/decorations/animals/bird.tscn"
+  ],
+  "license": "pending_legacy_provenance_review",
+  "note": "single flyover gull crossing home sky every ~42s for 13s"
+}

@@ -8,12 +8,15 @@ func _init() -> void: call_deferred("run")
 func check(ok: bool,label: String) -> void:
 	checks+=1
 	if not ok: failures+=1;printerr("FAIL ",label)
-func advance(frames: int,until: Callable=Callable()) -> void:
-	for i in frames:
-		main.boat._process(1.0/60.0)
-		main.actor_controller.tick(1.0/60.0)
-		main.building_controller.tick(1.0/60.0)
-		if until.is_valid() and until.call(): break
+func place_actor(point: Vector3) -> void:
+	main.actor_controller.restore_pose({"mode":0,"player":[point.x,point.y,point.z]})
+
+func finish() -> void:
+	main.queue_free()
+	await process_frame
+	print("[building-ocean] %d checks, %d failures"%[checks,failures])
+	quit(1 if failures else 0)
+
 func shot(name: String,center: Vector3) -> void:
 	if DisplayServer.get_name()=="headless": return
 	main.cam.follow_enabled=false
@@ -30,91 +33,109 @@ func shot(name: String,center: Vector3) -> void:
 	print("[ocean-shot] ",name," camera=",main.cam.global_position," target=",center," boat=",main.boat.global_position," player=",main.player.global_position," instances=",main.building.query().size())
 func run() -> void:
 	main=load("res://scenes/main.tscn").instantiate();root.add_child(main)
-	main._autosave_on=false;main.set_process(false);main.set_physics_process(false)
+	current_scene=main;main._title_active=false;main._autosave_on=false;main.set_process(false);main.set_physics_process(false)
 	main.boat.set_process(false);main.cam.set_process(false);main.interactor.set_process(false)
 	var economy: Node=root.get_node("Economy");economy.set_process(false)
 	await process_frame
 	check(not main.navigation.allowed_area.has_area(),"ocean is not fenced by old sail bounds")
 	check(main.navigation.is_open_water(500,500),"open sea beyond old hard boundary remains legal")
-	var remote_path: Array=main.navigation.plan_route_to(Vector2(500,500),750,500)
-	check(remote_path.size()==2 and main.navigation.valid_route(remote_path),"distant clear route needs no world-sized grid")
+	# Manual steering replaced route planning. Check distant occupancy in the
+	# same navigation index used by construction and the moving boat.
+	check(main.navigation.is_open_water(750,500),"distant water remains open")
 	main.cam.target=Vector3(500,1.48,500);main.cam._clamp_target()
 	check(main.cam.target.x==500 and main.cam.target.z==500,"camera can follow distant construction")
 	main._debug_teleport("zone5")
-	var request: Dictionary={"kind":"deck","x":40,"z":40,"origin":"boat"}
+	var request: Dictionary={"kind":"platform_5x5","px":180.0,"pz":140.0,"turn":0,"py":0.0,"origin":"boat"}
 	var center: Vector3=main.building_world.position_for(request)
 	main.boat.place_at(center+Vector3(-10,-0.36,0),0)
 	main.actor_controller.restore_pose({"mode":1})
-	economy.inventory.set_count("wood",200);economy.inventory.set_count("soil",50)
+	economy.inventory.set_count("wood",80)
+	economy.inventory.set_count("soil",5)
+	economy.inventory.set_count("lettuce_seed",1)
 	var controller: Node=main.building_controller
-	controller.open();controller.select_recipe("deck")
+	var initial: int=main.building.query().size()
+	var wood: int=economy.inventory.count("wood")
+	controller.open();controller.select_recipe("platform_5x5")
 	check(not controller.book.visible,"recipe available aboard")
 	check(main.building.can_place(request)=="","independent ocean foundation is legal")
-	var wood: int=economy.count("wood")
 	controller._request_build(request)
-	check(not controller.pending.is_empty() and main.building.query().is_empty(),"boat approaches before building")
-	check(economy.count("wood")==wood,"travelling does not charge materials")
-	advance(3000,func(): return not main.building.query().is_empty())
-	check(main.building.query().size()==1,"boat reaches site and starts foundation")
-	check(not main.boat.starts_sailing() and economy.count("wood")==wood-6,"stopped boat pays exactly once")
-	controller.tick(3.0);controller.close()
+	check(main.building.query().size()==initial and economy.inventory.count("wood")==wood,"no remote building or payment")
+	main.boat.place_at(center+Vector3(-4.9,-0.36,0),0)
+	controller._request_build(request)
+	check(main.building.query().size()==initial+1,"nearby stopped boat starts a platform")
+	check(not main.boat.starts_sailing() and economy.inventory.count("wood")==wood-20,"stopped boat pays exactly once")
+	controller.tick(6.0);controller.close()
 	await physics_frame; await physics_frame
-	var row: Dictionary=main.building.query()[0]
-	var landing_id: String="built:%s:0"%row.id
-	var landing: Dictionary=main.building_access.landing_data(landing_id)
-	check(not landing.is_empty(),"completed independent platform has derived edge landing")
-	var park:=Vector2(landing.boatPark[0],landing.boatPark[2])
-	check(main.navigation.is_open_water(park.x,park.y),"derived landing parks in open water")
-	main._select_landing({"zone":"zone5","landing":landing_id})
-	advance(3000,func(): return main.actor_controller.mode()==0 and not main.actor_controller.walking())
-	check(main.actor_controller.mode()==0 and not main.actor_controller.walking(),"clicking distant foundation lands after sailing")
-	check(main._current_landing()!=null and main._current_landing().landing_id==landing_id,"actor uses derived landing contract")
-	var field: Node=main._zone_nodes.zone5.walk_areas[0]
-	check(field.contains_world(main.player.global_position.x,main.player.global_position.z),"disembarked actor stands on new deck")
-	for i in 180: main.boat._process(1.0/60.0)
-	check(absf(angle_difference(main.boat.rotation.y,float(landing.boatYaw)))<0.02,"boat finishes its natural parallel docking turn")
+	var access=main.building_access
+	check(access.berth_ids().is_empty(),"ordinary deck edges have no berth")
+	var dock:={"kind":"workshop_dock","px":180.0,"pz":143.75,"py":0.0,"turn":0,"origin":"boat"}
+	main.boat.place_at(center+Vector3(-4.9,-0.36,3.75),0)
+	check(main._construction_in_reach(dock),"dock can be assembled from the side")
+	var placed: Dictionary=main.building.begin(dock)
+	check(placed.ok,"build authored dock "+str(placed))
+	if not placed.ok:
+		await finish()
+		return
+	var landing_id: String=access.dock_id(placed.id)
+	check(access.landing_data(landing_id).is_empty(),"unfinished dock cannot board")
+	main.building.tick(4.0)
+	var berth: Node3D=access.landing_node(landing_id)
+	check(is_instance_valid(berth),"finished dock has an authored berth")
+	if not is_instance_valid(berth):
+		await finish()
+		return
+	var park: Marker3D=berth.get_node("BoatPark")
+	check(main.navigation.is_open_water(park.global_position.x,park.global_position.z),"berth parks in open water")
+	main.boat.place_at(park.global_position,park.global_rotation.y)
+	await physics_frame;await physics_frame
+	main._surface_has_focus=true;main._boat_wait_for_neutral=false;main._boat_key_left=0.0
+	check(main.actor_controller.transfer_berth(true),"parked boat disembarks")
+	check(main.actor_controller.mode()==0 and main._current_landing()==berth,"actor uses new landing contract")
+	check(main.player.global_position.distance_to(berth.stand_position())<.2,"actor stands on dock")
+	check(absf(angle_difference(main.boat.rotation.y,park.global_rotation.y))<0.02,"vessel stays parallel to authored berth")
 	await shot("landed",center)
-	# Build another board before furnishing so the original landing stays useful.
-	var second: Dictionary={"kind":"deck","x":40,"z":41}
-	check(main.building.begin(second).ok,"isolated platform extends without a ring limit")
+	var second: Dictionary={"kind":"platform_5x5","px":185.0,"pz":140.0,"py":0.0,"turn":0}
+	place_actor(center+Vector3(1.6,.01,0))
+	var extension: Dictionary=main.building.begin(second)
+	check(extension.ok,"isolated platform extends without a ring limit")
+	if not extension.ok:
+		await finish()
+		return
+	main.building.tick(6.0)
+	var planted: Dictionary=main.building.begin({"kind":"planter_small","px":185.0,"pz":140.0,"turn":0,"support":extension.id})
+	check(planted.ok,"compact planter on offshore platform "+str(planted))
+	if not planted.ok:
+		await finish()
+		return
 	main.building.tick(3.0)
-	var support: String=""
-	for item in main.building.query():
-		if item.kind=="deck" and item.z==41: support=item.id
-	var point:=Catalog.tile_rect(40,41).get_center()
-	var planted: Dictionary=main.building.begin({"kind":"planter_small","px":point.x,"pz":point.y,"support":support})
-	check(planted.ok,"compact planter on offshore platform")
-	if planted.ok:
-		main.building.tick(3.0)
-		await physics_frame; await physics_frame
-		check(economy.farm.plant("dynamic/"+planted.id,"lettuce").get("event")=="planted","offshore planter joins real farm")
+	await physics_frame;await physics_frame
+	var plot: String="dynamic/"+planted.id
+	check(economy.farm.plant(plot,"lettuce").get("event")=="planted","offshore planter joins real farm")
 	await shot("garden",center)
-	var saved: Dictionary=Save.encode(main)
 	var written: Dictionary=Save.write("user://offshore.json",main)
-	check(written.ok,"offshore ashore world writes: "+str(written.reason))
-	check(Save.restore(main,saved).ok,"offshore world restores atomically")
-	await physics_frame; await physics_frame
+	check(written.ok,"offshore ashore world writes "+str(written.get("reason","")))
+	var saved:=Save.read("user://offshore.json",main.save_registry)
+	check(saved.ok and Save.restore(main,saved.snapshot).ok,"offshore world restores from disk")
+	await physics_frame;await physics_frame
 	check(root.get_node("GameState").landing_id==landing_id and main._current_landing()!=null,"dynamic landing identity survives restore")
-	# Moving away from the landing board must not make its removal legal: that
-	# would strand this actor with a stale current_landing even on connected wood.
-	var second_center: Vector3=main.building_world.position_for(second)
-	var safe: Vector3=main.building_world.closest_walk_point(second_center+Vector3(-0.65,0,-0.7))
-	main.actor_controller.restore_pose({"mode":0,"player":[safe.x,safe.y,safe.z]})
-	check(not main.building.can_remove(row.id).is_empty(),"current landing board protected after actor walks elsewhere")
-	var blocked: Dictionary={"kind":"deck","x":39,"z":40}
-	check(not main.building.can_place(blocked).is_empty(),"occupied current landing approach cannot be built over")
-	check(main.building_access.landing_data(landing_id).boatYaw!=atan2(1.0,0.0),"derived berth aligns boat parallel to exposed edge")
-	var aboard: bool=main.actor_controller.depart(func(): pass)
-	check(aboard,"return to boat starts at dynamic landing")
-	advance(3000,func(): return main.actor_controller.mode()==1)
-	check(main.actor_controller.mode()==1,"new platform returns actor to boat without teleport state="+main.actor_controller.state_id()+" pos="+str(main.player.global_position)+" route="+str(main.actor_controller.walk_path))
-	var active: Dictionary=main.building.row(row.id)
-	check(main.building.can_remove(active.id)=="" or main.building.can_remove(active.id).contains("摆件") or main.building.can_remove(active.id).contains("通路"),"onboard removal is checked against layout rather than stale landing")
+	check(economy.farm.crop_of(plot)=="lettuce","crop survives restore")
+	place_actor(center+Vector3(3.1,.01,-1))
+	check(not main.building.can_remove(placed.id).is_empty(),"current berth protected after actor moves away")
+	var blocked:={"kind":"platform_5x5","px":180.0,"pz":147.5,"turn":0,"py":0.0}
+	check(not main.building.can_place(blocked).is_empty(),"occupied approach cannot be built over")
+	berth=access.landing_node(landing_id)
+	place_actor(berth.stand_position()+Vector3.UP*.01)
+	await physics_frame;await physics_frame
+	main._surface_has_focus=true;main._boat_wait_for_neutral=false;main._boat_key_left=0.0
+	check(main.actor_controller.transfer_berth(false) and main.actor_controller.mode()==1,"return to boat through dynamic berth")
+	check(not main.building.can_remove(placed.id).is_empty(),"occupied berth remains protected")
+	main.boat.place_at(center+Vector3(-9,-.36,6),0)
+	var before: int=economy.inventory.count("wood")
+	check(main.building.remove(placed.id).ok and economy.inventory.count("wood")==before+10,"departed dock refunds exact cost")
+	check(access.landing_node(landing_id)==null,"removed berth cannot be used again")
 	# Atomic multi-material refund cannot partially fill one shared backpack slot.
 	var inventory=preload("res://src/inventory/inventory.gd").new(1)
 	inventory.set_count("wood",39)
 	check(not inventory.add_all({"wood":2,"soil":1}) and inventory.count("wood")==39 and inventory.count("soil")==0,"full refund rejects without partial materials")
 	check(inventory.add_all({"wood":1}) and inventory.count("wood")==40,"refund can fill existing stack")
-	main.queue_free();await process_frame
-	print("[building-ocean] %d checks, %d failures"%[checks,failures])
-	quit(1 if failures else 0)
+	await finish()

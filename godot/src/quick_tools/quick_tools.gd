@@ -5,18 +5,20 @@ var menu
 var context_query: Callable
 var execute: Callable
 var notify: Callable
+## Optional port: action id -> bool；未解锁的功能在 Alt 环里不出现，全被滤掉时整环不打开。
+var option_enabled: Callable
 var _context := ""
 var _opened_by_quick := false
 var _session := 0
 
 const OPTIONS := {
 	"land": [
-		{"id":"build", "label":"建造", "caption":"建造", "icon":"quick_build"},
-		{"id":"demolish", "label":"拆除", "caption":"拆除", "icon":"quick_demolish"},
+		{"id":"build", "label":"建造", "caption":"建造", "icon":"quick_build", "feature":"craft"},
+		{"id":"demolish", "label":"拆除", "caption":"拆除", "icon":"quick_demolish", "feature":"craft"},
 	],
 	"boat": [
-		{"id":"fish", "label":"钓鱼", "caption":"钓鱼", "icon":"quick_fish"},
-		{"id":"dive", "label":"潜水", "caption":"潜水", "icon":"quick_dive"},
+		{"id":"fish", "label":"钓鱼", "caption":"钓鱼", "icon":"quick_fish", "feature":"fishing"},
+		{"id":"dive", "label":"潜水", "caption":"潜水", "icon":"quick_dive", "feature":"diving"},
 	],
 }
 
@@ -37,7 +39,11 @@ func toggle() -> bool:
 	_context = str(snapshot.get("context", ""))
 	var entries: Array = []
 	for source in OPTIONS[_context]:
+		if not _option_available(source):
+			continue
 		entries.append(_make_option(source))
+	if entries.is_empty():
+		return false
 	if menu == null or not menu.has_method("open"):
 		return false
 	var anchor_query := func() -> Vector2:
@@ -47,6 +53,12 @@ func toggle() -> bool:
 	menu.open(anchor_query, entries, "", Vector2.INF, "quick")
 	_opened_by_quick = true
 	return true
+
+func _option_available(source: Dictionary) -> bool:
+	var feature := str(source.get("feature", ""))
+	if feature == "" or not option_enabled.is_valid():
+		return true
+	return bool(option_enabled.call(feature))
 
 func _make_option(source: Dictionary) -> Dictionary:
 	var option: Dictionary = source.duplicate(true)

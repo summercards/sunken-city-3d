@@ -39,6 +39,21 @@ static func snap_stairs(request: Dictionary,rows: Array,edge_assist: bool=true) 
 				if not entry.stair.is_empty(): stair_match=true
 	return result
 static func profile(row: Dictionary) -> String: return str(Catalog.RECIPES.get(str(row.get("kind","")),{}).get("profile",""))
+static func is_overhead(kind: String) -> bool:
+	return Catalog.RECIPES.get(kind,{}).get("profile","") in ["roof","beam"]
+
+## Roofs sit on top. A beam finishes flush with the same sockets.
+static func mounting_height(kind: String, support: Dictionary) -> float:
+	if support.is_empty() or support.left>0 or profile(support) not in ["post","wall","door","window","beam"]: return INF
+	var top:=Catalog.elevation(support)+Catalog.component_height(support)
+	return top-(float(Catalog.RECIPES[kind].height) if Catalog.RECIPES[kind].profile=="beam" else 0.0)
+
+## A player at the foot of this upright can finish this storey from below.
+## Use the same real bearing as placement, never an arbitrary support ID.
+static func reachable_from_below(row: Dictionary,support: Dictionary,feet: float) -> bool:
+	if not is_overhead(str(row.kind)) or profile(support) not in ["post","wall","door","window"]: return false
+	return absf(feet-Catalog.elevation(support))<0.5 and not bearing_ids(row,[support]).is_empty()
+
 static func center(row: Dictionary) -> Vector2: return Catalog.footprint_rect(row).get_center()
 static func turn_point(p: Vector2, row: Dictionary) -> Vector2:
 	return center(row)+p.rotated(-float(row.get("turn",0))*PI/2)

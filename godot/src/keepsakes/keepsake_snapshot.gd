@@ -49,7 +49,7 @@ static func validate(data: Dictionary, latest_day := 1000000000) -> String:
 		if home.has(base) or not bases.has(base): return "家园海底收藏品收取记录无效或重复"
 		home[base] = true
 	var maps := {HOME_MAP_ID: true}
-	for key in Catalog.source_ids(): maps[str(Catalog.get_map(key).map_id)] = true
+	for key in Catalog.retired_ids(): maps[str(Catalog.preview_map(key).map_id)] = true
 	for key in data.taken:
 		if not maps.has(key) or int(data.taken[key].day) > latest_day: return "收藏品海域日期无效"
 	for key in data.submerged:

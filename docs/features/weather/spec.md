@@ -64,3 +64,12 @@
 ## 验收入口
 
 通过统一 runner 执行 `framework-modules framework-integration daylight visual-weather`，自动隔离玩家存档。`daylight` 断言光照与屏幕层的数值契约（R05），`visual-weather` 沿预设表七个关键帧（06:00/09:00/12:00/15:00/18:00/21:00/00:00）各留一帧真实渲染证据。测试种子准备由 runner 自动配对。真实渲染与逻辑测试分别登记。详见[模块接口约定](../../architecture/module_contracts.md)和[本轮记录](../../development/2026-10-28_daylight_sleep.md)。
+
+## 2026-12-20 · 分区天气与海浪
+
+[海况与调节](../weather/sea_regions.md) · [核验记录](../../development/2026-12-20_sea_weather.md)
+
+| 条款 ID | 设计与验收 |
+|---|---|
+| SEA-WEATHER-R09 | 替代 R07 固定晴的默认配置。25 区共用可存档周期，按实际位置、种子与各区权重生成当地预报。换区不改变随机流。版本 2 仍保留晴、多云、雨三类键，雾和大风浪使用多云分类。旧 fixed 和 cycle 选项保留。 |
+| SEA-WEATHER-R10 | 常规周期 240 秒，末 16 秒换天，跨区用 5 秒渐变。风向沿最短弧变化。海面雨线用世界空间深度测试，室内与潜水隐藏。天气不增加生产或航行惩罚。 |

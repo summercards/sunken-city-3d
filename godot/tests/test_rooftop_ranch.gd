@@ -281,6 +281,14 @@ func _verify_repair(key: StringName, animation: AnimationPlayer) -> void:
 	await _start_prompt(key)
 	_complete_clip(animation, key)
 	await physics_frame
+	if key == &"center":
+		_check(main.ranch.story.visible and main.ranch.garden.soil==1, "central repair reveals soil and starts the story")
+		var skip := InputEventKey.new()
+		skip.keycode = KEY_ESCAPE
+		skip.pressed = true
+		root.push_input(skip,true)
+		await process_frame
+		_check(not main.ranch.story.visible and not main.hud.is_modal(), "repair controls restored after story")
 	_check(ranch.repair_progress(key) == &"complete" and not ranch.can_repair(key), str(key) + " independent clip completes")
 
 func _complete_clip(animation: AnimationPlayer, key: StringName) -> void:

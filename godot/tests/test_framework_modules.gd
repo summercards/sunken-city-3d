@@ -40,18 +40,26 @@ func run() -> void:
 	check(clock.day==3 and clock.seconds==25200.0,"rest next morning")
 	clock.tick(-1);clock.tick(NAN)
 	check(clock.day==3,"invalid time ignored")
-	for date in [[1,1,1],[31,1,31],[32,2,1],[59,2,28],[60,3,1],[365,12,31],[366,1,1],[730,12,31],[731,1,1]]:
+	for date in [[1,1,"spring","春",1],[28,1,"spring","春",28],[29,1,"summer","夏",1],
+			[56,1,"summer","夏",28],[57,1,"autumn","秋",1],[84,1,"autumn","秋",28],
+			[85,1,"winter","冬",1],[112,1,"winter","冬",28],[113,2,"spring","春",1],
+			[224,2,"winter","冬",28],[365,4,"summer","夏",1]]:
 		clock.from_dict({"day":date[0],"seconds":33300.0,"day_length":1200.0})
 		var saved_clock: Dictionary=clock.to_dict()
 		var view: Dictionary=clock.query()
-		check(view.month==date[1] and view.day_of_month==date[2] and view.text=="%d月%d日 09:15" % [date[1],date[2]],"calendar month/year boundary "+str(date[0]))
-		check(clock.to_dict()==saved_clock and view.day==date[0],"calendar display does not mutate saved elapsed day")
-	clock.from_dict({"day":31,"seconds":86399.0,"day_length":1200.0})
+		check(view.year==date[1] and view.season==date[2] and view.season_name==date[3]
+			and view.season_day==date[4] and view.text=="第%d年 %s%d日 09:15" % [date[1],date[3],date[4]],
+			"calendar season/year boundary "+str(date[0]))
+		check(not view.has("month") and not view.has("day_of_month") and saved_clock.size()==3
+			and clock.to_dict()==saved_clock and view.day==date[0],"seasons derive from the saved elapsed day")
+	clock.from_dict({"day":112,"seconds":86399.0,"day_length":1200.0})
 	clock.tick(1200.0/86400.0)
-	check(clock.day==32 and clock.query().text=="2月1日 00:00","midnight rolls display into the next month")
-	var month_save: Dictionary=clock.to_dict()
-	var restored_clock=preload("res://src/time/world_clock.gd").new();restored_clock.from_dict(month_save)
-	check(restored_clock.query()==clock.query() and restored_clock.to_dict()==month_save,"existing time snapshot restores the same month/day")
+	check(clock.day==113 and clock.query().text=="第2年 春1日 00:00","midnight rolls winter into spring")
+	var new_year_save: Dictionary=clock.to_dict()
+	var restored_clock=preload("res://src/time/world_clock.gd").new();restored_clock.from_dict(new_year_save)
+	check(restored_clock.query()==clock.query() and restored_clock.to_dict()==new_year_save,"existing time snapshot restores year and season")
+	restored_clock.wake_to_morning()
+	check(restored_clock.query().text=="第2年 春1日 06:00","midnight wake stays on the same day after the new year")
 	var weather = preload("res://src/weather/weather_service.gd").new()
 	var other = preload("res://src/weather/weather_service.gd").new()
 	weather.tick(1000.0)

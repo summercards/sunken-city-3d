@@ -10,6 +10,7 @@
   "status": "implemented",
   "owner": "ColorGradePanel（入口）/ TestToolsPage（页面）；状态仍归 SEA-INVENTORY、SEA-TIME、SEA-WEATHER、SEA-ENERGY",
   "code_paths": [
+    "godot/src/debug/sea_weather_page.gd",
     "godot/src/debug/test_tools_page.gd",
     "godot/src/rendering/color_grade_panel.gd",
     "godot/src/bootstrap/main.gd",
@@ -60,3 +61,30 @@ SEA-TOOL 不拥有楼房工坊状态；本轮只记录它作为工程验证入�
 
 - 入口：`godot/src/ui/island_menu.gd` → `building_workshop` 命令 → `godot/src/bootstrap/main.gd` → `godot/src/workshop/host.gd`。
 - 验证：工坊专项 runner 见 [SEA-WORKSHOP 账本](../workshop/ledger.md)；主集成测试因旧的 `LineEdit Ctrl+Z` 文本假设已发现失败，待主线程修正测试后重跑，不在本条签全通过。
+
+<a id="unlock-all-ledger-20261218"></a>
+## 2026-12-18 · 一键解锁全部成长功能
+
+| 对应设计条款 | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-TOOL-R08 | 已实现；测试页「解锁」组通过注入端口调用 `Main._debug_unlock_all` → `journey.grant_all()`，显示 `已解锁 / 总数`，端口缺失禁用 | `test-tools`、`journey`：一键解锁后全部成长入口恢复；重置后回到未解锁 |
+
+```ledger-update
+{
+  "feature_id": "SEA-TOOL",
+  "from_status": "implemented",
+  "status": "implemented",
+  "owner": "ColorGradePanel（入口）/ TestToolsPage（页面）；状态仍归 SEA-INVENTORY、SEA-TIME、SEA-WEATHER、SEA-ENERGY、SEA-QUEST",
+  "verification": [
+    "journey"
+  ]
+}
+```
+
+## 2026-12-20 · 分区天气与海浪
+
+[海况与调节](../weather/sea_regions.md) · [核验记录](../../development/2026-12-20_sea_weather.md)
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-TOOL-R09 | 已接入。visual-sea-weather 检验预设、连续调节、关闭与恢复自动。 |

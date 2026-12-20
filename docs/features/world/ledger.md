@@ -904,3 +904,28 @@ R98 同一底图与索引已打包成 [单文件网页](../../../web/sea-surface
 | 对应设计条款 | 实施与边界 | 证据 |
 |---|---|---|
 | SEA-WORLD-R104 | 未动场景、位置台账或降级名单。梯子对照局部面与已登记的实际泊位，牧场核对船、落脚与胶囊往返。咖啡屋近邻逐网格净空 8.96 m，实船高度带船壳覆盖 88.2%，低踏台 100%；全高包络 73.8% 单列。 | `formal-facility-berths` 106/0、`neon-roof-access` 43/0、`town-tunnel` 140/0、`rooftop-ranch` 2219/0；[记录](../../development/2026-12-14_morning.md) |
+
+<a id="coffehouse-runtime-fix-ledger-20261218"></a>
+## 2026-12-18 · 咖啡屋运行移除顶部布幔与咖啡师尺度
+
+接 [SEA-WORLD-R105](spec.md#coffehouse-runtime-fix-20261218)（另见 [SEA-RESIDENT-R44](../resident/spec.md#coffehouse-barista-scale-20261218)、[SEA-AMBIENT-R41](../ambient/spec.md#coffehouse-breeze-canopy-20261218)、[SEA-ASSET-R115](../asset/spec.md#coffehouse-runtime-remove-20261218)）。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-WORLD-R105 | 正式 `coffehouse.tscn` 删除 `pergola_canopy_018` 节点与 `pergola_canopy.tscn` 外部引用，`metadata/instance_count` 64→63；`coffehouse_layout.json` 删除该实例并新增 `runtime_removed_instances`。两份碰撞 `.scn`、坡道、四座、泊位、`main.tscn` 手摆及 `zones.json` 均未改。`tools/build_coffehouse_scene.py` 与 `tools/blender/coffehouse/make_runtime_manifest.py` 支持按 `runtime_revision.removed_instances` 输出 63 实例与运行清单；`component_plan.json` 记录移除原因。 | `coffehouse-import` 0 错误（源 64 / 运行 63）；`coffehouse-scene` 203/0；`coffehouse-blocking` 93/0；`coffehouse-main` 33/0；`coffehouse-gameplay` 167/0；`formal-facility-berths` 106/0；`visual-coffehouse` 60/0（实窗 17 图 + 3×96 帧），均 exit 0。[开发记录](../../development/2026-12-18_coffehouse_fix.md) |
+
+## 2026-12-19 · 家园牧场
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-WORLD-R106 | rooftop-ranch、rooftop-ranch-safety、ranch-life。[本次范围与实测](../../development/2026-12-19_ranch_life.md) |
+
+<a id="far-seas"></a>
+## 2026-12-20 · 远海参照与地标（规划）
+
+[远海设计稿](../dive/far_seas.md) · [核对与验收计划](../../development/2026-12-20_far_seas.md)。仅登记设计，实施状态保持 partial。
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-WORLD-R107 | 规划中，未实现 | 待核对四向方位、离家半径与绝对格网互不挪动。 |
+| SEA-WORLD-R108 | 规划中，未实现 | 待实船验证远景辨向、停船与入水后地标衔接。 |

@@ -13,6 +13,9 @@
   "owner": "DiveSession / DiveAir / Shared DiveRuntimeController / Map适配器",
   "code_paths": [
     "godot/src/diving",
+    "scripts/build_offshore_whiteboxes.py",
+    "godot/tools/record_offshore.gd",
+    "godot/tests/test_offshore_grid.gd",
     "godot/scenes/underwater",
     "godot/shaders/fish_swim.gdshader",
     "godot/shaders/seaweed_card.gdshader",
@@ -60,7 +63,7 @@
     "godot/tests/test_dive_pickup_spacing.gd",
     "godot/tools/record_dive_entry.gd"
   ],
-  "verification": [
+  "verification": ["seabed-materials", "visual-seabed-materials",
     "visual-first-dive",
     "visual-reef-trip",
     "visual-capture-outfit",
@@ -82,6 +85,8 @@
     "visual-sunroom-seaweed-wall",
     "visual-sunroom-seaweed-kinds",
     "visual-sunroom-seaweed-layout",
+    "offshore-grid",
+    "visual-offshore",
     "dive-maps",
     "visual-dive-maps",
     "sunroom-underwater",
@@ -815,3 +820,83 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
   ]
 }
 ```
+
+## 家园浅海的漂藻
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-DIVE-R153 | SeabedMaterials、DiveSession、TideCatch。seabed-materials、dive-pickup-spacing 和 visual-seabed-materials 涵盖水下拾取、返航与家书交付。 |
+
+## 2026-12-20 · 贴面爬行与小满的来信
+
+本次以 R154–R155 取代 R153 的三处漂藻方案。验证目录为 `sea-work/verification/20261220-000507-crawl-test-da16ac`。下列两个专项退出码均为 0，无意外错误。实窗和家书交付另见[小满与海虫](../../development/2026-12-20_xiaoman.md)。
+
+| 条款 ID | 实现 | 验证 |
+|---|---|---|
+| SEA-DIVE-R154 | `sunroom_region/material_layout.tscn` 保留 `worm_inlet`、`worm_current`、`worm_west` 三个采集键，新增 `worm_quay`、`worm_wall`、`worm_sand`。`sea_worm.gd` 以局部 +Y 为支撑面法线，共用蒙皮网格，各自驱动分节、细足与触须。 | `seabed-materials` 185 项通过。六处逐一检查接近路线、沿圈 12 个位置的支撑和移动取点，沙床另查沙层高度与覆盖。`dive-pickup-spacing` 297 项通过，家园共 43 处固定点，最小水平间距 6 米，16×16 米内最多 2 处。 |
+| SEA-DIVE-R155 | `SeabedMaterials` 用 `pickup_position()` 判距、验遮挡和跟随提示。采集经 `DiveSession.collect_material` 核对地图、采集键、物品和件数。小满收件沿用牧场寄件命令。 | 同批 `seabed-materials` 验初级装备三处路径、约 3 米处按 G 抓取、满包拒绝、重复领取拦截、电包合堆、返航、读档和次日恢复。专项分段设置潜水员位置，未测试手动连续游完全程。 |
+
+<a id="far-seas"></a>
+## 2026-12-20 · 四方远海与深潜调查（规划）
+
+[远海设计稿](far_seas.md) · [核对与验收计划](../../development/2026-12-20_far_seas.md)。仅登记设计，实施状态保持 partial。
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-DIVE-R156 | 规划中，未实现 | 待验跨零格、四边取整、原七片映射、空格与同格避障。 |
+| SEA-DIVE-R157 | 规划中，未实现 | 待验三级原装备可完成试缆、跨方向共用、各图限深和双程余气。 |
+| SEA-DIVE-R158 | 规划中，未实现 | 待验每层与不同开门状态回程、手动接管、低气、缺氧和跨层密度。 |
+| SEA-DIVE-R159 | 规划中，未实现 | 待验塔下辨向、五层互视、双顺序、绕门与分潜回访。 |
+| SEA-DIVE-R160 | 规划中，未实现 | 待验侧倾镜头、低门、舱段捷径和两种顺序。 |
+| SEA-DIVE-R161 | 规划中，未实现 | 待验旁观、主动进入、掩体、退出、重试和一次性结果。 |
+| SEA-DIVE-R162 | 规划中，未实现 | 待验零份、单份、两种集齐顺序、限深与缆段、绕行点灯和撤离。 |
+| SEA-DIVE-R163 | 规划中，未实现 | 待验分潜、满包、重入、缺氧、旧档及重复完成。 |
+
+## 2026-12-20 · 外海奇幻生态与景观巨兽
+
+[设计条款](spec.md#far-seas-fauna) · [出场设计](far_seas.md#ecology)
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-DIVE-R164 | 规划中，未实现 | 对照近海、过渡区与远海日夜实景，检查色彩、轮廓、奇观密度和建筑尺度。 |
+| SEA-DIVE-R165 | 规划中，未实现 | 逐只追游、照灯、出手、请求上浮，核对普通耗氧、通路、声呐、库存和镜头。 |
+| SEA-DIVE-R166 | 规划中，未实现 | 实窗回看舷窗、穹顶、外城与岩窗。静音和灰度下核对遮光与熄灯，回归西城敲钟和东沟预警。 |
+
+## 2026-12-20 · 先给菜搭个家
+
+[跨系统设计](../../systems/garden_to_home.md) · [实施与验收](../../development/2026-12-20_garden_home.md)
+
+| 条款 | 当前实现与核对入口 |
+|---|---|
+| SEA-DIVE-R167 | DiveSession.catch_returned 交给 JourneyProgress。dive-progression 实测开箱到上浮，journey 覆盖空清单与双来源。 |
+
+## 2026-12-20 · 总海域分区设计
+
+| 条款 | 规划与核对 |
+|---|---|
+| SEA-DIVE-R168 | 设计图已出，运行未接入。核对覆盖面积与 24 组入水候选格，未占用原格表。[核对记录](../../development/2026-12-20_ocean_regions.md) |
+| SEA-DIVE-R169 | 已对照图鉴和七片潜图，完成交互索引的逐项选择检查。鱼种分布为拟定选材，未修改玩法数据。[分区表](ocean_regions.md) |
+
+<a id="expedition-kit"></a>
+## 2026-12-20 · 远航与随身装备（规划）
+
+[整备与成长设计](../dive/expedition_loadout.md) · [设计核对](../../development/2026-12-20_expedition_kit.md)
+
+| 条款 | 实施状态与后续核对 |
+|---|---|
+| SEA-DIVE-R170 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+| SEA-DIVE-R171 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+| SEA-DIVE-R172 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+| SEA-DIVE-R173 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+
+## 2026-12-20 · 24 区场景与坐标
+
+[设计](spec.md#offshore-whiteboxes) · [白盒图纸](whitebox_routes.md) · [运行记录](../../development/2026-12-20_offshore_whiteboxes.md)
+
+| 条款 | 实施状态与证据 |
+|---|---|
+| SEA-DIVE-R174 | 已接入。现行目录为家园及远海 24 图。历史来源仅用于旧档校验和显式预览。见 offshore-grid、dive-maps 与 home-seabed-keepsakes。 |
+| SEA-DIVE-R175 | 已接入。offshore-grid 核对 24 个参考位、偏位、接缝、旧图拒绝、家园原坐标。dive-transition 验证北向偏位进图与返回，visual-offshore 覆盖南向下潜与回原船。 |
+| SEA-DIVE-R176 | 已搭白盒。visual-offshore 检查浅水入口、特殊地标与游动，visual-dive-atlas 导出 25 图。深层使用检查镜头，装备、奖励与生物仍按 R170–173 规划。 |

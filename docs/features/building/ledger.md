@@ -66,7 +66,10 @@
     "visual-building-ui-unified",
     "keyboard-building",
     "visual-keyboard-building",
-    "building-scale-reference"
+    "building-scale-reference",
+    "home-projects",
+    "canopy",
+    "visual-canopy"
   ]
 }
 ```
@@ -313,3 +316,54 @@ SEA-BUILDING-R30/R34 当前快照已从正式 Main 实例化全目录 35 项。�
 迁移方案（改 `BASE` 并写迁移，或让网格原点从 `starter_rows()` 推导并迁移坐标）。同期
 `building-base-neighbors` 的「空布局」夹具已改为显式 `starter_planters=true/packed=true`
 （新局会自动铺 6 张初始种植床，`empty_snapshot()` 不再等于空布局）。[分诊](../../development/2026-12-05_verified_readiness.md)
+
+## 2026-12-19 · 家园培育与自建屋顶
+
+[接入范围、实测与录像](../../development/2026-12-19_home_projects.md)
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-BUILDING-R40 | BuildingBook、BuildingView 和 HomeProjects 复用手册与实体。keyboard-building、home-projects、building-5m-experience |
+
+## 海上乐园五期工程
+
+[实测与录像](../../development/2026-12-19_sea_paradise.md)
+
+| 条款 | 实施与依据 |
+|---|---|
+| SEA-BUILDING-R41 | GrovePage、BuildingBook 和 HomeProjects。canopy、visual-canopy、keyboard-building |
+| SEA-BUILDING-R42 | BuildingBook、GrovePage 和 HomeProjects 在蓝图中接入回访。canopy 验证远程拒绝、现场还权和库存不变，visual-canopy 实窗点击。[验收](../../development/2026-12-19_garden_season.md) |
+
+## 家园项目图标与操作
+
+[设计与实测](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-BUILDING-R43 | BuildingBook、GrovePage 与 HomeProjects 共用原项目来源。ProjectIcon 继承 IconTile，未专绘的材料走原物品绘制。home-projects、building-ui-unified、keyboard-building、canopy、visual-canopy。 |
+
+## 给灯伯回信
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-BUILDING-R44 | HomeProjects 与 GrovePage 读取同一封信。canopy、home-projects、visual-canopy。 |
+
+## 2026-12-20 · 从家园培育读小满的信
+
+[实机验收和版本说明](../../development/2026-12-20_xiaoman.md)
+
+| 条款 ID | 实现与证据 |
+|---|---|
+| SEA-BUILDING-R45 | HomeProjects、GrovePage 与笔记读同一份牧场进度。home-projects、canopy 覆盖入口、返回与防重交。 |
+
+## 2026-12-20 · 先给菜搭个家
+
+[跨系统设计](../../systems/garden_to_home.md) · [实施与验收](../../development/2026-12-20_garden_home.md)
+
+| 条款 | 当前实现与核对入口 |
+|---|---|
+| SEA-BUILDING-R46 | BuildingService 注入 recipe_access_reason，旅程监听 completed。building、building-kit、home-projects、journey。 |
+| SEA-BUILDING-R47 | 规则层和手册共享查询。building-ui-unified、building-5m-rules、building-save-compat、visual-home-projects-video。 |
+| SEA-BUILDING-R48 | AssemblyRules 复用承重点，Main 处理玩家距离。home-projects 验证门前键鼠预览与手动选层，visual-home-projects-video 通过手册提交、支付并等待完工。 |

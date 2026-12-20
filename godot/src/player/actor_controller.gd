@@ -58,7 +58,7 @@ func configure(body: Node3D, boat: Node3D, root: Node3D, interaction: Node, boun
 		"sleeping":["ashore_idle"],
 		"climbing":["ashore_idle"],
 		"ashore_idle":["strolling","boarding","diving","interacting","climbing","bar_seated"],
-		"strolling":["ashore_idle","strolling","boarding"],
+		"strolling":["ashore_idle","strolling","boarding","bar_seated"],
 		"interacting":["ashore_idle","boarding","diving"],
 		"bar_seated":["ashore_idle"],
 		"boarding":["boat_idle"], "boat_idle":["sailing","diving","boarding"],
@@ -92,18 +92,21 @@ func state_id() -> String: return machine.current
 func bar_seat() -> Marker3D: return _bar_seat if machine.current == "bar_seated" else null
 func is_bar_seated() -> bool: return machine.current == "bar_seated"
 
-const BAR_ENTRY_RADIUS := 0.65
+# 实摆相邻站点间距约 1.69 m，留出从两凳之间斜向靠近的余量。
+const BAR_ENTRY_RADIUS := 1.05
 const BAR_FOOTING_TOLERANCE := 0.14
 
+func _safe_bar_feet(at: Vector3) -> Vector3:
+	return _bar_support.safe_feet(actor, at, BAR_FOOTING_TOLERANCE, BAR_FOOTING_TOLERANCE, true)
+
 func bar_entry_feet(seat: Marker3D, stand: Marker3D) -> Vector3:
-	if machine.current != "ashore_idle" or not is_instance_valid(seat) or not is_instance_valid(stand): return Vector3.INF
+	if machine.current not in ["ashore_idle", "strolling"] or not is_instance_valid(seat) or not is_instance_valid(stand): return Vector3.INF
 	if actor.global_position.distance_to(stand.global_position) > BAR_ENTRY_RADIUS: return Vector3.INF
 	var outward := stand.global_position - seat.global_position
 	var approach := actor.global_position - seat.global_position
 	if Vector2(outward.x, outward.z).normalized().dot(Vector2(approach.x, approach.z)) < 0.20: return Vector3.INF
-	var tolerance := BAR_FOOTING_TOLERANCE
-	var feet: Vector3 = _bar_support.safe_feet(actor, stand.global_position, tolerance, tolerance)
-	var entry: Vector3 = _bar_support.safe_feet(actor, actor.global_position, tolerance, tolerance)
+	var feet: Vector3 = _safe_bar_feet(stand.global_position)
+	var entry: Vector3 = _safe_bar_feet(actor.global_position)
 	if not feet.is_finite() or not entry.is_finite() or absf(feet.y - entry.y) > 0.06: return Vector3.INF
 	var offset := feet - entry
 	var from := Transform3D(actor.global_basis, entry + Vector3.UP * 0.02)
@@ -126,12 +129,11 @@ func sit_at_bar(seat: Marker3D, stand: Marker3D) -> bool:
 
 func bar_standing_feet() -> Vector3:
 	if not is_bar_seated(): return Vector3.INF
-	var tolerance := BAR_FOOTING_TOLERANCE
 	if is_instance_valid(_bar_stand):
-		var feet: Vector3 = _bar_support.safe_feet(actor, _bar_stand.global_position, tolerance, tolerance)
+		var feet: Vector3 = _safe_bar_feet(_bar_stand.global_position)
 		if feet.is_finite(): return feet
 	if _bar_entry_feet.is_finite():
-		return _bar_support.safe_feet(actor, _bar_entry_feet, tolerance, tolerance)
+		return _safe_bar_feet(_bar_entry_feet)
 	return Vector3.INF
 
 func stand_from_bar() -> bool:

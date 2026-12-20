@@ -385,3 +385,25 @@ R05/R06/R47–R49：保留完整入口与白盒现有渲染所有者；旧完整
 ## 2026-12-16 · 新布局下的水下光学复测与录像
 
 承接 SEA-OCEAN-R54–R56。`20261216-165056-pickup-maps-and-optics-736e60` 实窗 `visual-dive-transition` 414 项、`visual-underwater-experience` 629 项，均 exit 0。家园 1.35 / 3 / 10 / 20 米浅层附加透光依次为 0.14983 / 0.12784 / 0.04132 / 0。`visual-dive-entry-video` 实窗 28 项、exit 0，录到入水气泡及扰动、抬头看浪面与穿过楼群至深街的连续明暗变化。[视频与复测记录](../../development/2026-12-16_dive_pickup_spacing.md#video)。本次未改水上波场，不代签调参面板、船水接触或设备性能。
+
+## 2026-12-18 关闭海面贴图等高线波纹网络
+
+| 条款 ID | 当前实施状态 | 证据 / 验证要求 |
+|---|---|---|
+| SEA-OCEAN-R57 | 原版 `godot/assets/materials/water.tres` 出厂 `ripples_enabled=false`，`water.gdshader` 默认值与 `shader_param_contract.json` 同步关闭；参数清单与 P 面板开关保留，贴图资源不删。 | `ocean` PASS/exit 0；`visual-sea-style` 实窗 PASS/exit 0；`visual-surface-ripple-off-video` 5/0、240 帧实窗（`sea-work/ripple-off-1218/surface-ripple-off-20261218.mp4`）；`check_material_params.py` PASS/exit 0；`water-params` 仅剩既有原版 16 项、吸收式 5 项清单差异（退出 1，不属本轮）。详见[开发记录](../../development/2026-12-18_surface_ripple_off.md)。 |
+
+## 2026-12-20 · 分区天气与海浪
+
+[海况与调节](../weather/sea_regions.md) · [核验记录](../../development/2026-12-20_sea_weather.md)
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-OCEAN-R58 | 已接入。两套水面在实机视频分别展示，昼夜回归另测。 |
+| SEA-OCEAN-R59 | 已接入。ocean 连续 180 帧比较采样与船身，ocean-pickups 检查漂流物和停船。 |
+
+## 风浪运动与水色
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-OCEAN-R60 | `water_surface.gd` 与 `ocean_waves.gdshaderinc` 同步长涌包络、非对称波形和坡度。ocean 覆盖风暴差分、微转风、避风和还原。 |
+| SEA-OCEAN-R61 | 两套水面共用 `ocean_weather.gdshaderinc` 的短波、天空反射和浪尖破碎。见[同机位录像和复查位置](../../development/2026-12-20_wave_motion.md)。 |

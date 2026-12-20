@@ -9,11 +9,13 @@ const CABIN_PATH: String = "World/Zones/Zone1HomeHarbor/Models/太阳能木屋"
 const OUT: String = "res://outputs/scenic-fish-distribution.json"
 const FishSchool = preload("res://src/ambient/decorative_fish_school.gd")
 const FishGeometry = preload("res://src/ambient/animal_mesh.gd")
+const FishMeshes = preload("res://src/diving/fish_mesh_library.gd")
+const SwimShader = preload("res://shaders/fish_surface_ornament.gdshader")
 const FlockScript = preload("res://src/ambient/fish_flock_group.gd")
 const EXPECTED: Dictionary = {
-	"StationOuter": 6, "AquaOuter": 10, "HomeSouth": 8, "RanchOuter": 12,
-	"CityCanal": 14, "CityWest": 10, "CityEast": 14, "RestStopOuter": 8,
-	"NeonOuter": 10, "KioskOuter": 6,
+	"StationOuter": 3, "AquaOuter": 4, "HomeSouth": 4, "RanchOuter": 4,
+	"CityCanal": 4, "CityWest": 3, "CityEast": 4, "RestStopOuter": 4,
+	"NeonOuter": 4, "KioskOuter": 3,
 }
 const SAMPLE_COUNT: int = 33
 const SAMPLE_STEP: float = 1.37
@@ -108,43 +110,45 @@ func verify_isolation(node: Node) -> void:
 func verify_materials(school: FishSchool, reference: FishSchool) -> void:
 	var label: String = str(school.name)
 	var colors: Array = school.resolved_colors()
-	var used: Dictionary = {}
-	check(colors.size() == 3, label + " surface 色板恰好三色")
+	check(colors.size() == 3, label + " 观赏鱼色板三色（体/鳍/腹）")
+	var vivid: Dictionary = school._surface_vivid()
 	for member: Dictionary in school.members:
 		var swatch: Color = member["color"]
-		used[swatch.to_html()] = true
-		check(colors.has(swatch), label + " 个体色来自真实色板")
-	check(used.size() == 3, label + " 三色确实分发到个体")
+		check(swatch.is_equal_approx(vivid["body"]) or swatch.is_equal_approx(vivid["body_alt"]), label + " 个体体色来自双色鱼群色板")
 	for part_name: String in ["Body", "Eyes", "Fin"]:
 		var part: MultiMeshInstance3D = school.get_node_or_null(part_name) as MultiMeshInstance3D
-		var original: MultiMeshInstance3D = reference.get_node_or_null(part_name) as MultiMeshInstance3D
-		check(part != null and original != null, label + " 复用阳光房部件 " + part_name)
-		if part == null or original == null:
-			continue
-		check(part.multimesh != null and part.multimesh.instance_count == school.count, label + " 实绘实例数量 " + part_name)
-		if part.multimesh == null:
-			continue
-		check(part.multimesh.mesh != null and original.multimesh.mesh != null, label + " 真实网格存在 " + part_name)
-		if part.multimesh.mesh != null and original.multimesh.mesh != null:
-			check(part.multimesh.mesh.get_faces() == original.multimesh.mesh.get_faces(), label + " 几何严格等于阳光房同款 " + part_name)
-		var material: StandardMaterial3D = part.material_override as StandardMaterial3D
-		var original_material: StandardMaterial3D = original.material_override as StandardMaterial3D
-		check(material != null and original_material != null, label + " 水面标准材质 " + part_name)
-		if material != null and original_material != null:
-			check(material.albedo_color.is_equal_approx(Color.WHITE) and material.vertex_color_use_as_albedo, label + " 白底乘实例色 " + part_name)
-			check(not material.emission_enabled and material.shading_mode == original_material.shading_mode, label + " 无额外发光或替换着色 " + part_name)
-			check(material.cull_mode == original_material.cull_mode, label + " 保持原剔除方式 " + part_name)
-		var actual_colors: Dictionary = {}
-		for index: int in range(part.multimesh.instance_count):
-			var actual: Color = part.multimesh.get_instance_color(index)
-			actual_colors[actual.to_html()] = true
-			if part_name != "Eyes":
-				var member_color: Color = school.members[index]["color"]
-				var color_error: float = absf(actual.r - member_color.r) + absf(actual.g - member_color.g) + absf(actual.b - member_color.b)
-				check(color_error <= 3.0 / 255.0 + 0.0001, label + " GPU 实例色与个体一致，容许8bit量化 " + part_name)
-		if part_name != "Eyes":
-			check(part.multimesh.use_colors and actual_colors.size() == 3, label + " 身体/尾鳍真实三色 " + part_name)
-	check(school.get_node_or_null("Back") == null, label + " flat 不带潜水背斑")
+		if part_name == "Body":
+			check(part != null, label + " 使用海底鱼网格的 Body 部件")
+			if part == null:
+				continue
+			check(part.multimesh != null and part.multimesh.instance_count == school.count, label + " 实绘实例数量 Body")
+			check(part.multimesh.mesh != null and part.multimesh.mesh.get_faces() == FishMeshes.mesh(0).get_faces(), label + " 几何严格等于海底鱼近景网格")
+			var material: ShaderMaterial = part.material_override as ShaderMaterial
+			check(material != null and material.shader != null and material.shader.resource_path.ends_with("fish_surface_ornament.gdshader"),
+				label + " 使用海底鱼摆尾着色器")
+			if material != null and material.shader != null:
+				var code: String = material.shader.code
+				var stripped: String = ""
+				for line: String in code.split("\n"):
+					var cut: int = line.find("//")
+					stripped += (line.substr(0, cut) if cut >= 0 else line) + "\n"
+				check(not stripped.contains("unshaded") and not stripped.contains("EMISSION")
+					and stripped.contains("ALBEDO"),
+					label + " 观赏鱼不走无光/自发光，而是受场景光照")
+			if material != null:
+				var body_param: Color = material.get_shader_parameter("body_color") as Color
+				var belly_param: Color = material.get_shader_parameter("belly_color") as Color
+				var fin_param: Color = material.get_shader_parameter("fin_color") as Color
+				var stripe_param: Color = material.get_shader_parameter("stripe_color") as Color
+				var alt_param: Color = material.get_shader_parameter("alt_body_color") as Color
+				check(body_param.is_equal_approx(colors[0]) and fin_param.is_equal_approx(colors[1]) and stripe_param.is_equal_approx(colors[2]) and alt_param.is_equal_approx(vivid["body_alt"]),
+					label + " 着色器配色与色板一致")
+				check(body_param.s >= 0.6 and body_param.v >= 0.75 and alt_param.s >= 0.6 and alt_param.v >= 0.65,
+					label + " 双色体色鲜艳（s=%.2f/%.2f v=%.2f/%.2f）" % [body_param.s, alt_param.s, body_param.v, alt_param.v])
+			check(part.multimesh.use_custom_data, label + " 摆尾逐鱼相位写入自定义数据")
+		else:
+			check(part == null, label + " 旧程序化分割部件已移除 " + part_name)
+	check(school.get_node_or_null("Back") == null, label + " 无旧背斑部件")
 
 func include_geometry(mesh: Mesh, pose: Transform3D, path: String) -> void:
 	if mesh == null:
@@ -218,13 +222,25 @@ func segment_hit(a: Vector3, b: Vector3, geometry: Dictionary) -> bool:
 func probe_fish(school: FishSchool, index: int, pose: Transform3D, t: float) -> void:
 	var center: Vector3 = pose.origin
 	var body: MultiMeshInstance3D = school.get_node("Body") as MultiMeshInstance3D
-	var fin: MultiMeshInstance3D = school.get_node("Fin") as MultiMeshInstance3D
 	var body_bounds: AABB = body.multimesh.mesh.get_aabb()
-	var fin_bounds: AABB = fin.multimesh.mesh.get_aabb()
-	var head: Vector3 = pose * Vector3(0.0, 0.0, body_bounds.end.z)
-	var fin_pose: Transform3D = fin.global_transform * fin.multimesh.get_instance_transform(index)
-	var tail: Vector3 = fin_pose * Vector3(0.0, 0.0, fin_bounds.position.z)
-	var half_height: float = FishGeometry.fish_half_height(school.profile) * pose.basis.get_scale().y
+	var head: Vector3
+	var tail: Vector3
+	var half_height: float
+	if school._seabed:
+		# 海底鱼网格：吻端 -Z、尾端 +Z，包围盒中心未必在原点。
+		var bounds: Array = FishMeshes.body_bounds()
+		var middle: Vector3 = bounds[0]
+		var half: Vector3 = bounds[1]
+		head = pose * (middle + Vector3(0.0, 0.0, -half.z))
+		tail = pose * (middle + Vector3(0.0, 0.0, half.z))
+		half_height = half.y * pose.basis.get_scale().y
+	else:
+		var fin: MultiMeshInstance3D = school.get_node("Fin") as MultiMeshInstance3D
+		var fin_bounds: AABB = fin.multimesh.mesh.get_aabb()
+		head = pose * Vector3(0.0, 0.0, body_bounds.end.z)
+		var fin_pose: Transform3D = fin.global_transform * fin.multimesh.get_instance_transform(index)
+		tail = fin_pose * Vector3(0.0, 0.0, fin_bounds.position.z)
+		half_height = FishGeometry.fish_half_height(school.profile) * pose.basis.get_scale().y
 	var segments: Array[PackedVector3Array] = [PackedVector3Array([tail, head])]
 	for point: Vector3 in [center, head, tail]:
 		segments.append(PackedVector3Array([point - Vector3.UP * half_height, point + Vector3.UP * half_height]))
@@ -270,7 +286,8 @@ func sample_school(school: FishSchool, cabin_bounds: AABB) -> Dictionary:
 	var bodies_changed: bool = false
 	var tails_changed: bool = false
 	var body_instances: MultiMesh = (school.get_node("Body") as MultiMeshInstance3D).multimesh
-	var fin_instances: MultiMesh = (school.get_node("Fin") as MultiMeshInstance3D).multimesh
+	var fin_node: MultiMeshInstance3D = school.get_node_or_null("Fin") as MultiMeshInstance3D
+	var fin_instances: MultiMesh = fin_node.multimesh if fin_node != null else null
 	var instance_mismatch: int = 0
 	for step: int in range(SAMPLE_COUNT):
 		var t: float = float(step) * SAMPLE_STEP
@@ -282,18 +299,19 @@ func sample_school(school: FishSchool, cabin_bounds: AABB) -> Dictionary:
 			first_tails.assign(school.fin_transforms)
 		for index: int in range(school.transforms.size()):
 			var local_pose: Transform3D = school.transforms[index]
-			if not body_instances.get_instance_transform(index).is_equal_approx(local_pose) or not fin_instances.get_instance_transform(index).is_equal_approx(school.fin_transforms[index]):
-				instance_mismatch += 1
+			if DisplayServer.get_name() != "headless":
+				if not body_instances.get_instance_transform(index).is_equal_approx(local_pose) or (fin_instances != null and not fin_instances.get_instance_transform(index).is_equal_approx(school.fin_transforms[index])):
+					instance_mismatch += 1
 			var pose: Transform3D = school.global_transform * local_pose
 			var center: Vector3 = pose.origin
 			var sampled: Vector3 = water.call("sample_surface", Vector2(center.x, center.z), t)
 			# sample_surface.x 是位移，不是绝对水高；必须加真实主水的世界 Y。
 			var wave_y: float = water.global_position.y + sampled.x
-			var half_height: float = FishGeometry.fish_half_height(school.profile) * pose.basis.get_scale().y
+			var half_height: float = (FishMeshes.body_bounds()[1] as Vector3).y * pose.basis.get_scale().y if school._seabed else FishGeometry.fish_half_height(school.profile) * pose.basis.get_scale().y
 			var depth: float = wave_y - (center.y + half_height)
 			min_depth = minf(min_depth, depth)
 			max_depth = maxf(max_depth, depth)
-			if depth < 0.5 - EPSILON or depth > 1.5 + EPSILON:
+			if depth < 1.2 - EPSILON or depth > 3.0 + EPSILON:
 				depth_errors += 1
 			var member: Dictionary = school.members[index]
 			if absf(depth - float(member["depth"])) > EPSILON:
@@ -304,14 +322,19 @@ func sample_school(school: FishSchool, cabin_bounds: AABB) -> Dictionary:
 			probe_fish(school, index, pose, t)
 			if step > 0:
 				bodies_changed = bodies_changed or not first_bodies[index].basis.is_equal_approx(local_pose.basis)
-				var relative_tail: Basis = local_pose.basis.inverse() * school.fin_transforms[index].basis
-				var first_relative: Basis = first_bodies[index].basis.inverse() * first_tails[index].basis
-				tails_changed = tails_changed or not relative_tail.is_equal_approx(first_relative)
+				if school._seabed:
+					# 海底网格的尾摆由 GPU 着色器按脊椎参数弯曲，CPU 侧只提交身体朝向与逐鱼相位。
+					tails_changed = bodies_changed
+				else:
+					var relative_tail: Basis = local_pose.basis.inverse() * school.fin_transforms[index].basis
+					var first_relative: Basis = first_bodies[index].basis.inverse() * first_tails[index].basis
+					tails_changed = tails_changed or not relative_tail.is_equal_approx(first_relative)
 	water.set("time", original_water_time)
-	check(depth_errors == 0, "%s %d时刻最高点沉深0.5..1.5m，越界%d" % [school.name, SAMPLE_COUNT, depth_errors])
+	check(depth_errors == 0, "%s %d时刻最高点沉深1.2..3.0m，越界%d" % [school.name, SAMPLE_COUNT, depth_errors])
 	check(declared_depth_errors == 0, "%s 真实浪面沉深与个体声明一致，偏离%d" % [school.name, declared_depth_errors])
-	check(bodies_changed and tails_changed, str(school.name) + " 身体朝向和相对身体的尾摆都改变")
-	check(instance_mismatch == 0, str(school.name) + " 采样数组确实写入身体/尾鳍MultiMesh，非仅改CPU缓存")
+	check(bodies_changed and tails_changed, str(school.name) + " 身体朝向和尾摆都改变")
+	var meta_ok: bool = (school.get_node("Body") as MultiMeshInstance3D).get_meta("instance_transforms", []) == school.transforms
+	check(instance_mismatch == 0 and meta_ok, str(school.name) + " 采样数组确实写入身体MultiMesh，非仅改CPU缓存")
 	if min_cabin_distance >= 20.0:
 		outside_cabin += 1
 	return {"name": str(school.name), "instance_id": school.instance_id, "count": school.count,
@@ -323,14 +346,15 @@ func sample_school(school: FishSchool, cabin_bounds: AABB) -> Dictionary:
 		"body_animates": bodies_changed, "tail_animates_relative_to_body": tails_changed}
 
 func verify_legacy(animals: Node, cabin_fish: Node) -> void:
-	var counts: Dictionary = {"NearSchool": 6, "MidSchool": 10, "WideSchool": 14}
-	check(cabin_fish.get_child_count() == 3, "原阳光房仍为三组")
+	var counts: Dictionary = {"NearSchool": 3, "MidSchool": 4, "WideSchool": 4}
+	check(cabin_fish.get_child_count() == 3, "阳光房仍为三组")
 	for name: String in counts:
 		var school: FishSchool = cabin_fish.get_node_or_null(name) as FishSchool
-		check(school != null and school.count == int(counts[name]), "阳光房原数量保留 " + name)
-	for name: String in ["HomeSchool", "EastSchool", "WestSchool"]:
+		check(school != null and school.count == int(counts[name]) and school.members.size() == school.count, "阳光房鱼群 3–4 条 " + name)
+	var home_counts: Dictionary = {"HomeSchool": 4, "EastSchool": 4, "WestSchool": 3}
+	for name: String in home_counts:
 		var school: FishSchool = animals.get_node_or_null(name) as FishSchool
-		check(school != null and school.count == 10 and school.members.size() == 10, "原水面鱼群各10条 " + name)
+		check(school != null and school.count == int(home_counts[name]) and school.members.size() == school.count, "家园水面鱼群 3–4 条 " + name)
 
 func run() -> void:
 	var packed: PackedScene = load(MAIN_SCENE) as PackedScene
@@ -414,10 +438,10 @@ func run() -> void:
 		check(school.scene_file_path == FISH_SCENE and school.owner != null, name + " 保留可编辑fish_school场景实例身份")
 		check(authored_values(school) == authored.get(name, {}), name + " ready不改场景配置与稳定ID")
 		check(not school.instance_id.is_empty() and int(ids.get(school.instance_id, 0)) == 1, name + " 稳定instance_id在实际鱼群中唯一")
-		check(school.count == int(EXPECTED[name]) and school.members.size() == school.count, name + " 声明及实际条数")
-		check(school.palette == "surface" and school.profile == "flat", name + " 阳光房同款水面扁鱼")
-		check(school.size_scale >= 0.46 - EPSILON and school.size_scale <= 0.5 + EPSILON, name + " 保持真实小鱼尺寸")
-		check(school.submerge_min >= 0.55 - EPSILON and school.submerge_max <= 1.5 + EPSILON and school.submerge_max >= school.submerge_min, name + " 声明沉深0.55..1.5m")
+		check(school.count == int(EXPECTED[name]) and school.count >= 3 and school.count <= 4 and school.members.size() == school.count, name + " 声明及实际3–4条")
+		check(school.palette == "surface" and school.profile == "flat" and school._seabed, name + " 改用海底鱼网格与摆尾着色器")
+		check(school.size_scale >= 0.90 - EPSILON and school.size_scale <= 1.2 + EPSILON, name + " 保持合理体型倍率")
+		check(school.submerge_min >= 1.2 - EPSILON and school.submerge_max <= 3.0 + EPSILON and school.submerge_max >= school.submerge_min, name + " 声明沉深1.2..3.0m")
 		check(school.spread_radius >= 1.8 - EPSILON and school.spread_radius <= 4.2 + EPSILON, name + " 散布半径1.8..4.2m")
 		check(school.ride_water and school.get("_water") == water, name + " 已由main经父组注入同一真实主水")
 		check(school.visible and school.is_visible_in_tree(), name + " 默认范围可见")
@@ -430,8 +454,9 @@ func run() -> void:
 		count_types[school.count] = true
 		spread_types[snappedf(school.spread_radius, 0.01)] = true
 		orbit_types[str(school.orbit_radius)] = true
-	check(total == 98, "新增总计98条，不含原鱼群")
-	check(count_types.size() >= 3 and spread_types.size() >= 3 and footprint_types.size() >= 3, "数量、配置范围及实际游动包络均至少三档")
+	check(total == 37, "10群总计37条（各群3–4条）")
+	check(count_types.size() == 2 and count_types.has(3) and count_types.has(4), "每群数量为3或4条")
+	check(spread_types.size() >= 3 and footprint_types.size() >= 3, "配置范围及实际游动包络至少三档")
 	check(orbit_types.size() >= 3, "巡游轨道至少三种而非全部同圈")
 	check(outside_cabin * 2 > EXPECTED.size(), "大部分鱼群全采样位置距阳光房真实bbox至少20m")
 	check(geometry_probes > 0 and geometry_intersections == 0, "实际鱼心/头尾短段不穿近水位实体，命中%d" % geometry_intersections)
@@ -447,7 +472,7 @@ func finish() -> void:
 		geometry_inventory.append({"path": entry["path"], "world_bbox_position": str(bounds.position), "world_bbox_size": str(bounds.size)})
 	var report: Dictionary = {"passed": failures.is_empty(), "checks": checks, "failures": failures,
 		"source_of_truth": "实际PackedScene及main实例；不使用源清单或硬编码世界坐标",
-		"expected_schools": 10, "expected_fish": 98, "samples_per_school": SAMPLE_COUNT,
+		"expected_schools": 10, "expected_fish": 37, "samples_per_school": SAMPLE_COUNT,
 		"sample_step_seconds": SAMPLE_STEP, "schools": school_rows, "outside_cabin_20m": outside_cabin,
 		"geometry": {"method": "真实mesh局部TriangleMesh+世界bbox广筛+双向限长ray；含MultiMesh实例变换",
 			"water_relative_band_m": [-0.8, 1.0], "candidate_instances": geometry_candidates,

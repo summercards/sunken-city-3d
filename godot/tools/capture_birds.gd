@@ -40,7 +40,8 @@ func run() -> void:
 		await process_frame
 	main.hud.hide()
 	main.markers.hide()
-	main.ribbon.hide()
+	if "ribbon" in main and main.ribbon != null:
+		main.ribbon.hide()
 	main.cam.suspend_follow()
 	var birds: Array = main.bird_root.get_children()
 	check(birds.size() >= 5, "海鸥数量够（实际 %d）" % birds.size())

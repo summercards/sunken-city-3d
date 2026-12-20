@@ -65,17 +65,21 @@ func changed_pixels(a: Image, b: Image, area: Rect2i) -> int:
 	return count
 
 func check_paper_motion(id: String, a: Image, b: Image) -> void:
-	# Fixed 1600 × 900 capture, after the 3.8 s push-in stops. No cards or buttons in these patches.
+	# Fixed 1600 × 900 capture, after the 3.8 s push-in stops. Layered paper-cut art.
 	if a.get_size()!=Vector2i(1600,900) or b.get_size()!=a.get_size():
 		check(false, "unexpected paper frame size: %s / %s" % [a.get_size(),b.get_size()])
 		return
-	var areas := {"rain":Rect2i(455,18,360,372), "seal":Rect2i(1040,620,200,128)} if id=="office" else {
-		"blades":Rect2i(350,144,226,216), "high cloud":Rect2i(255,0,415,115), "low cloud":Rect2i(640,193,231,80)}
+	var areas := {"rain":Rect2i(455,18,360,372), "sleeper head":Rect2i(620,330,260,220), "lamp glow":Rect2i(1110,150,260,220), "seal":Rect2i(1040,610,240,150), "far window lights":Rect2i(360,140,120,120)} if id=="office" else {
+		"drifting clouds":Rect2i(250,15,330,120), "windmill blades":Rect2i(360,175,220,190), "cat":Rect2i(965,540,200,125), "sliding foreground":Rect2i(150,600,360,200), "farm envelope":Rect2i(430,610,430,267)}
 	for label in areas:
 		var count := changed_pixels(a,b,areas[label])
 		check(count>30,"local motion after push-in: %s (%d samples)" % [label,count])
-	var anchor := Rect2i(530,476,210,148) if id=="office" else Rect2i(520,510,240,140)
-	check(changed_pixels(a,b,anchor)==0,"fixed cut-paper foreground: "+id)
+	if id!="office":
+		# Farm page (id "letter"): sun and rays are baked into the static sky base; only clouds drift.
+		check(changed_pixels(a,b,Rect2i(800,60,380,200))==0,"sun and rays stay fixed while clouds move")
+	# The full composite pans slowly, so even furniture-free areas drift a little.
+	var anchor := Rect2i(0,625,180,120) if id=="office" else Rect2i(150,600,360,200)
+	check(changed_pixels(a,b,anchor)>0,"slow pan reaches the whole composite: "+id)
 
 func film_paper(story) -> int:
 	var folder := "res://outputs/paper"
@@ -118,7 +122,7 @@ func film_paper(story) -> int:
 		if pressed:
 			pressed.pressed=false; root.push_input(pressed,true); pressed=null
 		elif done_at>0.0 and story.elapsed>=done_at+1.05 and (id=="wake" or story.elapsed>=5.05):
-			var at: Vector2=story._art.size*Vector2(0.71,0.78) if id=="office" else story.next_button.get_global_rect().get_center()
+			var at: Vector2=story._art.letter_point() if id=="office" else story.next_button.get_global_rect().get_center()
 			var mouse:=InputEventMouseMotion.new(); mouse.position=at; root.push_input(mouse,true)
 			pressed=InputEventMouseButton.new(); pressed.position=at; pressed.button_index=MOUSE_BUTTON_LEFT; pressed.pressed=true
 			root.push_input(pressed,true)
@@ -186,7 +190,7 @@ func check_reading(story) -> void:
 			check(false,"expected reading page: "+panel)
 			return
 		check(not story._art.text_complete() and story.next_button.text.begins_with("显示全文"),"offer instant reading: "+panel)
-		if panel=="office": await click_at(story._art.size*Vector2(0.71,0.78))
+		if panel=="office": await click_at(story._art.letter_point())
 		else: await click(story.next_button)
 		check(story.beat==panel and story._art.text_complete() and story.next_button.text.begins_with(story.READ_PAGES[panel]),"first click only finishes: "+panel)
 		if panel=="letter": check(story._art.visible_line(1)=="亲爱的海风小满：","personal greeting on paper")
@@ -196,11 +200,11 @@ func check_reading(story) -> void:
 			var extent := root.get_visible_rect()
 			check(root.size == resolution and extent.encloses(story.next_button.get_global_rect()), "full paper page and button: %s %s" % [panel, root.size])
 			if panel=="office":
-				var point: Vector2 = story._art.size * Vector2(0.71,0.78)
-				check(story._art.hits_letter(point) and not story.next_button.get_global_rect().has_point(point) and not story._art.hits_letter(story._art.size*Vector2(0.78,0.33)), "seal, not lamp: "+str(root.size))
+				var point: Vector2 = story._art.letter_point()
+				check(story._art.hits_letter(point) and not story.next_button.get_global_rect().has_point(point) and not story._art.hits_letter(Vector2(900, 760)) and not story._art.hits_letter(Vector2(190, 130)), "seal, not lamp: "+str(root.size))
 			await shot("dream-%s-%d" % [panel,resolution.x])
 		if panel=="office":
-			await click_at(story._art.size*Vector2(0.71,0.78))
+			await click_at(story._art.letter_point())
 			check(story.beat=="letter","click the painted seal to open the inheritance letter")
 		else: await click(story.next_button)
 	check(story.beat=="rise", "second bedside click starts getting up")

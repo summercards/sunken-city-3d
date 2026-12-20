@@ -28,6 +28,16 @@
 
 ## 当前可玩版本与阶段记录
 
+**2026-12-20 · 咖啡屋后柜。** 阿汐身后的豆罐架下多了两盏铜色罩灯。傍晚点亮，九点后等客人听完故事再熄灯。见 [SEA-AMBIENT-R43](docs/features/ambient/spec.md#cafe-shelf-lights-20261220)。
+
+**2026-12-19 · 海上咖啡屋的夜晚。** 傍晚檐下亮起两色小灯，舱窗透出暖光。每天 06:00 开门、21:00 打烊。阿汐有 13 篇渡船和码头的故事，听完一篇才轮到下一篇。九点前开讲的故事能在灯下听完，出门时船头和台阶还亮着。详见[SEA-RESIDENT-R46](docs/features/resident/spec.md#night-cafe-20261219)、[SEA-INTERACT-R43](docs/features/interact/spec.md#night-cafe-20261219)、[SEA-SAVE-R41](docs/features/save/spec.md#night-cafe-20261219)、[SEA-AMBIENT-R42](docs/features/ambient/spec.md#night-cafe-20261219)。
+
+**2026-12-19 · 咖啡屋入座与换座。** 走到吧台外侧即可按 E 或点图标坐下，松开移动键时也能入座。站在两张可坐的凳子之间可按 Q 换座。保留站点支撑和通路检查。见 [SEA-INTERACT-R42](docs/features/interact/spec.md#coffee-seats-20261219)、[SEA-MOVE-R53](docs/features/move/spec.md#coffee-seats-20261219) 和[验收记录](docs/development/2026-12-19_coffee_seats.md)。
+
+**2026-12-19 · NPC 独立于建筑。** 七名居民与咖啡师阿汐统一由 NPC 系统持有。建筑提供站位和行走支撑，人物、胶囊及人物交谈触发区不继承建筑缩放。阿汐保留坐席互动和工作班次，七人关系存档不变。取代 12 月 18 日的逆缩放处理。归 [SEA-RESIDENT-R45](docs/features/resident/spec.md#npc-ownership-20261219)、[SEA-INTERACT-R41](docs/features/interact/spec.md#npc-ownership-20261219)。[实测记录](docs/development/2026-12-19_npc_ownership.md)
+
+**2026-12-18 · 咖啡师尺度与咖啡屋顶部布幔。** 咖啡师阿汐挂在用户手摆放大到 1.435 倍的咖啡屋下，世界缩放被继承、比玩家高约 1.4 倍；绑定角色时抵消父级缩放，阿汐回到与玩家和居民同尺度。正式总成移除屋顶木架上的两道白布幔（`pergola_canopy_018`），实例数为 63，组件源、资产登记与可恢复历史保留；布幔风动绑定同步移除。归 SEA-WORLD-R105、SEA-RESIDENT-R44、SEA-AMBIENT-R41、SEA-ASSET-R115。[设计条款](docs/features/world/spec.md#coffehouse-runtime-fix-20261218) · [交付与验证](docs/development/2026-12-18_coffehouse_fix.md)
+
 **2026-12-12 · 发型贴合颅骨。** 落座只解决「摆到头上」：源模型是在比本项目更圆的头型上做的，贴住处只有几处、其余全部浮空（实测最薄 q = 1.00、最厚 q = 2.25），开口壳下缘还会从侧面露出内壁，读起来就是头盔。补一层**离线求解、着色器施加**的逐顶点位移把主体收到颅骨上：位移只走平滑包络，发刺、辫节与丸子形状随主体移动而不被压扁；下缘收得更紧以闭合开口壳；颈部以下不处理；丸子与辫尾等独立部件跟随它所依附的主壳做刚体平移、形状不变。**源 GLB 的顶点坐标一个都没动** —— 位移经两个空闲 UV 通道传给着色器，源指纹继续成立，把 `conform_strength` 设为 0 即完全还原。归 [SEA-AVATAR](#sea-avatar) R31。[设计条款](docs/features/avatar/spec.md#贴合颅骨) · [实施与验证](docs/features/avatar/ledger.md#2026-12-12-发型贴合颅骨)
 
 **2026-12-11 · 旅人与居民发型换成导入模型。** 原 14 款程序化头发全部退役，换成外部 FBX 拆出的 7 款发型模型，玩家与七位居民共用同一批。**网格点一个都没改** —— 每款只由三轴缩放与三轴平移共六个数落座，零旋转，运行时以源指纹证明网格就是未改动的源几何。换色机制不变（目录发色照旧驱动）。三项发型滑杆无法重塑导入几何，改为整体拉伸且只拉上下左右、前后不动。戴帽时用着色器裁掉帽檐下沿以上的头发，恢复旧程序化头发「压平发顶、取消丸子与辫子」的行为，同样不动顶点。源 FBX 的 10 个主体里有 3 款内部实心、头塞不进去，本轮不接入；`fringe` 槽位保留字段但已失效；帽檐外侧仍会露出一圈头发。归 [SEA-AVATAR](#sea-avatar) R31、SEA-ASSET-R112。[设计条款](docs/features/avatar/spec.md#2026-12-11-导入发型模型替换程序化头发) · [实施与验证](docs/features/avatar/ledger.md#2026-12-11-导入发型模型替换程序化头发) · [开发记录](docs/development/2026-12-11_imported_hair_models.md)
@@ -540,6 +550,19 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 
 详细设计已归入 [SEA-SHIP 功能文档](docs/features/ship/spec.md)，实施状态见 [独立账本](docs/features/ship/ledger.md)。原始设计全文已保留，历史网页数值不作为当前 Godot 数值。
 
+<a id="far-seas"></a>
+### 7.1 从阳光小屋到四方深海 · 2026-12-20 规划
+
+[船、潜水器、武器和成长](docs/features/dive/expedition_loadout.md) · [80 种行为表](docs/features/dive/fish_behaviors.md) · [25 区海域范围与鱼类图](docs/features/dive/ocean_regions.md) · [远海关卡设计](docs/features/dive/far_seas.md) · [潜水系统第四部分](docs/systems/diving.md#far-seas) · [设计核对记录](docs/development/2026-12-20_far_seas.md)
+
+初船划到离阳光小屋 300 米时，角色说「太远了，还是回去吧。」二级船可达 1,000 米内的前哨，三级船可到全部特殊海域。穿过浅滩、遗址和深水前哨，约一公里外才遇到各具地貌的特殊海域。海面只看船的航程。入水后由实际带出的潜具、潜水器和武器决定能否潜到目标、避险与收取。居民按经历介绍下一件实物，未出现的内容不占界面，不设区域任务锁。
+
+**两个阶段目标可以先做任一个。** 南边沿露出海面的铁塔下到约 300 米深的沉默之城，在城心五层环廊的大图书馆找潮汐索引。北边沿断锚链下到约 500 米深的海沟，穿过巨轮舱室找测深记录。两处记录可省下探测器的装调材料，也可在家直接制备。驾驶装有探测器的深潜艇，沿东侧巨沟从 500 米层深入 1,000 米层，避开深海海怪找到海底城市。西侧约 400 米深的无人古城提供独立的古代海怪 Boss 挑战。家园首潜、日常经营和第一卷结尾均不要求打 Boss 或完成远航。更南方的抹香鲸与南极城市独立地图只留远期备忘。
+
+[远海美术与生态](docs/features/dive/far_seas.md#ecology)随离家距离逐渐增加奇幻地貌和大型生物。采用低饱和蓝调、轻度美式卡通造型。部分巨兽及海蛇只在遗迹外游过，以建筑参照、遮光与鱼群分流体现深海的压迫感。它们不攻击玩家。
+
+[24 区白盒与入水坐标](docs/features/dive/whitebox_routes.md)已接入潜水选图，阳光房下方保留 C4–D5，其他旧图退出正式入口。新航程、深潜器、战斗及委托仍为目标设计。由 [SEA-WORLD](docs/features/world/spec.md#far-seas) 提供参照与地标，[SEA-SHIP](docs/features/ship/spec.md#far-seas) 提供资格，[SEA-NAV](docs/features/nav/spec.md#far-seas) 执行手动船限航，[SEA-DIVE](docs/features/dive/spec.md#far-seas) 管选图、深潜与探索进度，[SEA-SAVE](docs/features/save/spec.md#far-seas) 管兼容与恢复。
+
 ---
 
 ## 8. 交互与用户体验
@@ -661,6 +684,7 @@ GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 scripts/run_verificat
 | <a id="sea-room"></a>SEA-ROOM | 室内房间（卧室与前厅） | 生活 | SEA-WORLD, SEA-SLEEP, SEA-MOVE, SEA-SAVE, SEA-BUILD | [文档](docs/features/room/spec.md) | [账本](docs/features/room/ledger.md) | 已实现待完整验收 |
 | <a id="sea-energy"></a>SEA-ENERGY | 体力与疲劳 | 生活 | SEA-SLEEP | [文档](docs/features/energy/spec.md) | [账本](docs/features/energy/ledger.md) | 已实现待完整验收 |
 | <a id="sea-weather"></a>SEA-WEATHER | 天气 | 生活 | SEA-TIME、SEA-WORLD | [文档](docs/features/weather/spec.md) | [账本](docs/features/weather/ledger.md) | 已实现待完整验收 |
+| <a id="sea-ranch"></a>SEA-RANCH | 楼顶花园、修复与宠物 | 经营 | SEA-QUEST, SEA-WORLD, SEA-BUILDING, SEA-FARM, SEA-AQUA, SEA-INVENTORY, SEA-TIME, SEA-SAVE, SEA-UI | [文档](docs/features/ranch/spec.md) | [账本](docs/features/ranch/ledger.md) | 已实现待完整验收 |
 | <a id="sea-aqua"></a>SEA-AQUA | 浅水养殖 | 经营 | SEA-WORLD, SEA-INVENTORY | [文档](docs/features/aqua/spec.md) | [账本](docs/features/aqua/ledger.md) | 部分实现 |
 | <a id="sea-quest"></a>SEA-QUEST | 任务成就与区域复兴 | 成长 | SEA-GOAL, SEA-WORLD, SEA-KEEPSAKE, SEA-RESIDENT, SEA-ORDER, SEA-HOME-EXPANSION, SEA-ROOM, SEA-SAVE, SEA-UI | [文档](docs/features/quest/spec.md) | [账本](docs/features/quest/ledger.md) | 部分实现 |
 | <a id="sea-ui"></a>SEA-UI | HUD 与菜单反馈 | 表现 | SEA-INTERACT, SEA-INVENTORY | [文档](docs/features/ui/spec.md) | [账本](docs/features/ui/ledger.md) | 部分实现 |
@@ -1321,3 +1345,68 @@ import及每项exit0、passed=true、completion_marker=true、unexpected_errors=
 ### 2026-12-17 玄关前移与白框玻璃推拉门
 
 卧室与前厅之间的平开门已移除，卧室原门洞直通玄关。前厅扩为宽 5 m、深 2.72 m 的独立玄关并前推，木地板、两侧与屋顶浅色玻璃、奶白木框，正面为白框玻璃推拉门（两侧固定扇加中间两扇滑门），与外部木屋语言一致。玄关外围改用不可见全高 `PorchGuard` 碰撞，不再使用低矮木栏。可见走面、出门热区与寻路同步覆盖新玄关。归 [SEA-ROOM-R32–R36](docs/features/room/spec.md#porch-sliding-glass)、[SEA-ONBOARDING-R19](docs/features/onboarding/spec.md#porch-sliding-glass)，[开发记录](docs/development/2026-12-17_porch.md)含实窗视频与未测项。
+
+
+## 2026-12-19 · 家园牧场
+
+[家园玩法总览](docs/systems/ranch.md) · [顶层牧场](#sea-ranch) · [实机验收](docs/development/2026-12-19_ranch_life.md)
+
+屋前菜箱负责第一次收获，制造区提供可扩展的田地。认识阿海后可在家园建渔场，认识小满后可重建顶层牧场。两条路可以独立推进。屋顶修好后，玩家每天可把一份菜或花留成两包种子，或将三条普通鱼制成一份营养泥，下一游戏日领取。修复和生产随存档保留。该设计取代历史稿中顶层牧场仅展示设施、只记本次会话的范围。
+
+### 家园与建造共用一本手册
+
+[自由搭房](docs/systems/building.md) · [楼顶与鱼池](docs/systems/ranch.md) · [实机记录](docs/development/2026-12-19_home_projects.md)
+
+木头叔教玩家自由建房。小满带玩家修复楼顶花园，阿海开放水边渔场。建造手册中的「家园培育」随相应居民的问候显示项目。玩家可以在固定的温室留种、用风车制肥、在鱼池收鱼，还能搭起鸟巢。第一只宠物小浪入住后，可从楼顶花园搬到玩家亲手搭的平顶上。拆顶前后都保留鸟巢和宠物。空间与生活共用库存和日历，项目各自维护进度。
+
+### 海上乐园 · 家园的中长期目标
+
+[五期修建计划与场景形态](docs/systems/sea_paradise.md) · [缺砖到归巢实录](docs/development/2026-12-19_first_nest.md)
+
+小满修到楼顶中央时发现少了一块砖。露出的旧土过一夜便冒出新芽。海水淹过树林以后，浮标只能歇脚，放不稳一颗鸟蛋。小满写信问玩家要一捧土、几块木板和两条缆绳。随着小树长高，楼下的木梯通向海面，两只漂来的猫住进了檐下。野鸟在粗壮的树杈上筑巢，两只幼鸟在这里学会飞行。
+
+从首次寄土到试飞归巢，五次照料最少经过 21 个游戏日。给野鸟捉海虫，给树下的归途种蓝星花。温室与风车的生产独立进行。傍晚，整栋楼的绿意和枝头灯火成为海面上认家的标志。树上的野鸟和玩家可安置到自建屋顶的宠物小浪各自生活。
+
+## 小满的屋顶家书
+
+[海上乐园](docs/systems/sea_paradise.md) · [屋顶家书与海虫实测](docs/development/2026-12-20_xiaoman.md)
+
+在屋顶与小满交谈，或认识木头叔后打开海岛笔记生活页的「屋顶来的信」。两人都认识后，小满每天修一处屋顶。玩家可以亲手修缮，也可以在外出期间从海岛笔记读信，帮她给小苗找土、给漂来的猫搭窝、为守巢海鸟潜水采海虫。每次寄物后花园随日历自然变化。守巢期在家园水下约 52 米的旧码头海草边就能抓齐三条海虫。靠近后按 G 徒手抓取，正常上浮后在笔记里回信。见 SEA-RANCH-R23–24、SEA-DIVE-R154–155。
+
+## 2026-12-20 · 先给菜搭个家
+
+[种植、扩地与自建房屋](docs/systems/garden_to_home.md) · [小满的屋顶花园](docs/systems/sea_paradise.md) · [验收记录](docs/development/2026-12-20_garden_home.md)
+
+新旅程先用屋前一格和制造区六畦。浇水、首单或出货、收成、摘花和结识居民逐步带来六种种法。木头叔先教扩地，收过一茬再添园具，种植区扩大后可接码头。阿海能从玩家带回的屋顶营养泥里找到旧屋图。照料新苗的小满也能寄来拓本。最先找到的一张永久保留。学会扩种、有收成且有图后自己搭房，封顶后再添家具。野鸟、猫和汤桌按日历生活，玩家出海时同样如此。固定木屋扩建、顶层牧场设施与自建件继续各有归属。
+
+## 2026-12-20 · 海上的四季
+
+[四季和住户的约定](docs/systems/four_seasons.md) · [验收](docs/development/2026-12-20_four_seasons.md)
+
+海上没有显著季差，居民用一张楼顶长桌过四季。每年四季各 28 日，依次过春节、夏夜回灯、南瓜换种和浮球圣诞。夏季每晚能在码头和木梯边看见水母。居民自行开席，玩家从海岛笔记应邀，来年可听到上回选择的后续。世界时间负责日历，居民负责约定和记忆，牧场承载演出，日常工作与主线继续。
+
+## 2026-12-20 · 从摆桌到散席
+
+补充[海上的四季](docs/systems/four_seasons.md)。居民提前两天开始布置楼顶，先由两人搭场地、备菜，开席时九人入座。原共用长桌改为春节团圆圆桌、夏季双舟冰摊、秋季换种集市、冬季圣诞围炉。冬 27 日起拆下雪人的浮球准备来年春节。年夜饭能包饺子、挂灯、写红纸，饭后每晚换一位邻居出灯谜。按原日历和笔记入口自愿加入，不要求玩家先修房或交材料。[实施与实拍](docs/development/2026-12-20_festival_tables.md)
+
+## 2026-12-20 · 海域天气与风浪
+
+[25 区海况表与调节说明](docs/features/weather/sea_regions.md) · [实机记录](docs/development/2026-12-20_sea_weather.md)
+
+本节取代 10 月 28 日固定晴天规则。阳光小屋首周期晴，远海按当地气候随机出现晴、多云、海雾、阵雨和大风浪。云、日照、能见度、雨、风向和海浪连续过渡。船体与漂流物共用海面波场。P 面板「海况」可即时试调并恢复自动。沿用原航行与潜水资格，不增加气候门槛。
+
+## 2026-12-20 · 从楼顶亮到海面
+
+[海上的约定和屋顶成长](docs/systems/four_seasons.md#从楼顶亮到海面) · [验收记录](docs/development/2026-12-20_shore_lights.md)
+
+四季宴席外增加点灯。夏末听潮，冬日引航，两次海边独立邀约都提前两天准备。读小满已有的修建与花园成长，在屋檐、木梯、猫窝平台、低枝、外墙和树冠逐步加饰。未总装也能赴约。
+
+## 2026-12-20 · 风浪中的水感
+
+阳光小屋晴天保留原有清浅水色。出海遇风时，长涌成组经过船底，浪谷深蓝，向光的薄浪尖透青。只有陡起的前缘会碎成白沫，平缓后自然淡去。转风时海面逐渐换向，船与海面保持同拍。详见[海面规则](docs/features/ocean/spec.md#风浪运动与水色)与[实录对比](docs/development/2026-12-20_wave_motion.md)。
+
+## 2026-12-20 · 从第一畦菜到海上乐园
+
+[家园设计总览](docs/systems/ranch.md) · [资产规范](assets/registry/HOME.md) · [来源索引](docs/generated/home_assets.md) · [实机记录](docs/development/2026-12-20_home_review.md)
+
+本节更新「从楼顶亮到海面」。船老大只在冬 13、14 日点星标，提前两日筹备。四场楼顶聚会保留自己的结尾，取消四季通用灯队与夏末听潮夜。夏夜水母依自然作息出现。房屋、地格、小满来信与邻里生活共用同一份家园进度来源，手册与笔记只转交请求。

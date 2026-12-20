@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 [ext_resource type="PackedScene" path="res://scenes/decorations/animals/fish_school.tscn" id="fish"]
 [ext_resource type="PackedScene" path="res://scenes/decorations/animals/whale.tscn" id="whale"]
 [ext_resource type="PackedScene" path="res://scenes/decorations/animals/solar_cabin_fish_schools.tscn" id="solar_fish"]
 [ext_resource type="PackedScene" path="res://scenes/decorations/animals/scenic_sea_fish_schools.tscn" id="scenic_fish"]
+[ext_resource type="PackedScene" path="res://scenes/decorations/animals/sea_horizon_gulls.tscn" id="horizon_gulls"]
+[ext_resource type="PackedScene" path="res://scenes/decorations/animals/passing_gull.tscn" id="passing_gull"]
 [node name="SurfaceAnimals" type="Node3D"]
 metadata/visual_only = true
 [node name="HomeSchool" parent="." instance=ExtResource("fish")]
@@ -15,10 +17,10 @@ orbit_radius = Vector2(1.45, 1.0)
 spread_radius = 1.45
 swim_speed = 0.26
 ride_water = true
-submerge_min = 0.55
-submerge_max = 1.35
-size_scale = 0.5
-count = 10
+submerge_min = 1.2
+submerge_max = 3.0
+size_scale = 1.15
+count = 4
 seed_value = 71
 [node name="EastSchool" parent="." instance=ExtResource("fish")]
 position = Vector3(18, 1.12, 14)
@@ -30,10 +32,10 @@ orbit_radius = Vector2(1.6, 1.15)
 spread_radius = 1.68
 swim_speed = 0.24
 ride_water = true
-submerge_min = 0.6
-submerge_max = 1.5
-size_scale = 0.5
-count = 10
+submerge_min = 1.2
+submerge_max = 3.0
+size_scale = 1.15
+count = 4
 phase = 2.0
 seed_value = 72
 [node name="WestSchool" parent="." instance=ExtResource("fish")]
@@ -46,10 +48,10 @@ orbit_radius = Vector2(1.5, 1.02)
 spread_radius = 1.55
 swim_speed = 0.28
 ride_water = true
-submerge_min = 0.5
-submerge_max = 1.45
-size_scale = 0.5
-count = 10
+submerge_min = 1.2
+submerge_max = 3.0
+size_scale = 1.15
+count = 3
 phase = 4.0
 seed_value = 73
 [node name="Whale" parent="." instance=ExtResource("whale")]
@@ -60,3 +62,7 @@ instance_id = "surface/whale/01"
 [node name="SolarCabinFishSchools" parent="." instance=ExtResource("solar_fish")]
 
 [node name="ScenicSeaFishSchools" parent="." instance=ExtResource("scenic_fish")]
+
+[node name="SeaHorizonGulls" parent="." instance=ExtResource("horizon_gulls")]
+
+[node name="PassingGull" parent="." instance=ExtResource("passing_gull")]

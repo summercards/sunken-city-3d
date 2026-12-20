@@ -32,6 +32,39 @@ var _all_runtime_contacts: Array=[]
 var _contact_focus:=Vector2.INF
 var _material_static_state := {}
 var static_sync_count := 0
+## Additional wave numbers are fixed in world space. Wind steers their energy,
+## never their phase, so turning wind cannot sweep a kilometre of water sideways.
+const SWELL_LENGTHS := [43.0, 33.5, 48.5, 36.0, 45.5, 32.0]
+var sea_spectrum := PackedVector4Array([
+	Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.ZERO,
+	Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.ZERO,
+])
+
+
+func set_sea_state(weather: Dictionary, wind_dir: Vector2, home_center: Vector2 = Vector2(6.158, 1.813)) -> void:
+	var swell := clampf(float(weather.get("swell", 0.2)), 0.0, 1.0)
+	var wind := clampf(float(weather.get("wind", 0.0)), 0.0, 1.0)
+	var rain := clampf(float(weather.get("rain", 0.0)), 0.0, 1.0)
+	var cloud := clampf(float(weather.get("cloud", 0.0)), 0.0, 1.0)
+	var mist := clampf(float(weather.get("mist", 0.0)), 0.0, 1.0)
+	var heading := Vector2.RIGHT if wind_dir.is_zero_approx() else wind_dir.normalized()
+	var energy := (swell - 0.2) * (1.25 if swell > 0.2 else 2.5)
+	var state := Vector4(energy, wind, rain, cloud * 0.7 + mist * 0.3)
+	var reference := Vector4(heading.x, heading.y, home_center.x, home_center.y)
+	if state == sea_spectrum[0] and reference == sea_spectrum[1]:
+		return
+	sea_spectrum[0] = state
+	sea_spectrum[1] = reference
+	for i in SWELL_LENGTHS.size():
+		var direction := Vector2.from_angle(TAU * float(i) / 6.0 + 0.17)
+		var k := TAU / float(SWELL_LENGTHS[i])
+		var alignment := maxf(0.0, direction.dot(heading))
+		# Only the downwind half of the circle carries energy. For six fixed
+		# directions sum(max(dot, 0)^4) = 9/8, independent of wind heading.
+		var amplitude := 1.14 * alignment * alignment
+		sea_spectrum[i + 2] = Vector4(direction.x * k, direction.y * k, sqrt(9.81 * k), amplitude)
+	for mat: ShaderMaterial in schemes.values():
+		mat.set_shader_parameter("sea_spectrum", sea_spectrum)
 
 func set_runtime_contact_rects(rects: Array) -> void:
 	_all_runtime_contacts=rects.duplicate()
@@ -73,7 +106,7 @@ func _sync_contacts(mat: ShaderMaterial) -> void:
 
 func _ready() -> void:
 	mesh = _make_grid()
-	extra_cull_margin = 2.0
+	extra_cull_margin = 7.0
 	if material_override != null:
 		if not Engine.is_editor_hint():
 			material_override = material_override.duplicate()
@@ -123,6 +156,7 @@ func _sync(mat: ShaderMaterial, force_static := true) -> void:
 		_sync_contacts(mat)
 		preload("res://src/rendering/night_water_params.gd").ensure_defaults(mat)
 		mat.set_shader_parameter("ocean_waves", ocean_waves)
+		mat.set_shader_parameter("sea_spectrum", sea_spectrum)
 		mat.set_shader_parameter("wave_scale", wave_scale)
 		_material_static_state[id] = {"shader_id":shader_id,"waves":ocean_waves.duplicate(),"scale":wave_scale}
 		static_sync_count += 1
@@ -148,6 +182,45 @@ func sample_surface(p: Vector2, at_time: float = -1.0) -> Vector3:
 		var slope := w.z * (envelope_grad * height + envelope * phase_grad * derivative)
 		result.y += slope.x
 		result.z += slope.y
+	# Mirror ocean_waves.gdshaderinc, including the derivative of the shelter
+	# mask. A value of 0.2 retains the authored wave field exactly.
+	var energy := sea_spectrum[0].x
+	if energy <= 0.0:
+		return result * ((1.0 + energy) * wave_scale)
+	var offset := p - Vector2(sea_spectrum[1].z, sea_spectrum[1].w)
+	var radius := offset.length()
+	var u := clampf((radius - 80.0) / 260.0, 0.0, 1.0)
+	var exposure := 0.085 + 0.915 * u * u * (3.0 - 2.0 * u)
+	var gradient := offset * (0.915 * 6.0 * u * (1.0 - u) / (260.0 * maxf(0.001, radius)))
+	var storm := Vector3.ZERO
+	for i in range(2, 8):
+		var band := sea_spectrum[i]
+		if band.w <= 0.0:
+			continue
+		# A group of about three waves travels at half phase speed. Its
+		# crests bend across the wind and grow, then subside as they pass.
+		var axis := Vector2(band.x, band.y)
+		var lateral := Vector2(-band.y, band.x) * 0.61
+		var along := axis.dot(p)
+		var advance := t * band.z
+		var across := lateral.dot(p) + float(i) * 1.47 - advance * 0.095
+		var bend := sin(across)
+		var bend_grad := lateral * cos(across)
+		var group_phase := 0.33 * (along - 0.5 * advance) + 0.52 * bend + float(i) * 2.17
+		var weight := 0.76 + 0.24 * sin(group_phase)
+		var weight_grad := (0.33 * axis + 0.52 * bend_grad) * (0.24 * cos(group_phase))
+		var phase := along - advance + 0.62 * bend + float(i) * 2.17
+		var s := sin(phase)
+		var c := cos(phase)
+		var h := s + 0.34 * (s * s - 0.5) - 0.12 * s * c
+		var derivative := c * (1.0 + 0.68 * s) - 0.12 * (c * c - s * s)
+		var slope := weight_grad * h + (axis + 0.62 * bend_grad) * (weight * derivative)
+		storm += Vector3(weight * h, slope.x, slope.y) * band.w
+	# Concentrate shorter waves on the shoulders instead of amplifying
+	# chop equally throughout the trough. Include the gain's derivative.
+	var chop := 0.19 + 0.18 * storm.x
+	storm += chop * result + (0.18 * result.x) * Vector3(0.0, storm.y, storm.z)
+	result += energy * (exposure * storm + storm.x * Vector3(0.0, gradient.x, gradient.y))
 	return result * wave_scale
 
 func update_surface(t: float, boat: Node3D, focus: Vector3) -> void:
@@ -177,11 +250,14 @@ func emit_ripple(p: Vector2, strength := 1.0) -> void:
 func _make_grid() -> ArrayMesh:
 	var axis := PackedFloat32Array()
 	# 257 x 257 vertices, no overlapping LOD rings or cracks. The outer
-	# samples deliberately reach roughly 4096 m across so the moving ocean
-	# does not expose a horizon edge in the playable camera range.
+	# 48 m of half-metre samples, then a gradual transition through the
+	# visible swell field. The outer skirt reaches 4096 m in each direction.
 	for i in range(-128, 129):
 		var a := float(absi(i))
-		var distance := a * 0.5 if a <= 96 else 48.0 + pow((a - 96.0) / 32.0, 2.0) * 2000.0
+		var distance := a * 0.5
+		if a > 96.0:
+			var u := (a - 96.0) / 32.0
+			distance += 180.0 * u * u + 3852.0 * pow(u, 6.0)
 		axis.append(signf(float(i)) * distance)
 	var n := axis.size()
 	var verts := PackedVector3Array()

@@ -146,7 +146,8 @@ func _structure(site: Node3D) -> void:
 		var node := site.get_node_or_null("Visual/" + group)
 		if _check(node != null, "分组 " + group):
 			count += node.get_child_count()
-	_check(count == 64, "组件实例数", "%d/64" % count)
+	_check(count == 63 and site.get_node_or_null("Visual/Structure/pergola_canopy_018") == null,
+		"组件实例数 63（按用户要求移除顶部布幔）", "%d/63" % count)
 	var underwater := site.get_node_or_null("Visual/UnderwaterVisual")
 	_check(underwater != null and underwater.get_meta("visual_only", false), "水下组标 visual_only")
 	for node_name in ["ActorCollision", "HullContact", "Blockers", "WalkAreas", LANDING,
@@ -379,7 +380,7 @@ func _breeze(site: Node3D) -> void:
 	var hardware := [
 		["Furnishings/lantern_043", "lantern hanger"], ["Furnishings/hanging_cups_038", "cup rail"],
 		["Structure/net_bag_024", "net bag hook"], ["Structure/flag_014", "flag hanger"],
-		["Structure/awning_012", "awning front bar"], ["Structure/pergola_canopy_018", "pergola canopy tie"],
+		["Structure/awning_012", "awning front bar"],
 		["Structure/pergola_frame_017", "pergola top beam"], ["Plants/potted_plant_064", "potted plant pot"],
 	]
 	for pair: Array in hardware:
@@ -431,7 +432,6 @@ func _breeze(site: Node3D) -> void:
 
 	var flex := [
 		["Structure/flag_014", "flag cloth"], ["Structure/awning_012", "awning scallop"],
-		["Structure/pergola_canopy_018", "pergola canopy sheet 0"], ["Structure/pergola_canopy_018", "pergola canopy sheet 1"],
 		["Plants/coffee_bush_056", "coffee trunk"], ["Plants/coffee_bush_057", "coffee trunk"],
 		["Plants/coffee_bush_058", "coffee trunk"], ["Plants/coffee_bush_059", "coffee trunk"],
 		["Plants/vine_plant_049", "vine stem 0"], ["Plants/vine_plant_063", "vine stem 0"],

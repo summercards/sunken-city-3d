@@ -1,13 +1,23 @@
 extends RefCounted
 ## The receiver keeps delivery history, not a second inventory, clock, or quest cursor.
+signal letter_sent(id: String)
 const Items = preload("res://src/inventory/item_db.gd")
 const Dive = preload("res://src/diving/dive_session.gd")
 const COSTS := {2:{"coins":16,"parts":1}, 3:{"coins":32,"parts":2}}
+const GARDEN := ["bedside","squash","dawn","pollen","lostplan","plan_salt","plan_attic","chairs"]
 const LETTERS := {
+	"bedside":["木头叔","先给菜搭个家","别急着盖四面墙。一块木板接到菜园边，再搁一畦培养土，根就有地方长了。先收一茬，咱再往外搭。\n\n按 K 翻手册。小畦只要两块漂来的木板，再向海上浮店的阿店买一捧土。"],
+	"squash":["豆豆","瓜藤会跑","你也收过第一茬啦。下回买种子，问阿店要包南瓜。瓜藤往哪边探头，就往哪边再接块木板。"],
+	"dawn":["小花","朝着早晨开","我把晨光花种放在店里了。试试种在菜畦边吧，早晨浇水，刚好赶上它开。哪天摘了花，我再告诉你另一种花的名字。"],
+	"pollen":["小花","花粉留在指尖上","还记得头一朵花开时的颜色吗？我把珊瑚花种放进店里了。靠海种一排，太阳快落的时候，你就知道它为什么叫这个名字了。"],
+	"lostplan":["木头叔","缺了半张屋图","海水没到屋顶以前，有人把花房的图纸藏进了营养箱。家园海底约五十二米，按 C 找箱子，取了瓶子再按 G 捎上营养泥。\n\n不急着下水的话，也可以帮小满给树苗护根。"],
+	"plan_salt":["阿海","营养泥里的旧屋图","你带上来的那包泥，防水纸里夹着一张屋图。角上有行小字——窗得朝着菜园，做饭时才看得见谁在偷吃。\n\n我替你晾干了。认识木头叔，收一茬作物，亲手添一畦培养土，就能照图搭屋。"],
+	"plan_attic":["小满","旧屋图的另一张","给小苗盖好土，回屋找绳子，梁上竟夹着一张花房的旧图。我把它拓在信背面了。\n\n木头叔说，收一茬作物，亲手给菜园添一块培养土，就能试着立墙、开窗、搭屋顶了。"],
+	"chairs":["木头叔","多锯了一把凳子","在海上看见你的屋顶了。下雨也能坐在里面听雨了吧？桌椅和风铃的做法都夹在手册里。凳子做两把啊，哪天我来帮你剥豆子。"],
 	"garden":["豆豆", "船票上的菜", "屋前的菜箱还空着吗？走近按 E，选生菜，再浇水。浇足三天，第四天早上就能摘。别笑我多嘴，你外婆第一回也忘了浇水。"],
 	"hello":["豆豆", "桥上那双泥手", "我在霓虹花园的菜园桥上。手上全是泥，没法给你挥手。划到桥下停稳，按 H 喊我就好。\n\n按 N 看「邻居」，也能先去别家串门。"],
 	"order":["阿汐", "委托 · 少一份生菜", "末班船临时多了位客人。我还差一份生菜卷。摘下来的蔬菜留我一份好吗？这封信能叫跑船的来取，屋前出货箱旁也能交。\n\n不赶时间。另一份，留给你自己。"],
-	"thanks":["阿汐", "卷得有点歪", "客人吃完，又要了一个。幸好你那棵生菜叶子够大。\n\n捎来的零件是阿海给的，说给你那套潜水装备留着。"],
+	"thanks":["阿汐", "卷得有点歪", "客人吃完，又要了一个。幸好你那棵生菜叶子够大。\n\n捎来的零件是阿海给的，说给你那套潜水装备留着。阿店那儿也留了番茄种。下回咱们试试夹一片红的？"],
 	"soil":["豆豆", "屋顶下的黑泥", "花盆都冲走了，泥倒在箱底攒了好多年。家园下潜按 C 找「屋顶营养箱」，约 52 米。靠近按 G 开箱、取瓶，再按 G 采泥。一天只够一份。\n\n带回来，趁新苗还没长，给它施上。"],
 	"mud":["豆豆", "趁苗还小", "这泥可比买来的土金贵。新播种的格子旁按 E，选「施营养泥」，一份能省一个浇水日。别忘了浇水！已经长过一晚的苗，就留给下一茬吧。"],
 	"gear":["阿海", "船座底下那套", "镜带我换过了，先用初级的。上船停稳，按 Alt 选潜水。升级用随身零件，顶层牧场找我打捞就有。\n\n外海 E1–H3 浅水有鲨鱼。百米以下留神梭鱼，看到预警就往侧面游。"],
@@ -39,6 +49,7 @@ static func validate(data: Dictionary) -> String:
 	var error := preload("res://src/core/record_contract.gd").check(data, schema(), "tide_post")
 	if error != "": return error
 	if data.size() != empty().size(): return "收件箱字段不符"
+	if data.sent.has("plan_salt") and data.sent.has("plan_attic"): return "同一张屋图不能收两次"
 	if data.sequence.size() != data.sent.size(): return "投递顺序缺失"
 	for id in data.sent:
 		if data.sequence.count(id) != 1: return "投递顺序重复"
@@ -72,6 +83,12 @@ func _send(id: String) -> void:
 	if has_mail(id): return
 	_data.sent[id] = int(_day.call())
 	_data.sequence.append(id)
+	letter_sent.emit(id)
+
+func garden_note(id: String) -> void:
+	if id in GARDEN:
+		if id in ["plan_salt","plan_attic"] and (has_mail("plan_salt") or has_mail("plan_attic")): return
+		_send(id)
 
 func equip() -> void:
 	if _data.level > 0: return

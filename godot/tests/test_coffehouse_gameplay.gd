@@ -2,6 +2,7 @@ extends SceneTree
 
 const Catalog = preload("res://src/npc/npc_catalog.gd")
 const Gameplay = preload("res://src/interaction/coffehouse_gameplay.gd")
+const NpcActor = preload("res://src/npc/npc_actor.gd")
 const Barista = preload("res://src/npc/coffehouse_barista.gd")
 const Footing = preload("res://src/navigation/berth_transfer.gd")
 const Save = preload("res://src/save/save_game.gd")
@@ -151,6 +152,18 @@ func walk_trip(site: Node3D, start: Vector3, goal: Vector3, label: String) -> bo
 	return check(stopped and saw_walk and saw_ramp and _flat(end - goal).length() <= 0.18 and absf(end.y - goal.y) <= 0.08,
 		"%s 靠实体步行经过坡面并停稳：实际 %s，目标 %s，坡面=%s" % [label, end, goal, saw_ramp])
 
+func _visual_height(actor: Node3D) -> float:
+	var lo := INF
+	var hi := -INF
+	for node in actor.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		var box: AABB = mi.global_transform * mi.mesh.get_aabb()
+		lo = minf(lo, box.position.y)
+		hi = maxf(hi, box.end.y)
+	return hi - lo if hi > lo else 0.0
+
 func set_barista_world(hour: float, weather := "clear") -> void:
 	main.world_clock.paused = true
 	main.world_clock.seconds = hour * 3600.0
@@ -162,8 +175,42 @@ func wait_dialogue(page: String, phase: String) -> bool:
 		return state.get("phase") == phase and state.get("page", {}).get("id") == page
 	return await wait_for(matches, 220)
 
+func verify_npc_ownership(facility: Node3D, barista: Barista) -> void:
+	var presenter: Node3D = main.npc_world_presenter
+	var ids: Array = Catalog.ids().duplicate()
+	ids.append(Barista.ID)
+	ids.append(preload("res://src/npc/npc_world_presenter.gd").GARDENER_ID)
+	var found := 0
+	for node in main.find_children("*", "CharacterBody3D", true, false):
+		if node is NpcActor:
+			found += 1
+			check(node.get_parent() == presenter and ids.has(node.npc_id) and presenter.actor(node.npc_id) == node
+				and node.global_basis.get_scale().is_equal_approx(Vector3.ONE)
+				and node.get_node("BodyCollision").global_basis.get_scale().is_equal_approx(Vector3.ONE),
+				"%s 由 NPC 系统统一持有，人物与胶囊为世界单位尺度" % node.display_name)
+	check(found == ids.size(), "场景树包含七名居民、咖啡师和园丁，人数与登记一致")
+	var marker := facility.get_node("BaristaStand") as Marker3D
+	presenter.set_barista_station(null)
+	check(not barista.visible and presenter.actor(Barista.ID) == barista, "解绑岗位仍保留 NPC 实例")
+	presenter.set_barista_station(marker)
+	var original := marker.transform
+	var pose := barista.global_transform
+	marker.position += Vector3(0.2, 0.3, 0.4)
+	marker.rotate_y(0.5)
+	marker.scale *= 1.8
+	check(barista.global_transform.is_equal_approx(pose), "改动站点位置、旋转、缩放不会拖动或拉伸店员")
+	marker.transform = original
+	facility.remove_child(marker)
+	check(is_instance_valid(barista) and barista.is_inside_tree() and not barista.visible,
+		"撤下站点时 NPC 留在系统内并暂停工作")
+	facility.add_child(marker)
+	check(presenter.actor(Barista.ID) == barista and barista.is_visible_in_tree()
+		and barista.global_position.is_equal_approx(marker.global_position),
+		"站点重新入场时复用同一角色，并按实摆位置落脚")
+
 func verify_barista_work(facility: Node3D, body: Barista) -> void:
 	var footing := Footing.new()
+	var marker := facility.get_node("BaristaStand") as Marker3D
 	for shift: Array in [[8.0, "prep"], [13.0, "cups"], [20.0, "closing"]]:
 		set_barista_world(shift[0])
 		var seen_step := false
@@ -171,12 +218,12 @@ func verify_barista_work(facility: Node3D, body: Barista) -> void:
 		var worked := false
 		var max_step := 0.0
 		# A rendered frame can group several motor steps. Sample each physics tick.
-		var previous := body.position
+		var previous := body.global_position
 		for i in 720:
 			await physics_frame
-			var current := body.position
-			var motion := _flat(current - previous).length()
-			previous = current
+			var current := marker.to_local(body.global_position)
+			var motion := _flat(body.global_position - previous).length()
+			previous = body.global_position
 			max_step = maxf(max_step, motion)
 			seen_step = seen_step or (motion > 0.001 and body.animation_state() == "walking")
 			if motion > 0.001:
@@ -184,10 +231,10 @@ func verify_barista_work(facility: Node3D, body: Barista) -> void:
 			if body.animation_state() == Barista.WORK_POSE[shift[1]] and seen_step:
 				worked = true
 				break
-		check(worked and body.position.x >= 0.39 and footing.safe_feet(body, body.global_position, 0.08, 0.08).is_finite(),
-			"%s 到实际工作点播放独立动作（%s / %s）" % [shift[1], body.position, body.behavior_snapshot()])
-		check(seen_step and safe_path and max_step < 0.024, "%s 使用实体步行而非重设坐标（最大步幅 %.4f m）" % [shift[1], max_step])
-		check(await wait_for(func() -> bool: return body.behavior_snapshot().state == "idle" and body.position.x < 0.035, 340),
+		check(worked and marker.to_local(body.global_position).x >= 0.39 and footing.safe_feet(body, body.global_position, 0.08, 0.08).is_finite(),
+			"%s 到实际工作点播放独立动作（%s / %s）" % [shift[1], marker.to_local(body.global_position), body.behavior_snapshot()])
+		check(seen_step and safe_path and max_step <= Barista.WALK_SPEED / Engine.physics_ticks_per_second + 0.001, "%s 使用实体步行而非重设坐标（最大步幅 %.4f m）" % [shift[1], max_step])
+		check(await wait_for(func() -> bool: return body.behavior_snapshot().state == "idle" and marker.to_local(body.global_position).x < 0.035, 340),
 			"%s 工作完成后走回站位" % shift[1])
 	# A raised temporary obstruction blocks the real capsule, not the deck support.
 	var block := StaticBody3D.new()
@@ -198,11 +245,11 @@ func verify_barista_work(facility: Node3D, body: Barista) -> void:
 	shape.shape = box
 	block.add_child(shape)
 	facility.add_child(block)
-	block.global_position = (body.get_parent() as Node3D).to_global(Vector3(0.36, 0.43, 0.0))
+	block.global_position = marker.to_global(Vector3(0.36, 0.43, 0.0))
 	var blocked := await wait_for(func() -> bool: return body.behavior_snapshot().state == "blocked", 620)
-	check(blocked and body.position.x < 0.17 and body.action_playback().is_empty(), "咖啡师遇堵原地停步，不穿障碍、不空播工作动作")
+	check(blocked and marker.to_local(body.global_position).x < 0.17 and body.action_playback().is_empty(), "咖啡师遇堵原地停步，不穿障碍、不空播工作动作")
 	block.queue_free()
-	check(await wait_for(func() -> bool: return body.behavior_snapshot().state == "idle" and body.position.x < 0.035, 285),
+	check(await wait_for(func() -> bool: return body.behavior_snapshot().state == "idle" and marker.to_local(body.global_position).x < 0.035, 285),
 		"让开通路后返回服务站位")
 	check(body.collision_layer == 0 and body.collision_mask == (Motor.SCENE_GROUND_LAYER | Motor.DECOR_LAYER),
 		"店员使用场景地面与陈设实体承托但不挡玩家")
@@ -243,19 +290,31 @@ func _run() -> void:
 			"E 真实上岸并停在低位踏台"):
 		_finish()
 		return
-	var barista := facility.get_node_or_null("BaristaStand/Barista") as Barista
-	var talk := facility.get_node_or_null("BaristaStand/TalkInteraction") as Interactable
-	if not check(barista != null and talk != null, "正式设施实例化阿汐和动态交互点"):
+	var barista := main.npc_world_presenter.actor(Barista.ID) as Barista
+	var talk := barista.get_node_or_null("TalkInteraction") as Interactable if barista != null else null
+	if not check(barista != null and talk != null, "NPC 系统提供阿汐与交谈热区"):
 		_finish()
 		return
+	verify_npc_ownership(facility, barista)
 	check(barista.npc_id == Gameplay.BARISTA_ID and talk.id == barista.npc_id and barista.display_name == "阿汐"
 		and talk.label == "阿汐 · 咖啡师", "模型和交互标签共用稳定身份及显示名")
 	var registered: Dictionary = main.npc_service.to_dict()
 	check(Catalog.ids().size() == 7 and not registered.graph.met.has(Gameplay.BARISTA_ID), "咖啡师不进入居民目录或快照")
 	var all_spots: Array[Node] = []
 	for spot in get_nodes_in_group("interactable"):
-		if facility.is_ancestor_of(spot) and spot.get_meta("coffehouse_action", false): all_spots.append(spot)
+		if spot.get_meta("coffehouse_action", false): all_spots.append(spot)
+	check(talk.interaction_trigger().global_basis.get_scale().is_equal_approx(Vector3.ONE), "交谈热区使用 NPC 尺度")
 	check(all_spots.size() == 5, "仅四凳加咖啡师有咖啡玩法入口")
+	# 用户在 Main 手摆中把咖啡屋放大（当前 1.435）；阿汐是人物，不是建筑，
+	# 世界尺寸应与玩家一致，不能被设施父级缩放一起放大。
+	var barista_scale: Vector3 = (barista as Node3D).global_transform.basis.get_scale()
+	var player_scale: Vector3 = (main.player as Node3D).global_transform.basis.get_scale()
+	var barista_height := _visual_height(barista)
+	check(barista_scale.is_equal_approx(Vector3.ONE) and player_scale.is_equal_approx(Vector3.ONE)
+		and barista_height > 1.7 and barista_height < 2.3,
+		"阿汐世界缩放为 1.0 且与玩家同尺度（缩放 %s，身高 %.3f m）" % [barista_scale, barista_height])
+	check(facility.get_node_or_null("Visual/Structure/pergola_canopy_018") == null,
+		"按用户要求移除的顶部布幔不在正式咖啡屋")
 	await verify_barista_work(facility, barista)
 	var game = main.coffehouse_gameplay
 	var dialogue = main.hud.dialogue
@@ -402,6 +461,7 @@ func _run() -> void:
 			check(controller.bar_seat() == seat and seated_at.distance_to(main.player.global_position) < 0.005 and game.dialogue_snapshot() == branch,
 				"保存不改变实时坐姿或对白分支")
 			check(not JSON.stringify(snapshot).contains(Gameplay.BARISTA_ID), "原 v4 快照不记录咖啡师工作、关系或会话")
+			check(snapshot.cafe.next_story == 1, "只有完整听过的故事推进进度，其他话题不跳篇")
 			set_barista_world(8.0)
 			check(main.load_game(SLOT).ok, "经正式读取恢复站姿")
 			await frames(8)
@@ -424,10 +484,10 @@ func _run() -> void:
 				check(await wait_dialogue("hello", "WAIT_INPUT"), "隐藏验证前的实际对话已开启")
 				facility.hide()
 				await frames()
-				check(not game.is_talking() and not dialogue.panel.visible, "设施隐藏立即清理对白")
+				check(not game.is_talking() and not dialogue.panel.visible and not barista.is_visible_in_tree(), "设施隐藏暂停岗位并清理对白")
 				facility.show()
 				await frames(10)
-				check(not game.is_talking() and not dialogue.panel.visible and controller.bar_seat() == seat, "重显不复活旧对白，不强制起身")
+				check(not game.is_talking() and not dialogue.panel.visible and barista.is_visible_in_tree() and controller.bar_seat() == seat, "重显不复活旧对白，不强制起身")
 			if i == 1:
 				check(controller.bar_seat() == seat and Input.is_action_pressed("move_right"), "对话期间按住的方向键不会在关闭时触发起身")
 				key(KEY_RIGHT, false, true)
@@ -465,14 +525,205 @@ func _run() -> void:
 		if not await walk_trip(facility, stand.global_position, dock, path + " 返程"):
 			_finish()
 			return
+	var lane := (facility.get_node("BaristaStand") as Marker3D).to_local(barista.global_position)
 	check(barista.behavior_snapshot().state in ["idle", "to_work", "turning_to_work", "working", "returning"]
-		and barista.position.x >= -0.02 and barista.position.x <= 0.47 and absf(barista.position.z) < 0.02,
+		and lane.x >= -0.02 and lane.x <= 0.47 and absf(lane.z) < 0.02,
 		"无人时继续吧台工作，不离开自己的通道")
 	check(main.npc_service.to_dict() == registered, "四次对话不写原居民关系")
 	check(await wait_for(func() -> bool: return main._near_action().get("kind") == "boat_board"), "走回低踏台可用 E 返船")
 	await tap(KEY_E)
 	check(await wait_for(func() -> bool: return main.actor_controller.state_id() == "boat_idle"), "真实 E 返船")
+	await verify_seat_approaches()
+	await verify_evening()
 	_finish()
+
+func place_at_counter(point: Vector3) -> void:
+	main.actor_controller.restore_pose({"mode": 0, "player": [point.x, point.y + 0.01, point.z]})
+	await frames(6)
+	main.interactor.refresh_now()
+
+## 四次完整往返后再单独布置边界位置，以便精确复现松键帧、相邻座位和板缝。
+func verify_seat_approaches() -> void:
+	var spots: Array = main.coffehouse_gameplay._seats
+	var ctrl = main.actor_controller
+	if not check(spots.size() == 4, "四个座位均可独立选择"): return
+	for spot in spots:
+		await place_at_counter(spot.stand_marker.global_position)
+		_move_keys([KEY_W])
+		await frames(4)
+		_move_keys([])
+		check(ctrl.walking() and main._near_action().get("node") == spot, spot.id + " 收步时能选中")
+		key(KEY_E, true, true)
+		key(KEY_E, false, true)
+		await frames(5)
+		check(ctrl.bar_seat() == spot.seat_marker and not main.hud.dialogue.panel.visible,
+			spot.id + " 松键同帧按 E 一次即坐下")
+		ctrl.stand_from_bar()
+
+	var first: Vector3 = spots.front().stand_marker.global_position
+	var last: Vector3 = spots.back().stand_marker.global_position
+	for i in 3:
+		await place_at_counter(first.lerp(last, (i + 0.5) / 3.0))
+		var pair := [spots[i], spots[i + 1]]
+		var initial: Node3D = main._near_action().get("node")
+		check(main._boat_shortcut_text().contains("Q 切换座位"), "双席可选时提示 Q 切换")
+		await tap(KEY_Q)
+		var other: Node3D = main._near_action().get("node")
+		check(initial in pair and other in pair and initial != other, "第 %d 处间隙能用 Q 切换两侧座位" % (i + 1))
+		await tap(KEY_E)
+		check(other in pair and ctrl.bar_seat() == other.seat_marker, "从间隙坐到所选凳面")
+		ctrl.stand_from_bar()
+
+	# 只堵通向第一席的路，角色和两处 Stand 本身都有净空。
+	var gap := first.lerp(last, 0.16)
+	await place_at_counter(gap)
+	var blocker := StaticBody3D.new()
+	blocker.collision_layer = Motor.SCENE_GROUND_LAYER
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.08, 0.8, 0.08)
+	shape.shape = box
+	blocker.add_child(shape)
+	main.add_child(blocker)
+	blocker.global_position = first.lerp(gap, 0.5) + Vector3.UP * 0.5
+	await frames()
+	check(not spots[0].can_interact() and main.coffehouse_gameplay.approach_seat(main.interactor) == spots[1],
+		"近席通路受阻时不穿障碍，仍可选另一席")
+	blocker.queue_free()
+	await frames()
+
+	# 每个座间距等分 16 份，覆盖实摆甲板的三条低接缝，沿整排不得出现交互空档。
+	var missed: Array[int] = []
+	for sample in range(-3, 49):
+		main.player.global_position = first.lerp(last, sample / 48.0) + Vector3.UP * 0.01
+		if main.coffehouse_gameplay.approach_seat(main.interactor) == null:
+			missed.append(sample)
+	check(missed.is_empty(), "沿吧台站位连续可坐，遗漏采样点 %s" % [missed])
+	main.player.global_position = first + Vector3.UP * 0.6
+	check(not spots.front().can_interact(), "悬空不能坐下")
+	await place_at_counter(first)
+	check(main._boat_shortcut_text() == "坐下 · 吧台座位", "只有一席时不提示换座")
+	var journey: Dictionary = main.journey.to_dict()
+	main.journey.begin_new_journey()
+	check(not spots.front().can_interact() and main._land_reach_reason(spots.front()) == main.journey.lock_reason("coffeehouse"),
+		"未解锁时说明来信条件，不能入座")
+	main.journey.from_dict(journey)
+	_move_keys([KEY_W])
+	await frames(4)
+	await tap(KEY_E, true)
+	await frames(6)
+	check(ctrl.bar_seat() == spots.front().seat_marker, "按住移动键入座不会立即弹起")
+	_move_keys([])
+	await frames(3)
+	await tap(KEY_S, true)
+	check(not ctrl.is_bar_seated() and main.player.is_on_floor(), "松开后重新按方向键可安全起身")
+
+	# 录像中第一席斜向靠近时，脚下采样会依次落在板面、倒角和缝底。
+	var site := main.get_node(ZONE) as Node3D
+	var cam := main.cam as Camera3D
+	cam.suspend_follow()
+	cam.set_process(false)
+	cam.global_position = site.to_global(site.to_local(first) + Vector3(2.1, 2.0, 3.8))
+	cam.look_at(first, Vector3.UP)
+	var start := first + site.global_basis.z.normalized() * 0.8
+	await place_at_counter(start)
+	_move_keys([KEY_W])
+	missed.clear()
+	for tick in 24:
+		await frames(1)
+		if main._near_action().get("node") != spots.front(): missed.append(tick)
+	_move_keys([])
+	check(main.player.global_position.distance_to(start) > 0.6 and missed.is_empty(),
+		"斜向走过板缝不丢座位，遗漏物理帧 %s" % [missed])
+
+func verify_evening() -> void:
+	var cafe = main.coffehouse_gameplay
+	var ctrl = main.actor_controller
+	var barista: Barista = main.npc_world_presenter.actor(Barista.ID)
+	var spot: Node3D = cafe._seats[1]
+	var first: Vector3 = spot.stand_marker.global_position
+	var shop: Node3D = cafe.get_node("EveningLights/Counter")
+	var landing: Node3D = cafe.get_node("EveningLights/Landing")
+	var fixtures: Node3D = cafe.get_node("EveningLights/ShelfLamps")
+	var glass: StandardMaterial3D
+	for batch: MultiMeshInstance3D in fixtures.get_children():
+		if batch.multimesh.instance_count == 2 and batch.material_override.emission_enabled:
+			glass = batch.material_override
+	if not check(glass != null, "后柜豆罐架有两盏带灯罩的暖灯"): return
+	set_barista_world(5.99)
+	await place_at_counter(first)
+	check(not cafe.is_open() and not barista.visible and not spot.can_interact() and not shop.visible, "开店前不接客")
+	set_barista_world(6.0)
+	await frames()
+	check(cafe.is_open() and barista.visible and spot.can_interact() and not shop.visible, "六点开店，日间不亮灯")
+	check(fixtures.is_visible_in_tree() and glass.emission_energy_multiplier == 0.0, "白天保留后柜灯具但不发光")
+	# 先回到晚间再取快照，避免测试倒拨时间造成渔场时钟领先。
+	set_barista_world(17.5)
+	await frames()
+	var lamp: OmniLight3D = landing.get_child(0)
+	var half := lamp.light_energy
+	var dusk := glass.emission_energy_multiplier
+	check(shop.visible and landing.visible and half > 0.0, "傍晚檐下和台阶渐亮")
+	set_barista_world(20.9)
+	await frames()
+	check(is_equal_approx(lamp.light_energy, half * 2.0), "入夜后灯光达到全亮")
+	check(dusk > 0.0 and is_equal_approx(glass.emission_energy_multiplier, dusk * 2.0), "后柜灯随暮色渐亮")
+	var old := Save.encode(main)
+	old.erase("cafe")
+	var broken := old.duplicate(true)
+	broken.cafe = {"next_story": -1}
+	check(not Save.restore(main, broken).ok, "故事进度不能为负")
+	var legacy := Save.restore(main, old)
+	if not check(legacy.ok and cafe.story_progress().next_story == 0, "旧档从第一篇开始 " + legacy.reason): return
+	set_barista_world(20.99)
+	await place_at_counter(first)
+	check(shop.visible and landing.visible and barista.visible and spot.can_interact(), "临近九点灯亮，仍能坐下")
+	await tap(KEY_E)
+	if not check(ctrl.is_bar_seated(), "打烊前坐下"): return
+	var titles := {}
+	for i in Barista.STORIES.size():
+		var pages := Barista.conversation({"hour":20.0}, true, i)
+		var title: String = pages[1].choices[0].text
+		check(not titles.has(title) and Gameplay.DialogueRunner.validate_pages(pages).is_empty()
+			and pages[2].text == Barista.STORIES[i][1] and pages[3].text == Barista.STORIES[i][2],
+			"故事独立且分支可达 " + title)
+		titles[title] = true
+	for attempt in 3:
+		if main._near_action().get("kind") == "coffee_stand": await tap(KEY_Q)
+		await tap(KEY_E)
+		if not check(await wait_dialogue("hello","WAIT_INPUT"),"可向阿汐听故事"): return
+		await tap(KEY_E)
+		if not check(await wait_dialogue("topics","WAIT_CHOICE"),"故事选项可用"): return
+		var index := 1 if attempt == 2 else 0
+		check(main.hud.dialogue.choice_buttons[0].text.contains(Barista.STORIES[index][0]),"显示将要听到的故事名")
+		await tap(KEY_E)
+		check(await wait_dialogue("ferry","WAIT_INPUT") and main.hud.dialogue.line_label.text == Barista.STORIES[index][1], "讲出选定的上半篇")
+		if attempt == 0:
+			await tap(KEY_ESCAPE)
+			check(cafe.story_progress().next_story == 0, "中断不跳篇")
+			continue
+		if attempt == 2:
+			set_barista_world(21.0)
+			await frames()
+			check(not cafe.is_open() and cafe.is_talking() and barista.visible and shop.visible, "九点停止新接待，当前对话保留灯光和店主")
+			check(glass.emission_energy_multiplier > 0.0, "跨过九点仍在交谈时，后柜灯保持点亮")
+		await tap(KEY_E)
+		check(await wait_dialogue("ferry_end","WAIT_INPUT") and main.hud.dialogue.line_label.text == Barista.STORIES[index][2], "故事前后篇一致")
+		await tap(KEY_E)
+		check(not cafe.is_talking() and cafe.story_progress().next_story == index + 1, "听完才换篇")
+	check(not shop.visible and landing.visible and not barista.visible and ctrl.is_bar_seated(), "故事结束熄灯，栈桥引路灯保留")
+	check(glass.emission_energy_multiplier == 0.0, "打烊后后柜灯泡随店内一起熄灭")
+	await tap(KEY_Q)
+	check(main._near_action().get("kind") == "coffee_stand" and cafe._talk().get("blocked") == Gameplay.CLOSED, "打烊后只允许起身")
+	await tap(KEY_E)
+	check(not ctrl.is_bar_seated() and not spot.can_interact() and main._land_reach_reason(spot).contains("21:00")
+		and main.prompt.visible and main.prompt.unavailable_hint.contains("21:00"), "闭店后不能再入座，显示营业时间")
+	var saved := Save.encode(main)
+	check(saved.cafe.next_story == 2 and Save.restore(main,old).ok and cafe.story_progress().next_story == 0, "旧档清空故事序号")
+	check(Save.restore(main,saved).ok and cafe.story_progress().next_story == 2 and not barista.visible, "恢复故事进度和闭店状态")
+	set_barista_world(6.0)
+	await frames()
+	check(barista.visible and cafe.is_open() and not shop.visible, "次日开门复用原店员")
 
 func _finish() -> void:
 	for code: Key in held.keys():

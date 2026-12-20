@@ -1,0 +1,27 @@
+{
+  "asset_id": "UI-HOME-LETTER-001",
+  "source_id": "UI-HOME-LETTER-001-SRC-V001",
+  "name": "小满来信页",
+  "domain": "ui",
+  "category": "ui",
+  "category_label": "界面",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/building/ui/grove_page.gd",
+  "source_sha256": "05402900bb5e01efd2f5af25f2c285290f7fc2a4fa81d04d671a52a9adf1276b",
+  "manifest": "assets/registry/manifests/home/ui-home-letter-001.json",
+  "runtime_path": "godot/src/building/ui/grove_page.gd",
+  "consumer_features": [
+    "SEA-BUILDING"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "asset_ledger": "assets/registry/ledgers/ui.json#UI-HOME-LETTER-001",
+  "source_kind": "godot_procedural",
+  "feature_check": "canopy",
+  "dependencies": [
+    "godot/src/inventory/item_db.gd",
+    "godot/src/ui/cozy_ui.gd",
+    "godot/src/ui/project_icon.gd"
+  ]
+}

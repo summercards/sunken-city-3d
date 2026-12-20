@@ -67,6 +67,19 @@ const DEFAULTS := {
 }
 
 
+## 和 cloud_time 一样，天气是运行时输入，不进入时段面板的颜色基准。
+func set_sea_weather(weather: Vector4, drift: Vector2) -> void:
+	var previous: Variant = get_shader_parameter("sea_weather")
+	if weather == Vector4.ZERO:
+		if previous is Vector4 and previous != Vector4.ZERO:
+			set_shader_parameter("sea_weather", null)
+			set_shader_parameter("weather_offset", null)
+		return
+	if not (previous is Vector4) or previous != weather:
+		set_shader_parameter("sea_weather", weather)
+	set_shader_parameter("weather_offset", drift)
+
+
 func _get(property: StringName) -> Variant:
 	if BRIDGED_KEYS.has(String(property)):
 		var value: Variant = get_shader_parameter(String(property))

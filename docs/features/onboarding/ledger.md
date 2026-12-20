@@ -139,3 +139,88 @@ SEA-ONBOARDING-R16 更新。仅在卧室内沿用日常房间机位。按玩家�
 | 对应设计条款 | 本版实施与边界 | 验证 |
 |---|---|---|
 | SEA-ONBOARDING-R21 | `sleep_curtain.gd` 层级升至 120 覆盖标题/对白/编辑界面；`start_screen.gd` 点击不再淡出，立刻触发进入；`main.gd._enter_game` 统一 `cover_blank → 切换标题/创建/开场 → uncover_blank`，新档创建在圆幕全开后 `avatar_flow.reveal_editor()`；`avatar_session.gd` 完成首建先合幕再清舞台、恢复原相机并在全黑中 `finished.emit`，展开期间暂停开场纸页计时；`arrival_flow.gd` 新增 `reveal_editor` 与圆幕期间 story 计时保持。既有旅人改衣取消/保存仍走原保持实时世界的路径，不改既有玩法、存档、任务、地图与场景。 | `iris-final-reg`：onboarding 85/0、first-days 193/0、keyboard-entry 47/0、avatar 185/0、avatar-restart 8/0、title-screen 39/0、sleep-cycle 46/0；`visual-title-screen-day/night/dawn` 各 29/0；`iris-titles-2` title-screen 39/0 + 三档 29/0；`iris-visual` visual-avatar-stage 15/0、visual-formal-surface-handoff 67/0、visual-avatar 141/0；`iris-film` visual-story-opening-video 34/0，全片见 [验收视频](../../development/2026-12-17_iris_transition.md)。 |
+
+<a id="dream-layered-animation-ledger"></a>
+## 2026-12-17 · 梦境细拆图层、逐层入场与猫台词
+
+接 [SEA-ONBOARDING-R22/R23](spec.md#dream-layered-animation)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R22 | `godot/assets/textures/onboarding/last_ferry_{office,farm}_*.png` 12 张 2048×1152 同源对齐图层由 Nano Banana 3 一次拆 6 层（每格一份任务），农场狗替换为橘猫；`dream_paper.gd` 手绘 6 层入场、持续运动与时间线脉冲；`dream_art.gd` 在关键行显示时写入 `_pulses` 并驱动信封热区/蜡封坐标。`last_ferry.png` 旧母图与旧 `last_ferry_layers.png` 保留不改。 | 实窗 `visual-avatar` 146/0（含逐层/雨/人物/灯/风车/猫/信封运动与静止锚点）；`onboarding` 109/0 含逐层入场、关键脉冲及图层资源断言；[开发记录](../../development/2026-12-17_dream_layers.md) |
+| SEA-ONBOARDING-R23 | `dream_art.gd` 醒床只显示「我有农场啦！」、信改「另附睡猫一只。」；`homecoming.gd` 在 `walk` 起始显示随身气泡「我的猫呢？」2.2 秒并在进门/合幕/恢复时清除；原狗字全清。 | `onboarding` 109/0 校验床边无气泡、起床跳到 `walk` 时出现「我的猫呢？」并在门消失；`keyboard-entry` 47/0、`first-days` 193/0。 |
+
+<a id="dream-layered-animation-slide-ledger"></a>
+## 2026-12-17 · 梦境剪纸横向挪入修订与静止锚点
+
+接 [SEA-ONBOARDING-R24](spec.md#dream-layered-animation-slide)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R24 | `dream_paper.gd` 的 `_layer_offset` 将 5 个前景层改为左右交替的横向缓出滑入（`SLIDE_FAR 360` / `SLIDE_NEAR 190`，信封 150，全透明绘制、无纵向位移、底层背景静止）；背景、桌面、地面、风车塔身不再做持续摆动；仅保留雨/人物/台灯、云/光束/风车/前景/猫/信封运动及关键脉冲。`test_onboarding.gd` 断言改为横向偏移与无渐隐；[开发记录](../../development/2026-12-17_dream_layers.md) 记录修订。 | `onboarding` 110/0（`20261217-175528-dream-slide-3-1e5951`）；`visual-avatar` 146/0 exit 0（`20261217-180746-dream-final-visual-36d92e`）；`keyboard-entry` 47/0、`first-days` 193/0（`20261217-180750-dream-reg-2-04b2ac`） |
+
+<a id="wake-bubble-facing-ledger"></a>
+## 2026-12-17 · 通用头顶气泡与朝外下床修订
+
+接 [SEA-ONBOARDING-R25](spec.md#wake-bubble-facing)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R25 | `homecoming.gd` 复用 `src/ui/speech_bubble.gd`（`speak(WAKE_SHOUT, _player, _camera, 2.2)`），删除专用 PanelContainer/Label 与手动投影定位；`wake` 进入时把角色朝向设为面向出口路线（房间/门一侧），`_bed_pose` 下床转身朝外。`test_onboarding.gd` 改读气泡 `text()`。 | `onboarding` 110/0（`20261217-180646-dream-bubble-2-9413e0`）；`visual-avatar` 146/0 exit 0（`20261217-180746-dream-final-visual-36d92e`），实拍可见通用气泡尾巴与朝外下床 |
+
+验证批次补充（2026-12-17）：当前版本 `visual-story-opening-video --visual` 34/0，exit 0（`20261217-181122-dream-film-cf3fbe`，Metal 实窗 1600×900，1581 帧，24 fps）；成片 `sea-work/dream-layers-1217/opening-dream-layers-20261217.mp4`（H.264 yuv420p 1280×720 24 fps，65.83 s，SHA-256 `ffc51ad785ad361e96927f29bab7f0ff2973954b24d7dbfabbbeaea668a17779`），已完整解码并抽帧回看：圆幕展开后办公室/农场剪纸横向挪入、关键剧情信封/风车/台灯脉冲、床上「我有农场啦！」、下床面向出口路线并出现带尾巴的通用气泡「我的猫呢？」。
+
+<a id="dream-paper-pan-ledger"></a>
+## 2026-12-17 · 梦境整幅慢移、信封画外进入与呼吸
+
+接 [SEA-ONBOARDING-R26](spec.md#dream-paper-pan)，替代 R22/R24 的逐层入场、持续运动清单与关键脉冲。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R26 | `dream_paper.gd` 重写为 6 层完整拼合（缩放 0.94，取消推近镜头），按 `OFFICE_DEPTH`/`FARM_DEPTH` 景深权重随 24 秒周期水平慢移 ±52 px 与轻微纵向漂移 ±10 px；两格信封延迟 0.35 秒从画外滑入（1.6 秒缓入缓出 + 倾角回正）后落位随整幅平移，`hits_letter`/`envelope_point` 采用同一变换；熟睡旅人与橘猫仅保留围绕接触边的缓慢呼吸（周期 3.7 s / 3.0 s）。删除雨丝线、风车旋转、台灯摆动、日晕、光束、猫跳与 zzz、信封弹跳和 `dream_art.gd` 全部脉冲映射/方法；少动态模式静态完整拼合、信封已落位。`test_onboarding.gd` 改断言整幅慢移/景深差、信封画外→落位、呼吸与无脉冲；`capture_avatar.gd` 移除静止锚点零变化断言（改为慢移覆盖整幅）。 | `onboarding` 108/0（`20261217-200845-dream-pan-3-80379b`）；`visual-avatar --visual` 146/0，exit 0（`20261217-200919-dream-pan-visual-73528e`）实窗回看办公室/农场整幅慢移、两格信封从画外滑入、旅人/橘猫呼吸与无其它独立动画 |
+
+验证批次补充（2026-12-17 · 整幅慢移版）：`visual-story-opening-video --visual` 34/0，exit 0（`20261217-201257-dream-pan-film-85c37d`，Metal 实窗，1581 帧，24 fps）；成片 `sea-work/dream-pan-1217/opening-dream-pan-20261217.mp4`（H.264 yuv420p 1280×720 24 fps，65.83 s，SHA-256 `e2826e7a29d4bedab1c738e0a1a0d44073fe5f9624810010aa2e04abb1f81932`），完整解码通过，抽帧回看两格完整拼合慢移、信封从画外滑入落位与人物呼吸。`keyboard-entry` 47/0、`first-days` 193/0（`20261217-201324-dream-pan-reg-a94f34`）exit 0。
+
+<a id="dream-office-rebuild-ledger"></a>
+## 2026-12-17 · 办公室梦境按原画重拼（修正台灯错位）
+
+接 [SEA-ONBOARDING-R27](spec.md#dream-office-rebuild)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R27 | `last_ferry_office_bg.png` 改为原画去信封与旅人的完整底景（信封区用 v003 本地修复补丁）；`last_ferry_office_sleeper.png` 改为原画旅人剪影；`last_ferry_office_envelope.png` 改为原画信封蜡封；`dream_paper.gd` 办公室改三层绘制（原画坐标、信封落点 1112,704、蜡封 1457,885），不再引用旧重绘的 rain/desk/lamp 纹理。叠合对照原画整体平均差 <0.5/255，台灯与桌面完全对齐。不新增 Nano Banana 任务。 | `onboarding` 105/0（`20261217-205514-dream-rebuild-3-59c481`）；`visual-avatar --visual` 146/0，exit 0（`20261217-205550-dream-rebuild-visual-2ae320`），实拍办公室与原画一致、台灯/桌面/信封对齐 |
+
+验证批次补充（2026-12-17 · 办公室按原画重拼）：`visual-story-opening-video --visual` 34/0，exit 0（`20261217-205919-dream-rebuild-film-b767c6`，Metal 实窗，1581 帧，24 fps）；成片 `sea-work/dream-rebuild-1217/opening-dream-layers-rebuild-20261217.mp4`（H.264 yuv420p 1280×720 24 fps，65.83 s，SHA-256 `396e0bb6a68bbfcfa12636da496ec1aed9caea2f775cb620e044ce70a7ec7d33`），完整解码通过，抽帧回看办公室与原画一致（台灯、桌面、窗景、旅人、信封对位）、信封从画外滑入落位、农场慢移与猫/信封正常。此前 `keyboard-entry` 47/0、`first-days` 193/0（`20261217-201324-dream-pan-reg-a94f34`）exit 0。
+
+<a id="dream-motion-refinement-ledger"></a>
+## 2026-12-17 · 第一页与第二页动画细化（头部微动、灯闪、雨、叶、窗灯；农场错峰、风车、快云）
+
+接 [SEA-ONBOARDING-R28](spec.md#dream-motion-refinement)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R28 | 拆出 `last_ferry_office_{body,head,leaf_left,leaf_right}.png` 与 `last_ferry_farm_clouds.png`（均由 v002 原画本地提取，追加在现有素材中）。`dream_paper.gd`：办公室身体固定、仅头部微点头（±0.8°）；台灯暖光/灯泡忽明忽暗；程序生成 30 条窗内雨丝持续下落；两株绿植绕根轻摆；两扇远窗约 0.7 s、1.9 s 亮起暖光；办公室底图漂移缩小到 ±18/±3 px。农场 `FARM_DRIFT`/`FARM_PHASE` 六层错峰、云层独立以 0.30 速度循环漂移（远快于图层）、风车叶轮 `seconds*0.62` 持续旋转、猫呼吸、信封落位。少动态全静态。`test_onboarding.gd` 断言头部只微动、叶片轻摆、灯光闪烁、两扇窗灯、六层错峰、云更快、风车旋转。 | `onboarding` 115/0（`20261217-223611-dream-r28-6-de450e`）；`visual-avatar --visual` 146/0，exit 0（`20261217-223700-dream-r28-visual2-4ab89f`）实窗回看头部微动、灯光忽明忽暗、窗内雨丝、叶片微摆与两扇远窗亮灯，农场六层错峰、风车旋转、云层更快；`keyboard-entry` 47/0、`first-days` 193/0（`20261217-224057-dream-r28-reg-7b0da8`）exit 0 |
+
+验证批次补充（2026-12-17 · R28）：`visual-story-opening-video --visual` 34/0，exit 0（`20261217-224103-dream-r28-film-284008`，Metal 实窗，1581 帧，24 fps）；成片 `sea-work/dream-r28-1217/opening-dream-r28-20261217.mp4`（H.264 yuv420p 1280×720 24 fps，65.83 s，SHA-256 `2d47589a97a86cbf4f6dd9c7ceb003304aa732922f247a9c332a87120fb44184`），完整解码通过，抽帧回看办公室头微动/灯闪/雨/叶/窗灯与农场错峰慢移、风车旋转、快云。
+
+<a id="dream-r29-fixes-ledger"></a>
+## 2026-12-17 · 农场云层不带太阳/不闪回与创角地面纹样
+
+接 [SEA-ONBOARDING-R29](spec.md#dream-r29-fixes)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R29 | 重新生成 `last_ferry_farm_bg.png`（清洗左上天际与顶部中段浮云后的干净天空底图，太阳与光芒完整保留）和 `last_ferry_farm_clouds.png`（只含这两块浮云）；`dream_paper.gd` 的 `_clouds_transform` 改为 9 秒周期 `sin` 往返摆动 ±110 px、去掉 `fposmod` 回卷与三份平铺，绘制只画一层云。`creation_stage.gd` 的 `BackdropFloor` 改用 `creation_stage_backdrop.gdshader`，共享图标图集/配色并按世界尺寸换算 `icon_grid`，`_process` 同步地面 `motion_time`；`capture_avatar_stage.gd` 增补地面材质校验；`test_onboarding.gd` 增补云漂移无跳变、太阳不在移动云层；`capture_avatar.gd` 农场运动区域改为云/风车等并断言太阳光芒区域零变化。 | `onboarding` 118/0（`20261217-235207-dream-r29-3-13a5e1`）；`visual-avatar-stage --visual` 16/0，exit 0（`20261217-234658-dream-r29-stage-208366`，实拍地面为连续图标暗纹）；`visual-avatar --visual` 147/0，exit 0（`20261217-235259-dream-r29-visual3-cb0884`，实拍太阳光芒静止、云层平滑移动无闪回） |
+
+验证批次补充（2026-12-17 · R29）：`visual-story-opening-video --visual` 34/0，exit 0（`20261217-235733-dream-r29-film-beda81`，Metal 实窗，1581 帧，24 fps）；成片 `sea-work/dream-r29-1217/opening-dream-r29-20261217.mp4`（H.264 yuv420p 1280×720 24 fps，65.83 s，SHA-256 `53c3f8f95dad84814c2172b070de3e0521699421d817bb958df9d164f61fad08`），完整解码通过；抽帧确认农场页太阳与光芒静止、浮云平滑左移不回卷。
+
+<a id="room-follow-camera-ledger"></a>
+## 2026-12-18 · 起床下地后的近距跟随镜头
+
+接 [SEA-ONBOARDING-R30](spec.md#room-follow-camera)。
+
+| 对应设计条款 | 本版实施与边界 | 验证 |
+|---|---|---|
+| SEA-ONBOARDING-R30 | `homecoming.gd` 新增 `ROOM_FOLLOW_RATIO := 0.52` 与 `_begin_room_follow()`：在 `rise` 进入时把相机切换为跟随旅人（沿用房间 `camera_pose().dir`、距离乘以 0.52、`orbit_only=false`、`restore_follow(_player)`、恢复 `process_mode`），`closing` 重回 `PROCESS_MODE_DISABLED` 交还外围演出机位。`test_onboarding.gd` 断言起床后镜头更近、持续跟随并随旅人移动、门外演出恢复。 | `onboarding` 120/0（`20261218-011340-dream-follow-4-d4b0a5`）；`visual-avatar --visual` 147/0，exit 0（`20261218-011418-dream-follow-visual-65e834`，实拍起床后镜头拉近并跟随走到玄关） |
+
+验证批次补充（2026-12-18 · R30）：`visual-story-opening-video --visual` 34/0，exit 0（`20261218-011913-dream-follow-film-71274a`，Metal 实窗，1581 帧，24 fps）；成片 `sea-work/room-follow-1218/opening-room-follow-20261218.mp4`（H.264 yuv420p 1280×720 24 fps，65.83 s，SHA-256 `c589e0a7e266074f699c68885610ee77fb733f178567c25b839cb1a36f925aed`），完整解码通过；抽帧确认床上文字页保持常规室内机位，点击「去门口看看」后镜头拉近跟随旅人从床侧一路走到玄关推门。

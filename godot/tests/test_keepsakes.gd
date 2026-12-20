@@ -109,16 +109,16 @@ func verify_catalog() -> void:
 	verify_catalog_actions()
 
 	var maps := [str(Catalog.get_map("home_seabed").get("map_id", ""))]
-	for source: String in Catalog.source_ids():
-		maps.append(str(Catalog.get_map(source).get("map_id", "")))
+	for source: String in Catalog.retired_ids():
+		maps.append(str(Catalog.preview_map(source).get("map_id", "")))
 	var signatures := {}
 	var clock_conditions := {}
 	var electronic_conditions := {}
 	check(maps.size() == 10, "九张旧海图加家园共十张海图")
-	check(Grid.REGIONS.size() == 7, "只有正式格网登记的七个海域可由海面入口选中")
-	for source: String in Grid.REGIONS:
-		check(DiveKeepsakes.has_pool(str(Catalog.get_map(source).map_id)), "正式海域有对应收藏品权重池：" + source)
+	for source: String in Catalog.source_ids():
+		check(not DiveKeepsakes.has_pool(str(Catalog.get_map(source).map_id)), "白盒不套用旧图权重池：" + source)
 	for map_id: String in maps:
+		check(DiveKeepsakes.has_pool(map_id), "家园与旧档保留各自的权重池：" + map_id)
 		var days: Array = []
 		var seen := {}
 		var observed_electronic := 0
@@ -547,6 +547,9 @@ func verify_clock_inputs() -> void:
 	main.interactor.active = true
 	main.interactor.set_process(true)
 	await steps(5)
+	# Interactor clears require_release in _process, not in a physics step.
+	await process_frame
+	await process_frame
 	main.interactor.refresh_now()
 	var candidates: Array = main.interactor.candidates()
 	if not check(candidates.has(trigger), "角色站在真实使用热区内，闹钟进入近距仲裁"): return
@@ -562,11 +565,15 @@ func verify_clock_inputs() -> void:
 	var placed_state: Dictionary = owner.to_dict()
 	main.hud.toast("")
 	key(KEY_E, true)
-	await steps(8)
+	for frame in 12:
+		await process_frame
+		if str(main.hud.toast_snapshot().text).contains(room_time): break
 	key(KEY_E, false)
-	check(room_time != held_time and str(main.hud.toast_snapshot().text).contains(room_time)
-		and inventory.to_dict() == placed_stock and owner.to_dict() == placed_state and owner.held_id().is_empty(),
-		"近距真实 E 读更新后的 WorldClock，不拾回或消耗闹钟：" + room_time)
+	var shown := str(main.hud.toast_snapshot().text)
+	check(room_time != held_time and shown.contains(room_time), "近距 E 显示更新后的 WorldClock %s，实际 %s" % [room_time, shown])
+	check(inventory.to_dict() == placed_stock, "看闹钟不改变库存")
+	check(owner.to_dict() == placed_state, "看闹钟不改变收藏品记录")
+	check(owner.held_id().is_empty(), "看闹钟后保持空手")
 	if DisplayServer.get_name() != "headless":
 		main.cam.target = working.global_position + Vector3.UP * 0.45
 		main.cam.distance = 6.0

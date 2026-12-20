@@ -3,8 +3,10 @@ extends Node3D
 const Bird = preload("res://scenes/decorations/animals/bird.tscn")
 ## 烘焙 baseY 是 Three 原型的坐标（5.8~9.2），搬进 Godot 要抬到屋顶之上。
 ## 原先抬 12 → 整群飞在 18.8~21.2 m，比屋顶（实测 11.84）高 7 m，实机像贴着画面上沿。
-## 改成 8.5 → 14.3~17.7 m，最低那只仍在屋顶上方 2.4 m，净空断言（屋顶 +1 m）保留 0.6 m 余量。
-@export var altitude_offset := 8.5
+## 改成 8.5 → 14.3~17.7 m 时太阳房屋脊还是 11.84 m；2026-12-18 实测阳光房
+## 最高点已到 15.83 m，8.5 会让最低几只穿进屋顶。抬到 13.2 → 19.0~22.4 m，
+## 最低轨迹点对 15.83 m 屋脊仍留 1 m 以上净空（decorations 屋顶 +1 m 断言）。
+@export var altitude_offset := 13.2
 ## 海鸥只在白天飞：06:00 出现，过了 18:00 整群收掉。
 ##
 ## 只读 WorldClock 的小时，不存第二份时间、不碰日程规则 —— 鸟是装饰，
@@ -34,6 +36,10 @@ func build() -> void:
 		bird.flight_center=Vector3(b.center[0],0,b.center[2]);bird.radius=Vector2(b.radiusX,b.radiusZ)
 		bird.flap_speed=float(b.flapSpeed)
 		bird.altitude=float(b.baseY)+altitude_offset;bird.speed=float(b.speed);bird.phase=float(b.phase)
+		# 羽色/形体/体型轮换，让常驻家园上空的老鸥群也分出几种。
+		bird.plumage = ["white", "silver", "cream", "storm", "white", "rose", "charcoal"][i % 7]
+		bird.shape = ["gull", "glider", "gull", "tern", "gull", "petrel", "glider"][i % 7]
+		bird.wing_scale = [1.0, 1.08, 0.92, 0.98, 1.12, 1.02, 0.95][i % 7]
 		add_child(bird)
 		_birds.append({"root":bird})
 	# build 是「重建整群」，不是「现在是白天」：室内抑制仍然有效。

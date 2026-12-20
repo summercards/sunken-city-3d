@@ -741,6 +741,51 @@
     "SEA-DIVE"
    ],
    "verification": "docs/development/2026-12-16_tide_post.md"
+  },
+  {
+   "asset_id": "SEA-CHAR-SEA-WORM-001",
+   "source_id": "SEA-CHAR-SEA-WORM-001-SRC-V001",
+   "name": "海虫的体节、触须与贴面爬行",
+   "domain": "characters",
+   "category": "underwater_fauna",
+   "category_label": "水下生物",
+   "version": "v001",
+   "stage": "runtime_registered_rights_pending",
+   "license": "pending_source_and_dependency_rights_review",
+   "source": "godot/src/diving/sea_worm.gd",
+   "source_sha256": "1af084df867b61fae967d94777c2847e68d8aa1effaedaa51b70c58fc84b064e",
+   "manifest": "assets/registry/manifests/home/sea-char-sea-worm-001.json",
+   "runtime_path": "godot/src/diving/sea_worm.gd",
+   "consumer_features": [
+    "SEA-DIVE"
+   ],
+   "verification": "docs/development/2026-12-20_home_review.md",
+   "prefab": "godot/scenes/underwater/sea_worm.tscn"
+  },
+  {
+   "asset_id": "SEA-CHAR-NPC-XIAOMAN",
+   "source_id": "SEA-CHAR-NPC-XIAOMAN-SRC-V001",
+   "name": "小满的常驻角色装配与外观",
+   "domain": "characters",
+   "category": "character_assembly",
+   "category_label": "角色装配",
+   "version": "v001",
+   "stage": "runtime_registered_rights_pending",
+   "license": "pending_source_and_dependency_rights_review",
+   "source": "godot/src/npc/npc_world_presenter.gd",
+   "source_sha256": "623d308bf472c06aeed700f8c6dc7719dea01ea18c95fbb9c8a354a935cd8db0",
+   "manifest": "assets/registry/manifests/home/sea-char-npc-xiaoman.json",
+   "runtime_path": "godot/src/npc/npc_world_presenter.gd",
+   "consumer_features": [
+    "SEA-RESIDENT",
+    "SEA-RANCH"
+   ],
+   "verification": "docs/development/2026-12-20_home_review.md",
+   "source_symbol": "GARDENER",
+   "uses_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001"
+   ]
   }
  ]
 }

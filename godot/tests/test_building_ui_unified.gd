@@ -9,6 +9,9 @@ class Model extends RefCounted:
 	signal changed
 	signal completed(id: String)
 	var rows: Array=[]
+	var permitted := []
+	func recipe_reason(kind: String) -> String:
+		return "" if permitted.is_empty() or permitted.has(kind) else "还没收到这张图纸。"
 	func query() -> Array: return rows.duplicate(true)
 	func row(id: String) -> Dictionary:
 		for item in rows:
@@ -75,6 +78,7 @@ func run() -> void:
 	check(editor.book.visible and editor.guide.visible,"手册与统一工具栏属于同一建筑界面")
 	check(editor.book==editor.view.book and editor.hint==editor.view.hint and editor.demolition==editor.view.demolition,"保留旧测试接口别名")
 	check(is_equal_approx(editor.build_level*Catalog.LAYER_HEIGHT,2.8),"继承旧高度不按新层高舍入")
+	check(editor.guide_title.text.ends_with("2.8 米"),"工具栏省略无意义的尾零")
 	await click(editor.view.buttons.move)
 	check(editor.recipe=="move" and not editor.book.visible,"真实鼠标点选搬移工具")
 	await click(editor.view.buttons.remove)
@@ -93,6 +97,7 @@ func run() -> void:
 	check(is_equal_approx(editor.build_level*Catalog.LAYER_HEIGHT,2.8),"首个实际高度为旧 2.8 米")
 	await click(editor.view.buttons.level)
 	check(is_equal_approx(editor.build_level*Catalog.LAYER_HEIGHT,5.086335),"第二个实际高度为新 5.086335 米")
+	check(editor.guide_title.text.ends_with("5.086335 米"),"实际非零小数完整保留")
 	await click(editor.view.buttons.auto)
 	check(not editor.manual_level,"工具栏恢复自动识别高度")
 	for extent: Vector2i in [Vector2i(1280,800),Vector2i(1600,1000),Vector2i(1920,1080)]:
@@ -137,6 +142,31 @@ func run() -> void:
 	check(router.world_events==0,"真实鼠标点击工具栏未落入世界输入")
 	await click(editor.view.buttons.exit)
 	check(not editor.active,"工具栏退出动作有效")
+	model.permitted=["platform_5x5","planter_small"]
+	editor.book.set_recipe_hint(func(): return "木头叔说，先搭个能看海的地方。")
+	editor.open()
+	check(editor.book._visible_cards.size()==2 and editor.book.cards.platform_5x5.visible and editor.book.cards.planter_small.visible,
+		"手册只显示可建项目")
+	check(not editor.book.category_buttons.structure.visible and not editor.book.category_buttons.decoration.visible
+		and editor.book.category_buttons.planting.position.x==394,"空分类隐藏，种植靠左排列")
+	check(editor.book.get_node("RecipeNote").is_visible_in_tree(),"下一步提示在原纸面上")
+	editor.book.cards.planter_small.grab_focus()
+	editor.refresh_recipe_access()
+	check(editor.book.cards.planter_small.has_focus(),"进度更新后保留仍可用的键盘焦点")
+	editor.book.category_buttons.platform.grab_focus()
+	editor.book.handle_key(key(KEY_RIGHT))
+	check(editor.book.category_buttons.planting.has_focus(),"键盘跳过未解锁类别")
+	editor.book.cards.wall_5m.pressed.emit()
+	check(editor.book.visible and editor.recipe=="","旧按钮事件重验")
+	editor.book.category_buttons.planting.pressed.emit()
+	model.permitted=["platform_5x5"]
+	editor.refresh_recipe_access()
+	check(editor.book.category=="all" and editor.book._visible_cards.size()==1,"关闭当前分类后回到全部")
+	editor.select_recipe("platform_5x5")
+	model.permitted=["planter_small"]
+	editor.refresh_recipe_access()
+	check(editor.book.visible and editor.recipe=="","改换进度时撤回失效预览")
+	editor.close()
 	router.queue_free();editor.queue_free();hud.queue_free();projection.queue_free();camera.queue_free()
 	await process_frame
 	print("[building-ui-unified] %d checks, %d failures"%[checks,failures]);quit(1 if failures else 0)

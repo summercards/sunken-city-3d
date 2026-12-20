@@ -4,6 +4,7 @@ const Catalog = preload("res://src/building/building_catalog.gd")
 const World = preload("res://src/building/building_world.gd")
 const ProgressPresenter = preload("res://src/building/ui/building_progress_presenter.gd")
 const Pointer = preload("res://src/building/building_pointer.gd")
+const Assembly = preload("res://src/building/assembly_rules.gd")
 ## A rendering budget, never a construction limit.
 const MAX_FRONTIER_GHOSTS := 96
 const PREVIEW_CACHE_MS := 180
@@ -153,6 +154,8 @@ func configure(model: RefCounted, projection: Node3D, camera_view: Camera3D, ui:
 	view.inventory_query=items;overlay.add_child(view)
 	view.action_requested.connect(_ui_action)
 	book=view.book;demolition=view.demolition
+	if service.has_method("recipe_reason"):
+		book.recipe_access = service.recipe_reason
 	guide=view.guide;guide_title=view.guide_title;guide_back=view.guide_back;hint=view.hint
 	demolition.confirmed.connect(_confirm_demolition)
 	demolition.cancelled.connect(show_book)
@@ -185,6 +188,11 @@ func select_recipe(kind: String) -> void:
 	if reason!="" and kind not in ["move","remove"]: hud.toast(reason); return
 	if not Catalog.RECIPES.has(kind) and kind not in ["move","remove"]: return
 	if Catalog.RECIPES.has(kind) and not Catalog.enabled(kind): hud.toast("该内容已停用");return
+	if kind not in ["move","remove"]:
+		reason = book.recipe_reason(kind)
+		if reason != "":
+			hud.toast(reason)
+			return
 	moving_id=""; hovered_id=""; preview={}
 	demolition.set_active(kind=="remove")
 	recipe=kind;book.hide();_hint_text=""
@@ -227,6 +235,12 @@ func _inherit_actor_level() -> void:
 
 func _cycle_level() -> void:
 	var levels: Array=Catalog.placement_levels(_rows_cache)
+	if Assembly.is_overhead(recipe):
+		for row in _rows_cache:
+			var mount:=Assembly.mounting_height(recipe,row)
+			if is_finite(mount) and not levels.any(func(v): return Catalog.same_level(v,mount)):
+				levels.append(mount)
+		levels.sort()
 	var current_height:=build_level*Catalog.LAYER_HEIGHT
 	var next:=float(levels[0])
 	for level: float in levels:
@@ -263,6 +277,14 @@ func _layout_changed() -> void:
 	_revision+=1; _preview_cache.clear(); _cache_layout()
 	if moving_id!="" and service.row(moving_id).is_empty(): moving_id=""
 	_refresh_ghosts()
+
+func refresh_recipe_access() -> void:
+	if not active: return
+	_preview_cache.clear()
+	if book.visible:
+		book.refresh()
+	elif recipe not in ["","move","remove"] and book.recipe_reason(recipe) != "":
+		show_book()
 
 func _cache_layout() -> void:
 	# Do not duplicate an unlimited layout on every pointer/progress frame.
@@ -333,15 +355,28 @@ func _point(screen: Vector2) -> Vector3:
 		if kind=="upper_floor" and height<.1:
 			var levels:=Catalog.placement_levels(_rows_cache)
 			if levels.size()>1: height=float(levels[-1])
-		# Roofs and beams can connect at actual wall/post tops.
-		if Catalog.is_kit(kind) and str(Catalog.RECIPES[kind].get("placement",""))=="top":
-			for item in _rows_cache:
-				if item.left>0 or str(Catalog.RECIPES[item.kind].get("profile","")) not in ["post","wall","window","door","beam"]: continue
-				var top:=Catalog.elevation(item)+Catalog.component_height(item)
-				var probe:=Pointer.plane_point(screen,camera,top)
-				if probe.is_finite() and Catalog.footprint_rect(item).grow(1.0).has_point(Vector2(probe.x-Catalog.ORIGIN.x,probe.z-Catalog.ORIGIN.z)):
-					height=top-(float(Catalog.RECIPES[kind].height) if kind=="beam" else 0.0);break
+		if Assembly.is_overhead(kind):
+			height=_overhead_plane(kind,screen,height)
 	return Pointer.plane_point(screen,camera,height)
+
+## A roof is aimed at the centre of its span, not at the narrow wall itself.
+## Keyboard cursor already carries the intended X/Z and must not be reprojected.
+func _overhead_plane(kind: String,screen: Vector2,fallback: float) -> float:
+	var resolved:=fallback
+	var closest:=INF
+	for item in _rows_cache:
+		var mount:=Assembly.mounting_height(kind,item)
+		if not is_finite(mount): continue
+		var probe:=keyboard_cursor if keyboard_mode else Pointer.plane_point(screen,camera,mount)
+		if not probe.is_finite(): continue
+		var local:=probe-Catalog.ORIGIN
+		var candidate:={"kind":kind,"px":local.x,"pz":local.z,"py":mount,"turn":turn}
+		if Assembly.bearing_ids(candidate,[item]).is_empty(): continue
+		var distance:=absf(Catalog.elevation(item)-fallback) if keyboard_mode else camera.global_position.distance_squared_to(probe)
+		if distance<closest:
+			closest=distance
+			resolved=mount
+	return resolved
 
 ## The boat carries the material, so only it may start a lone platform.
 func _afloat() -> bool:
@@ -368,15 +403,24 @@ func _furnishing_request(local: Vector2,height: float=NAN) -> Dictionary:
 	# Nearby structural endpoints are an optional alignment aid.
 	if snap_assist and not precision_held and Catalog.is_frame(kind):
 		var best:=.18
+		var overhead:=Assembly.is_overhead(kind)
 		for item in _rows_cache:
-			if item.left>0 or not Catalog.is_frame(str(item.kind)) or not Catalog.same_level(Catalog.elevation(item),float(request.py)): continue
-			for point in preload("res://src/building/assembly_rules.gd").joint_points(item):
-				var own_points: Array=preload("res://src/building/assembly_rules.gd").joint_points(request)
+			if item.left>0 or not Catalog.is_frame(str(item.kind)): continue
+			var level:=Assembly.mounting_height(kind,item) if overhead else Catalog.elevation(item)
+			if not Catalog.same_level(level,float(request.py)): continue
+			var sockets:=Assembly.sockets(item) if overhead else Assembly.joint_points(item)
+			for point in sockets:
+				var own_points:=Assembly.required_sockets(request) if overhead else Assembly.joint_points(request)
 				for own: Vector2 in own_points:
 					var distance:=own.distance_to(point)
 					if distance<best:
 						request.px+=point.x-own.x;request.pz+=point.y-own.y;best=distance
-	var supports:=preload("res://src/building/assembly_rules.gd").support_ids(request,_rows_cache)
+	if Assembly.is_overhead(kind):
+		for id in Assembly.bearing_ids(request,_rows_cache):
+			if Assembly.profile(service.row(id)) in ["post","wall","door","window"]:
+				request.support=id
+				return request
+	var supports:=Assembly.support_ids(request,_rows_cache)
 	if not supports.is_empty():
 		request.support=supports[0]
 		for id: String in supports:
@@ -474,6 +518,9 @@ func _materials_reason(request: Dictionary) -> String:
 	return ""
 
 func _preview_reason(request: Dictionary,operation: String,id: String) -> String:
+	if operation == "build":
+		var locked: String = book.recipe_reason(str(request.get("kind","")))
+		if locked != "": return locked
 	var state: Dictionary=actor_state.call() if actor_state.is_valid() else {}
 	var actor: Vector3=state.get("position",Vector3.ZERO)
 	var items_hash:=hash(inventory_query.call()) if inventory_query.is_valid() else 0
@@ -495,8 +542,11 @@ func update_preview(screen: Vector2) -> void:
 	if keyboard_mode:
 		keyboard_cursor.y=Catalog.ORIGIN.y+build_level*Catalog.LAYER_HEIGHT
 		if not selecting and not manual_level:
-			var surface:=_point(camera.unproject_position(keyboard_cursor))
-			if surface.is_finite(): keyboard_cursor.y=surface.y
+			if Assembly.is_overhead(recipe):
+				keyboard_cursor.y=Catalog.ORIGIN.y+_overhead_plane(recipe,Vector2.ZERO,build_level*Catalog.LAYER_HEIGHT)
+			else:
+				var surface:=_point(camera.unproject_position(keyboard_cursor))
+				if surface.is_finite(): keyboard_cursor.y=surface.y
 	var point: Vector3=Catalog.ORIGIN if selecting else (keyboard_cursor if keyboard_mode else _point(screen))
 	if not point.is_finite(): return
 	var local:=Vector2(point.x-Catalog.ORIGIN.x,point.z-Catalog.ORIGIN.z)
@@ -561,6 +611,9 @@ func handle_input(event: InputEvent) -> bool:
 			if _submit_frame==Engine.get_process_frames(): return true
 			_submit_frame=Engine.get_process_frames()
 			demolition.handle_input(event);_sync_view();return true
+		if book.visible and book.home_active:
+			book.handle_key(event)
+			return true
 		if code==KEY_ESCAPE:
 			if moving_id!="":
 				moving_id="";preview={};_preview_cache.clear();_refresh_current_preview()

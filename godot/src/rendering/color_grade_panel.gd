@@ -81,6 +81,8 @@ const TAB_FILTER := "filter"
 const TAB_LIGHT := "light"
 const TAB_WATER := "water"
 const TAB_TEST := "test"
+const TAB_SEA := "sea"
+var sea_page = preload("res://src/debug/sea_weather_page.gd").new()
 
 const EXPOSURE_MIN := 0.4
 const EXPOSURE_MAX := 2.0
@@ -268,7 +270,7 @@ func set_open(open: bool) -> void:
 ## 调色三页要锁：不锁的话游戏时间一往前走，刚调好的那一段就被下一段盖住。
 ## 测试页必须松：那一页改的就是真实时刻与天气，锁着预览等于改完看不见。
 func _sync_preview_hold() -> void:
-	_preview_held = visible and _tab != TAB_TEST
+	_preview_held = visible and _tab not in [TAB_TEST, TAB_SEA]
 	if _preview_held:
 		_hold_preview()
 		return
@@ -1153,6 +1155,7 @@ func _build() -> void:
 	_tab_buttons[TAB_FILTER] = _tab_button("滤镜", TAB_FILTER, tabs)
 	_tab_buttons[TAB_LIGHT] = _tab_button("光照", TAB_LIGHT, tabs)
 	_tab_buttons[TAB_WATER] = _tab_button("水面", TAB_WATER, tabs)
+	_tab_buttons[TAB_SEA] = _tab_button("海况", TAB_SEA, tabs)
 	_tab_buttons[TAB_TEST] = _tab_button("测试", TAB_TEST, tabs)
 	var close := _button("关闭", func() -> void: set_open(false))
 	close.custom_minimum_size = Vector2(46, 24)
@@ -1178,6 +1181,9 @@ func _build() -> void:
 	_body.add_child(_water_wrap)
 	_build_water()
 
+	_body.add_child(sea_page)
+	sea_page.build(self)
+	sea_page.visible = false
 	_test_wrap = VBoxContainer.new()
 	_test_wrap.add_theme_constant_override("separation", 6)
 	_test_wrap.visible = false
@@ -2322,13 +2328,14 @@ func _set_tab(id: String) -> void:
 		_water_wrap.visible = id == TAB_WATER
 	if _test_wrap != null:
 		_test_wrap.visible = id == TAB_TEST
+	sea_page.visible = id == TAB_SEA
 	# 侧栏三页都显示：它标的是「当前选中的时段」，而这个面板里随时段走的东西
 	# 不止光照页 —— 滤镜页的对比度、水面页的海水色与反射都归昼夜装置管。
 	# 只在一页显示的话，另外两页的滑杆看起来是全局的，实际却被时变覆盖。
 	if _side != null:
 		# 测试页不显示侧栏：那十五条按钮标的是「面板预览用哪一段」，而测试页
 		# 改的是真实时刻与天气。两套摆在一起，按下去哪一个才是真的分不清。
-		_side.visible = id != TAB_TEST
+		_side.visible = id not in [TAB_TEST, TAB_SEA]
 		if _sync_side.is_valid():
 			# 面板刚变可见时 rect 还没结算，等一帧再贴上去。
 			_sync_side.call_deferred()
@@ -2342,6 +2349,7 @@ func _set_tab(id: String) -> void:
 	_flash_hold = 0
 	# 换页要重新确认「画面锁不锁」：调色三页锁，测试页松。
 	_sync_preview_hold()
+	if id == TAB_SEA: sea_page.refresh()
 	if id == TAB_TEST and _test_page != null:
 		# 这一页显示的物品数量会被外面改（采集、交易、时间跳转后的结算），
 		# 进页先对一次，别让人看到上一次的旧数。
@@ -2361,6 +2369,8 @@ func _refresh_status() -> void:
 		_status.text = "%s · 海水色与反射只改这一段，波形泡沫仍是全局%s" % [where, extra]
 	elif _tab == TAB_LIGHT:
 		_status.text = "%s · 只改这一段，关闭面板回到实际时刻%s" % [where, extra]
+	elif _tab == TAB_SEA:
+		_status.text = "手动海况随船保留，恢复自动或读档后解除。吹向按正北顺时针计。"
 	elif _tab == TAB_TEST:
 		# 这一页不按「季节 / 天气 / 时段」分库，写的是当前这一局的运行状态，
 		# 所以不套 `where` —— 印上去只会让人以为改的是某一段偏移。

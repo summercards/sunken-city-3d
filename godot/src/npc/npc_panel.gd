@@ -2,6 +2,7 @@ extends CanvasLayer
 ## 底部对话 + 右侧小选项；人物资料等只在玩家主动选择后打开。
 signal action_requested(npc_id: String, action_id: String)
 signal modal_changed(active: bool)
+const Clock := preload("res://src/time/world_clock.gd")
 const Cozy = preload("res://src/ui/cozy_ui.gd")
 const Sheet = preload("res://src/npc/npc_sheet.gd")
 var _sheet: Sheet
@@ -343,7 +344,7 @@ func _render_requests(requests: Array) -> void:
 	for request in requests:
 		_label(_body, request.title, 26)
 		if request.runtime.status == "completed":
-			_label(_body, "第 %d 天已交付。下次再来听听后续吧。" % request.runtime.completed_day)
+			_label(_body, "%s已交付。下次再来听听后续吧。" % Clock.date_text(request.runtime.completed_day))
 			continue
 		_label(_body, request.description)
 		for option in request.options:

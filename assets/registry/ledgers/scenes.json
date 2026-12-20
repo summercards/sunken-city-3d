@@ -9737,7 +9737,8 @@
         "play_method": "play_construction",
         "finish_method": "finish_construction",
         "verification": "docs/development/2026-11-21_sunroom_godot_animation.md"
-      }
+      },
+      "category_label": "场景总成"
     },
     {
       "asset_id": "SEA-SCENE-BLB-FACADE-BAY",
@@ -14899,7 +14900,8 @@
           "note": "上方杆身底部17顶点沿原倾斜轴向下延长23.245米，删除旧下段32三角形；花、绞盘和上段不缩放。"
         }
       ],
-      "verification": "docs/development/2026-10-29_deck_draft_pole_placement.md"
+      "verification": "docs/development/2026-10-29_deck_draft_pole_placement.md",
+      "category_label": "可交互设施总成"
     },
     {
       "asset_id": "SEA-REF-FACILITY-SOLAR-CABIN",
@@ -15010,7 +15012,8 @@
         "finish_method": "finish_construction",
         "verification": "docs/development/2026-11-21_sunroom_godot_animation.md"
       },
-      "surface_assembly_asset_id": "SEA-SCENE-SBR-ASSEMBLY"
+      "surface_assembly_asset_id": "SEA-SCENE-SBR-ASSEMBLY",
+      "category_label": "设施总成"
     },
     {
       "asset_id": "SEA-REF-01-PLAYABLE-OVERVIEW",
@@ -18463,9 +18466,9 @@
       "domain": "scenes",
       "stage": "runtime_component_verified",
       "source": "godot/src/ambient/decorative_fish_school.gd",
-      "source_sha256": "dc458759c239db768400f124a53ff25ed55a453a8cdbaf96c364a09a958c1c2c",
+      "source_sha256": "d3a31b4bef54bb1ad8616a46376a6a06e0b8238f16638e6f791d2596afbdf843",
       "manifest": "assets/registry/manifests/scene_components/sea-deco-animal-fish-school.json",
-      "version": "v007",
+      "version": "v008",
       "runtime_path": "godot/src/ambient/decorative_fish_school.gd",
       "prefab": "godot/scenes/decorations/animals/fish_school.tscn",
       "license": "pending_legacy_provenance_review",
@@ -18482,8 +18485,8 @@
       "water_layer": "none",
       "water_layer_role": "none",
       "component_contract": "godot/src/ambient/scene_component.gd",
-      "verification": "docs/development/2026-10-27_scene_component_split.md",
-      "note": "v007：水面色板按''过水面之后上屏''重新标定（12 色 unshaded 球在水下 0.62 m 实拍拟合，反解输入色），上屏中位饱和度 0.39–0.51；尾鳍不再 lightened（已给足饱和的色板再提亮会顶到白）。v006：水面群改为沉在浪面之下 0.5–1.5 m（按鱼最高点算，每条鱼独立一档深度做纵深），不再浮在水面上。v005：每群 3 色按实例色分发、地盘与巡游半径 1.35–1.68 m、个体轨道各自转向 + 低频加减速 + 侧摆。水下群仍整群一色（自定义 shader 读不到 MultiMesh 实例色，颜色写在 albedo 上）。 2026-11-02：围网独立复用两群surface/flat各10条，源代码/鱼几何/色板不改；见docs/development/2026-11-02_fishery_production.md"
+      "verification": "docs/development/2026-12-18_surface_fish.md",
+      "note": "v008：海面观赏鱼群改用海底鱼网格（sea_fish.fbx 近景 LOD 647 面）+ 新着色器 fish_surface_ornament.gdshader（无光高饱和双体色 + GPU 摆尾），每群 3–4 条，沉深 0.85–1.6 m；水下尺寸不再贴水面。原 v007 说明保留于历史记录。 2026-12-18：去掉自发光，着色器改受光漫反射（diffuse_toon、无 EMISSION/无 unshaded），昼夜亮度随场景光照。"
     },
     {
       "asset_id": "SEA-DECO-ANIMAL-WHALE",
@@ -18612,7 +18615,9 @@
           "archive_verification": "source_archive_reopened_verified",
           "original_stage_unchanged": true
         }
-      ]
+      ],
+      "category": "cultivation",
+      "category_label": "种植设施"
     },
     {
       "asset_id": "SEA-FARM-SOIL-CELL",
@@ -18697,7 +18702,9 @@
             "verification": "docs/development/2026-11-23_building_construction.md"
           }
         }
-      }
+      },
+      "category": "cultivation",
+      "category_label": "种植设施"
     },
     {
       "asset_id": "SEA-PALETTE-CABIN-TIMBER-64",
@@ -19622,7 +19629,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-RAFT-2X4",
@@ -19685,7 +19694,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-WALL",
@@ -19748,7 +19759,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-WINDOW-WALL",
@@ -19811,7 +19824,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-DOOR-FRAME",
@@ -19874,7 +19889,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-POST",
@@ -19937,7 +19954,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-BEAM",
@@ -20000,7 +20019,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-RAILING",
@@ -20063,7 +20084,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-STAIRS",
@@ -20126,7 +20149,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-UPPER-FLOOR",
@@ -20189,7 +20214,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-ROOF-SLOPE",
@@ -20252,7 +20279,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-ROOF-FLAT",
@@ -20315,7 +20344,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-OIL-LAMP",
@@ -20378,7 +20409,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-LAMP-POST",
@@ -20441,7 +20474,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-WINDMILL",
@@ -20504,7 +20539,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-FLOWER-POT",
@@ -20567,7 +20604,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-STORAGE-CRATE",
@@ -20630,7 +20669,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-WATER-BARREL",
@@ -20693,7 +20734,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-FLAG",
@@ -20756,7 +20799,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-TABLE",
@@ -20819,7 +20864,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-STOOL",
@@ -20882,7 +20929,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-KIT-WIND-CHIME",
@@ -20945,7 +20994,9 @@
         "trigger": "BuildingService.completed",
         "animation_script": "godot/src/building/construction_animation.gd",
         "verification": "docs/development/2026-11-23_building_construction.md"
-      }
+      },
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
     },
     {
       "asset_id": "SEA-SCENE-FSH-DECK",
@@ -22861,7 +22912,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场结构"
     },
     {
       "asset_id": "SEA-FISHERY-TURF",
@@ -22923,7 +22975,8 @@
           "original_stage_unchanged": true,
           "runtime_integration": false
         }
-      ]
+      ],
+      "category_label": "渔场植物"
     },
     {
       "asset_id": "SEA-FISHERY-PEBBLES",
@@ -22949,7 +23002,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场植物"
     },
     {
       "asset_id": "SEA-FISHERY-REEDS",
@@ -23011,7 +23065,8 @@
           "original_stage_unchanged": true,
           "runtime_integration": false
         }
-      ]
+      ],
+      "category_label": "渔场植物"
     },
     {
       "asset_id": "SEA-FISHERY-DRYING-RACK",
@@ -23037,7 +23092,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场设施"
     },
     {
       "asset_id": "SEA-FISHERY-CREEL",
@@ -23063,7 +23119,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场设施"
     },
     {
       "asset_id": "SEA-FISHERY-BAIT-TABLE",
@@ -23089,7 +23146,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场设施"
     },
     {
       "asset_id": "SEA-FISHERY-BUOY",
@@ -23115,7 +23173,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场水面组件"
     },
     {
       "asset_id": "SEA-FISHERY-MARKER-BUOY",
@@ -23141,7 +23200,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场水面组件"
     },
     {
       "asset_id": "SEA-FISHERY-NET-PANEL",
@@ -23167,7 +23227,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场水面组件"
     },
     {
       "asset_id": "SEA-FISHERY-NET-CORNER",
@@ -23193,7 +23254,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。"
+      "note": "独立组件源/优化派生/真实运行验收通过；原始参考来源权属另记pending。",
+      "category_label": "渔场水面组件"
     },
     {
       "asset_id": "SEA-FISHERY-FISH",
@@ -23217,7 +23279,8 @@
       "water_layer": "amphibious",
       "water_layer_role": "part",
       "optimization_manifest": "art_source/scenes/wild_fishery/v001/export/v001/optimization_manifest.json",
-      "note": "2026-11-02按用户要求退出正式渔场装配，改用既有彩色海面鱼群；原源、独立包和导出保留历史证据，禁止据源清单自动重建回灌。"
+      "note": "2026-11-02按用户要求退出正式渔场装配，改用既有彩色海面鱼群；原源、独立包和导出保留历史证据，禁止据源清单自动重建回灌。",
+      "category_label": "渔场动物"
     },
     {
       "asset_id": "SEA-FISHERY-ASSEMBLY",
@@ -23241,7 +23304,8 @@
       "building_class": "above_water",
       "water_layer": "amphibious",
       "water_layer_role": "entity",
-      "note": "正式TSCN拥有11类64个设施实例；源12类78实例作为历史制作证据保留，鱼群与收获点由zone1独立装配。docs/development/2026-11-02_fishery_production.md"
+      "note": "正式TSCN拥有11类64个设施实例；源12类78实例作为历史制作证据保留，鱼群与收获点由zone1独立装配。docs/development/2026-11-02_fishery_production.md",
+      "category_label": "渔场总成"
     },
     {
       "asset_id": "SEA-SCENE-ORF-BUILDING-SHELL",
@@ -25652,17 +25716,18 @@
       "asset_id": "SEA-SCENE-ORF2-COOP",
       "name": "蓝色空鸡舍",
       "domain": "scenes",
-      "stage": "source_verified_runtime_pending",
-      "source": "art_source/scenes/ocean_rooftop_farm/v003/component_packages/coop/coop.blend",
-      "source_sha256": "1d83790b6da30c4eb3b5ab4566d1f23cc58400016dda66f0d12acc5262a686d2",
-      "manifest": "art_source/scenes/ocean_rooftop_farm/v003/component_packages/coop/asset_manifest.json",
-      "version": "v003",
-      "runtime_path": null,
-      "prefab": null,
+      "stage": "runtime_integrated_rights_pending",
+      "source": "art_source/scenes/ocean_rooftop_farm/v004/component_packages/coop/coop.blend",
+      "source_sha256": "1165d5888f2918cec79622c334fd1d675bf3a338ee85d6201429495b227f8e37",
+      "manifest": "art_source/scenes/ocean_rooftop_farm/v004/component_packages/coop/asset_manifest.json",
+      "version": "v004",
+      "runtime_path": "godot/assets/models/facilities/rooftop_ranch/components/coop/coop.glb",
+      "prefab": "godot/scenes/components/facilities/rooftop_ranch/coop.tscn",
       "license": "pending_user_reference_rights_review",
       "geometry_fingerprint": "834a62a3891336c19f2d6f1a0d08d516256d13de4519c451c2f6099873af93c4",
       "consumer_features": [
-        "SEA-ASSET"
+        "SEA-ASSET",
+        "SEA-RANCH"
       ],
       "category": "fixture",
       "building_class": "above_water",
@@ -25671,20 +25736,39 @@
       "scope": "scene_local",
       "source_verification": "passed_source_and_skill_verification",
       "verification_pending": [
-        "Godot",
-        "collision",
         "commercial_authorization",
         "final_art_review"
       ],
-      "note": "海上屋顶农场 v003 48组件；厚外挑无草水泥边台、深凹窗、宽主柱、三种破损窗、坡顶高差、不均苔藓及上三层消防梯修订；源级与技能级验证门禁通过。",
+      "note": "小浪鸟屋复用 v004 蓝舍。只核此独立件，楼体沿用 ORF7 v014。",
       "previous_sources": [
         {
           "source": "art_source/scenes/ocean_rooftop_farm/v002/component_packages/coop/coop.blend",
           "source_sha256": "f889595a9f672d43609bc4382ed6665a1a08065f1dbc81d8f33cd75ce97413a4",
           "manifest": "art_source/scenes/ocean_rooftop_farm/v002/component_packages/coop/asset_manifest.json",
           "version": "v002"
+        },
+        {
+          "source": "art_source/scenes/ocean_rooftop_farm/v003/component_packages/coop/coop.blend",
+          "source_sha256": "1d83790b6da30c4eb3b5ab4566d1f23cc58400016dda66f0d12acc5262a686d2",
+          "manifest": "art_source/scenes/ocean_rooftop_farm/v003/component_packages/coop/asset_manifest.json",
+          "version": "v003",
+          "stage": "source_verified_runtime_pending",
+          "note": "海上屋顶农场 v003 48组件；厚外挑无草水泥边台、深凹窗、宽主柱、三种破损窗、坡顶高差、不均苔藓及上三层消防梯修订；源级与技能级验证门禁通过。",
+          "verification_pending": [
+            "Godot",
+            "collision",
+            "commercial_authorization",
+            "final_art_review"
+          ]
         }
-      ]
+      ],
+      "optimized": "art_source/scenes/ocean_rooftop_farm/v004/export/v004/coop_optimized.blend",
+      "optimized_sha256": "76b48a0e789cdebc4e77ed070154637b249261cc890e922ccdb013adda377460",
+      "runtime_sha256": "e1fd7aed18abbb2eb85e56797c83d3be95fef176dc186271f1158fe08f5c2a7e",
+      "prefab_sha256": "40dede20b92490155a99872c74578e0bc4522f56dc563922f533c920e3119fdc",
+      "export_manifest": "art_source/scenes/ocean_rooftop_farm/v004/export/v004/export_manifest.json",
+      "category_label": "固定设施",
+      "verification": "docs/development/2026-12-20_home_review.md"
     },
     {
       "asset_id": "SEA-SCENE-ORF2-FENCE",
@@ -64328,7 +64412,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-WALL-5M",
@@ -64419,7 +64505,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-WINDOW-WALL-5M",
@@ -64510,7 +64598,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-DOOR-FRAME-5M",
@@ -64601,7 +64691,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-POST-5M",
@@ -64692,7 +64784,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-BEAM-5M",
@@ -64783,7 +64877,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-RAILING-5M",
@@ -64874,7 +64970,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-STAIRS-5M",
@@ -64965,7 +65063,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-ROOF-SLOPE-5X5",
@@ -65056,7 +65156,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-KIT-ROOF-FLAT-5X5",
@@ -65147,7 +65249,9 @@
           "verification": "docs/development/2026-11-06_building_5m_and_ui.md"
         }
       },
-      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json"
+      "export_manifest": "godot/assets/models/building_kit/construction_v003/export_manifest.json",
+      "category": "structure",
+      "category_label": "建筑结构"
     },
     {
       "asset_id": "SEA-SCENE-SCITY-SEABED",
@@ -65226,7 +65330,7 @@
       "name": "太阳屋周边鱼群变体",
       "domain": "scenes",
       "suite": "sunken_city",
-      "version": "v005",
+      "version": "v006",
       "scope": "scene_local",
       "building_class": null,
       "responsibility": "visual_only",
@@ -65239,7 +65343,7 @@
       "water_layer_role": "none",
       "placement_water_layer": "surface",
       "source": "godot/src/ambient/decorative_fish_school.gd",
-      "source_sha256": "dc458759c239db768400f124a53ff25ed55a453a8cdbaf96c364a09a958c1c2c",
+      "source_sha256": "d3a31b4bef54bb1ad8616a46376a6a06e0b8238f16638e6f791d2596afbdf843",
       "manifest": "art_source/scenes/sunken_city/v005/solar_cabin_fish_schools_manifest.json",
       "stage": "runtime_component_verified",
       "maintenance_status": "runtime_component_verified",
@@ -65295,14 +65399,15 @@
       "actor_collision": false,
       "boat_blocking": false,
       "landing_point": false,
-      "fidelity_verification": "D:/projects/sea-work/sunken_city/v004/import/fidelity_verification.json"
+      "fidelity_verification": "D:/projects/sea-work/sunken_city/v004/import/fidelity_verification.json",
+      "note": " 2026-12-18 随 SEA-DECO-ANIMAL-FISH-SCHOOL v008 改海底鱼网格、3/4/4 条、沉深 0.85–1.6 m。"
     },
     {
       "asset_id": "SEA-DECO-SOLAR-GULLS",
       "name": "太阳屋屋顶海鸥",
       "domain": "scenes",
       "suite": "sunken_city",
-      "version": "v005",
+      "version": "v006",
       "scope": "scene_local",
       "building_class": null,
       "responsibility": "visual_only",
@@ -65315,7 +65420,7 @@
       "water_layer_role": "none",
       "placement_water_layer": "surface",
       "source": "godot/src/ambient/building_gull_flock.gd",
-      "source_sha256": "d051b71fb30102d62be195a8eceb014b8179ce5abac43da7cf5e5ebf68577278",
+      "source_sha256": "b6855b405e8ed76fc755c0630127f1e858bc7f5ae04517cd4401a8e19276bfc0",
       "manifest": "art_source/scenes/sunken_city/v005/solar_cabin_gulls_manifest.json",
       "stage": "runtime_component_verified",
       "maintenance_status": "runtime_component_verified",
@@ -65372,14 +65477,15 @@
       "actor_collision": false,
       "boat_blocking": false,
       "landing_point": false,
-      "fidelity_verification": "D:/projects/sea-work/sunken_city/v004/import/fidelity_verification.json"
+      "fidelity_verification": "D:/projects/sea-work/sunken_city/v004/import/fidelity_verification.json",
+      "note": "v006：海鸥多羽色/多形体/体型分层与轨道高度分层；白天 06–18 点、室内抑制、纯视觉不变。"
     },
     {
       "asset_id": "SEA-DECO-RANCH-GULLS",
       "name": "屋顶牧场海鸥",
       "domain": "scenes",
       "suite": "sunken_city",
-      "version": "v005",
+      "version": "v006",
       "scope": "scene_local",
       "building_class": null,
       "responsibility": "visual_only",
@@ -65392,14 +65498,14 @@
       "water_layer_role": "none",
       "placement_water_layer": "surface",
       "source": "godot/src/ambient/building_gull_flock.gd",
-      "source_sha256": "d051b71fb30102d62be195a8eceb014b8179ce5abac43da7cf5e5ebf68577278",
+      "source_sha256": "b6855b405e8ed76fc755c0630127f1e858bc7f5ae04517cd4401a8e19276bfc0",
       "manifest": "art_source/scenes/sunken_city/v005/rooftop_ranch_gulls_manifest.json",
       "stage": "runtime_component_verified",
       "maintenance_status": "runtime_component_verified",
       "runtime_path": "godot/scenes/decorations/animals/rooftop_ranch_gulls.tscn",
-      "runtime_sha256": "58b97baca1f3e0d81a4259ce73e10fbf6ef46d32a0a8e8f3b48a287466af5bcb",
+      "runtime_sha256": "14092f821152042b28f585030c2a5472d958d1776d5cff5fffd06dc01c5ae4f9",
       "prefab": "godot/scenes/decorations/animals/rooftop_ranch_gulls.tscn",
-      "prefab_sha256": "58b97baca1f3e0d81a4259ce73e10fbf6ef46d32a0a8e8f3b48a287466af5bcb",
+      "prefab_sha256": "14092f821152042b28f585030c2a5472d958d1776d5cff5fffd06dc01c5ae4f9",
       "runtime_integrated": true,
       "runtime_status": "verified",
       "prefab_status": "verified",
@@ -65449,7 +65555,9 @@
       "actor_collision": false,
       "boat_blocking": false,
       "landing_point": false,
-      "fidelity_verification": "D:/projects/sea-work/sunken_city/v004/import/fidelity_verification.json"
+      "fidelity_verification": "D:/projects/sea-work/sunken_city/v004/import/fidelity_verification.json",
+      "note": "v006：海鸥多羽色/多形体/体型分层；altitude 改按世界高度 33 m（修复下沉原点导致的水下假群）。",
+      "category_label": "水面动物装饰"
     },
     {
       "asset_id": "SEA-SCENE-GKS-DECK",
@@ -68052,9 +68160,9 @@
       "asset_id": "SEA-DECO-SCENIC-SEA-FISH",
       "name": "独立海面观赏鱼群摆位",
       "domain": "scenes",
-      "version": "v001",
+      "version": "v002",
       "source": "godot/scenes/decorations/animals/scenic_sea_fish_schools.tscn",
-      "source_sha256": "e0c8f1dc0d499845f2b123c7228d0da59bbc3ce5dfab1f1ba87bc4c1f4ad18b1",
+      "source_sha256": "6a85894e16cbee93806fcc39807abb08bbc7432bdebc44350f71593afac15f81",
       "prefab": "godot/scenes/decorations/animals/scenic_sea_fish_schools.tscn",
       "prefab_sha256": "e0c8f1dc0d499845f2b123c7228d0da59bbc3ce5dfab1f1ba87bc4c1f4ad18b1",
       "runtime_path": "godot/scenes/decorations/animals/scenic_sea_fish_schools.tscn",
@@ -69656,7 +69764,8 @@
       },
       "default_visible_scene_mounted": true,
       "full_integration_pending": true,
-      "building_class": null
+      "building_class": null,
+      "note": "v002：10 群各 3–4 条（共 37 条），沿用 SEA-DECO-ANIMAL-FISH-SCHOOL v008 海底鱼网格、鲜艳双色与沉深 0.85–1.6 m。"
     },
     {
       "asset_id": "SEA-SCENE-RESIDENCE-HARBOR",
@@ -103474,8 +103583,8 @@
         "source_sha256": "f411b22a115620216754d94ac675e414e9a6a6984406b4b55573d05af99e2519",
         "manifest": "art_source/scenes/coffehouse/v002/asset_manifest.json"
       },
-      "runtime_sha256": "b9cf6cafaa85ab64bb3f124da8ce8488cbd8be2ff1eb599fc348be156161bef7",
-      "prefab_sha256": "b9cf6cafaa85ab64bb3f124da8ce8488cbd8be2ff1eb599fc348be156161bef7",
+      "runtime_sha256": "2434395d1fd3f7cf82e7375c63ff3cf0a03f59ee46507ad2a59084e54d145910",
+      "prefab_sha256": "2434395d1fd3f7cf82e7375c63ff3cf0a03f59ee46507ad2a59084e54d145910",
       "runtime_integration": "integrated",
       "runtime_version": "v003",
       "optimization_manifest": "art_source/scenes/coffehouse/v003/export/v003/runtime_export_manifest.json",
@@ -106636,6 +106745,575 @@
       "consumer_features": [
         "SEA-DIVE"
       ]
+    },
+    {
+      "asset_id": "SEA-DECO-TUNNEL-ROOF-GULLS",
+      "name": "隧道楼层区01屋顶大范围鸥群",
+      "domain": "scenes",
+      "version": "v001",
+      "scope": "scene_local",
+      "building_class": null,
+      "responsibility": "visual_only",
+      "category": "surface_animal_decoration",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "placement_water_layer": "surface",
+      "source": "godot/scenes/decorations/animals/tunnel_roof_gulls.tscn",
+      "source_sha256": "82a4a2caf34cdcd8b38d874f7d45412ac555cc1fb2d718341b28900934998029",
+      "manifest": "assets/registry/manifests/scene_components/sea-deco-tunnel-roof-gulls.json",
+      "stage": "runtime_component_verified",
+      "maintenance_status": "runtime_component_verified",
+      "runtime_path": "godot/scenes/decorations/animals/tunnel_roof_gulls.tscn",
+      "runtime_sha256": "82a4a2caf34cdcd8b38d874f7d45412ac555cc1fb2d718341b28900934998029",
+      "prefab": "godot/scenes/decorations/animals/tunnel_roof_gulls.tscn",
+      "prefab_sha256": "82a4a2caf34cdcd8b38d874f7d45412ac555cc1fb2d718341b28900934998029",
+      "runtime_integrated": true,
+      "runtime_status": "verified",
+      "prefab_status": "verified",
+      "runtime_verified": true,
+      "runtime_validation": "sea-fauna_and_visual-sea-fauna_passed",
+      "license": "pending_legacy_provenance_review",
+      "commercial_rights_status": "pending",
+      "reference_rights_verified": false,
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-AMBIENT"
+      ],
+      "verification": [
+        "docs/development/2026-12-18_gull_flocks.md"
+      ],
+      "visual_only": true,
+      "collision": false,
+      "interactive": false,
+      "emission": false,
+      "dependencies": [
+        "godot/src/ambient/building_gull_flock.gd",
+        "godot/src/ambient/bird.gd",
+        "godot/scenes/decorations/animals/bird.tscn"
+      ],
+      "source_provenance": "procedural source reused; no blend fabricated",
+      "navigation": false,
+      "walk": false,
+      "interaction": false,
+      "shoreline": false,
+      "blocks_actor": false,
+      "blocks_water": false,
+      "walkable": false,
+      "has_landing": false,
+      "navigation_obstacle": false,
+      "resource_output": false,
+      "gameplay_state": false,
+      "shoreline_source": false,
+      "walk_areas": false,
+      "landing_points": false,
+      "water_shapes": false,
+      "navigation_obstacles": false,
+      "interactions": false,
+      "production": false,
+      "save_fields": false,
+      "walk_surface": false,
+      "walkable_area": false,
+      "actor_collision": false,
+      "boat_blocking": false,
+      "landing_point": false,
+      "note": "tunnel roof flock: 16 gulls, radius 36x23, world altitude 31.5-38.9"
+    },
+    {
+      "asset_id": "SEA-DECO-HORIZON-GULLS",
+      "name": "远海三方海鸥群",
+      "domain": "scenes",
+      "version": "v001",
+      "scope": "scene_local",
+      "building_class": null,
+      "responsibility": "visual_only",
+      "category": "surface_animal_decoration",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "placement_water_layer": "surface",
+      "source": "godot/scenes/decorations/animals/sea_horizon_gulls.tscn",
+      "source_sha256": "4218800b169da29f1c71e0c121d9f01def6891c7e6b7816330f4cc06a4a742f8",
+      "manifest": "assets/registry/manifests/scene_components/sea-deco-horizon-gulls.json",
+      "stage": "runtime_component_verified",
+      "maintenance_status": "runtime_component_verified",
+      "runtime_path": "godot/scenes/decorations/animals/sea_horizon_gulls.tscn",
+      "runtime_sha256": "4218800b169da29f1c71e0c121d9f01def6891c7e6b7816330f4cc06a4a742f8",
+      "prefab": "godot/scenes/decorations/animals/sea_horizon_gulls.tscn",
+      "prefab_sha256": "4218800b169da29f1c71e0c121d9f01def6891c7e6b7816330f4cc06a4a742f8",
+      "runtime_integrated": true,
+      "runtime_status": "verified",
+      "prefab_status": "verified",
+      "runtime_verified": true,
+      "runtime_validation": "sea-fauna_and_visual-sea-fauna_passed",
+      "license": "pending_legacy_provenance_review",
+      "commercial_rights_status": "pending",
+      "reference_rights_verified": false,
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-AMBIENT"
+      ],
+      "verification": [
+        "docs/development/2026-12-18_gull_flocks.md"
+      ],
+      "visual_only": true,
+      "collision": false,
+      "interactive": false,
+      "emission": false,
+      "dependencies": [
+        "godot/src/ambient/building_gull_flock.gd",
+        "godot/src/ambient/bird.gd",
+        "godot/scenes/decorations/animals/bird.tscn"
+      ],
+      "source_provenance": "procedural source reused; no blend fabricated",
+      "navigation": false,
+      "walk": false,
+      "interaction": false,
+      "shoreline": false,
+      "blocks_actor": false,
+      "blocks_water": false,
+      "walkable": false,
+      "has_landing": false,
+      "navigation_obstacle": false,
+      "resource_output": false,
+      "gameplay_state": false,
+      "shoreline_source": false,
+      "walk_areas": false,
+      "landing_points": false,
+      "water_shapes": false,
+      "navigation_obstacles": false,
+      "interactions": false,
+      "production": false,
+      "save_fields": false,
+      "walk_surface": false,
+      "walkable_area": false,
+      "actor_collision": false,
+      "boat_blocking": false,
+      "landing_point": false,
+      "note": "three distant-sea flocks: north 16, west 14, south 18"
+    },
+    {
+      "asset_id": "SEA-DECO-PASSING-GULL",
+      "name": "偶发掠过的单只海鸥",
+      "domain": "scenes",
+      "version": "v001",
+      "scope": "scene_local",
+      "building_class": null,
+      "responsibility": "visual_only",
+      "category": "surface_animal_decoration",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "placement_water_layer": "surface",
+      "source": "godot/scenes/decorations/animals/passing_gull.tscn",
+      "source_sha256": "f150dfc2a711358b50c75249cd34df19199dc249ddcb8a6afede59e5a0f4069c",
+      "manifest": "assets/registry/manifests/scene_components/sea-deco-passing-gull.json",
+      "stage": "runtime_component_verified",
+      "maintenance_status": "runtime_component_verified",
+      "runtime_path": "godot/scenes/decorations/animals/passing_gull.tscn",
+      "runtime_sha256": "f150dfc2a711358b50c75249cd34df19199dc249ddcb8a6afede59e5a0f4069c",
+      "prefab": "godot/scenes/decorations/animals/passing_gull.tscn",
+      "prefab_sha256": "f150dfc2a711358b50c75249cd34df19199dc249ddcb8a6afede59e5a0f4069c",
+      "runtime_integrated": true,
+      "runtime_status": "verified",
+      "prefab_status": "verified",
+      "runtime_verified": true,
+      "runtime_validation": "sea-fauna_and_visual-sea-fauna_passed",
+      "license": "pending_legacy_provenance_review",
+      "commercial_rights_status": "pending",
+      "reference_rights_verified": false,
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-AMBIENT"
+      ],
+      "verification": [
+        "docs/development/2026-12-18_gull_flocks.md"
+      ],
+      "visual_only": true,
+      "collision": false,
+      "interactive": false,
+      "emission": false,
+      "dependencies": [
+        "godot/src/ambient/building_gull_flock.gd",
+        "godot/src/ambient/bird.gd",
+        "godot/scenes/decorations/animals/bird.tscn"
+      ],
+      "source_provenance": "procedural source reused; no blend fabricated",
+      "navigation": false,
+      "walk": false,
+      "interaction": false,
+      "shoreline": false,
+      "blocks_actor": false,
+      "blocks_water": false,
+      "walkable": false,
+      "has_landing": false,
+      "navigation_obstacle": false,
+      "resource_output": false,
+      "gameplay_state": false,
+      "shoreline_source": false,
+      "walk_areas": false,
+      "landing_points": false,
+      "water_shapes": false,
+      "navigation_obstacles": false,
+      "interactions": false,
+      "production": false,
+      "save_fields": false,
+      "walk_surface": false,
+      "walkable_area": false,
+      "actor_collision": false,
+      "boat_blocking": false,
+      "landing_point": false,
+      "note": "single flyover gull crossing home sky every ~42s for 13s"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-GROVE-DECK",
+      "source_id": "SEA-SCENE-ORF7-GROVE-DECK-SRC-V001",
+      "name": "西侧折梯与避风木台",
+      "domain": "scenes",
+      "category": "structure",
+      "category_label": "建筑结构",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_deck.gd",
+      "source_sha256": "e99897db40a46dc4226e157eeae080b8758ef93f5c9428cffbe72f43a263fbb2",
+      "manifest": "assets/registry/manifests/home/sea-scene-orf7-grove-deck.json",
+      "runtime_path": "godot/src/facilities/grove_deck.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "building_class": "above_water",
+      "classification": {
+        "category": "building",
+        "subcategory": "structure"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-TREE",
+      "source_id": "SEA-DECO-GROVE-TREE-SRC-V001",
+      "name": "砖下旧土、树根、树冠与花床",
+      "domain": "scenes",
+      "category": "flora",
+      "category_label": "植物",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_geometry.gd",
+      "source_sha256": "8d81629e36270382be126458910a32ce5950536a4b5aa7485e06a9e6bd1377b0",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-tree.json",
+      "runtime_path": "godot/src/facilities/grove_geometry.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "flora"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-TRELLIS",
+      "source_id": "SEA-DECO-GROVE-TRELLIS-SRC-V001",
+      "name": "木梯蓝星花与藤蔓",
+      "domain": "scenes",
+      "category": "flora",
+      "category_label": "植物",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_trellis.gd",
+      "source_sha256": "d4f33ccc45f9046dba9378c9469f17a0e22331ea209eaaf4d3111f6d72440360",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-trellis.json",
+      "runtime_path": "godot/src/facilities/grove_trellis.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "flora"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-PORCH",
+      "source_id": "SEA-DECO-GROVE-PORCH-SRC-V001",
+      "name": "晾布、补丁与临海汤桌",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "室内外陈设",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_porch.gd",
+      "source_sha256": "e70b8c38a585a6ee5feeff0990af80898d39013649dd6e6a5c7b0c2abb5fda69",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-porch.json",
+      "runtime_path": "godot/src/facilities/grove_porch.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "furnishing"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-CATS",
+      "source_id": "SEA-DECO-GROVE-CATS-SRC-V001",
+      "name": "漂流猫、木筏和避风窝",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_cats.gd",
+      "source_sha256": "e8791fd8f3f538bb0cc95f63b4a2298880a9e6a6f3c034cbf5de30a8f5016aa5",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-cats.json",
+      "runtime_path": "godot/src/facilities/grove_cats.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-SEABIRDS",
+      "source_id": "SEA-DECO-GROVE-SEABIRDS-SRC-V001",
+      "name": "衔枝白海鸟、巢与雏鸟",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_seabirds.gd",
+      "source_sha256": "51894354aeef86dc4f108c5de23d1250c6f20d8d37cc5114a5ad7a0c4cb59d62",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-seabirds.json",
+      "runtime_path": "godot/src/facilities/grove_seabirds.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-COLONY",
+      "source_id": "SEA-DECO-GROVE-COLONY-SRC-V001",
+      "name": "高枝燕子与低枝金雀",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/grove_colony.gd",
+      "source_sha256": "6a07da3e7ad1fd6bb70220183f90d400023936df9d9a457c8b4bac0e00751a5e",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-colony.json",
+      "runtime_path": "godot/src/facilities/grove_colony.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-GROVE-PET",
+      "source_id": "SEA-DECO-GROVE-PET-SRC-V001",
+      "name": "小浪的停栖和绕飞装配",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/rooftop_pet_view.gd",
+      "source_sha256": "cbfc9f56664666354c95ed517aa15d592eded4b812b788112f751c23cb302667",
+      "manifest": "assets/registry/manifests/home/sea-deco-grove-pet.json",
+      "runtime_path": "godot/src/facilities/rooftop_pet_view.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "uses_asset_ids": [
+        "SEA-SCENE-ORF2-COOP"
+      ]
+    },
+    {
+      "asset_id": "SEA-DECO-FEAST-TABLE",
+      "source_id": "SEA-DECO-FEAST-TABLE-SRC-V001",
+      "name": "四季桌椅、灯笼与浮球雪人",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "室内外陈设",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/season_table.gd",
+      "source_sha256": "ecaefe621e7212f9358a385e6e3814e7bd82972adbf7fbadb48721b1d81c06cc",
+      "manifest": "assets/registry/manifests/home/sea-deco-feast-table.json",
+      "runtime_path": "godot/src/facilities/season_table.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "furnishing"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-FEAST-MENU",
+      "source_id": "SEA-DECO-FEAST-MENU-SRC-V001",
+      "name": "四季菜品与节前摆盘",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "室内外陈设",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/season_menu.gd",
+      "source_sha256": "2b9fbec79c14fbc513baf5d5d5e67e3efb2de3584d87ac6285714574f2b10549",
+      "manifest": "assets/registry/manifests/home/sea-deco-feast-menu.json",
+      "runtime_path": "godot/src/facilities/season_menu.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "furnishing"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-FEAST-GARLANDS",
+      "source_id": "SEA-DECO-FEAST-GARLANDS-SRC-V001",
+      "name": "屋檐至树冠的节庆挂饰",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "室内外陈设",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/facilities/festival_garlands.gd",
+      "source_sha256": "3ea3f1a98622e20d1f91efa78c786edf5563bc30c651659abe5eea96af19a08c",
+      "manifest": "assets/registry/manifests/home/sea-deco-feast-garlands.json",
+      "runtime_path": "godot/src/facilities/festival_garlands.gd",
+      "consumer_features": [
+        "SEA-RANCH"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "furnishing"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-WINTER-BEACONS",
+      "source_id": "SEA-DECO-WINTER-BEACONS-SRC-V001",
+      "name": "引航夜星标与传光",
+      "domain": "scenes",
+      "category": "furnishing",
+      "category_label": "室内外陈设",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/festival_flotilla.gd",
+      "source_sha256": "53c62dc8581b0e3a2e60452b59d0cab511c704f601fee6e35e60f8ccf4a52a56",
+      "manifest": "assets/registry/manifests/home/sea-deco-winter-beacons.json",
+      "runtime_path": "godot/src/ambient/festival_flotilla.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "furnishing"
+      }
+    },
+    {
+      "asset_id": "SEA-DECO-SUMMER-JELLIES",
+      "source_id": "SEA-DECO-SUMMER-JELLIES-SRC-V001",
+      "name": "夏夜发光水母群",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v001",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/summer_jellies.gd",
+      "source_sha256": "9630324fd4297e94a7c1d661ba0da102bfce24e6a73a1355b7ceb26bf582924d",
+      "manifest": "assets/registry/manifests/home/sea-deco-summer-jellies.json",
+      "runtime_path": "godot/src/ambient/summer_jellies.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-20_home_review.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      }
     }
   ]
 }

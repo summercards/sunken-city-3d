@@ -1,0 +1,35 @@
+{
+  "asset_id": "SEA-CHAR-NPC-XIAOMAN",
+  "source_id": "SEA-CHAR-NPC-XIAOMAN-SRC-V001",
+  "name": "小满的常驻角色装配与外观",
+  "domain": "characters",
+  "category": "character_assembly",
+  "category_label": "角色装配",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/npc/npc_world_presenter.gd",
+  "source_sha256": "623d308bf472c06aeed700f8c6dc7719dea01ea18c95fbb9c8a354a935cd8db0",
+  "manifest": "assets/registry/manifests/home/sea-char-npc-xiaoman.json",
+  "runtime_path": "godot/src/npc/npc_world_presenter.gd",
+  "consumer_features": [
+    "SEA-RESIDENT",
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "source_symbol": "GARDENER",
+  "uses_asset_ids": [
+    "SEA-CHAR-NPC-ACTOR-001",
+    "SEA-CHAR-NPC-ACCESSORIES-001"
+  ],
+  "asset_ledger": "assets/registry/ledgers/characters.json#SEA-CHAR-NPC-XIAOMAN",
+  "source_kind": "godot_procedural",
+  "feature_check": "canopy",
+  "dependencies": [
+    "godot/src/npc/coffehouse_barista.gd",
+    "godot/src/npc/npc_actor.gd",
+    "godot/src/npc/npc_interactable.gd",
+    "godot/src/npc/npc_panel.gd",
+    "godot/src/npc/npc_world_ports.gd"
+  ]
+}

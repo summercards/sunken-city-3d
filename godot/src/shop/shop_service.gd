@@ -18,6 +18,7 @@ var _shops: Array = []
 var _catalog_error: String = ""
 var _requests: Dictionary = {}
 var _busy: bool = false
+var _crop_access: Callable
 
 ## 保留 configure(bag)；也可显式注入 Callable，绝不自行模拟原子交换。
 ## content/crops 是纯模块测试端口，入参不会被持有为可写目录。
@@ -33,8 +34,18 @@ func configure(bag: RefCounted, exchange: Callable = Callable(), content: Varian
 	_catalog_error = resolved.reason
 	_requests.clear()
 
+func set_crop_access(query: Callable) -> void:
+	_crop_access = query
+
+func _seed_reason(product: Dictionary) -> String:
+	if not product.has("crop_id") or not _crop_access.is_valid(): return ""
+	return str(_crop_access.call(product.crop_id))
+
 func shops() -> Array:
-	return _shops.duplicate(true)
+	var visible := _shops.duplicate(true)
+	for shop in visible:
+		shop.products = shop.products.filter(func(row): return _seed_reason(row) == "")
+	return visible
 
 ## A plot card and a shop counter use the same catalog; crop IDs aren't product IDs.
 func seed_outlets() -> Dictionary:
@@ -42,12 +53,13 @@ func seed_outlets() -> Dictionary:
 	for shop in _shops:
 		if not shop.enabled: continue
 		for product in shop.products:
-			if product.has("crop_id"):
+			if product.has("crop_id") and _seed_reason(product) == "":
 				result[product.crop_id] = {"id":shop.id, "name":shop.display_name, "product":product.id, "vendor":shop.vendor_npc_id}
 	return result
 
 func product_for(shop_id: String, key: String) -> String:
 	for row in _shop(shop_id).get("products", []):
+		if _seed_reason(row) != "": continue
 		if key == row.id or key == row.item or key == row.get("crop_id"): return row.id
 	return ""
 
@@ -114,6 +126,8 @@ func quote(shop_id: Variant, product_id: Variant, amount: Variant = 1) -> Dictio
 	var product: Dictionary = _product(_shop(shop_id), product_id)
 	if product.is_empty():
 		return {"ok": false, "reason": "未知商品", "max_buy": 0}
+	var lesson := _seed_reason(product)
+	if lesson != "": return {"ok": false, "reason": lesson, "max_buy": 0}
 	var state: Dictionary = inventory_snapshot()
 	if not state.ok:
 		return {"ok": false, "reason": state.reason, "max_buy": 0}
@@ -158,6 +172,7 @@ func shop_snapshot(shop_id: Variant) -> Dictionary:
 	var shop: Dictionary = _shop(shop_id)
 	var rows: Array = []
 	for product in shop.products:
+		if _seed_reason(product) != "": continue
 		var row: Dictionary = product.duplicate(true)
 		var estimate: Dictionary = quote(shop_id, product.id)
 		row["max_buy"] = estimate.get("max_buy", 0)

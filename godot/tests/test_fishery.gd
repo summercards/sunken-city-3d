@@ -37,10 +37,10 @@ func run() -> void:
 	main.world_clock.paused = true
 	main.weather_service.paused = true
 	main.weather_service.set_weather("clear")
-	main.title_camera.begin(main.cam)
-	main.title_camera.finish(main.cam)
-	main._enter_game()
-	for i in 60: await process_frame
+	main.set_process(false)
+	main.set_physics_process(false)
+	main.boat.set_process(false)
+	for i in 3: await physics_frame
 	economy = root.get_node("Economy")
 
 	# --- 默认未升级 ---
@@ -48,11 +48,24 @@ func run() -> void:
 	check(str(economy.fishery.reason()).contains("木板"), "locked reason names the missing wood")
 	check(main.trade_board.label=="渔场 · 待建", "board advertises only fishery construction before upgrading")
 
+	# 新旅程要先遇到阿海，绕过界面调用升级命令也会被拒绝。
+	main.journey.begin_new_journey()
+	check(not main.trade_board.visible, "hide the board before greeting Ahai")
+	check(main._upgrade_fishery().get("blocked") == main.journey.lock_reason("fishery") and not economy.fishery.unlocked, "new journey blocks the upgrade before meeting Ahai")
+	check(main.journey.unlock_for_npc("npc_ji_chen").has("fishery"), "Ahai unlocks the fishery tutorial")
+	check(main.trade_board.visible, "Ahai reveals the board")
+
 	# --- 入口长在木牌的气泡上 ---
-	main.actor_controller.disembark.execute(main.actor_controller, main._current_landing().stand_position())
-	main.actor_controller.reconcile_mode(0)
-	main.player.global_position = main.trade_board.global_position + Vector3(0, 0, 1.2)
-	main._reach_cache.clear()
+	var landing: Node3D = main._zone_nodes.zone1.landing_point("salvage")
+	root.get_node("GameState").enter_zone("zone1")
+	root.get_node("GameState").landing_id = "salvage"
+	var park: Marker3D = landing.get_node("BoatPark")
+	main.boat.place_at(park.global_position, park.global_rotation.y)
+	var stand := Vector3(main.trade_board.global_position.x, landing.stand_position().y, main.trade_board.global_position.z + 0.65)
+	main.actor_controller.restore_pose({"mode":0, "player":[stand.x,stand.y,stand.z]})
+	main.interactor.set_interaction_context("shore")
+	await physics_frame
+	check(main._land_reach_reason(main.trade_board) == "", "player is inside the construction board trigger")
 	main._open_spot_bubbles(main.trade_board)
 	await process_frame
 	var labels := bubble_labels()
@@ -72,7 +85,7 @@ func run() -> void:
 	# --- 差一份也不行（边界）---
 	economy.inventory.set_count("wood", 100)
 	economy.inventory.set_count("fish", 49)
-	check(economy.fishery.reason() != "", "99+1 fish boundary is still refused")
+	check(economy.fishery.reason() != "", "49 fish boundary is still refused")
 	economy.inventory.set_count("fish", 50)
 	check(economy.fishery.reason() == "", "exact cost satisfies the requirement")
 
@@ -87,6 +100,7 @@ func run() -> void:
 	var result: Dictionary = main._upgrade_fishery()
 	check(result.get("event", "") == "fishery_unlocked", "upgrade succeeds " + str(result))
 	check(economy.fishery.unlocked, "station is now a fishery")
+	check(main.journey.task_done("fishery"), "building completes Ahai’s introductory task")
 	check(economy.count("wood") + economy.warehouse.count("wood") == 0, "100 boards are consumed")
 	check(economy.count("fish") == 0, "50 fish are consumed")
 	check(not main.trade_board.visible and main._fishery_harvest.visible, "upgraded board is replaced by the harvest interaction")
@@ -95,10 +109,19 @@ func run() -> void:
 	await shot("res://outputs/fishery-upgraded.png")
 
 	# --- 存档往返 ---
+	var dock: Vector3 = landing.stand_position()
+	main.actor_controller.restore_pose({"mode":0,"player":[dock.x,dock.y,dock.z]})
+	await physics_frame
+	await physics_frame
 	var written: Dictionary = preload("res://src/save/save_game.gd").write("user://fishery.json", main)
-	check(written.get("ok", false), "save writes the fishery record")
+	check(written.get("ok", false), "save writes the fishery record " + str(written.get("reason","")))
 	var saved: Dictionary = preload("res://src/save/save_game.gd").read("user://fishery.json")
 	check(saved.get("ok", false) and bool(saved.snapshot.economy.fishery.unlocked), "saved snapshot marks the fishery")
+	if not saved.ok:
+		main.queue_free()
+		await process_frame
+		quit(1)
+		return
 	economy.fishery.from_dict({"version": 1, "unlocked": false})
 	check(not economy.fishery.unlocked, "fixture resets the live flag")
 	check(preload("res://src/save/save_game.gd").restore(main, saved.snapshot).get("ok", false), "restore applies the fishery")

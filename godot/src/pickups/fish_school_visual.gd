@@ -100,6 +100,8 @@ static func sync_ripple(node: MeshInstance3D, water: MeshInstance3D, time: float
 	if water != null:
 		mat.set_shader_parameter("ocean_waves", water.ocean_waves)
 		mat.set_shader_parameter("wave_scale", water.wave_scale)
+		if water.has_method("set_sea_state"):
+			mat.set_shader_parameter("sea_spectrum", water.sea_spectrum)
 
 
 ## 点击锚点相对本节点原点（水面）的竖直下沉量（米）：整群黑影的几何中心。

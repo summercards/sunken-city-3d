@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ambient/building_gull_flock.gd" id="gull"]
+
+[node name="PassingGull" type="Node3D"]
+script = ExtResource("gull")
+flyover = true
+count = 1
+path_start = Vector3(-78, 29, 36)
+path_end = Vector3(74, 33, 12)
+path_seconds = 13.0
+path_interval = 42.0
+path_delay = 7.0
+path_sway = 2.6
+plumage_order = PackedStringArray("white", "silver")
+shape_order = PackedStringArray("glider")
+size_min = 1.15
+size_max = 1.15
+flock_seed = 91
+asset_id = "SEA-DECO-PASSING-GULL"
+instance_id = "surface/gull/flock/passing_gull"
+metadata/visual_only = true
+metadata/water_layer = "surface"
+metadata/water_layer_role = "none"
+metadata/owner_scope = "home_harbor_overhead_pass"

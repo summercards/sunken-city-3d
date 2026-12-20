@@ -83,6 +83,7 @@ func run() -> void:
 	main._autosave_on = false
 	for i in 10: await process_frame
 	main._place_new_traveler()
+	main.journey.begin_new_journey()
 	main.world_clock.paused = true
 	var profile: Dictionary = main.avatar_profile.query()
 	profile.name = "青苗"
@@ -106,6 +107,7 @@ func run() -> void:
 		economy.daily.observe(main.world_clock.query())
 		await process_frame
 	check(f.harvest(plot).get("event")=="harvested" and p.has_mail("soil") and p.has_mail("gear"),"收成到缺泥和初级装备")
+	check(f.available_crops().has("pumpkin") and p.has_mail("squash") and not f.available_crops().has("tomato"),"豆豆和第一茬收成教会南瓜")
 	# Branch from the same harvest to exercise the physical handoff without opening any mail.
 	var before_delivery := "user://tide-harvest.json"
 	check(main.save_game(before_delivery,true).ok,"保留收菜分支")
@@ -133,10 +135,12 @@ func run() -> void:
 		await process_frame
 		if p.to_dict().delivered: break
 	check(p.to_dict().delivered and not p.to_dict().read.has("order") and bag.count("vegetable")==1 and bag.count("coins")==92 and bag.count("parts")==1,"箱边交菜不用读信")
+	check(f.available_crops().has("tomato"),"交菜后知道番茄种法")
 	check(not p.act("deliver").ok,"两路只结一次")
 	for i in 12: await process_frame
 	check(main.load_game(before_delivery).ok and bag.count("vegetable")==2,"重回收菜现场")
 	await process_frame
+	check(not f.available_crops().has("tomato"),"切回首单前的档位时不串种法")
 	var unread: int = p.unread()
 	await tap(KEY_L)
 	box.select_message("order")
@@ -153,6 +157,10 @@ func run() -> void:
 	await tap(KEY_ESCAPE); await tap(KEY_ESCAPE)
 	check(not box.visible and not main.input_blocked(),"退出还权")
 	bag.add("nutrient_mud",2)
+	check(not main.journey.has_plan(),"有泥不等于从海里带回过图纸")
+	main.dive.catch_returned.emit([{"id":"nutrient_mud","count":1}])
+	main.dive.catch_returned.emit([{"id":"nutrient_mud","count":1}])
+	check(main.journey.has_plan() and p.to_dict().sequence.count("plan_salt")==1,"成功返航只留一张图")
 	check(f.enrich(plot).has("blocked"),"空地不能用")
 	f.plant(plot,"lettuce")
 	check(f.enrich(plot).get("days")==2 and f.is_dry(plot),"少一天但不会自动浇水")

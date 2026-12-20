@@ -37,6 +37,17 @@ TESTS = {
     'dive-progression': ('tests/test_dive_progression.gd', r'\[dive-progression\] [1-9]\d* checks, 0 failures'),
     'keepsake-buyer': ('tests/test_keepsake_buyer.gd', r'\[keepsake-buyer\] [1-9]\d* checks, 0 failures'),
     'tide-post': ('tests/test_tide_post.gd', r'\[tide-post\] [1-9]\d* checks, 0 failures'),
+    'grove-season': ('tests/test_grove_season.gd', r'\[grove-season\] [1-9]\d* checks, 0 failures'),
+    'grove-deck': ('tests/test_grove_deck.gd', r'\[grove-deck\] [1-9]\d* checks, 0 failures'),
+    'canopy': ('tests/test_canopy.gd', r'\[canopy\] [1-9]\d* checks, 0 failures'),
+    'season-festivals': ('tests/test_season_festivals.gd', r'\[seasons\] [1-9]\d* checks, 0 failures'),
+    'visual-four-seasons': ('tools/record_four_seasons.gd', r'\[year-film\] [1-9]\d* checks, 0 failures'),
+    'visual-canopy': ('tools/record_canopy.gd', r'\[canopy-film\] [1-9]\d* checks, 0 failures'),
+    'home-projects': ('tests/test_home_projects.gd', r'\[home-projects\] [1-9]\d* checks, 0 failures'),
+    'visual-home-projects-video': ('tools/record_home_projects.gd', r'\[home-projects-video\] [1-9]\d* checks, 0 failures'),
+    'ranch-life': ('tests/test_ranch_life.gd', r'\[ranch-life\] [1-9]\d* checks, 0 failures'),
+    'visual-ranch-life-video': ('tools/record_ranch_life.gd', r'\[ranch-video\] [1-9]\d* checks, 0 failures'),
+    'journey': ('tests/test_journey_progress.gd', r'\[journey\] [1-9]\d* checks, 0 failures'),
     'keepsake-repair': ('tests/test_keepsake_repair.gd', r'\[keepsake-repair\] [1-9]\d* checks, 0 failures'),
     'keepsake-gifts': ('tests/test_keepsake_gifts.gd', r'\[keepsake-gifts\] [1-9]\d* checks, 0 failures'),
     'ninth-picture': ('tests/test_ninth_picture.gd', r'\[ninth-picture\] [1-9]\d* checks, 0 failures'),
@@ -48,6 +59,7 @@ TESTS = {
     'visual-seabed-polish-video': ('tools/record_seabed_polish.gd', r'\[seabed-polish-video\] [1-9]\d* checks, 0 failures'),
     'visual-story-opening-video': ('tools/record_story_opening.gd', r'\[story-opening-video\] [1-9]\d* checks, 0 failures'),
     'visual-story-duals-video': ('tools/record_story_duals.gd', r'\[story-duals-video\] [1-9]\d* checks, 0 failures'),
+    'visual-journey-unlock-video': ('tools/record_journey_unlock.gd', r'\[journey-video\] [1-9]\d* checks, 0 failures'),
     'dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'visual-dive-control': ('tests/test_dive_control.gd', r'\[dive-control\] \d+ checks, 0 failures'),
     'reef-clearance': ('tools/reef_clearance.gd', r'\[reef-clearance\] ok'),
@@ -112,6 +124,10 @@ TESTS = {
     'visual-shop-sightline': ('tools/capture_shop_sightline.gd', r'\[shop-sightline-render\] \d+ checks, 0 failures'),
     'gift-kiosk-interior': ('tests/test_gift_kiosk_interior.gd', r'\[gift-kiosk-interior\] \d+ checks, 0 failures'),
     'visual-gift-kiosk-interior': ('tools/capture_gift_kiosk_interior.gd', r'\[gift-kiosk-interior-render\] \d+ checks, 0 failures'),
+    'sea-weather': ('tests/test_sea_weather.gd', r'\[sea-weather\] [1-9]\d* checks, 0 failures'),
+    'visual-sea-weather': ('tools/record_sea_weather.gd', r'\[sea-weather-film\] [1-9]\d* checks, 0 failures'),
+    'offshore-grid': ('tests/test_offshore_grid.gd', r'\[offshore-grid\] [1-9]\d* checks, 0 failures'),
+    'visual-offshore': ('tools/record_offshore.gd', r'\[offshore-video\] [1-9]\d* checks, 0 failures'),
     'dive-maps': ('tests/test_dive_maps.gd', r'\[dive-maps\] \d+ checks, 0 failures'),
     'visual-dive-maps': ('tests/test_dive_maps.gd', r'\[dive-maps\] \d+ checks, 0 failures'),
     'roof-reveal-component': ('tests/test_roof_reveal_component.gd', r'\[roof-reveal-component\] \d+ checks, 0 failures'),
@@ -128,6 +144,9 @@ TESTS = {
     'visual-scenic-fish-distribution': ('tools/capture_scenic_fish_distribution.gd', r'\[scenic-fish-render\] \d+ checks, 0 failures'),
     'sea-fauna': ('tests/test_sea_fauna.gd', r'\[sea-fauna\] \d+ checks, 0 failures'),
     'visual-sea-fauna': ('tools/capture_sea_fauna.gd', r'\[sea-fauna-render\] \d+ checks, 0 failures'),
+    'visual-surface-fish-video': ('tools/record_surface_fish.gd', r'\[surface-fish-video\] [1-9]\d* checks, 0 failures'),
+    'visual-gull-flocks-video': ('tools/record_gull_flocks.gd', r'\[gull-video\] [1-9]\d* checks, 0 failures'),
+    'visual-surface-ripple-off-video': ('tools/record_surface_ripple_off.gd', r'\[surface-ripple-off-video\] [1-9]\d* checks, 0 failures'),
     'visual-sunken-seabed': ('tools/capture_sunken_seabed.gd', r'\[sunken-seabed-render\] \d+ checks, 0 failures'),
     'sunken-city': ('tests/test_sunken_city.gd', r'\[sunken-city\] \d+ checks, 0 failures'),
     'visual-sunken-city': ('tools/capture_sunken_city.gd', r'\[sunken-city-render\] \d+ checks, 0 failures'),
@@ -1146,7 +1165,7 @@ def main():
                 cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
-                cmd += ['--fixed-fps', '24' if name in ('visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-story-opening-video', 'visual-story-duals-video') else '60']
+                cmd += ['--fixed-fps', '24' if name in ('visual-sea-weather', 'visual-offshore', 'visual-tideward', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-story-opening-video', 'visual-story-duals-video', 'visual-surface-fish-video', 'visual-gull-flocks-video', 'visual-surface-ripple-off-video', 'visual-journey-unlock-video', 'visual-ranch-life-video', 'visual-home-projects-video', 'visual-canopy', 'visual-four-seasons') else '60']
         if args.compile_only and name == 'editor-workshop-surface':
             cmd = [exe, '--headless', '--path', str(project), '--check-only', '--script', 'res://addons/building_workshop/surface_paint_verification.gd']
             marker = r'Godot Engine v'
@@ -1170,7 +1189,7 @@ def main():
             cmd.append('--')
         if name in ('ninth-picture', 'ninth-picture-seed', 'ninth-picture-restart'):
             cmd += ['--nosave', '--picture-phase=' + name]
-        if name in ('visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-seabed-polish-video', 'visual-story-opening-video', 'visual-story-duals-video'):
+        if name in ('visual-sea-weather', 'visual-offshore', 'visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-seabed-polish-video', 'visual-story-opening-video', 'visual-story-duals-video', 'visual-surface-fish-video', 'visual-gull-flocks-video', 'visual-surface-ripple-off-video', 'visual-journey-unlock-video', 'visual-ranch-life-video', 'visual-home-projects-video', 'visual-canopy', 'visual-four-seasons'):
             if '--' not in cmd: cmd.append('--')
             cmd.append('--nosave')
         if name == 'build-attachment-library':

@@ -1,0 +1,36 @@
+{
+  "asset_id": "SEA-DECO-FEAST-GARLANDS",
+  "source_id": "SEA-DECO-FEAST-GARLANDS-SRC-V001",
+  "name": "屋檐至树冠的节庆挂饰",
+  "domain": "scenes",
+  "category": "furnishing",
+  "category_label": "室内外陈设",
+  "version": "v001",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/facilities/festival_garlands.gd",
+  "source_sha256": "3ea3f1a98622e20d1f91efa78c786edf5563bc30c651659abe5eea96af19a08c",
+  "manifest": "assets/registry/manifests/home/sea-deco-feast-garlands.json",
+  "runtime_path": "godot/src/facilities/festival_garlands.gd",
+  "consumer_features": [
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-20_home_review.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "furnishing"
+  },
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-FEAST-GARLANDS",
+  "source_kind": "godot_procedural",
+  "feature_check": "visual-four-seasons",
+  "dependencies": [
+    "godot/src/facilities/grove_deck.gd",
+    "godot/src/facilities/grove_foliage.gdshader",
+    "godot/src/facilities/grove_geometry.gd",
+    "godot/src/facilities/grove_trellis.gd",
+    "godot/src/facilities/grove_view.gd"
+  ]
+}

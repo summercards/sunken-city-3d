@@ -172,10 +172,14 @@ func _process(delta: float) -> void:
 		var stern: Vector3 = water_surface.sample_surface(center - f * 2.0)
 		var port: Vector3 = water_surface.sample_surface(center - side * 1.0)
 		var starboard: Vector3 = water_surface.sample_surface(center + side * 1.0)
-		var response := 1.0 - exp(-5.0 * delta)
-		_visual_heave = lerpf(_visual_heave, (bow.x + stern.x + port.x + starboard.x) * 0.25, response)
-		_wave_pitch = lerpf(_wave_pitch, atan2(bow.x - stern.x, 4.0), response)
-		_wave_roll = lerpf(_wave_roll, atan2(starboard.x - port.x, 2.0), response)
+		# Follow the water under the hull, without lifting the navigation body.
+		# The central sample keeps a short crest from cutting through the seat.
+		var keel: Vector3 = water_surface.sample_surface(center)
+		var draft := (bow.x + stern.x + port.x + starboard.x + 2.0 * keel.x) / 6.0
+		var response := 1.0 - exp(-10.0 * delta)
+		_visual_heave = lerpf(_visual_heave, draft, 1.0 - exp(-18.0 * delta))
+		_wave_pitch = lerpf(_wave_pitch, clampf(atan2(bow.x - stern.x, 4.0), -0.31, 0.31), response)
+		_wave_roll = lerpf(_wave_roll, clampf(atan2(starboard.x - port.x, 2.0), -0.34, 0.34), response)
 	else:
 		_visual_heave = sin(now * 2.1) * 0.065
 	if model == null:
@@ -183,17 +187,18 @@ func _process(delta: float) -> void:
 	_animate_oars(delta)
 	if not manual_drive:
 		# 停泊时轻轻摇（浪），航行时收平。
-		model.rotation.z = lerp(model.rotation.z, _wave_roll, clamp(delta * 5.0, 0.0, 1.0))
-		model.rotation.x = lerp(model.rotation.x, _wave_pitch, clamp(delta * 5.0, 0.0, 1.0))
-		model.rotation.y = lerp(model.rotation.y, 0.0, clamp(delta * 4.0, 0.0, 1.0))
-		model.position.y = lerp(model.position.y, _visual_heave, clamp(delta * 4.0, 0.0, 1.0))
+		var settle := 1.0 - exp(-13.0 * delta)
+		model.rotation.z = lerpf(model.rotation.z, _wave_roll, settle)
+		model.rotation.x = lerpf(model.rotation.x, _wave_pitch, settle)
+		model.rotation.y = lerpf(model.rotation.y, 0.0, 1.0 - exp(-4.0 * delta))
+		model.position.y = _visual_heave
 	else:
 		# 航行：船身向转弯内侧倾、随每桨左右轻摆、桨频带一点点上下起伏。
 		var bank := clampf(-_turn_rate * 0.22, -0.09, 0.09)
 		model.rotation.z = lerp(model.rotation.z, _wave_roll + bank + sin(_stroke) * 0.012,
-			clamp(delta * 6.0, 0.0, 1.0))
+			1.0 - exp(-13.0 * delta))
 		model.rotation.x = lerp(model.rotation.x, _wave_pitch - 0.012 + sin(_stroke * 2.0) * 0.008,
-			clamp(delta * 6.0, 0.0, 1.0))
+			1.0 - exp(-13.0 * delta))
 		model.rotation.y = sin(_stroke) * 0.018
 		model.position.y = (_visual_heave) + sin(_stroke * 2.0) * 0.012
 

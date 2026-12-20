@@ -17,6 +17,10 @@ extends Node2D
 ## 半透明纸来冒充；云量仍然通过 `WeatherService.query()` 公开给装配层，
 ## 需要时由 `DaylightRig` 作为参数吃进去，而不是在屏幕层私自动手。
 
+var volume: MultiMeshInstance3D
+var _rain_mat: ShaderMaterial
+var _drift := Vector3.ZERO
+var _breeze := Vector2.ZERO
 var daylight := 1.0
 var rain := 0.0
 var clouds := 0.0
@@ -31,10 +35,38 @@ var _queue_redraw_count := 0
 func _ready() -> void:
 	set_process(false)
 
+## Production rendering is depth-tested in the surface world. The standalone
+## presenter retains the lightweight 2D fallback for isolated UI previews.
+func mount_surface(host: Node3D, level: float) -> void:
+	if is_instance_valid(volume): return
+	volume = MultiMeshInstance3D.new()
+	volume.name = "SeaRain"
+	volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	volume.visible = false
+	var mesh := MultiMesh.new()
+	mesh.transform_format = MultiMesh.TRANSFORM_3D
+	mesh.mesh = QuadMesh.new()
+	mesh.instance_count = 11520
+	# The shader distributes INSTANCE_ID over a camera-relative volume.
+	# Use a single draw even when the boat has moved off the coastal chart.
+	mesh.custom_aabb = AABB(Vector3(-4096, -512, -4096), Vector3(8192, 1024, 8192))
+	for i in mesh.instance_count:
+		mesh.set_instance_transform(i, Transform3D.IDENTITY)
+	volume.multimesh = mesh
+	_rain_mat = ShaderMaterial.new()
+	_rain_mat.shader = preload("res://shaders/sea_rain.gdshader")
+	_rain_mat.set_shader_parameter("sea_level", level)
+	volume.material_override = _rain_mat
+	host.add_child(volume)
+
 func advance_time(delta: float) -> void:
 	if not is_finite(delta) or delta < 0.0: return
 	_external_time = true
 	elapsed += delta
+	if _rain_active and is_instance_valid(volume):
+		_drift += Vector3(_breeze.x, -15.0, _breeze.y) * delta
+		_drift = _drift.posmodv(Vector3(50, 46, 50))
+		_rain_mat.set_shader_parameter("drift", _drift)
 
 func present(clock: Dictionary, weather: Dictionary, underwater: bool, simulation_delta: float = -1.0) -> void:
 	daylight = float(clock.daylight)
@@ -48,6 +80,15 @@ func present(clock: Dictionary, weather: Dictionary, underwater: bool, simulatio
 	if simulation_delta >= 0.0 and is_finite(simulation_delta):
 		advance_time(simulation_delta)
 	_rain_active = rain_visible
+	if is_instance_valid(volume):
+		volume.visible = rain_visible
+		if rain_visible:
+			var direction: Vector2 = weather.get("wind_dir", Vector2.LEFT)
+			_breeze = direction * (float(weather.get("wind", 0.3)) * 10.0)
+			_rain_mat.set_shader_parameter("density", rain)
+			_rain_mat.set_shader_parameter("breeze", _breeze)
+			_rain_mat.set_shader_parameter("light_level", clampf(daylight, 0.0, 1.0))
+		return
 	set_process(rain_visible)
 	if was_visible != rain_visible:
 		_request_redraw()

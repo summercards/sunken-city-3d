@@ -27,7 +27,7 @@ func _ready() -> void:
 	var paper:=StyleBoxEmpty.new()
 	status.add_theme_stylebox_override("panel",paper)
 	var body:=VBoxContainer.new();body.add_theme_constant_override("separation",8);status.add_child(body)
-	clock_label=_label("1月1日 07:00 · 晴",26,Color.WHITE);body.add_child(clock_label)
+	clock_label=_label("第1年 春1日 07:00 · 晴",26,Color.WHITE);body.add_child(clock_label)
 	var wallet:=HBoxContainer.new();wallet.add_theme_constant_override("separation",12);body.add_child(wallet)
 	balance=_label("瓶盖 80",28,Color.WHITE);wallet.add_child(balance)
 	var bag:=HBoxContainer.new();bag.add_theme_constant_override("separation",12);body.add_child(bag)

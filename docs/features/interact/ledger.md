@@ -401,3 +401,29 @@ R31：停船、松键后才显示可执行的 E 上岸；相反键同时按着�
 | SEA-INTERACT-R40 | 方向键与 Tab 可到下沿，Page Up / Down 只滚小记正文，Esc 按当前层返回。居民使用 HUD 下方既有遮挡，鼠标点右下角 × 结束整场会面。旧回调、跨人、回信返回与输入去重见 `npc-profile-ui` 1524/0、`npc-visits` 736/0、`npc-conversation` 646/0。 |
 
 [交谈流程、复拍与验收范围](../../development/2026-12-14_resident_chat.md)
+
+<a id="npc-ownership-20261219"></a>
+## 2026-12-19 · NPC 独立于建筑
+
+接 [SEA-INTERACT-R41](spec.md#npc-ownership-20261219)。
+
+| 对应设计条款 | 实施与边界 | 验证 |
+|---|---|---|
+| SEA-INTERACT-R41 | CoffehouseGameplay 接收阿汐，复用角色下的 TalkInteraction。站点失效时收起对白，交互前核对回调仍有效。 | coffehouse-gameplay 181/0，visual-coffehouse 81/0，补拍 57/0，均退出 0。见[实拍记录](../../development/2026-12-19_npc_ownership.md)。 |
+
+## 2026-12-19 · 咖啡屋入座与换座
+
+接 [SEA-INTERACT-R42](spec.md#coffee-seats-20261219)。[实测与录像](../../development/2026-12-19_coffee_seats.md)
+
+| 对应设计条款 | 实施与边界 | 验证 |
+|---|---|---|
+| SEA-INTERACT-R42 | 在行走和减速时单独查询四席，停稳沿用既有选座。双席可用时提示 Q，E 与近距图标共用判定。入座后须松开原方向键才能再起身。隐藏过场在进树就绪时关闭输入与镜头更新。 | coffehouse-gameplay 206/0，interactor-action-target 93/0，过场与咖啡屋对白输入 6/0，均退出 0。通用采集点数量基线见记录。 |
+
+补充 SEA-INTERACT-R42。实窗检查第一和第四席走近过程的 22 帧，要求提示可见、写明坐下且目标正确。最终 coffehouse-gameplay 207/0、visual-coffehouse 103/0，均退出 0。
+
+<a id="night-cafe-20261219"></a>
+## 2026-12-19 · 咖啡屋接待时间和起身
+
+| 对应设计条款 | 实施与边界 | 证据 |
+|---|---|---|
+| SEA-INTERACT-R43 | `coffehouse_gameplay.gd` 在选座和执行时都判断营业时间，`main.gd` 显示打烊提示。保留四席收步、点击、切换和站位净空规则。 | coffehouse-gameplay、visual-coffehouse。[实测与限制](../../development/2026-12-19_night_cafe.md) |

@@ -1,16 +1,25 @@
 {
   "asset_id": "SEA-UI-HOMECOMING-001",
   "asset_ledger": "assets/registry/ledgers/ui.json#SEA-UI-HOMECOMING-001",
-  "version": "v003",
+  "version": "v004",
   "source": "godot/assets/textures/onboarding/last_ferry.png",
   "source_version": "v002",
   "derived_atlas": {
     "path": "godot/assets/textures/onboarding/last_ferry_layers.png",
     "sha256": "98887cdbaa62f594a6c9e172f666241f7ebb0a6b46b5874b4b0d8823b00da152",
-    "size_px": [1536, 1360],
+    "size_px": [
+      1536,
+      1360
+    ],
     "bytes": 1908003,
     "source_type": "Local raster extraction from v002 with Pillow; matching background repairs and translucent shadows. No new model generation.",
-    "pieces": ["five rain cutouts", "sealed envelope", "upper cloud", "sunlit cloud", "four-blade rotor"],
+    "pieces": [
+      "five rain cutouts",
+      "sealed envelope",
+      "upper cloud",
+      "sunlit cloud",
+      "four-blade rotor"
+    ],
     "license": "inherits source; commercial rights pending"
   },
   "source_type": "Generated cut-paper illustration, Seedream 5.5, 2026-12-14. Two original text-free panels with paper grain, cut edges and layered shadows; no external reference image.",
@@ -18,16 +27,22 @@
   "license": "commercial rights pending",
   "consumer": "godot/src/onboarding/dream_paper.gd",
   "text_overlay": "godot/src/onboarding/dream_art.gd",
-  "size_px": [2048, 2304],
+  "size_px": [
+    2048,
+    2304
+  ],
   "stage": "runtime_verified_license_pending",
-  "verification": "docs/development/2026-12-14_papercut.md",
+  "verification": "docs/development/2026-12-17_dream_layers.md",
   "feature_ledger": "docs/features/onboarding/ledger.md",
   "history": [
     {
       "version": "v001",
       "source_type": "Generated raster comic, Seedream 5.5, 2026-12-14. Two original text-free panels in a single image; no external reference image.",
       "sha256": "4ce71a24a00054352c197565e793da89b314a1f601cf302b6b0df95dce1afb9a",
-      "size_px": [2048, 2304],
+      "size_px": [
+        2048,
+        2304
+      ],
       "license": "commercial rights pending",
       "stage": "runtime_verified_license_pending",
       "verification": "docs/development/2026-12-14_morning.md"
@@ -37,10 +52,169 @@
       "source_type": "Generated cut-paper illustration, Seedream 5.5, 2026-12-14. Two original text-free panels with paper grain, cut edges and layered shadows; no external reference image.",
       "sha256": "f9770af0086058296bb316234cb851059d1f671125466eb0bb2fef8eb5d9c38d",
       "consumer": "godot/src/onboarding/dream_art.gd",
-      "size_px": [2048, 2304],
+      "size_px": [
+        2048,
+        2304
+      ],
       "license": "commercial rights pending",
       "stage": "runtime_verified_license_pending",
       "verification": "docs/development/2026-12-14_papercut.md"
+    }
+  ],
+  "layer_pipeline": "2026-12-17 Nano Banana 3 layer decomposition, one call per dream panel (2 calls total), 2K 16:9; front layers cropped to alpha bounds; farm panel cat replaces sleeping dog; commercial license pending. 2026-12-17 office layers rebuilt directly from the original v002 illustration (full backdrop incl. lamp/rain/desk + sleeper cutout + envelope cutout at original coordinates) so composition matches the source art exactly; farm keeps the 6-layer Nano Banana decomposition with cat replacing dog. Nano Banana calls remain 2. 2026-12-17 R28: office split into print + body + head + two leaf clusters + envelope; rain/lamp flicker/lit windows are procedural; farm clouds split out of sky for faster drift; windmill rotor still rotates.",
+  "layer_textures": [
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_bg.png",
+      "sha256": "2b0de46e41d44cdbd35dd459447b8317a439e7a09d5ff19755712a0392f80fe8",
+      "bytes": 3066928,
+      "size_px": [
+        2048,
+        1152
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_cat.png",
+      "sha256": "130ecbde1c77f742f16fce950a8e0b0a392b2bf968cd5b29e45da1023a67d8ee",
+      "bytes": 60462,
+      "size_px": [
+        246,
+        148
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_envelope.png",
+      "sha256": "dcb9b7d032db2e5f513c5846adf20b57665b5b7e5a336ba1c2978f53f9030384",
+      "bytes": 183945,
+      "size_px": [
+        538,
+        334
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_foreground.png",
+      "sha256": "74a06e810a6d088a7799ecd7c0722f2c7c41782f070c0e3baae041ccaed2c4a1",
+      "bytes": 1309344,
+      "size_px": [
+        2048,
+        445
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_land.png",
+      "sha256": "60488bb56f7a09b029bcba90635e579b73762f3efa65d9239a382b4e2a9e6227",
+      "bytes": 2839796,
+      "size_px": [
+        2048,
+        832
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_windmill.png",
+      "sha256": "05ecd4afcd8c8debb9bc314f046a0ed232bd014f9b133fd5a3c6e5f32d411150",
+      "bytes": 64516,
+      "size_px": [
+        248,
+        230
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_bg.png",
+      "sha256": "bf2b59649015636885bcc319007b36734b85e55e6cbe0438bfe294b7597fb133",
+      "bytes": 2831004,
+      "size_px": [
+        2048,
+        1152
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_desk.png",
+      "sha256": "68ec18b0d82562aa52a0e777cd43d2fffa1a5ee575c7d7ca835fe916bc86a858",
+      "bytes": 1287253,
+      "size_px": [
+        2048,
+        562
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_envelope.png",
+      "sha256": "6c6443192c2f0950d60e075010dab6f3d7d87e987b1ec7300ea9ffa43a0bc57b",
+      "bytes": 222650,
+      "size_px": [
+        615,
+        314
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_lamp.png",
+      "sha256": "93573322ba7ae92dac530bae58b306f8eec58aeffe17d8acf41f576f8b1469df",
+      "bytes": 670870,
+      "size_px": [
+        975,
+        759
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_rain.png",
+      "sha256": "59caaa471919ad5f42a3417ee0b6ad8914be42dc82817f1fdce9ebc0cb17df3c",
+      "bytes": 66473,
+      "size_px": [
+        1020,
+        579
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_sleeper.png",
+      "sha256": "cb8f0e73b25c99dbefe65944f7b2957a58ea8da477c9fe008ce580327c2ebc2b",
+      "bytes": 280115,
+      "size_px": [
+        1232,
+        637
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_head.png",
+      "sha256": "3fcead78321bd5d7ef217deb6e6f00c7823761bad7d9323b4b5faec318faf99c",
+      "bytes": 169906,
+      "size_px": [
+        2048,
+        1152
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_body.png",
+      "sha256": "420b16c18077a7917c5a05a6ec3e0eaa9271d453921ae7b6bb67534a05da198a",
+      "bytes": 130211,
+      "size_px": [
+        2048,
+        1152
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_leaf_left.png",
+      "sha256": "7c98af2e329b60e1062029569fb17a2af8673541715bdebeecd0c91e3197d2b6",
+      "bytes": 79534,
+      "size_px": [
+        201,
+        229
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_office_leaf_right.png",
+      "sha256": "6a65a978fee4136a67451303efe16774dbc92d10c2476d1e590255a7482375a2",
+      "bytes": 78504,
+      "size_px": [
+        175,
+        264
+      ]
+    },
+    {
+      "path": "godot/assets/textures/onboarding/last_ferry_farm_clouds.png",
+      "sha256": "a5bbec8894759730c92736bfb09b66134347da9da0212ace108354797c538099",
+      "bytes": 3457954,
+      "size_px": [
+        2048,
+        1152
+      ]
     }
   ]
 }

@@ -188,3 +188,11 @@ Inventory.to_dict/from_dict；save_schema.inventory 为容量和计数契约；E
 | 条款 ID | 现行规则与验收标准 |
 |---|---|
 | SEA-INVENTORY-R15 | nutrient_mud 是普通材料，堆叠 20、不可出售，与建设土壤及收藏品分开。首单、升级与收购整笔结算，只看随身库存。 |
+
+## 给守巢海鸟的海虫
+
+[实现与验证](../../development/2026-12-19_harbor_life.md)
+
+| 条款 ID | 现行规则与验收 |
+|---|---|
+| SEA-INVENTORY-R16 | sea_worm 为可堆叠的独立材料，每格 20 条。手册、随身物品与潜水电包以海虫图标显示。寄件从随身背包扣三条，普通鱼不抵扣。 |

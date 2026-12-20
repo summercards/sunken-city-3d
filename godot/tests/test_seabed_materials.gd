@@ -1,5 +1,6 @@
 extends SceneTree
-## 家园海底泥土堆与种子袋：真实入水、真实 G、背包事务、每日一次与存读档。
+## 手动复核：家园 D4 下潜，绕旧码头约 52 米深的屋顶找海草丛，在顶面就能抓齐三条。
+## 三处各按 G 一次，检查电包为海虫 ×3。正常返航后当天重入应为空，隔天再看三处。
 
 const Grid = preload("res://src/diving/dive_grid.gd")
 const DiveBag = preload("res://src/diving/dive_bag.gd")
@@ -9,15 +10,22 @@ const SAVE_PATH := "user://seabed-materials-fixture.json"
 const HOME := "dive_home_seabed"
 const ENTRY := Vector3(13.0, 1.12, 22.0)
 const STATIC_MASK := 1
+const WORMS := ["worm_inlet", "worm_current", "worm_west"]
+const FILM_WORMS := ["worm_current", "worm_wall", "worm_sand"]
 # key -> [item_id, amount]
 const NODES := {
 	"soil_lower": ["soil", 2], "soil_east": ["soil", 1], "soil_north": ["soil", 1],
 	"seed_bridge": ["seed", 2], "seed_bridge_east": ["seed", 1], "seed_far": ["seed", 2],
+	"worm_inlet": ["sea_worm", 1], "worm_current": ["sea_worm", 1], "worm_west": ["sea_worm", 1],
+	"worm_quay": ["sea_worm", 1], "worm_wall": ["sea_worm", 1], "worm_sand": ["sea_worm", 1],
 }
 
 var checks := 0
 var failures := 0
 var images := 0
+var film_frame := 0
+var film_tick := 0
+const FILM_DIR := "res://outputs/sea-worm"
 var main
 var bag
 var session
@@ -163,7 +171,7 @@ func capture(name: String) -> void:
 
 func verify_layout() -> void:
 	var state: Dictionary = runtime.fixture_state()
-	check(state.keys.size() == NODES.size(), "六处采集点全部出现：%s" % str(state.keys))
+	check(state.keys.size() == NODES.size(), "六处街面材料和六处海虫全部出现：%s" % str(state.keys))
 	var keep := keepsake_markers()
 	for key: String in NODES:
 		var body := prop_for(key)
@@ -171,16 +179,44 @@ func verify_layout() -> void:
 			continue
 		var expected := str(NODES[key][0])
 		check(str(body.get_meta("material_item", "")) == expected, "%s 产出既有物品 %s" % [key, expected])
-		check(on_ground(body), "%s 落地，不悬空也不埋进地面" % key)
+		if expected == "sea_worm":
+			var depth := float(map.dive_water_level()) - body.global_position.y
+			check(depth >= 40 and depth <= (120 if key == "worm_sand" else 96), "%s 真实水深 %.1fm" % [key,depth])
+			check(body.has_node("Visual/CoralBristleWorm") and body.is_visible_in_tree(), "%s 独立爬行海虫" % key)
+			var normal := body.global_basis.y
+			var front := body.global_position + normal * 1.8
+			var start := Vector3(front.x, map.dive_water_level()-4.8,front.z)
+			map.debug_teleport(start)
+			check(not map.dive_route(front).is_empty(), "可从上方水柱游近 " + key)
+			var start_pos: Vector3 = body.pickup_position()
+			var on_surface := true
+			var sand := preload("res://src/diving/seaweed_patch.gd").new()
+			if key == "worm_sand": sand._load_sand_mask()
+			for j in 12:
+				var angle := TAU*j/12
+				var p: Vector3 = body.to_global(Vector3(.52*cos(angle),0,.52*sin(angle)))
+				var hit := body.get_world_3d().direct_space_state.intersect_ray(
+					PhysicsRayQueryParameters3D.create(p + normal*.7, p - normal*.3, STATIC_MASK))
+				on_surface = on_surface and not hit.is_empty() and normal.dot(hit.normal) > .99
+				if key == "worm_sand":
+					on_surface = on_surface and absf(sand._sand_height_at(p.x,p.z)-p.y)<.03 and sand._sand_depth_at(p.x,p.z) > 0.0
+				else:
+					on_surface = on_surface and p.distance_to(hit.position) < .03
+				body._process(.18)
+				on_surface = on_surface and absf(body.to_local(body.pickup_position()).y - .068) < .001
+			sand.free()
+			check(start_pos.distance_to(body.pickup_position()) > .04 and on_surface, "爬行全圈贴合支撑面 " + key)
+		else:
+			check(on_ground(body), "%s 落地，不悬空也不埋进地面" % key)
 		var clearance := INF
 		for point in keep:
 			clearance = minf(clearance, Vector2(body.global_position.x - point.x,
 				body.global_position.z - point.z).length())
 		check(clearance >= 2.5, "%s 与收藏品定点保持 %.2f m 间距" % [key, clearance])
-		# 产出不是新建物品：背包表里本来就有这两样。
 		check(not body.is_in_group("interactable"), "%s 不走海面泛用交互，由潜水输入独占" % key)
+		if expected == "sea_worm": continue
 		var span := float(body.get_meta("display_span", 0.0))
-		check(is_equal_approx(span, 1.04 if expected == "soil" else .76) and absf(shown_span(body) - span) <= 0.02,
+		check(is_equal_approx(span, {"soil":1.04, "seed":.76}[expected]) and absf(shown_span(body) - span) <= 0.02,
 			"%s 海底实例等比缩放到 %.2f m 仍可辨认（实测 %.2f m）" % [key, span, shown_span(body)])
 
 
@@ -207,6 +243,44 @@ func verify_collect() -> void:
 	check(not bool(runtime.fixture_state().near), "采集后提示收起")
 	check(session.material_taken(HOME, "soil_lower"), "记录当天已采")
 	check(bag.to_dict() != before, "背包确实变化（对照满包拒绝）")
+
+
+func verify_worms() -> void:
+	var art := preload("res://src/ui/illustrated_icons.gd").texture("sea_worm")
+	check(art != null and art.get_width() >= 96, "海虫有独立彩色口袋图标")
+	check(not session.collect_material(HOME, "soil_lower", "sea_worm", 1).ok
+		and not session.collect_material(HOME, "worm_inlet", "soil", 1).ok
+		and not session.collect_material(HOME, "worm_inlet", "sea_worm", 2).ok
+		and not session.collect_material(HOME, "worm_fake", "sea_worm", 1).ok, "拒绝冒领其他采集点或额外海虫")
+	var before: int = bag.count("sea_worm")
+	check(session.air.gear_level == 1, "用初级装备取齐三条")
+	var previous := Vector3(ENTRY.x, map.dive_water_level() - 4.8, ENTRY.z)
+	for key: String in WORMS:
+		var body := prop_for(key)
+		if not check(body != null, "未采海虫 " + key): return
+		map.debug_teleport(previous)
+		var next := body.global_position + Vector3.UP*3.0
+		check(not map.dive_route(next).is_empty(), "从上站可游至 " + key)
+		previous = next
+		map.debug_teleport(next)
+		await frames(4)
+		if not check(runtime.pickup_hint().contains("抓海虫"), "三米外无需瞄准 " + key): return
+		if key == "worm_inlet":
+			await frame_and_capture(body, "sea-worm")
+			var saved: Dictionary = bag.to_dict()
+			bag.from_dict({"capacity": 1, "counts": {"lettuce_seed": 1}})
+			check(runtime.queue_key(KEY_G), "满包也可尝试采集")
+			await frames(3)
+			check(is_instance_valid(body) and not session.material_taken(HOME,key) and session.dive_bag_slots() == 0,
+				"满包不吞海虫，不记已采，不记电包")
+			bag.from_dict(saved)
+		check(runtime.queue_key(KEY_G), "提交 G 采集 " + key)
+		await frames(4)
+		check(not is_instance_valid(body) and session.material_taken(HOME,key)
+			and not session.collect_material(HOME,key,"sea_worm",1).ok, "海虫成功后消失且不可重领 " + key)
+	var entries: Array = session.dive_bag_entries()
+	check(bag.count("sea_worm") == before + 3 and entries.size() == 1
+		and entries[0].id == "sea_worm" and entries[0].count == 3, "海虫背包与电包合堆一致")
 
 
 func verify_bag_capacity() -> void:
@@ -312,20 +386,26 @@ func verify_state() -> void:
 	bad_day.expedition.materials["soil_lower"] = 0
 	check(session.validate_snapshot(bad_day) != "", "拒绝非法采集日期")
 	check(session.from_dict(data), "同进程读回采集记录")
+	for key: String in WORMS:
+		check(session.material_taken(HOME, key), "读档保留海虫耗损 " + key)
 	check(session.material_taken(HOME, "soil_lower") and not session.material_taken(HOME, "seed_far"),
 		"读档后已采节点仍为已采，未采的仍可采")
 
 
 func verify_persistence() -> void:
+	var amount: int = bag.count("sea_worm")
 	if not await exit_dive(): return
+	check(bag.count("sea_worm") == amount and amount >= 3, "正常返航保留海虫")
 	if not await enter(): return
+	for key: String in WORMS:
+		check(prop_for(key) == null, "当天不再生成海虫 " + key)
 	check(prop_for("soil_lower") == null, "当天重入不再刷新已采的泥土堆")
 	check(prop_for("seed_bridge") != null and prop_for("soil_east") != null, "当天重入仍刷新未采的采集点")
-	# 模拟进入次日：把记录推到前一天（第 1 天时用 0，只用于比较），再重入应恢复。
 	if not await exit_dive(): return
-	var today := int(main.world_clock.day)
-	session._expedition.materials["soil_lower"] = today - 1
+	main.world_clock.tick(float(main.world_clock.day_length))
 	if not await enter(): return
+	for key: String in WORMS:
+		check(prop_for(key) != null, "换天后海虫恢复 " + key)
 	check(prop_for("soil_lower") != null, "次日重新出现同一处泥土堆")
 	check(str(runtime.fixture_state().keys).contains("soil_lower"), "次日状态与当天一致")
 
@@ -365,10 +445,12 @@ func verify_capture() -> void:
 
 
 func verify() -> void:
+	session.gear_query = func(): return 1
 	if not await enter(): return
 	await verify_layout()
 	await verify_collect()
 	await verify_bag()
+	await verify_worms()
 	await verify_state()
 	await verify_capture()
 	await verify_persistence()
@@ -391,7 +473,13 @@ func run() -> void:
 			session = main.dive
 			await frames(5)
 			if check(is_instance_valid(session) and bag != null, "Main 已装配 DiveSession 与真实背包"):
-				await verify()
+				if OS.get_environment("SEA_WORM_FILM") == "1":
+					await verify_worm_parcel()
+					if RenderingServer.frame_post_draw.is_connected(_film_frame):
+						RenderingServer.frame_post_draw.disconnect(_film_frame)
+					paused = false
+				else:
+					await verify()
 			if is_instance_valid(session):
 				session.dispose()
 			current_scene = null
@@ -403,3 +491,119 @@ func run() -> void:
 		print(TAG, " %d PNG" % images)
 	print(TAG, " %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
+
+
+# SEA_WORM_FILM=1 + visual-seabed-materials. Capture 24 fps from the runner's
+# 60 Hz render clock. Scene transitions and paused menus both use this clock.
+func _film_frame() -> void:
+	film_tick += 24
+	if film_tick < 60: return
+	film_tick -= 60
+	var image := root.get_texture().get_image()
+	if image == null or image.save_jpg(FILM_DIR.path_join("%05d.jpg" % film_frame), 0.95) != OK:
+		check(false, "海虫短片写帧失败")
+		RenderingServer.frame_post_draw.disconnect(_film_frame)
+		return
+	film_frame += 1
+
+
+func _hold(ticks: int) -> void:
+	for i in (5 if DisplayServer.get_name() == "headless" else ticks): await process_frame
+
+
+func _key(code: Key) -> void:
+	for down in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.keycode = code
+		event.pressed = down
+		root.push_input(event, true)
+
+
+func _click(button: Button) -> bool:
+	if not check(is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled, "寄信按钮可见且可点"): return false
+	var at := button.get_global_transform_with_canvas() * (button.size * .5)
+	var move := InputEventMouseMotion.new()
+	move.position = at
+	move.global_position = at
+	root.push_input(move, true)
+	await _hold(9)
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = at
+		event.global_position = at
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		root.push_input(event, true)
+		await _hold(3)
+	return true
+
+
+func verify_worm_parcel() -> void:
+	# Seed only the date and the completed nesting stage. All three worms
+	# must come from the actual dive. No grant, direct send or inventory edit.
+	main.world_clock.paused = true
+	main.weather_service.paused = true
+	main.weather_service.set_weather("clear")
+	main.world_clock.from_dict({"day":18,"seconds":500.0})
+	main.journey.unlock_for_npc("npc_xiaoman")
+	session.gear_query = func(): return 3
+	var service = main.ranch.service
+	var state: Dictionary = service.empty()
+	state.completed = service.AREAS + ["construction"]
+	state.grove = {"stage":3,"since":16,"batches":0}
+	service.from_dict(state)
+	if not check(service.grove_visible() and not service.grove().sent and bag.count("sea_worm") == 0, "守巢期尚未给小满寄海虫"): return
+	if not await enter(): return
+	var mover: Node = map.dive_controller
+	var camera: Camera3D = mover.camera
+	mover.set_process(false)
+	mover.character.hide()
+	for index in FILM_WORMS.size():
+		var key: String = FILM_WORMS[index]
+		var body := prop_for(key)
+		if not check(is_instance_valid(body), "找到海虫 " + key): return
+		var point := body.global_position
+		var normal := body.global_basis.y
+		var target := point + normal*.10
+		var side: Vector3 = [Vector3(.80,.96,.31),Vector3(.35,.20,-1.10),Vector3(-.40,.92,.71)][index]
+		map.debug_teleport(point + side*1.55)
+		camera.global_position = target + side*1.58
+		camera.look_at(target,Vector3.UP)
+		camera.fov = 48
+		await frames(7)
+		if not check(runtime.pickup_hint().contains("海虫"), "当前站位显示海虫提示 " + key): return
+		if index == 0 and DisplayServer.get_name() != "headless":
+			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FILM_DIR))
+			RenderingServer.frame_post_draw.connect(_film_frame)
+		await _hold(165)
+		await capture(key)
+		_key(KEY_G)
+		await frames(4)
+		if not check(bag.count("sea_worm") == index+1 and not is_instance_valid(body), "实际 G 入包 " + key): return
+		await _hold(38)
+	_key(KEY_B)
+	await _hold(110)
+	check(paused and session.dive_bag_entries()[0].count == 3, "打开水下电包，三条同堆")
+	if paused: _key(KEY_B)
+	mover.character.show()
+	camera.fov = 74
+	if not await exit_dive(): return
+	await _hold(70)
+	if not check(bag.count("sea_worm") == 3 and service.grove().blocked == "", "正常上浮可直接寄三条海虫"): return
+	main.hud.open_tab("notes")
+	var notes = main.hud.notebook
+	notes.show_category("life")
+	await _hold(88)
+	if not check(notes.selected == "ranch", "海岛笔记生活页选中来信"): return
+	if not await _click(notes.action_button): return
+	var book = main.building_controller.book
+	if not check(book.grove_active, "海岛笔记直达小满来信"): return
+	await _hold(165)
+	await capture("worm-letter")
+	if not await _click(book.find_child("GroveSubmit", true, false)): return
+	check(service.grove().sent and service.grove_stage() == 3 and bag.count("sea_worm") == 0, "一次扣除三条，守巢状态留待次日")
+	await _hold(147)
+	await capture("worm-receipt")
+	print(TAG," sea-worm frames ",film_frame)
+	main.building_controller.close()

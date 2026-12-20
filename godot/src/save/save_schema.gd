@@ -1,6 +1,8 @@
 extends RefCounted
 const Post = preload("res://src/goals/tide_post.gd")
 const Picture = preload("res://src/goals/ninth_picture.gd")
+const Ranch = preload("res://src/facilities/ranch_service.gd")
+const Progress = preload("res://src/goals/journey_progress.gd")
 ## Wire contract validates types before any module sees untrusted data.
 const KeepsakeSnapshot = preload("res://src/keepsakes/keepsake_snapshot.gd")
 static func number(low := 0.0, high := 1.0e9) -> Dictionary:
@@ -36,6 +38,11 @@ static func schemas() -> Dictionary:
 		"first_days":preload("res://src/goals/first_days.gd").schema(),
 		"ninth_picture":Picture.schema(),
 		"tide_post":Post.schema(),
+		"progress":Progress.schema(),
+		"ranch":Ranch.schema(),
+		"festivals":map(object({"day":integer(1),"choice":integer(0,1),
+			"dumpling":integer(0,1),"lantern":integer(0,1)},["day","choice"])),
+		"cafe":object({"next_story":integer()}, ["next_story"]),
 		"keepsakes": KeepsakeSnapshot.schema(),
 		# No gameplay instance limit. The storage layer's byte budget and the
 		# building admission policy protect actual serialized capacity together.
@@ -129,10 +136,13 @@ static func validate(data: Dictionary) -> String:
 	for id in rules:
 		if id == "profile" and not data.has(id): continue # explicit legacy policy at restore/decode
 		# 房间是后加的模块：decode 会给旧档补默认值，这里再放一次，避免外部快照被误判为损坏。
-		if id in ["room", "npc", "keepsakes", "first_days", "ninth_picture", "tide_post"] and not data.has(id): continue
+		if id in ["room", "npc", "keepsakes", "first_days", "ninth_picture", "tide_post", "progress", "ranch", "cafe", "festivals"] and not data.has(id): continue
 		if not data.has(id): return "Missing module: " + id
 		var error: String = preload("res://src/core/record_contract.gd").check(data[id],rules[id],id)
 		if error != "": return error
+	if data.has("festivals"):
+		var party_error := preload("res://src/npc/season_festivals.gd").validate(data.festivals,int(data.time.day))
+		if party_error!="": return party_error
 	if data.has("profile"):
 		var profile_error: String=preload("res://src/avatar/avatar_profile.gd").validate_snapshot(data.profile)
 		if profile_error!="": return profile_error
@@ -153,6 +163,9 @@ static func validate(data: Dictionary) -> String:
 	if data.has("keepsakes"):
 		var keepsake_error := KeepsakeSnapshot.validate(data.keepsakes, int(data.time.day))
 		if not keepsake_error.is_empty(): return keepsake_error
+	if data.has("ranch"):
+		var ranch_error := Ranch.validate(data.ranch, int(data.time.day))
+		if ranch_error != "": return ranch_error
 	var fishery_error: String = preload("res://src/aqua/fishery_service.gd").validate_snapshot(data.economy.get("fishery",{}),(int(data.time.day)-1)*24.0+float(data.time.seconds)/3600.0)
 	if fishery_error != "": return fishery_error
 	# Schema 只守字段类型；阶段与兼容旗标的一致性由阳光房状态所有者再守一遍。
@@ -161,6 +174,9 @@ static func validate(data: Dictionary) -> String:
 	if sunroom_error != "": return sunroom_error
 	var building_error: String=preload("res://src/building/building_service.gd").validate_snapshot(data.building)
 	if building_error!="": return building_error
+	if data.has("ranch"):
+		var host_error := Ranch.validate_host(data.ranch, data.building.instances)
+		if host_error != "": return host_error
 	var dynamic_ids: Dictionary={}
 	for item in data.building.instances:
 		if preload("res://src/building/building_catalog.gd").role(str(item.kind))=="planter" and item.left<=0:
@@ -247,5 +263,8 @@ static func validate(data: Dictionary) -> String:
 		if note_error != "": return note_error
 		var history_error := Picture.check_history(data.ninth_picture, data)
 		if history_error != "": return history_error
+	if data.has("progress"):
+		var progress_error := Progress.validate(data.progress)
+		if progress_error != "": return progress_error
 	if data.weather.remaining > data.weather.duration: return "Invalid weather timer"
 	return ""

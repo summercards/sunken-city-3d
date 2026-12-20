@@ -2,12 +2,10 @@ extends SceneTree
 ## Diagnostic orthographic render, not a player view or a route test.
 const Catalog = preload("res://src/diving/dive_map_catalog.gd")
 const Scope = preload("res://src/core/play_scope.gd")
-const Materials = preload("res://src/diving/uw_materials.gd")
 const DiveGrid = preload("res://src/diving/dive_grid.gd")
 const OUT := "res://outputs/dive-atlas"
 const Coordinates = preload("res://tools/design_coordinates.gd")
 const CELL := Coordinates.CELL_M
-const SOURCE_NAMES := {"zone1": "家园港", "zone2": "横滨铁道", "zone3": "圆弧农场", "zone4": "远海街町", "zone5": "制造区", "sea_supply": "海上补给站", "rooftop_ranch": "顶层牧场", "neon_garden_quarter": "霓虹花园街区", "resident_harbor": "居民港湾"}
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -21,12 +19,16 @@ func _run() -> void:
 		_fail("requires a real renderer and default play scope")
 		return
 	var problem: String = Catalog.validate()
+	if problem.is_empty(): problem = DiveGrid.validate()
 	if not problem.is_empty():
 		_fail(problem)
 		return
 	var grid := DiveGrid.atlas_index()
 	var routes := {}
 	for region: Dictionary in grid.regions:
+		if routes.has(region.source):
+			_fail("duplicate atlas route: " + str(region.source))
+			return
 		routes[region.source] = region
 	if DirAccess.make_dir_recursive_absolute(OUT) != OK:
 		_fail("cannot create atlas output directory")
@@ -50,7 +52,7 @@ func _run() -> void:
 func _capture(id: String, route: Dictionary) -> Dictionary:
 	var spec: Dictionary = Catalog.get_map(id)
 	var home := id == "home_seabed"
-	var enabled := not route.is_empty()
+	if route.is_empty() or (not home and not spec.get("offshore", false)): return {}
 	var view := SubViewport.new()
 	view.own_world_3d = true
 	view.size = Vector2i(100, 100)
@@ -63,15 +65,15 @@ func _capture(id: String, route: Dictionary) -> Dictionary:
 	var frame: Rect2
 	var water_y: float
 	var design_depth: Variant = null
-	var source_label := str(SOURCE_NAMES.get(id, "家园海域"))
-	if enabled: source_label += " · %s–%s" % [route.first, route.last]
+	var source_label: String
 	var region_labels: Array[String] = []
 	if home:
+		source_label = "家园海域 · %s–%s" % [route.first, route.last]
 		water_y = scene.water_level
 		design_depth = scene.target_depth_m
 		var city: Node3D = scene.get_node("ExistingModels/SunkenCity")
 		frame = scene.city_bounds
-		for path in ["Water", "Atmosphere", "FishSchools", "DiverVisual"]:
+		for path in ["Water", "Atmosphere", "FishPaths", "DiverVisual"]:
 			scene.get_node(path).hide()
 		var housing: Node3D = scene.get_node("ExistingModels/SolarCabinBase2")
 		points.append(_point("house_base", "阳光房水下基座", housing.global_position, "scenery", "设施模型原点，不是固定入水点"))
@@ -81,30 +83,29 @@ func _capture(id: String, route: Dictionary) -> Dictionary:
 				points.append(_point(str(pair[0]), str(pair[1]), site.global_position, "scenery", "取场景实例原点，仅用于定位"))
 		region_labels = ["沉没旧城", "旧城外围海床", "阳光房水下基座"]
 	else:
-		if not scene.setup([], scene.get_node("WorldEnvironment")):
+		var landmark := scene.get_node_or_null("ReviewTarget") as Node3D
+		if landmark == null or scene.map_id != spec.map_id or route.get("target", []).size() != 4 \
+				or route.get("azimuth", []).size() != 2 or route.get("radius", []).size() != 2:
 			view.free()
 			return {}
-		scene.show()
-		scene.deco.hide()
+		source_label = "%s · %d°–%d° · 离家 %d–%d 米" % [id.trim_prefix("offshore_").to_upper(),
+			route.azimuth[0], route.azimuth[1], route.radius[0], route.radius[1]]
 		water_y = scene.dive_water_level()
-		Materials.set_water_level(water_y)
-		Materials.set_depth(0.0)
-		var regions := scene.get_node("Regions")
-		frame = Rect2(Vector2(scene.spawn_point.x, scene.spawn_point.z), Vector2.ZERO)
-		points.append(_point("entry", "旧版预览入水点", scene.spawn_point, "entry", "仅预览／旧工具使用；正式下潜按海面格投影"))
-		for region in regions.get_children():
-			var box: AABB = region.world_bounds()
-			if box.size.length_squared() <= 0:
-				view.free()
-				return {}
+		design_depth = scene.max_depth_m
+		region_labels.append(spec.label)
+		scene.get_node("Water").hide()
+		scene.get_node("DiverVisual").hide()
+		# Include the full projected entry window and the actual rotated whitebox geometry.
+		frame = Rect2(route.target[0], route.target[1], route.target[2], route.target[3])
+		var center := frame.get_center()
+		points.append(_point("entry", "入水窗中心", Vector3(center.x, water_y, center.y),
+			"entry", "按船所在方位和离家距离在入口窗内投影"))
+		points.append(_point("review_target", spec.label, landmark.global_position,
+			"scenery", "白盒主景观察目标，仅作定位"))
+		for mesh: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+			if mesh.mesh == null or not mesh.is_visible_in_tree(): continue
+			var box: AABB = mesh.global_transform * mesh.get_aabb()
 			frame = frame.merge(Rect2(box.position.x, box.position.z, box.size.x, box.size.z))
-			region_labels.append(region.region_label)
-			var unit: Node3D = region.get_child(0)
-			points.append(_point(str(region.region), region.region_label, unit.global_position, "scenery", "场景区域定位点，不代表整格都可通行"))
-		for chest in scene._chests:
-			var node: Node3D = chest.node
-			var p: Vector3 = node.global_position
-			points.append(_point("chest_%s" % chest.id, str(chest.name), p, "chest", "设计标记 · 水深约 %.1f 米 · 不代表本存档已发现" % (water_y - p.y)))
 	for row in points:
 		frame = frame.expand(Vector2(row.x, row.z))
 	frame = frame.grow(6.0)
@@ -140,7 +141,8 @@ func _capture(id: String, route: Dictionary) -> Dictionary:
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.size = cells.y * CELL
-	cam.far = 900
+	# The east trench extends 1,000 m below the water, plus the aerial camera offset.
+	cam.far = maxf(900.0, 310.0 - water_y + float(design_depth) + 100.0)
 	var middle := Vector2(lo + hi) * CELL * 0.5
 	cam.position = Vector3(middle.x, 310, middle.y)
 	cam.rotation_degrees.x = -90
@@ -171,9 +173,9 @@ func _capture(id: String, route: Dictionary) -> Dictionary:
 	await process_frame
 	if not success:
 		return {}
-	print("[dive-atlas] ", id, " image=", image.get_size(), " landmarks=", points.size(), " default_source=", enabled)
+	print("[dive-atlas] ", id, " image=", image.get_size(), " landmarks=", points.size())
 	return {"id": id, "map_id": spec.map_id, "label": spec.label, "source_label": source_label,
-		"source": spec.scene_path, "projection": "orthographic_down_negative_y", "scope": "default_source" if enabled else "catalog_only",
+		"source": spec.scene_path, "projection": "orthographic_down_negative_y", "scope": "default_source",
 		"world_aligned": home, "water_y": water_y, "regions": region_labels,
 		"design_depth_m": design_depth, "grid_m": CELL,
 		"bounds_xz_m": [lo.x * CELL, lo.y * CELL, hi.x * CELL, hi.y * CELL], "landmarks": points}

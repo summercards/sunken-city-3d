@@ -62,9 +62,6 @@ func _bind_parts() -> void:
 
 	_flex(structure, "flag_014", ["flag cloth", "flag bean"], Vector2(0.88, 0.03), Vector3(0.0, 0.0, 0.121), 3.45, 0.95)
 	_flex(structure, "awning_012", ["awning scallop"], Vector2(0.28, 0.02), Vector3(0.0, 0.0, 0.032), 2.55, 0.2)
-	for i in 2:
-		_flex(structure, "pergola_canopy_018", ["pergola canopy sheet %d" % i], Vector2.ZERO,
-			Vector3(0.0, 0.064, 0.0), 3.85 + 0.55 * i, 1.8 + 1.75 * i, true)
 	for i in 4:
 		_flex(plants, "coffee_bush_%03d" % (56 + i), ["coffee "], Vector2(0.16, 1.87),
 			Vector3(0.128, 0.0, 0.128), 4.45 + 0.32 * i, 0.45 + 1.24 * i, false, true)
