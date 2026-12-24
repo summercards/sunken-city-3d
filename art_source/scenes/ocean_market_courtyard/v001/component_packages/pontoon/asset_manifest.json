@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-PONTOON",
+  "slug": "pontoon",
+  "name": "砌块基座与护板",
+  "component_family": "foundation",
+  "category": "building",
+  "building_class": "underwater",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "none_visual_only",
+  "collection": "MASTER_pontoon",
+  "bounds": [
+    [
+      -8.930000305175781,
+      -6.71999979019165,
+      0
+    ],
+    [
+      8.930000305175781,
+      6.71999979019165,
+      2.299999952316284
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 37788,
+  "geometry_fingerprint": "5276c62ba24c96b03fc6c46d751ae7335d6622f9eabb4ef73f9947d28f22ad78",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/pontoon/pontoon.blend",
+  "source_sha256": "00749f4cd6c5c6ae20c6770dfaea8e827fc21a32efed83400bc6b1cfc2e8fdaa",
+  "asset_id": "SEA-SCENE-OMC-PONTOON",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/pontoon/pontoon.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-PONTOON",
+  "water_layer": "submerged",
+  "water_layer_role": "part"
+}

@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-CLEAT",
+  "slug": "cleat",
+  "name": "系泊桩",
+  "component_family": "marine",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_cleat",
+  "bounds": [
+    [
+      -0.27000001072883606,
+      -0.23000000417232513,
+      0
+    ],
+    [
+      0.27000001072883606,
+      0.23000000417232513,
+      0.4950000047683716
+    ]
+  ],
+  "material_roles": [
+    "SEA_Metal"
+  ],
+  "triangles": 564,
+  "geometry_fingerprint": "1cebe155c3266850db9e1595be586045523f46b54a7885257214f762ccf7f9bc",
+  "instance_count": 4,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/cleat/cleat.blend",
+  "source_sha256": "aea324b808fe5d882bbfee714e04a3345a640213703cb779638909f90583cf49",
+  "asset_id": "SEA-SCENE-OMC-CLEAT",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/cleat/cleat.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-CLEAT",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

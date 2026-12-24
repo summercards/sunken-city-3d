@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-ROOF",
+  "slug": "roof",
+  "name": "屋顶露台与铺砖",
+  "component_family": "floor",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_roof",
+  "bounds": [
+    [
+      -8.114999771118164,
+      -5.279999732971191,
+      0
+    ],
+    [
+      8.114999771118164,
+      5.279999732971191,
+      0.42000000178813934
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 20492,
+  "geometry_fingerprint": "90a1d1b824e1f7db1e6bc12a37eb501e4fe77c4afe2375abdccef79e6f926a30",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof/roof.blend",
+  "source_sha256": "768f8b024145ecbbd8a3aaca72db5fce5129552ff929061a9a3a9f04f31ede8c",
+  "asset_id": "SEA-SCENE-OMC-ROOF",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof/roof.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-ROOF",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-BAY-ROOF",
+  "slug": "bay_roof",
+  "name": "窗湾斜瓦檐",
+  "component_family": "pitched_tile",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_bay_roof",
+  "bounds": [
+    [
+      -2.698750138282776,
+      -0.7088696956634521,
+      0
+    ],
+    [
+      2.698750138282776,
+      0.7088696956634521,
+      0.6860646456480026
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 4700,
+  "geometry_fingerprint": "bb9faed1ab7ac80843052e1b1e7b672e1c8dbd45b16c61acb8caa9c51e2c7f6e",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bay_roof/bay_roof.blend",
+  "source_sha256": "94eef23342ea609ddeed6cb07632e27009af8a42b695b828b196dbf53aa679e8",
+  "asset_id": "SEA-SCENE-OMC-BAY-ROOF",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bay_roof/bay_roof.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-BAY-ROOF",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

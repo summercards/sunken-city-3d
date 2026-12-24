@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-FOLIAGE",
+  "slug": "foliage",
+  "name": "宽叶盆植",
+  "component_family": "foliage",
+  "category": "flora",
+  "building_class": null,
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "none_visual_only",
+  "collection": "MASTER_foliage",
+  "bounds": [
+    [
+      -0.7186999320983887,
+      -0.6814997494220734,
+      0
+    ],
+    [
+      0.7186999320983887,
+      0.6814997494220734,
+      1.1376259457319975
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 2112,
+  "geometry_fingerprint": "9087cbe69025e00fc3251e6c779972e0f1be49e0513a9dfb1fbd3e0baa41224a",
+  "instance_count": 26,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/foliage/foliage.blend",
+  "source_sha256": "75b7824f362ca1310f7f61d6877be73f3be6756c4831628fe4e8fd51980454b9",
+  "asset_id": "SEA-SCENE-OMC-FOLIAGE",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/foliage/foliage.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-FOLIAGE",
+  "water_layer": "none",
+  "water_layer_role": "none"
+}

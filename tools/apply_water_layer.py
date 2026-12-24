@@ -104,6 +104,21 @@ KIT_FURNITURE = {
 
 
 def classify(asset_id):
+    if asset_id.startswith('SEA-SCENE-OMC-'):
+        key = asset_id.removeprefix('SEA-SCENE-OMC-')
+        if key == 'ASSEMBLY':
+            return 'amphibious', 'entity'
+        if key == 'PONTOON':
+            return 'submerged', 'part'
+        if key in {'DECK', 'DOCK', 'FENDER', 'CLEAT', 'POST', 'SHOP-SHELL', 'HOME-SHELL',
+                   'ROOF-ROOM', 'FLOOR', 'ROOF', 'RED-ROOF', 'BAY-ROOF', 'STAIRS', 'ROOF-STAIRS',
+                   'RAIL', 'LANDING', 'WINDOW', 'SMALL-WINDOW', 'BAY', 'DOOR', 'AWNING',
+                   'SIDE-AWNING', 'SAIL', 'TANK', 'AC', 'PARTITION', 'BATH'}:
+            return 'surface', 'part'
+        if key in {'UMBRELLA', 'LAUNDRY', 'COUNTER', 'SHELF', 'STALL', 'TABLE', 'CHAIR', 'BED',
+                   'NIGHTSTAND', 'RUG', 'CRATE', 'PLANTER', 'POT', 'FOLIAGE', 'VINE', 'FLOWERS'}:
+            return 'none', 'none'
+        raise KeyError(asset_id)
     # 独立水下预览总成：不承担海上建筑空间职责。
     if asset_id == 'SEA-SCENE-SUNROOM-UNDERWATER-REGION':
         return 'none', 'none'

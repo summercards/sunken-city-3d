@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-DOCK",
+  "slug": "dock",
+  "name": "登岸木板栈桥",
+  "component_family": "deck",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_dock",
+  "bounds": [
+    [
+      -1.225000023841858,
+      -1.5799999833106995,
+      0
+    ],
+    [
+      1.225000023841858,
+      1.5799999833106995,
+      0.7550000324845314
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 2632,
+  "geometry_fingerprint": "ae78fe6b6c5415244bb49204c4cff27c07262e8eea18d3364c1601377924edd9",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/dock/dock.blend",
+  "source_sha256": "b1db34972606ac70b9995917403f458de718a6d51a5f16a470096587f4f8381f",
+  "asset_id": "SEA-SCENE-OMC-DOCK",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/dock/dock.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-DOCK",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

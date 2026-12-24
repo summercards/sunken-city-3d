@@ -1,0 +1,48 @@
+{
+  "component_id": "SEA-SCENE-OMC-BAY",
+  "slug": "bay",
+  "name": "出挑木框窗湾",
+  "component_family": "window",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_bay",
+  "bounds": [
+    [
+      -2.5210001468658447,
+      -0.5925000160932541,
+      0
+    ],
+    [
+      2.5210001468658447,
+      0.5925000160932541,
+      2.479999929666519
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Gloss"
+  ],
+  "triangles": 9776,
+  "geometry_fingerprint": "78f45b1c04974772baa47562b3787945654269d9694f445200dc21d1916fe4c7",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bay/bay.blend",
+  "source_sha256": "c1f2db521c6bfdfa50e3135fe9db95ab7cc13ba85ebd3a92af3d73a23f33a66a",
+  "asset_id": "SEA-SCENE-OMC-BAY",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bay/bay.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-BAY",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

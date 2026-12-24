@@ -1,0 +1,48 @@
+{
+  "component_id": "SEA-SCENE-OMC-DECK",
+  "slug": "deck",
+  "name": "错角临水平台",
+  "component_family": "deck",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_deck",
+  "bounds": [
+    [
+      -9.600000381469727,
+      -7.199999809265137,
+      0
+    ],
+    [
+      9.600000381469727,
+      7.199999809265137,
+      0.4399999976158142
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "triangles": 72568,
+  "geometry_fingerprint": "8480cae38735bf61e378bd3a9967326d36f7f69da3c6d88f4d60fc2aae8d86e8",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/deck/deck.blend",
+  "source_sha256": "6c8778f7816df21ca91dc3529e76ec2debf00902d3ce2ebffaaaaeece137e0ed",
+  "asset_id": "SEA-SCENE-OMC-DECK",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/deck/deck.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-DECK",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

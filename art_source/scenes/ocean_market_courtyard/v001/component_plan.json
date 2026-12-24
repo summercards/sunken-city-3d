@@ -1,0 +1,1145 @@
+{
+  "schema": "sea.scene.component_plan",
+  "version": "v001",
+  "status": "frozen_before_production_geometry",
+  "frozen_date": "2026-11-27",
+  "feature_id": "SEA-ASSET",
+  "reference": "reference.jpg",
+  "reference_sha256": "340404868660dfe7e347d7b27ca89342c1cf674c3811febb9a0afe4cf21c1b64",
+  "reference_license": "pending_user_reference_rights_review",
+  "building_class": "above_water",
+  "standard": ".agents/skills/sea-scene-component-authoring/SKILL.md",
+  "reference_measurements": {
+    "source_px": [
+      1672,
+      941
+    ],
+    "display_px": [
+      1080,
+      608
+    ],
+    "points": [
+      {
+        "feature": "front_deck",
+        "display_xy": [
+          [
+            492,
+            127
+          ],
+          [
+            622,
+            127
+          ]
+        ],
+        "source_image_xy": [
+          [
+            761.7,
+            196.6
+          ],
+          [
+            962.9,
+            196.6
+          ]
+        ],
+        "display_length_px": 130.0,
+        "use": "platform_x"
+      },
+      {
+        "feature": "front_body",
+        "display_xy": [
+          [
+            507,
+            119
+          ],
+          [
+            612,
+            119
+          ]
+        ],
+        "source_image_xy": [
+          [
+            784.9,
+            184.2
+          ],
+          [
+            947.5,
+            184.2
+          ]
+        ],
+        "display_length_px": 105.0,
+        "use": "building_x"
+      },
+      {
+        "feature": "front_lower",
+        "display_xy": [
+          [
+            608,
+            120
+          ],
+          [
+            608,
+            87
+          ]
+        ],
+        "source_image_xy": [
+          [
+            941.3,
+            185.7
+          ],
+          [
+            941.3,
+            134.6
+          ]
+        ],
+        "display_length_px": 33.0,
+        "use": "story_pitch"
+      },
+      {
+        "feature": "front_upper",
+        "display_xy": [
+          [
+            608,
+            87
+          ],
+          [
+            608,
+            55
+          ]
+        ],
+        "source_image_xy": [
+          [
+            941.3,
+            134.6
+          ],
+          [
+            941.3,
+            85.1
+          ]
+        ],
+        "display_length_px": 32.0,
+        "use": "story_pitch"
+      },
+      {
+        "feature": "side_deck",
+        "display_xy": [
+          [
+            653,
+            126
+          ],
+          [
+            769,
+            126
+          ]
+        ],
+        "source_image_xy": [
+          [
+            1010.9,
+            195.0
+          ],
+          [
+            1190.5,
+            195.0
+          ]
+        ],
+        "display_length_px": 116.0,
+        "use": "platform_y"
+      },
+      {
+        "feature": "side_body",
+        "display_xy": [
+          [
+            672,
+            119
+          ],
+          [
+            750,
+            119
+          ]
+        ],
+        "source_image_xy": [
+          [
+            1040.4,
+            184.2
+          ],
+          [
+            1161.1,
+            184.2
+          ]
+        ],
+        "display_length_px": 78.0,
+        "use": "building_y"
+      },
+      {
+        "feature": "front_red_awning",
+        "display_xy": [
+          [
+            546,
+            89
+          ],
+          [
+            613,
+            89
+          ]
+        ],
+        "source_image_xy": [
+          [
+            845.3,
+            137.7
+          ],
+          [
+            949.0,
+            137.7
+          ]
+        ],
+        "display_length_px": 67.0,
+        "use": "awning_span"
+      },
+      {
+        "feature": "roof_tank_diameter",
+        "display_xy": [
+          [
+            583,
+            31
+          ],
+          [
+            604,
+            31
+          ]
+        ],
+        "source_image_xy": [
+          [
+            902.6,
+            48.0
+          ],
+          [
+            935.1,
+            48.0
+          ]
+        ],
+        "display_length_px": 21.0,
+        "use": "tank_diameter"
+      },
+      {
+        "feature": "roof_room_axo_width",
+        "display_xy": [
+          [
+            137,
+            122
+          ],
+          [
+            201,
+            105
+          ]
+        ],
+        "source_image_xy": [
+          [
+            212.1,
+            188.8
+          ],
+          [
+            311.2,
+            162.5
+          ]
+        ],
+        "display_length_px": 66.22,
+        "use": "shape_only"
+      },
+      {
+        "feature": "roof_side_stair",
+        "display_xy": [
+          [
+            80,
+            554
+          ],
+          [
+            111,
+            522
+          ]
+        ],
+        "source_image_xy": [
+          [
+            123.9,
+            857.4
+          ],
+          [
+            171.8,
+            807.9
+          ]
+        ],
+        "display_length_px": 44.55,
+        "use": "shape_only"
+      },
+      {
+        "feature": "bed_plan",
+        "display_xy": [
+          [
+            725,
+            212
+          ],
+          [
+            749,
+            227
+          ]
+        ],
+        "source_image_xy": [
+          [
+            1122.4,
+            328.1
+          ],
+          [
+            1159.6,
+            351.3
+          ]
+        ],
+        "display_length_px": 28.3,
+        "use": "shape_only"
+      }
+    ],
+    "reading_error_display_px": 3,
+    "method": "Approximate edge picks. Compare ratios within each panel; independent drawings and foreshortening prevent a single global scale. Set meter scale by 5.1m floor pitch."
+  },
+  "dimensions_assumption": {
+    "platform_xy_m": [
+      19.2,
+      14.4
+    ],
+    "main_shell_xy_nominal_m": [
+      15.6,
+      9.8
+    ],
+    "deck_top_z_m": 0.3,
+    "deck_bottom_z_m": 0.1,
+    "waterline_z_m": 0,
+    "level2_z_m": 5.4,
+    "terrace_z_m": 10.5,
+    "story_pitch_m": 5.1,
+    "net_height_m": 4.9,
+    "slab_thickness_m": 0.2,
+    "main_post_xy_m": [
+      0.5,
+      0.5
+    ],
+    "roof_room_clear_m": 3.1,
+    "door_frame_h_w_m": [
+      3.1,
+      1.8
+    ],
+    "stair_clear_width_m": 1.5,
+    "red_awning_span_m": 9.8,
+    "tank_diameter_m": 2.9
+  },
+  "component_budget": {
+    "limit": 50,
+    "planned": 44
+  },
+  "components": [
+    {
+      "component_id": "SEA-SCENE-OMC-PONTOON",
+      "slug": "pontoon",
+      "name": "砌块基座与护板",
+      "component_family": "foundation",
+      "category": "building",
+      "building_class": "underwater",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-DECK",
+      "slug": "deck",
+      "name": "错角临水平台",
+      "component_family": "deck",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-DOCK",
+      "slug": "dock",
+      "name": "登岸木板栈桥",
+      "component_family": "deck",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FENDER",
+      "slug": "fender",
+      "name": "护舷吊胎",
+      "component_family": "marine",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-CLEAT",
+      "slug": "cleat",
+      "name": "系泊桩",
+      "component_family": "marine",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-POST",
+      "slug": "post",
+      "name": "方形承重柱",
+      "component_family": "frame",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SHOP-SHELL",
+      "slug": "shop_shell",
+      "name": "首层铺面砖壳",
+      "component_family": "floor_shell",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-HOME-SHELL",
+      "slug": "home_shell",
+      "name": "二层住宅砖壳",
+      "component_family": "floor_shell",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-ROOF-ROOM",
+      "slug": "roof_room",
+      "name": "屋顶小屋砖壳",
+      "component_family": "floor_shell",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FLOOR",
+      "slug": "floor",
+      "name": "二层楼板与木地坪",
+      "component_family": "floor",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-ROOF",
+      "slug": "roof",
+      "name": "屋顶露台与铺砖",
+      "component_family": "floor",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-RED-ROOF",
+      "slug": "red_roof",
+      "name": "珊瑚色斜瓦屋顶",
+      "component_family": "pitched_tile",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BAY-ROOF",
+      "slug": "bay_roof",
+      "name": "窗湾斜瓦檐",
+      "component_family": "pitched_tile",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-STAIRS",
+      "slug": "stairs",
+      "name": "青绿外楼梯",
+      "component_family": "access",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-ROOF-STAIRS",
+      "slug": "roof_stairs",
+      "name": "后侧上屋顶梯",
+      "component_family": "access",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-RAIL",
+      "slug": "rail",
+      "name": "屋顶格栅栏杆",
+      "component_family": "guard",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-LANDING",
+      "slug": "landing",
+      "name": "二层侧廊平台",
+      "component_family": "guard",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-WINDOW",
+      "slug": "window",
+      "name": "百叶木窗",
+      "component_family": "window",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SMALL-WINDOW",
+      "slug": "small_window",
+      "name": "小方窗",
+      "component_family": "window",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BAY",
+      "slug": "bay",
+      "name": "出挑木框窗湾",
+      "component_family": "window",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-DOOR",
+      "slug": "door",
+      "name": "木框开扇门",
+      "component_family": "door",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-AWNING",
+      "slug": "awning",
+      "name": "珊瑚米白店棚",
+      "component_family": "awning",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SIDE-AWNING",
+      "slug": "side_awning",
+      "name": "青绿米白门棚",
+      "component_family": "awning",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SAIL",
+      "slug": "sail",
+      "name": "曲面布帆及方杆",
+      "component_family": "shade",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-UMBRELLA",
+      "slug": "umbrella",
+      "name": "露台圆伞",
+      "component_family": "shade",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-TANK",
+      "slug": "tank",
+      "name": "架高储水罐与管道",
+      "component_family": "utilities",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-AC",
+      "slug": "ac",
+      "name": "室外空调",
+      "component_family": "utilities",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-LAUNDRY",
+      "slug": "laundry",
+      "name": "晾衣绳与布片",
+      "component_family": "laundry",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-COUNTER",
+      "slug": "counter",
+      "name": "商铺木柜台",
+      "component_family": "retail",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SHELF",
+      "slug": "shelf",
+      "name": "货架及商品",
+      "component_family": "retail",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-STALL",
+      "slug": "stall",
+      "name": "临街陈列柜",
+      "component_family": "retail",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-TABLE",
+      "slug": "table",
+      "name": "布桌",
+      "component_family": "furniture",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-CHAIR",
+      "slug": "chair",
+      "name": "方木椅",
+      "component_family": "furniture",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BED",
+      "slug": "bed",
+      "name": "床铺与织物",
+      "component_family": "bedroom",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-NIGHTSTAND",
+      "slug": "nightstand",
+      "name": "床头矮柜",
+      "component_family": "bedroom",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-RUG",
+      "slug": "rug",
+      "name": "织纹地毯",
+      "component_family": "bedroom",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-PARTITION",
+      "slug": "partition",
+      "name": "盥洗间隔断",
+      "component_family": "interior_fixed",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BATH",
+      "slug": "bath",
+      "name": "盥洗间家具",
+      "component_family": "interior_fixed",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-CRATE",
+      "slug": "crate",
+      "name": "木板箱",
+      "component_family": "vessel",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-PLANTER",
+      "slug": "planter",
+      "name": "方形花箱",
+      "component_family": "vessel",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-POT",
+      "slug": "pot",
+      "name": "陶盆",
+      "component_family": "vessel",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FOLIAGE",
+      "slug": "foliage",
+      "name": "宽叶盆植",
+      "component_family": "foliage",
+      "category": "flora",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-VINE",
+      "slug": "vine",
+      "name": "垂挂藤蔓",
+      "component_family": "foliage",
+      "category": "flora",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FLOWERS",
+      "slug": "flowers",
+      "name": "花束",
+      "component_family": "foliage",
+      "category": "flora",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only"
+    }
+  ],
+  "animation": {
+    "name": "Component Drop In",
+    "frame_range": [
+      1,
+      150
+    ],
+    "fps": 30
+  },
+  "exclusions": [
+    "grass",
+    "water_mesh",
+    "interior_light_fixture",
+    "interior_light_object",
+    "people",
+    "animals"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "component_id": "SEA-SCENE-OMC-WINDOW",
+  "slug": "window",
+  "name": "百叶木窗",
+  "component_family": "window",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_window",
+  "bounds": [
+    [
+      -1.7615950107574463,
+      -0.2212499976158142,
+      0
+    ],
+    [
+      1.7615950107574463,
+      0.2212499976158142,
+      2.309000015258789
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Gloss"
+  ],
+  "triangles": 6956,
+  "geometry_fingerprint": "33506a8832cb5f219d9cdbddffa69812b967b74cfb1ccbe3cd0baff41b1d66c5",
+  "instance_count": 9,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/window/window.blend",
+  "source_sha256": "58d357dbd09cf2fd4024a1e90985c7445e1db1d4217b3701f4ab46ef535900ff",
+  "asset_id": "SEA-SCENE-OMC-WINDOW",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/window/window.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-WINDOW",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

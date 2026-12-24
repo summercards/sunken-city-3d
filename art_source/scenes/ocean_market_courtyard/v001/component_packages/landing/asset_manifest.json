@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-LANDING",
+  "slug": "landing",
+  "name": "二层侧廊平台",
+  "component_family": "guard",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_landing",
+  "bounds": [
+    [
+      -1.7400000095367432,
+      -0.8899999856948853,
+      0
+    ],
+    [
+      1.7400000095367432,
+      0.8899999856948853,
+      1.9491033554077148
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 2256,
+  "geometry_fingerprint": "c8851fbf15cceb3a01c298be966d9fbe389d2ea9387024195e7d14453b464c3e",
+  "instance_count": 2,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/landing/landing.blend",
+  "source_sha256": "858c1e84c9a2c81ab257388f776c1ba809bc3e82724de142cf3835dffacdc2fb",
+  "asset_id": "SEA-SCENE-OMC-LANDING",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/landing/landing.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-LANDING",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

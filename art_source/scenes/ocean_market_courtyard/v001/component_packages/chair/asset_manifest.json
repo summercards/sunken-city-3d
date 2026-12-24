@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-CHAIR",
+  "slug": "chair",
+  "name": "方木椅",
+  "component_family": "furniture",
+  "category": "fixture",
+  "building_class": null,
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "none_visual_only",
+  "collection": "MASTER_chair",
+  "bounds": [
+    [
+      -0.38999998569488525,
+      -0.3700000047683716,
+      0
+    ],
+    [
+      0.38999998569488525,
+      0.3700000047683716,
+      1.2599999904632568
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 1880,
+  "geometry_fingerprint": "ec58cfe1d32d4f71fe2af642e059df884b7416ab99e336593856f446a25d813e",
+  "instance_count": 7,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/chair/chair.blend",
+  "source_sha256": "9336874067601ddb154cd7492418c14a6c1c111136104abbf98803cb7f3eda9c",
+  "asset_id": "SEA-SCENE-OMC-CHAIR",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/chair/chair.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-CHAIR",
+  "water_layer": "none",
+  "water_layer_role": "none"
+}

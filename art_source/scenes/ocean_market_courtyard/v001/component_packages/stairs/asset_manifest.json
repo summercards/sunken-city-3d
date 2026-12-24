@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-STAIRS",
+  "slug": "stairs",
+  "name": "青绿外楼梯",
+  "component_family": "access",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_stairs",
+  "bounds": [
+    [
+      -3.5221481323242188,
+      -0.9500003457069397,
+      0
+    ],
+    [
+      3.5221481323242188,
+      0.9500003457069397,
+      6.304464340209961
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 12408,
+  "geometry_fingerprint": "a2c5f1be0c3eb15f4dae7894f5b94d70a0ca7eaadb87f94008b84c098d4057ff",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/stairs/stairs.blend",
+  "source_sha256": "1b265795b4b9caf299a4b8a4205ceb12add1aca644594c17748d407a9afc429f",
+  "asset_id": "SEA-SCENE-OMC-STAIRS",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/stairs/stairs.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-STAIRS",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

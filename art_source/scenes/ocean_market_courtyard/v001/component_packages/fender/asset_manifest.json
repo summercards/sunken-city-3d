@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-FENDER",
+  "slug": "fender",
+  "name": "护舷吊胎",
+  "component_family": "marine",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_fender",
+  "bounds": [
+    [
+      -0.5097351670265198,
+      -0.20650000870227814,
+      0
+    ],
+    [
+      0.5097351670265198,
+      0.20650000870227814,
+      1.2529999911785126
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 1088,
+  "geometry_fingerprint": "7f44c547787305794601a6e6e777ea6f1cea784f62a4ba260c0891e6da2c7cf7",
+  "instance_count": 7,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/fender/fender.blend",
+  "source_sha256": "8e99d3fce750f7c863854645e02274e01fcf0a358ca2ee657a2de60b7aa01c75",
+  "asset_id": "SEA-SCENE-OMC-FENDER",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/fender/fender.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-FENDER",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

@@ -1,0 +1,27 @@
+{
+  "asset_id": "SEA-SCENE-OMC-ASSEMBLY",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/ocean_market_courtyard_v001.blend",
+  "source_sha256": "c8672d5a62a489cb58eaddceb7a86b76c35a9e7216028f4835642bb5ee437b79",
+  "version": "v001",
+  "building_class": "above_water",
+  "water_layer": "amphibious",
+  "runtime_status": "pending",
+  "reference": "reference.jpg",
+  "reference_sha256": "340404868660dfe7e347d7b27ca89342c1cf674c3811febb9a0afe4cf21c1b64",
+  "license": "pending_user_reference_rights_review",
+  "component_catalog": "component_catalog.json",
+  "component_instances": "component_instances.json",
+  "component_count": 44,
+  "instance_count": 166,
+  "preview_only_lighting": true,
+  "exclusions": [
+    "grass",
+    "water_mesh",
+    "interior_light_fixture",
+    "interior_light_object",
+    "people",
+    "animals"
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-ASSEMBLY",
+  "water_layer_role": "entity"
+}

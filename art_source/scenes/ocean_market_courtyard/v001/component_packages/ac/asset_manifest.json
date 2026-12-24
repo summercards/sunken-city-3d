@@ -1,0 +1,48 @@
+{
+  "component_id": "SEA-SCENE-OMC-AC",
+  "slug": "ac",
+  "name": "室外空调",
+  "component_family": "utilities",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_ac",
+  "bounds": [
+    [
+      -0.7450000047683716,
+      -0.3397499918937683,
+      0
+    ],
+    [
+      0.7450000047683716,
+      0.3397499918937683,
+      1.1200000047683716
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "triangles": 2584,
+  "geometry_fingerprint": "593029fae245bad40234990a10978a8e67d77acd71656e90ba0f9ea029a8234c",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/ac/ac.blend",
+  "source_sha256": "1df7b78a1d8b131ed2f05b3675a1d0d5a4c121d108aa08401eee148ec02445d7",
+  "asset_id": "SEA-SCENE-OMC-AC",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/ac/ac.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-AC",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

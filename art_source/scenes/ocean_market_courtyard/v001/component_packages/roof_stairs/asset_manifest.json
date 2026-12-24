@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-ROOF-STAIRS",
+  "slug": "roof_stairs",
+  "name": "后侧上屋顶梯",
+  "component_family": "access",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_roof_stairs",
+  "bounds": [
+    [
+      -0.7150000929832458,
+      -2.3463616371154785,
+      0
+    ],
+    [
+      0.7150000929832458,
+      2.3463616371154785,
+      6.238775253295898
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 6204,
+  "geometry_fingerprint": "a7bb6b384c4a8138b3026c81e0073359c51b3c3825760e015b641fe2c9e48eab",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof_stairs/roof_stairs.blend",
+  "source_sha256": "1467828362a0d712cad17217a869a9bc9f97dd9d82275b4e7b94e15a868e3ba0",
+  "asset_id": "SEA-SCENE-OMC-ROOF-STAIRS",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof_stairs/roof_stairs.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-ROOF-STAIRS",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

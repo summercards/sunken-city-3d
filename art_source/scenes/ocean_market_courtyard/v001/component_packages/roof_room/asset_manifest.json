@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-ROOF-ROOM",
+  "slug": "roof_room",
+  "name": "屋顶小屋砖壳",
+  "component_family": "floor_shell",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_roof_room",
+  "bounds": [
+    [
+      -2.614856719970703,
+      -2.0400716066360474,
+      0
+    ],
+    [
+      2.614856719970703,
+      2.0400716066360474,
+      3.0999999046325684
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 21432,
+  "geometry_fingerprint": "dcbea350f4766f8fb8a294e1262031e713f76ddd9046d3b4e1e8b84dab45f10d",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof_room/roof_room.blend",
+  "source_sha256": "ab17c6893f0ec2790068d4c5711d2a030ada749b2818786f895bb0fd4a7afc79",
+  "asset_id": "SEA-SCENE-OMC-ROOF-ROOM",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof_room/roof_room.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-ROOF-ROOM",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-SIDE-AWNING",
+  "slug": "side_awning",
+  "name": "青绿米白门棚",
+  "component_family": "awning",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_side_awning",
+  "bounds": [
+    [
+      -1.762000024318695,
+      -0.8289561514854431,
+      0
+    ],
+    [
+      1.762000024318695,
+      0.8289561514854431,
+      1.0735986828804016
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 644,
+  "geometry_fingerprint": "6ef582f80f31a846dac5e80bab22010ab2028e02cd5c2c75565aedb9f4d8d1f1",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/side_awning/side_awning.blend",
+  "source_sha256": "bf19af10190738d361fae49a433f75358de3c4584522c850ddd924b000c6166b",
+  "asset_id": "SEA-SCENE-OMC-SIDE-AWNING",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/side_awning/side_awning.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-SIDE-AWNING",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

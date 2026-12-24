@@ -1,0 +1,1731 @@
+{
+  "components": [
+    {
+      "component_id": "SEA-SCENE-OMC-DECK",
+      "slug": "deck",
+      "name": "错角临水平台",
+      "component_family": "deck",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_deck",
+      "bounds": [
+        [
+          -9.600000381469727,
+          -7.199999809265137,
+          0
+        ],
+        [
+          9.600000381469727,
+          7.199999809265137,
+          0.4399999976158142
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "triangles": 72568,
+      "geometry_fingerprint": "8480cae38735bf61e378bd3a9967326d36f7f69da3c6d88f4d60fc2aae8d86e8",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/deck/deck.blend",
+      "source_sha256": "6c8778f7816df21ca91dc3529e76ec2debf00902d3ce2ebffaaaaeece137e0ed"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-PONTOON",
+      "slug": "pontoon",
+      "name": "砌块基座与护板",
+      "component_family": "foundation",
+      "category": "building",
+      "building_class": "underwater",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_pontoon",
+      "bounds": [
+        [
+          -8.930000305175781,
+          -6.71999979019165,
+          0
+        ],
+        [
+          8.930000305175781,
+          6.71999979019165,
+          2.299999952316284
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 37788,
+      "geometry_fingerprint": "5276c62ba24c96b03fc6c46d751ae7335d6622f9eabb4ef73f9947d28f22ad78",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/pontoon/pontoon.blend",
+      "source_sha256": "00749f4cd6c5c6ae20c6770dfaea8e827fc21a32efed83400bc6b1cfc2e8fdaa"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-DOCK",
+      "slug": "dock",
+      "name": "登岸木板栈桥",
+      "component_family": "deck",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_dock",
+      "bounds": [
+        [
+          -1.225000023841858,
+          -1.5799999833106995,
+          0
+        ],
+        [
+          1.225000023841858,
+          1.5799999833106995,
+          0.7550000324845314
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2632,
+      "geometry_fingerprint": "ae78fe6b6c5415244bb49204c4cff27c07262e8eea18d3364c1601377924edd9",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/dock/dock.blend",
+      "source_sha256": "b1db34972606ac70b9995917403f458de718a6d51a5f16a470096587f4f8381f"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FENDER",
+      "slug": "fender",
+      "name": "护舷吊胎",
+      "component_family": "marine",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_fender",
+      "bounds": [
+        [
+          -0.5097351670265198,
+          -0.20650000870227814,
+          0
+        ],
+        [
+          0.5097351670265198,
+          0.20650000870227814,
+          1.2529999911785126
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 1088,
+      "geometry_fingerprint": "7f44c547787305794601a6e6e777ea6f1cea784f62a4ba260c0891e6da2c7cf7",
+      "instance_count": 7,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/fender/fender.blend",
+      "source_sha256": "8e99d3fce750f7c863854645e02274e01fcf0a358ca2ee657a2de60b7aa01c75"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-CLEAT",
+      "slug": "cleat",
+      "name": "系泊桩",
+      "component_family": "marine",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_cleat",
+      "bounds": [
+        [
+          -0.27000001072883606,
+          -0.23000000417232513,
+          0
+        ],
+        [
+          0.27000001072883606,
+          0.23000000417232513,
+          0.4950000047683716
+        ]
+      ],
+      "material_roles": [
+        "SEA_Metal"
+      ],
+      "triangles": 564,
+      "geometry_fingerprint": "1cebe155c3266850db9e1595be586045523f46b54a7885257214f762ccf7f9bc",
+      "instance_count": 4,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/cleat/cleat.blend",
+      "source_sha256": "aea324b808fe5d882bbfee714e04a3345a640213703cb779638909f90583cf49"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-POST",
+      "slug": "post",
+      "name": "方形承重柱",
+      "component_family": "frame",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_post",
+      "bounds": [
+        [
+          -0.41785000264644623,
+          -0.28999999165534973,
+          0
+        ],
+        [
+          0.41785000264644623,
+          0.28999999165534973,
+          4.900000095367432
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 564,
+      "geometry_fingerprint": "4b32f810a20aaabfec64ce5fcbc4f2870b4dce071dd79e0501eaf6142afd39b7",
+      "instance_count": 4,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/post/post.blend",
+      "source_sha256": "06d2917086a6ca2066c187a3529d478a96fb46a519e4b9ba60981c857286cd79"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SHOP-SHELL",
+      "slug": "shop_shell",
+      "name": "首层铺面砖壳",
+      "component_family": "floor_shell",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_shop_shell",
+      "bounds": [
+        [
+          -7.990688800811768,
+          -5.090917110443115,
+          0
+        ],
+        [
+          7.990688800811768,
+          5.090917110443115,
+          4.900000095367432
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 95504,
+      "geometry_fingerprint": "35faa0ca7efe6547a487a033f65f443f26bff7051cad6846cdd14a125b3ff615",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/shop_shell/shop_shell.blend",
+      "source_sha256": "de917a61a649b0e7430893426240408b9a613bfc9e5bd971d42597238f83f0a1"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-HOME-SHELL",
+      "slug": "home_shell",
+      "name": "二层住宅砖壳",
+      "component_family": "floor_shell",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_home_shell",
+      "bounds": [
+        [
+          -7.990474700927734,
+          -5.090946435928345,
+          0
+        ],
+        [
+          7.990474700927734,
+          5.090946435928345,
+          4.900000095367432
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 98888,
+      "geometry_fingerprint": "ffbd304d42e384018f9c20f02f57cd571a26f10c6e6679aafd635decf1d2aa02",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/home_shell/home_shell.blend",
+      "source_sha256": "765dd3c0007f247cc0e235e25be1c3a0648e901bf38f69ffe588635c79c88c60"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-ROOF-ROOM",
+      "slug": "roof_room",
+      "name": "屋顶小屋砖壳",
+      "component_family": "floor_shell",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_roof_room",
+      "bounds": [
+        [
+          -2.614856719970703,
+          -2.0400716066360474,
+          0
+        ],
+        [
+          2.614856719970703,
+          2.0400716066360474,
+          3.0999999046325684
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 21432,
+      "geometry_fingerprint": "dcbea350f4766f8fb8a294e1262031e713f76ddd9046d3b4e1e8b84dab45f10d",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof_room/roof_room.blend",
+      "source_sha256": "ab17c6893f0ec2790068d4c5711d2a030ada749b2818786f895bb0fd4a7afc79"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FLOOR",
+      "slug": "floor",
+      "name": "二层楼板与木地坪",
+      "component_family": "floor",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_floor",
+      "bounds": [
+        [
+          -7.835000038146973,
+          -4.934999942779541,
+          0
+        ],
+        [
+          7.835000038146973,
+          4.934999942779541,
+          0.20000000298023224
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 9212,
+      "geometry_fingerprint": "56b1a4cb26821acb5fba734bc9bcef6c5f4a7ffb4a4bed9a1ba9fa222d224bbc",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/floor/floor.blend",
+      "source_sha256": "3ae7126732148c011fdfd155d1f1a76abc1ef03f832a680e5ddce41bb34aa1c7"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-ROOF",
+      "slug": "roof",
+      "name": "屋顶露台与铺砖",
+      "component_family": "floor",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_roof",
+      "bounds": [
+        [
+          -8.114999771118164,
+          -5.279999732971191,
+          0
+        ],
+        [
+          8.114999771118164,
+          5.279999732971191,
+          0.42000000178813934
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 20492,
+      "geometry_fingerprint": "90a1d1b824e1f7db1e6bc12a37eb501e4fe77c4afe2375abdccef79e6f926a30",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof/roof.blend",
+      "source_sha256": "768f8b024145ecbbd8a3aaca72db5fce5129552ff929061a9a3a9f04f31ede8c"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-RED-ROOF",
+      "slug": "red_roof",
+      "name": "珊瑚色斜瓦屋顶",
+      "component_family": "pitched_tile",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_red_roof",
+      "bounds": [
+        [
+          -2.7580000162124634,
+          -2.2502241134643555,
+          0
+        ],
+        [
+          2.7580000162124634,
+          2.2502241134643555,
+          1.0431612730026245
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 27636,
+      "geometry_fingerprint": "444baab265899887baab800b52cb934b1956ccc2fe613c688b455d8816f587bd",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/red_roof/red_roof.blend",
+      "source_sha256": "49175248af201c1f0f3cc3159f9dc7a4ecbd34223d113ca164ea47cc140ca8e3"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BAY-ROOF",
+      "slug": "bay_roof",
+      "name": "窗湾斜瓦檐",
+      "component_family": "pitched_tile",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_bay_roof",
+      "bounds": [
+        [
+          -2.698750138282776,
+          -0.7088696956634521,
+          0
+        ],
+        [
+          2.698750138282776,
+          0.7088696956634521,
+          0.6860646456480026
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 4700,
+      "geometry_fingerprint": "bb9faed1ab7ac80843052e1b1e7b672e1c8dbd45b16c61acb8caa9c51e2c7f6e",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bay_roof/bay_roof.blend",
+      "source_sha256": "94eef23342ea609ddeed6cb07632e27009af8a42b695b828b196dbf53aa679e8"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-STAIRS",
+      "slug": "stairs",
+      "name": "青绿外楼梯",
+      "component_family": "access",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_stairs",
+      "bounds": [
+        [
+          -3.5221481323242188,
+          -0.9500003457069397,
+          0
+        ],
+        [
+          3.5221481323242188,
+          0.9500003457069397,
+          6.304464340209961
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 12408,
+      "geometry_fingerprint": "a2c5f1be0c3eb15f4dae7894f5b94d70a0ca7eaadb87f94008b84c098d4057ff",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/stairs/stairs.blend",
+      "source_sha256": "1b265795b4b9caf299a4b8a4205ceb12add1aca644594c17748d407a9afc429f"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-ROOF-STAIRS",
+      "slug": "roof_stairs",
+      "name": "后侧上屋顶梯",
+      "component_family": "access",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_roof_stairs",
+      "bounds": [
+        [
+          -0.7150000929832458,
+          -2.3463616371154785,
+          0
+        ],
+        [
+          0.7150000929832458,
+          2.3463616371154785,
+          6.238775253295898
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 6204,
+      "geometry_fingerprint": "a7bb6b384c4a8138b3026c81e0073359c51b3c3825760e015b641fe2c9e48eab",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/roof_stairs/roof_stairs.blend",
+      "source_sha256": "1467828362a0d712cad17217a869a9bc9f97dd9d82275b4e7b94e15a868e3ba0"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-RAIL",
+      "slug": "rail",
+      "name": "屋顶格栅栏杆",
+      "component_family": "guard",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_rail",
+      "bounds": [
+        [
+          -1.9199999570846558,
+          -0.12999999523162842,
+          0
+        ],
+        [
+          1.9199999570846558,
+          0.12999999523162842,
+          1.284999966621399
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2444,
+      "geometry_fingerprint": "e7aefc86471e59bc6862531b43a2e8f56432427ebf0ee3983af89665b9d37044",
+      "instance_count": 12,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/rail/rail.blend",
+      "source_sha256": "97c5dd1541bb5d7de0aff6eb13a6756acd47ba31bc4105178ee7b63c7742ab16"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-LANDING",
+      "slug": "landing",
+      "name": "二层侧廊平台",
+      "component_family": "guard",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_landing",
+      "bounds": [
+        [
+          -1.7400000095367432,
+          -0.8899999856948853,
+          0
+        ],
+        [
+          1.7400000095367432,
+          0.8899999856948853,
+          1.9491033554077148
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2256,
+      "geometry_fingerprint": "c8851fbf15cceb3a01c298be966d9fbe389d2ea9387024195e7d14453b464c3e",
+      "instance_count": 2,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/landing/landing.blend",
+      "source_sha256": "858c1e84c9a2c81ab257388f776c1ba809bc3e82724de142cf3835dffacdc2fb"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-WINDOW",
+      "slug": "window",
+      "name": "百叶木窗",
+      "component_family": "window",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_window",
+      "bounds": [
+        [
+          -1.7615950107574463,
+          -0.2212499976158142,
+          0
+        ],
+        [
+          1.7615950107574463,
+          0.2212499976158142,
+          2.309000015258789
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Gloss"
+      ],
+      "triangles": 6956,
+      "geometry_fingerprint": "33506a8832cb5f219d9cdbddffa69812b967b74cfb1ccbe3cd0baff41b1d66c5",
+      "instance_count": 9,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/window/window.blend",
+      "source_sha256": "58d357dbd09cf2fd4024a1e90985c7445e1db1d4217b3701f4ab46ef535900ff"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SMALL-WINDOW",
+      "slug": "small_window",
+      "name": "小方窗",
+      "component_family": "window",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_small_window",
+      "bounds": [
+        [
+          -0.6499999761581421,
+          -0.2212499976158142,
+          0
+        ],
+        [
+          0.6499999761581421,
+          0.2212499976158142,
+          1.359000027179718
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Gloss"
+      ],
+      "triangles": 2820,
+      "geometry_fingerprint": "0dbd5f254853b797cd3c9d5bbc591d5506ef18366fdcc2ed4ce8bacdf8afde01",
+      "instance_count": 2,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/small_window/small_window.blend",
+      "source_sha256": "d7eaa81b75833efccdf9224e6b2b1d755bcbcb7d2d34a7448d1162df1908dd29"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BAY",
+      "slug": "bay",
+      "name": "出挑木框窗湾",
+      "component_family": "window",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_bay",
+      "bounds": [
+        [
+          -2.5210001468658447,
+          -0.5925000160932541,
+          0
+        ],
+        [
+          2.5210001468658447,
+          0.5925000160932541,
+          2.479999929666519
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Gloss"
+      ],
+      "triangles": 9776,
+      "geometry_fingerprint": "78f45b1c04974772baa47562b3787945654269d9694f445200dc21d1916fe4c7",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bay/bay.blend",
+      "source_sha256": "c1f2db521c6bfdfa50e3135fe9db95ab7cc13ba85ebd3a92af3d73a23f33a66a"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-DOOR",
+      "slug": "door",
+      "name": "木框开扇门",
+      "component_family": "door",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_door",
+      "bounds": [
+        [
+          -0.949999988079071,
+          -0.7512011304497719,
+          0
+        ],
+        [
+          0.949999988079071,
+          0.7512011304497719,
+          3.1050000190734863
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Gloss",
+        "SEA_Metal"
+      ],
+      "triangles": 3108,
+      "geometry_fingerprint": "ca6a374b39f3f3985d9e9b51678c03dc71ded04543ed2fa6ad2abc810264b352",
+      "instance_count": 5,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/door/door.blend",
+      "source_sha256": "6b60b8afc4910b82beb9503f37cac14938b5b60bb542374dec022b8ec964d93b"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-AWNING",
+      "slug": "awning",
+      "name": "珊瑚米白店棚",
+      "component_family": "awning",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_awning",
+      "bounds": [
+        [
+          -4.9120001792907715,
+          -0.9634807102680207,
+          0
+        ],
+        [
+          4.9120001792907715,
+          0.9634807102680207,
+          1.0744573473930359
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 980,
+      "geometry_fingerprint": "f137b2492287d289cb3cdf1c9eb022e040d5c8c873888c0efd74ebe9a1033157",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/awning/awning.blend",
+      "source_sha256": "c718931b180af29a8eb5737c1727efa17513b83d45305b42750098118f182da6"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SIDE-AWNING",
+      "slug": "side_awning",
+      "name": "青绿米白门棚",
+      "component_family": "awning",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_side_awning",
+      "bounds": [
+        [
+          -1.762000024318695,
+          -0.8289561514854431,
+          0
+        ],
+        [
+          1.762000024318695,
+          0.8289561514854431,
+          1.0735986828804016
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 644,
+      "geometry_fingerprint": "6ef582f80f31a846dac5e80bab22010ab2028e02cd5c2c75565aedb9f4d8d1f1",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/side_awning/side_awning.blend",
+      "source_sha256": "bf19af10190738d361fae49a433f75358de3c4584522c850ddd924b000c6166b"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SAIL",
+      "slug": "sail",
+      "name": "曲面布帆及方杆",
+      "component_family": "shade",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_sail",
+      "bounds": [
+        [
+          -3.3424630165100098,
+          -1.7346161603927612,
+          0
+        ],
+        [
+          3.3424630165100098,
+          1.7346161603927612,
+          3.825000047683716
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2208,
+      "geometry_fingerprint": "730fafa7e3dfa280bb7281882988780b96e0c220470313307f1487839163d75f",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/sail/sail.blend",
+      "source_sha256": "9c927081a12631e03dc7b0341b7259b1217ae700fe8606677bb18d2190ef13d2"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-UMBRELLA",
+      "slug": "umbrella",
+      "name": "露台圆伞",
+      "component_family": "shade",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_umbrella",
+      "bounds": [
+        [
+          -1.5584672093391418,
+          -1.5584672689437866,
+          0
+        ],
+        [
+          1.5584672093391418,
+          1.5584672689437866,
+          3.2216265201568604
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2864,
+      "geometry_fingerprint": "767e1a502451b52cc7574f6a07ec2c2cb2a3214907b7413090613efa233dfe5d",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/umbrella/umbrella.blend",
+      "source_sha256": "840bc85eb19c7f594fff0af2f0d9b979947014bbfd3a2328cfc381cbeec3e6b3"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-TANK",
+      "slug": "tank",
+      "name": "架高储水罐与管道",
+      "component_family": "utilities",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_tank",
+      "bounds": [
+        [
+          -1.7074999809265137,
+          -1.4900000095367432,
+          0
+        ],
+        [
+          1.7074999809265137,
+          1.4900000095367432,
+          5.429999828338623
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "triangles": 4704,
+      "geometry_fingerprint": "7c964dcc62714fcdc5a8163aa32b54e086c3b0b7f8cbb7077ee5a2d394ddfba8",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/tank/tank.blend",
+      "source_sha256": "abd52720196ac210dd36747e399d953dfa9fd0de027490a19cecb37bc50e50ea"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-AC",
+      "slug": "ac",
+      "name": "室外空调",
+      "component_family": "utilities",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_ac",
+      "bounds": [
+        [
+          -0.7450000047683716,
+          -0.3397499918937683,
+          0
+        ],
+        [
+          0.7450000047683716,
+          0.3397499918937683,
+          1.1200000047683716
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "triangles": 2584,
+      "geometry_fingerprint": "593029fae245bad40234990a10978a8e67d77acd71656e90ba0f9ea029a8234c",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/ac/ac.blend",
+      "source_sha256": "1df7b78a1d8b131ed2f05b3675a1d0d5a4c121d108aa08401eee148ec02445d7"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-LAUNDRY",
+      "slug": "laundry",
+      "name": "晾衣绳与布片",
+      "component_family": "laundry",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_laundry",
+      "bounds": [
+        [
+          -2.1992902755737305,
+          -0.11190548097925754,
+          0
+        ],
+        [
+          2.1992902755737305,
+          0.11190548097925754,
+          2.0199999809265137
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2280,
+      "geometry_fingerprint": "2168671b67342a17ab0a46eb65c0cd4051bbd9cfdb02f7142611858d1d1a1650",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/laundry/laundry.blend",
+      "source_sha256": "84e221246eab7e20c5eb29f6a4e5d9190f9a2fa1137372ab19ad7b0330c72340"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-COUNTER",
+      "slug": "counter",
+      "name": "商铺木柜台",
+      "component_family": "retail",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_counter",
+      "bounds": [
+        [
+          -1.6449999809265137,
+          -0.5099999904632568,
+          0
+        ],
+        [
+          1.6449999809265137,
+          0.5099999904632568,
+          1.8299999237060547
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 1504,
+      "geometry_fingerprint": "7a6113d17681290ef31757d9775f6f6300ae7747f6afc065db5150d66eee2f18",
+      "instance_count": 2,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/counter/counter.blend",
+      "source_sha256": "e088c715845c7a892385a384bdabe79e10a48b8af6c8a23979a8c21504bd35cc"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-SHELF",
+      "slug": "shelf",
+      "name": "货架及商品",
+      "component_family": "retail",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_shelf",
+      "bounds": [
+        [
+          -1.2950000762939453,
+          -0.3192000091075897,
+          0
+        ],
+        [
+          1.2950000762939453,
+          0.3192000091075897,
+          3.0799999237060547
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 7656,
+      "geometry_fingerprint": "4c332b320b66e1a6ec150a826f1112a4fcf86f1fbc7c98c97b9e76101617d357",
+      "instance_count": 6,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/shelf/shelf.blend",
+      "source_sha256": "fc351b01b7719e618ac7d25d63651f14e9bd75744f6f3842f2330250d12fc562"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-STALL",
+      "slug": "stall",
+      "name": "临街陈列柜",
+      "component_family": "retail",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_stall",
+      "bounds": [
+        [
+          -1.1299999952316284,
+          -0.3993000090122223,
+          0
+        ],
+        [
+          1.1299999952316284,
+          0.3993000090122223,
+          2.1500000953674316
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 6612,
+      "geometry_fingerprint": "d0a3a3478b3265155a123699e53c4e0d6c29fb7a130c51f078c0b1c823ce27e8",
+      "instance_count": 4,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/stall/stall.blend",
+      "source_sha256": "ad05b7370cbcaf3fb91f35b14195002ae37bcbb8427f0e89fefe25891b9cc2ab"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-TABLE",
+      "slug": "table",
+      "name": "布桌",
+      "component_family": "furniture",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_table",
+      "bounds": [
+        [
+          -0.8450000286102295,
+          -0.7170000076293945,
+          0
+        ],
+        [
+          0.8450000286102295,
+          0.7170000076293945,
+          1.2249999046325684
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 10524,
+      "geometry_fingerprint": "df2326476b01012e6814f183ba9877edd62f219054a489cc8e05a8f55a6bb077",
+      "instance_count": 4,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/table/table.blend",
+      "source_sha256": "0fcb78e973b04c20ee04406742f7d0302a651d8e754db061cc4a30ab04cffc9c"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-CHAIR",
+      "slug": "chair",
+      "name": "方木椅",
+      "component_family": "furniture",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_chair",
+      "bounds": [
+        [
+          -0.38999998569488525,
+          -0.3700000047683716,
+          0
+        ],
+        [
+          0.38999998569488525,
+          0.3700000047683716,
+          1.2599999904632568
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 1880,
+      "geometry_fingerprint": "ec58cfe1d32d4f71fe2af642e059df884b7416ab99e336593856f446a25d813e",
+      "instance_count": 7,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/chair/chair.blend",
+      "source_sha256": "9336874067601ddb154cd7492418c14a6c1c111136104abbf98803cb7f3eda9c"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BED",
+      "slug": "bed",
+      "name": "床铺与织物",
+      "component_family": "bedroom",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_bed",
+      "bounds": [
+        [
+          -1.1015000343322754,
+          -1.6375000476837158,
+          0
+        ],
+        [
+          1.1015000343322754,
+          1.6375000476837158,
+          1.3899999856948853
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 22748,
+      "geometry_fingerprint": "6001b4a85dd2ac4f74c5f07ac624e03f10f2658d8dc226750736aa1ce4294038",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bed/bed.blend",
+      "source_sha256": "5639ef2de9f897ce17eedef225fb36a24aff7dad8012e3d8707fe5a19d8044ea"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-NIGHTSTAND",
+      "slug": "nightstand",
+      "name": "床头矮柜",
+      "component_family": "bedroom",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_nightstand",
+      "bounds": [
+        [
+          -0.5099999904632568,
+          -0.4699999988079071,
+          0
+        ],
+        [
+          0.5099999904632568,
+          0.4699999988079071,
+          0.9500000178813934
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 1128,
+      "geometry_fingerprint": "1a0f80ed0dc8dd99d20022957013482e219dc07c296760f4abe56b25a82dbd96",
+      "instance_count": 2,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/nightstand/nightstand.blend",
+      "source_sha256": "bce2866cde76fff65e4b690b5ea8005703ddd8a7fe3ef6b747228d6ae37cac02"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-RUG",
+      "slug": "rug",
+      "name": "织纹地毯",
+      "component_family": "bedroom",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_rug",
+      "bounds": [
+        [
+          -1.2005000114440918,
+          -0.9900000095367432,
+          0
+        ],
+        [
+          1.2005000114440918,
+          0.9900000095367432,
+          0.052000001072883606
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 36660,
+      "geometry_fingerprint": "fcdd9f60397a46293fdc447393c3783fc1e8881518bbdb75f41efc41641b5be5",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/rug/rug.blend",
+      "source_sha256": "45bad83c5bade99e03a253ffbca3e51e1d757dac941dfa4becbf705551d5fa66"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-PARTITION",
+      "slug": "partition",
+      "name": "盥洗间隔断",
+      "component_family": "interior_fixed",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_partition",
+      "bounds": [
+        [
+          -1.7250000834465027,
+          -0.18000000715255737,
+          0
+        ],
+        [
+          1.7250000834465027,
+          0.18000000715255737,
+          3.700000047683716
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 6016,
+      "geometry_fingerprint": "adf017c1d14f323e8a970dbf5c14b3f14ab928ca0c20aa0e87252fd09bbbf26e",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/partition/partition.blend",
+      "source_sha256": "e79f31f60c97535f93bfaa987e4fb56b290da4c1fc6a9985decd27961cbfb60d"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-BATH",
+      "slug": "bath",
+      "name": "盥洗间家具",
+      "component_family": "interior_fixed",
+      "category": "building",
+      "building_class": "above_water",
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "runtime_facility_projection_pending",
+      "collection": "MASTER_bath",
+      "bounds": [
+        [
+          -1.2774999737739563,
+          -0.45750001072883606,
+          0
+        ],
+        [
+          1.2774999737739563,
+          0.45750001072883606,
+          1.6580675840377808
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte",
+        "SEA_Metal"
+      ],
+      "triangles": 1292,
+      "geometry_fingerprint": "3674d13ba2a8b4740641c5a8192b7f98ca402165392cba70bd4568c85b1ca033",
+      "instance_count": 1,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bath/bath.blend",
+      "source_sha256": "77d76cfffda03fa5368dcc71c35019e69c629818baf649e7afb3e522c650f5e6"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-CRATE",
+      "slug": "crate",
+      "name": "木板箱",
+      "component_family": "vessel",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_crate",
+      "bounds": [
+        [
+          -0.5099999904632568,
+          -0.530500054359436,
+          0
+        ],
+        [
+          0.5099999904632568,
+          0.530500054359436,
+          0.9149999767541885
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2444,
+      "geometry_fingerprint": "25e6623c9c69e5978840dd13505baadf44a33d8ba37cb078daa17c2f4600a24e",
+      "instance_count": 5,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/crate/crate.blend",
+      "source_sha256": "1d7d8fd4fb9209e7cad3fc4fa27e5282fbeaa997664f0929e602672ad01a6085"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-PLANTER",
+      "slug": "planter",
+      "name": "方形花箱",
+      "component_family": "vessel",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_planter",
+      "bounds": [
+        [
+          -0.7300000190734863,
+          -0.5199999809265137,
+          0
+        ],
+        [
+          0.7300000190734863,
+          0.5199999809265137,
+          0.6000000238418579
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2068,
+      "geometry_fingerprint": "32b50ad9f86abac11e2ceb967677024f6c2dad07cf713ce700b76cfc60b687f8",
+      "instance_count": 11,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/planter/planter.blend",
+      "source_sha256": "5e6e50ff2f7a7ae78f87d574c0cc0cbcc6ba116b5989dd91cce76c0384ed1a59"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-POT",
+      "slug": "pot",
+      "name": "陶盆",
+      "component_family": "vessel",
+      "category": "fixture",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_pot",
+      "bounds": [
+        [
+          -0.4699999988079071,
+          -0.4628596305847168,
+          0
+        ],
+        [
+          0.4699999988079071,
+          0.4628596305847168,
+          0.6349999904632568
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 352,
+      "geometry_fingerprint": "80c3ee0afc636aff11538f000d35d7f9cc31865ce54a28c00d330b1deebc571b",
+      "instance_count": 15,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/pot/pot.blend",
+      "source_sha256": "af5d6954b8d344971e0948bfa78e236b4d1bfc9a51d217080262a0481b7d4329"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FOLIAGE",
+      "slug": "foliage",
+      "name": "宽叶盆植",
+      "component_family": "foliage",
+      "category": "flora",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_foliage",
+      "bounds": [
+        [
+          -0.7186999320983887,
+          -0.6814997494220734,
+          0
+        ],
+        [
+          0.7186999320983887,
+          0.6814997494220734,
+          1.1376259457319975
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2112,
+      "geometry_fingerprint": "9087cbe69025e00fc3251e6c779972e0f1be49e0513a9dfb1fbd3e0baa41224a",
+      "instance_count": 26,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/foliage/foliage.blend",
+      "source_sha256": "75b7824f362ca1310f7f61d6877be73f3be6756c4831628fe4e8fd51980454b9"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-VINE",
+      "slug": "vine",
+      "name": "垂挂藤蔓",
+      "component_family": "foliage",
+      "category": "flora",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_vine",
+      "bounds": [
+        [
+          -0.6313525140285492,
+          -0.11106108129024506,
+          0
+        ],
+        [
+          0.6313525140285492,
+          0.11106108129024506,
+          2.8218892589211464
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 2320,
+      "geometry_fingerprint": "91cc853557735858e41d4f20900467a875248263e89571048d8d91316eeacea5",
+      "instance_count": 8,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/vine/vine.blend",
+      "source_sha256": "8c665fcac863281a67fc4b85f8ade14ac1bd2f7b5f15266a9bb18b2aca3a9c29"
+    },
+    {
+      "component_id": "SEA-SCENE-OMC-FLOWERS",
+      "slug": "flowers",
+      "name": "花束",
+      "component_family": "foliage",
+      "category": "flora",
+      "building_class": null,
+      "origin": "measured_bottom_xy_center",
+      "front_axis": "-Y",
+      "allowed_rotations_z_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "scope": "scene_local",
+      "collision": "none_visual_only",
+      "collection": "MASTER_flowers",
+      "bounds": [
+        [
+          -0.49974076449871063,
+          -0.4985213279724121,
+          0
+        ],
+        [
+          0.49974076449871063,
+          0.4985213279724121,
+          1.0488546462729573
+        ]
+      ],
+      "material_roles": [
+        "SEA_Matte"
+      ],
+      "triangles": 4392,
+      "geometry_fingerprint": "cf69783d5019472c7fb56c90e2634d26f8765cde8a1a64892abb4c39658360b9",
+      "instance_count": 7,
+      "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/flowers/flowers.blend",
+      "source_sha256": "3d8f97517b5fdf542288c116a0a8acf274616e1ebe2bab0cdd4f826f88a50fb8"
+    }
+  ],
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "palette_sha256": "f4b1f52544e9e785b2ef7ae5eabbe378a551f1c48b5ef0f79905f2a9f8f15d09"
+}

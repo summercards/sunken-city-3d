@@ -1,0 +1,49 @@
+{
+  "component_id": "SEA-SCENE-OMC-DOOR",
+  "slug": "door",
+  "name": "木框开扇门",
+  "component_family": "door",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_door",
+  "bounds": [
+    [
+      -0.949999988079071,
+      -0.7512011304497719,
+      0
+    ],
+    [
+      0.949999988079071,
+      0.7512011304497719,
+      3.1050000190734863
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Gloss",
+    "SEA_Metal"
+  ],
+  "triangles": 3108,
+  "geometry_fingerprint": "ca6a374b39f3f3985d9e9b51678c03dc71ded04543ed2fa6ad2abc810264b352",
+  "instance_count": 5,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/door/door.blend",
+  "source_sha256": "6b60b8afc4910b82beb9503f37cac14938b5b60bb542374dec022b8ec964d93b",
+  "asset_id": "SEA-SCENE-OMC-DOOR",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/door/door.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-DOOR",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

@@ -1,0 +1,48 @@
+{
+  "component_id": "SEA-SCENE-OMC-BATH",
+  "slug": "bath",
+  "name": "盥洗间家具",
+  "component_family": "interior_fixed",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_bath",
+  "bounds": [
+    [
+      -1.2774999737739563,
+      -0.45750001072883606,
+      0
+    ],
+    [
+      1.2774999737739563,
+      0.45750001072883606,
+      1.6580675840377808
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "triangles": 1292,
+  "geometry_fingerprint": "3674d13ba2a8b4740641c5a8192b7f98ca402165392cba70bd4568c85b1ca033",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bath/bath.blend",
+  "source_sha256": "77d76cfffda03fa5368dcc71c35019e69c629818baf649e7afb3e522c650f5e6",
+  "asset_id": "SEA-SCENE-OMC-BATH",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/bath/bath.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-BATH",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

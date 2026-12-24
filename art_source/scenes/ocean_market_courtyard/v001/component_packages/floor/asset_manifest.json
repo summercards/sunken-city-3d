@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-FLOOR",
+  "slug": "floor",
+  "name": "二层楼板与木地坪",
+  "component_family": "floor",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_floor",
+  "bounds": [
+    [
+      -7.835000038146973,
+      -4.934999942779541,
+      0
+    ],
+    [
+      7.835000038146973,
+      4.934999942779541,
+      0.20000000298023224
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 9212,
+  "geometry_fingerprint": "56b1a4cb26821acb5fba734bc9bcef6c5f4a7ffb4a4bed9a1ba9fa222d224bbc",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/floor/floor.blend",
+  "source_sha256": "3ae7126732148c011fdfd155d1f1a76abc1ef03f832a680e5ddce41bb34aa1c7",
+  "asset_id": "SEA-SCENE-OMC-FLOOR",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/floor/floor.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-FLOOR",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

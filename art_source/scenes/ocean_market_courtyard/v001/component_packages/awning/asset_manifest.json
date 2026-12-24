@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-AWNING",
+  "slug": "awning",
+  "name": "珊瑚米白店棚",
+  "component_family": "awning",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_awning",
+  "bounds": [
+    [
+      -4.9120001792907715,
+      -0.9634807102680207,
+      0
+    ],
+    [
+      4.9120001792907715,
+      0.9634807102680207,
+      1.0744573473930359
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 980,
+  "geometry_fingerprint": "f137b2492287d289cb3cdf1c9eb022e040d5c8c873888c0efd74ebe9a1033157",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/awning/awning.blend",
+  "source_sha256": "c718931b180af29a8eb5737c1727efa17513b83d45305b42750098118f182da6",
+  "asset_id": "SEA-SCENE-OMC-AWNING",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/awning/awning.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-AWNING",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

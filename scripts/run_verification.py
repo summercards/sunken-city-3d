@@ -28,6 +28,8 @@ TESTS = {
     'visual-frame-process': ('tools/profile_frame_process.gd', r'\[frame-process\] complete'),
     'visual-frame-subsystems': ('tools/profile_frame_subsystems.gd', r'\[frame-subsystems\] complete'),
     'visual-frame-functions': ('tools/profile_frame_functions.gd', r'\[frame-functions\] complete'),
+    # 渲染预算归因：逐项关闭阴影/SSAO/MSAA/去色带/分辨率缩放，定位 GPU 侧瓶颈。
+    'visual-frame-budget': ('tools/profile_frame_render_budget.gd', r'\[frame-budget\] complete'),
     'shop-sightline': ('tests/test_shop_sightline.gd', r'\[shop-sightline\] \d+ checks, 0 failures'),
     'visual-shop-sightline': ('tools/capture_shop_sightline.gd', r'\[shop-sightline-render\] \d+ checks, 0 failures'),
     'gift-kiosk-interior': ('tests/test_gift_kiosk_interior.gd', r'\[gift-kiosk-interior\] \d+ checks, 0 failures'),

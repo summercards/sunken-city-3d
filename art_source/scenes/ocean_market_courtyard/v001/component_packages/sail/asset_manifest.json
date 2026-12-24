@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-SAIL",
+  "slug": "sail",
+  "name": "曲面布帆及方杆",
+  "component_family": "shade",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_sail",
+  "bounds": [
+    [
+      -3.3424630165100098,
+      -1.7346161603927612,
+      0
+    ],
+    [
+      3.3424630165100098,
+      1.7346161603927612,
+      3.825000047683716
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 2208,
+  "geometry_fingerprint": "730fafa7e3dfa280bb7281882988780b96e0c220470313307f1487839163d75f",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/sail/sail.blend",
+  "source_sha256": "9c927081a12631e03dc7b0341b7259b1217ae700fe8606677bb18d2190ef13d2",
+  "asset_id": "SEA-SCENE-OMC-SAIL",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/sail/sail.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-SAIL",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

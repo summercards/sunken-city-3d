@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-FLOWERS",
+  "slug": "flowers",
+  "name": "花束",
+  "component_family": "foliage",
+  "category": "flora",
+  "building_class": null,
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "none_visual_only",
+  "collection": "MASTER_flowers",
+  "bounds": [
+    [
+      -0.49974076449871063,
+      -0.4985213279724121,
+      0
+    ],
+    [
+      0.49974076449871063,
+      0.4985213279724121,
+      1.0488546462729573
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 4392,
+  "geometry_fingerprint": "cf69783d5019472c7fb56c90e2634d26f8765cde8a1a64892abb4c39658360b9",
+  "instance_count": 7,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/flowers/flowers.blend",
+  "source_sha256": "3d8f97517b5fdf542288c116a0a8acf274616e1ebe2bab0cdd4f826f88a50fb8",
+  "asset_id": "SEA-SCENE-OMC-FLOWERS",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/flowers/flowers.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-FLOWERS",
+  "water_layer": "none",
+  "water_layer_role": "none"
+}

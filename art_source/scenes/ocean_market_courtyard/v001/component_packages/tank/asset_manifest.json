@@ -1,0 +1,48 @@
+{
+  "component_id": "SEA-SCENE-OMC-TANK",
+  "slug": "tank",
+  "name": "架高储水罐与管道",
+  "component_family": "utilities",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_tank",
+  "bounds": [
+    [
+      -1.7074999809265137,
+      -1.4900000095367432,
+      0
+    ],
+    [
+      1.7074999809265137,
+      1.4900000095367432,
+      5.429999828338623
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal"
+  ],
+  "triangles": 4704,
+  "geometry_fingerprint": "7c964dcc62714fcdc5a8163aa32b54e086c3b0b7f8cbb7077ee5a2d394ddfba8",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/tank/tank.blend",
+  "source_sha256": "abd52720196ac210dd36747e399d953dfa9fd0de027490a19cecb37bc50e50ea",
+  "asset_id": "SEA-SCENE-OMC-TANK",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/tank/tank.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-TANK",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

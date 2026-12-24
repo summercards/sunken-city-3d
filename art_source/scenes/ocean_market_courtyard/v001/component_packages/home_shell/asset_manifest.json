@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-HOME-SHELL",
+  "slug": "home_shell",
+  "name": "二层住宅砖壳",
+  "component_family": "floor_shell",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_home_shell",
+  "bounds": [
+    [
+      -7.990474700927734,
+      -5.090946435928345,
+      0
+    ],
+    [
+      7.990474700927734,
+      5.090946435928345,
+      4.900000095367432
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 98888,
+  "geometry_fingerprint": "ffbd304d42e384018f9c20f02f57cd571a26f10c6e6679aafd635decf1d2aa02",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/home_shell/home_shell.blend",
+  "source_sha256": "765dd3c0007f247cc0e235e25be1c3a0648e901bf38f69ffe588635c79c88c60",
+  "asset_id": "SEA-SCENE-OMC-HOME-SHELL",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/home_shell/home_shell.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-HOME-SHELL",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

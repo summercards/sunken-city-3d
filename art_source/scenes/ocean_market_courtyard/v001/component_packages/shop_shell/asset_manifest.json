@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-SHOP-SHELL",
+  "slug": "shop_shell",
+  "name": "首层铺面砖壳",
+  "component_family": "floor_shell",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_shop_shell",
+  "bounds": [
+    [
+      -7.990688800811768,
+      -5.090917110443115,
+      0
+    ],
+    [
+      7.990688800811768,
+      5.090917110443115,
+      4.900000095367432
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 95504,
+  "geometry_fingerprint": "35faa0ca7efe6547a487a033f65f443f26bff7051cad6846cdd14a125b3ff615",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/shop_shell/shop_shell.blend",
+  "source_sha256": "de917a61a649b0e7430893426240408b9a613bfc9e5bd971d42597238f83f0a1",
+  "asset_id": "SEA-SCENE-OMC-SHOP-SHELL",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/shop_shell/shop_shell.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-SHOP-SHELL",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

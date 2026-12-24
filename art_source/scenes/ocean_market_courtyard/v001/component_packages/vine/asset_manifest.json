@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-VINE",
+  "slug": "vine",
+  "name": "垂挂藤蔓",
+  "component_family": "foliage",
+  "category": "flora",
+  "building_class": null,
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "none_visual_only",
+  "collection": "MASTER_vine",
+  "bounds": [
+    [
+      -0.6313525140285492,
+      -0.11106108129024506,
+      0
+    ],
+    [
+      0.6313525140285492,
+      0.11106108129024506,
+      2.8218892589211464
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 2320,
+  "geometry_fingerprint": "91cc853557735858e41d4f20900467a875248263e89571048d8d91316eeacea5",
+  "instance_count": 8,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/vine/vine.blend",
+  "source_sha256": "8c665fcac863281a67fc4b85f8ade14ac1bd2f7b5f15266a9bb18b2aca3a9c29",
+  "asset_id": "SEA-SCENE-OMC-VINE",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/vine/vine.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-VINE",
+  "water_layer": "none",
+  "water_layer_role": "none"
+}

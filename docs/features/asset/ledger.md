@@ -722,3 +722,9 @@ FAIL: derived feature index stale; use --sync
 | SEA-ASSET-R61 | 20 栋 `sunken_city` 建筑组件补封盖后另存 `v006`，GLB 原地覆盖运行时路径（`.import`、50 个包装场景、实例变换均未动）；另从未限高的 `v003` 生成本轮 `v008` 封闭高楼 20 栋，导出到新目录 `godot/assets/models/scenery/sunken_city_tall/` 并新增 20 个包装 `godot/scenes/components/scenery/sunken_city_tall/*.tscn`。v003 源与其 v003 运行时导出未改 | Blender 独立重开审计两套均 `passed=True problems=0`（面数只增不减、包围盒三轴不变、材质槽不变、GLB 面数与网格一致、无内嵌贴图）：`art_source/scenes/sunken_city/v006/seal_report.json`、`v008/seal_report.json`。17 栋处理到 `boundary_edges=0` 且 `nonmanifold_edges=0`（水密）；`frame_construction` 原本水密；`collapsed_residence`/`fallen_hall` 是废墟块堆（13 万+ 边界边），保留原状并明确未封闭。`sunken-city` PASS 33928/0；`water-layer` PASS。[交付记录](../../development/2026-11-08_sealed_buildings_and_canyon_ring.md) |
 
 边界：封闭判据是「网格水密」，即闭合流形曲面几何上不可穿过；不以碰撞体挡人代替。封盖面沿用相邻面的材质槽与 PaletteUV 格，未新增材质或贴图。`v003` 仅作几何来源，`v008` 组件按 2.0 倍引用时的层高/朝向仍是参考位，待用户手摆后更新。参考图商业权属仍 pending，未宣称原创授权通过。
+
+## 2026-11-27 海上珊瑚集市与住宅
+
+- SEA-ASSET-R04–R07 / R40：`ocean_market_courtyard/v001`，44 个母版、166 个集合实例，44 个独立包全部重开；逐面 PaletteUV 检查覆盖 294452 个母版面；总装 909340 三角面。
+- 新增 `SEA-SCENE-OMC-*` 共 45 条：28 水上（含总装）、1 水下观赏基座、16 非建筑陈设或植被。首层商铺、二层住宅及屋顶露台均有结构和陈设；排除草、海面和室内灯饰。全部实例有错峰垂直落位动画。
+- [制作与验收](../../development/2026-11-27_ocean_market_courtyard.md)；[Blender 源](../../../art_source/scenes/ocean_market_courtyard/v001/ocean_market_courtyard_v001.blend)。Godot 接入、正式碰撞/泊位/导航、性能优化及参考图商业授权保持 pending。

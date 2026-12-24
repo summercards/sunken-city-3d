@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-POST",
+  "slug": "post",
+  "name": "方形承重柱",
+  "component_family": "frame",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_post",
+  "bounds": [
+    [
+      -0.41785000264644623,
+      -0.28999999165534973,
+      0
+    ],
+    [
+      0.41785000264644623,
+      0.28999999165534973,
+      4.900000095367432
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 564,
+  "geometry_fingerprint": "4b32f810a20aaabfec64ce5fcbc4f2870b4dce071dd79e0501eaf6142afd39b7",
+  "instance_count": 4,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/post/post.blend",
+  "source_sha256": "06d2917086a6ca2066c187a3529d478a96fb46a519e4b9ba60981c857286cd79",
+  "asset_id": "SEA-SCENE-OMC-POST",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/post/post.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-POST",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

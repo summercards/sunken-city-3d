@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-PARTITION",
+  "slug": "partition",
+  "name": "盥洗间隔断",
+  "component_family": "interior_fixed",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_partition",
+  "bounds": [
+    [
+      -1.7250000834465027,
+      -0.18000000715255737,
+      0
+    ],
+    [
+      1.7250000834465027,
+      0.18000000715255737,
+      3.700000047683716
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 6016,
+  "geometry_fingerprint": "adf017c1d14f323e8a970dbf5c14b3f14ab928ca0c20aa0e87252fd09bbbf26e",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/partition/partition.blend",
+  "source_sha256": "e79f31f60c97535f93bfaa987e4fb56b290da4c1fc6a9985decd27961cbfb60d",
+  "asset_id": "SEA-SCENE-OMC-PARTITION",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/partition/partition.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-PARTITION",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}

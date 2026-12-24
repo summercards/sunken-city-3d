@@ -1,0 +1,47 @@
+{
+  "component_id": "SEA-SCENE-OMC-RED-ROOF",
+  "slug": "red_roof",
+  "name": "珊瑚色斜瓦屋顶",
+  "component_family": "pitched_tile",
+  "category": "building",
+  "building_class": "above_water",
+  "origin": "measured_bottom_xy_center",
+  "front_axis": "-Y",
+  "allowed_rotations_z_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "scope": "scene_local",
+  "collision": "runtime_facility_projection_pending",
+  "collection": "MASTER_red_roof",
+  "bounds": [
+    [
+      -2.7580000162124634,
+      -2.2502241134643555,
+      0
+    ],
+    [
+      2.7580000162124634,
+      2.2502241134643555,
+      1.0431612730026245
+    ]
+  ],
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "triangles": 27636,
+  "geometry_fingerprint": "444baab265899887baab800b52cb934b1956ccc2fe613c688b455d8816f587bd",
+  "instance_count": 1,
+  "component_blend": "art_source/scenes/ocean_market_courtyard/v001/component_packages/red_roof/red_roof.blend",
+  "source_sha256": "49175248af201c1f0f3cc3159f9dc7a4ecbd34223d113ca164ea47cc140ca8e3",
+  "asset_id": "SEA-SCENE-OMC-RED-ROOF",
+  "source": "art_source/scenes/ocean_market_courtyard/v001/component_packages/red_roof/red_roof.blend",
+  "version": "v001",
+  "license": "pending_user_reference_rights_review",
+  "runtime_status": "pending",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-OMC-RED-ROOF",
+  "water_layer": "surface",
+  "water_layer_role": "part"
+}
