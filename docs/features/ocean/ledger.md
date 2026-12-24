@@ -407,3 +407,73 @@ R05/R06/R47–R49：保留完整入口与白盒现有渲染所有者；旧完整
 |---|---|
 | SEA-OCEAN-R60 | `water_surface.gd` 与 `ocean_waves.gdshaderinc` 同步长涌包络、非对称波形和坡度。ocean 覆盖风暴差分、微转风、避风和还原。 |
 | SEA-OCEAN-R61 | 两套水面共用 `ocean_weather.gdshaderinc` 的短波、天空反射和浪尖破碎。见[同机位录像和复查位置](../../development/2026-12-20_wave_motion.md)。 |
+
+<a id="cape"></a>
+## 2026-12-20 · 风暴水面和动态船壳
+
+[总设计](../../../GDD_V1.0.md) · [验证记录](../../development/2026-12-20_cape.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-OCEAN-R62 | 两套水面共用浪涌、雷光与起雾数据，船与着色器取同一波场。换船后重取视觉船壳交水线，按新船长宽采样艏艉和两舷。雾和外海水色与昼夜面板分工校验。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-OCEAN",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/rendering/boat_water_contact.gd",
+    "godot/src/rendering/water_surface.gd",
+    "godot/src/rendering/water_params.gd",
+    "godot/shaders/ocean_weather.gdshaderinc",
+    "godot/shaders/ocean_waves.gdshaderinc"
+  ],
+  "verification": [
+    "water-params",
+    "ocean",
+    "visual-cape"
+  ]
+}
+```
+
+<a id="squall"></a>
+## 2026-12-20 · 迎浪时的遮挡和反射
+
+[总设计](../../../GDD_V1.0.md) · [验证记录](../../development/2026-12-20_squall.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-OCEAN-R63 | 两方案在透明通道写入水面深度。共用闪电方位、事件序号和时序。局部反射读取不透明物体颜色与深度，缺少对应画面时回退至环境光。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-OCEAN",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/shaders/storm_reflection.gdshaderinc"
+  ],
+  "verification": [
+    "visual-cape"
+  ]
+}
+```
+
+## 2026-12-21 · 鲸鱼接水
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-OCEAN-R64 | 原版水面读取两条鲸鱼的水平投影，按距离衰减细物体接触白边。visual-wild 检查跨区清空。两方案 water-params 通过。[验收记录](../../development/2026-12-21_pelagic_review.md) |
+
+## 2026-12-21 · 飞鱼出水与抹香鲸下潜
+
+[实机记录](../../development/2026-12-21_breach.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-OCEAN-R65 | 原版及吸收式共享鲸身局部穿水距离和折射采样，按实际水下交点取范围。两方案实机切换并回看。 |
+
+```ledger-update
+{"feature_id":"SEA-OCEAN","from_status":"partial","status":"partial","code_paths":["godot/shaders/whale_water.gdshaderinc"],"verification":["water-params","visual-wild"]}
+```

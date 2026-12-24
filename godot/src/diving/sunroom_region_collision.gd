@@ -30,6 +30,11 @@ func setup(region: Node3D) -> void:
 		"empty_meshes": 0, "roles": {}, "assemblies": {}, "terrain_mode": TERRAIN_FULL_GAME}
 	for assembly in region.get_node("ExistingModels/SunkenCity").get_children():
 		_add_assembly(assembly, _city_role(assembly))
+	var outer_city := region.get_node_or_null("ExistingModels/OuterCity")
+	if outer_city != null:
+		for district in outer_city.get_children():
+			for assembly in district.get_children():
+				_add_assembly(assembly, _city_role(assembly))
 	var base := region.get_node_or_null("ExistingModels/SolarCabinBase")
 	if base == null:
 		base = region.get_node_or_null("ExistingModels/SolarCabinBase2")
@@ -57,7 +62,7 @@ func _city_role(assembly: Node) -> String:
 	var key := str(assembly.get_meta("key", assembly.name))
 	if key.begins_with("viaduct") or key.begins_with("stair_link"):
 		return "city_bridge"
-	if key in ["street_intact", "street_split", "junction", "canal_segment", "plaza_tile", "terrain_ramp"]:
+	if key in ["street_intact", "street_split", "junction", "canal_segment", "plaza_tile", "terrain_ramp", "subsided_terrace_slope"]:
 		return "city_road"
 	if key in ["corrosion_patch", "moss_patch", "kelp_clump"]:
 		return "city_decoration"
@@ -223,7 +228,8 @@ func try_set_viewer_position(world_position: Vector3) -> bool:
 		return false
 	if local_position.z < bounds.position.y + 1.0 or local_position.z > bounds.end.y - 1.0:
 		return false
-	if local_position.y < float(_region.get("lowest_seabed_y")) + 0.8 or local_position.y > float(_region.get("water_level")) - VIEWER_HEIGHT * 0.5 - 0.02:
+	var min_floor: float = float(_region.call("viewer_floor_at", world_position.x, world_position.z)) if _region.has_method("viewer_floor_at") else float(_region.get("lowest_seabed_y")) + 0.8
+	if local_position.y < min_floor or local_position.y > float(_region.get("water_level")) - VIEWER_HEIGHT * 0.5 - 0.02:
 		return false
 	var collider := viewer.get_node("ViewerCapsule") as CollisionShape3D
 	var query := PhysicsShapeQueryParameters3D.new()
@@ -285,7 +291,9 @@ func move_viewer(displacement: Vector3, gear_floor := -INF) -> Vector3:
 	var bounds: Rect2 = _region.get("terrain_bounds")
 	local_target.x = clampf(local_target.x, bounds.position.x + 1.0, bounds.end.x - 1.0)
 	local_target.z = clampf(local_target.z, bounds.position.y + 1.0, bounds.end.y - 1.0)
-	local_target.y = clampf(local_target.y, maxf(gear_floor, float(_region.get("lowest_seabed_y")) + 0.8), float(_region.get("water_level")) - VIEWER_HEIGHT * 0.5 - 0.02)
+	var world_req := _region.to_global(local_target)
+	var min_floor: float = float(_region.call("viewer_floor_at", world_req.x, world_req.z)) if _region.has_method("viewer_floor_at") else float(_region.get("lowest_seabed_y")) + 0.8
+	local_target.y = clampf(local_target.y, maxf(gear_floor, min_floor), float(_region.get("water_level")) - VIEWER_HEIGHT * 0.5 - 0.02)
 	var requested := _region.to_global(local_target) - start
 	var distance := requested.length()
 	var step_count := mini(ceili(distance / MAX_SWEEP_DISTANCE), MAX_SWEEP_STEPS)

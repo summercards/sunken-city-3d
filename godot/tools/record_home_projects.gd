@@ -144,8 +144,10 @@ func _garden() -> void:
 	await _hold(64)
 	main.journey.tended()
 	main.journey.gathered("plot",{"vegetable":2})
-	if not _check(book.cards.water_barrel.visible and not book.cards.workshop_dock.visible,"first harvest opens tools"): return
+	if not await _click(book.category_buttons.decoration): return
+	if not _check(book.cards.water_barrel.visible and not book.cards.workshop_dock.visible and main.building.recipe_reason("workshop_dock")!="","first harvest opens tools"): return
 	await _hold(65)
+	if not await _click(book.category_buttons.all): return
 	if not await _click(book.cards.planter): return
 	if not _check(editor.recipe=="planter","chose real planter card"): return
 	editor.keyboard_mode = true

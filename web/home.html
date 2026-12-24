@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="《晴空水巷》设计中心：整合游戏框架主文档、各系统设定、50 个功能入口、设计规范与现有网页端。">
+  <title>晴空水巷 · 设计中心</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23184148'/%3E%3Cpath d='M12 43h40M21 43 28 20m15 23-9-21M27 43l4-8h6l4 8' fill='none' stroke='%23e8b86c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M17 48q15 7 30 0' fill='none' stroke='%237bd4c3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./home.css">
+</head>
+<body>
+  <a class="skip-link" href="#features">跳到功能索引</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="回到设计中心顶部">
+        <span class="brand-mark" aria-hidden="true">SEA</span>
+        <span class="brand-text">晴空水巷 <span>设计中心</span></span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#pages">网页端</a>
+        <a href="#systems">系统设定</a>
+        <a href="#features">功能索引</a>
+        <a href="#framework">框架总览</a>
+        <a href="#docs">设计文档</a>
+        <button class="nav-gdd" type="button" data-open-doc="GDD_V1.0.md">打开 GDD</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">SEA · GAME DESIGN PORTAL</p>
+        <h1 id="page-title">晴空水巷<span>设计中心</span></h1>
+        <p class="hero-sub">一份主文档，几条成长线，一张能走进去的水上村落。</p>
+        <p class="hero-lead">
+          这里把《淹没之城：晴空水巷》的游戏框架、系统设定、功能条款与现有网页端收在一起：
+          先看产品定位与核心循环，再沿着系统导读和功能索引进入每个 FeatureID 的设计文档与实施账本。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#features">浏览功能索引</a>
+          <button class="btn-ghost" type="button" data-open-doc="GDD_V1.0.md">阅读 GDD 主文档</button>
+          <a class="btn-ghost" href="./sea-surface-grid.html">打开世界图册</a>
+        </div>
+        <p class="hero-note">
+          <strong>唯一中控：</strong>全局目标、功能范围与依赖以 <code>GDD_V1.0.md</code> 为准；
+          功能细则在 <code>spec.md</code>，实施状态与证据在 <code>ledger.md</code>。
+          本页与阅读器只做索引和阅读，不改动源文档。
+        </p>
+      </div>
+
+      <aside class="hero-card" aria-label="项目速览">
+        <div class="hero-card-top">
+          <span>SEA · FIELD GUIDE</span>
+          <span id="hero-synced">SYNC —</span>
+        </div>
+        <h2>水上慢生活 · 设计总览</h2>
+        <p class="hero-card-sub">治愈系水上家园建造 × 轻度资源经营 × 航海探索。在被海水覆盖的旧世界上，把屋顶重新变成有灯光、有收成、有来往船只的家园。</p>
+        <div class="hero-stats" aria-label="规模统计">
+          <div class="hero-stat"><strong id="stat-features">50</strong><span>个登记功能 FeatureID</span></div>
+          <div class="hero-stat"><strong id="stat-docs">—</strong><span>份设计文档与记录</span></div>
+          <div class="hero-stat"><strong id="stat-systems">—</strong><span>篇系统设定导读</span></div>
+          <div class="hero-stat"><strong id="stat-specs">—</strong><span>组功能规范与独立账本</span></div>
+        </div>
+        <div class="hero-status" id="hero-status" aria-label="功能状态分布"></div>
+        <div class="hero-card-foot">
+          <span>三条长期成长线：家园 · 船只 · 世界</span>
+          <button type="button" data-scroll="framework">查看 12 章框架 ↓</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="overview" aria-label="页面能提供什么">
+      <div class="overview-inner">
+        <div class="overview-item"><strong>框架</strong><span>核心幻想、玩法闭环、首 20 分钟与开发优先级</span></div>
+        <div class="overview-item"><strong>系统</strong><span>家园、建造、潜水、四季与海上乐园的系统导读</span></div>
+        <div class="overview-item"><strong>功能</strong><span>50 个 FeatureID 按系统分组，可搜索、筛选、读全文</span></div>
+        <div class="overview-item"><strong>网页</strong><span>原型、主线任务卡、海面与潜水图册的统一入口</span></div>
+      </div>
+    </section>
+
+    <section id="pages" class="section" aria-labelledby="pages-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 / 现有网页端</p>
+          <h2 id="pages-title">三个能直接打开的页面</h2>
+        </div>
+        <p class="section-lead">
+          网页端都放在 <code>web/</code> 目录下，静态服务根保持为 <code>web/</code>。
+          原型、剧情任务卡和图册各自独立，互不替代正式 Godot 工程。
+        </p>
+      </div>
+      <div class="web-grid">
+        <a class="web-card" href="./index.html">
+          <div class="web-card-top"><span class="web-kicker">WEB · PROTOTYPE</span><span class="web-badge">冻结的历史原型</span></div>
+          <h3>Three.js 原型</h3>
+          <p>水上慢生活的历史网页原型。作为 Godot 侧的几何烘焙来源与视觉对照保留，不再承载当前玩法规则。</p>
+          <p class="web-note">Godot 烘焙与抓图工具仍按 <code>/index.html</code> 读取，入口保持原样。</p>
+          <div class="web-foot"><span>打开原型</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="web-card" href="./story.html">
+          <div class="web-card-top"><span class="web-kicker">STORY · 主线档案</span><span class="web-badge">独立阅读页</span></div>
+          <h3>第九幅画 · 主线任务卡</h3>
+          <p>把剧情稿 v0.3 排成可筛选的任务卡：8 张生活主线卡、10 张第一卷分章卡与 1 张第二卷预告，分开标出实装与草案。</p>
+          <p class="web-note">离线可用，无外部依赖；对应 <code>docs/features/quest/main_story.md</code>。</p>
+          <div class="web-foot"><span>打开任务卡</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <div class="web-card">
+          <div class="web-card-top"><span class="web-kicker">ATLAS · 世界图册</span><span class="web-badge">离线交互图册</span></div>
+          <h3>海面与潜水世界图册</h3>
+          <p>从主场景正交俯视快照生成的 50 米网格地图：14 处海面地标、缩放检索，以及 10 张潜水海底图。</p>
+          <p class="web-note">海面与潜水海底可一键切换，支持格号检索与图层开关。</p>
+          <div class="web-foot">
+            <a href="./sea-surface-grid.html">打开图册 →</a>
+            <a class="extra" href="./sea-surface-grid.html#dive">直达潜水海底</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems" class="section" aria-labelledby="systems-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 / 系统设定入口</p>
+          <h2 id="systems-title">先读系统导读，再进功能条款</h2>
+        </div>
+        <p class="section-lead">
+          系统页负责把几项功能串成玩家能理解的路线；规则权威仍是各功能 <code>spec.md</code> 与 <code>ledger.md</code>。
+          点击卡片上的小节可以直达原文对应段落。
+        </p>
+      </div>
+      <div id="system-grid" class="system-grid" aria-label="系统设定导读"></div>
+      <noscript><p class="hero-note">启用 JavaScript 后显示系统导读卡片。</p></noscript>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 / 功能索引 · FeatureID</p>
+          <h2 id="features-title">每个设定功能，都有自己的文档和账本</h2>
+        </div>
+        <p class="section-lead">
+          功能来自主文档功能导航表。状态取自各功能账本：<strong>已实现待完整验收</strong>、<strong>部分实现</strong>、<strong>规划中</strong>。
+          每张卡片可打开设计条款、实施账本，或直接跳到 GDD 对应行。
+        </p>
+      </div>
+
+      <div class="toolbar" aria-label="筛选功能">
+        <div class="chip-group" id="status-chips" role="group" aria-label="按状态筛选"></div>
+        <label class="search-box">
+          <span class="sr-only">搜索功能、ID、负责人或关键词</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="feature-search" type="search" placeholder="搜索名称、SEA-ID、负责人" autocomplete="off">
+        </label>
+        <label class="sr-only" for="group-select">按系统分组筛选</label>
+        <select id="group-select" class="select-box"></select>
+        <p id="feature-count" class="result-count" aria-live="polite">显示 50 / 50 个</p>
+      </div>
+
+      <div id="feature-grid" class="feature-grid" aria-label="功能列表"></div>
+      <div id="feature-empty" class="empty-state" hidden>
+        <p>没有找到符合条件的功能。</p>
+        <button type="button" id="feature-clear">清空筛选</button>
+      </div>
+    </section>
+
+    <section id="framework" class="section" aria-labelledby="framework-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 / 游戏框架总览</p>
+          <h2 id="framework-title">从核心幻想走到功能导航</h2>
+        </div>
+        <p class="section-lead">
+          摘自 <code>GDD_V1.0.md</code> 的第 1、2 章与最新阶段记录。原文很长——这里是入口，不是删节版；
+          每个小节都可点回主文档对应位置。
+        </p>
+      </div>
+      <div class="framework-grid">
+        <div class="framework-main">
+          <article class="fw-card">
+            <p class="section-kicker">1.1 / 核心幻想</p>
+            <h3>在被海水覆盖的旧世界上，重新做一个家</h3>
+            <div class="fw-prose" id="fw-fantasy"></div>
+          </article>
+          <article class="fw-card">
+            <p class="section-kicker">1.2 / 产品定位</p>
+            <h3>节奏缓慢、没有强制战斗的休闲建造游戏</h3>
+            <div class="fw-prose" id="fw-positioning"></div>
+          </article>
+          <article class="fw-card">
+            <p class="section-kicker">1.3 / 三条长期成长线</p>
+            <h3>家园越来越繁荣，船只越来越先进，世界越来越广阔</h3>
+            <div class="fw-prose" id="fw-growth"></div>
+          </article>
+          <article class="fw-card">
+            <p class="section-kicker">2.1 / 核心玩法闭环</p>
+            <h3>每一次建造，都让世界真的变了</h3>
+            <div class="fw-prose" id="fw-loop"></div>
+          </article>
+        </div>
+        <div class="framework-side">
+          <article class="fw-card">
+            <p class="section-kicker">2.3 / 三个设计原则</p>
+            <h3>建造改变场景 · 系统互相依赖 · 航海是奖励</h3>
+            <div class="fw-prose" id="fw-principles"></div>
+          </article>
+          <article class="fw-card">
+            <p class="section-kicker">GDD / 章节导航</p>
+            <h3>主文档 12 章</h3>
+            <div class="chapter-grid" id="chapter-grid"></div>
+          </article>
+          <article class="fw-card">
+            <p class="section-kicker">当前可玩版本与阶段记录</p>
+            <h3>最近的更新</h3>
+            <div class="recent-list" id="recent-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides" class="section" aria-labelledby="guides-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05 / 规范与专题</p>
+          <h2 id="guides-title">做设计与查资料时常用的入口</h2>
+        </div>
+        <p class="section-lead">
+          规范约束工程与美术怎么落地；专题文档把剧情、人物、海图、资产这些跨功能内容单独讲清楚。
+        </p>
+      </div>
+      <div class="guide-columns">
+        <div class="guide-panel">
+          <h3>设计规范与架构</h3>
+          <div class="guide-list" id="standard-list"></div>
+        </div>
+        <div class="guide-panel">
+          <h3>专题档案</h3>
+          <div class="guide-list" id="topic-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="section" aria-labelledby="docs-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">06 / 全部设计文档</p>
+          <h2 id="docs-title">设计文档与开发记录</h2>
+        </div>
+        <p class="section-lead">
+          仓库中的主文档、功能文档、账本、开发记录、规范与归档都收进同一个阅读器。
+          搜索标题或路径，按分类筛选；文件很多，默认先展示一部分。
+        </p>
+      </div>
+      <div class="toolbar" aria-label="筛选文档">
+        <label class="search-box">
+          <span class="sr-only">搜索文档标题或路径</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="doc-search" type="search" placeholder="搜索文档标题或路径" autocomplete="off">
+        </label>
+        <label class="sr-only" for="doc-group">按文档分类筛选</label>
+        <select id="doc-group" class="select-box"></select>
+        <p id="doc-count" class="result-count" aria-live="polite">—</p>
+      </div>
+      <div id="doc-list" class="doc-list" aria-label="文档列表"></div>
+      <div id="doc-empty" class="empty-state" hidden><p>没有找到符合条件的文档。</p></div>
+      <button id="doc-more" class="load-more" type="button" hidden>显示更多</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>晴空水巷 · 设计中心</strong> · 由 <code>python3 web/tools/build_portal.py</code> 从仓库文档生成索引；源文档更新后重新运行即可同步。</p>
+      <p>阅读器按需加载 <code>web/portal/docs-data.js</code>；所有页面均可从 <code>web/</code> 静态服务访问，也可直接双击 <code>home.html</code> 离线阅读。</p>
+    </div>
+  </footer>
+
+  <dialog id="doc-reader" class="doc-reader" aria-labelledby="reader-title">
+    <div class="reader-shell">
+      <header class="reader-head">
+        <div class="reader-heading">
+          <div class="reader-kicker"><span id="reader-kicker">DOC</span><span id="reader-kind" class="reader-kind"></span></div>
+          <h2 id="reader-title">文档</h2>
+          <p id="reader-path" class="reader-path"></p>
+        </div>
+        <div class="reader-actions">
+          <button type="button" id="reader-back" class="reader-btn" hidden>← 返回上一份</button>
+          <button type="button" id="reader-spec" class="reader-btn is-accent" hidden>设计条款</button>
+          <button type="button" id="reader-ledger" class="reader-btn is-accent" hidden>实施账本</button>
+          <button type="button" id="reader-copy" class="reader-btn">复制路径</button>
+          <button type="button" id="reader-close" class="reader-btn is-close" aria-label="关闭阅读器">关闭 ×</button>
+        </div>
+      </header>
+      <div class="reader-layout">
+        <aside class="reader-outline" aria-label="文档目录">
+          <div class="reader-outline-title">本篇目录</div>
+          <nav id="reader-outline"></nav>
+        </aside>
+        <div id="reader-body" class="reader-body" tabindex="-1">
+          <p class="reader-loading">正在载入文档……</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="hero-note" style="margin:24px auto;width:min(1240px,calc(100% - 48px))">此页用 JavaScript 生成功能索引与文档阅读器；静态页面入口仍可直接访问 <a href="./index.html">index.html</a>、<a href="./story.html">story.html</a>、<a href="./sea-surface-grid.html">sea-surface-grid.html</a>。</p>
+  </noscript>
+  <script src="./portal/manifest.js"></script>
+  <script src="./home.js"></script>
+</body>
+</html>

@@ -5,6 +5,9 @@ var checks := 0
 var failures := 0
 var evidence := {}
 var clock := 0.0
+# Keep both blades in navigable water throughout the stroke. The earlier
+# fixture is now inside a floating platform and hides the splash.
+const CHANNEL := Vector3(245,1.12,-80)
 func _init() -> void: call_deferred("run")
 func check(ok: bool,label: String) -> void:
 	checks+=1
@@ -25,7 +28,8 @@ func tick(dt: float, move := false) -> void:
 		var touch: Dictionary=contact.last_touches[i]
 		check(touch.position.distance_to(blades[int(touch.side)])<0.0001,"splash tracks actual blade at the entry frame")
 func shot(label: String) -> Image:
-	for i in 6:await process_frame
+	if not label.ends_with("-off"):
+		for i in 6:await process_frame
 	RenderingServer.force_draw(false)
 	var image:=root.get_texture().get_image()
 	image.save_png("res://outputs/boat-water-"+label+".png")
@@ -58,7 +62,8 @@ func run() -> void:
 	# uniform readbacks; otherwise the whole simulation queues in its first frame.
 	if visual: await process_frame
 	main.boat.set_process(false);main.cam.set_process(false);main.cam.follow_enabled=false
-	main.boat.place_at(Vector3(26,1.12,25),0.0);main.boat.model.transform=Transform3D.IDENTITY
+	main.boat.place_at(CHANNEL,0.0);main.boat.model.transform=Transform3D.IDENTITY
+	check(main.boat.hull_clear(),"channel clear of structures")
 	var surface=main.water_node
 	var waves: float=surface.wave_scale
 	surface.wave_scale=0.0
@@ -72,7 +77,7 @@ func run() -> void:
 	var old: Vector4=contact.world_outline[0]
 	main.boat.position.x+=5.0;main.boat.rotation.y=PI*.5;tick(.1)
 	check(contact.world_outline[0].distance_to(old)>3.0,"hull contact translates and rotates with vessel")
-	main.boat.place_at(Vector3(26,1.12,25),0.0)
+	main.boat.place_at(CHANNEL,0.0)
 	start_stroke()
 	for i in 240:
 		tick(1.0/60.0)
@@ -98,7 +103,7 @@ func run() -> void:
 		main.cam.distance=16;main.cam.orbit_dir=Vector3(-.65,1.15,.8)
 		for scheme in ["original","absorption"]:
 			check(surface.use_scheme(scheme),"switch water "+scheme)
-			main.boat.place_at(Vector3(26,1.12,25),0);main.cam.target=main.boat.position+Vector3.UP*.3;main.cam.refresh()
+			main.boat.place_at(CHANNEL,0);main.cam.target=main.boat.position+Vector3.UP*.3;main.cam.refresh()
 			main.daylight_rig.apply(9.0);tick(.05)
 			var mat: ShaderMaterial=surface.current_material()
 			check(int(mat.get_shader_parameter("boat_hull_count"))==contact.outline.size(),"fresh contour reaches newly selected water "+scheme)
@@ -129,13 +134,18 @@ func run() -> void:
 			# whole-boat wide shot.
 			var blade_at: Vector3=contact.last_touches[-1].position
 			main.cam.target=Vector3(blade_at.x,main.boat.position.y,blade_at.z)
-			main.cam.distance=7.0;main.cam.refresh();tick(.05)
+			# The gameplay camera can ease and clamp the zoom. Set the test
+			# viewpoint directly so the blade is actually seven metres away.
+			main.cam.look_at_from_position(main.cam.target+Vector3(-.65,1.15,.8).normalized()*7.0,main.cam.target)
+			check(absf(main.cam.global_position.distance_to(main.cam.target)-7.0)<.01,"blade camera distance")
+			tick(.05)
 			var close_on:=await shot(scheme+"-blade-close")
 			mat.set_shader_parameter("boat_oar_strength",0.0)
 			var close_off:=await shot(scheme+"-blade-close-off")
 			check(changed(close_on,close_off)>120,"blade splash holds up at player distance "+scheme)
 			mat.set_shader_parameter("boat_oar_strength",1.0)
 			main.cam.distance=16;main.cam.orbit_dir=Vector3(-.65,1.15,.8)
+			main.cam.refresh()
 			main.boat.stop_drive()
 			for i in 210:
 				tick(1.0/60.0)

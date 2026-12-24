@@ -206,7 +206,10 @@
         "godot/src/player",
         "godot/src/navigation/walk_area.gd",
         "godot/src/navigation/ground_path.gd",
-        "godot/src/navigation/landing_point.gd"
+        "godot/src/navigation/landing_point.gd",
+        "godot/src/ship/helm.gd",
+        "godot/src/ship/cabin.gd",
+        "godot/src/ship/cabin_interior.gd"
       ],
       "verification": [
         "shore-stride",
@@ -244,7 +247,8 @@
         "visual-formal-surface-handoff",
         "formal-facility-berths",
         "coffehouse-gameplay",
-        "visual-coffehouse"
+        "visual-coffehouse",
+        "visual-voyage"
       ]
     },
     {
@@ -263,7 +267,8 @@
         "godot/src/navigation/water_navigation.gd",
         "godot/src/navigation/boat.gd",
         "godot/src/navigation/formal_hull_motion.gd",
-        "godot/src/navigation/minimal_skiff.gd"
+        "godot/src/navigation/minimal_skiff.gd",
+        "godot/src/ship/vessel_fit.gd"
       ],
       "verification": [
         "visual-formal-surface-handoff",
@@ -294,7 +299,10 @@
         "ground-space",
         "neon-roof-access",
         "coffehouse-main",
-        "coffehouse-gameplay"
+        "coffehouse-gameplay",
+        "fleet-nav",
+        "visual-voyage",
+        "visual-cape"
       ]
     },
     {
@@ -558,7 +566,15 @@
         "building-scale-reference",
         "home-projects",
         "canopy",
-        "visual-canopy"
+        "visual-canopy",
+        "building-comfort",
+        "building-life",
+        "building-interior",
+        "visual-harbor-home",
+        "building-estate",
+        "visual-estate",
+        "home-upgrade",
+        "npc-careers"
       ]
     },
     {
@@ -595,12 +611,33 @@
       "owner": "ShipService / 航速与区域资格适配",
       "code_paths": [
         "godot/src/ship/ship_service.gd",
-        "godot/src/navigation/boat.gd"
+        "godot/src/navigation/boat.gd",
+        "godot/src/ship/vessel_catalog.gd",
+        "godot/src/ship/vessel_outfit.gd",
+        "godot/src/ship/vessel_fit.gd",
+        "godot/src/ship/vessel_preview.gd",
+        "godot/src/ship/hold_panel.gd",
+        "godot/src/ship/helm.gd",
+        "godot/src/player/animation/rowing_action.gd",
+        "godot/src/ship/cabin.gd",
+        "godot/src/ship/cabin_cutaway.gd",
+        "godot/src/ship/cabin_interior.gd",
+        "godot/src/ship/dredge.gd",
+        "godot/src/ship/dredge_view.gd",
+        "godot/src/ship/houseboat.gd",
+        "godot/src/ship/houseboat_cutaway.gd",
+        "godot/src/ship/rescue_launch.gd"
       ],
       "verification": [
         "management",
         "framework-modules",
-        "visual-formal-manual-sea"
+        "visual-formal-manual-sea",
+        "fleet",
+        "fleet-nav",
+        "visual-fleet",
+        "voyage",
+        "visual-voyage",
+        "visual-cape"
       ]
     },
     {
@@ -689,12 +726,17 @@
       "status": "partial",
       "owner": "SalvageModel / SalvageRewards",
       "code_paths": [
-        "godot/src/salvage"
+        "godot/src/salvage",
+        "godot/src/ship/dredge.gd",
+        "godot/src/ship/dredge_view.gd",
+        "godot/src/ship/ship_service.gd"
       ],
       "verification": [
         "management",
         "modules",
-        "framework-integration"
+        "framework-integration",
+        "voyage",
+        "visual-voyage"
       ]
     },
     {
@@ -767,7 +809,14 @@
         "godot/src/diving/fauna/danger_fish.gd",
         "godot/tools/record_seabed_polish.gd",
         "godot/tools/_probe_sand_match.gd",
-        "godot/shaders/uw_common.gdshaderinc"
+        "godot/shaders/uw_common.gdshaderinc",
+        "godot/src/diving/dive_grid.gd",
+        "godot/src/diving/sunroom_region.gd",
+        "godot/src/diving/sunroom_region_collision.gd",
+        "godot/src/diving/outer_reef_landscape.gd",
+        "godot/scenes/underwater/sunroom_region.tscn",
+        "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+        "godot/shaders/tideward.gdshader"
       ],
       "verification": [
         "seabed-materials",
@@ -809,7 +858,9 @@
         "tide-post",
         "visual-tide-post-video",
         "visual-sand-match",
-        "visual-seabed-polish-video"
+        "visual-seabed-polish-video",
+        "home-seabed-keepsakes",
+        "visual-sunroom-600m"
       ]
     },
     {
@@ -1067,7 +1118,8 @@
         "godot/assets/data/npc/events.json",
         "godot/assets/data/npc/requests.json",
         "godot/src/interaction/coffehouse_gameplay.gd",
-        "godot/src/interaction/barista_interactable.gd"
+        "godot/src/interaction/barista_interactable.gd",
+        "godot/src/npc/festival_neighbors.gd"
       ],
       "verification": [
         "season-festivals",
@@ -1265,7 +1317,13 @@
         "godot/assets/data/weather.json",
         "godot/shaders/sea_rain.gdshader",
         "godot/tests/test_sea_weather.gd",
-        "godot/tools/record_sea_weather.gd"
+        "godot/tools/record_sea_weather.gd",
+        "godot/src/weather/weather_service.gd",
+        "godot/src/weather/weather_presenter.gd",
+        "godot/src/debug/sea_weather_page.gd",
+        "godot/src/rendering/daylight_rig.gd",
+        "godot/shaders/ocean_sky.gdshader",
+        "godot/shaders/storm_sky.gdshaderinc"
       ],
       "verification": [
         "framework-modules",
@@ -1273,7 +1331,9 @@
         "daylight",
         "sea-weather",
         "visual-sea-weather",
-        "visual-weather"
+        "visual-weather",
+        "visual-voyage",
+        "visual-cape"
       ]
     },
     {
@@ -1436,7 +1496,9 @@
       "code_paths": [
         "godot/src/ui",
         "godot/src/building/ui",
-        "godot/src/ui/tide_receiver.gd"
+        "godot/src/ui/tide_receiver.gd",
+        "godot/src/ship/cabin.gd",
+        "godot/src/ship/dredge_view.gd"
       ],
       "verification": [
         "season-festivals",
@@ -1487,7 +1549,8 @@
         "visual-ranch-life-video",
         "visual-canopy",
         "tide-post",
-        "visual-tide-post-video"
+        "visual-tide-post-video",
+        "visual-voyage"
       ]
     },
     {
@@ -1504,7 +1567,14 @@
       "code_paths": [
         "godot/src/rendering",
         "godot/shaders",
-        "godot/assets/materials"
+        "godot/assets/materials",
+        "godot/src/rendering/boat_water_contact.gd",
+        "godot/src/rendering/water_surface.gd",
+        "godot/src/rendering/water_params.gd",
+        "godot/shaders/ocean_weather.gdshaderinc",
+        "godot/shaders/ocean_waves.gdshaderinc",
+        "godot/shaders/storm_reflection.gdshaderinc",
+        "godot/shaders/whale_water.gdshaderinc"
       ],
       "verification": [
         "visual-submerged-water-light",
@@ -1522,7 +1592,9 @@
         "visual-underwater-experience",
         "visual-dive-transition",
         "visual-dive-entry-video",
-        "water-params"
+        "water-params",
+        "visual-cape",
+        "visual-wild"
       ]
     },
     {
@@ -1543,7 +1615,14 @@
         "godot/addons/proton_scatter",
         "godot/scenes/vegetation_authoring",
         "godot/shaders/coffehouse_breeze.gdshader",
-        "godot/src/ambient/festival_flotilla.gd"
+        "godot/src/ambient/festival_flotilla.gd",
+        "godot/src/ambient/pelagic_life.gd",
+        "godot/src/ambient/pelagic_models.gd",
+        "godot/src/ambient/silver_shoal.gd",
+        "godot/shaders/pelagic.gdshader",
+        "godot/shaders/pelagic_spray.gdshader",
+        "godot/shaders/silver_shoal.gdshader",
+        "godot/shaders/storm_arm.gdshader"
       ],
       "verification": [
         "season-festivals",
@@ -1567,7 +1646,9 @@
         "visual-sunroom-underwater",
         "framework-integration",
         "coffehouse-scene",
-        "visual-coffehouse"
+        "visual-coffehouse",
+        "wild",
+        "visual-wild"
       ]
     },
     {
@@ -1583,7 +1664,10 @@
       "status": "partial",
       "owner": "SaveGame / SnapshotRegistry / 各模块快照",
       "code_paths": [
-        "godot/src/save"
+        "godot/src/save",
+        "godot/src/save/save_schema.gd",
+        "godot/src/ship/vessel_catalog.gd",
+        "godot/src/ship/ship_service.gd"
       ],
       "verification": [
         "season-festivals",
@@ -1609,7 +1693,9 @@
         "visual-fishery-environment",
         "coffehouse-gameplay",
         "tide-post",
-        "ninth-picture-restart"
+        "ninth-picture-restart",
+        "voyage",
+        "visual-voyage"
       ]
     },
     {
@@ -1661,7 +1747,12 @@
         "godot/tests/test_building_attachments.gd",
         "godot/tests/test_building_attachments_library.gd",
         "godot/tests/test_building_attachments_visual.gd",
-        "tools/apply_water_layer.py"
+        "tools/apply_water_layer.py",
+        "art_source/tideward/atlas.py",
+        "art_source/tideward/variants.py",
+        "art_source/tideward/build.py",
+        "godot/scenes/underwater/sunroom_region.tscn",
+        "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn"
       ],
       "verification": [
         "building-construction",
@@ -1696,7 +1787,10 @@
         "visual-coffehouse",
         "dive-progression",
         "tide-post",
-        "visual-tide-post-video"
+        "visual-tide-post-video",
+        "sunroom-ambience",
+        "sunroom-collision",
+        "visual-sunroom-600m"
       ]
     },
     {

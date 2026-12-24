@@ -3,10 +3,10 @@
   "source_id": "SRC-SEA-SCENE-SUNROOM-UNDERWATER-REGION",
   "name": "阳光房下独立水下区域（含生态子装配）",
   "domain": "scenes",
-  "version": "v002",
+  "version": "v004",
   "stage": "standalone_runtime_verified_provenance_and_production_pending",
   "source": "godot/scenes/underwater/sunroom_region.tscn",
-  "source_sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d",
+  "source_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
   "source_paths": [
     "godot/scenes/underwater/sunroom_region.tscn",
     "godot/scenes/underwater/sunroom_region/ecology.tscn",
@@ -22,12 +22,16 @@
     "godot/shaders/sunroom_underwater_particles.gdshader",
     "godot/shaders/sunroom_underwater_sky.gdshader",
     "godot/shaders/sunroom_underwater_fog.gdshader",
-    "godot/shaders/sunroom_underwater_color.gdshaderinc"
+    "godot/shaders/sunroom_underwater_color.gdshaderinc",
+    "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+    "godot/src/diving/outer_reef_landscape.gd",
+    "godot/shaders/tideward.gdshader",
+    "godot/scenes/underwater/sunroom_region/outer_perimeter_vista.tscn"
   ],
   "authored_files": [
     {
       "path": "godot/scenes/underwater/sunroom_region.tscn",
-      "sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d"
+      "sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d"
     },
     {
       "path": "godot/scenes/underwater/sunroom_region/ecology.tscn",
@@ -35,7 +39,7 @@
     },
     {
       "path": "godot/src/diving/sunroom_region.gd",
-      "sha256": "708be3989ecefa73f3ea25dbb7e9eb6f466588f82476f29f6b1f7d92dd495ee3"
+      "sha256": "45b207cee8eea9e18d72cee158577ab65b38ceac705ad98ff4ebf2ec064dce68"
     },
     {
       "path": "godot/src/ambient/sunroom_underwater_ecology.gd",
@@ -43,7 +47,7 @@
     },
     {
       "path": "godot/shaders/sunroom_underwater_surface.gdshader",
-      "sha256": "870ab7f0a4c4fb1a899f83a6fbb78072375d4679ed0fc236baa46aae41be8451"
+      "sha256": "156de50c0ceb2ed363d568ad00ed527314aad46e66004bc4d324299d675bb7d6"
     },
     {
       "path": "godot/shaders/sunroom_underwater_lamp.gdshader",
@@ -51,47 +55,63 @@
     },
     {
       "path": "godot/scenes/underwater/sunroom_region/atmosphere.tscn",
-      "sha256": "871c73eff4a3952285f99e373adafc3559e059095ddff468da6ad5d55b6043b5"
+      "sha256": "5a64e67a6738882619a852a6a0b45bb8d6cbc6808cd7e190ae827e197c197e52"
     },
     {
       "path": "godot/src/ambient/sunroom_underwater_atmosphere.gd",
-      "sha256": "e6d322718497e4c9c37c27e1c584126f861f619b97bc168c465a9930ab4351ee"
+      "sha256": "8d7bb8914013dfa37613bf970caefcdce6bd59da0b5de7395bd0eb5e03c33978"
     },
     {
       "path": "godot/src/diving/sunroom_region_collision.gd",
-      "sha256": "444605057c7960ad49a29feda286fdbccee65d0bb542ddf4de34575206a560bc"
+      "sha256": "baef49a2e9904b003ebd2edfc5bf5c871d43d1072d4847c1de72a2cd1d09166e"
     },
     {
       "path": "godot/shaders/sunroom_underwater_palette.gdshader",
-      "sha256": "7b697cf67c7dad1fc779c757d3249685231e7e0ef223dba5444dad4783d43cc9"
+      "sha256": "dbe99d5f2519c6d43a92acfc447f823cdc629e4e646c4e0e855c65ba98d523b6"
     },
     {
       "path": "godot/shaders/sunroom_underwater_beam.gdshader",
-      "sha256": "08f7518702e137148466592974681c53d7b2bd03de62e4939100f747a02b2ec7"
+      "sha256": "c3167b6417232d04ac840f57a8a7470019c3e78a14688ad8cf08c3adc39deb95"
     },
     {
       "path": "godot/shaders/sunroom_underwater_particles.gdshader",
-      "sha256": "c014ab8bef97f61210dd1578799c4969734ac50629f0372c9e431b3628ed4c26"
+      "sha256": "a32c89fba15f080f12394351ea2904480df0ef86ce54634cbe9b83030d6e14d5"
     },
     {
       "path": "godot/shaders/sunroom_underwater_sky.gdshader",
-      "sha256": "f72b945c8c700e85ebbda4bf2d3eeeed31fd664118553ffc6b16c2dbf5526877"
+      "sha256": "4bbc8d3610e7173231ae5e0c5039318353cbb9137b3032f42e0cd4e6b8501393"
     },
     {
       "path": "godot/shaders/sunroom_underwater_fog.gdshader",
-      "sha256": "3e4806843794907957d6c4e7762c163e156d113a01c11219a169a288cefc3dec"
+      "sha256": "18dbbfb7589a081ee096c26e1adce1bb2e184423bd83ad034dab48e24fca7e87"
     },
     {
       "path": "godot/shaders/sunroom_underwater_color.gdshaderinc",
-      "sha256": "887e5a263de797ad6c9353eab523f3c9754fa4a2e0d4f966a55c3952160fc2c9"
+      "sha256": "393ea5adad46d30a984234ed625a6dfac83bfc33495e4a587d6d2169bc94f652"
+    },
+    {
+      "path": "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+      "sha256": "4604d535a1740fa54e31fade7189248a847f509d2e40943f2e02e447828ac847"
+    },
+    {
+      "path": "godot/src/diving/outer_reef_landscape.gd",
+      "sha256": "05089ad2225f553f6494f25dafc694d1c194a3c6c770bb5917e20807c7d7ab15"
+    },
+    {
+      "path": "godot/shaders/tideward.gdshader",
+      "sha256": "013d9f9422e5154cad961a8e0d27ee359236ebd7bf5a2f36ce16e7a783b8b6a7"
+    },
+    {
+      "path": "godot/scenes/underwater/sunroom_region/outer_perimeter_vista.tscn",
+      "sha256": "7bb858d37ce95c85365a6c266b7de757632e557a6f02c6bc5d8969a88804f5f0"
     }
   ],
   "source_type": "native_Godot_assembly_and_baked_geometry_reuse_no_new_blend_or_GLB",
   "manifest": "assets/registry/manifests/scene_components/sea-scene-sunroom-underwater-region.json",
   "prefab": "godot/scenes/underwater/sunroom_region.tscn",
-  "prefab_sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d",
+  "prefab_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
   "runtime_path": "godot/scenes/underwater/sunroom_region.tscn",
-  "runtime_sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d",
+  "runtime_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
   "classification": {
     "category": "decoration",
     "subcategory": "underwater_region_assembly"
@@ -138,7 +158,7 @@
     "sunroom-collision",
     "visual-sunroom-underwater"
   ],
-  "development_record": "docs/development/2026-11-07_sunroom_underwater_art_r2.md",
+  "development_record": "docs/development/2026-12-22_sunroom_seabed_600m.md",
   "reused_asset_ids": [
     "SEA-SCENE-SCITY-ASSEMBLY",
     "SEA-SCENE-SCITY-SEABED",
@@ -582,6 +602,11 @@
         "standalone_verification_report": "D:\\projects\\sea-work\\verification\\20261107-205426-sunroom-underwater-signed-2fa2bb\\report.json",
         "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUNROOM-UNDERWATER-REGION"
       }
+    },
+    {
+      "version": "v002",
+      "source": "godot/scenes/underwater/sunroom_region.tscn",
+      "source_sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d"
     }
   ],
   "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUNROOM-UNDERWATER-REGION"

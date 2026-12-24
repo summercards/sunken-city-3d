@@ -9,7 +9,8 @@ const Items = preload("res://src/inventory/item_db.gd")
 const Scope = preload("res://src/core/play_scope.gd")
 const HOME := "home_cabin"
 const COMMANDS := {
-	"ship":["upgrade_ship"], "salvage":["do_salvage", "repair_confirm"], "building":["upgrade_home", "open_building"],
+	"ship":["upgrade_ship", "build_vessel", "switch_vessel"],
+	"salvage":["do_salvage", "repair_confirm"], "building":["upgrade_home", "open_building", "survey_cottage"],
 	"cultivation":["open_plant", "shop_general", "shop_flower"], "archive":["open_events", "replay_event", "sell_confirm"]
 }
 var _residents
@@ -43,8 +44,12 @@ func query(action: String) -> Dictionary:
 		"ship":
 			var maxed: bool = _ship.maxed()
 			var cost: Dictionary = {} if maxed else _ship.ship_cost().duplicate()
-			result.merge({"ship_level":_ship.ship_level, "maxed":maxed, "cost":cost, "item_labels":_labels(cost),
-				"description":"我把价钱和用料一块儿写了。想清楚再动工，不着急。" if not maxed else "船已经收拾到最好了。剩下的航程交给你。",
+			var offerings: Array[Dictionary] = _ship.offerings()
+			var labels := _labels(cost)
+			for row in offerings: labels.merge(_labels(row.cost))
+			result.merge({"ship_level":_ship.ship_level, "maxed":maxed, "cost":cost, "item_labels":labels,
+				"offerings":offerings, "active_id":_ship.active_id,
+				"description":"旧船我给你系着。哪天想换，来喊我一声就行。",
 				"can_execute":_ship.can_upgrade_ship(), "reason":"" if maxed else _ship.construction_missing_text(cost)})
 		"salvage":
 			if _repairs != null and _residents.has_talked(id):
@@ -174,6 +179,28 @@ func _sell_one(id: String, panel: Dictionary) -> Dictionary:
 	_selling = false
 	return result
 
+func _confirm_vessel(kind: String, command: Dictionary, panel: Dictionary) -> Dictionary:
+	var view: Dictionary = panel.get("view", {})
+	var selected := str(panel.get("vessel_id", ""))
+	if selected.is_empty() or not panel.get("confirming", false) or not panel.get("submitted", false) \
+			or (kind != "upgrade_ship" and command.get("vessel_id") != selected):
+		return {"ok":false, "reason":"请先选好船，再跟我确认一遍。"}
+	if view.get("ship_level") != _ship.ship_level or view.get("active_id") != _ship.active_id:
+		return {"ok":false, "reason":"码头的船换了，请重新看一下图纸。"}
+	# The service only lists discovered vessels. Recheck the selected quote,
+	# including ownership, price and eligibility, before dispatching it.
+	for row: Dictionary in _ship.offerings():
+		if row.id != selected or row.kind != kind: continue
+		if not str(row.reason).is_empty(): return {"ok":false, "reason":row.reason}
+		if not view.get("offerings", []).has(row): break
+		if kind == "switch_vessel": return _ship.switch_vessel(selected)
+		if kind == "build_vessel": return _ship.build_vessel(selected)
+		if view.get("cost") != row.cost: break
+		var upgraded: Dictionary = _ship.upgrade_ship()
+		if upgraded.ok: upgraded.message = "%s下水了！旧船也给你留好了。" % row.title
+		return upgraded
+	return {"ok":false, "reason":"这张报价单已经变了，咱们重新核对一下。"}
+
 func execute(action: String, command: Dictionary, panel: Dictionary, navigate: Callable) -> Dictionary:
 	if _selling: return {"ok":false, "reason":"灯伯还在清点瓶盖。"}
 	var id := str(command.get("id", ""))
@@ -182,11 +209,8 @@ func execute(action: String, command: Dictionary, panel: Dictionary, navigate: C
 		or npc.is_empty() or Catalog.provider_of(action) != npc or id not in COMMANDS.get(action, []):
 		return {"ok":false, "reason":"请从这位邻居的服务页重新选择。"}
 	match id:
-		"upgrade_ship":
-			if panel.view.get("ship_level") != _ship.ship_level: return {"ok":false, "reason":"船级变了，请重新看一下用料。"}
-			var upgraded: Dictionary = _ship.upgrade_ship()
-			if upgraded.ok: upgraded.message = "船修好啦！现在是 Lv.%d。" % upgraded.level
-			return upgraded
+		"upgrade_ship", "build_vessel", "switch_vessel":
+			return _confirm_vessel(id, command, panel)
 		"do_salvage": return commission_salvage()
 		"repair_confirm":
 			var selected := str(command.get("item_id", ""))

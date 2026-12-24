@@ -50,3 +50,30 @@ metadata/blocks_water = false
 
 [node name="Quay" parent="." instance=ExtResource("quay")]
 ''')
+
+import sys
+sys.path.insert(0, str(Path('art_source/tideward')))
+from variants import VARIANT_BOUNDS
+for vid, vmeta in VARIANT_BOUNDS.items():
+    vkey = vmeta['key']
+    (dest / (vid + '.tscn')).write_text(f"""[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/{vid}.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="{vkey}" type="Node3D"]
+metadata/key = "{vkey}"
+metadata/asset_id = "SEA-TIDEWARD-{vid.upper()}"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "{report[vid]['theme']}"
+metadata/sealed_interior = true
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="{vid}" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]
+""")
+print("Installed", len(VARIANT_BOUNDS), "variant wrappers (v0..v11)")

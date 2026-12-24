@@ -186,6 +186,8 @@ func cancellation() -> void:
 		var clock: Dictionary = main._npc_world_query()
 		clock[reason] = true
 		world.notify_world(clock)
+		# Force the same tick to pull a new clock without the interruption.
+		world._sync_elapsed = world.SYNC_INTERVAL
 		world._physics_process(0.01)
 		check(not world.is_modal() and not main.hud.dialogue.panel.visible
 			and not main.hud.dialogue.choice_panel.visible and not main.npc_service.dialogue_state().active,

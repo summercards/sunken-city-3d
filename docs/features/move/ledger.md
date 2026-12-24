@@ -460,3 +460,37 @@ NPC 集成测试改为手动 `Boat.set_drive()`，通过船壳泊位触发区和
 | SEA-MOVE-R53 | ActorController 允许从 strolling 入座，清空移动意图和速度。吧凳专用脚点检查使用五个有效支撑样本的最高面校验胶囊，保留同层、外侧、扫掠和起身净空。泊位继续使用原中心高度。 | coffehouse-gameplay 206/0，含 52 个站位采样、挡路与悬空。shore-stride 76/0，formal-facility-berths 106/0，均退出 0。 |
 
 补充 SEA-MOVE-R53。回看第一席录像发现，五点采样恰好落到板缝倒角时仍会误拒绝。仅对吧凳容许高差在 4 厘米内的倒角，仍要求五点都有支撑且至少两点平整。斜走 24 个物理帧每帧都能选中。最终 coffehouse-gameplay 207/0、formal-facility-berths 106/0、coffehouse-main 33/0，均退出 0。
+
+<a id="fleet"></a>
+## 2026-12-20 · 六种驾驶姿态与握点
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-MOVE-R54 | Boat 从桨或 Helm 取得座位及双手握点。RowingAction 按角色臂长求解双臂两段式逆向运动学（IK），上臂与前臂共用肘部铰接轴。核对直航、转向、加速和停船时的握点与坐姿。 |
+
+<a id="voyage"></a>
+## 2026-12-20 · 驾驶员操杆与舱内行走
+
+[总设计](../../../GDD_V1.0.md) · [实机验证](../../development/2026-12-20_voyage.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-MOVE-R55 | Helm 以吊钩深度驱动握点，沿用手臂动画。Cabin 与 CabinInterior 复用角色外观和移动逻辑，外部船与角色保持原位。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-MOVE",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/ship/helm.gd",
+    "godot/src/ship/cabin.gd",
+    "godot/src/ship/cabin_interior.gd"
+  ],
+  "verification": [
+    "visual-voyage"
+  ]
+}
+```

@@ -210,3 +210,27 @@
 | 条款 | 实施状态与后续核对 |
 |---|---|
 | SEA-QUEST-R15 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+
+<a id="blueprint-inspiration-tasks-ledger"></a>
+## 2026-12-21 · 海底见闻任务（规划）
+
+[设计条款](spec.md#blueprint-inspiration-tasks) · [海图关联](../dive/ocean_regions.md#blueprint-inspiration)
+
+| 条款 ID | 实施状态与后续核对 |
+|---|---|
+| SEA-QUEST-R16 | 规划，未实现。后续验潮汐小筑落成/旧档入口、任务只读线索、不强制全收集与主线/小任务不回归。 |
+| SEA-QUEST-R17 | 规划，未实现。后续验 `T-BI-01` 至 `T-BI-06` 双路径、首次解锁幂等、错地标/废片/重复/未带回不计进度及展示对白。 |
+| SEA-QUEST-R18 | 规划，未实现。后续验首次进入海区只记线索、潮汐通信不重复写状态、从灵感与照片记录恢复任务及旧档缺字段兼容。 |
+
+
+<a id="blueprint-cultures-tasks-ledger"></a>
+## 2026-12-22 · 六地域整屋图纸任务（规划，替代 12-21 首批六图任务）
+
+[设计条款](spec.md#blueprint-cultures-tasks) · [海图关联](../dive/ocean_regions.md#blueprint-cultures)
+
+| 条款 ID | 实施状态与后续核对 |
+|---|---|
+| SEA-QUEST-R19 | 规划，未实现。后续核对潮汐小筑落成/旧档入口、六张地域任务卡与线索、不强制全收集。 |
+| SEA-QUEST-R20 | 规划，未实现。后续核对拍照取证与水下特殊任务两条路径、首次结算幂等、错误/未带回证据不记账及展示对白。 |
+| SEA-QUEST-R21 | 规划，未实现。后续核对任务只读潜水/场景公开事件、不写第二份计数、与塔下图书馆和唐代遗迹分段兼容。 |
+| SEA-QUEST-R22 | 规划，未实现。后续核对整屋/同规格组件与特殊组件分流、旧 12-21 任务与旧档历史标记处理。 |

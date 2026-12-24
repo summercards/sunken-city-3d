@@ -55,6 +55,7 @@ const AUTOSAVE_SECONDS := 120.0
 
 var cam: Camera3D
 var boat: Node3D
+var pelagic_life := preload("res://src/ambient/pelagic_life.gd").new()
 var bird_root: Node3D
 var world_root: Node3D
 var environment: Node3D
@@ -221,6 +222,14 @@ var _npc_previous_modal_input: Callable
 var _npc_previous_modal_camera_query: Callable
 var weather_view: Node2D
 var _sea_home: Vector2
+var _outfit = preload("res://src/ship/vessel_outfit.gd").new()
+var hold_panel = preload("res://src/ship/hold_panel.gd").new()
+var ship_cabin = preload("res://src/ship/cabin.gd").new()
+var dredge_view = preload("res://src/ship/dredge_view.gd").new()
+var _vessel_spec := {}
+var _fit = preload("res://src/ship/vessel_fit.gd").new()
+var _voyage_label := Label.new()
+var _storm_strength := 0.0
 ## 昼夜光照。时段不再靠屏幕叠加伪造，而是真的去动太阳、环境光、天空与水面反射；
 ## 资源里的值是它的09:00基准，见 `src/rendering/daylight_rig.gd`。
 ## 不写 `DaylightRig` 类型注解：新脚本首次导入前全局类名还没注册，
@@ -916,9 +925,13 @@ func _collect_water_shapes(root: Node) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_instance_valid(_rescuer): _approach_rescue(delta)
+	if boat != null and boat.cruising and (input_blocked() or get_tree().paused or dive.active or not _surface_has_focus or building_controller.active or actor_controller.mode() != GameState.Mode.SAILING):
+		boat.cancel_cruise()
 	if _title_active or sleep_cycle.busy or room_controller.busy or _exhausted_rest or (dive != null and dive.switching) or actor_controller.actor == null: return
 	_update_keyboard_move(delta)
 	actor_controller.tick(delta)
+	_tick_voyage()
 	if actor_controller.mode() == GameState.Mode.ASHORE and player.global_position.y < WATER_LEVEL - 2.0:
 		actor_controller.restore_pose({"mode": GameState.Mode.ON_BOAT})
 		cam.restore_follow(boat)
@@ -990,7 +1003,9 @@ func _on_surface_focus_exited() -> void:
 	if is_instance_valid(cam):
 		cam.rotating = false
 		if cam.panning: cam.restore_follow(_surface_camera_subject())
-	if is_instance_valid(boat): boat.release_drive()
+	if is_instance_valid(boat):
+		boat.cancel_cruise()
+		boat.release_drive()
 
 func _on_surface_focus_entered() -> void:
 	_surface_has_focus = true
@@ -1032,7 +1047,18 @@ func _update_keyboard_move(delta: float) -> void:
 	if boat == null or (dive != null and dive.active):
 		return
 	if mode == 1 or mode == 2:
-		if axis == Vector2.ZERO:
+		if _returning:
+			if quick_tools != null and quick_tools.is_open():
+				boat.stop_drive()
+				return
+			if axis != Vector2.ZERO or input_blocked() or not _surface_has_focus or building_busy or boat.stormbound():
+				_stop_homeward()
+			else:
+				_drive_home(delta)
+				return
+		if boat.stormbound() and axis != Vector2.ZERO:
+			_boat_wait_for_neutral = true
+		if axis == Vector2.ZERO or boat.stormbound():
 			boat.release_drive()
 			# 松手滑行停稳后回到「船上待机」：HUD 与交互都以 mode 为准，
 			# 挂在 SAILING 会让船明明停了还显示在航行。
@@ -1050,6 +1076,8 @@ func _near_action() -> Dictionary:
 	if building_controller != null and building_controller.active:
 		return {}
 	if actor_controller.is_bar_seated():
+		if _on_home_stool():
+			return {"kind":"coffee_stand", "node":actor_controller.bar_seat(), "home":true}
 		return coffehouse_gameplay.seated_action() if is_instance_valid(coffehouse_gameplay) and _coffehouse_input_available() else {}
 	# 交互焦点是上下船仲裁的对手方。它每 0.12 秒才重扫一次，而这里可能正好
 	# 落在两次扫描之间（菜单刚关、过场刚结束）—— 那时 target 还是 null，
@@ -2376,7 +2404,7 @@ func _on_click_command(command: String) -> void:
 	var locked_feature := _command_feature(command)
 	if locked_feature != "" and not _journey_allows(locked_feature): return
 	if actor_controller.is_bar_seated() and command in ["craft", "building_workshop", "appearance"]:
-		hud.toast("请先从吧凳起身")
+		hud.toast(_stand_up_note())
 		return
 	if is_instance_valid(room_decoration) and room_decoration.is_open() and command not in ["room_exit", "save", "load_menu", "load", "reset"]:
 		if command == "cancel": room_decoration.close()
@@ -2449,6 +2477,8 @@ func _on_click_command(command: String) -> void:
 ## 按下必须发生在世界里；拖出去再拖回来也仍是拖动。
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(interactor): interactor.observe_interact_release(event)
+	if event is InputEventKey and not event.pressed and ship_cabin.is_open():
+		ship_cabin.handle_input(event)
 	if event is InputEventKey and (not event.pressed or event.echo) and ranch.story.handle_key(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -2549,6 +2579,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and not input_blocked():
 		var world_key: int = event.physical_keycode if event.physical_keycode else event.keycode
+		if world_key == KEY_Y and _hail_shipyard():
+			get_viewport().set_input_as_handled()
+			return
+		if world_key in [KEY_M, KEY_O, KEY_R, KEY_U, KEY_G] and _vessel_key(world_key):
+			get_viewport().set_input_as_handled()
+			return
 		if world_key == KEY_L:
 			_open_receiver()
 			get_viewport().set_input_as_handled()
@@ -2576,7 +2612,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if world_key == KEY_Q and actor_controller.mode() == 0:
 			if actor_controller.is_bar_seated():
-				coffehouse_gameplay.cycle_seated_action()
+				if not _on_home_stool(): coffehouse_gameplay.cycle_seated_action()
 			elif interactor.cycle_target(-1 if event.shift_pressed else 1):
 				if prompt != null: prompt._finish_left = 0.0
 			else: hud.toast("附近没有可操作物件")
@@ -2597,7 +2633,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if str(action.get("kind", "")).begins_with("coffee_"):
 			if not interactor.waiting_for_release():
 				_activate_coffee_action(action)
-				if coffehouse_gameplay.is_talking(): coffehouse_gameplay.remember_opening_key(event)
+				if is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking(): coffehouse_gameplay.remember_opening_key(event)
 			get_viewport().set_input_as_handled()
 			return
 		if _press_boat_key(action):
@@ -2721,6 +2757,11 @@ func _formal_berth_result(afloat: bool) -> Dictionary:
 	# handoff stops propulsion and snaps the hull to BoatPark exactly once.
 	var neutral := afloat or (not _boat_wait_for_neutral and not _surface_movement_held())
 	var result: Dictionary = _berth_transfer.inspect(boat, player, candidate.node, afloat, neutral)
+	if afloat and result.has("dock_position") and Economy.ship.active_id in ["storm","cargo"]:
+		var pose := Transform3D(Basis(Vector3.UP, result.dock_yaw), result.dock_position)
+		var park: Vector3 = _fit.mooring(pose,Economy.ship.active_id)
+		if park.is_finite(): result.dock_position = park
+		else: result = {"reason":"大船没有足够的停靠空间。"}
 	result.merge(candidate)
 	return result
 
@@ -2780,7 +2821,7 @@ func _sea_pick_candidate() -> Dictionary:
 		if d < best_d:
 			best_d = d
 			best = {"type": "crate", "item": c, "dist": d,
-				"near": d <= props.crate_reach(c)}
+				"near": d <= props.crate_reach(c) + Economy.ship.extra_reach()}
 	for s in props.schools:
 		var root2: Node3D = s.get("root")
 		if not is_instance_valid(root2):
@@ -2836,7 +2877,9 @@ func _boat_shortcut_text(arbitrated: Variant = null) -> String:
 				return "坐下 · Q 切换座位"
 			return "坐下 · 吧台座位"
 		"coffee_talk": return "与%s交谈 · Q 切换起身" % action.get("name", "咖啡师")
-		"coffee_stand": return "起身 · 咖啡屋已打烊" if action.get("closed", false) else "起身 · Q 切换交谈"
+		"coffee_stand":
+			if action.get("home",false): return "起身"
+			return "起身 · 咖啡屋已打烊" if action.get("closed", false) else "起身 · Q 切换交谈"
 		"spot": return ""
 	return ""
 
@@ -2910,7 +2953,7 @@ func _pick_in_reach() -> bool:
 	if not (root is Node3D) or not is_instance_valid(root): return false
 	var d: float = Vector2(root.position.x - boat.position.x,
 		root.position.z - boat.position.z).length()
-	return d <= props.crate_reach(item)
+	return d <= props.crate_reach(item) + Economy.ship.extra_reach()
 
 
 ## 取消一次待拾取：清掉待办、退回空闲并收起进度条。
@@ -2949,7 +2992,7 @@ func _update_pickup_progress(delta: float) -> void:
 func _start_idle_pick() -> void:
 	if _pick_phase != PICK_PHASE_IDLE: return
 	if props == null or actor_controller.mode() != GameState.Mode.ON_BOAT or boat.starts_sailing() or dive.active: return
-	var near: Dictionary = props.nearest_crate(boat.position, props.PICKUP_RADIUS)
+	var near: Dictionary = props.nearest_crate(boat.position, props.PICKUP_RADIUS + Economy.ship.extra_reach())
 	if near.is_empty(): return
 	_pending_pick = {"type": "crate", "item": near}
 	_begin_pick_gather()
@@ -3419,7 +3462,20 @@ func _on_energy_exhausted() -> void:
 	_exhausted_rest = true
 	_cancel_action()
 	if is_instance_valid(coffehouse_gameplay): coffehouse_gameplay.close_dialogue()
-	hud.show_dialogue("我", "啊，太累了，今天需要休息了。")
+	_stop_homeward()
+	var offshore: bool = not dive.active and not room_service.inside and actor_controller.mode() in [1,2] and Vector2(boat.position.x,boat.position.z).distance_to(_sea_home)>300.
+	if offshore:
+		boat.stop_drive()
+		_voyage_label.hide()
+		_rescuer = Node3D.new()
+		add_child(_rescuer)
+		preload("res://src/ship/rescue_launch.gd").new().build(_rescuer)
+		_rescuer.rotation.y = boat.rotation.y
+		_rescue_time = 0.
+		_approach_rescue(0.)
+		hud.show_dialogue("船老大", "撑住，我来接你！你的船我也一起拖回去。")
+	else:
+		hud.show_dialogue("我", "啊，太累了，今天需要休息了。")
 	await get_tree().create_timer(EXHAUSTED_LINE_SECONDS).timeout
 	if generation != _exhausted_generation or not is_inside_tree(): return
 	if energy_generation != Economy.energy.generation or not Economy.energy.is_empty():
@@ -3428,10 +3484,14 @@ func _on_energy_exhausted() -> void:
 	if hud.dialogue != null and hud.dialogue.has_method("close_line"): hud.dialogue.close_line()
 	if not sleep_cycle.busy:
 		await sleep_cycle.request_forced()
-	if generation == _exhausted_generation: _exhausted_rest = false
+	if generation == _exhausted_generation:
+		_clear_rescue()
+		_exhausted_rest = false
 
 
 func _cancel_exhausted_rest() -> void:
+	_clear_rescue()
+	_stop_homeward()
 	_exhausted_generation += 1
 	if _exhausted_rest and hud != null and hud.dialogue != null:
 		hud.dialogue.close_line()
@@ -3441,14 +3501,14 @@ func _cancel_exhausted_rest() -> void:
 func _on_upgrade_ship() -> void:
 	if Scope.minimal(): return
 	if not _journey_allows("ship_upgrade"): return
-	var r: Dictionary = Economy.upgrade_ship()
-	if r.ok:
-		hud.toast("小船升到 Lv.%d" % int(r.level))
-	else:
-		hud.toast(str(r.reason))
+	hud.back()
+	if _tracked_neighbor != Ticket.CAPTAIN: _track_neighbor(Ticket.CAPTAIN)
+	hud.toast("去霓虹花园找船老大，停稳后按 J 问好，再按 Y 谈船务。")
 
 
 func _process(delta: float) -> void:
+	if _title_active or _exhausted_rest or room_controller.busy or sleep_cycle.busy or dive.switching:
+		if ship_cabin.is_open() or dredge_view.visible: _close_vessel_activity()
 	if _guide.visible and (_title_active or _exhausted_rest or room_controller.busy or sleep_cycle.busy or dive.switching): _guide.hide()
 	if dive != null and dive.switching: return
 	_t += delta
@@ -3487,6 +3547,7 @@ func _process(delta: float) -> void:
 	if weather_view != null:
 		var weather_snapshot: Dictionary = weather_service.query()
 		_present_sea_weather(clock_snapshot, weather_snapshot, delta)
+		if dredge_view.visible: _update_dredge(delta)
 		# 连续时间仍驱动屋内日照；HUD 仅在显示文字改变时提交。
 		if daylight_rig != null:
 			daylight_rig.apply(clock_snapshot.hour)
@@ -3650,12 +3711,16 @@ func _quick_tools_context() -> Dictionary:
 	if is_instance_valid(player) and is_instance_valid(cam):
 		var point: Vector3 = player.global_position + Vector3.UP * BodyScale.SCALE * 1.55
 		if not cam.is_position_behind(point): anchor = cam.unproject_position(point)
-	return {"context":context, "blocked":blocked, "anchor":anchor}
+	return {"context":context, "blocked":blocked, "anchor":anchor, "returning":_returning}
 
 func _execute_quick_tool(action_id: String) -> void:
 	_world_press = false
 	var snapshot := _quick_tools_context()
 	if snapshot.blocked: return
+	if action_id=="homeward":
+		if snapshot.context=="boat": _vessel_key(KEY_M)
+		return
+	if _returning: _stop_homeward()
 	match action_id:
 		"build":
 			if snapshot.context == "land": _on_click_command("craft")
@@ -3682,7 +3747,6 @@ func _setup_actor_controller() -> void:
 	GameState.mode_changed.connect(actor_controller.reconcile_mode)
 	cam.input_blocked = func(): return _title_active or _exhausted_rest or (dive!=null and dive.switching) or (sleep_cycle!=null and sleep_cycle.busy) or hud.camera_modal() or (salvage_panel!=null and salvage_panel.is_open()) or (order_panel!=null and order_panel.is_open()) or (cam_panel!=null and cam_panel.is_open()) or (grade!=null and grade.visible)
 	player.rowing_query = boat.rowing_state
-	boat.speed_multiplier = func() -> float: return 1.15 if Economy.ship_level>=3 else 1.0
 	Economy.ship.upgraded.connect(func(_level): GameState.far_sea_unlocked=true)
 	interactor.completed.connect(func(_spot,_reward): actor_controller.complete_interaction())
 	interactor.blocked.connect(func(_reason): actor_controller.complete_interaction())
@@ -3732,10 +3796,22 @@ func _sea_weather_readout() -> Dictionary:
 
 func _present_sea_weather(clock: Dictionary, snapshot: Dictionary, delta: float) -> void:
 	var hidden: bool = dive.active or (room_service != null and room_service.inside)
+	var tempest := float(snapshot.get("tempest",0.0))
+	if snapshot.get("front",tempest) != tempest:
+		snapshot = snapshot.duplicate()
+		snapshot.tempest = snapshot.front
 	weather_view.present(clock, snapshot, hidden)
+	if ship_cabin.is_open(): ship_cabin.present_sky(clock.hour,snapshot)
+	_storm_strength = smoothstep(0.32, 0.92, float(snapshot.wind)) * smoothstep(0.20, 0.75, float(snapshot.swell))
+	boat.set_storm(_storm_strength)
+	if tempest >= 0.5 and boat.driving() and not boat.is_still() and not hidden:
+		Economy.ship.record_passage(Vector2(boat.position.x,boat.position.z).distance_to(_sea_home),1.0)
+	boat.set_tempest(tempest)
 	if daylight_rig != null: daylight_rig.set_sea_weather(snapshot, delta)
 	if water_node != null and water_node.has_method("set_sea_state"):
-		water_node.set_sea_state(snapshot, snapshot.wind_dir, _sea_home)
+		water_node.set_sea_state(snapshot, snapshot.wind_dir, _sea_home, daylight_rig.lightning_intensity() if daylight_rig else 0.0,
+			daylight_rig.lightning_index() if daylight_rig else 0.0)
+		pelagic_life.present(delta, snapshot, clock.hour, hidden or ship_cabin.is_open(), water_node, boat)
 
 func _setup_calendar() -> void:
 	var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/world_time.json"))
@@ -3761,7 +3837,10 @@ func _setup_calendar() -> void:
 	weather_view = preload("res://src/weather/weather_presenter.gd").new()
 	layer.add_child(weather_view)
 	weather_view.mount_surface(self, WATER_LEVEL)
+	pelagic_life.name = "OffshoreLife"
+	add_child(pelagic_life)
 	_sea_home = preload("res://src/diving/dive_grid.gd").CENTER
+	_setup_fleet()
 	_calendar_label = hud.clock_label
 	_calendar_label.text = world_clock.query().text + " · " + weather_service.query().label
 	_setup_daylight()
@@ -3785,8 +3864,55 @@ func _setup_daylight() -> void:
 	_present_sea_weather(world_clock.query(), weather_service.query(), 0.0)
 	daylight_rig.apply(world_clock.query().hour)
 
+func _on_home_stool() -> bool:
+	var seat: Marker3D = actor_controller.bar_seat()
+	return is_instance_valid(seat) and seat.get_meta("home_stool", false)
+
+func _stand_up_note() -> String:
+	return "请先从座位起身" if _on_home_stool() else "请先从吧凳起身"
+
+func _use_home_furniture(spot: Node3D) -> Dictionary:
+	if input_blocked() or room_service.inside or get_tree().paused or building_controller.active \
+			or actor_controller.is_bar_seated() or actor_controller.mode() != GameState.Mode.ASHORE:
+		return {"blocked":"现在不方便使用家具"}
+	if not spot.is_inside_tree() or building_world.node_for(spot.instance_id) != spot \
+			or not interactor.is_within_reach(spot) or absf(player.global_position.y - spot.global_position.y) > 0.45:
+		return {"blocked":"请走近后互动"}
+	match spot.content_id:
+		"cottage_paint":
+			building_controller.call_deferred("paint_from",spot.instance_id)
+			return {"event":"paint_open"}
+		"cottage_bed":
+			if actor_controller.state_id()=="interacting": actor_controller.complete_interaction()
+			if sleep_cycle.busy or _walking: return {"blocked":"站稳后再睡吧"}
+			_cottage_wake = player.global_position
+			sleep_cycle.request()
+			return {"event":"bed_rest"}
+		"cottage_kitchen":
+			if Economy.energy.current>=Economy.energy.maximum or Economy.energy.is_empty(): return {"blocked":"稍后再喝汤吧"}
+			if not Economy.inventory.pay({"vegetable":1}): return {"blocked":"煮汤需要一份蔬菜"}
+			var gain: float=Economy.energy.have_meal(20)
+			return {"event":"hot_soup","message":"蔬菜汤 · 体力 +%d"%int(gain)}
+		"cottage_purifier":
+			var hour: float=world_clock.query().hour
+			if hour<6.0 or hour>=18.0: return {"blocked":"夜里没有阳光，清晨再来吧"}
+			for panel in building.query():
+				if panel.kind!="cottage_solar" or panel.left>0 or int(panel.get("ambience",0))!=1: continue
+				if building_world.position_for(panel).distance_to(spot.global_position)>30: continue
+				Economy.farm.refill()
+				return {"event":"desalinated","message":"海水已净化 · 水壶已满"}
+			return {"blocked":"请先接通 30 米内的太阳能板"}
+	if spot.content_id not in ["stool","cottage_sofa"]:
+		return building_world.change_ambience(spot)
+	var result := preload("res://src/building/home_furnishing.gd").sit(spot, actor_controller)
+	if result.get("event") == "home_seated":
+		interactor.require_release()
+		if _surface_movement_held(): _boat_wait_for_neutral = true
+	return result
+
 func _setup_building() -> void:
 	building_world=preload("res://src/building/building_world.gd").new()
+	building_world.home_action = _use_home_furniture
 	building_world.name="BuildingWorld";add_child(building_world)
 	var boundary=preload("res://src/building/building_boundary.gd").new()
 	building_boundary=boundary
@@ -3797,7 +3923,7 @@ func _setup_building() -> void:
 	boundary.protected_query=_construction_protected
 	boundary.farm_query=Economy.farm.state
 	boundary.active_landing_query=func(): return GameState.landing_id if actor_controller.mode()==0 else ""
-	building.configure({"eligibility":boundary.eligibility,"space_reason":boundary.space_reason,
+	building.configure({"actor":_construction_actor_state,"eligibility":boundary.eligibility,"space_reason":boundary.space_reason,
 		"layout_reason":_construction_layout_reason,"pay":Economy.inventory.pay,"refund":_construction_refund,
 		"capacity_reason":_construction_capacity_reason,
 		"energy_reason":Economy.energy.reason,"spend_energy":Economy.energy.spend},
@@ -3828,6 +3954,14 @@ func _setup_building() -> void:
 	building_controller.configure(building,building_world,cam,hud,Economy.inventory.all,actor_controller.cancel,
 		_construction_in_reach, _construction_actor_state)
 	building_controller.book.set_recipe_hint(journey.recipe_hint)
+	var interior := preload("res://src/building/home_cutaway.gd").new()
+	interior.name = "HomeCutaway"
+	interior.projection = building_world
+	interior.viewer = func() -> Vector3:
+		if actor_controller.mode() != 0 or GameState.current_zone != "zone5": return Vector3.INF
+		if building_controller.active and building_controller.recipe == "remove": return Vector3.INF
+		return player.global_position
+	building_world.add_child(interior)
 	# 拆除（锤子）钮在屋里收起：房间里既有建造也没有可拆的东西，
 	# 一颗点不出任何结果的锤子只是噪声（2026-11-06 用户截图右上角那颗）。
 	building_controller.demolition.launcher_visibility_query=func(): return not _title_active and not get_tree().paused and not _exhausted_rest and not room_service.inside and (sleep_cycle==null or not sleep_cycle.busy) and building_controller.active and actor_controller.mode()!=3
@@ -3958,7 +4092,7 @@ func _validate_building_world(snapshot: Dictionary) -> String:
 	if host_error != "": return host_error
 	return validate_world_state(snapshot.game, snapshot.building.instances,
 		bool(snapshot.economy.get("fishery",{}).get("unlocked",false)), snapshot.ranch.completed,
-		int(snapshot.ranch.get("grove",{}).get("stage",0)))
+		int(snapshot.ranch.get("grove",{}).get("stage",0)),_fit.saved_id(snapshot))
 
 func _setup_npc_systems() -> void:
 	# NPC 与商店仍各自持有业务，Main 只注入端口与转发公开事件。
@@ -3976,6 +4110,11 @@ func _setup_npc_systems() -> void:
 	shop_panel.opened.connect(_on_shop_panel_opened)
 	shop_panel.closed.connect(_on_shop_panel_closed)
 	npc_career_panel = preload("res://src/npc/npc_career_panel.gd").new()
+	npc_career_panel.vessel_preview = func(parent: Control, id: String):
+		if DisplayServer.get_name() == "headless": return
+		var preview := preload("res://src/ship/vessel_preview.gd").new()
+		parent.add_child(preview)
+		preview.show_vessel(id)
 	npc_career_panel.name = "NpcCareerPanel"
 	add_child(npc_career_panel)
 	keepsake_repairs = preload("res://src/keepsakes/keepsake_repair_service.gd").new(Economy.inventory, ninth_picture.practice_done)
@@ -4050,6 +4189,12 @@ func _coffehouse_input_available() -> bool:
 		and not input_blocked() and not building_controller.active
 
 func _activate_coffee_action(action: Dictionary) -> void:
+	if action.kind == "coffee_stand" and _on_home_stool():
+		if input_blocked() or get_tree().paused: return
+		if not actor_controller.stand_from_bar(): hud.toast("请先腾出起身的位置")
+		interactor.require_release()
+		if prompt != null: prompt.focus_changed(null)
+		return
 	if not journey.is_unlocked("coffeehouse"):
 		hud.toast(journey.lock_reason("coffeehouse"))
 		return
@@ -4080,7 +4225,7 @@ func _setup_workshop() -> void:
 		"after_close": _workshop_after_close})
 
 func _workshop_can_open() -> String:
-	if actor_controller.is_bar_seated(): return "请先从吧凳起身"
+	if actor_controller.is_bar_seated(): return _stand_up_note()
 	if _title_active: return "标题或开场流程进行中"
 	if sleep_cycle != null and sleep_cycle.busy: return "睡觉过场进行中"
 	if dive != null and (dive.active or dive.switching): return "潜水或地图切换进行中"
@@ -4136,11 +4281,15 @@ func _npc_world_query() -> Dictionary:
 	return snapshot
 
 func _npc_owned_modal() -> bool:
+	if ship_cabin.is_open() or (dredge_view.is_inside_tree() and dredge_view.visible): return true
+	if hold_panel.is_inside_tree() and hold_panel.visible: return true
 	if ranch.modal_active(): return true
 	if receiver.visible and receiver.is_inside_tree(): return true
 	return (is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking()) or (npc_world_presenter != null and npc_world_presenter.is_modal()) or (shop_panel != null and shop_panel.is_open()) or (npc_career_panel != null and npc_career_panel.is_open()) or (_npc_previous_modal_query.is_valid() and _npc_previous_modal_query.call())
 
 func _npc_close_modal() -> void:
+	if hold_panel.visible: hold_panel.hide(); return
+	if ship_cabin.is_open() or dredge_view.visible: _close_vessel_activity(); return
 	if ranch.modal_active(): ranch.close_modal(); return
 	if receiver.visible: receiver.close(); return
 	if is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking(): coffehouse_gameplay.close_dialogue()
@@ -4150,6 +4299,22 @@ func _npc_close_modal() -> void:
 	elif _npc_previous_modal_close.is_valid(): _npc_previous_modal_close.call()
 
 func _npc_modal_input(event: InputEvent) -> bool:
+	if hold_panel.visible and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode in [KEY_ESCAPE,KEY_O] or event.physical_keycode == KEY_O:
+			hold_panel.hide()
+			return true
+	if hold_panel.visible: return false
+	if event is InputEventKey and event.pressed and not event.echo:
+		var code: int = event.physical_keycode if event.physical_keycode else event.keycode
+		if ship_cabin.is_open():
+			if code in [KEY_U,KEY_ESCAPE]: ship_cabin.close_cabin()
+			elif code == KEY_O: hold_panel.open_hold(Economy.ship.hold_snapshot())
+			else: ship_cabin.handle_input(event)
+			return true
+		if dredge_view.visible:
+			if code == KEY_ESCAPE: _finish_dredge()
+			elif code in [KEY_E,KEY_SPACE]: _press_dredge()
+			return true
 	if ranch.modal_active(): return ranch.handle_input(event)
 	if receiver.visible: return false # receiver owns its key events
 	if event is InputEventKey and is_instance_valid(coffehouse_gameplay) and coffehouse_gameplay.is_talking():
@@ -4293,10 +4458,16 @@ func _npc_career_command(action_id: String, command: Dictionary) -> Dictionary:
 	if action_id == "salvage" and not journey.is_unlocked("salvage"):
 		return {"ok": false, "reason": journey.lock_reason("salvage")}
 	var result: Dictionary = npc_careers.execute(action_id, command, npc_career_panel.panel_snapshot(), _visit_destination)
-	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship", "repair_confirm", "sell_confirm"]: save_game("", true)
+	if result.ok and _autosave_on and command.id in ["upgrade_home", "upgrade_ship", "switch_vessel", "build_vessel", "repair_confirm", "sell_confirm"]: save_game("", true)
 	return result
 
 func _visit_destination(id: String, command: Dictionary) -> Dictionary:
+	if id=="survey_cottage":
+		var order: Dictionary=building.take_surveyor()
+		if order.ok:
+			npc_career_panel.close()
+			hud.toast(order.message)
+		return order
 	npc_career_panel.close()
 	var result := {"ok":true}
 	match id:
@@ -4577,6 +4748,7 @@ func capture_world_state() -> Dictionary:
 	return {"zone":GameState.current_zone,"landing":GameState.landing_id,"mode":actor_controller.mode(),"far_sea":GameState.far_sea_unlocked,"boat":[b.x,b.y,b.z,boat.rotation.y],"player":[p.x,p.y,p.z] if actor_controller.mode()==0 else []}
 
 func restore_world_state(data: Dictionary) -> void:
+	_stop_homeward()
 	_cancel_exhausted_rest()
 	room_controller.cancel_transition()
 	if quick_tools != null: quick_tools.close(true)
@@ -4633,7 +4805,10 @@ func restore_world_state(data: Dictionary) -> void:
 	if pose.size()==4: boat.place_at(Vector3(pose[0],pose[1],pose[2]),pose[3])
 	else:
 		var landing: Dictionary = Zones.landing(zone_id,"main")
-		boat.place_at(Vector3(landing.boatPark[0],WATER_LEVEL,landing.boatPark[2]),landing.boatYaw)
+		var target := _landing_pose(landing,Economy.ship.active_id)
+		if target.is_finite(): boat.place_at(target,landing.boatYaw)
+		elif Economy.ship.active_id not in ["storm","cargo"]:
+			boat.place_at(Vector3(landing.boatPark[0],WATER_LEVEL,landing.boatPark[2]),landing.boatYaw)
 	var saved_player: Array = data.get("player",[])
 	if int(data.get("mode",1)) == GameState.Mode.ASHORE and saved_player.size()==3:
 		var saved_point := Vector3(saved_player[0],saved_player[1],saved_player[2])
@@ -4729,7 +4904,7 @@ func _exit_tree() -> void:
 	save_registry.clear()
 	navigation.shape_query = Callable()
 
-func validate_world_state(data: Dictionary, layout: Variant = null, fishery_state: Variant = null, repairs: Array = [], grove_stage := 0) -> String:
+func validate_world_state(data: Dictionary, layout: Variant = null, fishery_state: Variant = null, repairs: Array = [], grove_stage := 0, saved_vessel := "") -> String:
 	var landing: String=str(data.get("landing","main"))
 	if building_access!=null and building_access.is_dynamic(landing):
 		if str(data.get("zone",""))!="zone5":
@@ -4761,7 +4936,7 @@ func validate_world_state(data: Dictionary, layout: Variant = null, fishery_stat
 	var pose: Array = data.get("boat",[])
 	if pose.size() == 4:
 		var hull_pose := Transform3D(Basis(Vector3.UP, pose[3]), Vector3(pose[0], WATER_LEVEL, pose[2]))
-		if not boat.hull_clear_at(hull_pose):
+		if not _fit.fits(hull_pose, saved_vessel if saved_vessel != "" else Economy.ship.active_id):
 			var retired_park := str(data.get("zone","")) == "zone5" and landing == "main" and _is_retired_workshop_park(pose)
 			if not retired_park: return "Saved boat intersects a structure"
 	return ""
@@ -4803,31 +4978,36 @@ func _repair_world_pose(snapshot: Dictionary, error: String) -> Dictionary:
 			var parked: Array = game.get("boat", [])
 			if parked.size() == 4:
 				var berth: Dictionary = stand_point.data()
-				game.boat = [berth.boatPark[0], berth.boatPark[1], berth.boatPark[2], berth.boatYaw]
-				boat_moved = true
+				var berthing := _landing_pose(berth,_fit.saved_id(snapshot))
+				if berthing.is_finite():
+					game.boat = [berthing.x, berthing.y, berthing.z, berth.boatYaw]
+					boat_moved = true
 	# 船：船壳不能压在岸或结构里。
 	var pose: Array = game.get("boat", [])
 	if pose.size() == 4 and not boat_moved:
 		var hull := Transform3D(Basis(Vector3.UP, float(pose[3])), Vector3(pose[0], WATER_LEVEL, pose[2]))
-		if not boat.hull_clear_at(hull):
-			var park_point: Node3D = _repair_landing(points, str(game.get("landing", preferred)), true)
+		if not _fit.fits(hull, _fit.saved_id(snapshot)):
+			var park_point: Node3D = _repair_landing(points, str(game.get("landing", preferred)), true, _fit.saved_id(snapshot))
 			if park_point == null: return {"ok": false, "changed": false}
 			var park: Dictionary = park_point.data()
-			game.boat = [park.boatPark[0], park.boatPark[1], park.boatPark[2], park.boatYaw]
+			var adjusted := _landing_pose(park,_fit.saved_id(snapshot))
+			game.boat = [adjusted.x, adjusted.y, adjusted.z, park.boatYaw]
 			notes.append("船已回到「%s」泊位" % str(park_point.landing_label))
 	if notes.is_empty(): return {"ok": false, "changed": false}
 	return {"ok": true, "changed": true, "note": "；".join(notes)}
 
+func _landing_pose(data: Dictionary, id: String) -> Vector3:
+	var park := Vector3(data.boatPark[0], WATER_LEVEL, data.boatPark[2])
+	return _fit.mooring(Transform3D(Basis(Vector3.UP, float(data.boatYaw)),park),id)
+
 ## 优先用存档里原来的泊位 ID；它不存在或自身不安全时，用同区第一个真正能站/能停的泊位。
-func _repair_landing(points: Array, preferred_id: String, for_boat: bool) -> Node3D:
+func _repair_landing(points: Array, preferred_id: String, for_boat: bool, saved_vessel := "") -> Node3D:
 	var fallback: Node3D = null
 	for point in points:
 		if not point is Node3D: continue
 		if for_boat:
 			var data: Dictionary = point.data()
-			var park := Vector3(data.boatPark[0], data.boatPark[1], data.boatPark[2])
-			var hull := Transform3D(Basis(Vector3.UP, float(data.boatYaw)), Vector3(park.x, WATER_LEVEL, park.z))
-			if not boat.hull_clear_at(hull): continue
+			if not _landing_pose(data,saved_vessel if saved_vessel != "" else Economy.ship.active_id).is_finite(): continue
 		elif not _berth_transfer.safe_feet(player, point.stand_position(), 0.45, 0.45).is_finite():
 			continue
 		if str(point.landing_id) == preferred_id: return point
@@ -5238,7 +5418,16 @@ func _tick_neighbor_guide() -> void:
 	var can_hail := _can_hail(Ticket.CAPTAIN)
 	if id == Ticket.GARDENER and can_reply: text = "已到菜园桥 · 豆豆在桥上"
 	if id == Ticket.CAPTAIN and can_hail: text = "已到左楼 · 船老大在楼顶"
-	_guide.present(text, can_reply, can_hail, speech)
+	_guide.present(text, can_reply, can_hail, speech, can_hail and _captain_ready())
+
+func _captain_ready() -> bool:
+	return npc_service.has_talked(Ticket.CAPTAIN) and journey.is_unlocked("ship_upgrade")
+
+func _hail_shipyard() -> bool:
+	if not _can_hail(Ticket.CAPTAIN) or not _captain_ready(): return false
+	_guide.hide()
+	_on_npc_career_requested(Ticket.CAPTAIN,"ship")
+	return true
 
 func _tick_first_days(delta: float, clock: Dictionary) -> void:
 	if not first_days.active(): return
@@ -5419,9 +5608,9 @@ func _land_reach_reason(spot: Node3D) -> String:
 		if not journey.is_unlocked("coffeehouse"): return journey.lock_reason("coffeehouse")
 		if not coffehouse_gameplay.is_open(): return coffehouse_gameplay.CLOSED
 		if actor_controller.is_bar_seated():
-			return "" if spot.can_interact() else "请先从吧凳起身"
+			return "" if spot.can_interact() else _stand_up_note()
 		return "" if spot.can_interact() and interactor.is_within_reach(spot) else "请先到吧台座位外侧"
-	if actor_controller.is_bar_seated(): return "请先从吧凳起身"
+	if actor_controller.is_bar_seated(): return _stand_up_note()
 	if not interactor.is_within_reach(spot): return "请走近后互动"
 	return ""
 
@@ -5611,10 +5800,19 @@ func _restore_sleep_ui() -> void:
 	(_sunroom_facility("RoomDoor") as Node3D).show() if _sunroom_facility("RoomDoor") != null else null
 
 var _growth_at_wake := {}
+var _cottage_wake := Vector3.INF
+
 func _wake_at_home() -> void:
+	_clear_rescue()
+	var bed_feet := _cottage_wake
+	_cottage_wake=Vector3.INF
 	# 在屋里床上睡的人，醒来还在屋里（床边站定）；在室外被到点/体力逼着睡的人，
 	# 仍旧回太阳房入口。房间不是传送门 —— 睡觉地点决定醒来地点。
-	if room_service.inside:
+	if bed_feet.is_finite() and GameState.current_zone=="zone5" and not room_service.inside:
+		actor_controller.restore_pose({"mode":0,"player":[bed_feet.x,bed_feet.y,bed_feet.z]})
+		cam.restore_follow(player)
+		markers.set_highlight("zone5")
+	elif room_service.inside:
 		room_controller.wake_in_room()
 		markers.set_highlight("room")
 	else:
@@ -5634,3 +5832,250 @@ func _wake_at_home() -> void:
 	# 要多等一个游戏小时才翻页 —— 与牧场/星露谷那种「睡一觉就过一天」不符。
 	# `advance_to_day` 以日历日为水位线，同一天只长一次，07:00 的结算再调是空操作。
 	if Economy.farm != null: Economy.farm.advance_to_day(world_clock.day)
+
+func _setup_fleet() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "VesselHold"
+	layer.layer = 38
+	add_child(layer)
+	hold_panel.set_meta("cozy_skip", true)
+	hold_panel.hide()
+	layer.add_child(hold_panel)
+	hold_panel.visibility_changed.connect(func():
+		if is_inside_tree() and hold_panel.is_inside_tree():
+			if ship_cabin.is_open(): ship_cabin.set_suspended(hold_panel.visible)
+			_on_npc_modal_changed(hold_panel.visible))
+	add_child(ship_cabin)
+	ship_cabin.hold_requested.connect(func(): hold_panel.open_hold(Economy.ship.hold_snapshot()))
+	ship_cabin.exited.connect(func():
+		_boat_wait_for_neutral = _surface_movement_held()
+		_on_npc_modal_changed(false))
+	add_child(dredge_view)
+	dredge_view.pressed.connect(_press_dredge)
+	dredge_view.cancelled.connect(_finish_dredge)
+	hold_panel.requested.connect(_hold_command)
+	_voyage_label.name = "VoyageReadout"
+	_voyage_label.set_meta("cozy_skip", true)
+	_voyage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_voyage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_voyage_label.add_theme_color_override("font_outline_color",Color("102f40"))
+	_voyage_label.add_theme_constant_override("outline_size",5)
+	_voyage_label.add_theme_font_size_override("font_size",16)
+	hud.add_child(_voyage_label)
+	_voyage_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_voyage_label.offset_left = -330
+	_voyage_label.offset_right = 330
+	_voyage_label.offset_top = 68
+	_voyage_label.hide()
+	_guide.shipyard.pressed.connect(_hail_shipyard)
+	boat.voyage_hint.connect(func(message: String): hud.toast(message))
+	_fit.bind(boat)
+	Economy.ship.berth_free = _fit.berth_free
+	Economy.ship.vessel_changed.connect(_refresh_vessel)
+	_refresh_vessel()
+
+func _refresh_vessel() -> void:
+	var previous: String = _vessel_spec.get("id","")
+	_vessel_spec = Economy.ship.active_spec()
+	if previous != "" and previous != _vessel_spec.id: _close_vessel_activity()
+	boat.configure_vessel(_vessel_spec, _sea_home)
+	if previous != _vessel_spec.id:
+		_fit.install(_vessel_spec.id)
+		_outfit.apply(boat, _vessel_spec.id)
+
+func _tick_voyage() -> void:
+	if _vessel_spec.is_empty(): return
+	var aboard: bool = actor_controller.mode() in [GameState.Mode.ON_BOAT,GameState.Mode.SAILING]
+	var afloat: bool = aboard and not dive.active and not room_service.inside and (_vessel_spec.capacity > 0 or boat.stormbound() or _returning)
+	if _returning and not afloat: _stop_homeward()
+	_voyage_label.visible = afloat and not _returning and not input_blocked() and not _fishing_engaged
+	if not afloat: return
+	var radius := Vector2(boat.position.x,boat.position.z).distance_to(_sea_home)
+	if boat.driving() and not boat.is_still(): Economy.ship.record_passage(radius,_storm_strength)
+	if not _voyage_label.visible: return
+	var drive := ""
+	if boat.stormbound():
+		drive = "   巨沟常年风暴 · R 呼叫拖带" if weather_service.region == "offshore_e4" else "   暴风雨 · 暂停航行，等风浪平息"
+	elif _vessel_spec.cruise: drive += "   R 停航" if boat.cruising else "   R 自动前进"
+	if boat.is_still() and _vessel_spec.capacity > 0:
+		drive += "   O 船舱"
+		if _vessel_spec.id == "cargo": drive += "   U 进小屋"
+		if _vessel_spec.id == "work" and not boat.stormbound():
+			drive += "   本区今日已打捞" if Economy.ship.hauled(weather_service.region,world_clock.day) else "   G 打捞"
+	_voyage_label.text = "%s   %d / %d 米%s" % [_vessel_spec.title,roundi(radius),_vessel_spec.range_m,drive]
+
+func _vessel_key(code: int) -> bool:
+	if _vessel_spec.is_empty() or dive.active or building_controller.active or not _surface_has_focus: return false
+	if actor_controller.mode() not in [GameState.Mode.ON_BOAT,GameState.Mode.SAILING] or _fishing_engaged or _pick_phase != PICK_PHASE_IDLE: return false
+	if code == KEY_M:
+		if boat.stormbound():
+			hud.toast("风暴太强，暂时无法自动返航。")
+			return true
+		if _returning:
+			_finish_homeward()
+		elif _home_distance()>15. and not _surface_movement_held():
+			boat.stop_drive()
+			_returning = true
+			_best_distance = _home_distance()
+			_due = ceili(_best_distance/50.)
+			_stuck_seconds = 0.
+			actor_controller.request_mode(GameState.Mode.SAILING)
+			if Economy.energy.current<=_due: hud.toast("体力可能不够，按方向键接管，停船后可补给。")
+		else:
+			hud.toast("松开方向键后再返航。" if _home_distance()>15. else "已经在家园泊位附近了。")
+		return true
+	if _returning: _stop_homeward()
+	# A non-rescue ship may already be in the permanent storm in an earlier save.
+	if code == KEY_R and boat.stormbound() and weather_service.region == "offshore_e4":
+		var offset := Vector2(boat.position.x,boat.position.z) - _sea_home
+		for distance in [965.0,930.0,890.0]:
+			var target := _sea_home + offset.normalized() * minf(distance,_vessel_spec.range_m * 0.95)
+			var pose := boat.global_transform
+			pose.origin = Vector3(target.x,pose.origin.y,target.y)
+			if not _fit.fits(pose,_vessel_spec.id): continue
+			boat.place_at(pose.origin,boat.rotation.y)
+			boat.reset_physics_interpolation()
+			cam.restore_follow(boat)
+			hud.toast("已拖离深海巨沟。")
+			return true
+		hud.toast("拖带水域有障碍，请稍后再试。")
+		return true
+	if _vessel_spec.capacity == 0: return false
+	if code == KEY_U and _vessel_spec.id != "cargo": return false
+	if code == KEY_G and _vessel_spec.id != "work": return false
+	if code in [KEY_O,KEY_G,KEY_U]:
+		if boat.starts_sailing() or not boat.is_still() or actor_controller.mode() != GameState.Mode.ON_BOAT:
+			hud.toast("等船停稳再操作。")
+		elif code == KEY_U:
+			ship_cabin.open_cabin(player)
+			_on_npc_modal_changed(true)
+		elif code == KEY_G:
+			if boat.stormbound():
+				hud.toast("暴风雨里放不了钩。")
+				return true
+			var result: Dictionary = Economy.ship.begin_dredge(weather_service.region,world_clock.day)
+			if result.ok:
+				_on_npc_modal_changed(true)
+				_update_dredge(0.0)
+			else: hud.toast(result.reason)
+		else:
+			hold_panel.open_hold(Economy.ship.hold_snapshot())
+		return true
+	if code != KEY_R or not _vessel_spec.cruise: return false
+	if boat.stormbound(): return true
+	if _surface_movement_held():
+		hud.toast("松开方向键，再按 R 保持船头方向。")
+		return true
+	if boat.toggle_cruise():
+		actor_controller.request_mode(GameState.Mode.SAILING)
+		hud.toast("自动前进中，按方向键接手，按 R 收桨。")
+	else: hud.toast("已停止自动前进。")
+	return true
+
+func _hold_command(action: String, id: String, amount: int) -> void:
+	if not hold_panel.visible or not boat.is_still() or boat.starts_sailing() or actor_controller.mode() != GameState.Mode.ON_BOAT: return
+	if dive.active or _title_active or sleep_cycle.busy or save_registry.is_busy() or get_tree().paused: return
+	var result: Dictionary = Economy.ship.stow(action,id,amount)
+	hold_panel.refresh(Economy.ship.hold_snapshot(),result.get("message",result.get("reason","")))
+
+func _close_vessel_activity() -> void:
+	if hold_panel.visible: hold_panel.hide()
+	if ship_cabin.is_open(): ship_cabin.close_cabin()
+	if dredge_view.visible: _finish_dredge()
+
+func _finish_dredge() -> void:
+	Economy.ship.dredge.phase = ""
+	dredge_view.clear_view()
+	var helm: Node = boat.model.get_node_or_null("Helm")
+	if helm != null: helm.winch_depth = 0.0
+	_on_npc_modal_changed(false)
+
+func _press_dredge() -> void:
+	if not dredge_view.visible: return
+	if not boat.stormbound() or Economy.ship.dredge.phase == "open": Economy.ship.dredge_press()
+	_update_dredge(0.0)
+
+func _update_dredge(delta: float) -> void:
+	var job = Economy.ship.dredge
+	if job.phase != "open" and (boat.stormbound() or job.day != world_clock.day or job.region != weather_service.region):
+		_finish_dredge()
+		hud.toast("已收回吊钩，可以稍后重试。")
+		return
+	job.advance(delta)
+	if job.phase == "":
+		_finish_dredge()
+		return
+	var pose: Dictionary = job.snapshot()
+	var helm: Node = boat.model.get_node_or_null("Helm")
+	if helm != null: helm.winch_depth = pose.depth
+	dredge_view.show_state(boat,pose)
+
+var _returning := false
+var _best_distance := 0.
+var _stuck_seconds := 0.
+var _due := 0
+var _rescuer: Node3D
+var _rescue_time := 0.
+
+func _home_vector() -> Vector2:
+	var l: Dictionary = Zones.landing("zone1","main")
+	return Vector2(l.boatPark[0]-boat.position.x,l.boatPark[2]-boat.position.z)
+
+func _home_distance() -> float:
+	return _home_vector().length()
+
+func _stop_homeward() -> void:
+	if not _returning: return
+	_returning = false
+	boat.stop_drive()
+
+func _drive_home(delta: float) -> void:
+	var offset := _home_vector()
+	var distance := offset.length()
+	if distance < _best_distance-.1:
+		_best_distance = distance
+		_stuck_seconds = 0.
+		var remaining := ceili(distance/50.)
+		var charge := _due-remaining
+		_due = remaining
+		if charge>0: Economy.energy.spend_return(charge)
+		if not _returning: return
+	else:
+		_stuck_seconds += delta
+	if distance<=32. or _stuck_seconds>=9.:
+		_finish_homeward()
+		return
+	boat.set_drive(offset.normalized())
+
+func _finish_homeward() -> void:
+	var l: Dictionary = Zones.landing("zone1","main")
+	var pos := _landing_pose(l,Economy.ship.active_id)
+	_stop_homeward()
+	if not pos.is_finite():
+		hud.toast("家园泊位被挡住了，请先手动靠岸。")
+		return
+	var cost := _due
+	_due = 0
+	Economy.energy.spend_return(cost)
+	if Economy.energy.is_empty(): return
+	boat.place_at(pos,l.boatYaw)
+	boat.reset_physics_interpolation()
+	GameState.landing_id = "main"
+	GameState.enter_zone("zone1")
+	actor_controller.restore_pose({"mode":GameState.Mode.ON_BOAT})
+	cam.restore_follow(boat)
+	cam.target = pos
+	cam.apply_pose()
+	markers.set_highlight("zone1")
+	hud.toast("已回到阳光小屋，剩余体力 %d" % Economy.energy.current)
+
+func _approach_rescue(delta: float) -> void:
+	_rescue_time += delta
+	var t := clampf(_rescue_time/2.4,0.,1.)
+	var p := boat.global_position + _rescuer.basis * Vector3(6.+4.*(1.-t),0.,13.*(1.-t)*(1.-t))
+	p.y = WATER_LEVEL + water_node.sample_surface(Vector2(p.x,p.z)).x
+	_rescuer.global_position = p
+
+func _clear_rescue() -> void:
+	if is_instance_valid(_rescuer): _rescuer.queue_free()
+	_rescuer = null

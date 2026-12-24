@@ -367,3 +367,136 @@ SEA-BUILDING-R30/R34 当前快照已从正式 Main 实例化全目录 35 项。�
 | SEA-BUILDING-R46 | BuildingService 注入 recipe_access_reason，旅程监听 completed。building、building-kit、home-projects、journey。 |
 | SEA-BUILDING-R47 | 规则层和手册共享查询。building-ui-unified、building-5m-rules、building-save-compat、visual-home-projects-video。 |
 | SEA-BUILDING-R48 | AssemblyRules 复用承重点，Main 处理玩家距离。home-projects 验证门前键鼠预览与手动选层，visual-home-projects-video 通过手册提交、支付并等待完工。 |
+
+## 2026-12-21 · 海边生活手册和自建屋
+
+[实施、复核和录像](../../development/2026-12-21_harbor_home.md)
+
+```ledger-update
+{"feature_id":"SEA-BUILDING","from_status":"implemented","status":"implemented","verification":["building-comfort","building-life","building-interior","visual-harbor-home"]}
+```
+
+| 条款 ID | 已接入与证据 |
+|---|---|
+| SEA-BUILDING-R49 | BuildingBook、HarborNote、RecipeCard 和实物缩略图。手册翻页、焦点、短页、缺料和实际提交由 building-ui-unified、keyboard-building、visual-harbor-home 核对。 |
+| SEA-BUILDING-R50 | 控制器保留当前会话最后一次新建的 ID。building-comfort 测近距沿边连铺、单件退款、默认保留、载入清空及海上施工。 |
+| SEA-BUILDING-R51 | 控制器与 BuildingService 共同防误操作，building-comfort 验长按、远端取物、原地搬移。 |
+| SEA-BUILDING-R52 | HomeFurnishing、KitVisual、BuildingWorld 与主场景交互接线，BuildingService 持有可选款式。building-life 与 building-save-compat 验桌灯花色、移动、落座起身、跨槽位同 ID 切换与落盘。 |
+| SEA-BUILDING-R53 | HomeCutaway 根据完工投影与镜头方位处理门窗细节和视野。building-interior 验外观、换向、拆除与离开，visual-harbor-home 录制真实布置。 |
+
+## 2026-12-21 · 海风庄园
+
+[施工清单与验收记录](../../development/2026-12-21_seabreeze_estate.md)
+
+```ledger-update
+{"feature_id":"SEA-BUILDING","from_status":"implemented","status":"implemented","verification":["building-estate","building-interior","visual-estate"]}
+```
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-BUILDING-R54 | BuildingBook、EstatePage 展示鸟瞰图和分期清单，BuildingService 以完整候选布局验收后结算。building-estate 覆盖缺料、阶段重放、逐期用料和跨档，visual-estate 走手册按钮。 |
+| SEA-BUILDING-R55 | EstatePlan 根据原制造区木台生成引桥、双园、双层木屋与天台。building-estate 检查 48 畦播种、存读与六间房到天台的连通性。实机录像另查两段楼梯与长廊。 |
+| SEA-BUILDING-R56 | EstateTrim 为外装和地毯复用网格，HomeCutaway 按层与视线裁去遮挡。building-interior 验证相邻与独立建筑、近墙、上层灯具与室外恢复。 |
+
+### 2026-12-21 · R56 门框与墙端闪面修复
+
+KitVisual 将墙板和背板的切面藏入框条内，EstateTrim 分开庄园立面各层。保留原门洞、碰撞、支撑及存档。building-interior 新增九项实际网格检查，visual-estate 复拍同机位。详见[验收与对照片](../../development/2026-12-21_seabreeze_estate.md#门框与墙端闪面复测)。
+
+## 2026-12-21 · 潮汐小筑
+
+[十五件资产与建造实测](../../development/2026-12-21_tide_cottage.md)
+
+```ledger-update
+{"feature_id":"SEA-BUILDING","from_status":"implemented","status":"implemented","verification":["building-estate","building-kit","building-ui-unified","building-interior","building-life","building-save-compat","visual-estate"]}
+```
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-BUILDING-R57 | BuildingBook 分开建造、设施和子类，EstatePlan 与 BuildingService 按阶段保留旧宅或拼装新宅。building-estate 验证材料、双园与层间连通，visual-estate 走手册、两段楼梯和露台。 |
+| SEA-BUILDING-R58 | CottageTrim、CottageGarden 按开间挂载窗帘、花箱、茅顶与树工坊风场。HomeFurnishing 与 Main 对接睡眠、座位、厨房、船灯和净水。building-estate 覆盖床边醒来、烹饪消耗、缺电、白天与夜间。 |
+| SEA-BUILDING-R59 | cottage_kit 七件设施接入建造目录。BuildingController 与 CottagePaint 跟随实例选色。building-estate 覆盖搬移、重叠阻断、读档与非法颜色，visual-estate 点选窗墙和门套并还原。 |
+
+## 2026-12-21 · 整屋委托选址
+
+[区块、报价与验收](../../development/2026-12-21_estate_plots.md)
+
+```ledger-update
+{"feature_id":"SEA-BUILDING","from_status":"implemented","status":"implemented","verification":["home-upgrade","building-estate","building-ui-unified","keyboard-building","building-save-compat","npc-careers","building-integration","visual-estate"]}
+```
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-BUILDING-R60 | JourneyProgress 复用旧屋图纸收集记录，BuildingService 单独校验整屋资格。home-upgrade、npc-careers 和 building-estate 分测升级、委托、无图纸时的组件权限。 |
+| SEA-BUILDING-R61 | EstatePage 选区、撤销确认和材料报价由手册接入。EstatePlan 按区块生成引桥和偏移，BuildingService 复查占用后施工。visual-estate 演示选区与分期建造。 |
+| SEA-BUILDING-R62 | BuildingService 保存区块，校验索引与阶段，限制施工中占地。building-estate 验旧档、非法区块、已选区读档、换区拒绝及未来地块保护。 |
+
+## 2026-12-21 · 木头叔的测量器
+
+[现场测量及分期交付](../../development/2026-12-21_survey.md)
+
+```ledger-update
+{"feature_id":"SEA-BUILDING","from_status":"implemented","status":"implemented","verification":["home-upgrade","building-estate","building-ui-unified","keyboard-building","building-save-compat","npc-careers","building-integration","visual-estate"]}
+```
+
+| 条款 ID | 实施与证据 |
+|---|---|
+| SEA-BUILDING-R63 | 木头叔服务面板通过本人会话转交 BuildingService 发放工具。building-estate 验收集门槛，visual-estate 从 NPC 对话进入。 |
+| SEA-BUILDING-R64 | SurveyView 使用独立俯视镜头投影 SurveyBoundary。EstatePlan 依方向旋转坐标和零件。building-estate 在四个净空方向分别验证整套拼装，visual-estate 检查红绿范围及确认。 |
+| SEA-BUILDING-R65 | BuildingWorld 隔离在建可走面并生成施工护栏及实体阻挡，服务层拦截建造。building-estate 检查划地存读、碰撞、工期和拆围，visual-estate 让角色向围挡行走。 |
+| SEA-BUILDING-R66 | EstatePage 显示瓶盖及本期工时，BuildingService 统一扣款并保存计时。building-estate 验缺币不扣料、逐期费用、重入及复工。 |
+
+## 现场测量与首期开放
+
+| 条款 | 实施 |
+|---|---|
+| SEA-BUILDING-R67 | SurveyView 沿用跟随相机。BuildingWorld 按首期计时清除标记，BuildingService 独立校验预留范围。[实走与读档](../../development/2026-12-21_walkin.md) |
+
+## 首期施工围栏
+
+| 条款 | 实施 |
+|---|---|
+| SEA-BUILDING-R68 | SurveyBoundary 恢复施工护栏，BuildingWorld 按首期工期解除阻挡。building-estate 验等待交料、读档和完工前碰撞，visual-estate 验角色通行。[记录](../../development/2026-12-21_fence_first.md) |
+| SEA-BUILDING-R69 | BuildingService 合并前三批，SurveyBoundary 加深木桩。实测过桥及平台两侧通行。[记录](../../development/2026-12-21_full_deck.md) |
+| SEA-BUILDING-R70 | BuildingController 按朝向运镜，BuildingWorld 按工期播放动画。[记录](../../development/2026-12-21_orbit_stages.md) |
+| SEA-BUILDING-R71 | [夜间照明](../../development/2026-12-21_night_lights.md) |
+
+## 夜间灯具柔光调校
+
+| 条款 | 实施 |
+|---|---|
+| SEA-BUILDING-R71 | 建造灯具采用独立的低亮度琥珀发光材质；缩小点光覆盖，压低高光与海面模拟波光。太阳能保留小幅补亮，不动全局曝光、三档逻辑或存档格式。[本次实测](../../development/2026-12-21_warm_estate_lights.md) |
+
+## 潮汐小筑 · 借料与还清
+
+| 条款 | 实施 |
+|---|---|
+| SEA-BUILDING-R72 | [借料与还清](../../development/2026-12-21_story_borrow.md) |
+
+<a id="blueprint-inspiration-building-ledger"></a>
+## 2026-12-21 · 海底见闻与新图纸（规划）
+
+[设计条款](spec.md#blueprint-inspiration-building)
+
+| 条款 ID | 当前实施状态与后续核对 |
+|---|---|
+| SEA-BUILDING-R73 | 规划，尚未实现。当前没有「海底见闻」图纸页、`BuildingInspiration` 服务或入口门控；既有配方、潮汐小筑与借料规则不变。后续验潮汐小筑落成/旧档/提前证据展示与既有入口回归。 |
+| SEA-BUILDING-R74 | 规划，尚未实现。后续验残页拾取、照片记录、展示解锁、两路互斥、未正常返航不记账、`inspiration` 可选模块存读与非法字段拒绝。 |
+| SEA-BUILDING-R75 | 规划设计；六张灵感图纸、非 1:1 转译规则与海图关联已登记，尚未制作新构件、配方、资产或正式场景目标。后续按资产登记、套件规则和真实拼接验收。 |
+| SEA-BUILDING-R76 | 规划，尚未实现。后续验未解锁只显示线索剪影、解锁后可手动拼装、任意顺序不重复奖励及存读兼容。 |
+
+
+<a id="blueprint-cultures-building-ledger"></a>
+## 2026-12-22 · 六地域风格整屋与同规格组件（规划，替代 12-21 首批六图）
+
+[设计条款](spec.md#blueprint-cultures-building)
+
+| 条款 ID | 当前实施状态与后续核对 |
+|---|---|
+| SEA-BUILDING-R77 | 规划，尚未实现。六张地域整屋蓝图已登记；后续逐张冻结方形/矩形占地与层高（最高两层、带天台），并登记对应套件网格与稳定 ID。 |
+| SEA-BUILDING-R78 | 规划，尚未实现。后续各风格套件须核对与 5 m 套件同规格、方形/矩形地基、楼梯上天台、支撑/门洞/通行/拆改与存读；不得把旧层高写成所有新风格硬规则。 |
+| SEA-BUILDING-R79 | 规划，尚未实现。后续核对日/希/俄/船艺的拍摄或沉船证据，与南太、唐风的水下特殊任务解锁，各蓝图独立、不强制顺序。 |
+| SEA-BUILDING-R80 | 规划，尚未实现。后续核对成栋委托与同风格组件拼接均走既有唯一写入者、未解锁不显示可建、旧档不重锁。 |
+| SEA-BUILDING-R81 | 规划，尚未实现。后续核对非结构特殊组件清单独立于整屋图纸，不得借整屋解锁越权授予。 |
+| SEA-BUILDING-R82 | 规划，尚未实现。后续核对风格套件不修改支撑、碰撞、楼梯、采光、防坠与存档规则。 |
+| SEA-BUILDING-R83 | 设计替代已登记：旧 R73–R76 保留为历史，新来源以 R77–R84 为准；当前无代码改动、无新资产、无存档 schema 改动。 |
+| SEA-BUILDING-R84 | 规划，尚未实现。后续先冻结六套占地/层高/组件清单与 AssetID，再落位海底遗迹和取证点，最后按真实场景与渲染验收。 |

@@ -131,6 +131,16 @@ func advance(intent: Vector3, delta: float, berth: Vector3, cruise_speed: float,
 	vessel.velocity = (vessel.global_position - before) / delta
 
 func _move_hull(step: Vector3, direction: Vector3, delta: float, freeing_turn: bool) -> void:
+	var bounded: Vector3 = vessel.limit_voyage_step(step)
+	if bounded != step:
+		if bounded.length_squared() < 0.00000001:
+			_speed = 0.0
+			_travel_direction = Vector3.ZERO
+			return
+		# 松桨后的惯性也必须沿边收住，不能在下一帧恢复出界的速度。
+		_travel_direction = bounded.normalized()
+		if direction == Vector3.ZERO: _speed = bounded.length() / delta
+		step = bounded
 	var margin := EDGE_SWEEP_MARGIN if freeing_turn else vessel.safe_margin
 	var hit: KinematicCollision3D = vessel.move_and_collide(step, true, margin)
 	_last_contact = hit.get_collider() if hit != null else _overlap_at(vessel.global_transform.translated(step))
@@ -141,7 +151,7 @@ func _move_hull(step: Vector3, direction: Vector3, delta: float, freeing_turn: b
 	_impact_direction = step.normalized()
 	power_rowing = false
 	_speed = 0.0
-	if direction == Vector3.ZERO:
+	if direction == Vector3.ZERO or vessel.cruising:
 		return
 	var slide_distance := minf(step.length(), EDGE_RELEASE_SPEED * delta)
 	if freeing_turn:
@@ -170,6 +180,7 @@ func _move_hull(step: Vector3, direction: Vector3, delta: float, freeing_turn: b
 	_try_slide(slide.limit_length() * slide_distance, delta)
 
 func _try_slide(step: Vector3, delta: float) -> bool:
+	step = vessel.limit_voyage_step(step)
 	if step.length_squared() < 0.00000001:
 		return false
 	if vessel.test_move(vessel.global_transform, step, null, EDGE_SWEEP_MARGIN) or overlaps_shore(vessel.global_transform.translated(step)):

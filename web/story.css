@@ -54,6 +54,7 @@ h1, h2, h3, p { margin: 0; }
 .site-nav { display: flex; flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 5px 24px; color: var(--muted); font-size: 0.88em; }
 .site-nav a { transition: color 0.18s ease; }
 .site-nav a:hover { color: var(--accent); }
+.site-nav a.nav-home { color: var(--aqua); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(300px, 0.78fr); align-items: center; gap: 58px; padding: 68px 0 54px; }
 .eyebrow, .section-kicker { color: var(--accent); font: 700 12px/1.5 var(--mono); letter-spacing: 0.13em; text-transform: uppercase; }

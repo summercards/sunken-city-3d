@@ -1,0 +1,55 @@
+{
+  "asset_id": "SEA-SCENE-COAST-WINDOW",
+  "name": "海沫百叶花窗",
+  "domain": "scenes",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_facade/v001/components/window/window.blend",
+  "source_sha256": "ea84b90b132c8c21f539710aa2169728db755a003a48dbc9bfcf936b9cd1d439",
+  "manifest": "art_source/scenes/cottage_facade/v001/components/window/asset_manifest.json",
+  "runtime_path": "godot/assets/models/cottage_facade/window.glb",
+  "prefab": "godot/scenes/components/cottage_facade/window.tscn",
+  "license": "pending_user_reference_rights_review",
+  "geometry_fingerprint": "d8c45bcaffb3a6edc0b809af5eb0e53ea9c7c58ff76a36e79a9540254ca0ffe7",
+  "category": "structure",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-BUILDING"
+  ],
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "scope": "scene_local",
+  "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+  "stage": "runtime_integrated_verified",
+  "runtime_sha256": "d8c45bcaffb3a6edc0b809af5eb0e53ea9c7c58ff76a36e79a9540254ca0ffe7",
+  "prefab_sha256": "f4a2d19d842973414c99695dfa2c3827f8490494e9356f42d40632921d72f562",
+  "category_label": "建筑结构",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_key": "window",
+  "component_contract": "godot/src/ambient/scene_component.gd",
+  "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-COAST-WINDOW",
+  "triangles": 4356,
+  "collection": "SEA-SCENE-COAST-WINDOW",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "transform_basis": "existing bay bottom centre",
+  "allow_rotation": "yaw in 90-degree steps",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "collision": "owned_by_host",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "bounds_blender_m": [
+    [
+      -2.49,
+      -0.8155,
+      0.0125
+    ],
+    [
+      2.49,
+      -0.047,
+      5.0625
+    ]
+  ]
+}

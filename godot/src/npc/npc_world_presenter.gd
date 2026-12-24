@@ -290,14 +290,17 @@ func _sync_npc(id: String) -> void:
 func _valid_anchor(anchor: Dictionary) -> bool:
 	return Ports.valid_anchor(anchor)
 
+static func _blocks_conversation(state: Dictionary) -> bool:
+	return state.get("paused", false) or state.get("sleeping", false) or state.get("player_indoors", false) or state.get("dialogue_active", false)
+
 func _enabled() -> bool:
 	if not is_inside_tree() or get_tree().paused: return false
-	if _world.get("paused", false) or _world.get("sleeping", false) or _world.get("player_indoors", false) or _world.get("dialogue_active", false): return false
+	if _blocks_conversation(_world): return false
 	if service != null and not is_modal() and service.dialogue_state().get("active", false): return false
 	var enabled: Variant = _ports.query("enabled")
 	if enabled is bool: return enabled
 	if enabled is Dictionary:
-		return bool(enabled.get("enabled", true)) and not enabled.get("paused", false) and not enabled.get("sleeping", false) and not enabled.get("player_indoors", false) and not enabled.get("dialogue_active", false)
+		return bool(enabled.get("enabled", true)) and not _blocks_conversation(enabled)
 	return true
 
 ## 只对动态矩形支撑做廉价投影；静止天台不进入此逐帧分支。
@@ -334,6 +337,9 @@ func _physics_process(delta: float) -> void:
 	if not get_tree().paused: _carry_supports()
 	_sync_elapsed += delta
 	if _sync_elapsed + 0.000001 >= SYNC_INTERVAL:
+		# The scheduled clock/weather poll can omit the transient modal flags
+		# from notify_world. Honour the interruption before replacing its snapshot.
+		if is_modal() and _blocks_conversation(_world): cancel_session()
 		var clock: Variant = _ports.query("world")
 		sync_world(clock if clock is Dictionary else _world)
 	var enabled := _enabled()

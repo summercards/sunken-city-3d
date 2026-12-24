@@ -449,3 +449,56 @@ SEA-RESIDENT-R08：随 SEA-AVATAR-R37 的帽型重制调整小花五瓣帽饰，
 | 条款 | 实施与验证 |
 |---|---|
 | SEA-RESIDENT-R52 | SeasonFestivals.WATCH 和 SHORE 提供独立对白，沿用居民选择、跳过和取消流程。小满是常驻苗圃角色 SEA-CHAR-NPC-XIAOMAN。 |
+
+## 2026-12-20 · 楼顶散席前的九位邻居
+
+[逐夜设计与人物分工](../../systems/four_seasons.md#neighbors) · [实现与验收](../../development/2026-12-20_festival_neighbors.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-RESIDENT-R53 | FestivalNeighbors.NIGHTS 记录人物、动作、笔记引语、问候与分支。SeasonFestivals.greeting、pages 和 offshore_pages 依据同一日历选取。NpcWorldPresenter 在定时查询覆盖前响应外部中断。npc-people、npc-conversation、npc-performance、season-festivals 覆盖三日拜年、普通轮换、同帧取消和分支。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-RESIDENT",
+  "from_status": "implemented",
+  "status": "implemented",
+  "code_paths": [
+    "godot/src/npc/festival_neighbors.gd"
+  ]
+}
+```
+
+<a id="fleet"></a>
+## 2026-12-20 · 停船找船老大办船务
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-RESIDENT-R54 | Main 复查喊话范围和船务资格，NpcCareers 核对本人、选中图纸、确认状态、当前船与报价。船只和扣费归 ShipService。隔水日常测试按当日节庆问候核对。 |
+
+## 2026-12-21 · 木头叔交付测量器
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-RESIDENT-R55 | NpcCareerPanel 和 NpcCareers 增加 survey_cottage，Main 将领取转给建造服务。npc-careers、home-upgrade 验原入口，visual-estate 验正式服务对话。[现场实测](../../development/2026-12-21_survey.md) |
+
+<a id="blueprint-inspiration-resident-ledger"></a>
+## 2026-12-21 · 木头叔收下海底见闻（规划）
+
+[设计条款](spec.md#blueprint-inspiration-resident)
+
+| 条款 | 实施状态与核对 |
+|---|---|
+| SEA-RESIDENT-R56 | 规划，未实现。后续验木头叔面板保留原升级/测量器入口、新增海底见闻只读状态与命令转发、首次展示解锁、重复或另一路展示不重复发图纸，以及非本人会话不能写入。 |
+
+
+<a id="blueprint-cultures-resident-ledger"></a>
+## 2026-12-22 · 木头叔收下六地域见闻（规划）
+
+[设计条款](spec.md#blueprint-cultures-resident)
+
+| 条款 ID | 实施状态与核对 |
+|---|---|
+| SEA-RESIDENT-R57 | 规划，未实现。后续核对面板保留原升级/测量器入口、六地域状态只读与命令转发、照片或任务凭证首次展示解锁、旧 12-21 名称不出现与旧档不重锁。 |

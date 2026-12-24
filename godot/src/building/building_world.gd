@@ -6,6 +6,7 @@ const Deck = preload("res://scenes/buildables/wood_deck.tscn")
 const Plot = preload("res://scenes/buildables/cultivation_bed.tscn")
 const PlotModel = preload("res://scenes/buildables/cultivation_bed_model.tscn")
 const ConstructionAnimation = preload("res://src/building/construction_animation.gd")
+const Furnishing = preload("res://src/building/home_furnishing.gd")
 var service: RefCounted
 var area: Node3D
 var zone: Node3D
@@ -19,6 +20,7 @@ var _completed := {}
 var _fixed_footprints: Array=[]
 var revision := 0
 var prop_action: Callable
+var home_action: Callable
 var _assembly_walk: Node3D
 
 func configure(model: RefCounted, site_zone: Node3D, ground: Node3D, farm_field: Node3D, bind: Callable, invalidate: Callable) -> void:
@@ -41,7 +43,34 @@ func configure(model: RefCounted, site_zone: Node3D, ground: Node3D, farm_field:
 	service.completed.connect(_play_construction)
 	sync()
 
+var _sequence: Array = []
+var _shown := 0
+
+func sequence_parts(ids: Array) -> void:
+	_sequence = ids.duplicate()
+	_shown = 0
+	for id in ids:
+		var part := node_for(id)
+		if part: part.hide()
+
+func _process(_delta: float) -> void:
+	_update_lights(_delta)
+	if _sequence.is_empty(): return
+	var progress: float = (service.WORK_SECONDS-service.work_left)/(service.WORK_SECONDS-1.3)
+	while _shown < _sequence.size() and _shown <= progress*_sequence.size():
+		var id: String = _sequence[_shown]
+		_shown += 1
+		var part := node_for(id)
+		if part:
+			part.show()
+			_animate_part(id)
+	if _shown == _sequence.size(): _sequence.clear()
+
 func _play_construction(id: String) -> void:
+	if service.row(id).has("estate") and service.work_left>0: return
+	_animate_part(id)
+
+func _animate_part(id: String) -> void:
 	var component := node_for(id)
 	var row: Dictionary = service.row(id)
 	if component == null or row.is_empty() or not _completed.get(id, false) or component.has_node("Construction"):
@@ -65,6 +94,15 @@ func node_for(id: String) -> Node3D:
 	if _starter != null and id.begins_with("@starter/"):
 		return _starter.get_node_or_null(id.trim_prefix("@starter/"))
 	return _nodes.get(id)
+
+func change_ambience(spot: Node3D) -> Dictionary:
+	if node_for(spot.instance_id) != spot or not spot.can_interact(): return {}
+	var count := int(service.AMBIENCE_MAX.get(spot.content_id,0))+1
+	var value: int = (spot.style_index + 1) % count
+	if spot.has_node("WarmLamp"): value=[2,0,1][spot.style_index]
+	if not service.set_ambience(spot.instance_id, value):
+		return {"blocked":"暂时无法布置，请稍后再试"}
+	return Furnishing.show_style(spot, value)
 func position_for(row: Dictionary) -> Vector3:
 	var p: Vector2=Catalog.footprint_rect(row).get_center()
 	return Catalog.ORIGIN+Vector3(p.x,Catalog.elevation(row),p.y)
@@ -77,7 +115,9 @@ func sync() -> void:
 		if not live.has(id): _remove(id)
 	for item in rows:
 		var done: bool=item.left<=0
-		if _nodes.has(item.id) and _completed[item.id]!=done: _remove(item.id)
+		# 存档槽之间可以有相同的本地编号。换了配方的实例必须先撤销旧投影。
+		if _nodes.has(item.id) and (_completed[item.id]!=done or _nodes[item.id].get_meta("building_kind", "") != item.kind or _nodes[item.id].get_meta("estate","") != item.get("estate","")):
+			_remove(item.id)
 		if _nodes.has(item.id):
 			# Moving a furnishing changes only its pose. Unregistering/recreating
 			# a FarmPlot here would erase its crop, water and growth state.
@@ -85,6 +125,9 @@ func sync() -> void:
 			existing.position=position_for(item)
 			existing.rotation.y=int(item.turn)*PI/2
 			_scale_stairs(existing, item)
+			if done and existing.get_meta("paint_index",0)!=item.get("paint",0): preload("res://src/building/cottage_paint.gd").apply_to(existing,item)
+			if done and Furnishing.VERBS.has(item.kind):
+				Furnishing.show_style(existing, int(item.get("ambience", 0)))
 			continue
 		var node: Node3D
 		if item.kind=="deck":
@@ -92,6 +135,8 @@ func sync() -> void:
 		elif Catalog.is_kit(str(item.kind)):
 			node=load(Catalog.RECIPES[item.kind].prefab).instantiate()
 			node.ghost=not done;node.instance_id=str(item.id)
+			node.home_action=home_action
+			node.curtained=item.kind=="window_wall_5m" and item.get("estate","")=="coast"
 			node.rotation.y=int(item.turn)*PI/2
 			if prop_action.is_valid(): node.action_requested.connect(func(action): prop_action.call(action))
 		elif done and Catalog.role(str(item.kind))=="planter":
@@ -104,16 +149,42 @@ func sync() -> void:
 		node.name=item.id;node.position=position_for(item);node.rotation.y=int(item.turn)*PI/2
 		_scale_stairs(node, item)
 		add_child(node);_nodes[item.id]=node;_completed[item.id]=done
+		if done and Furnishing.VERBS.has(item.kind):
+			Furnishing.show_style(node, int(item.get("ambience", 0)))
 		node.set_meta("building_instance_id",str(item.id))
+		node.set_meta("building_kind",str(item.kind))
+		if item.has("estate"):
+			node.set_meta("estate",item.estate)
+			if done and item.estate=="grove":
+				preload("res://src/building/cottage_garden.gd").plant(node.get_node("Model"))
+			elif done and (item.estate=="coast" or item.estate.begins_with("thatch_")):
+				preload("res://src/building/cottage_trim.gd").dress(node.get_node("Model"),item)
+				if node.curtained: preload("res://src/building/cottage_garden.gd").flowers(node.get_node("Model"))
+				if node.curtained: preload("res://src/building/cottage_trim.gd").set_curtains(node.get_node("Model"),int(item.get("ambience",0))==1)
+			elif done and item.estate!="house" and node.has_node("Model"):
+				preload("res://src/building/estate_trim.gd").dress(node.get_node("Model"),item)
+		if done and item.has("paint"): preload("res://src/building/cottage_paint.gd").apply_to(node,item)
 		if Catalog.is_dock(item.kind):
 			node.get_node("DockWalk/Berth").landing_id = "built:" + str(item.id) + ":dock"
 		if Catalog.role(str(item.kind))=="planter" and done:
 			field.register_node(node)
 			bind_plot.call(node)
 	var layout: Array = service.layout()
-	area.rects=walk_rects(layout)
+	var previous:=get_node_or_null("FoundationMarker")
+	if previous!=null:
+		remove_child(previous)
+		previous.queue_free()
+	var walkable:=layout
+	if service.has_method("awaiting_foundation") and service.awaiting_foundation():
+		var fence:=preload("res://src/building/survey_boundary.gd").new()
+		fence.name="FoundationMarker"
+		add_child(fence)
+		fence.global_position=Catalog.ORIGIN
+		fence.draw_site(service.site,true,true)
+		walkable=layout.filter(func(part): return not part.has("estate"))
 	area.polygons.clear()
-	_sync_assembly(layout)
+	area.rects=walk_rects(walkable)
+	_sync_assembly(walkable)
 	# Every placement can change another plot's usable operation side. Refresh
 	# all anchors after projecting the complete candidate walking surface.
 	for item in rows:
@@ -123,6 +194,78 @@ func sync() -> void:
 		if str(plot.zone_id)!="zone5" or str(plot.plot_id).begins_with("dynamic/"): continue
 		plot.set_meta("approach_points",_world_operation_points(_fixed_plot_rect(plot),bool(plot.get_meta("blocks_actor",false))))
 	geometry_changed.call()
+
+	_lamps.clear()
+	_panels.clear()
+	for row in rows:
+		if row.left>0: continue
+		var fixture := node_for(row.id)
+		if fixture==null: continue
+		if row.kind=="cottage_solar": _panels.append(fixture)
+		if fixture.has_node("WarmLamp"): _lamps.append(fixture)
+	_update_lights(0)
+
+var _lamps: Array[Node3D]=[]
+var _panels: Array[Node3D]=[]
+var _elapsed:=0.0
+
+func _update_lights(delta: float) -> void:
+	if _lamps.is_empty(): return
+	_elapsed+=delta
+	var hour: float= get_parent().world_clock.seconds/3600.0 if "world_clock" in get_parent() else 12.0
+	var night:=hour>=18 or hour<6
+	for fixture in _lamps:
+		var lamp: OmniLight3D=fixture.get_node("WarmLamp")
+		var lit: bool=fixture.style_index==0 or (fixture.style_index==2 and night)
+		if lit!=lamp.visible:
+			lamp.visible=lit
+			for flame in fixture.get_node("Model").find_children("emission_flame*", "MeshInstance3D", true, false):
+				flame.visible=lit
+		if not lit: continue
+		var powered:=false
+		for panel in _panels:
+			if night and panel.style_index==1 and panel.global_position.distance_squared_to(fixture.global_position)<=900:
+				powered=true
+				break
+		var t:=_elapsed*5+fixture.position.x*3+fixture.position.z
+		# Modest solar lift without washing out the deck or stacking broad pools of light.
+		lamp.light_energy=fixture.LAMP_ENERGY*(1.22 if powered else 1.0)*(1.0+0.022*sin(t)+0.012*sin(t*2.71))
+		lamp.omni_range=fixture.LAMP_RANGE+0.45 if powered else fixture.LAMP_RANGE
+		if night and lamp.global_position.y<4 and not lamp.has_node("Ripple"):
+			_add_glint(lamp)
+		if lamp.has_node("Ripple"):
+			var ripple: Node3D=lamp.get_node("Ripple")
+			ripple.visible=night
+			var cam:=get_viewport().get_camera_3d()
+			if cam:
+				var v:=cam.global_position-lamp.global_position
+				v.y=0
+				ripple.global_position=lamp.global_position+v.normalized()*3.2
+				ripple.global_position.y=0.095
+				ripple.global_rotation.y=atan2(v.x,v.z)
+
+static var glint_material: ShaderMaterial
+func _add_glint(lamp: OmniLight3D) -> void:
+	if not glint_material:
+		glint_material=ShaderMaterial.new()
+		glint_material.shader=Shader.new()
+		glint_material.shader.code="""shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never;
+void fragment(){
+ vec2 p=UV*2.-1.;
+ float w=sin(p.y*43.+TIME*2.)+sin(p.y*87.-TIME*1.6+p.x*4.);
+ p.x+=0.1*w;
+ ALBEDO=vec3(0.72,0.32,0.10);
+ ALPHA=0.23*smoothstep(0.15,1.8,w)*(1.-smoothstep(0.0,1.,length(p)));
+}"""
+	var glint:=MeshInstance3D.new()
+	glint.name="Ripple"
+	var plane:=PlaneMesh.new()
+	plane.size=Vector2(2.2,6)
+	glint.mesh=plane
+	glint.material_override=glint_material
+	glint.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lamp.add_child(glint)
 
 func _scale_stairs(node: Node3D, item: Dictionary) -> void:
 	var recipe: Dictionary = Catalog.RECIPES[item.kind]

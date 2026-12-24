@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://src/building/kit_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/building_kit/cottage_sofa/cottage_sofa.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="Seat"]
+size = Vector3(2.34, 0.45, 0.98)
+
+[sub_resource type="BoxShape3D" id="Backrest"]
+size = Vector3(2.28, 0.602, 0.36)
+
+[sub_resource type="BoxShape3D" id="LeftArm"]
+size = Vector3(0.21, 0.24, 0.94)
+
+[sub_resource type="BoxShape3D" id="RightArm"]
+size = Vector3(0.21, 0.24, 0.94)
+
+[node name="cottage_sofa" type="Node3D"]
+script = ExtResource("1")
+content_id = "cottage_sofa"
+metadata/water_layer = "none"
+metadata/water_layer_role = "none"
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="SurfaceCollision" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Seat" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(0, 0.225, 0)
+shape = SubResource("Seat")
+
+[node name="Backrest" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(0, 0.751, -0.31)
+shape = SubResource("Backrest")
+
+[node name="LeftArm" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(-1.09, 0.57, 0)
+shape = SubResource("LeftArm")
+
+[node name="RightArm" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(1.09, 0.57, 0)
+shape = SubResource("RightArm")

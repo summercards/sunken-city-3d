@@ -70994,10 +70994,10 @@
       "source_id": "SRC-SEA-SCENE-SUNROOM-UNDERWATER-REGION",
       "name": "阳光房下独立水下区域（含生态子装配）",
       "domain": "scenes",
-      "version": "v003",
+      "version": "v004",
       "stage": "standalone_runtime_verified_provenance_and_production_pending",
       "source": "godot/scenes/underwater/sunroom_region.tscn",
-      "source_sha256": "c2635b7270f7080143affaa04d2be0da37475e16af934ae571ee30e1c76e375d",
+      "source_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
       "source_paths": [
         "godot/scenes/underwater/sunroom_region.tscn",
         "godot/scenes/underwater/sunroom_region/ecology.tscn",
@@ -71013,76 +71013,96 @@
         "godot/shaders/sunroom_underwater_particles.gdshader",
         "godot/shaders/sunroom_underwater_sky.gdshader",
         "godot/shaders/sunroom_underwater_fog.gdshader",
-        "godot/shaders/sunroom_underwater_color.gdshaderinc"
+        "godot/shaders/sunroom_underwater_color.gdshaderinc",
+        "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+        "godot/src/diving/outer_reef_landscape.gd",
+        "godot/shaders/tideward.gdshader",
+        "godot/scenes/underwater/sunroom_region/outer_perimeter_vista.tscn"
       ],
       "authored_files": [
         {
           "path": "godot/scenes/underwater/sunroom_region.tscn",
-          "sha256": "5c08d1b44bcc7f24f38dc156ec3faa42d5e2a59af0368d9c38bf36fb0eb79a57"
+          "sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d"
         },
         {
           "path": "godot/scenes/underwater/sunroom_region/ecology.tscn",
-          "sha256": "bc8ee1097052533b6aa0561f01582fc07ea177378222c8e7132ed1cb3f0cccbd"
+          "sha256": "d2faa187ba6365374ca0abe8bbc2746da4931631c79d9749a0ce3aaf5b31a6b1"
         },
         {
           "path": "godot/src/diving/sunroom_region.gd",
-          "sha256": "bf2ac237ed3543c26b5ea7cbb92425835763bbab73e071a2f8842b2f0c92d3fe"
+          "sha256": "45b207cee8eea9e18d72cee158577ab65b38ceac705ad98ff4ebf2ec064dce68"
         },
         {
           "path": "godot/src/ambient/sunroom_underwater_ecology.gd",
-          "sha256": "f95b8b4def01dca0b7eac170725f63542b6a2a2f3373db68ddd830eeec43e550"
+          "sha256": "0439e248fdfd9ed3ee3b47bac8c68ebbd810833986732024067472a9cca8e26e"
         },
         {
           "path": "godot/shaders/sunroom_underwater_surface.gdshader",
-          "sha256": "359b359e46925a69672bdcbd1f996bd6a5c31ccd7af9191e9ada48bd912c33e8"
+          "sha256": "156de50c0ceb2ed363d568ad00ed527314aad46e66004bc4d324299d675bb7d6"
         },
         {
           "path": "godot/shaders/sunroom_underwater_lamp.gdshader",
-          "sha256": "ed852606fcb28199871197c422f3fb351eee1986b389bc97a840b4a893de567c"
+          "sha256": "017fd6d8ddda58dccd8aa9129ecf5db88a2a6f0bc778f5ac2ad677b95c03dfd1"
         },
         {
           "path": "godot/scenes/underwater/sunroom_region/atmosphere.tscn",
-          "sha256": "8bde455f2f102bbb657fe09378f0d4a46cfd6b9ba4bd79b27419e08c57d6104b"
+          "sha256": "5a64e67a6738882619a852a6a0b45bb8d6cbc6808cd7e190ae827e197c197e52"
         },
         {
           "path": "godot/src/ambient/sunroom_underwater_atmosphere.gd",
-          "sha256": "78dff6297d4e60035715600c503d79c600b30ec528aca679b53d745e3623a136"
+          "sha256": "8d7bb8914013dfa37613bf970caefcdce6bd59da0b5de7395bd0eb5e03c33978"
         },
         {
           "path": "godot/src/diving/sunroom_region_collision.gd",
-          "sha256": "621e4c1c67f1dd286970928efdffa87d369b8cb8b4cc85de7a9316be7e3987cc"
+          "sha256": "baef49a2e9904b003ebd2edfc5bf5c871d43d1072d4847c1de72a2cd1d09166e"
         },
         {
           "path": "godot/shaders/sunroom_underwater_palette.gdshader",
-          "sha256": "b333c52e1c8ade98c527d91fa46b0d6136c1c4559586eddada0ba63efdd63d00"
+          "sha256": "dbe99d5f2519c6d43a92acfc447f823cdc629e4e646c4e0e855c65ba98d523b6"
         },
         {
           "path": "godot/shaders/sunroom_underwater_beam.gdshader",
-          "sha256": "307e413fc8f52aec36371a0df26c965dd3e350fb6bc713fba759898460a9a48a"
+          "sha256": "c3167b6417232d04ac840f57a8a7470019c3e78a14688ad8cf08c3adc39deb95"
         },
         {
           "path": "godot/shaders/sunroom_underwater_particles.gdshader",
-          "sha256": "dbf99a5c57a91ddccfc02d691467e3d9477567e225030a66db8656932c999f7a"
+          "sha256": "a32c89fba15f080f12394351ea2904480df0ef86ce54634cbe9b83030d6e14d5"
         },
         {
           "path": "godot/shaders/sunroom_underwater_sky.gdshader",
-          "sha256": "29ed31556bd2a05819169dfb52b7d9b2e5e6574c81e6112ac0ee3ff6439bab4c"
+          "sha256": "4bbc8d3610e7173231ae5e0c5039318353cbb9137b3032f42e0cd4e6b8501393"
         },
         {
           "path": "godot/shaders/sunroom_underwater_fog.gdshader",
-          "sha256": "33fd0f3f8ecf60d530141ba69f0f6166f7385819cee8eeb8fd4da0329465b55b"
+          "sha256": "18dbbfb7589a081ee096c26e1adce1bb2e184423bd83ad034dab48e24fca7e87"
         },
         {
           "path": "godot/shaders/sunroom_underwater_color.gdshaderinc",
-          "sha256": "5e3f0a76fbfa9b04f6bb9a62b5c507e8b87ac30c821f07206663f10ac32f772c"
+          "sha256": "393ea5adad46d30a984234ed625a6dfac83bfc33495e4a587d6d2169bc94f652"
+        },
+        {
+          "path": "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+          "sha256": "4604d535a1740fa54e31fade7189248a847f509d2e40943f2e02e447828ac847"
+        },
+        {
+          "path": "godot/src/diving/outer_reef_landscape.gd",
+          "sha256": "05089ad2225f553f6494f25dafc694d1c194a3c6c770bb5917e20807c7d7ab15"
+        },
+        {
+          "path": "godot/shaders/tideward.gdshader",
+          "sha256": "013d9f9422e5154cad961a8e0d27ee359236ebd7bf5a2f36ce16e7a783b8b6a7"
+        },
+        {
+          "path": "godot/scenes/underwater/sunroom_region/outer_perimeter_vista.tscn",
+          "sha256": "7bb858d37ce95c85365a6c266b7de757632e557a6f02c6bc5d8969a88804f5f0"
         }
       ],
       "source_type": "native_Godot_assembly_and_baked_geometry_reuse_no_new_blend_or_GLB",
       "manifest": "assets/registry/manifests/scene_components/sea-scene-sunroom-underwater-region.json",
       "prefab": "godot/scenes/underwater/sunroom_region.tscn",
-      "prefab_sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d",
+      "prefab_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
       "runtime_path": "godot/scenes/underwater/sunroom_region.tscn",
-      "runtime_sha256": "6387df8efa42125636535c74254a62c437a39d0b45570b8caa2996b06c10bb8d",
+      "runtime_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
       "classification": {
         "category": "decoration",
         "subcategory": "underwater_region_assembly"
@@ -71129,7 +71149,7 @@
         "sunroom-collision",
         "visual-sunroom-underwater"
       ],
-      "development_record": "docs/development/2026-11-07_sunroom_underwater_art_r2.md",
+      "development_record": "docs/development/2026-12-22_sunroom_seabed_600m.md",
       "reused_asset_ids": [
         "SEA-SCENE-SCITY-ASSEMBLY",
         "SEA-SCENE-SCITY-SEABED",
@@ -71573,6 +71593,11 @@
             "standalone_verification_report": "D:\\projects\\sea-work\\verification\\20261107-205426-sunroom-underwater-signed-2fa2bb\\report.json",
             "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUNROOM-UNDERWATER-REGION"
           }
+        },
+        {
+          "version": "v003",
+          "source": "godot/scenes/underwater/sunroom_region.tscn",
+          "source_sha256": "c2635b7270f7080143affaa04d2be0da37475e16af934ae571ee30e1c76e375d"
         }
       ],
       "previous_sources": [
@@ -107314,6 +107339,919 @@
         "category": "decoration",
         "subcategory": "animals"
       }
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-FLYING-FISH",
+      "source_id": "SEA-DECO-ANIMAL-FLYING-FISH-SRC-V003",
+      "name": "外海观赏·飞鱼",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v003",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-flying-fish.json",
+      "runtime_path": "godot/src/ambient/pelagic_models.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-21_breach.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "visual_only": true,
+      "variant": "fish",
+      "note": "从水下加速冲出，尾鳍拍水后再滑翔，收翅入水。",
+      "previous_sources": [
+        {
+          "version": "v001",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "795b8cf3eabc81e0701213e355643b4c5f7c66ed46cf66985e63fb38a101d360",
+          "verification": "docs/development/2026-12-21_wild.md"
+        },
+        {
+          "version": "v002",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "d85860f5513c3a190176f5a74670ae39a97df38a1645c71a75022ae5188a60a6",
+          "verification": "docs/development/2026-12-21_pelagic_review.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-SPERM-WHALE",
+      "source_id": "SEA-DECO-ANIMAL-SPERM-WHALE-SRC-V003",
+      "name": "外海观赏·抹香鲸",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v003",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-sperm-whale.json",
+      "runtime_path": "godot/src/ambient/pelagic_models.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-21_breach.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "visual_only": true,
+      "variant": "whale",
+      "note": "头部先上浮，呼气后弓背、尾叶出水、下潜。随穿水距离淡出。",
+      "previous_sources": [
+        {
+          "version": "v001",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "795b8cf3eabc81e0701213e355643b4c5f7c66ed46cf66985e63fb38a101d360",
+          "verification": "docs/development/2026-12-21_wild.md"
+        },
+        {
+          "version": "v002",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "d85860f5513c3a190176f5a74670ae39a97df38a1645c71a75022ae5188a60a6",
+          "verification": "docs/development/2026-12-21_pelagic_review.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-DOLPHIN",
+      "source_id": "SEA-DECO-ANIMAL-DOLPHIN-SRC-V003",
+      "name": "外海观赏·海豚",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v003",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-dolphin.json",
+      "runtime_path": "godot/src/ambient/pelagic_models.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-21_breach.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "visual_only": true,
+      "variant": "dolphin",
+      "note": "交错跃出水面，分两侧接近鱼群。",
+      "previous_sources": [
+        {
+          "version": "v001",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "795b8cf3eabc81e0701213e355643b4c5f7c66ed46cf66985e63fb38a101d360",
+          "verification": "docs/development/2026-12-21_wild.md"
+        },
+        {
+          "version": "v002",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "d85860f5513c3a190176f5a74670ae39a97df38a1645c71a75022ae5188a60a6",
+          "verification": "docs/development/2026-12-21_pelagic_review.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-SHARK",
+      "source_id": "SEA-DECO-ANIMAL-SHARK-SRC-V003",
+      "name": "外海观赏·鲨鱼",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v003",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-shark.json",
+      "runtime_path": "godot/src/ambient/pelagic_models.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-21_breach.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "visual_only": true,
+      "variant": "shark",
+      "note": "背鳍露出水面，巡游经过鱼群。",
+      "previous_sources": [
+        {
+          "version": "v001",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "795b8cf3eabc81e0701213e355643b4c5f7c66ed46cf66985e63fb38a101d360",
+          "verification": "docs/development/2026-12-21_wild.md"
+        },
+        {
+          "version": "v002",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "d85860f5513c3a190176f5a74670ae39a97df38a1645c71a75022ae5188a60a6",
+          "verification": "docs/development/2026-12-21_pelagic_review.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-SILVER-SHOAL",
+      "source_id": "SEA-DECO-ANIMAL-SILVER-SHOAL-SRC-V003",
+      "name": "外海观赏·银色鱼群",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v003",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/silver_shoal.gd",
+      "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-silver-shoal.json",
+      "runtime_path": "godot/src/ambient/silver_shoal.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-21_breach.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "visual_only": true,
+      "variant": "silver",
+      "note": "近表层群游，随船和其他生物接近而转向、避让、再聚拢。",
+      "previous_sources": [
+        {
+          "version": "v001",
+          "source": "godot/src/ambient/silver_shoal.gd",
+          "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+          "verification": "docs/development/2026-12-21_wild.md"
+        },
+        {
+          "version": "v002",
+          "source": "godot/src/ambient/silver_shoal.gd",
+          "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+          "verification": "docs/development/2026-12-21_pelagic_review.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-STORM-ARMS",
+      "source_id": "SEA-DECO-ANIMAL-STORM-ARMS-SRC-V003",
+      "name": "外海观赏·风暴章鱼触手",
+      "domain": "scenes",
+      "category": "surface_animal_decoration",
+      "category_label": "水面动物装饰",
+      "version": "v003",
+      "stage": "runtime_registered_rights_pending",
+      "license": "pending_source_and_dependency_rights_review",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-storm-arms.json",
+      "runtime_path": "godot/src/ambient/pelagic_models.gd",
+      "consumer_features": [
+        "SEA-AMBIENT"
+      ],
+      "verification": "docs/development/2026-12-21_breach.md",
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "building_class": null,
+      "classification": {
+        "category": "decoration",
+        "subcategory": "animals"
+      },
+      "visual_only": true,
+      "variant": "arm",
+      "note": "仅在东线外海暴风雨中远距离隐现，船靠近时缩回。",
+      "previous_sources": [
+        {
+          "version": "v001",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "795b8cf3eabc81e0701213e355643b4c5f7c66ed46cf66985e63fb38a101d360",
+          "verification": "docs/development/2026-12-21_wild.md"
+        },
+        {
+          "version": "v002",
+          "source": "godot/src/ambient/pelagic_models.gd",
+          "source_sha256": "d85860f5513c3a190176f5a74670ae39a97df38a1645c71a75022ae5188a60a6",
+          "verification": "docs/development/2026-12-21_pelagic_review.md"
+        }
+      ]
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-BED",
+      "name": "亚麻单人床",
+      "asset_key": "cottage_bed",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/cottage_bed.blend",
+      "source_sha256": "9296a02fc7ab5ea8539c6af4af22c64007b33bda0adf9d9c88c745855cb2c0fa",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_bed/cottage_bed.glb",
+      "runtime_sha256": "121ce01dfd71eafbf288a73c1d041e02a22515e36726d3b61e6706e33f77106c",
+      "prefab": "godot/scenes/buildables/kit/cottage_bed.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-BED",
+      "triangles": 7116,
+      "bounds_blender": {
+        "min": [
+          -0.66,
+          -1.1,
+          0.0
+        ],
+        "max": [
+          0.66,
+          1.1,
+          1.0988
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "decoration",
+      "footprint": [
+        1.32,
+        2.2
+      ],
+      "height": 1.1,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-SOFA",
+      "name": "藤编沙发",
+      "asset_key": "cottage_sofa",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/cottage_sofa.blend",
+      "source_sha256": "499de1237190913a5005f0755843663a1fe6c1b80c27119776a053b4d4783c2c",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_sofa/cottage_sofa.glb",
+      "runtime_sha256": "f848eb050cf88563caeb2a1d089d5740ade6b51c0b0b507a654b364e1689c6e4",
+      "prefab": "godot/scenes/buildables/kit/cottage_sofa.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-SOFA",
+      "triangles": 6636,
+      "bounds_blender": {
+        "min": [
+          -1.2,
+          -0.5,
+          0.0
+        ],
+        "max": [
+          1.2,
+          0.4925,
+          1.07898
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "decoration",
+      "footprint": [
+        2.4,
+        1.0
+      ],
+      "height": 1.08,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-KITCHEN",
+      "name": "海盐厨房",
+      "asset_key": "cottage_kitchen",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_kitchen/cottage_kitchen.blend",
+      "source_sha256": "6e232b8a0cf173ce520951a6a42876d0d8f9f401bdbfb4b92cf913c18f821d60",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_kitchen/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_kitchen/cottage_kitchen.glb",
+      "runtime_sha256": "09edb7e5c7a3f93f992520e438697dbc5401b0a461578ddee03dbf8da24e03e3",
+      "prefab": "godot/scenes/buildables/kit/cottage_kitchen.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-KITCHEN",
+      "triangles": 8332,
+      "bounds_blender": {
+        "min": [
+          -1.4,
+          -0.5,
+          0.0
+        ],
+        "max": [
+          1.4,
+          0.5,
+          1.86
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "decoration",
+      "footprint": [
+        2.8,
+        1.0
+      ],
+      "height": 1.86,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-LANTERN",
+      "name": "老船灯",
+      "asset_key": "cottage_lantern",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_lantern/cottage_lantern.blend",
+      "source_sha256": "fcab74d9b888047dc438f6e320ae39cf17f03e77200d45a60dca7a0d294130cd",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_lantern/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_lantern/cottage_lantern.glb",
+      "runtime_sha256": "0006371fcc24dea510e2c9cf4c7daf4e813aabe6dc7f765087bbaa02532c79bc",
+      "prefab": "godot/scenes/buildables/kit/cottage_lantern.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-LANTERN",
+      "triangles": 1768,
+      "bounds_blender": {
+        "min": [
+          -0.23,
+          -0.23,
+          -0.0
+        ],
+        "max": [
+          0.23,
+          0.23,
+          0.75887
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "lamp",
+      "footprint": [
+        0.46,
+        0.46
+      ],
+      "height": 0.76,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-SOLAR",
+      "name": "太阳能板",
+      "asset_key": "cottage_solar",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_solar/cottage_solar.blend",
+      "source_sha256": "de0652bb311582ba73781901e4b08ce906d7e14efbd056ab5f6367cd69496822",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_solar/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_solar/cottage_solar.glb",
+      "runtime_sha256": "16a0ac126dd61ad31018c650a49a1b7b635db2f0332823c7f729f6076cdf802f",
+      "prefab": "godot/scenes/buildables/kit/cottage_solar.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-SOLAR",
+      "triangles": 6704,
+      "bounds_blender": {
+        "min": [
+          -1.2,
+          -0.74464,
+          0.0
+        ],
+        "max": [
+          1.2,
+          0.742,
+          1.19395
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "decoration",
+      "footprint": [
+        2.4,
+        1.5
+      ],
+      "height": 1.2,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-PURIFIER",
+      "name": "海水净化器",
+      "asset_key": "cottage_purifier",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_purifier/cottage_purifier.blend",
+      "source_sha256": "709f88d84d7acc3262221e7e75d8e81621e500cc6897b72a0b0434e4d80c2e91",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_purifier/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_purifier/cottage_purifier.glb",
+      "runtime_sha256": "309d2a00a3e4f0a9af9de937b74cef1fdc82921eaae0c5b82026c4ad3bd0e237",
+      "prefab": "godot/scenes/buildables/kit/cottage_purifier.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-PURIFIER",
+      "triangles": 2760,
+      "bounds_blender": {
+        "min": [
+          -0.75,
+          -0.45,
+          0.0
+        ],
+        "max": [
+          0.75,
+          0.45,
+          1.75
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "decoration",
+      "footprint": [
+        1.5,
+        0.9
+      ],
+      "height": 1.75,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-PAINT",
+      "name": "海岛油漆桶",
+      "asset_key": "cottage_paint",
+      "domain": "scenes",
+      "stage": "runtime_integrated_verified",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_paint/cottage_paint.blend",
+      "source_sha256": "64520415e64b7d1b7d93c8006bf115f43128d5a82b776a2e7df18909263a1f65",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_paint/asset_manifest.json",
+      "runtime_path": "godot/assets/models/building_kit/cottage_paint/cottage_paint.glb",
+      "runtime_sha256": "997df24e6a96afac418e6a24ca49dd413668d39868f1ab1e2c9be7b1009f022a",
+      "prefab": "godot/scenes/buildables/kit/cottage_paint.tscn",
+      "license": "project_authored_procedural_geometry",
+      "classification": {
+        "category": "decoration",
+        "subcategory": "placeable_prop"
+      },
+      "building_class": null,
+      "water_layer": "none",
+      "water_layer_role": "none",
+      "consumer_features": [
+        "SEA-BUILDING",
+        "SEA-ASSET",
+        "SEA-MOVE"
+      ],
+      "collection": "SEA-KIT-COTTAGE-PAINT",
+      "triangles": 2276,
+      "bounds_blender": {
+        "min": [
+          -0.29,
+          -0.29,
+          -0.0
+        ],
+        "max": [
+          0.29,
+          0.29,
+          0.74806
+        ]
+      },
+      "origin": "bottom_center",
+      "front_axis": "+Z",
+      "profile": "decoration",
+      "footprint": [
+        0.58,
+        0.58
+      ],
+      "height": 0.75,
+      "placement_owner": "BuildingService instances; Godot PackedScene projection",
+      "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+      "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+      "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+      "verification": "docs/development/2026-12-21_tide_cottage.md",
+      "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+      "category": "placeable_prop",
+      "category_label": "可移动摆件"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-WINDOW",
+      "name": "海沫百叶花窗",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/window/window.blend",
+      "source_sha256": "ea84b90b132c8c21f539710aa2169728db755a003a48dbc9bfcf936b9cd1d439",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/window/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/window.glb",
+      "prefab": "godot/scenes/components/cottage_facade/window.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "d8c45bcaffb3a6edc0b809af5eb0e53ea9c7c58ff76a36e79a9540254ca0ffe7",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "d8c45bcaffb3a6edc0b809af5eb0e53ea9c7c58ff76a36e79a9540254ca0ffe7",
+      "prefab_sha256": "f4a2d19d842973414c99695dfa2c3827f8490494e9356f42d40632921d72f562",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "window",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-DOOR",
+      "name": "珊瑚法式门套",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/door/door.blend",
+      "source_sha256": "be24ace36101cc89abf1e520bbe46cfa8191a4e2bec36fda7314f10e1bb78519",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/door/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/door.glb",
+      "prefab": "godot/scenes/components/cottage_facade/door.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "58ed8aea4af57084d23a3843c87f501d3401865b7f5f89dfe6bc3f7205f61293",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "58ed8aea4af57084d23a3843c87f501d3401865b7f5f89dfe6bc3f7205f61293",
+      "prefab_sha256": "95402844ac507de9b20d5de711dd5af2f0e0db74a9cd2f7ef734b125d04eac2f",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "door",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-WALL",
+      "name": "海松石竖板墙",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/wall/wall.blend",
+      "source_sha256": "d78189d3be9e438a0e8449789a028dddf3d2a2a584cb6d59b04dc7a4cfc7487f",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/wall/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/wall.glb",
+      "prefab": "godot/scenes/components/cottage_facade/wall.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "9cf890051c4945015aae92894be06f1e73bfc91635988940d9805bf428ab61c1",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "9cf890051c4945015aae92894be06f1e73bfc91635988940d9805bf428ab61c1",
+      "prefab_sha256": "e0f47fb3fb18be3a848bf96833fd98a7d248353938ce8de95cbcd123e79f0421",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "wall",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-DRAPERY",
+      "name": "奶油绑带双层帘",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/drapery/drapery.blend",
+      "source_sha256": "8cd6fb913382f3e712852c3821fc49dc169ebee184f9006e18ef987150a1de5b",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/drapery/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/drapery.glb",
+      "prefab": "godot/scenes/components/cottage_facade/drapery.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "c566fb68cdfb497621ce00272bb73fe7abcb833630fa15efedf985855b6bbe19",
+      "category": "fixture",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "c566fb68cdfb497621ce00272bb73fe7abcb833630fa15efedf985855b6bbe19",
+      "prefab_sha256": "0833848cbebeeb461ba061ed14da79d40e4da5839ed56b77ce834277df099061",
+      "category_label": "固定设施",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "drapery",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-SW",
+      "name": "麦浪茅顶 · 前左",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_sw/thatch_sw.blend",
+      "source_sha256": "1482d9ecee451df567dfede4d362535fb759a53f1922f0b4f7752d4dc9a6ca07",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_sw/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/thatch_sw.glb",
+      "prefab": "godot/scenes/components/cottage_facade/thatch_sw.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "603ba57323475b33a9b8a7157e32e8811c9a65c185eeda2e0d3e1bf2e76a8bdc",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "603ba57323475b33a9b8a7157e32e8811c9a65c185eeda2e0d3e1bf2e76a8bdc",
+      "prefab_sha256": "d213452237f8f1679044dcb54c47d913fec7377c1930ab4fcc47e8d45464de22",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "thatch_sw",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-SE",
+      "name": "麦浪茅顶 · 前右",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_se/thatch_se.blend",
+      "source_sha256": "dd02d3e923e2740305e05b4f993e462385bcb7b7611fd23652136c1e284c39bb",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_se/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/thatch_se.glb",
+      "prefab": "godot/scenes/components/cottage_facade/thatch_se.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "c2b8ae888fe4d9c197af3f3d00644da72f16c5d0e8a49ad9250586c1fd1a75a2",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "c2b8ae888fe4d9c197af3f3d00644da72f16c5d0e8a49ad9250586c1fd1a75a2",
+      "prefab_sha256": "67ff0766f57146981057aa5b65ccd70a283f8f11a56a944e559e7a2aa9d96f34",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "thatch_se",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-NW",
+      "name": "麦浪茅顶 · 后左",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_nw/thatch_nw.blend",
+      "source_sha256": "8be05286bcb8ec52164cbf6b4cc658551d987d0206747a790446aa10cd649605",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_nw/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/thatch_nw.glb",
+      "prefab": "godot/scenes/components/cottage_facade/thatch_nw.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "35cc1f0a2106f3439d5e85a11448c5bee500b753ac5184233aa41ff92e6658ea",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "35cc1f0a2106f3439d5e85a11448c5bee500b753ac5184233aa41ff92e6658ea",
+      "prefab_sha256": "4e7b4a424402051e4cc35067f78011bf5742820c4501f553da405e532d571fc4",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "thatch_nw",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-NE",
+      "name": "麦浪茅顶 · 后右",
+      "domain": "scenes",
+      "version": "v001",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_ne/thatch_ne.blend",
+      "source_sha256": "b494d1fa2c11ceb6531665176d58e7c55a7667f1f5c33b5101c17ac17d22865d",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_ne/asset_manifest.json",
+      "runtime_path": "godot/assets/models/cottage_facade/thatch_ne.glb",
+      "prefab": "godot/scenes/components/cottage_facade/thatch_ne.tscn",
+      "license": "pending_user_reference_rights_review",
+      "geometry_fingerprint": "f797eca1d9629d62ae1cf3dcc510418a3f09d4a54b057a8193458f47952f3066",
+      "category": "structure",
+      "consumer_features": [
+        "SEA-ASSET",
+        "SEA-BUILDING"
+      ],
+      "building_class": "above_water",
+      "water_layer": "surface",
+      "water_layer_role": "part",
+      "scope": "scene_local",
+      "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+      "stage": "runtime_integrated_verified",
+      "runtime_sha256": "f797eca1d9629d62ae1cf3dcc510418a3f09d4a54b057a8193458f47952f3066",
+      "prefab_sha256": "47e894c8cbd8fd40411b730fb164b343b6888d8dbb80c88c4a70069860152139",
+      "category_label": "建筑结构",
+      "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+      "asset_key": "thatch_ne",
+      "component_contract": "godot/src/ambient/scene_component.gd",
+      "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+      "verification": "docs/development/2026-12-21_tide_cottage.md"
     }
   ]
 }

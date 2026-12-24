@@ -836,3 +836,745 @@ wall_sky_reach = 60.0
 wall_side_reach = 2.0
 wall_clearance = 0.24
 metadata/site_note = "叠在 WallSouthWest 同一面墙上"
+
+; ———————————————————————————————————————————— 600m 扩展外圈巨藻、海草与苔藓
+
+[node name="KelpOuter01" type="Node3D" parent="."]
+position = Vector3(257.3, -61.0, 69.1)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9101
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=260m, y=-62.0m)"
+
+[node name="KelpOuter02" type="Node3D" parent="."]
+position = Vector3(246.0, -61.0, 157.6)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9102
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=286m, y=-62.0m)"
+
+[node name="KelpOuter03" type="Node3D" parent="."]
+position = Vector3(292.2, -61.0, 1.8)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9103
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=286m, y=-62.0m)"
+
+[node name="KelpOuter04" type="Node3D" parent="."]
+position = Vector3(227.8, -61.0, 162.9)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9104
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=274m, y=-62.0m)"
+
+[node name="KelpOuter05" type="Node3D" parent="."]
+position = Vector3(122.5, -61.0, 263.1)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9105
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=286m, y=-62.0m)"
+
+[node name="KelpOuter06" type="Node3D" parent="."]
+position = Vector3(18.3, -61.0, 233.5)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9106
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=232m, y=-62.0m)"
+
+[node name="KelpOuter07" type="Node3D" parent="."]
+position = Vector3(-67.9, -61.0, 278.1)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9107
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=286m, y=-62.0m)"
+
+[node name="KelpOuter08" type="Node3D" parent="."]
+position = Vector3(-36.7, -61.0, 272.4)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9108
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=274m, y=-62.0m)"
+
+[node name="KelpOuter09" type="Node3D" parent="."]
+position = Vector3(-173.8, -61.0, 224.1)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9109
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=286m, y=-62.0m)"
+
+[node name="KelpOuter10" type="Node3D" parent="."]
+position = Vector3(-149.6, -61.0, 241.7)
+script = ExtResource("1_weed")
+kind = 1
+radius = 8.0
+count = 12
+seed_value = 9110
+min_spacing = 3.0
+height_min = 21.0
+height_max = 31.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 34.0
+metadata/site_note = "600m 扩展区巨藻林 (r=286m, y=-62.0m)"
+
+[node name="OuterMeadow01" type="Node3D" parent="."]
+position = Vector3(-238.0, -61.0, 126.2)
+script = ExtResource("1_weed")
+radius = 6.0
+count = 64
+seed_value = 9201
+height_min = 1.6
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+metadata/site_note = "600m 扩展区海草草甸 (r=274m, y=-62.0m)"
+
+[node name="OuterMeadow02" type="Node3D" parent="."]
+position = Vector3(-273.6, -61.0, 61.3)
+script = ExtResource("1_weed")
+radius = 6.0
+count = 64
+seed_value = 9202
+height_min = 1.6
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+metadata/site_note = "600m 扩展区海草草甸 (r=286m, y=-62.0m)"
+
+[node name="OuterMeadow03" type="Node3D" parent="."]
+position = Vector3(-279.8, -61.0, 1.8)
+script = ExtResource("1_weed")
+radius = 6.0
+count = 64
+seed_value = 9203
+height_min = 1.6
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+metadata/site_note = "600m 扩展区海草草甸 (r=286m, y=-62.0m)"
+
+[node name="OuterMeadow04" type="Node3D" parent="."]
+position = Vector3(-233.7, -61.0, -154.0)
+script = ExtResource("1_weed")
+radius = 6.0
+count = 64
+seed_value = 9204
+height_min = 1.6
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+metadata/site_note = "600m 扩展区海草草甸 (r=286m, y=-62.0m)"
+
+[node name="OuterMeadow05" type="Node3D" parent="."]
+position = Vector3(-278.3, -61.0, -28.1)
+script = ExtResource("1_weed")
+radius = 6.0
+count = 64
+seed_value = 9205
+height_min = 1.6
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+metadata/site_note = "600m 扩展区海草草甸 (r=286m, y=-62.0m)"
+
+[node name="OuterMeadow06" type="Node3D" parent="."]
+position = Vector3(-7.4, -61.0, -257.8)
+script = ExtResource("1_weed")
+radius = 6.0
+count = 64
+seed_value = 9206
+height_min = 1.6
+height_max = 3.2
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+metadata/site_note = "600m 扩展区海草草甸 (r=260m, y=-62.0m)"
+
+[node name="MossOuter01" type="Node3D" parent="."]
+position = Vector3(80.2, -61.0, -274.4)
+script = ExtResource("1_weed")
+kind = 2
+radius = 6.0
+count = 56
+seed_value = 9301
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+metadata/site_note = "600m 扩展区海床海苔 (r=286m, y=-62.0m)"
+
+[node name="MossOuter02" type="Node3D" parent="."]
+position = Vector3(-67.9, -61.0, -274.4)
+script = ExtResource("1_weed")
+kind = 2
+radius = 6.0
+count = 56
+seed_value = 9302
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+metadata/site_note = "600m 扩展区海床海苔 (r=286m, y=-62.0m)"
+
+[node name="MossOuter03" type="Node3D" parent="."]
+position = Vector3(143.2, -61.0, -235.5)
+script = ExtResource("1_weed")
+kind = 2
+radius = 6.0
+count = 56
+seed_value = 9303
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+metadata/site_note = "600m 扩展区海床海苔 (r=274m, y=-62.0m)"
+
+[node name="MossOuter04" type="Node3D" parent="."]
+position = Vector3(197.5, -61.0, -210.7)
+script = ExtResource("1_weed")
+kind = 2
+radius = 6.0
+count = 56
+seed_value = 9304
+min_spacing = 0.55
+height_min = 0.5
+height_max = 1.3
+width_ratio = 1.0
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+metadata/site_note = "600m 扩展区海床海苔 (r=286m, y=-62.0m)"
+
+; ———————————————————————————————————————————— 四角与圆外视距带巨藻林与海草草甸（28）
+
+[node name="KelpVista01" type="Node3D" parent="."]
+position = Vector3(-285.0, -61.0, -275.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9501
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista02" type="Node3D" parent="."]
+position = Vector3(-225.0, -61.0, -288.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9502
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista03" type="Node3D" parent="."]
+position = Vector3(-292.0, -61.0, -195.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9503
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista04" type="Node3D" parent="."]
+position = Vector3(-250.0, -61.0, -230.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9504
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista05" type="Node3D" parent="."]
+position = Vector3(295.0, -61.0, -275.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9505
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista06" type="Node3D" parent="."]
+position = Vector3(235.0, -61.0, -288.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9506
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista07" type="Node3D" parent="."]
+position = Vector3(298.0, -61.0, -195.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9507
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista08" type="Node3D" parent="."]
+position = Vector3(258.0, -61.0, -230.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9508
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista09" type="Node3D" parent="."]
+position = Vector3(-285.0, -61.0, 280.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9509
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista10" type="Node3D" parent="."]
+position = Vector3(-225.0, -61.0, 292.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9510
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista11" type="Node3D" parent="."]
+position = Vector3(-292.0, -61.0, 200.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9511
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista12" type="Node3D" parent="."]
+position = Vector3(-305.0, -61.0, 180.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9512
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista13" type="Node3D" parent="."]
+position = Vector3(295.0, -61.0, 280.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9513
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista14" type="Node3D" parent="."]
+position = Vector3(235.0, -61.0, 292.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9514
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista15" type="Node3D" parent="."]
+position = Vector3(228.0, -61.0, 260.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9515
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="KelpVista16" type="Node3D" parent="."]
+position = Vector3(258.0, -61.0, 235.0)
+script = ExtResource("1_weed")
+kind = 1
+radius = 11.0
+count = 18
+seed_value = 9516
+min_spacing = 3.0
+height_min = 23.0
+height_max = 34.0
+width_ratio = 0.15
+forms = PackedInt32Array(0, 1, 2)
+sand_only = false
+headroom = 36.0
+mid_distance = 125.0
+metadata/site_note = "四角与圆外视距带高大宽叶巨藻林"
+
+[node name="VistaMeadow01" type="Node3D" parent="."]
+position = Vector3(-298.0, -61.0, -242.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9601
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow02" type="Node3D" parent="."]
+position = Vector3(-175.0, -61.0, -298.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9602
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow03" type="Node3D" parent="."]
+position = Vector3(-298.0, -61.0, -142.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9603
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow04" type="Node3D" parent="."]
+position = Vector3(304.0, -61.0, -242.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9604
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow05" type="Node3D" parent="."]
+position = Vector3(185.0, -61.0, -298.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9605
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow06" type="Node3D" parent="."]
+position = Vector3(304.0, -61.0, -142.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9606
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow07" type="Node3D" parent="."]
+position = Vector3(-298.0, -61.0, 246.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9607
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow08" type="Node3D" parent="."]
+position = Vector3(-175.0, -61.0, 302.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9608
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow09" type="Node3D" parent="."]
+position = Vector3(-298.0, -61.0, 146.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9609
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow10" type="Node3D" parent="."]
+position = Vector3(248.0, -61.0, 284.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9610
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow11" type="Node3D" parent="."]
+position = Vector3(185.0, -61.0, 302.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9611
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"
+
+[node name="VistaMeadow12" type="Node3D" parent="."]
+position = Vector3(278.0, -61.0, 268.0)
+script = ExtResource("1_weed")
+radius = 8.5
+count = 84
+seed_value = 9612
+height_min = 2.0
+height_max = 3.8
+forms = PackedInt32Array(0, 1, 2, 3)
+sand_only = false
+require_same_level = false
+mid_distance = 95.0
+metadata/site_note = "四角与圆外视距带海草草甸"

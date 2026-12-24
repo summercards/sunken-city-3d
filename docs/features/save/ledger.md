@@ -425,3 +425,39 @@ R08：实际写隔离槽位时，实体有支撑的家园甲板样点仍被旧 W
 | 规则 | 实施与验证 |
 |---|---|
 | SEA-SAVE-R47 | 已实现。SaveSchema 校验字段类型范围，SeasonFestivals 校验配对、节日和日期。[实机与回归](../../development/2026-12-20_festival_tables.md) |
+
+<a id="fleet"></a>
+## 2026-12-20 · 船队与舱内物资
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-SAVE-R48 | SaveSchema 与 VesselCatalog 复核 economy.fleet 版本 1，ShipService 恢复状态。Main 以目标船型校验船位和修复泊位。 |
+
+<a id="voyage"></a>
+## 2026-12-20 · 远洋物资与每日打捞
+
+[总设计](../../../GDD_V1.0.md) · [实机验证](../../development/2026-12-20_voyage.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-SAVE-R49 | SaveSchema 和 VesselCatalog 校验结构、日期、船型。ShipService 只保留已收货的日期并恢复为整数。小屋位置、镜头、吊钩进度及自动前进不存档。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-SAVE",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/save/save_schema.gd",
+    "godot/src/ship/vessel_catalog.gd",
+    "godot/src/ship/ship_service.gd"
+  ],
+  "verification": [
+    "voyage",
+    "save-boundaries",
+    "visual-voyage"
+  ]
+}
+```

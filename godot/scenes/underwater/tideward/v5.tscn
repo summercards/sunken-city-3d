@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/v5.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="viaduct_collapsed_span" type="Node3D"]
+metadata/key = "viaduct_collapsed_span"
+metadata/asset_id = "SEA-TIDEWARD-V5"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "bridge"
+metadata/sealed_interior = true
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="v5" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

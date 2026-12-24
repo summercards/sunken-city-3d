@@ -1,0 +1,149 @@
+{
+  "asset_id": "SEA-KIT-COTTAGE-BED",
+  "name": "亚麻单人床",
+  "asset_key": "cottage_bed",
+  "domain": "scenes",
+  "stage": "runtime_integrated_verified",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/cottage_bed.blend",
+  "source_sha256": "9296a02fc7ab5ea8539c6af4af22c64007b33bda0adf9d9c88c745855cb2c0fa",
+  "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/asset_manifest.json",
+  "runtime_path": "godot/assets/models/building_kit/cottage_bed/cottage_bed.glb",
+  "runtime_sha256": "121ce01dfd71eafbf288a73c1d041e02a22515e36726d3b61e6706e33f77106c",
+  "prefab": "godot/scenes/buildables/kit/cottage_bed.tscn",
+  "license": "project_authored_procedural_geometry",
+  "classification": {
+    "category": "decoration",
+    "subcategory": "placeable_prop"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "consumer_features": [
+    "SEA-BUILDING",
+    "SEA-ASSET",
+    "SEA-MOVE"
+  ],
+  "collection": "SEA-KIT-COTTAGE-BED",
+  "triangles": 7116,
+  "bounds_blender": {
+    "min": [
+      -0.66,
+      -1.1,
+      0.0
+    ],
+    "max": [
+      0.66,
+      1.1,
+      1.0988
+    ]
+  },
+  "origin": "bottom_center",
+  "front_axis": "+Z",
+  "profile": "decoration",
+  "footprint": [
+    1.32,
+    2.2
+  ],
+  "height": 1.1,
+  "placement_owner": "BuildingService instances; Godot PackedScene projection",
+  "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+  "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+  "category": "placeable_prop",
+  "category_label": "可移动摆件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-KIT-COTTAGE-BED",
+  "mother_source_sha256": "377d64c8462cebcea8f26182ec5c45673f1eb645f40f5835fa0215863b592254",
+  "component": {
+    "id": "cottage_bed",
+    "name": "海风单人床",
+    "asset_id": "SEA-KIT-COTTAGE-BED",
+    "family": "bed",
+    "footprint": [
+      1.32,
+      2.2
+    ],
+    "height": 1.1,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        1.32,
+        2.2,
+        1.1
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "床头朝 -Z，床单高 0.56m，藤编床头和海浪色条纹毯"
+    },
+    "bounds_blender": {
+      "min": [
+        -0.66,
+        -1.1,
+        0.0
+      ],
+      "max": [
+        0.66,
+        1.1,
+        1.0988
+      ]
+    },
+    "triangles": 7116,
+    "materials": [
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 8,
+    "geometry_hash": "5030ea7d066acd28a884dcdbff7f1f63815bf7f75f8ce81a60a5ca48033326f5"
+  },
+  "reuse_scope": "scene_local",
+  "allowed_rotation": "yaw",
+  "preview_instances": 1,
+  "source_verification": {
+    "reopened": true,
+    "identity_transforms": true,
+    "external_palette": true,
+    "grid": [
+      8,
+      8
+    ],
+    "minimum_margin_px": 8,
+    "uv_island_polygons": 3594,
+    "polygons": 3594,
+    "checks": {
+      "material_budget": true,
+      "no_unused_materials": true,
+      "has_game_output_collection": true,
+      "has_output_meshes": true,
+      "palette_uv_on_all_output_meshes": true,
+      "palette_uv_face_islands_within_single_cells": true,
+      "palette_uv_is_active_edit_layer": true,
+      "palette_uv_is_active_render_layer": true,
+      "no_undeclared_extra_uv_layers": true,
+      "materials_read_palette_uv": true,
+      "palette_images_use_closest": true,
+      "palette_images_use_single_external_shared_file": true,
+      "no_display_ground_or_plinth": true,
+      "emissive_not_mixed_with_body": true,
+      "emissive_objects_clearly_named": true,
+      "body_has_at_most_three_materials": true,
+      "emissive_has_one_material": true
+    },
+    "validator_note": "通用检查器固定为 10 格，已按 sea 项目 8×8 色盘、8px 内边和 emission_flame 名称另做验证。"
+  },
+  "transfer_verification": {
+    "tool": "tools/blender/building_kit/export_component.py",
+    "axes": "Blender (x,y,z) to Godot (x,z,-y)",
+    "standalone": true,
+    "embedded_images": false,
+    "uv_channels": [
+      "TEXCOORD_0"
+    ],
+    "triangles": 7116
+  }
+}

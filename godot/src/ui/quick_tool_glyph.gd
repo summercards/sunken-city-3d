@@ -16,6 +16,15 @@ func _draw() -> void:
 		"quick_demolish": _draw_demolish(ink)
 		"quick_fish": _draw_fish(ink)
 		"quick_dive": _draw_dive(ink)
+		"quick_home":
+			draw_polyline(PackedVector2Array([Vector2(5,22),Vector2(23,7),Vector2(41,22)]),ink,4.,true)
+			draw_polyline(PackedVector2Array([Vector2(11,21),Vector2(11,36),Vector2(35,36),Vector2(35,21)]),ink,4.,true)
+			draw_line(Vector2(30,25),Vector2(18,25),ink,3.,true)
+			draw_colored_polygon(PackedVector2Array([Vector2(15,25),Vector2(23,19),Vector2(23,31)]),ink)
+		"quick_skip":
+			for x in [7,21]:
+				draw_colored_polygon(PackedVector2Array([Vector2(x,10),Vector2(x+15,23),Vector2(x,36)]),ink)
+			draw_line(Vector2(39,11),Vector2(39,35),ink,4.,true)
 
 func _draw_build(ink: Color) -> void:
 	var wall := PackedVector2Array([Vector2(7, 22),Vector2(7, 39),Vector2(34, 39),Vector2(34, 22)])

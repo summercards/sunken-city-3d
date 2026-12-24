@@ -190,3 +190,11 @@
 | 每日生产、宠物和存档 | R04–11、R23–26 | 生产和宠物仍到场办理。小满负责屋顶，灯伯保留档案服务。旧档兼容不构成新旅程的前置 |
 | 树巢、木梯与漂流猫 | R14、R17–18、R21–22、R25 | 动物按阶段和日龄生活，不额外收费。海豹仅预留 |
 | 邻里生活 | R27–30 | R28 替换共用长桌。R30 与 SEA-TIME-R17、SEA-AMBIENT-R46 共同限定引航夜 |
+
+## 2026-12-20 · 楼顶散席前的九位邻居
+
+[逐夜设计与人物分工](../../systems/four_seasons.md#neighbors) · [实现与验收](../../development/2026-12-20_festival_neighbors.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-RANCH-R31 | SeasonGathering 传入当晚三人，SeasonFeast 交换原席位，TableGesture 挂在 Character 动作端口。回访、取消、换夜均不写角色位置或花园进度。season-festivals 逐夜查九个独立座位和说话动作，visual-four-seasons 检查实景。 |

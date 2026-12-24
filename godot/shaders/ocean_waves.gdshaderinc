@@ -6,7 +6,8 @@ uniform float wave_scale = 1.0;
 uniform vec4 u_boat = vec4(0.0);
 // [0] swell gain, wind, precipitation, overcast. [1] wind heading and home XZ.
 // [2..7] stationary wave vectors, angular frequency and amplitude in metres.
-uniform vec4 sea_spectrum[8];
+// [8] tempest, dense fog, reflected flash intensity and lightning event index.
+uniform vec4 sea_spectrum[9];
 
 vec3 swell_shelter(vec2 p) {
 	vec2 offset = p - sea_spectrum[1].zw;

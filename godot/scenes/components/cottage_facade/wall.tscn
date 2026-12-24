@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/sunny_palette_binding.gd" id="bind"]
+[ext_resource type="PackedScene" path="res://assets/models/cottage_facade/wall.glb" id="model"]
+
+[node name="海松石竖板墙" type="Node3D"]
+script = ExtResource("bind")
+asset_id = "SEA-SCENE-COAST-WALL"
+component_kind = "building"
+subcategory = "structure"
+movable = false
+water_layer = "surface"
+water_layer_role = "part"
+metadata/asset_id = "SEA-SCENE-COAST-WALL"
+metadata/asset_version = "v001"
+metadata/water_layer = "surface"
+metadata/water_layer_role = "part"
+
+[node name="Visual" parent="." instance=ExtResource("model")]

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Local traditions. One handwritten memory per season, replaced on the next visit in a later year.
 const Clock = preload("res://src/time/world_clock.gd")
+const Neighbors = preload("res://src/npc/festival_neighbors.gd")
 const PROGRAM := {
 	"spring":{"name":"楼顶过春节","host":"小满","icon":"flower_blue","start":1,"end":3,"hour":17,
 		"invite":"海上哪有春天呀？第一盏红灯笼挂起来，就算春天到了。桌上给你留了碗筷，来吃团圆饭吧。",
@@ -40,6 +41,17 @@ const NEW_YEAR := {
 	"npc_hua_yi":"剪纸的时候留了几朵红梅。海风吹进窗子里，咱们也算有落花了。",
 	"npc_bao_he":"今天不问买什么。来，抓一把糖。另一只手也伸过来呀！"
 }
+# New Year visits continue at the residents' usual places even if the player
+# missed dinner. These lines must not assume a choice or a completed visit.
+const NEW_YEAR_VISITS := {
+	"npc_luo_yan":["豆豆说要赛船。我把茶碗洗了两回，比我那条船还干净。","红绳先不解。收工晚的远远望见，也知道年还没过完。"],
+	"npc_mu_he":["我挑出两颗瓜籽，都能浮。做完小船就晾起来，开春试试发不发芽。","拜年带来的种子我分成小包了。哪包是谁家的，背面都留了名字。"],
+	"npc_ji_chen":["这把小伞不会湿。是我照着水母的样子剪的，夹在新年信里正好。","白浮球要回海里了。我摸过一遍，绳子磨过的地方都还结实。"],
+	"npc_nan_zhi":["有人借我的尺量瓜籽。赛船还讲究这个？给我看看。","铅笔又找不着了。这回耳朵上没有，真没有，你瞧。"],
+	"npc_bai_shi":["今年第一张赛船的单子，写着两条船，只借了一只碗。","留两行给明年。那位戴红帽子的老朋友，要出海了。"],
+	"npc_hua_yi":["糖瓶里的纸梅花漂了一夜。晾干了贴到信封上，还能再开一回。","红绳收好啦。明年谁家的灯笼断了提手，就来找我。"],
+	"npc_bao_he":["我备了两份头彩。两颗瓜籽那么小，谁看得清谁先到呢。","收糖纸的时候摸着个硬东西。你见着木头叔，替我问问他丢了什么。"]
+}
 # The first two entries are the two days before opening. The third gives a
 # new save (spring 1) and anyone arriving on the first morning a way to help.
 const PREPARATIONS := {
@@ -66,6 +78,8 @@ const DUMPLING := [["两头捏成元宝","阿汐","圆鼓鼓的，站得可稳�
 	["沿边捏一圈花","小满","这一圈小褶子，跟我娘包的一样。我小时候只吃边儿，她就把花边捏得很宽。"]]
 const LANTERN := [["挂一盏金鱼灯","阿海","原来鱼也能游到天上去。明早出海，我要从船上回头看一眼。"],
 	["点亮星星灯","船老大","海图上可没有这颗星。下次迷路了，我就跟他们说，朝家里那颗划。"]]
+const SNOWMEN := ["不化","小白船"]
+const SEEDS := ["南瓜籽","蓝星花种"]
 const RIDDLES := [
 	["阿海","没骨头，撑把伞，夜里一闪一闪，不下雨也不收。猜猜谁呀？",
 		[["发光水母","阿海","猜着了！夏天它们游来时，连我的鞋尖都是亮的。"],["船上的灯","阿海","船灯遇到浪也会晃。可这把小伞呀，能自己游走。是水母！"]]],
@@ -96,15 +110,24 @@ static func calendar(clock: Dictionary) -> Dictionary:
 	data.glow = clock.season=="summer" and (clock.hour>=19.0 or clock.hour<5.0)
 	return data
 
+static func supper(date: Dictionary) -> Dictionary:
+	return Neighbors.tonight(date,PROGRAM[date.season].start)
+
 static func greeting(npc: String, day: int) -> String:
 	var date := Clock.calendar_date(day)
 	if date.season=="spring" and date.season_day<=PROGRAM.spring.end:
-		return NEW_YEAR.get(npc,"")
+		if date.season_day==1: return NEW_YEAR.get(npc,"")
+		return NEW_YEAR_VISITS[npc][date.season_day-2] if NEW_YEAR_VISITS.has(npc) else ""
 	var occasion := _occasion(date)
 	var days := _until(date,occasion)
-	if days not in [1,2]: return ""
-	var cue: Array = PREPARATIONS[occasion][2-days]
 	var speaker: String = "小满" if npc=="gardener" else preload("res://src/npc/npc_catalog.gd").get_npc(npc).get("display_name","")
+	if date.season=="winter" and WATCH_SHIFT.has(date.season_day):
+		return WATCH_SHIFT[date.season_day].get(speaker,"")
+	if days not in [1,2]:
+		var evening := supper(date)
+		if not evening.is_empty(): return evening.get("hints",{}).get(speaker,"")
+		return ""
+	var cue: Array = PREPARATIONS[occasion][2-days]
 	if speaker==cue[1]: return cue[2]
 	if speaker==cue[3]: return cue[4]
 	return ""
@@ -175,12 +198,24 @@ func pages(date: Dictionary) -> Array:
 		if not date.glow: return []
 		return [{"id":"glow","speaker":"阿海","text":"看，那一小群又来了。你轻轻晃一下船灯，等一等……"}]
 	if attended(date):
+		var evening := supper(date)
+		var trio: Array = evening.cast
 		if date.season=="spring":
 			var riddle: Array = RIDDLES[date.season_day-1]
-			_ask(out,"riddle",riddle[0],riddle[1],riddle[2])
-			return out
-		return [{"id":"again","speaker":event.answers[last.choice][1],"text":event.answers[last.choice][2]},
-			{"id":"linger","speaker":event.host,"text":event.after}]
+			_ask(out,"riddle",trio[0][0],riddle[1],riddle[2],"neighbor1")
+			for i in [1,2]:
+				out.append({"id":"neighbor"+str(i),"speaker":trio[i][0],"text":trio[i][2]})
+		else:
+			out.append({"id":"neighbor0","speaker":trio[0][0],"text":trio[0][2]})
+			var replies := []
+			for answer in evening.answers:
+				replies.append([answer[0],trio[2][0],answer[1]])
+			_ask(out,"help",trio[1][0],trio[1][2],replies)
+			# Only the current year's finished dinner can supply these names.
+			# Format the new dialogue pages, never mutate the shared night data.
+			var names := {"snowman":SNOWMEN[last.choice],"seed":SEEDS[last.choice]}
+			for page in out: page.text = page.text.format(names)
+		return out
 	var introduction: String = event.line
 	if not last.is_empty():
 		introduction = str(event.answers[last.choice][3]).replace("去年","上回")
@@ -195,9 +230,18 @@ func pages(date: Dictionary) -> Array:
 # Only the shipmaster's winter watch uses offshore beacons.
 const WATCH_START := 13
 const WATCH := {"name":"引航夜","host":"船老大","invite":"以前雾里找不到岸，娘就拿盏灯在门口晃。今夜换我给晚归的人留灯。",
-		"early":["我把旧渔网上的浮子擦干净了，打算给它们各装一颗小星星。","木头叔替星星补好了防水罩。明晚七点，来帮我试第一回灯吧。"],
-		"ask":"星星都系稳了，最外头那盏也没漂走。你来发第一次信号吧。",
-		"answers":[["沿航道逐盏点亮","船老大","小时候我以为海上没有路。你看，这不就有了一条。"],["给远船亮一片星","船老大","对面也有人举灯了。原来等船的人，也会被船惦记。"]]}
+		"early":["小花把瓶口磨圆了，木头叔在给灯做挡风罩。你看这玻璃，装过橘子糖，亮起来也是甜的。","阿店多留了一捆绳，豆豆在绳头扎了种签。明晚七点，咱们顺着签上的号把灯送出去。"]}
+const WATCH_SHIFT := {
+	11:{"小花":"这瓶子装过糖。我摸了两遍，口沿儿不刮手了，能做灯。","木头叔":"挡风板要留一道缝。转到船头那边试试，光还透得出来吧？"},
+	12:{"阿店":"绳子多给一捆。万一晚来一条船，总不能拆人家的灯。","豆豆":"借了几张种签给浮灯。写好号再蘸点蜡，溅上水也认得。"},
+	13:{"阿海":"最远那盏我去看过了。绳头压在底下，没缠着。","船老大":"顺着旧航道走一趟，回来告诉我，哪一盏看不清。"},
+	14:{"小满":"今晚屋顶留一片暗的，好让鸟儿安安静静过夜。","灯伯":"今天的回船簿留了两行空白。晚回来的人也得有地方签。"}}
+const SIGNALS := [
+	["阿海","旧航道我下去看过了。最外头那根绳也没缠住。你想怎么招呼回来的船？",
+		[["沿航道逐盏点亮","船老大","小时候我以为海上没有路。你看，这不就有了一条。"],["给远船亮一片星","阿汐","那边有人举杯子了。以前下夜班，在船上看见这片光，我就知道岸上还有热茶。"]]],
+	["灯伯","小满把鸟儿睡的那边留暗了。最后这条船在找我们。回船簿上，替我记一笔？",
+		[["顺着灯，一盏盏记","小满","第一盏，第二盏……听，船靠稳了。鸟儿连头都没抬。"],["一起亮，记回灯的人","阿汐","我认得那只手。隔着老远还跟咱们挥呢，今晚这壶茶有人喝啦。"]]]
+]
 const SHORE := [
 	"屋顶还漏着风，今晚我先系了三盏浮灯。你看，最远那盏在等船。",
 	"屋檐上的灯一盏挨一盏。木头叔把最亮的留在了靠海那头。",
@@ -218,5 +262,6 @@ static func sea_calendar(date: Dictionary) -> Dictionary:
 func offshore_pages(date: Dictionary, tier: int) -> Array:
 	if not sea_calendar(date).get("active",false): return []
 	var out := [{"id":"shore","speaker":WATCH.host,"text":SHORE[tier]}]
-	_ask(out,"beacon",WATCH.host,WATCH.ask,WATCH.answers)
+	var signal_row: Array = SIGNALS[date.season_day-WATCH_START]
+	_ask(out,"beacon",signal_row[0],signal_row[1],signal_row[2])
 	return out

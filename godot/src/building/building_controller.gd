@@ -56,6 +56,14 @@ var keyboard_cursor := Vector3.INF
 var keyboard_target_id := ""
 var _held_keys: Dictionary={}
 var _submit_frame := -1
+## Session-local handles, never layout copies or a save-backed undo stack.
+var _last_built_id := ""
+var _extension: Dictionary = {}
+var _extension_direction := -1
+var _preferred_direction := 0
+const EXTEND_KINDS := ["platform_5x5","planter","planter_small"]
+const EDGES := [Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP]
+const DIRECTION_KEYS := [KEY_LEFT,KEY_A,KEY_RIGHT,KEY_D,KEY_UP,KEY_W,KEY_DOWN,KEY_S]
 const INPUT_HANDLED_META := "building_controller_input_handled"
 
 ## 组合根的 K 入口；只打开手册，不在这里注册全局快捷键。
@@ -70,6 +78,12 @@ func open_keyboard() -> void:
 func _input(event: InputEvent) -> void:
 	if service==null or get_tree().paused: return
 	if event.get_meta(INPUT_HANDLED_META,false): return
+	if active and survey!=null and survey.visible:
+		if survey.handle(event): get_viewport().set_input_as_handled()
+		return
+	if active and paint_panel!=null and paint_panel.visible:
+		if _paint_event(event): get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey:
 		var code: int=event.physical_keycode if event.physical_keycode else event.keycode
 		if not event.pressed and _held_keys.has(code):
@@ -126,8 +140,8 @@ func submit_preview(screen: Vector2=Vector2.INF) -> void:
 		hud.toast("请选择自建物件；原有平台和固定设施不能拆回或搬移")
 		return
 	if recipe=="move" and moving_id=="":
-		if float(preview.left)>0: hud.toast("施工完成后才能搬移")
-		elif not Catalog.RECIPES[preview.kind].get("movable",false): hud.toast("此构件不能搬移，请先安全拆回再重新建造")
+		var blocked:=_pickup_reason(preview)
+		if blocked!="": hud.toast(blocked)
 		else:
 			moving_id=preview.id;turn=int(preview.turn)
 			build_level=Catalog.elevation(preview)/Catalog.LAYER_HEIGHT;manual_level=true
@@ -154,6 +168,11 @@ func configure(model: RefCounted, projection: Node3D, camera_view: Camera3D, ui:
 	view.inventory_query=items;overlay.add_child(view)
 	view.action_requested.connect(_ui_action)
 	book=view.book;demolition=view.demolition
+	if service.has_method("commission_estate"):
+		book.start_measure=_measure
+		book.estate_query = _estate_query
+		book.estate_build = _estate_build
+		book.estate_repay = _estate_repay
 	if service.has_method("recipe_reason"):
 		book.recipe_access = service.recipe_reason
 	guide=view.guide;guide_title=view.guide_title;guide_back=view.guide_back;hint=view.hint
@@ -162,12 +181,14 @@ func configure(model: RefCounted, projection: Node3D, camera_view: Camera3D, ui:
 	hud.owned_modal_camera_query=allows_camera
 	selection_outline=MeshInstance3D.new();add_child(selection_outline);selection_outline.hide()
 	service.changed.connect(_layout_changed)
+	if service.has_signal("restored"): service.connect("restored",_forget_session)
 	_cache_layout()
 	service.completed.connect(func(id):
 		var row: Dictionary=service.row(id)
-		if not row.is_empty(): hud.toast(Catalog.RECIPES[row.kind].name+"建造完成"))
+		if not row.is_empty() and not row.has("estate"): hud.toast(Catalog.RECIPES[row.kind].name+"建造完成"))
 
 func open() -> void:
+	_clear_extension()
 	cancel_actor.call(); hud.close_card(); hud.set_external_modal(true,false)
 	active=true; recipe=""; moving_id=""; hovered_id=""
 	demolition.set_active(false);manual_level=false;_inherit_actor_level()
@@ -175,7 +196,25 @@ func open() -> void:
 	selection_outline.hide();_clear_ghosts();_sync_view()
 	book.restore_focus()
 
+var survey: Control
+
+func _measure() -> void:
+	if _afloat() or service.context_reason()!="":
+		hud.toast("请先走到制造区的木台边缘")
+		return
+	if survey==null:
+		survey=preload("res://src/building/survey_view.gd").new()
+		overlay.add_child(survey)
+		survey.setup(self)
+	book.hide()
+	view.hide()
+	survey.start()
+
 func close() -> void:
+	if survey!=null and survey.visible: survey.finish()
+	if paint_panel!=null: paint_panel.hide()
+	view.show()
+	_clear_extension()
 	active=false; recipe=""; preview={}; moving_id=""; hovered_id=""; precision_held=false
 	demolition.set_active(false)
 	book.hide(); hint.hide();guide.hide();selection_outline.hide(); _clear_ghosts(); hud.set_external_modal(false,false)
@@ -193,6 +232,7 @@ func select_recipe(kind: String) -> void:
 		if reason != "":
 			hud.toast(reason)
 			return
+	_clear_extension()
 	moving_id=""; hovered_id=""; preview={}
 	demolition.set_active(kind=="remove")
 	recipe=kind;book.hide();_hint_text=""
@@ -204,6 +244,7 @@ func select_recipe(kind: String) -> void:
 	if focused!=null and book.is_ancestor_of(focused): focused.release_focus()
 
 func show_book() -> void:
+	_clear_extension()
 	moving_id=""; hovered_id=""; preview={}; recipe=""
 	demolition.set_active(false)
 	_clear_ghosts();book.refresh();book.show();selection_outline.hide()
@@ -219,6 +260,96 @@ func _confirm_demolition(id: String) -> void:
 	var item: Dictionary=service.row(id)
 	if item.is_empty(): hud.toast("物件已经不存在");return
 	_request_action(item,"remove",id)
+
+func _clear_extension() -> void:
+	_extension={}
+	_extension_direction=-1
+
+func _forget_session() -> void:
+	_last_built_id=""
+	_preferred_direction=0
+	_clear_extension()
+	if active: close()
+
+func _pickup_reason(item: Dictionary) -> String:
+	if float(item.left)>0: return "施工完成后才能搬移"
+	if not Catalog.RECIPES[item.kind].get("movable",false): return "此构件不能搬移，请先安全拆回再重新建造"
+	if not bool(in_reach_query.call(item)): return "请先靠近要搬的物件"
+	return ""
+
+## Neither shortcut spends materials. The selected card, preview, submit and
+## safety checks remain the same ones used for hand placement and demolition.
+func _last_action(action: String) -> void:
+	var item: Dictionary=service.row(_last_built_id) if _last_built_id!="" else {}
+	if item.is_empty():
+		hud.toast("先亲手建好一件物件")
+		return
+	if item.left>0:
+		hud.toast("等"+str(Catalog.RECIPES[item.kind].name)+"完工后再试")
+		return
+	if action=="undo":
+		_preview_cache.clear()
+		var undo_reason:=_preview_reason(item,"remove",item.id)
+		if undo_reason!="":
+			hud.toast(undo_reason)
+			return
+		keyboard_mode=true
+		select_recipe("remove")
+		keyboard_target_id=item.id
+		_refresh_current_preview()
+		demolition.ask(item,Catalog.RECIPES[item.kind].cost,true)
+		return
+	if item.kind not in EXTEND_KINDS:
+		hud.toast("木平台和培养土可以沿边接着铺")
+		return
+	var blocked: String=service.context_reason()
+	if blocked=="":
+		blocked=book.recipe_reason(item.kind)
+	if blocked!="":
+		hud.toast(blocked)
+		return
+	var start:=_preferred_direction if _extension_direction<0 else (_extension_direction+1)%4
+	var request: Dictionary={}
+	var edge:=-1
+	for i in 4:
+		var direction:=(start+i)%4
+		var candidate:=_along_edge(item,direction)
+		if not str(service.preview_reason(candidate)).is_empty(): continue
+		# Prefer a reachable edge. If none can be reached, preview the first
+		# clear one in red, explaining why the player must move first.
+		if request.is_empty():
+			request=candidate
+			edge=direction
+		if bool(in_reach_query.call(candidate)):
+			request=candidate
+			edge=direction
+			break
+	if request.is_empty():
+		hud.toast("四边都没有合适的空位，换个地方试试")
+		return
+	keyboard_mode=true
+	select_recipe(item.kind)
+	if recipe!=item.kind: return
+	_extension=request
+	_extension_direction=edge
+	turn=int(item.turn)
+	build_level=Catalog.elevation(item)/Catalog.LAYER_HEIGHT
+	manual_level=true
+	keyboard_cursor=world.position_for(request)
+	_preview_cache.clear()
+	_refresh_current_preview()
+
+func _along_edge(item: Dictionary,direction: int) -> Dictionary:
+	var rect:=Catalog.footprint_rect(item)
+	var spacing:=rect.size
+	if item.kind!="platform_5x5": spacing+=Vector2.ONE*0.025
+	var center: Vector2=rect.get_center()+EDGES[direction]*spacing
+	var request:={"kind":item.kind,"px":center.x,"pz":center.y,"py":Catalog.elevation(item),
+		"turn":int(item.turn),"support":"","origin":"boat" if _afloat() else "shore"}
+	if item.kind!="platform_5x5":
+		var supports:=Assembly.support_ids(request,_rows_cache)
+		if not supports.is_empty(): request.support=supports[0]
+	return request
 
 func allows_camera() -> bool:
 	return active and not book.visible and not demolition.confirmation_open()
@@ -252,11 +383,17 @@ func _ui_action(action: String) -> void:
 	if action=="exit": close();return
 	if demolition.confirmation_open(): return
 	match action:
+		"undo","extend":
+			_last_action(action)
+			return
+		"place":
+			if not _extension.is_empty(): submit_preview()
+			return
 		"book": show_book()
-		"level": _cycle_level()
-		"auto": manual_level=false;_preview_cache.clear()
-		"snap": snap_assist=not snap_assist;_preview_cache.clear()
-		"rotate": turn=(turn+1)%4;_preview_cache.clear()
+		"level": _clear_extension();_cycle_level()
+		"auto": _clear_extension();manual_level=false;_preview_cache.clear()
+		"snap": _clear_extension();snap_assist=not snap_assist;_preview_cache.clear()
+		"rotate": _clear_extension();turn=(turn+1)%4;_preview_cache.clear()
 		_: select_recipe(action)
 	if active and not book.visible: _refresh_current_preview()
 	_sync_view()
@@ -267,7 +404,11 @@ func _sync_view() -> void:
 	elif recipe=="move": title="搬移模式 · "+("选择新位置" if moving_id!="" else "选择摆件")
 	elif recipe!="": title="建造 · "+str(Catalog.RECIPES[recipe].name)
 	var height:=float(preview.get("py",build_level*Catalog.LAYER_HEIGHT))
+	var last: Dictionary=service.row(_last_built_id) if _last_built_id!="" else {}
 	view.set_state({"active":active,"book_open":book.visible,"recipe":recipe,"title":title,
+		"last":str(Catalog.RECIPES[last.kind].name) if not last.is_empty() else "",
+		"can_extend":last.get("kind","") in EXTEND_KINDS,
+		"extending":not _extension.is_empty(),"working":float(last.get("left",0))>0,
 		"height":height,"manual_level":manual_level,"snap_assist":snap_assist,"hint":_hint_text})
 
 func _place_book() -> void:
@@ -275,6 +416,10 @@ func _place_book() -> void:
 
 func _layout_changed() -> void:
 	_revision+=1; _preview_cache.clear(); _cache_layout()
+	if _last_built_id!="" and service.row(_last_built_id).is_empty():
+		_last_built_id=""
+		_clear_extension()
+	if active and book.visible: _sync_view()
 	if moving_id!="" and service.row(moving_id).is_empty(): moving_id=""
 	_refresh_ghosts()
 
@@ -396,6 +541,12 @@ func _furnishing_request(local: Vector2,height: float=NAN) -> Dictionary:
 		"py":height if is_finite(height) else float(build_level)*Catalog.LAYER_HEIGHT,"turn":turn,"support":"","snap_step":step,"origin":"boat" if _afloat() else "shore"}
 	if moving_id!="":
 		var original: Dictionary=service.row(moving_id)
+		# Picking a hand-set or old off-grid item must not round its position
+		# just because the user has not nudged the cursor yet.
+		if local.distance_to(Vector2(original.px,original.pz))<0.0001 and Catalog.same_level(Catalog.elevation(original),float(request.py)):
+			original.turn=turn
+			original.exclude_id=moving_id
+			return original
 		original.merge(request,true);request=original;request.exclude_id=moving_id
 	if str(Catalog.RECIPES.get(kind,{}).get("profile",""))=="stairs":
 		return Catalog.snap_stairs(request,_rows_cache,snap_assist and not precision_held and step>=0.1)
@@ -504,7 +655,10 @@ func _clean(request: Dictionary) -> Dictionary:
 	return result
 
 func _operation_reason(request: Dictionary,operation: String,id: String) -> String:
-	if operation=="move": return service.can_move(id,_clean(request))
+	if operation=="move":
+		var source: Dictionary=service.row(id)
+		if not source.is_empty() and not bool(in_reach_query.call(source)): return "请先靠近要搬的物件"
+		return service.can_move(id,_clean(request))
 	if operation=="remove": return service.can_remove(id)
 	return service.can_place(_clean(request))
 
@@ -547,11 +701,14 @@ func update_preview(screen: Vector2) -> void:
 			else:
 				var surface:=_point(camera.unproject_position(keyboard_cursor))
 				if surface.is_finite(): keyboard_cursor.y=surface.y
-	var point: Vector3=Catalog.ORIGIN if selecting else (keyboard_cursor if keyboard_mode else _point(screen))
+	var point: Vector3=Catalog.ORIGIN if selecting or not _extension.is_empty() else (keyboard_cursor if keyboard_mode else _point(screen))
 	if not point.is_finite(): return
 	var local:=Vector2(point.x-Catalog.ORIGIN.x,point.z-Catalog.ORIGIN.z)
 	var operation:="build"; var reason:=""
-	if Catalog.is_platform(recipe) and recipe!="deck":
+	if not _extension.is_empty():
+		preview=_extension.duplicate()
+		preview.origin="boat" if _afloat() else "shore"
+	elif Catalog.is_platform(recipe) and recipe!="deck":
 		if Catalog.is_dock(recipe): point.y = Catalog.ORIGIN.y
 		preview=Catalog.snap_foundation(recipe,local,turn,_rows_cache,_afloat(),point.y-Catalog.ORIGIN.y,0.01 if precision_held else 0.1,snap_assist)
 		# 新平台与旧板共用船上独立起点资格；吸附位置不拥有施工来源。
@@ -564,10 +721,7 @@ func update_preview(screen: Vector2) -> void:
 		operation="move"
 		if moving_id=="":
 			preview=service.row(keyboard_target_id) if keyboard_mode else _item_under_cursor(screen); hovered_id=str(preview.get("id",""))
-			reason=""
-			if not preview.is_empty():
-				if float(preview.left)>0: reason="施工完成后才能搬移"
-				elif not Catalog.RECIPES[preview.kind].get("movable",false): reason="此构件不能搬移，请先安全拆回再重新建造"
+			if not preview.is_empty(): reason=_pickup_reason(preview)
 		else: preview=_furnishing_request(local,point.y-Catalog.ORIGIN.y)
 	elif recipe=="remove":
 		operation="remove"; preview=service.row(keyboard_target_id) if keyboard_mode else _item_under_cursor(screen); hovered_id=str(preview.get("id",""))
@@ -593,6 +747,8 @@ func update_preview(screen: Vector2) -> void:
 	if recipe=="remove": demolition.set_target(preview,reason)
 
 func handle_input(event: InputEvent) -> bool:
+	if active and survey!=null and survey.visible: return survey.handle(event)
+	if active and paint_panel!=null and paint_panel.visible: return _paint_event(event)
 	if not active: return false
 	if event.get_meta(INPUT_HANDLED_META,false): return true
 	event.set_meta(INPUT_HANDLED_META,true)
@@ -604,14 +760,18 @@ func handle_input(event: InputEvent) -> bool:
 			precision_held=event.pressed;_preview_cache.clear()
 			if not book.visible: _refresh_current_preview()
 			return true
-		if not event.pressed or event.echo: return true
+		if not event.pressed: return true
+		# Only continuous positioning accepts key repeat. Neither cycling
+		# through objects nor making a commitment can repeat from a held key.
+		if event.echo and (code not in DIRECTION_KEYS or book.visible or recipe=="remove" \
+				or (recipe=="move" and moving_id=="") or demolition.confirmation_open()): return true
 		if demolition.confirmation_open():
 			if code==KEY_ESCAPE:
 				demolition.dismiss();_sync_view();return true
 			if _submit_frame==Engine.get_process_frames(): return true
 			_submit_frame=Engine.get_process_frames()
 			demolition.handle_input(event);_sync_view();return true
-		if book.visible and book.home_active:
+		if book.visible and (book.home_active or book.estate_active):
 			book.handle_key(event)
 			return true
 		if code==KEY_ESCAPE:
@@ -619,6 +779,9 @@ func handle_input(event: InputEvent) -> bool:
 				moving_id="";preview={};_preview_cache.clear();_refresh_current_preview()
 			elif book.visible: close()
 			else: show_book()
+		elif code in [KEY_C,KEY_Z]:
+			_submit_frame=Engine.get_process_frames()
+			_last_action("extend" if code==KEY_C else "undo")
 		elif code==KEY_M:
 			keyboard_mode=true;select_recipe("move")
 		elif code==KEY_DELETE:
@@ -631,6 +794,7 @@ func handle_input(event: InputEvent) -> bool:
 				_cycle_keyboard_target(-1 if code in [KEY_LEFT,KEY_A,KEY_UP,KEY_W] or (code==KEY_TAB and event.shift_pressed) else 1)
 			elif code!=KEY_TAB:
 				if not keyboard_mode and not preview.is_empty(): keyboard_cursor=world.position_for(preview)
+				_clear_extension()
 				keyboard_mode=true;demolition.keyboard_mode=true;_seed_keyboard_cursor()
 				var axis:=Vector2.ZERO
 				if code in [KEY_LEFT,KEY_A]: axis=Vector2.LEFT
@@ -656,6 +820,15 @@ func handle_input(event: InputEvent) -> bool:
 			return true
 		if event.button_index!=MOUSE_BUTTON_LEFT: return false
 		if event.pressed:
+			# A pinned suggestion is the visible ghost, so a click cannot pay
+			# for an unseen position under it. Click that tile to accept it,
+			# or point elsewhere to leave the suggestion without spending.
+			if not _extension.is_empty():
+				var at:=Pointer.plane_point(event.position,camera,Catalog.elevation(_extension))
+				if not at.is_finite() or not Catalog.footprint_rect(_extension).has_point(Vector2(at.x-Catalog.ORIGIN.x,at.z-Catalog.ORIGIN.z)):
+					_clear_extension()
+					update_preview(event.position)
+					return true
 			precision_held=event.shift_pressed or Input.is_physical_key_pressed(KEY_SHIFT)
 			submit_preview(event.position)
 		return true
@@ -685,12 +858,26 @@ func _begin_now(request: Dictionary) -> void:
 	elif operation=="remove": result=service.remove(id)
 	else: result=service.begin(_clean(request))
 	if not result.ok: hud.toast(result.reason); return
-	if operation=="move": moving_id=""; hud.toast("已搬移，作物状态保留")
+	if operation=="move":
+		moving_id=""
+		if result.get("unchanged",false): hud.toast("位置没变，体力也没用掉")
+		else:
+			if id==_last_built_id: _last_built_id=""
+			hud.toast("已搬移，作物状态保留" if Catalog.role(request.kind)=="planter" else "已搬移")
 	elif operation=="remove": hud.toast("已拆回，材料已返还口袋")
+	else:
+		_last_built_id=str(result.id)
+		_preferred_direction=maxi(0,_extension_direction)
+		_clear_extension()
 	preview={}; hovered_id=""; _preview_cache.clear()
 
 func tick(delta: float) -> void:
 	service.tick(delta); _place_book()
+	if active and survey!=null and survey.visible:
+		survey.refresh_left-=delta
+		if survey.refresh_left<=0: survey.refresh()
+		return
+	if active and paint_panel!=null and paint_panel.visible: return
 	if active and not book.visible:
 		if service.context_reason()!="" and recipe not in ["move","remove"]: close()
 		else:
@@ -699,3 +886,91 @@ func tick(delta: float) -> void:
 			_refresh_current_preview()
 	progress_presenter.sync(_working_ids,service,world,camera,overlay)
 	progress=progress_presenter.progress
+
+var _quoted_stage := -1
+func _estate_query() -> Dictionary:
+	var info: Dictionary = service.estate_status()
+	_quoted_stage=info.stage
+	if not info.done and _afloat(): info.reason="请先上岸，再委托木头叔。"
+	return info
+
+func _estate_build(borrow_materials := false) -> Dictionary:
+	if not active or not book.visible or not book.estate_active or _afloat():
+		return {"ok":false,"reason":"请在制造区打开庄园图纸。"}
+	var phase := _quoted_stage
+	var result: Dictionary = service.commission_estate(phase, borrow_materials)
+	if result.ok and not service.site.is_empty() and camera.current:
+		close()
+		_film_phase = phase
+		process_priority = camera.process_priority + 1
+		world.sequence_parts(result.ids)
+	return result
+
+func _estate_repay() -> Dictionary:
+	if not active or not book.visible or not book.estate_active:
+		return {"ok":false,"reason":"请打开庄园图纸，再清点借料。"}
+	var result: Dictionary = service.repay_estate()
+	if result.ok: result.repaid = true
+	return result
+
+var _film_phase := -1
+# Local framing follows the surveyed rotation. The orbit rig continues tracking
+# the avatar underneath, so the next normal frame restores the live follow pose.
+const FOCUS := [Vector3(-2,0,0), Vector3(-9,0,7), Vector3(9,0,7),
+	Vector3(0,2,-5), Vector3(-4,4,-4), Vector3(0,6,-5),
+	Vector3(0,9,-5), Vector3(0,4,-3)]
+const EYES := [Vector3(-21,17,34), Vector3(-8,8,15), Vector3(9,8,15),
+	Vector3(-12,8,24), Vector3(-13,9,20), Vector3(12,7,23),
+	Vector3(12,10,26), Vector3(-14,8,28)]
+
+func _process(_delta: float) -> void:
+	if _film_phase < 0: return
+	if service.work_left <= 0 or active or not camera.current or service.site.is_empty():
+		_film_phase = -1
+		return
+	var site: Dictionary = service.site
+	var yaw := float(site.turn)*PI/2
+	var center := Catalog.ORIGIN + Vector3(site.x,0,site.z) + Vector3(25,0,5).rotated(Vector3.UP,yaw)
+	var t := smoothstep(0,1,1.0-service.work_left/service.WORK_SECONDS)
+	var focus: Vector3 = center + FOCUS[_film_phase].rotated(Vector3.UP,yaw)
+	var eye: Vector3 = EYES[_film_phase].rotated(Vector3.UP,yaw+(t-0.5)*0.65)
+	camera.global_position = focus + eye * lerpf(1.08,0.96,t)
+	camera.look_at(focus,Vector3.UP)
+
+const PaintPanel=preload("res://src/building/cottage_paint.gd")
+var paint_panel: PaintPanel
+
+func paint_from(bucket: String) -> void:
+	if active or get_tree().paused or service.row(bucket).get("kind")!="cottage_paint": return
+	if paint_panel==null:
+		paint_panel=PaintPanel.new()
+		overlay.add_child(paint_panel)
+		paint_panel.configure(close)
+	cancel_actor.call()
+	hud.close_card()
+	hud.set_external_modal(true,false)
+	active=true
+	recipe=""
+	view.hide()
+	paint_panel.bucket=bucket
+	paint_panel.show()
+
+func _paint_event(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed:
+		var code: int=event.physical_keycode if event.physical_keycode else event.keycode
+		if code==KEY_ESCAPE: close()
+		elif code>=KEY_1 and code<=KEY_7: paint_panel.choose(code-KEY_1)
+		return true
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index==MOUSE_BUTTON_RIGHT: close();return true
+		if event.button_index!=MOUSE_BUTTON_LEFT or paint_panel.get_global_rect().has_point(event.position): return false
+		var hit:=_item_under_cursor(event.position)
+		if hit.is_empty() or not brush(str(hit.id)): hud.toast("请选择自建的墙面、木台、屋顶或栏杆")
+		return true
+	return false
+
+func brush(id: String) -> bool:
+	if not active or paint_panel==null or not paint_panel.visible: return false
+	if not service.paint_piece(paint_panel.bucket,id,paint_panel.selected): return false
+	PaintPanel.apply_to(world.node_for(id),service.row(id))
+	return true

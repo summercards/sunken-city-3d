@@ -64,6 +64,8 @@ class Scene:
         self.counts = Counter()
         self.group = '.'
         self.eye, self.target = (25, 26, 58), (0, 10, 0)
+        # 2026-12-21：外海各环外沿 1500→2200 m 后，海底白盒水平尺寸同步 22/15 倍（水深与家园不变）。
+        self.scale = 22 / 15
         self.nodes.append(f'[node name="Offshore{code}" type="Node3D"]\n'
                           f'script = ExtResource("1_map")\nmap_id = "dive_offshore_{code.lower()}"\n'
                           f'label = "{title}"\nmax_depth_m = {depth}.0')
@@ -79,7 +81,7 @@ fog_light_energy = 0.85
 fog_density = {fog}
 fog_sky_affect = 0.72''')
         self.node('WorldEnvironment', 'WorldEnvironment', fields='environment = ' + env)
-        self.node('Camera', 'Camera3D', (0, -3, 41), (-12, 0, 0),
+        self.node('Camera', 'Camera3D', (0, -3, 12), (-12, 0, 0),
                   'fov = 66.0\nnear = 0.06\nfar = 1600.0')
         self.node('DiverVisual', 'Node3D')
         self.node('Sun', 'DirectionalLight3D', angles=(-49, -33, 0),
@@ -88,7 +90,7 @@ fog_sky_affect = 0.72''')
                   fields='light_color = Color(0.49, 0.83, 1, 1)\nlight_energy = 0.67')
         surface = self.resource('StandardMaterial3D', 'cull_mode = 2\nshading_mode = 0\n'
                                 'albedo_color = Color(0.23, 0.55, 0.66, 1)')
-        plane = self.resource('PlaneMesh', f'material = {surface}\nsize = Vector2(640, 640)')
+        plane = self.resource('PlaneMesh', f'material = {surface}\nsize = Vector2(860, 860)')
         self.node('Water', 'MeshInstance3D', fields=f'mesh = {plane}\ncast_shadow = 0')
 
     def resource(self, kind, fields):
@@ -110,23 +112,28 @@ fog_sky_affect = 0.72''')
     def section(self, name, x=0, y=0, z=0, turn=ORIGIN):
         # Main landmark datum, 60 m north of the surface origin.
         self.group = name
-        self.node(name, 'Node3D', (x, y - self.depth, z - 60), turn)
+        s = self.scale
+        self.node(name, 'Node3D', (x * s, y - self.depth, (z - 60) * s), turn)
 
     def solid(self, name, pos, dims, tone, turn=ORIGIN, sides=0):
         assert min(dims) > 0
+        s = self.scale
+        pos = (pos[0] * s, pos[1], pos[2] * s)
         props = 'albedo_color = ' + color(PALETTE[tone]) + '\nroughness = 0.84'
         if tone in ('glow', 'lamp'):
             props += '\nemission_enabled = true\nemission = ' + color(PALETTE[tone])
         mat = self.resource('StandardMaterial3D', props)
         if sides:
             radius, height = dims
+            radius = radius * s
             form = f'radius = {number(radius)}\nheight = {number(height)}'
             body = self.resource('CylinderShape3D', form)
             form = (f'top_radius = {number(radius)}\nbottom_{form}\n'
                     f'radial_segments = {sides}\nrings = 1')
             kind = 'CylinderMesh'
         else:
-            form = 'size = ' + vec(*dims)
+            w, h, d = dims
+            form = 'size = ' + vec(w * s, h, d * s)
             body = self.resource('BoxShape3D', form)
             kind = 'BoxMesh'
         mesh = self.resource(kind, f'material = {mat}\n{form}')
@@ -144,6 +151,10 @@ fog_sky_affect = 0.72''')
         self.solid(name, (x, y, z), (r, h), tone, turn, sides)
 
     def beam(self, name, start, end, size, tone):
+        s = self.scale
+        start = (start[0] * s, start[1], start[2] * s)
+        end = (end[0] * s, end[1], end[2] * s)
+        size = size * s
         dx, dy, dz = (b - a for a, b in zip(start, end))
         mid = [(a + b) / 2 for a, b in zip(start, end)]
         length = math.hypot(dx, dy, dz)
@@ -171,8 +182,9 @@ fog_sky_affect = 0.72''')
         self.drum('Cap', x, y + h + 1, z, 1, .34, 'bronze', 8)
 
     def finish(self):
+        s = self.scale
         for key, (x, y, z) in [('ReviewEye', self.eye), ('ReviewTarget', self.target)]:
-            self.node(key, 'Marker3D', (x, y - self.depth, z - 60))
+            self.node(key, 'Marker3D', (x * s, y - self.depth, (z - 60) * s))
         head = [f'[gd_scene load_steps={len(self.resources)+2} format=3]',
                 f'[ext_resource type="Script" path="{REGION}" id="1_map"]']
         resources = [f'[sub_resource type="{kind}" id="{name}"]\n{fields}'
@@ -664,12 +676,79 @@ def scales(s):
     s.eye, s.target = (17,34,72),(0,20,0)
 
 
+def flute_corridor(s):
+    """NE2 石笛回廊：两侧石笛柱与短帘组成的过渡回廊。"""
+    for side in SIDES:
+        for i in range(7):
+            x, z = side * (13 + (i % 2) * 5), -34 + i * 11
+            h = 13 + 4 * ((i + (side < 0)) % 3)
+            s.drum('FluteBasalt', x, h / 2, z, 3.4, h, 'shale' if i % 2 else 'blue', 8)
+            s.drum('FluteReed', x, h + 1.2, z, 3.8, 2.2, 'glow' if i % 3 == 0 else 'ice', 10)
+            s.drum('FluteMouth', x, h + 2.6, z, 2.4, .6, 'deep', 8)
+            if i < 6:
+                s.box('ShortCurtain', x - side * 2.2, h - 2.5, z + 5.5, 1.2, 5.0, 1.6, 'teal', (0, 0, side * 12))
+    for i in range(6):
+        x = (i - 2.5) * 9.5
+        s.gate(x, 0, -8, 12, 12, 'teal' if i % 2 else 'blue')
+        s.light(x + 4, 12, -8, 4, 'glow' if i % 2 else 'lamp')
+    s.drum('WarMark', 0, 1, 16, 3.2, 2, 'bronze', 12)
+    s.box('ResonanceRamp', 0, .18, 4, 8, .36, 33, 'shale')
+    s.eye, s.target = (19, 31, 74), (0, 17, -14)
+
+
+def glass_corridor(s):
+    """SE2 折光长廊：玻璃柱与斜向光带组成的过渡长廊。"""
+    for i in range(4):
+        for side in SIDES:
+            x, z = side * (10 + 4 * (i % 2)), -32 + i * 13
+            s.drum('GlassPillar', x, 9, z, 2.8, 18, 'ice' if i % 2 else 'enamel', 10)
+            s.drum('PrismBand', x, 18.4, z, 3.05, 1.2, 'glow' if i % 2 == 0 else 'teal', 10)
+            s.beam('LightBlade', (x, 17, z), (x - side * 7, 27, z + 4), .8, 'ice')
+            s.beam('LightBlade', (x, 13, z), (x + side * 5, 22, z - 3), .65, 'blue')
+    for sign in SIDES:
+        s.box('GlassRail', sign * 23, 2.2, -8, .9, 1.2, 62, 'teal')
+    s.box('MirrorPath', 0, .12, -2, 10, .24, 66, 'enamel')
+    s.eye, s.target = (21, 29, 72), (0, 14, -8)
+
+
+def sandbar_bay(s):
+    """SW2 沙堤浅湾：沙堤、贝壳堆与浅沟标记的过渡浅湾。"""
+    for i in range(5):
+        x = (i - 2) * 13
+        s.drum('SandBar', x, 1.2, -20 + (i % 2) * 10, 8, 2.4, 'sand', 12)
+        s.drum('ShellMound', x + 4, 2.8, -16 + (i % 2) * 10, 2.6, 1.8, 'enamel', 8)
+        s.drum('TideStake', x - 4, 7, -8 + (i % 2) * 8, .55, 12, 'bronze', 8)
+        s.drum('TideCap', x - 4, 13.3, -8 + (i % 2) * 8, 1, 1.2, 'coral', 8)
+    s.box('TideChannel', 0, .1, 4, 7, .2, 54, 'shale')
+    for sign in SIDES:
+        s.light(sign * 15, 0, -6, 5)
+    s.eye, s.target = (22, 25, 68), (0, 8, -10)
+
+
+def anchor_pass(s):
+    """NW2 锚影峡口：雾中锚索与峡口影壁的过渡航段。"""
+    for side in SIDES:
+        for i in range(4):
+            x, z = side * (12 + (i % 2) * 4), -34 + i * 16
+            s.box('PassWall', x, 11, z, 5, 22, 9, 'shale')
+            s.drum('ShadowLantern', x - side * 3, 23, z, .75, 2.4, 'lamp', 8)
+        for i in range(6):
+            x, z = side * (5 + (i % 2) * 2), -30 + i * 10
+            s.drum('AnchorRope', x, 13, z, .34, 26, 'ice', 8)
+            s.drum('RopeKnot', x, 8 + (i % 2) * 4, z, 1.1, 2, 'bronze', 8)
+    s.drum('PassMarker', 0, 1.4, 12, 3.5, 2.8, 'bronze', 12)
+    s.beam('GateBeam', (-17, 20, -12), (17, 20, -12), 1.5, 'bronze')
+    s.eye, s.target = (18, 29, 71), (0, 13, -8)
+
+
 BUILDERS = {'N1': crates, 'N2': dock, 'N3': anchor, 'N4': liner,
             'S1': clock, 'S2': gallery, 'S3': lookout, 'S4': library,
             'E1': pipes, 'E2': stair, 'E3': meter, 'E4': rift,
             'W1': tablets, 'W2': pillars, 'W3': sanctuary, 'W4': shrine,
-            'NE1': organ, 'NE2': windows, 'SE1': glasshouse, 'SE2': gardens,
-            'SW1': orchard, 'SW2': theatre, 'NW1': rope_forest, 'NW2': scales}
+            'NE1': organ, 'NE2': flute_corridor, 'NE3': windows,
+            'SE1': glasshouse, 'SE2': glass_corridor, 'SE3': gardens,
+            'SW1': orchard, 'SW2': sandbar_bay, 'SW3': theatre,
+            'NW1': rope_forest, 'NW2': anchor_pass, 'NW3': scales}
 
 
 def main():

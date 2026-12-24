@@ -1,0 +1,149 @@
+{
+  "asset_id": "SEA-KIT-COTTAGE-SOFA",
+  "name": "藤编沙发",
+  "asset_key": "cottage_sofa",
+  "domain": "scenes",
+  "stage": "runtime_integrated_verified",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/cottage_sofa.blend",
+  "source_sha256": "499de1237190913a5005f0755843663a1fe6c1b80c27119776a053b4d4783c2c",
+  "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/asset_manifest.json",
+  "runtime_path": "godot/assets/models/building_kit/cottage_sofa/cottage_sofa.glb",
+  "runtime_sha256": "f848eb050cf88563caeb2a1d089d5740ade6b51c0b0b507a654b364e1689c6e4",
+  "prefab": "godot/scenes/buildables/kit/cottage_sofa.tscn",
+  "license": "project_authored_procedural_geometry",
+  "classification": {
+    "category": "decoration",
+    "subcategory": "placeable_prop"
+  },
+  "building_class": null,
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "consumer_features": [
+    "SEA-BUILDING",
+    "SEA-ASSET",
+    "SEA-MOVE"
+  ],
+  "collection": "SEA-KIT-COTTAGE-SOFA",
+  "triangles": 6636,
+  "bounds_blender": {
+    "min": [
+      -1.2,
+      -0.5,
+      0.0
+    ],
+    "max": [
+      1.2,
+      0.4925,
+      1.07898
+    ]
+  },
+  "origin": "bottom_center",
+  "front_axis": "+Z",
+  "profile": "decoration",
+  "footprint": [
+    2.4,
+    1.0
+  ],
+  "height": 1.08,
+  "placement_owner": "BuildingService instances; Godot PackedScene projection",
+  "collision_responsibility": "组件预制体 SurfaceCollision，层 8192，遮罩 0",
+  "mother_source": "art_source/scenes/cottage_furnishings/v001/cottage_furnishings.blend",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "note": "海边家居，可单独建造、旋转和搬移。源及 GLB 逐件校验，实机效果以本次建造系统交付记录为准。",
+  "category": "placeable_prop",
+  "category_label": "可移动摆件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-KIT-COTTAGE-SOFA",
+  "mother_source_sha256": "377d64c8462cebcea8f26182ec5c45673f1eb645f40f5835fa0215863b592254",
+  "component": {
+    "id": "cottage_sofa",
+    "name": "海湾藤编沙发",
+    "asset_id": "SEA-KIT-COTTAGE-SOFA",
+    "family": "sofa",
+    "footprint": [
+      2.4,
+      1.0
+    ],
+    "height": 1.08,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        2.4,
+        1.0,
+        1.08
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "坐面高 .45m，座心深度 +.10m，珊瑚刺绣靠枕"
+    },
+    "bounds_blender": {
+      "min": [
+        -1.2,
+        -0.5,
+        0.0
+      ],
+      "max": [
+        1.2,
+        0.4925,
+        1.07898
+      ]
+    },
+    "triangles": 6636,
+    "materials": [
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 6,
+    "geometry_hash": "063c41589cd821191695a0aefe3839c26131408759152aaf3ec40f4738495661"
+  },
+  "reuse_scope": "scene_local",
+  "allowed_rotation": "yaw",
+  "preview_instances": 1,
+  "source_verification": {
+    "reopened": true,
+    "identity_transforms": true,
+    "external_palette": true,
+    "grid": [
+      8,
+      8
+    ],
+    "minimum_margin_px": 8,
+    "uv_island_polygons": 3486,
+    "polygons": 3486,
+    "checks": {
+      "material_budget": true,
+      "no_unused_materials": true,
+      "has_game_output_collection": true,
+      "has_output_meshes": true,
+      "palette_uv_on_all_output_meshes": true,
+      "palette_uv_face_islands_within_single_cells": true,
+      "palette_uv_is_active_edit_layer": true,
+      "palette_uv_is_active_render_layer": true,
+      "no_undeclared_extra_uv_layers": true,
+      "materials_read_palette_uv": true,
+      "palette_images_use_closest": true,
+      "palette_images_use_single_external_shared_file": true,
+      "no_display_ground_or_plinth": true,
+      "emissive_not_mixed_with_body": true,
+      "emissive_objects_clearly_named": true,
+      "body_has_at_most_three_materials": true,
+      "emissive_has_one_material": true
+    },
+    "validator_note": "通用检查器固定为 10 格，已按 sea 项目 8×8 色盘、8px 内边和 emission_flame 名称另做验证。"
+  },
+  "transfer_verification": {
+    "tool": "tools/blender/building_kit/export_component.py",
+    "axes": "Blender (x,y,z) to Godot (x,z,-y)",
+    "standalone": true,
+    "embedded_images": false,
+    "uv_channels": [
+      "TEXCOORD_0"
+    ],
+    "triangles": 6636
+  }
+}

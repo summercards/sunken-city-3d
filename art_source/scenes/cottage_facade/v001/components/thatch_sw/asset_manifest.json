@@ -1,0 +1,57 @@
+{
+  "asset_id": "SEA-SCENE-COAST-THATCH-SW",
+  "name": "麦浪茅顶 · 前左",
+  "domain": "scenes",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_facade/v001/components/thatch_sw/thatch_sw.blend",
+  "source_sha256": "1482d9ecee451df567dfede4d362535fb759a53f1922f0b4f7752d4dc9a6ca07",
+  "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_sw/asset_manifest.json",
+  "runtime_path": "godot/assets/models/cottage_facade/thatch_sw.glb",
+  "prefab": "godot/scenes/components/cottage_facade/thatch_sw.tscn",
+  "license": "pending_user_reference_rights_review",
+  "geometry_fingerprint": "603ba57323475b33a9b8a7157e32e8811c9a65c185eeda2e0d3e1bf2e76a8bdc",
+  "category": "structure",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-BUILDING"
+  ],
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "scope": "scene_local",
+  "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+  "stage": "runtime_integrated_verified",
+  "runtime_sha256": "603ba57323475b33a9b8a7157e32e8811c9a65c185eeda2e0d3e1bf2e76a8bdc",
+  "prefab_sha256": "d213452237f8f1679044dcb54c47d913fec7377c1930ab4fcc47e8d45464de22",
+  "category_label": "建筑结构",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_key": "thatch_sw",
+  "component_contract": "godot/src/ambient/scene_component.gd",
+  "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-COAST-THATCH-SW",
+  "triangles": 10812,
+  "collection": "SEA-SCENE-COAST-THATCH-SW",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "transform_basis": "existing bay bottom centre",
+  "allow_rotation": "yaw in 90-degree steps",
+  "material_roles": [
+    "SEA_Emission",
+    "SEA_Gloss",
+    "SEA_Matte"
+  ],
+  "collision": "owned_by_host",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "bounds_blender_m": [
+    [
+      -3.54519,
+      -3.45562,
+      0.0
+    ],
+    [
+      2.75853,
+      2.59768,
+      4.88423
+    ]
+  ]
+}

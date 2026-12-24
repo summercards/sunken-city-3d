@@ -120,7 +120,7 @@ static func _load_recipes() -> Dictionary:
 	result.planter.height=0.35;result.planter_small.height=0.35
 	# 旧结构仅退出菜单，兼容 API begin(旧 ID) 与旧存档仍保留原定义。
 	result.deck.menu_visible=false
-	for path in ["res://assets/data/building_kit.json","res://assets/data/building_kit_5m.json"]:
+	for path in ["res://assets/data/building_kit.json","res://assets/data/building_kit_5m.json","res://assets/data/cottage_kit.json"]:
 		var data: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
 		assert(data is Dictionary and data.get("schema")==1,"建造目录格式错误")
 		for raw: Dictionary in data.modules:

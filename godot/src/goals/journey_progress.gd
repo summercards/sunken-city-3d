@@ -10,7 +10,7 @@ signal garden_letter(id: String)
 const MILESTONES := ["water","harvest","flower","sale","bed","plan_salt","plan_attic","roof"]
 const GROUND := ["platform_5x5","planter","planter_small","deck","raft_4x4","raft_2x4"]
 const TOOLS := ["railing_5m","railing","water_barrel","storage_crate","oil_lamp","flower_pot"]
-const FURNISHINGS := ["lamp_post","windmill","flag","table","stool","wind_chime"]
+const FURNISHINGS := ["cottage_bed","cottage_sofa","cottage_kitchen","cottage_lantern","cottage_solar","cottage_purifier","cottage_paint","lamp_post","windmill","flag","table","stool","wind_chime"]
 const WALLS := ["post_5m","beam_5m","wall_5m","window_wall_5m","door_frame_5m","stairs_5m",
 	"roof_slope_5x5","roof_flat_5x5","post","beam","wall","window_wall","door_frame","stairs",
 	"upper_floor","roof_slope","roof_flat"]
@@ -290,7 +290,8 @@ func recipe_access_reason(kind: String) -> String:
 	if not _has("bed"): return "先亲手给菜园添一块培养土。"
 	if kind=="workshop_dock": return ""
 	if not has_plan(): return "阿海说，旧屋图纸和屋顶的营养泥装在一起。"
-	if kind in WALLS: return ""
+	# The recovered drawing includes the whole house as well as the wall pieces.
+	if kind=="estate_cottage" or kind in WALLS: return ""
 	if kind in FURNISHINGS: return "" if _has("roof") else "等屋顶遮住雨，再搬桌椅进来。"
 	return "这张图纸还没找到。"
 

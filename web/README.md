@@ -8,13 +8,15 @@
 
 | 路径 | 内容 |
 |---|---|
-| `index.html` | 入口；`importmap` 把 `three` 指到 `vendor/` |
+| `home.html` | 设计中心主页：整合 GDD、系统设定、50 个功能入口、规范与现有网页端 |
+| `index.html` | 原型入口；`importmap` 把 `three` 指到 `vendor/` |
 | `*.js` | 22 个模块，`gameplay.js` 是主编排 |
 | `ui.css` | 全部界面样式 |
 | `vendor/` | `three.module.js`、`OrbitControls.js` |
 | `refs/` | 原画参考图，运行时由参考图卡片的切换按钮读取 |
-| `tests/` | 22 个浏览器/单元回归测试 |
-| `tools/` | CDP 截图与交互冒烟脚本 |
+| `tests/` | 浏览器/单元回归与静态阅读页检查 |
+| `tools/` | CDP 截图、地图打包与设计中心快照生成脚本 |
+| `portal/` | 由 `build_portal.py` 生成的设计中心清单、文档快照与图片预览（不手工编辑） |
 
 ## 运行
 
@@ -43,6 +45,22 @@ node web/tests/zone-travel.cjs
 单向：`godot/tools/export_from_web.cjs` 通过 CDP 打开本目录页面，把静态几何烘焙成 `godot/assets/baked/*.bin`。Godot 不引用本目录任何文件，本目录也不读取 Godot 产物。
 
 八个 Godot 模块的注释写着「对齐网页版 xxx.js」，说明数值仍以原型为基准；改动这些数值时应同时评估两侧，避免只改一边。
+
+## 设计中心主页
+
+`home.html` 是设计文档与现有网页端的统一入口：首页展示 GDD 框架摘要与最新阶段记录、系统设定卡片、50 个 FeatureID 的功能索引（可按状态/分组/关键词筛选，打开设计条款、实施账本和 GDD 对应行）、设计规范与专题，以及全部 607 份仓库文档的离线阅读器。三张网页卡片分别以相对链接打开 `index.html`、`story.html`、`sea-surface-grid.html`；`story.html` 与图册页眉也增加了返回设计中心的链接。原型的 `index.html` 入口、路由和脚本保持原样。
+
+文档源文件仍是唯一事实来源；网页只是生成后的阅读层，不修改 `GDD_V1.0.md` 或任何 `spec.md` / `ledger.md`。修改文档或新增功能后，从仓库根重新生成快照：
+
+```bash
+python3 -B web/tools/build_portal.py
+```
+
+从 `web/` 静态服务打开 `http://127.0.0.1:8765/home.html`，或离线直接打开 `web/home.html`。文档正文按需载入 `portal/docs-data.js`，首页只加载较小的 `portal/manifest.js`。静态检查：
+
+```bash
+node web/tests/portal.cjs
+```
 
 ## 主线剧情任务卡
 

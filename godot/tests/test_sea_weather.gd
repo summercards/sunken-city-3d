@@ -34,7 +34,7 @@ func _chart() -> void:
 	var weather := Service.new()
 	weather.configure(config)
 	var chart := Grid.atlas_index()
-	check(chart.regions.size() == 25 and config.regions.size() == 25, "25 climates")
+	check(chart.regions.size() == 29 and config.regions.size() == 29, "29 climates")
 	check(weather.kind == "clear" and is_zero_approx(weather.query().rain), "sunny first departure")
 	var signatures := {}
 	var labels := {}
@@ -64,9 +64,17 @@ func _chart() -> void:
 			seen[state.label] = true
 			labels[state.label] = true
 			weather.tick(weather.duration)
-		check(seen.size() > 1, source + " weather varies")
-	check(signatures.size() == 25 and labels.size() == 5, "unique profiles and all five weather patterns")
-	for point in [Vector3(120, 0, 0), Vector3(1800, 0, 0)]:
+			if source == "offshore_e4":
+				check(state.tempest == 1.0 and state.label=="暴风雨", "permanent boss storm")
+			elif source not in ["offshore_e2","offshore_e3"]:
+				check(state.tempest == 0.0,source+" cannot form a tempest")
+		if source in ["offshore_n3","offshore_n4","offshore_s3","offshore_s4"]:
+			check(seen.has("大雾") and weather.preset("fog").mist==1.0,source+" dense fog")
+		else: check(not seen.has("大雾"),source+" ordinary mist only")
+		if source in ["offshore_e2","offshore_e3"]: check(seen.has("暴风雨"),source+" intermittent storm")
+		if source != "offshore_e4": check(seen.size() > 1, source + " weather varies")
+	check(signatures.size() == 29 and labels.size() == 7, "unique profiles and dense fog")
+	for point in [Vector3(120, 0, 0), Vector3(2250, 0, 0)]:
 		weather.set_region(_source(point), true)
 		check(weather.query().region == Service.HOME, "home fallback inside coast and outside chart")
 
@@ -181,10 +189,58 @@ func _commands() -> void:
 	weather.tick(10.0)
 	check(weather.kind == "cloudy" and weather.seed_value == 48271, "legacy cycle stream")
 
+func _tempest() -> void:
+	var weather := Service.new()
+	weather.configure(config)
+	weather.override_conditions(weather.preset("tempest"))
+	weather.tick(1)
+	check(weather.query().tempest == 0.0 and not weather.query().manual,"no storm at home")
+	weather.set_region("offshore_e2",true)
+	while weather.query().tempest > 0.0: weather.tick(weather.remaining)
+	var natural := weather.query()
+	weather.override_conditions(weather.preset("gale"))
+	weather.tick(1.0)
+	check(weather.query().tempest == 0.0 and weather.query().label == "大风浪", "ordinary gale remains navigable")
+	weather.override_conditions(weather.preset("tempest"))
+	weather.tick(0.5)
+	check(is_equal_approx(weather.query().tempest, 0.5), "continuous onset")
+	weather.tick(0.5)
+	var state := weather.query()
+	check(state.tempest == 1.0 and state.label == "暴风雨" and state.rain == 1.0 and state.kind == "rain",
+		"tempest uses the compatible rain category")
+	check(weather.to_dict().kind == natural.kind, "manual tempest is transient")
+	weather.override_conditions({})
+	weather.tick(0.5)
+	check(is_equal_approx(weather.query().tempest, 0.5), "continuous clearance")
+	weather.tick(0.5)
+	check(weather.query().tempest == 0.0 and not weather.query().manual, "returns to regional forecast")
+	weather.configure(config)
+	weather.set_region("offshore_e4")
+	weather.tick(2.5)
+	check(weather.query().tempest == 1.0 and is_equal_approx(weather.query().front,0.5),"boss storm immediate, lighting blends")
+	weather.tick(2.5)
+	state = weather.query()
+	var saved := weather.to_dict()
+	weather.override_conditions(weather.preset("clear"))
+	check(not weather.set_weather("clear") and weather.query().tempest == 1.0, "boss cannot be cleared")
+	weather.configure(config)
+	weather.from_dict(saved)
+	weather.set_region("offshore_e4", true)
+	check(state.tempest == 1.0 and weather.query() == state and saved.version == 2 and saved.size() == 5,
+		"natural tempest restores from v2 seed and actual ship location")
+
+	saved.kind = "clear"
+	weather.from_dict(saved)
+	weather.set_region("offshore_e4",true)
+	check(weather.query().tempest == 1.0 and weather.query().rain == 1.0,"old sunny save corrected")
+	weather.set_region("offshore_n4")
+	check(weather.query().tempest == 0.0 and weather.query().label != "暴风雨","leave storm immediately")
+
 func run() -> void:
 	config = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/weather.json"))
 	_chart()
 	_travel()
 	_commands()
+	_tempest()
 	print("[sea-weather] %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)

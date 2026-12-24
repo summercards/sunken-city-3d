@@ -174,11 +174,22 @@ func test_variants() -> void:
 	var service = make_service(ports)
 	var all_lines := {}
 	for id in NAMES:
+		# Spring 1–3 now have authored greetings. Test them through the same
+		# service, then exercise two full ordinary three-day rotations.
+		var holiday := {}
+		for day in range(1,4):
+			ports.day = day
+			check(service.start_npc_dialogue(id,"daily",{}).ok,"春节日常打开")
+			var line: String = service.dialogue_state().page.text
+			check(line==preload("res://src/npc/season_festivals.gd").greeting(id,day) and not line.is_empty(),"本人拜年话")
+			holiday[line] = true
+			service.close_dialogue()
+		check(holiday.size()==3,"三天拜年不重样")
 		for entry in Catalog.dialogue_for(id).daily:
 			var context := {"period": entry.period, "context": entry.context}
 			var seen := {}
 			var previous := ""
-			for day in range(1, 7):
+			for day in range(4, 10):
 				ports.day = day
 				check(service.start_npc_dialogue(id, "daily", context).ok, "所有日常槽逐日打开")
 				var text: String = service.dialogue_state().page.text

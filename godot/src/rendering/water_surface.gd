@@ -38,10 +38,11 @@ const SWELL_LENGTHS := [43.0, 33.5, 48.5, 36.0, 45.5, 32.0]
 var sea_spectrum := PackedVector4Array([
 	Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.ZERO,
 	Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.ZERO,
+	Vector4.ZERO, # Tempest, dense fog, lightning.
 ])
 
 
-func set_sea_state(weather: Dictionary, wind_dir: Vector2, home_center: Vector2 = Vector2(6.158, 1.813)) -> void:
+func set_sea_state(weather: Dictionary, wind_dir: Vector2, home_center: Vector2 = Vector2(6.158, 1.813), flash := 0.0, flash_index := 0.0) -> void:
 	var swell := clampf(float(weather.get("swell", 0.2)), 0.0, 1.0)
 	var wind := clampf(float(weather.get("wind", 0.0)), 0.0, 1.0)
 	var rain := clampf(float(weather.get("rain", 0.0)), 0.0, 1.0)
@@ -51,17 +52,20 @@ func set_sea_state(weather: Dictionary, wind_dir: Vector2, home_center: Vector2 
 	var energy := (swell - 0.2) * (1.25 if swell > 0.2 else 2.5)
 	var state := Vector4(energy, wind, rain, cloud * 0.7 + mist * 0.3)
 	var reference := Vector4(heading.x, heading.y, home_center.x, home_center.y)
-	if state == sea_spectrum[0] and reference == sea_spectrum[1]:
+	var tempest := clampf(float(weather.get("tempest",0.0)),0.0,1.0)
+	var sky := Vector4(tempest, smoothstep(0.88,1.0,mist)*(1.0-tempest),flash,flash_index)
+	if state == sea_spectrum[0] and reference == sea_spectrum[1] and sky == sea_spectrum[8]:
 		return
 	sea_spectrum[0] = state
 	sea_spectrum[1] = reference
+	sea_spectrum[8] = sky
 	for i in SWELL_LENGTHS.size():
 		var direction := Vector2.from_angle(TAU * float(i) / 6.0 + 0.17)
 		var k := TAU / float(SWELL_LENGTHS[i])
 		var alignment := maxf(0.0, direction.dot(heading))
 		# Only the downwind half of the circle carries energy. For six fixed
 		# directions sum(max(dot, 0)^4) = 9/8, independent of wind heading.
-		var amplitude := 1.14 * alignment * alignment
+		var amplitude := lerpf(1.14,1.94,tempest) * alignment * alignment
 		sea_spectrum[i + 2] = Vector4(direction.x * k, direction.y * k, sqrt(9.81 * k), amplitude)
 	for mat: ShaderMaterial in schemes.values():
 		mat.set_shader_parameter("sea_spectrum", sea_spectrum)

@@ -27,11 +27,11 @@ const EDGE_WIDTH := 2.0
 const EDGE_NOISE := 1.1
 ## 三类丛的期望数量（与 seaweed_layout.tscn 对齐；改布置要同步改这里）。
 const EXPECT_SAND := 8
-const EXPECT_ROOF := 11
+const EXPECT_ROOF := 29
 const EXPECT_WALL := 6
 ## 宽叶巨藻丛（kind = 1，20–32 m）与贴地苔藓丛（kind = 2）。
-const EXPECT_KELP := 6
-const EXPECT_MOSS := 10
+const EXPECT_KELP := 32
+const EXPECT_MOSS := 14
 ## 巨藻的株高下限（米）。用户口径「至少 20 米起步，不然感受不出来」。
 const KELP_MIN_HEIGHT := 20.0
 ## 巨藻近景档每株三角面数（2 对面片 × 24 段 × 2）。8 段的话 20–32 m 的株会折成硬折线。

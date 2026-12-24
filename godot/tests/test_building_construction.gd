@@ -1,7 +1,9 @@
 extends SceneTree
 
 const NON_SOLID := ["planter", "planter_small", "flag", "wind_chime"]
-const INTERACTIVE := ["planter", "planter_small", "storage_crate", "water_barrel"]
+const INTERACTIVE := ["planter", "planter_small", "storage_crate", "water_barrel",
+	"table", "stool", "flower_pot", "lamp_post", "oil_lamp",
+	"cottage_bed", "cottage_sofa", "cottage_kitchen", "cottage_lantern", "cottage_solar", "cottage_purifier", "cottage_paint"]
 
 var checks := 0
 var failures := 0
@@ -34,7 +36,7 @@ func run() -> void:
 	# The full catalog can be inspected independently of legal build-site fixtures.
 	service.set("_rows", rows)
 	world.sync()
-	check(rows.size() == 36, "entire catalog covered")
+	check(rows.size() == 43, "entire catalog covered")
 	for row: Dictionary in rows:
 		var preview: Node3D = world.node_for(row.id)
 		check(not preview.has_node("Construction") and not preview.has_node("InteractionTrigger"), row.kind + " construction ghost")

@@ -127,5 +127,94 @@ HEAD 上同样失败，属 `99b696b2` 新增 `outer_sea_*` / `haze_*` 未登记�
 
 | 条款 ID | 实施与证据 |
 |---|---|
-| SEA-WEATHER-R09 | 已接入。sea-weather 覆盖 25 区、分步、读档、切区与风向。 |
+| SEA-WEATHER-R09 | 已接入。sea-weather 覆盖 29 区、分步、读档、切区与风向。 |
 | SEA-WEATHER-R10 | 已接入。visual-sea-weather 检查自动过渡、切区、海雾、船位和夜雨。 |
+
+<a id="fleet"></a>
+## 2026-12-20 · 风浪与船型抗浪
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-WEATHER-R11 | Main 从当地天气计算风浪强度，ShipService 合并船型和器械抗浪值，Boat 应用于航速和摇摆。不同船沿用同一片海面的波高。 |
+
+<a id="voyage"></a>
+## 2026-12-20 · 暴风雨与大风浪
+
+[总设计](../../../GDD_V1.0.md) · [实机验证](../../development/2026-12-20_voyage.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-WEATHER-R12 | WeatherService 以本地预报混合暴风雨强度，气象名称与停航同步。P 页可选暴风雨，恢复自动后回到当地预报。旧档继续用原天气类别和周期种子恢复。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-WEATHER",
+  "from_status": "implemented",
+  "status": "implemented",
+  "code_paths": [
+    "godot/src/weather/weather_service.gd",
+    "godot/src/weather/weather_presenter.gd",
+    "godot/src/debug/sea_weather_page.gd",
+    "godot/src/rendering/daylight_rig.gd"
+  ],
+  "verification": [
+    "sea-weather",
+    "daylight",
+    "visual-voyage"
+  ]
+}
+```
+
+<a id="cape"></a>
+## 2026-12-20 · 东边的风暴和南北大雾
+
+[总设计](../../../GDD_V1.0.md) · [验证记录](../../development/2026-12-20_cape.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-WEATHER-R13 | 29 区气候表、区域切换、旧档天气复原和 P 页均执行同一范围。巨沟不能调晴。大雾 16 米后增强，48 米外遮蔽远景。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-WEATHER",
+  "from_status": "implemented",
+  "status": "implemented",
+  "code_paths": [
+    "godot/src/weather/weather_service.gd",
+    "godot/src/debug/sea_weather_page.gd",
+    "godot/assets/data/weather.json",
+    "godot/shaders/ocean_sky.gdshader",
+    "godot/shaders/sea_rain.gdshader"
+  ],
+  "verification": [
+    "sea-weather",
+    "daylight",
+    "visual-cape"
+  ]
+}
+```
+
+<a id="squall"></a>
+## 2026-12-20 · 船、海面和雨线
+
+[总设计](../../../GDD_V1.0.md) · [验证记录](../../development/2026-12-20_squall.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-WEATHER-R14 | 海面先绘制并写入深度，后绘制的雨体保留深度测试。实机在两个方案各冻结同一帧切换雨体，比较画面下部的雨线变化。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-WEATHER",
+  "from_status": "implemented",
+  "status": "implemented",
+  "code_paths": [
+    "godot/shaders/storm_sky.gdshaderinc"
+  ],
+  "verification": [
+    "visual-cape"
+  ]
+}
+```

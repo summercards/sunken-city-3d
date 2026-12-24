@@ -9,6 +9,13 @@ signal closed
 signal home_changed
 var home_summary: Callable
 var _home_supplies: Label
+var start_measure: Callable
+var estate_query: Callable
+var estate_build: Callable
+var estate_repay: Callable
+var estate_active := false
+var estate_tab: Button
+var estate_page := preload("res://src/building/ui/estate_page.gd").new()
 var home_query: Callable
 var home_command: Callable
 var home_active := false
@@ -29,12 +36,20 @@ var inventory_query: Callable
 var recipe_access: Callable
 var _recipe_hint: Callable
 var _next_note: Label
+var _sketch := preload("res://src/building/ui/harbor_note.gd").new()
 var recipe_buttons: Dictionary={}
 var cards: Dictionary={}
 var counts: Label
 var page_label: Label
 var page:=0
+# Keep the original keys used by the keyboard router and recipe bindings.
+# "all" is now the whole construction section, "decoration" the whole facilities section.
 var category:="all"
+const FACILITY_TABS := ["decoration","living","lamps","utilities"]
+const FACILITY_ORDER := [
+	"cottage_bed","cottage_sofa","cottage_kitchen","cottage_lantern","cottage_paint",
+	"cottage_solar","cottage_purifier","table","stool","oil_lamp"
+]
 var category_buttons: Dictionary={}
 const PER_PAGE:=10
 var _visible_cards: Array[Button]=[]
@@ -75,7 +90,8 @@ func handle_key(event: InputEventKey) -> bool:
 		return true
 	var categories := category_buttons.values().filter(func(item: Button): return item.visible)
 	var rows: Array=[categories,_visible_cards.slice(0,5),_visible_cards.slice(5),[_previous,_next,recipe_buttons.move,recipe_buttons.remove]]
-	if _home_tab.visible: rows.push_front([_home_tab])
+	var tabs := [_home_tab,estate_tab].filter(func(button: Button): return button.visible)
+	if not tabs.is_empty(): rows.push_front(tabs)
 	rows=rows.filter(func(row: Array): return not row.is_empty())
 	for y in rows.size():
 		var x: int=rows[y].find(focus)
@@ -95,7 +111,11 @@ var _book_title: Label
 
 func _ready() -> void:
 	set_meta("cozy_skip",true);size=Vector2(940,700);mouse_filter=Control.MOUSE_FILTER_STOP
-	_book_title = _label("建造手册",Vector2(38,10),40)
+	_book_title = _label("建造手册",Vector2(40,10),40)
+	_book_title.add_theme_color_override("font_color",Color("#275b56"))
+	_sketch.name = "HarborNote"
+	add_child(_sketch)
+	_sketch.setup()
 	_next_note = _label("",Vector2(465,10),19)
 	_next_note.name = "RecipeNote"
 	_next_note.size = Vector2(438,59)
@@ -104,8 +124,8 @@ func _ready() -> void:
 	_next_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_next_note.add_theme_color_override("font_color",Cozy.TEAL.darkened(.34))
 	# HUD owns the single close control and routes it to BuildingController.
-	var labels: Array[String]=["全部","拼接平台","框架结构","生活摆件","种植"]
-	var keys: Array[String]=["all","platform","structure","decoration","planting"]
+	var labels: Array[String]=["建造","设施","平台与码头","墙体与屋顶","种植","室内起居","灯饰与花木","水电与工具"]
+	var keys: Array[String]=["all","decoration","platform","structure","planting","living","lamps","utilities"]
 	for i in labels.size():
 		var key: String=keys[i]
 		var node:=_button(labels[i],Vector2(38+i*178,78),Vector2(168,40))
@@ -120,10 +140,24 @@ func _ready() -> void:
 	page_label=_label("",Vector2(82,642),19);page_label.size=Vector2(150,24);page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var move:=_button("搬移",Vector2(644,637),Vector2(116,36));move.pressed.connect(func(): selected.emit("move"));recipe_buttons.move=move
 	var remove:=_button("拆除",Vector2(774,637),Vector2(130,36));remove.pressed.connect(func(): selected.emit("remove"));recipe_buttons.remove=remove
-	counts=_label("",Vector2(323,643),18)
-	_home_tab = _button("家园培育", Vector2(240,15), Vector2(204,50), self)
+	counts=_label("",Vector2(277,642),18)
+	counts.size = Vector2(365,34)
+	counts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	counts.add_theme_color_override("font_color",Color("#376762"))
+	_home_tab = _button("家园培育", Vector2(240,15), Vector2(137,50), self)
 	_home_tab.name = "HomeTab"
 	_home_tab.pressed.connect(show_home)
+	estate_tab = _button("潮汐小筑图纸", Vector2(388,15), Vector2(176,50), self)
+	estate_tab.name = "EstateTab"
+	(estate_tab.get_theme_stylebox("normal") as StyleBoxFlat).bg_color = Color("#f8cb76")
+	estate_tab.pressed.connect(show_estate)
+	add_child(estate_page)
+	estate_page.setup(self)
+	estate_page.submit.pressed.connect(_review_estate)
+	estate_page.borrow.pressed.connect(_review_estate_borrow)
+	estate_page.repay.pressed.connect(_repay_estate)
+	estate_page.cancel.pressed.connect(_cancel_estate)
+	estate_page.confirm.pressed.connect(_submit_estate)
 	_build_tab = _button("自由建造", Vector2(240,15), Vector2(204,50), self)
 	_build_tab.name = "BuildTab"
 	_build_tab.pressed.connect(_back_from_home)
@@ -157,12 +191,75 @@ func _on_book_visibility() -> void:
 	if not visible:
 		from_notes = false
 		home_active = false
+		estate_active = false
+		estate_page.reset()
 		grove_active = false
 		_grove.hide()
 		_home_message.text = ""
 		set_process(false)
 	else:
 		refresh()
+
+func show_estate() -> void:
+	if not estate_query.is_valid() or home_active or not is_visible_in_tree(): return
+	estate_page.reset()
+	estate_active = true
+	home_active = true
+	refresh()
+	restore_focus()
+
+func _review_estate() -> void:
+	if not estate_active or estate_page.confirming or estate_page.submit.disabled: return
+	if _last_command == Engine.get_process_frames(): return
+	_last_command = Engine.get_process_frames()
+	if estate_page.measuring:
+		if start_measure.is_valid(): start_measure.call()
+		return
+	estate_page.begin_review(false)
+	refresh()
+	if estate_page.confirming: estate_page.cancel.grab_focus()
+	else: restore_focus()
+
+func _review_estate_borrow() -> void:
+	if not estate_active or estate_page.confirming or estate_page.borrow.disabled: return
+	if _last_command == Engine.get_process_frames(): return
+	_last_command = Engine.get_process_frames()
+	estate_page.begin_review(true)
+	refresh()
+	if estate_page.confirming: estate_page.cancel.grab_focus()
+	else: restore_focus()
+
+func _repay_estate() -> void:
+	if not estate_active or estate_page.confirming or estate_page.repay.disabled or not estate_repay.is_valid(): return
+	if _last_command == Engine.get_process_frames(): return
+	_last_command = Engine.get_process_frames()
+	var result: Dictionary = estate_repay.call()
+	if not estate_active: return
+	refresh()
+	estate_page.feedback(result)
+	restore_focus()
+
+func _cancel_estate() -> void:
+	if not estate_active or not estate_page.confirming: return
+	estate_page.reset()
+	refresh()
+	if not estate_page.submit.disabled: estate_page.submit.grab_focus()
+	else: restore_focus()
+
+func _submit_estate() -> void:
+	if not estate_active or not estate_page.confirming: return
+	if _last_command == Engine.get_process_frames(): return
+	_last_command = Engine.get_process_frames()
+	# Re-read the quote before spending. Never accept a different phase silently.
+	refresh()
+	if not estate_page.confirming or estate_page.confirm.disabled: return
+	var borrow_materials: bool = estate_page.borrowing
+	estate_page.reset()
+	var result: Dictionary = estate_build.call(borrow_materials)
+	if not estate_active: return
+	refresh()
+	estate_page.feedback(result)
+	restore_focus()
 
 func show_home() -> void:
 	if not home_query.is_valid() or home_active: return
@@ -175,18 +272,25 @@ func show_home() -> void:
 	restore_focus()
 
 func show_build() -> void:
+	var was_estate := estate_active
+	estate_active = false
 	home_active = false
+	estate_page.reset()
 	refresh()
-	restore_focus()
+	if was_estate and estate_tab.visible: estate_tab.grab_focus()
+	else: restore_focus()
 
 func show_grove(notebook := false) -> void:
-	if not home_active or not grove_query.is_valid(): return
+	if not home_active or estate_active or not grove_query.is_valid(): return
 	from_notes = notebook
 	grove_active = true
 	refresh()
 	restore_focus()
 
 func _back_from_home() -> void:
+	if estate_active and estate_page.confirming:
+		_cancel_estate()
+		return
 	if from_notes and grove_active:
 		return_to_notes.emit()
 		return
@@ -217,6 +321,10 @@ func _submit_grove() -> void:
 
 func _home_buttons() -> Array[Button]:
 	var buttons: Array[Button] = [_build_tab]
+	if estate_active:
+		for action: Button in [estate_page.submit,estate_page.borrow,estate_page.repay,estate_page.cancel,estate_page.confirm]:
+			if action.visible and not action.disabled: buttons.append(action)
+		return buttons
 	if grove_active and not _grove.observe.disabled: buttons.append(_grove.observe)
 	if grove_active and not _grove.submit.disabled: buttons.append(_grove.submit)
 	for i in _home_rows.size():
@@ -323,18 +431,39 @@ func _process(delta: float) -> void:
 	_poll -= delta
 	if _poll > 0: return
 	_poll = 0.5
-	if home_active and is_visible_in_tree(): refresh()
+	if not is_visible_in_tree(): return
+	if home_active: refresh()
+	else: _update_stock()
+
+func _update_stock() -> void:
+	var stock: Dictionary = inventory_query.call() if inventory_query.is_valid() else {}
+	var ready := 0
+	for card in _visible_cards:
+		card.set_stock(stock)
+		if not card.shortage: ready += 1
+	counts.text = "背包 / 所需    ·    本页备齐 %d 款" % ready
+
 func _cost_text(kind: String) -> String:
 	var parts: Array[String]=[]
 	for id in Catalog.RECIPES[kind].cost:
 		parts.append("%s ×%d"%[preload("res://src/inventory/item_db.gd").label(id),Catalog.RECIPES[kind].cost[id]])
 	return "  ".join(parts)
-## Reading order of the combined page: platform, frame, furniture, planting.
+func _section(kind: String) -> String:
+	if Catalog.is_platform(kind): return "platform"
+	if Catalog.role(kind) == "planter": return "planting"
+	if Catalog.category(kind) != Catalog.CATEGORY_DECORATION: return "structure"
+	match kind:
+		"cottage_solar","cottage_purifier","cottage_paint","water_barrel": return "utilities"
+		"cottage_lantern","oil_lamp","lamp_post","windmill","flag","wind_chime","flower_pot": return "lamps"
+		_: return "living"
+
 func _rank(kind: String) -> int:
 	if Catalog.is_platform(kind): return 0
-	if Catalog.category(kind)==Catalog.CATEGORY_STRUCTURE: return 1
-	if Catalog.is_furnishing(kind) and Catalog.role(kind)=="planter": return 3
-	return 2
+	if Catalog.role(kind) == "planter": return 2
+	if Catalog.category(kind) != Catalog.CATEGORY_DECORATION: return 1
+	var index := FACILITY_ORDER.find(kind)
+	return index if index >= 0 else FACILITY_ORDER.size()
+
 func _label(value: String,pos: Vector2,pixels: int,parent: Node=null) -> Label:
 	var node:=Label.new();node.text=value;node.position=pos;node.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	node.add_theme_font_override("font",font);node.add_theme_font_size_override("font_size",pixels)
@@ -368,26 +497,41 @@ func refresh() -> void:
 	var had_focus := home_active and focus != null and is_ancestor_of(focus)
 	var project := str(focus.get_meta("project","")) if had_focus else ""
 	var rows: Array = home_query.call() if home_query.is_valid() else []
-	if rows.is_empty(): home_active = false
+	if rows.is_empty() and not estate_active: home_active = false
 	var report: Dictionary = grove_query.call() if home_active and grove_active and grove_query.is_valid() else {}
 	grove_active = not report.is_empty()
 	_grove.visible = grove_active
-	_book_title.text = "屋顶家书" if grove_active else "建造手册"
+	_book_title.text = "潮汐小筑" if estate_active else ("屋顶家书" if grove_active else "建造手册")
 	_build_tab.text = ("返回笔记" if from_notes else "返回家园培育") if grove_active else "自由建造"
 	_home_tab.visible = not home_active and not rows.is_empty()
 	_build_tab.visible = home_active
+	estate_tab.visible = not home_active and estate_query.is_valid()
+	estate_tab.position.x = 388 if _home_tab.visible else 240
+	var crowded := estate_tab.visible and _home_tab.visible
+	_next_note.position = Vector2(578,3) if crowded else Vector2(445,8)
+	_next_note.size = Vector2(329,70) if crowded else Vector2(459,61)
+	_next_note.max_lines_visible = 3 if crowded else 2
+	_next_note.add_theme_font_size_override("font_size",17 if crowded else 19)
 	_next_note.text = str(_recipe_hint.call()) if not home_active and _recipe_hint.is_valid() else ""
 	_next_note.visible = not _next_note.text.is_empty()
-	if _home_page.visible != (home_active and not grove_active):
-		_home_page.visible = home_active and not grove_active
+	var show_projects := home_active and not grove_active and not estate_active
+	if _home_page.visible != show_projects or estate_page.visible != estate_active:
+		_home_page.visible = show_projects
+		estate_page.visible = estate_active
 		home_changed.emit()
-	set_process(home_active)
+	set_process(visible)
+	queue_redraw()
 	for node in category_buttons.values() + [_previous,_next,page_label,counts,recipe_buttons.move,recipe_buttons.remove]:
 		node.visible = not home_active
 	if home_active:
+		_sketch.hide()
 		for card in _visible_cards: card.hide()
 		_visible_cards.clear()
-		if grove_active:
+		if estate_active:
+			var quote: Dictionary = estate_query.call() if estate_query.is_valid() else {}
+			var stock: Dictionary = inventory_query.call() if inventory_query.is_valid() else {}
+			estate_page.render(quote,stock,estate_build.is_valid())
+		elif grove_active:
 			_grove.render(report)
 		else:
 			_render_home(rows)
@@ -396,27 +540,38 @@ func refresh() -> void:
 		return
 	var groups := {"all":[]}
 	for kind: String in Catalog.RECIPES:
-		var entry: Dictionary=Catalog.RECIPES[kind];cards[kind].hide()
+		cards[kind].hide()
 		if not Catalog.enabled(kind) or recipe_reason(kind) != "": continue
-		# Two content classes: platforms (legacy boards and both rafts) join
-		# edge to edge; frames and loose furniture stand on them.
-		var group: String="platform" if Catalog.is_platform(kind) else str(entry.get("group","planting"))
-		groups.all.append(kind)
+		var group := _section(kind)
+		var section := "decoration" if group in FACILITY_TABS else "all"
+		if not groups.has(section): groups[section]=[]
 		if not groups.has(group): groups[group]=[]
+		groups[section].append(kind)
 		groups[group].append(kind)
+	if not groups.has(category):
+		category = "decoration" if category in FACILITY_TABS and groups.has("decoration") else "all"
+		page = 0
+	var facilities := category in FACILITY_TABS
 	var visible_groups := 0
 	for key in category_buttons:
 		var tab: Button = category_buttons[key]
-		tab.visible = groups.has(key)
-		if tab.visible:
-			tab.position.x = 38 + visible_groups*178
-			visible_groups += 1
-	if not groups.has(category): category="all";page=0
+		var section_tab: bool = key in ["all","decoration"]
+		tab.visible = groups.has(key) and (section_tab or facilities == (key in FACILITY_TABS))
+		if not tab.visible: continue
+		tab.position.x = 38 + visible_groups*178
+		visible_groups += 1
+		var is_selected: bool = key == category or (section_tab and facilities == (key == "decoration"))
+		var pill := tab.get_theme_stylebox("normal") as StyleBoxFlat
+		if section_tab:
+			tab.text = ("建造" if key=="all" else "设施") + "  ·  %d" % groups[key].size()
+			pill.bg_color = Color("#286f65") if is_selected else Color("#bfdcd2")
+		else:
+			pill.bg_color = Cozy.GOLD if is_selected else Color("#f0e3c7")
+		var ink := Color("#fffcef") if section_tab and is_selected else Cozy.INK
+		tab.add_theme_color_override("font_color",ink)
+		tab.add_theme_color_override("font_focus_color",ink)
 	var filtered: Array[String]=[]
 	filtered.assign(groups[category])
-	# "All" reads bottom-up: the platforms come first, then the frames and the
-	# furniture that stand on them. Catalog order alone mixed a raft between
-	# two beds and made the two classes look like three.
 	var ordered: Array=[]
 	for i in filtered.size(): ordered.append({"kind":filtered[i],"rank":_rank(filtered[i]),"order":i})
 	ordered.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
@@ -429,19 +584,29 @@ func refresh() -> void:
 		_visible_cards.append(card)
 		card.image.request_image()
 	page_label.text="%d / %d"%[page+1,pages]
-	counts.text=""
-	for key in category_buttons:
-		var node: Button=category_buttons[key];node.modulate=Color.WHITE if key==category else Color(.83,.83,.75)
+	_update_stock()
+	_sketch.present(_visible_cards.size(),category,page==0)
 	# Repacking temporarily hides every card, including one still allowed.
 	if focus != null and is_ancestor_of(focus) and not focus.has_focus():
 		restore_focus()
 
 func _draw() -> void:
-	var shadow:=StyleBoxFlat.new();shadow.bg_color=Color(.22,.25,.16,.2);shadow.set_corner_radius_all(27)
-	draw_style_box(shadow,Rect2(7,9,940,700))
-	var paper:=StyleBoxFlat.new();paper.bg_color=Color("#e9e5c8");paper.set_corner_radius_all(24);paper.set_border_width_all(2);paper.border_color=Color("#faf6df")
-	draw_style_box(paper,Rect2(0,0,940,700))
-	# Gentle paper grain, generated as vector flecks so it scales with the menu.
-	for i in 180:
-		var point:=Vector2(18+fmod(i*73.7,904),14+fmod(i*127.3,672))
-		draw_circle(point,.7,Color(.69,.67,.42,.10),true,-1,true)
+	# A soft, cloth-backed field book with brass binding rings.
+	var cloth := Cozy.surface(Color("#35786d"),25)
+	cloth.shadow_size=8
+	cloth.shadow_offset=Vector2(1,7)
+	draw_style_box(cloth,Rect2(-6,-4,952,712))
+	draw_style_box(Cozy.surface(Color("#d7b985"),24),Rect2(0,4,940,700))
+	draw_style_box(Cozy.surface(Color("#fff6e2"),23),Rect2(0,0,940,700))
+	draw_line(Vector2(26,21),Vector2(26,680),Color("#ead7b2"),1.5)
+	for i in 9:
+		var y := 50+i*75
+		draw_circle(Vector2(13,y),6,Color("#937657"),true,-1,true)
+		draw_line(Vector2(-7,y+1),Vector2(13,y+1),Color("#b08149"),7,true)
+		draw_line(Vector2(-7,y-1),Vector2(13,y-1),Color("#ffe5a0"),3,true)
+	if not home_active:
+		for x in range(40,895,12):
+			draw_line(Vector2(x,620),Vector2(x+6,620),Color("#d2bc99"),1.7)
+		# A pair of folded leaves by the title.
+		draw_colored_polygon([Vector2(209,44),Vector2(212,32),Vector2(228,24),Vector2(224,39)],Color("#669766"))
+		draw_colored_polygon([Vector2(209,46),Vector2(221,43),Vector2(232,48),Vector2(220,53)],Color("#94b65f"))

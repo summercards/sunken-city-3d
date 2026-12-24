@@ -188,3 +188,19 @@
 | SEA-CROP-PUMPKIN | 南瓜·四阶段 | `godot/scenes/crops/pumpkin.tscn` |
 
 主记录在 [crops 分账本](ledgers/crops.json)，不在 `scenes.json`。每品种 4 个阶段 GLB，合计 12 个，单个阶段整格 ≤900 三角面（实测 336–780）。
+
+## 外海观赏动物
+
+[分区和出没条件](../../docs/features/ambient/spec.md#外海航行的可见物种) · [功能账本](../../docs/features/ambient/ledger.md) · [按航段调度](../../godot/src/ambient/pelagic_life.gd)
+
+这批动物只供观赏，不进入钓鱼、捕获、掉落或战斗结算。六种外海程序资产登记为水面动物装饰，按 `decoration/animals` 维护。调整其中一种动物时，按下表的变体键找到共享造型中的相应轮廓。清单记录来源、版本、依赖和验收入口。家园的巡游鲸和原有鱼群继续沿用各自的资产。
+
+| 观赏对象 | 变体键 | 资产清单 |
+|---|---|---|
+| 飞鱼 | `fish` | [SEA-DECO-ANIMAL-FLYING-FISH](manifests/pelagic/sea-deco-animal-flying-fish.json) |
+| 抹香鲸 | `whale` | [SEA-DECO-ANIMAL-SPERM-WHALE](manifests/pelagic/sea-deco-animal-sperm-whale.json) |
+| 海豚 | `dolphin` | [SEA-DECO-ANIMAL-DOLPHIN](manifests/pelagic/sea-deco-animal-dolphin.json) |
+| 鲨鱼 | `shark` | [SEA-DECO-ANIMAL-SHARK](manifests/pelagic/sea-deco-animal-shark.json) |
+| 银色鱼群 | `silver` | [SEA-DECO-ANIMAL-SILVER-SHOAL](manifests/pelagic/sea-deco-animal-silver-shoal.json) |
+| 风暴章鱼触手 | `arm` | [SEA-DECO-ANIMAL-STORM-ARMS](manifests/pelagic/sea-deco-animal-storm-arms.json) |
+| 鸥、燕鸥、海燕 | `gull`、`tern`、`petrel` | 复用 [SEA-DECO-ANIMAL-BIRD](manifests/scene_components/sea-deco-animal-bird.json) |

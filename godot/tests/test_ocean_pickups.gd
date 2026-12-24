@@ -153,6 +153,8 @@ func run() -> void:
 	main._update_pickup_progress(0.1)
 	check(main._pick_phase==main.PICK_PHASE_IDLE and not main.pickup_progress.bar.visible,"daily replacement cancels gathering of retired target")
 	# 从北向转向东侧浮木。固定步长推进手划、松桨滑行和停船打捞。
+	# (400,400) 的外海用二级帆舟，保留木舟的船速与未安装绞盘的打捞距离。
+	economy.ship.from_dict({"ship_level": 2})
 	sync(3,7)
 	main.actor_controller.restore_pose({"mode":1})
 	var boat = main.boat

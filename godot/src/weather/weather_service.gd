@@ -6,15 +6,16 @@ const KINDS := ["clear", "cloudy", "rain"]
 const LABELS := {"clear":"晴", "cloudy":"多云", "rain":"雨"}
 const SNAPSHOT_VERSION := 2
 const HOME := "home_seabed"
-const TYPES := ["clear", "cloudy", "fog", "rain", "gale"]
-const NAMES := {"clear":"晴", "cloudy":"多云", "fog":"海雾", "rain":"阵雨", "gale":"大风浪"}
-const FIELDS := ["swell", "wind", "rain", "cloud", "mist"]
+const TYPES := ["clear", "cloudy", "fog", "rain", "gale", "tempest"]
+const NAMES := {"clear":"晴", "cloudy":"多云", "fog":"海雾", "rain":"阵雨", "gale":"大风浪", "tempest":"暴风雨"}
+const FIELDS := ["swell", "wind", "rain", "cloud", "mist", "tempest"]
 const PRESETS := {
-	"clear":  [0.15, 0.20, 0.00, 0.00, 0.00],
-	"cloudy": [0.30, 0.32, 0.00, 0.65, 0.10],
-	"fog":    [0.20, 0.14, 0.00, 0.75, 0.88],
-	"rain":   [0.48, 0.59, 1.00, 0.92, 0.30],
-	"gale":   [0.86, 0.92, 0.38, 1.00, 0.42],
+	"clear":   [0.15, 0.20, 0.00, 0.00, 0.00, 0.0],
+	"cloudy":  [0.30, 0.32, 0.00, 0.65, 0.10, 0.0],
+	"fog":     [0.20, 0.14, 0.00, 0.75, 0.88, 0.0],
+	"rain":    [0.48, 0.59, 1.00, 0.92, 0.30, 0.0],
+	"gale":    [0.86, 0.92, 0.38, 1.00, 0.42, 0.0],
+	"tempest": [1.00, 1.00, 1.00, 1.00, 0.70, 1.0],
 }
 var kind := "clear"
 var remaining := 240.0
@@ -56,11 +57,19 @@ func configure(config: Dictionary) -> void:
 	_blend_start.clear()
 	_refresh(fixed_kind if fixed else "clear")
 
+func tempest_chance() -> int:
+	if not _regions.has(region): return 0
+	return int(_regions[region].weights[TYPES.find("tempest")])
+
+func dense_fog_area() -> bool:
+	return bool(_regions.get(region,{}).get("dense_fog",false))
+
 func preset(name: String) -> Dictionary:
 	if not PRESETS.has(name): return {}
 	var values := {}
 	for i in FIELDS.size():
 		values[FIELDS[i]] = PRESETS[name][i]
+	if name == "fog" and dense_fog_area(): values.mist = 1.0
 	return values
 
 func _next_seed(value: int) -> int:
@@ -78,7 +87,7 @@ func _forecast(seed_id: int) -> Dictionary:
 	random.seed = (seed_id << 32) | region.hash()
 	var ticket := random.randi_range(0, 99)
 	var weather := "clear"
-	for i in TYPES.size():
+	for i in mini(TYPES.size(), climate.weights.size()):
 		ticket -= int(climate.weights[i])
 		if ticket < 0:
 			weather = TYPES[i]
@@ -86,8 +95,8 @@ func _forecast(seed_id: int) -> Dictionary:
 	# 在新旅程开头保留阳光小屋的晴天。外海第一周期仍有各自的天气。
 	if region == HOME and seed_id == _initial_seed: weather = "clear"
 	var result := preset(weather)
-	result.label = NAMES[weather]
-	result.kind = "cloudy" if weather in ["fog", "gale"] else weather
+	result.label = "大雾" if weather == "fog" and dense_fog_area() else NAMES[weather]
+	result.kind = _category(weather)
 	result.swell = minf(1.0, result.swell * float(climate.swell))
 	result.wind = minf(1.0, result.wind * float(climate.wind))
 	var bearing := float(climate.bearing) + random.randf_range(-24.0, 24.0)
@@ -105,7 +114,7 @@ func _refresh(fallback: String) -> void:
 
 func _restore_forecast(saved: String) -> void:
 	_refresh(saved)
-	if _current.kind != saved:
+	if _current.kind != saved and tempest_chance() != 100:
 		_current = _classic(saved)
 		kind = saved
 
@@ -120,6 +129,8 @@ func set_region(source: String, immediate := false) -> void:
 		return
 	_begin_blend(0.0 if immediate else _crossing_seconds)
 	region = next
+	if tempest_chance() == 100 or (_manual.get("tempest",0.0) > 0.0 and tempest_chance() == 0):
+		_manual.clear()
 	if not saved.is_empty():
 		_restore_forecast(saved)
 		return # from_dict 已发出过一次 changed。
@@ -157,7 +168,7 @@ func tick(delta: float) -> void:
 
 ## 兼容旧命令：立即切换到指定类型并重置周期，清除面板的临时覆盖。
 func set_weather(next: String) -> bool:
-	if not next in KINDS: return false
+	if not next in KINDS or tempest_chance() == 100: return false
 	_restored_kind = ""
 	_manual.clear()
 	_blend_start.clear()
@@ -167,6 +178,8 @@ func set_weather(next: String) -> bool:
 	return true
 
 func override_conditions(values: Dictionary) -> void:
+	if tempest_chance() == 100: return
+	if tempest_chance() == 0 and float(values.get("tempest",0.0)) > 0.0: return
 	var settings := {}
 	for key in FIELDS:
 		var value: Variant = values.get(key)
@@ -178,13 +191,20 @@ func override_conditions(values: Dictionary) -> void:
 	if settings == _manual: return
 	_restored_kind = ""
 	# 进入或离开手调时渐变一秒。拖动中从当前值线性跟随，避免每帧都从零速度起步。
-	var dragging := not _manual.is_empty() and not settings.is_empty()
+	var dragging: bool = not _manual.is_empty() and not settings.is_empty() \
+		and _manual.get("tempest", 0.0) == settings.get("tempest", 0.0)
 	_begin_blend(0.1 if dragging else 1.0)
 	_dragging = dragging
 	_manual = settings
 	_notify()
 
+## 存档、居民与日照仍用旧三类。暴风雨由地区与周期种子复现。
+func _category(weather: String) -> String:
+	if weather == "tempest": return "rain"
+	return "cloudy" if weather in ["fog", "gale"] else weather
+
 func _manual_name(values: Dictionary) -> String:
+	if values.tempest >= 0.5: return "tempest"
 	if values.wind >= 0.8 or values.swell >= 0.8: return "gale"
 	if values.rain >= 0.1: return "rain"
 	if values.mist >= 0.55: return "fog"
@@ -207,11 +227,23 @@ func query() -> Dictionary:
 	if not _manual.is_empty():
 		state.merge(_manual, true)
 		var name := _manual_name(state)
-		state.label = NAMES[name]
-		state.kind = "cloudy" if name in ["fog", "gale"] else name
+		state.label = "大雾" if name=="fog" and dense_fog_area() and state.mist >= 0.95 else NAMES[name]
+		state.kind = _category(name)
 	if not _blend_start.is_empty():
 		var t := _blend_elapsed / _blend_seconds
 		state = _mix(_blend_start, state, t if _dragging else smoothstep(0.0, 1.0, t))
+	# Keep five seconds of visual blending while respecting the chart at the exact boundary.
+	var chance := tempest_chance()
+	state.front = state.tempest
+	if chance == 100: state.tempest = 1.0
+	elif chance == 0: state.tempest = 0.0
+	state.tempest_chance = chance
+	state.dense_fog_area = dense_fog_area()
+	# 预报过渡期间，暴风雨名称与航行限制同时生效或解除。
+	if state.tempest >= 0.5:
+		state.label = NAMES.tempest
+	elif state.label == NAMES.tempest:
+		state.label = NAMES[_manual_name(state)]
 	state.remaining = remaining
 	state.region = region
 	state.manual = not _manual.is_empty()

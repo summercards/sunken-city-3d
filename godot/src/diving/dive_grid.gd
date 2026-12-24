@@ -3,11 +3,11 @@ extends RefCounted
 const CELL_M := 50
 const ORIGIN := Vector2(-150, -150)
 const CENTER := Vector2(6.158, 1.813)
-const REGIONS := {"home_seabed": Rect2i(2, 3, 2, 2)}
+const REGIONS := {"home_seabed": Rect2i(-3, -3, 12, 12)}
 const ENTRY := Rect2(-24, 18, 48, 32)
 const DIRECTIONS := ["n", "ne", "e", "se", "s", "sw", "w", "nw"]
-const AXIS_RADII := [300, 600, 850, 1000, 1500]
-const CROSS_RADII := [300, 850, 1500]
+const AXIS_RADII := [300, 800, 1150, 1550, 2200]
+const CROSS_RADII := [300, 1150, 1550, 2200]
 # A float32 world position can be a fraction of a millimetre off the exact chart line.
 const DISTANCE_EPS := 0.0002
 const ANGLE_EPS := 0.00002
@@ -45,27 +45,79 @@ static func _sectors() -> Array[Dictionary]:
 
 static var _chart := _sectors()
 
+## 50 米大格归属：与 sea_grid.json / build_grid.py 同一判格规则。
+## 大格与 2200 米圆有交才入图；A1–F6 固定家园；其余按格心方位角与半径归区；
+## 300 米内、家园外的格心归该方向第一段；圆外边界格归该方向最外段。
+static func zone_for_cell(cell: Vector2i) -> String:
+	var cx := ORIGIN.x + (float(cell.x) + 0.5) * CELL_M
+	var cz := ORIGIN.y + (float(cell.y) + 0.5) * CELL_M
+	var dx := cx - CENTER.x
+	var dz := cz - CENTER.y
+	var radius := sqrt(dx * dx + dz * dz)
+	var x0 := ORIGIN.x + float(cell.x) * CELL_M
+	var z0 := ORIGIN.y + float(cell.y) * CELL_M
+	var px := clampf(CENTER.x, x0, x0 + CELL_M)
+	var pz := clampf(CENTER.y, z0, z0 + CELL_M)
+	if sqrt((px - CENTER.x) * (px - CENTER.x) + (pz - CENTER.y) * (pz - CENTER.y)) > float(AXIS_RADII[-1]) + 0.000001:
+		return ""
+	if radius <= 300.0 + DISTANCE_EPS:
+		return "home_seabed"
+	var angle := fposmod(rad_to_deg(atan2(dx, -dz)) + 25.0, 360.0)
+	var sector := _sector_for_angle(angle)
+	if sector.is_empty(): return ""
+	var outer := float(sector.radius[1])
+	if radius > float(AXIS_RADII[-1]):
+		var best: Dictionary = sector
+		for candidate: Dictionary in _chart:
+			if angle >= float(candidate.start) and angle < float(candidate.start) + float(candidate.width):
+				if float(candidate.radius[1]) > float(best.radius[1]): best = candidate
+		return str(best.source)
+	if radius <= 300.0:
+		return str(sector.source)
+	if not (radius > float(sector.radius[0]) and radius <= outer):
+		for candidate: Dictionary in _chart:
+			if angle >= float(candidate.start) and angle < float(candidate.start) + float(candidate.width):
+				if radius > float(candidate.radius[0]) and radius <= float(candidate.radius[1]):
+					return str(candidate.source)
+	return str(sector.source)
+
+static func _sector_for_angle(angle: float) -> Dictionary:
+	for sector: Dictionary in _chart:
+		if angle >= float(sector.start) and angle < float(sector.start) + float(sector.width):
+			return sector
+	return {}
+
 static func resolve(surface_point: Vector3) -> Dictionary:
 	if not surface_point.is_finite(): return {}
 	var point := Vector2(surface_point.x, surface_point.z)
+	var cell := chart_cell(point)
+	if point.distance_to(CENTER) <= 300.0 + DISTANCE_EPS:
+		return {"source": "home_seabed", "cell": cell, "bounds": world_rect(Rect2i(cell, Vector2i.ONE)), "point": point}
+	var source := zone_for_cell(cell)
+	if source == "home_seabed":
+		var ang0 := fposmod(rad_to_deg(atan2(point.x - CENTER.x, -(point.y - CENTER.y))) + 25.0, 360.0)
+		source = str(_sector_for_angle(ang0).get("source", ""))
+	if source.is_empty(): return {}
+	if source == "home_seabed":
+		return {"source": source, "cell": cell, "bounds": world_rect(Rect2i(cell, Vector2i.ONE)), "point": point}
 	var dx := point.x - CENTER.x
 	var dz := point.y - CENTER.y
 	var radius := sqrt(dx * dx + dz * dz)
-	if radius > 1500.0 + DISTANCE_EPS: return {}
-	var cell := chart_cell(point)
-	if REGIONS.home_seabed.has_point(cell):
-		return {"source": "home_seabed", "cell": cell, "bounds": world_rect(Rect2i(cell, Vector2i.ONE)), "point": point}
-	if radius <= 300.0 + DISTANCE_EPS: return {}
 	var angle := fposmod(rad_to_deg(atan2(dx, -dz)) + 25.0, 360.0)
 	if absf(angle - roundf(angle)) < ANGLE_EPS: angle = fposmod(roundf(angle), 360.0)
-	for sector: Dictionary in _chart:
-		if angle < sector.start or angle >= sector.start + sector.width: continue
-		var near_m: float = sector.radius[0]
-		var far_m: float = sector.radius[1]
-		if radius <= near_m + DISTANCE_EPS or radius > far_m + DISTANCE_EPS: continue
-		var uv := Vector2((angle - sector.start) / sector.width, clampf(inverse_lerp(near_m, far_m, radius), 0, 1))
-		return {"source": sector.source, "cell": cell, "bounds": ENTRY, "point": ENTRY.position + ENTRY.size * uv}
-	return {}
+	var sector: Dictionary = {}
+	for candidate: Dictionary in _chart:
+		if candidate.source == source:
+			sector = candidate
+			break
+	if sector.is_empty(): return {}
+	var near_m: float = sector.radius[0]
+	var far_m: float = sector.radius[1]
+	var rel := fposmod(angle - float(sector.start) + 180.0, 360.0) - 180.0
+	var u := clampf(rel / float(sector.width), 0.0, 1.0)
+	var v := clampf(inverse_lerp(near_m, far_m, radius), 0.0, 1.0)
+	var uv := Vector2(u, v)
+	return {"source": sector.source, "cell": cell, "bounds": ENTRY, "point": ENTRY.position + ENTRY.size * uv}
 
 static func atlas_index() -> Dictionary:
 	var tiles: Rect2i = REGIONS.home_seabed

@@ -24,6 +24,7 @@ var categories: Dictionary = {}
 var failure_labels: Array[String] = []
 var report: Dictionary = {}
 var wall_candidate: Dictionary = {}
+var wall_candidates: Array[Dictionary] = []
 var bridge_samples: Array = []
 var verified_starts: Array[Vector3] = []
 
@@ -514,6 +515,7 @@ func test_wall_axis(key: String, axis: Vector3) -> void:
 	blocked_case(key, selected)
 	if wall_candidate.is_empty():
 		wall_candidate = selected
+	wall_candidates.append(selected)
 
 
 func rejected_position_case(key: String, position: Vector3, reason: String) -> void:
@@ -609,42 +611,47 @@ func test_position_entry() -> void:
 func test_wall_slide() -> void:
 	var key := "wall_diagonal_slide"
 	category(key)
-	if wall_candidate.is_empty():
+	if wall_candidates.is_empty():
 		check(false, key + "：无墙面样本")
 		return
-	var normal: Vector3 = wall_candidate["normal"]
-	var tangent := Vector3.UP.cross(normal).normalized()
-	for side in [1.0, -1.0]:
-		var start: Vector3 = wall_candidate["start"]
-		var near: Vector3 = wall_candidate["point"] + normal * (support(capsule, normal) + 0.04)
-		var lateral: Vector3 = tangent * float(side) * 1.2
-		if not empty_at(capsule, near) or not empty_at(capsule, near + lateral):
-			reject(key, "贴墙滑移端点非净空")
-			continue
-		var clear_path := cast(capsule, near, lateral)
-		if clear_path.size() != 2 or clear_path[0] < 0.999:
-			reject(key, "贴墙切线另有物体")
-			continue
-		check(empty_at(capsule, start), key + "：起点胶囊无重叠")
-		scene.call("set_viewer_position", start)
-		var requested: Vector3 = -normal * 3.0 + lateral
-		var first := cast(capsule, start, requested)
-		check(first.size() == 2 and first[0] < 1.0, key + "：斜向直扫实际命中墙")
-		var moved: Vector3 = scene.call("move_viewer", requested)
-		var signed_plane := (viewer.global_position - (wall_candidate["point"] as Vector3)).dot(normal)
-		var along := moved.dot(tangent * side)
-		var blocked := signed_plane >= support(capsule, normal) - TOLERANCE
-		category(key)["tested"] += 1
-		category(key)["blocked"] += int(blocked)
-		check(blocked, key + "：斜滑仍在首面外侧")
-		check(along > 0.9 and absf(moved.y) < 0.05, key + "：实际保留水平切向位移而非完全卡住")
-		remember_source(key, str(wall_candidate["source_path"]))
-		category(key)["cases"].append({"start": vector_data(start), "requested": vector_data(requested),
-			"moved": vector_data(moved), "signed_plane": signed_plane, "tangent_distance": along,
-			"source_path": wall_candidate["source_path"]})
-		return
+	for wc in wall_candidates:
+		wall_candidate = wc
+		var normal: Vector3 = wall_candidate["normal"]
+		var tangent := Vector3.UP.cross(normal).normalized()
+		for side in [1.0, -1.0]:
+			var start: Vector3 = wall_candidate["start"]
+			var near: Vector3 = wall_candidate["point"] + normal * (support(capsule, normal) + 0.04)
+			var lateral: Vector3 = tangent * float(side) * 1.2
+			if not empty_at(capsule, near) or not empty_at(capsule, near + lateral):
+				reject(key, "贴墙滑移端点非净空")
+				continue
+			var wall_span := ray(near + lateral, near + lateral - normal * (support(capsule, normal) + 0.25))
+			if wall_span.is_empty() or wall_span.get("collider") != wall_candidate["body"] or (wall_span["normal"] as Vector3).dot(normal) < 0.999:
+				reject(key, "切线终点超出同源连续墙面（裂口或转角边缘）")
+				continue
+			var clear_path := cast(capsule, near, lateral)
+			if clear_path.size() != 2 or clear_path[0] < 0.999:
+				reject(key, "贴墙切线另有物体")
+				continue
+			check(empty_at(capsule, start), key + "：起点胶囊无重叠")
+			scene.call("set_viewer_position", start)
+			var requested: Vector3 = -normal * 3.0 + lateral
+			var first := cast(capsule, start, requested)
+			check(first.size() == 2 and first[0] < 1.0, key + "：斜向直扫实际命中墙")
+			var moved: Vector3 = scene.call("move_viewer", requested)
+			var signed_plane := (viewer.global_position - (wall_candidate["point"] as Vector3)).dot(normal)
+			var along := moved.dot(tangent * side)
+			var blocked := signed_plane >= support(capsule, normal) - TOLERANCE
+			category(key)["tested"] += 1
+			category(key)["blocked"] += int(blocked)
+			check(blocked, key + "：斜滑仍在首面外侧")
+			check(along > 0.9 and absf(moved.y) < 0.05, key + "：实际保留水平切向位移而非完全卡住")
+			remember_source(key, str(wall_candidate["source_path"]))
+			category(key)["cases"].append({"start": vector_data(start), "requested": vector_data(requested),
+				"moved": vector_data(moved), "signed_plane": signed_plane, "tangent_distance": along,
+				"source_path": wall_candidate["source_path"]})
+			return
 	check(false, key + "：两侧均无可复现滑移通道")
-
 
 func free_move(key: String, start: Vector3, motion: Vector3, source_path: String) -> bool:
 	if not in_viewer_bounds(start) or not in_viewer_bounds(start + motion):

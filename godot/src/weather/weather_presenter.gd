@@ -21,6 +21,7 @@ var volume: MultiMeshInstance3D
 var _rain_mat: ShaderMaterial
 var _drift := Vector3.ZERO
 var _breeze := Vector2.ZERO
+var _tempest := 0.0
 var daylight := 1.0
 var rain := 0.0
 var clouds := 0.0
@@ -54,6 +55,9 @@ func mount_surface(host: Node3D, level: float) -> void:
 		mesh.set_instance_transform(i, Transform3D.IDENTITY)
 	volume.multimesh = mesh
 	_rain_mat = ShaderMaterial.new()
+	# Both sea materials draw at 2 and write the closest displaced surface.
+	# Render rain afterward, with hardware depth testing against hull and waves.
+	_rain_mat.render_priority = 4
 	_rain_mat.shader = preload("res://shaders/sea_rain.gdshader")
 	_rain_mat.set_shader_parameter("sea_level", level)
 	volume.material_override = _rain_mat
@@ -64,7 +68,7 @@ func advance_time(delta: float) -> void:
 	_external_time = true
 	elapsed += delta
 	if _rain_active and is_instance_valid(volume):
-		_drift += Vector3(_breeze.x, -15.0, _breeze.y) * delta
+		_drift += Vector3(_breeze.x, -15.0 - 6.0 * _tempest, _breeze.y) * delta
 		_drift = _drift.posmodv(Vector3(50, 46, 50))
 		_rain_mat.set_shader_parameter("drift", _drift)
 
@@ -74,6 +78,7 @@ func present(clock: Dictionary, weather: Dictionary, underwater: bool, simulatio
 	var next_submerged := underwater
 	var was_visible := _rain_active and not submerged
 	rain = next_rain
+	_tempest = clampf(float(weather.get("tempest", 0.0)), 0.0, 1.0)
 	clouds = float(weather.cloud)
 	submerged = next_submerged
 	var rain_visible := rain > 0.0 and not submerged
@@ -84,10 +89,12 @@ func present(clock: Dictionary, weather: Dictionary, underwater: bool, simulatio
 		volume.visible = rain_visible
 		if rain_visible:
 			var direction: Vector2 = weather.get("wind_dir", Vector2.LEFT)
-			_breeze = direction * (float(weather.get("wind", 0.3)) * 10.0)
+			_breeze = direction * (float(weather.get("wind", 0.3)) * (10.0 + 6.0 * _tempest))
+			_rain_mat.set_shader_parameter("tempest", _tempest)
 			_rain_mat.set_shader_parameter("density", rain)
 			_rain_mat.set_shader_parameter("breeze", _breeze)
-			_rain_mat.set_shader_parameter("light_level", clampf(daylight, 0.0, 1.0))
+			# 暴雨里只保留微弱的冷色反光，近景雨线不遮住掌舵人。
+			_rain_mat.set_shader_parameter("light_level", clampf(daylight, 0.0, 1.0) * (1.0 - 0.78 * _tempest))
 		return
 	set_process(rain_visible)
 	if was_visible != rain_visible:

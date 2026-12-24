@@ -4,14 +4,17 @@ extends Node3D
 ## 水面 = 上街面(−18.412558) + 120 m。这个值让 119.32 m 的最高塔顶落在水面下 0.68 m，
 ## 于是「海面到底部 120 m」和「最高处贴着水面下方」两件事同时成立。
 @export var water_level := 101.587442
-@export var city_bounds := Rect2(-120,-120,240,240)
+@export var city_bounds := Rect2(-300,-300,600,600)
 @export var terrain_bounds := Rect2(-512,-512,1024,1024)
 @export_category("Local depth contract")
 ## Collision runtime keeps a 0.8m capsule clearance above this terrain reference.
 @export var lowest_seabed_y := -19.212558
+@export var outer_lowest_seabed_y := -49.212558
 @export var viewer_min_y := -18.412558
+@export var outer_viewer_min_y := -48.412558
 ## 2026-11-08 第二轮：水面再抬到 101.587442，上街面到水面变成 120 米整。
 @export var target_depth_m := 120.0
+@export var outer_target_depth_m := 150.0
 @export var viewer_floor_clearance := 0.8
 var grounding_results: Array = []
 var _surfaces: Array = []
@@ -352,7 +355,7 @@ func _build_surface_index() -> void:
 	var base := get_node_or_null("ExistingModels/SolarCabinBase")
 	if base == null:
 		base = get_node_or_null("ExistingModels/SolarCabinBase2")
-	for owner_node in [$ExistingModels/SunkenCity, base]:
+	for owner_node in [$ExistingModels/SunkenCity, get_node_or_null("ExistingModels/OuterCity"), base]:
 		if owner_node == null: continue
 		for raw in owner_node.find_children("*","MeshInstance3D",true,false):
 			var mi := raw as MeshInstance3D
@@ -550,8 +553,17 @@ func dive_route(dest: Vector3) -> Array:
 			return [waypoint, dest]
 	return []
 
+func viewer_floor_at(x: float, z: float) -> float:
+	var col := Vector2(x, z)
+	if not city_bounds.has_point(col):
+		return viewer_min_y
+	var r := col.distance_to(Vector2(6.158, 1.813))
+	if r > 300.0:
+		return viewer_min_y
+	return lerpf(viewer_min_y, outer_viewer_min_y, smoothstep(125.0, 235.0, r))
+
 func _dive_point_in_bounds(point: Vector3) -> bool:
-	return point.y >= viewer_min_y - 0.0001 and point.y <= water_level - 0.82 \
+	return point.y >= viewer_floor_at(point.x, point.z) - 0.0001 and point.y <= water_level - 0.82 \
 		and terrain_bounds.has_point(Vector2(point.x, point.z))
 
 func _dive_segment_clear(start: Vector3, end: Vector3) -> bool:
@@ -687,7 +699,7 @@ func _entry_spot(surface_point: Vector3) -> Vector3:
 			var angle := TAU*float(step)/12.0
 			var column := Vector2(surface_point.x,surface_point.z)+Vector2(cos(angle),sin(angle))*float(radius)
 			if not _entry_column_allowed(column): continue
-			var road := surface_height(column.x,column.y,entry_street_y,9.0,9.0)
+			var road := surface_height(column.x,column.y,entry_street_y,9.0,46.0)
 			if not is_finite(road) or road > -8.0: continue
 			# 楼层之间：比路面高 6~12 米，低于屋顶，视线正好平着看街道两侧。
 			for rise in [12.0,10.0,8.0,6.0]:
@@ -729,7 +741,7 @@ func _entry_spot(surface_point: Vector3) -> Vector3:
 			var angle := TAU*float(step)/12.0
 			var column := Vector2(surface_point.x,surface_point.z)+Vector2(cos(angle),sin(angle))*float(radius)
 			if not _entry_column_allowed(column): continue
-			var road := surface_height(column.x,column.y,entry_street_y,9.0,9.0)
+			var road := surface_height(column.x,column.y,entry_street_y,9.0,46.0)
 			var fallback_y := road + entry_rise if is_finite(road) else entry_street_y + entry_rise
 			var candidate := Vector3(column.x,fallback_y,column.y)
 			if candidate.y > water_level-float(entry_drop): continue

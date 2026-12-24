@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/building/kit_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/building_kit/cottage_solar/cottage_solar.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="Panel"]
+size = Vector3(2.37, 0.526, 1.46)
+
+[sub_resource type="BoxShape3D" id="Collector"]
+size = Vector3(2.39, 0.114, 1.63)
+
+[node name="cottage_solar" type="Node3D"]
+script = ExtResource("1")
+content_id = "cottage_solar"
+metadata/water_layer = "none"
+metadata/water_layer_role = "none"
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="SurfaceCollision" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Panel" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(0, 0.263, 0)
+shape = SubResource("Panel")
+
+[node name="Collector" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(0, 0.708, 0)
+rotation = Vector3(0.514, 0, 0)
+shape = SubResource("Collector")

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tideward/v7.glb" id="mesh"]
+[ext_resource type="Material" path="res://assets/models/tideward/enamel.tres" id="paint"]
+
+[node name="sheared_corner_ruin" type="Node3D"]
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+metadata/building_class = "underwater"
+metadata/water_layer = "submerged"
+metadata/theme = "ruin"
+metadata/sealed_interior = true
+
+[node name="Visual" parent="." instance=ExtResource("mesh")]
+
+[node name="v7" parent="Visual" index="0"]
+surface_material_override/0 = ExtResource("paint")
+
+[editable path="Visual"]

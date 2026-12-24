@@ -71,6 +71,14 @@ func spend(action: String) -> String:
 		return ""
 	var blocked := reason(action)
 	if blocked != "": return blocked
+	return _debit(cost)
+
+func spend_return(points: int) -> String:
+	if points<=0: return ""
+	if is_empty(): return "体力不足"
+	return _debit(float(points))
+
+func _debit(cost: float) -> String:
 	generation += 1
 	current = maxf(0.0, current - cost)
 	changed.emit(current, maximum)
@@ -93,6 +101,16 @@ func refill() -> void:
 	current = maximum
 	_tired_sent = false
 	changed.emit(current, maximum)
+
+## 船上吃一份果蔬。力竭后沿用过夜流程，不提前清除半体力惩罚。
+func have_meal(points: int) -> float:
+	if points <= 0 or current <= 0.0 or current >= maximum: return 0.0
+	var gain := minf(float(points), maximum - current)
+	generation += 1
+	current += gain
+	if ratio() > TIRED_RATIO: _tired_sent = false
+	changed.emit(current, maximum)
+	return gain
 
 func _check_thresholds() -> void:
 	if not _tired_sent and current > 0.0 and ratio() <= TIRED_RATIO:

@@ -19,7 +19,7 @@ def shade(obj):
             for d in dirs:
                 hit=tree.ray_cast(pt,d,2.4)[3]
                 if hit!=None:occ+=1/(1+hit*2)
-            k=max(.32,1-occ/len(dirs)*.95)
+            k=max(.58,1-occ/len(dirs)*.55)
             data.extend((k,k,k,1.))
     cols.data.foreach_set('color',data)
 

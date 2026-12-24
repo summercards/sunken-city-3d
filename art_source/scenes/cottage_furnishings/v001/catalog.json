@@ -1,0 +1,337 @@
+[
+  {
+    "id": "cottage_bed",
+    "name": "海风单人床",
+    "asset_id": "SEA-KIT-COTTAGE-BED",
+    "family": "bed",
+    "footprint": [
+      1.32,
+      2.2
+    ],
+    "height": 1.1,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        1.32,
+        2.2,
+        1.1
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "床头朝 -Z，床单高 0.56m，藤编床头和海浪色条纹毯"
+    },
+    "bounds_blender": {
+      "min": [
+        -0.66,
+        -1.1,
+        0.0
+      ],
+      "max": [
+        0.66,
+        1.1,
+        1.0988
+      ]
+    },
+    "triangles": 7116,
+    "materials": [
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 8,
+    "geometry_hash": "5030ea7d066acd28a884dcdbff7f1f63815bf7f75f8ce81a60a5ca48033326f5",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  },
+  {
+    "id": "cottage_sofa",
+    "name": "海湾藤编沙发",
+    "asset_id": "SEA-KIT-COTTAGE-SOFA",
+    "family": "sofa",
+    "footprint": [
+      2.4,
+      1.0
+    ],
+    "height": 1.08,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        2.4,
+        1.0,
+        1.08
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "坐面高 .45m，座心深度 +.10m，珊瑚刺绣靠枕"
+    },
+    "bounds_blender": {
+      "min": [
+        -1.2,
+        -0.5,
+        0.0
+      ],
+      "max": [
+        1.2,
+        0.4925,
+        1.07898
+      ]
+    },
+    "triangles": 6636,
+    "materials": [
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 6,
+    "geometry_hash": "063c41589cd821191695a0aefe3839c26131408759152aaf3ec40f4738495661",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  },
+  {
+    "id": "cottage_kitchen",
+    "name": "海盐小厨房",
+    "asset_id": "SEA-KIT-COTTAGE-KITCHEN",
+    "family": "kitchen",
+    "footprint": [
+      2.8,
+      1.0
+    ],
+    "height": 1.86,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        2.8,
+        1.0,
+        1.86
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "台面高 .9m，双门柜、水槽、炉灶和调料架"
+    },
+    "bounds_blender": {
+      "min": [
+        -1.4,
+        -0.5,
+        0.0
+      ],
+      "max": [
+        1.4,
+        0.5,
+        1.86
+      ]
+    },
+    "triangles": 8332,
+    "materials": [
+      "SEA_Gloss",
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 11,
+    "geometry_hash": "b822c59ffcd5b996ffe9e87062c0f6cc8b742e67d4573c10e0518d1d4bc6d41c",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  },
+  {
+    "id": "cottage_lantern",
+    "name": "黄铜航海提灯",
+    "asset_id": "SEA-KIT-COTTAGE-LANTERN",
+    "family": "lantern",
+    "footprint": [
+      0.46,
+      0.46
+    ],
+    "height": 0.76,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        0.46,
+        0.46,
+        0.76
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "灯芯中心 .34m，独立发光几何"
+    },
+    "bounds_blender": {
+      "min": [
+        -0.23,
+        -0.23,
+        -0.0
+      ],
+      "max": [
+        0.23,
+        0.23,
+        0.75887
+      ]
+    },
+    "triangles": 1768,
+    "materials": [
+      "SEA_Emission",
+      "SEA_Gloss",
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 6,
+    "geometry_hash": "43e1e3440189f772d0764f6cf3a4cfbddbea44343a1e0acd95ac633af46606fd",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  },
+  {
+    "id": "cottage_solar",
+    "name": "向阳集电板",
+    "asset_id": "SEA-KIT-COTTAGE-SOLAR",
+    "family": "solar",
+    "footprint": [
+      2.4,
+      1.5
+    ],
+    "height": 1.2,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        2.4,
+        1.5,
+        1.2
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "倾面朝前，带支撑和接线盒"
+    },
+    "bounds_blender": {
+      "min": [
+        -1.2,
+        -0.74464,
+        0.0
+      ],
+      "max": [
+        1.2,
+        0.742,
+        1.19395
+      ]
+    },
+    "triangles": 6704,
+    "materials": [
+      "SEA_Gloss",
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 7,
+    "geometry_hash": "d64971a279d272d56a4e96b0ee81c64cb519764d4049d8477839adf7ac6347b2",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  },
+  {
+    "id": "cottage_purifier",
+    "name": "海水净化器",
+    "asset_id": "SEA-KIT-COTTAGE-PURIFIER",
+    "family": "purifier",
+    "footprint": [
+      1.5,
+      0.9
+    ],
+    "height": 1.75,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        1.5,
+        0.9,
+        1.75
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "前侧水龙头与压力表，玻璃水位与滤芯"
+    },
+    "bounds_blender": {
+      "min": [
+        -0.75,
+        -0.45,
+        0.0
+      ],
+      "max": [
+        0.75,
+        0.45,
+        1.75
+      ]
+    },
+    "triangles": 2760,
+    "materials": [
+      "SEA_Gloss",
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 8,
+    "geometry_hash": "a900061e1a2fd414e9a87587e7f0a51276e5cb89aed7bfa9655e9553a43b26ef",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  },
+  {
+    "id": "cottage_paint",
+    "name": "海漆桶",
+    "asset_id": "SEA-KIT-COTTAGE-PAINT",
+    "family": "paint",
+    "footprint": [
+      0.58,
+      0.58
+    ],
+    "height": 0.75,
+    "source_origin": "bottom_center",
+    "front_axis_blender": "-Y",
+    "front_axis_godot": "+Z",
+    "triangle_budget": 9000,
+    "building_class": null,
+    "role": "placeable_prop",
+    "stylized_form": {
+      "envelope_m": [
+        0.58,
+        0.58,
+        0.75
+      ],
+      "edge": "2 segment exposed bevel, lathed brass, stitched textile profiles",
+      "interfaces": "提手、漆滴、带漆平刷"
+    },
+    "bounds_blender": {
+      "min": [
+        -0.29,
+        -0.29,
+        -0.0
+      ],
+      "max": [
+        0.29,
+        0.29,
+        0.74806
+      ]
+    },
+    "triangles": 2276,
+    "materials": [
+      "SEA_Gloss",
+      "SEA_Matte",
+      "SEA_Metal"
+    ],
+    "mesh_count": 6,
+    "geometry_hash": "9ec73f12b82d447b691f691f1fb1d926df31f0dd0f02f8d614b9a184dfa11603",
+    "stage": "runtime_integrated_verified",
+    "verification": "docs/development/2026-12-21_tide_cottage.md"
+  }
+]

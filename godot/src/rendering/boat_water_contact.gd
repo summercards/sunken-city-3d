@@ -9,6 +9,7 @@ var outline := PackedVector2Array()
 var world_outline := PackedVector4Array()
 var blade_uniform := PackedVector4Array()
 var _model_id := 0
+var _hull_id := 0
 var _wet := [false, false]
 var _last_touch := [-100.0, -100.0]
 var _previous := Vector2.INF
@@ -72,7 +73,9 @@ func update_hull(visual: Node3D, hull: Node3D, mat: ShaderMaterial) -> void:
 	if visual == null or not visual.is_visible_in_tree():
 		mat.set_shader_parameter("boat_hull_count", 0)
 		return
-	if visual.get_instance_id() != _model_id:
+	var shape_id := hull.get_instance_id() if hull != null else 0
+	if visual.get_instance_id() != _model_id or shape_id != _hull_id:
+		_hull_id = shape_id
 		_model_id = visual.get_instance_id()
 		outline = _waterline(hull, visual)
 		_wet = [false, false]
@@ -87,7 +90,9 @@ func update_hull(visual: Node3D, hull: Node3D, mat: ShaderMaterial) -> void:
 func _waterline(hull: Node3D, model: Node3D) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	if hull==null:return points
-	for visual in hull.find_children("*","MeshInstance3D",true,false):
+	var surfaces := hull.find_children("*","MeshInstance3D",true,false)
+	if hull is MeshInstance3D: surfaces.append(hull)
+	for visual in surfaces:
 		if visual.mesh==null:continue
 		var transform: Transform3D=model.global_transform.affine_inverse()*visual.global_transform
 		var faces: PackedVector3Array=visual.mesh.get_faces()

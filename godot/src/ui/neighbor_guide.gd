@@ -5,6 +5,7 @@ signal unpin_requested
 var route := Button.new()
 var reply := Button.new()
 var hail := Button.new()
+var shipyard := Button.new()
 
 func _ready() -> void:
 	name = "NeighborGuide"
@@ -13,7 +14,7 @@ func _ready() -> void:
 	position = Vector2(36, 150)
 	alignment = BoxContainer.ALIGNMENT_BEGIN
 	add_theme_constant_override("separation", 10)
-	for button: Button in [route, reply, hail]:
+	for button: Button in [route, reply, hail, shipyard]:
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 		button.size_flags_horizontal = SIZE_SHRINK_BEGIN
@@ -30,13 +31,15 @@ func _ready() -> void:
 	route.tooltip_text = "收起指引，也可在 N · 邻居里更换目的地"
 	route.pressed.connect(unpin_requested.emit)
 	reply.text = "H   回应菜园桥上的豆豆"
+	shipyard.text = "Y   船老大 · 造船与换船"
 	hail.text = "J   呼叫左楼的船老大"
 	hide()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED: hide()
 
-func present(direction: String, can_reply: bool, can_hail: bool, speech: Rect2) -> void:
+func present(direction: String, can_reply: bool, can_hail: bool, speech: Rect2, ship_ready := false) -> void:
+	shipyard.visible = can_hail and ship_ready
 	route.visible = not direction.is_empty()
 	if route.visible: route.text = direction + "     ×"
 	reply.visible = can_reply

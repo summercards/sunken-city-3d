@@ -10,6 +10,9 @@ var main: Node
 var actor: CharacterBody3D
 var pieces := {}
 var drop := 0.0
+var filming := false
+var frames := 0
+const FILM := "res://outputs/front_stairs"
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -50,7 +53,7 @@ func _run() -> void:
 	await physics_frame
 	if visual:
 		await _shot("01_damaged", Vector3(0, 61.1, 0), Vector3(-26, 26, 37), 40.0)
-		await _shot("02_damaged_access", Vector3(17.6, 59.7, 2.9), Vector3(11, 7, 13), 12.0)
+		await _shot("02_damaged_access", Vector3(14.8, 60, 8.5), Vector3(3, 10, 18), 12.0)
 		await _shot("10_wild_growth_close", Vector3(1, 62.4, -0.3), Vector3(-10, 16, 22), 27.0)
 	var berth: Node3D = ranch.landing_point("main")
 	var park := berth.get_node("BoatPark") as Node3D
@@ -85,18 +88,48 @@ func _run() -> void:
 		and ranch.is_ancestor_of(contact.get_collider()), "hull hits the new waterline structure")
 	_place_actor(stand)
 	var path_points := [
-		Vector3(17.83, 57.35 + drop, 5.59), Vector3(17.83, 57.53 + drop, 4.58),
-		Vector3(17.83, 58.97871 + drop, 0.00), Vector3(19.27, 58.97871 + drop, 0.00),
-		Vector3(19.27, 62.24, 4.52), Vector3(16.05, 62.24, 4.55),
-		Vector3(16.05, 62.24, 5.65), Vector3(-11.825, 62.60, 5.65),
+		Vector3(17.54, 57.35 + drop, 8.97), Vector3(14.91, 57.53 + drop, 8.97),
+		Vector3(10.37, 58.97871 + drop, 8.97), Vector3(10.37, 58.97871 + drop, 7.53),
+		Vector3(15.12, 62.24, 7.53), Vector3(15.12, 62.24, 5.65),
+		Vector3(-11.825, 62.60, 5.65),
 		Vector3(-11.825, 62.60, 1.72),
 	]
+	filming = visual and OS.get_environment("FRONT_STAIRS")=="1"
+	if filming:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FILM))
+		main.hud.hide()
+		main.markers.hide()
+		main.weather_service.set_weather("clear")
+		main.world_clock.paused = true
+		var cam := root.get_node("RanchReviewCamera") as Camera3D
+		cam.make_current()
+		cam.size = 12.5
+		cam.position = ranch.to_global(Vector3(18,72,26))
+		cam.look_at(ranch.to_global(Vector3(14.55,59.15,8.5)))
+		await _record(16)
 	for point: Vector3 in path_points:
 		if not await _walk_to(point):
 			break
-	for index in range(path_points.size() - 2, -1, -1):
+		if filming and point==path_points[5]:
+			actor.set_walking(false)
+			await _record(18)
+			break
+	for index in range(4 if filming else path_points.size() - 2, -1, -1):
 		if not await _walk_to(path_points[index]):
 			break
+	if filming:
+		actor.set_walking(false)
+		await _record(16)
+		print("[front-stairs] frames=", frames)
+		filming = false
+		main.hud.show()
+		main.markers.show()
+		for point: Vector3 in path_points:
+			if not await _walk_to(point): break
+		for index in range(path_points.size()-2,-1,-1):
+			if not await _walk_to(path_points[index]): break
+	_check_edges()
+	_place_actor(stand)
 	var stations := ranch.get_node("NpcStations")
 	var anchors: Dictionary = stations.anchor_snapshot()
 	_check(anchors.size() == 15, "15 markers from the three retained rooftop stations resolve on persistent paving")
@@ -169,8 +202,8 @@ func _run() -> void:
 			and absf(plant.position.z - planter.position.z) < 0.17, "foliage lands in relocated planter")
 	_check(greenhouse.get_node("Solid").get_child_count() >= 20
 		and greenhouse.get_node("Solid").collision_layer == 8192, "plinth segments engage at completion")
-	for point: Vector3 in [Vector3(1.0, 62.24, 5.65), Vector3(16.05, 62.24, 5.65),
-			Vector3(16.05, 62.24, 4.55), Vector3(19.27, 62.24, 4.52)]:
+	for point: Vector3 in [Vector3(1.0, 62.24, 5.65), Vector3(15.12, 62.24, 5.65),
+			Vector3(15.12, 62.24, 7.53)]:
 		if not await _walk_to(point):
 			break
 	var before_move: Vector3 = wall.global_position
@@ -246,6 +279,38 @@ func _place_actor(point: Vector3) -> void:
 	state.landing_id = "main"
 	state.enter_zone("rooftop_ranch")
 
+func _record(count: int) -> void:
+	for i in count:
+		await RenderingServer.frame_post_draw
+		var error := root.get_texture().get_image().save_jpg(FILM.path_join("%05d.jpg"%frames),.94)
+		if error!=OK: _check(false,"capture stairs")
+		frames += 1
+
+func _check_edges() -> void:
+	# Drive the real capsule into exposed edges, including both sides of the
+	# height split, the old side exit and the landing beside the boat.
+	var models := ranch.get_node("Models") as Node3D
+	for probe in [
+		[Vector3(17.54,7.11,9.93),Vector3.BACK],
+		[Vector3(18.95,7.11,9.35),Vector3.RIGHT],
+		[Vector3(17.54,7.11,8.94),Vector3.FORWARD],
+		[Vector3(10.38,8.75,8.25),Vector3.LEFT],
+		[Vector3(10.38,8.75,8.98),Vector3.BACK],
+		[Vector3(10.38,8.75,7.53),Vector3.FORWARD],
+		[Vector3(14.91,7.30,8.97),Vector3.BACK],
+		[Vector3(14.91,7.30,8.97),Vector3.FORWARD],
+		[Vector3(15.12,10.21,7.53),Vector3.BACK],
+		[Vector3(15.12,10.21,7.53),Vector3.RIGHT],
+		[Vector3(15.12,10.21,6.89),Vector3.RIGHT],
+		[Vector3(16.05,10.21,4.55),Vector3.RIGHT]]:
+		var start: Vector3 = probe[0]
+		_place_actor(models.to_global(start))
+		var direction: Vector3 = (models.global_basis*probe[1]).normalized()
+		for tick in 42: actor.move_on_scene(direction*4.8,1./60.)
+		var end := models.to_local(actor.global_position)
+		_check(absf(end.y-start.y)<.08 and start.distance_to(end)<1.0 and actor.is_on_floor(),
+			"guard holds %s toward %s at %s" % [start,probe[1],end])
+
 func _walk_to(local_goal: Vector3) -> bool:
 	var goal := ranch.to_global(local_goal - Vector3.UP * drop)
 	var phys_delta := 1.0 / float(Engine.physics_ticks_per_second)
@@ -256,7 +321,11 @@ func _walk_to(local_goal: Vector3) -> bool:
 			_check(true, "real capsule reaches " + str(local_goal))
 			return true
 		actor.move_on_scene(horizontal.limit_length(2.8 * phys_delta) / phys_delta, phys_delta)
-		if frame % 12 == 0:
+		if filming:
+			actor.rotation.y = atan2(horizontal.x,horizontal.z)
+			actor.set_walking(true)
+			if frame%2==0: await _record(1)
+		elif frame % 12 == 0:
 			await physics_frame
 	_check(false, "capsule goal %s stopped at %s" % [str(local_goal), str(ranch.to_local(actor.global_position))])
 	return false

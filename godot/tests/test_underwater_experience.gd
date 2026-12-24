@@ -413,8 +413,8 @@ func test_fish(map, id: String, values: Dictionary) -> void:
 		check(decorative and actual_parts_ok, id + "：鱼为纯装饰、无碰撞且三档 LOD 三角面递减")
 		check(on_curve, id + "：每个发射器都绑在真实曲线上")
 		check(animated == schools.size(), id + "：每条景观路线的全部个体在 0/2 秒间移动")
-		check(schools.size() == 46 and groups == 442 and species.size() == 17 and total == 4188,
-			"home：景观鱼 46 路、442 群、17 种、4188 尾，实测 %d / %d / %d / %d" % [schools.size(), groups, species.size(), total])
+		check(schools.size() == 66 and groups == 626 and species.size() == 17 and total == 6048,
+			"home：景观鱼 66 路、626 群、17 种、6048 尾，实测 %d / %d / %d / %d" % [schools.size(), groups, species.size(), total])
 		check(upper_near_entry > 0, "home：入场附近上层有实际鱼而非仅海床鱼")
 	else:
 		for school in schools:
@@ -706,7 +706,8 @@ func surface_column(map, depths: Array, require_structure: bool) -> Vector2:
 	return candidates[0]
 
 func open_surface_column(map, depth: float) -> Vector2:
-	var candidates: Array = [Vector2(-260.0, -260.0), Vector2(260.0, 260.0),
+	var candidates: Array = [Vector2(-430.0, -430.0), Vector2(430.0, 430.0),
+		Vector2(-260.0, -260.0), Vector2(260.0, 260.0),
 		Vector2(260.0, -260.0), Vector2(-260.0, 260.0)]
 	for candidate in candidates:
 		var observer := Vector3(candidate.x, map.dive_water_level() - depth, candidate.y)

@@ -13,7 +13,7 @@ func check(ok: bool,label: String) -> void:
 ## fresh test platform at an arbitrary spot; the on-foot join rule is covered by
 ## test_building_join.gd, which exercises the real approach path.
 func build(kind: String,x: float,z: float,support: String="",height: float=0.0,origin: String="boat") -> String:
-	# 这条用例要把 33 件挨个建一遍（SEA-ENERGY 之后每件 4 点体力，一天只有 100），
+	# 这条用例要把 40 件挨个建一遍（SEA-ENERGY 之后每件 4 点体力，一天只有 100），
 	# 它测的是承载与拼装，不是体力经济：每次放置前回满，体力本身由 test_energy.gd 验。
 	if econ != null: econ.energy.refill()
 	var result: Dictionary=main.building.begin({"kind":kind,"px":x+SHIFT.x,"pz":z+SHIFT.y,"py":height,"support":support,"turn":0,"origin":origin})
@@ -36,8 +36,8 @@ func run() -> void:
 		check(not node.find_children("*","MeshInstance3D",true,false).is_empty(),"visual geometry "+kind)
 		if Catalog.RECIPES[kind].profile=="lamp": check(node.get_node_or_null("WarmLamp")!=null,"real lamp "+kind)
 		node.queue_free()
-	check(structures==22 and decorations==10 and docks==1,"structure catalog and ten props")
-	check(structures+decorations+docks==33,"22 legacy, 10 new kit definitions and dock")
+	check(structures==22 and decorations==17 and docks==1,"structure catalog and seventeen props")
+	check(structures+decorations+docks==40,"22 legacy, 10 new structures, seven cottage facilities and dock")
 	main.building_controller.recipe="oil_lamp";main.building_controller.build_level=0
 	var starter: Dictionary=Catalog.starter_rows().front()
 	main.building_controller._rows_cache=main.building.layout()
@@ -156,12 +156,21 @@ func run() -> void:
 	var garden_a:=build("raft_4x4",60,0)
 	var garden_b:=build("raft_4x4",64,0)
 	var prop_index:=0
+	var cottage_index:=0
 	for kind: String in Catalog.RECIPES:
 		if not Catalog.is_kit(kind) or Catalog.RECIPES[kind].group!="decoration": continue
+		if kind.begins_with("cottage_"):
+			# 长床、厨房和沙发均超出旧摆件的 1.4 米间距。
+			var center:=60.0+cottage_index*5.0
+			var cottage_base:=build("platform_5x5",center,10)
+			build(kind,center,10,cottage_base)
+			cottage_index+=1
+			continue
 		var x:=58.8+(prop_index%5)*1.4
 		var z:=-1.0+floori(prop_index/5.0)*2.0
 		build(kind,x,z,garden_a if x<62 else garden_b)
 		prop_index+=1
+	check(prop_index==10 and cottage_index==7,"all ten legacy props and seven cottage facilities have fixtures")
 	# 新菜单结构各用独立5米夹具，不挤占旧22件的爬楼、门洞与摆件组合。
 	var new_index:=0
 	for kind: String in Catalog.RECIPES:
@@ -193,8 +202,8 @@ func run() -> void:
 		if Catalog.is_kit(row.kind) and row.left<=0: built_kinds[row.kind]=true
 	for kind: String in Catalog.RECIPES:
 		if Catalog.is_kit(kind): check(built_kinds.has(kind),"catalog entry finishes in the real game world "+kind)
-	check(built_kinds.size()==33,"all 33 entries finish in the real game world")
-	check(main.building.validate_layout_snapshot(main.building.to_dict())=="","full 33-component world retains a valid save")
+	check(built_kinds.size()==40,"all 40 entries finish in the real game world")
+	check(main.building.validate_layout_snapshot(main.building.to_dict())=="","full 40-component world retains a valid save")
 	main.building_controller.open();check(main.building_controller.book.recipe_buttons.has("roof_flat"),"book discovers legacy content")
 	check(not main.building_controller.book.recipe_buttons.roof_flat.visible and not Catalog.enabled("roof_flat"),"legacy card stays hidden without disabling its API")
 	check(main.building_controller.book.recipe_buttons.has("roof_flat_5x5"),"book discovers new content")

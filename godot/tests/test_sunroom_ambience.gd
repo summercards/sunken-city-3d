@@ -139,7 +139,7 @@ func _check_fish_emitters() -> void:
 			if child.has_method("statistics"):
 				emitters.append(child)
 	check(root_node.get_meta("visual_only", false) == true, "FishPaths 只负责观赏，不是捕获目标")
-	check(emitters.size() == 46, "家园景观路线齐全（实际 %d）" % emitters.size())
+	check(emitters.size() == 66, "家园 600m 景观路线齐全（实际 %d）" % emitters.size())
 
 	var total_fish := 0
 	var total_schools := 0
@@ -238,8 +238,8 @@ func _check_fish_emitters() -> void:
 		emitter.set("preview_time", -1.0)
 		emitter.set("autonomous", true)
 
-	check(total_fish == 4188 and total_schools == 442,
-		"家园 46 条景观路线共 4188 尾、442 群（实际 %d 尾、%d 群）" % [total_fish, total_schools])
+	check(total_fish == 6048 and total_schools == 626,
+		"家园 66 条景观路线共 6048 尾、626 群（实际 %d 尾、%d 群）" % [total_fish, total_schools])
 	check(species_seen.size() >= 3, "至少三种鱼（实际 %d）" % species_seen.size())
 	# 12-10 第二轮扩充：17 个鱼种全部出场、体长跨度真的拉开。
 	# 没有这两条，鱼种表被改回清一色 0.3 m 也没人知道。

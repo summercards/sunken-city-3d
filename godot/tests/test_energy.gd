@@ -76,20 +76,22 @@ func run() -> void:
 	economy.inventory.set_count("wood", 40)
 	energy.current = 50.0
 	var before: float = energy.current
-	var cell := Vector2i(1, -1)
-	var cell_reason := "未找到可建格"
-	for candidate: Vector2i in [Vector2i(1,-1), Vector2i(0,-1), Vector2i(2,-1), Vector2i(3,0),
-			Vector2i(3,1), Vector2i(0,2), Vector2i(1,2), Vector2i(2,2)]:
-		var request := {"kind":"deck","x":candidate.x,"z":candidate.y,"px":0.0,"pz":0.0,"turn":0,"support":""}
-		var reason: String = main.building.can_place(request)
-		if reason == "":
-			cell = candidate
-			cell_reason = ""
-			break
-		cell_reason = reason
-	var placed: Dictionary = main.building.begin({"kind":"deck","x":cell.x,"z":cell.y,"px":0.0,"pz":0.0,"turn":0,"support":""})
-	check(placed.get("ok", false), "new board still buildable beside the aqua platform at %s: %s"
-		% [str(cell), str(placed.get("reason", cell_reason))])
+	# Use the current hand-placed platform edges and the same snap as the build tool.
+	const Catalog = preload("res://src/building/building_catalog.gd")
+	var rows: Array = main.building.layout()
+	var deck_request := {}
+	for row in rows:
+		if not Catalog.is_deck(row.kind): continue
+		var rect := Catalog.footprint_rect(row)
+		for side in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+			var aim: Vector2 = rect.get_center()+side*(rect.size*.5+Vector2.ONE)
+			var candidate := Catalog.snap_foundation("deck",aim,0,rows)
+			if not candidate.is_empty() and main.building.can_place(candidate)=="":
+				deck_request = candidate
+				break
+		if not deck_request.is_empty(): break
+	var placed: Dictionary = main.building.begin(deck_request) if not deck_request.is_empty() else {}
+	check(placed.get("ok",false),"new board still buildable beside platform "+str(placed.get("reason","no valid edge")))
 	check(is_equal_approx(energy.current, before - 4.0), "build costs 4")
 	var deck_id := str(placed.get("id", ""))
 	# 新板要盖完才能回收；这里直接推进施工计时，不测工期。

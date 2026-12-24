@@ -22,7 +22,9 @@ func _run() -> void:
 	if main._title_active:
 		main.title_camera.finish(main.cam)
 		main._resume_after_avatar_or_title()
-	await _watch(6)
+	# Allow the title transition and deferred HUD cleanup to finish even
+	# when proof mode cuts the first camera move down to a single frame.
+	await _watch(48)
 	main.journey.begin_new_journey()
 	zone = main.get_node("World/SeaStructures/rooftop_ranch")
 	host = main.festivals
@@ -30,8 +32,9 @@ func _run() -> void:
 	shoal = host.shoal
 	root.add_child(camera)
 	RenderingServer.frame_pre_draw.connect(_hide_travel_markers)
-	if OS.get_environment("SEA_LIGHTS")=="1":
-		await _sea_nights()
+	if OS.get_environment("NEIGHBOR_FILM")=="1" or OS.get_environment("SEA_LIGHTS")=="1":
+		if OS.get_environment("NEIGHBOR_FILM")=="1": await _neighbors()
+		else: await _sea_nights()
 		print("[year-film] %d checks, %d failures frames=%d" % [checks,failures,frames])
 		quit(0 if failures==0 else 1)
 		return
@@ -108,6 +111,7 @@ func _event(day:int, prep:bool) -> bool:
 	book.select_card(index)
 	await _watch(3)
 	if proof or day in [1,2,112] or prep: await _beat(67)
+	if not _check(book.is_visible_in_tree() and book.action_button.is_visible_in_tree(),"invitation ready on day "+str(day)): return false
 	if not await _click(book.action_button): return false
 	if not _check(host.visiting(),"join the party"): return false
 	await _beat(69)
@@ -118,8 +122,9 @@ func _event(day:int, prep:bool) -> bool:
 		return _check(not host.visiting() and feast.present_count()==2,"visit during preparations")
 	if day==2:
 		if not await _reply(1): return false
-		await _beat(66)
-		await _tap(KEY_ENTER)
+		for j in 3:
+			await _beat(74)
+			await _tap(KEY_ENTER)
 		return _check(not host.visiting() and host.events.memory("spring").choice==0,"after supper riddle")
 	if day==113:
 		_check(main.hud.dialogue.line_label.text.contains("归"),"they remember")
@@ -205,3 +210,38 @@ func _sea_nights() -> void:
 		await _tap(KEY_ENTER)
 		if not _check(not host.visiting(),"return from the water"): return
 		await _travel(host.flotilla,53)
+
+# Reopen a table with the annual dinner already completed. Date and family
+# memory are fixtures. The real notebook, choices, runner and camera are live.
+func _neighbors() -> void:
+	for day in [1,2,3,40,41,42,71,72,73,97,98,108,109,110]:
+		await _date(day,19.55)
+		var watch:bool = day in [97,98]
+		var spring:bool = day<=3
+		if day in [1,40,71,108]:
+			if not _check(host.events.finish(main.world_clock.query(),day,0,0 if spring else -1,1 if spring else -1),"annual dinner"): return
+			host.refresh()
+			await _travel(feast,40)
+		elif day==97: await _pan_lights(host.tier(),40)
+		var before:Dictionary = host.events.to_dict()
+		var book=main.hud.notebook
+		main.hud.open_tab("notes")
+		book.show_category("life")
+		var card:String="sea_lights" if watch else "festival"
+		var index:int=book.entries.find_custom(func(row):return row.id==card)
+		if not _check(index>=0,"tonight's card"):return
+		book.select_card(index)
+		await _watch(4)
+		print("[neighbor] day=",day," frame=",frames)
+		await _beat(49)
+		if not await _click(book.action_button):return
+		if not _check(host.visiting(),"live conversation"):return
+		await _beat(82)
+		if not spring:
+			await _tap(KEY_ENTER)
+			await _beat(86)
+		if not await _reply(1 if day in [2,41,42,72,98] else 0):return
+		for j in (3 if spring else 1):
+			await _beat(88)
+			await _tap(KEY_ENTER)
+		if not _check(not host.visiting() and host.events.to_dict()==before,"keep the original dinner"):return

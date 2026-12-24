@@ -106,9 +106,71 @@ func spring_riddles() -> void:
 		questions[question]=true
 		if not await choose(day%2,day==2): return
 		check(host.visiting() and main.hud.dialogue.line_label.text!=question,"riddle response")
+		for n in [1,2]:
+			await advance()
+			check_role(n)
 		await advance()
 		check(not host.visiting() and host.events.to_dict()==history,"riddles keep the family memory")
 		check(host.feast._dumpling==1 and host.feast._lantern==0 and host.feast._choice==0,"scenery stays through New Year")
+
+func check_role(index:int) -> void:
+	var beat:=Rules.supper(main.world_clock.query())
+	var part:Array=beat.cast[index]
+	var actor=host.feast._focus
+	if not check(actor!=null and actor.display_name==part[0],"speaker framed "+part[0]):return
+	check(actor.action_playback().get("id","")=="feast_"+part[1],"character gesture "+part[1])
+	check(host._closeup and not host._water,"stay with the neighbours")
+	if index<2 or main.world_clock.query().season=="spring":
+		var line:String=part[2].format({"snowman":"小白船","seed":"南瓜籽"})
+		check(main.hud.dialogue.line_label.text==line,"actor line "+part[0])
+
+func check_roster(season:String, day:int) -> void:
+	var people:Dictionary={}
+	var names:Dictionary={}
+	for actor in host.feast._guests:names[actor.display_name]=actor.npc_id
+	for n in 3:
+		var date:=Clock.calendar_date(day+n)
+		var beat:=Rules.supper(date)
+		for role in beat.cast:
+			check(names.has(role[0]) and not people.has(role[0]),"one job per resident "+role[0]+" "+season)
+			people[role[0]]=true
+			check(role[1] in host.feast.MOTIONS,"known gesture")
+		if season=="spring":
+			check(beat.cast[0][0]==Rules.RIDDLES[n][0],"riddle matches the character")
+		else:
+			for speaker in beat.hints:
+				var id:String="gardener" if speaker=="小满" else names[speaker]
+				check(Rules.greeting(id,day+n)==beat.hints[speaker],"daytime cue "+speaker)
+	check(people.size()==9,"all nine neighbours get a turn "+season)
+
+func evenings(day:int) -> void:
+	var history:Dictionary=host.events.to_dict()
+	var cam:=root.get_camera_3d()
+	for n in 3:
+		set_date(day+n,20.)
+		var beat:=Rules.supper(main.world_clock.query())
+		check(host.invitation().subtitle==beat.title,"notebook shows tonight's story")
+		var replay:=Rules.new()
+		var date:=Rules.calendar(main.world_clock.query())
+		if date.season in ["autumn","winter"] and n==(1 if date.season=="autumn" else 0):
+			check(replay.finish(date,date.day,1 if date.season=="autumn" else 0),"alternate dinner")
+			var other:String=replay.pages(date)[1].text
+			check(other.contains("蓝星花种" if date.season=="autumn" else "不化"),"alternate seed and snowman")
+		var occupied:Dictionary={}
+		for actor in host.feast._guests:occupied[actor.position]=true
+		check(occupied.size()==9,"nine distinct seats")
+		for reply in 2:
+			await visit()
+			check_role(0)
+			await advance()
+			check_role(1)
+			if not await choose(reply,reply==1):return
+			check_role(2)
+			check(main.hud.dialogue.line_label.text==beat.answers[reply][1].replace("{seed}","南瓜籽"),"choice changes the reply")
+			if reply==0: await key(KEY_ESCAPE)
+			else: await advance()
+			check(not host.visiting() and root.get_camera_3d()==cam and host.feast._focus==null,"return from neighbour visit")
+			check(host.events.to_dict()==history,"do not rewrite the family memory")
 
 func check_lights(active:bool) -> void:
 	var card:Dictionary=host.sea_invitation()
@@ -128,6 +190,8 @@ func sea_visit(answer:int, cancel:=false) -> void:
 	var shore:=root.get_camera_3d().global_position
 	check(shore.distance_to(host.garlands.camera_eye(host.tier()))<.01,"sea gathering opens on the roof")
 	await advance()
+	var cue:=main.ranch.story._runner.state().page as Dictionary
+	check(cue.speaker==["阿海","灯伯"][answer],"a different watch leader each night")
 	if not await choose(answer,answer==1): return
 	check(host.visiting(),"sea reply remains on screen")
 	var sea:=root.get_camera_3d().global_position
@@ -251,6 +315,7 @@ func run() -> void:
 		if i==0: await visit_setup(season,2)
 		else: check_setup(season,2)
 		set_date(day,event.hour)
+		check_roster(season,day)
 		check(host.feast.present_count()==9,"all neighbours "+season)
 		check(host.feast._setup_step==3 and host.feast._season==season,"full setting "+season)
 		var seats:Array=host.feast._guests.map(func(actor):return actor.position)
@@ -300,6 +365,7 @@ func run() -> void:
 		else:
 			check(host.invitation().button=="再坐一会儿","encore")
 			check(not host.events.finish(main.world_clock.query(),day,1-i%2),"no overwrite")
+			await evenings(day)
 		set_date(day+2,22.9)
 		check(host.feast.present_count()==9,"last evening")
 		set_date(day+3,21)

@@ -1,0 +1,1582 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c1.tscn" id="c1"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c11.tscn" id="c11"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c14.tscn" id="c14"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c15.tscn" id="c15"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c17.tscn" id="c17"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c18.tscn" id="c18"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c2.tscn" id="c2"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c20.tscn" id="c20"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c21.tscn" id="c21"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c22.tscn" id="c22"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c28.tscn" id="c28"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c31.tscn" id="c31"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c33.tscn" id="c33"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c36.tscn" id="c36"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c38.tscn" id="c38"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c40.tscn" id="c40"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c41.tscn" id="c41"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c42.tscn" id="c42"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c43.tscn" id="c43"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c44.tscn" id="c44"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c46.tscn" id="c46"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c47.tscn" id="c47"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c6.tscn" id="c6"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c8.tscn" id="c8"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/t0.tscn" id="t0"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/t1.tscn" id="t1"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/t3.tscn" id="t3"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/t4.tscn" id="t4"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/t5.tscn" id="t5"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v0.tscn" id="v0"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v1.tscn" id="v1"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v10.tscn" id="v10"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v11.tscn" id="v11"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v12.tscn" id="v12"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v13.tscn" id="v13"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v2.tscn" id="v2"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v3.tscn" id="v3"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v4.tscn" id="v4"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v5.tscn" id="v5"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v6.tscn" id="v6"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v7.tscn" id="v7"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v8.tscn" id="v8"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v9.tscn" id="v9"]
+
+[node name="OuterCity" type="Node3D"]
+metadata/local_layout = true
+metadata/water_layer = "submerged"
+metadata/diameter_m = 600.0
+
+[node name="ViaductCorridors" type="Node3D" parent="."]
+
+[node name="CivicPlazasAndParks" type="Node3D" parent="."]
+
+[node name="MidRingNeighborhoods" type="Node3D" parent="."]
+
+[node name="OuterSubsidenceBelt" type="Node3D" parent="."]
+
+[node name="DeepRimRuins" type="Node3D" parent="."]
+
+[node name="StreetscapeFixtures" type="Node3D" parent="."]
+
+[node name="EastViaduct_Span_01" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.974685, 0.000000, 0.101926, -0.000000, 1.000000, 0.000000, -0.104006, -0.000000, 0.994577, 135.313000, -22.517000, 5.157000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="EastViaduct_Span_02" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.969624, 0.000000, 0.142226, -0.000000, 1.000000, 0.000000, -0.145129, -0.000000, 0.989413, 159.854000, -26.110000, 8.241000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="EastViaduct_SubPier_02_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.395765, 0.000000, 0.058052, -0.000000, 0.500000, 0.000000, -0.092883, -0.000000, 0.633224, 150.949000, -23.997000, 6.934000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="EastViaduct_SubPier_02_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.395765, 0.000000, 0.058052, -0.000000, 0.718834, 0.000000, -0.092883, -0.000000, 0.633224, 168.759000, -33.801000, 9.547000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="EastViaduct_Hub_03" parent="ViaductCorridors" instance=ExtResource("v11")]
+transform = Transform3D(1.533073, 0.000000, 0.288594, -0.000000, 1.000000, 0.000000, -0.218295, -0.000000, 1.159632, 184.248000, -28.510000, 12.326000)
+metadata/key = "viaduct_interchange_pier"
+metadata/asset_id = "SEA-TIDEWARD-V11"
+
+[node name="EastViaduct_HubSubPier_03" parent="ViaductCorridors" instance=ExtResource("v11")]
+transform = Transform3D(0.727227, 0.000000, 0.136897, -0.000000, 1.175488, 0.000000, -0.136897, -0.000000, 0.727227, 184.248000, -52.371000, 12.326000)
+metadata/key = "viaduct_interchange_pier"
+metadata/asset_id = "SEA-TIDEWARD-V11"
+
+[node name="EastViaduct_Span_04" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.955228, 0.000000, 0.218950, -0.000000, 1.000000, 0.000000, -0.223419, -0.000000, 0.974723, 208.460000, -30.910000, 17.380000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="EastViaduct_SubPier_04_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.389889, 0.000000, 0.089367, -0.000000, 1.829775, 0.000000, -0.142988, -0.000000, 0.623822, 199.687000, -53.888000, 15.370000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="EastViaduct_SubPier_04_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.389889, 0.000000, 0.089367, -0.000000, 2.378937, 0.000000, -0.142988, -0.000000, 0.623822, 217.232000, -61.444000, 19.391000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="EastViaduct_Span_05" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.946230, 0.000000, 0.255048, -0.000000, 1.000000, 0.000000, -0.260253, -0.000000, 0.965540, 232.458000, -33.310000, 23.366000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="EastViaduct_SubPier_05_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.386216, 0.000000, 0.104101, -0.000000, 2.298948, 0.000000, -0.166562, -0.000000, 0.617946, 223.768000, -62.744000, 21.024000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="EastViaduct_SubPier_05_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.386216, 0.000000, 0.104101, -0.000000, 2.317587, 0.000000, -0.166562, -0.000000, 0.617946, 241.148000, -63.000000, 25.708000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="EastViaduct_Collapsed_06" parent="ViaductCorridors" instance=ExtResource("v5")]
+transform = Transform3D(0.954475, -0.049969, 0.294076, 0.077420, 1.847318, 0.062615, -0.295341, -0.019999, 0.955182, 256.217000, -63.400000, 30.241000)
+metadata/key = "viaduct_collapsed_span"
+metadata/asset_id = "SEA-TIDEWARD-V5"
+
+[node name="EastViaduct_FallenTram_06" parent="StreetscapeFixtures" instance=ExtResource("c28")]
+transform = Transform3D(0.979389, -0.197241, -0.043501, 0.200990, 0.973019, 0.113304, 0.019979, -0.119712, 0.992608, 270.548000, -62.450000, 34.672000)
+metadata/key = "tram_wreck"
+metadata/asset_id = "SEA-TIDEWARD-C28"
+
+[node name="EastViaduct_EndRubble_06" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.696617, 0.000000, -0.717443, 0.000000, 1.000000, 0.000000, 0.717443, -0.000000, 0.696617, 266.548000, -62.300000, 37.672000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="NorthViaduct_Span_07" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.236431, 0.000000, -0.951052, 0.000000, 1.000000, 0.000000, 0.970461, -0.000000, 0.241256, -11.109000, -26.398000, -133.031000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="NorthViaduct_Span_08" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.265357, 0.000000, -0.943391, 0.000000, 1.000000, 0.000000, 0.962643, -0.000000, 0.270772, -4.770000, -29.250000, -156.952000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="NorthViaduct_SubPier_08_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.108309, 0.000000, -0.385057, 0.000000, 0.500000, 0.000000, 0.616092, -0.000000, 0.173294, -7.207000, -27.327000, -148.289000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="NorthViaduct_SubPier_08_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.108309, 0.000000, -0.385057, 0.000000, 0.597596, 0.000000, 0.616092, -0.000000, 0.173294, -2.333000, -35.273000, -165.616000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="NorthViaduct_Hub_09" parent="ViaductCorridors" instance=ExtResource("v11")]
+transform = Transform3D(0.465962, 0.000000, -1.488785, 0.000000, 1.000000, 0.000000, 1.126132, -0.000000, 0.352459, 2.279000, -31.650000, -180.674000)
+metadata/key = "viaduct_interchange_pier"
+metadata/asset_id = "SEA-TIDEWARD-V11"
+
+[node name="NorthViaduct_HubSubPier_09" parent="ViaductCorridors" instance=ExtResource("v11")]
+transform = Transform3D(0.221033, 0.000000, -0.706218, 0.000000, 1.003225, 0.000000, 0.706218, -0.000000, 0.221033, 2.279000, -51.721000, -180.674000)
+metadata/key = "viaduct_interchange_pier"
+metadata/asset_id = "SEA-TIDEWARD-V11"
+
+[node name="NorthViaduct_Span_10" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.318565, 0.000000, -0.926777, 0.000000, 1.000000, 0.000000, 0.945691, -0.000000, 0.325066, 10.001000, -34.050000, -204.185000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="NorthViaduct_SubPier_10_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.130026, 0.000000, -0.378277, 0.000000, 1.522581, 0.000000, 0.605242, -0.000000, 0.208042, 7.075000, -52.801000, -195.674000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="NorthViaduct_SubPier_10_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.130026, 0.000000, -0.378277, 0.000000, 2.071144, 0.000000, 0.605242, -0.000000, 0.208042, 12.926000, -60.349000, -212.696000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="NorthViaduct_Span_11" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.342948, 0.000000, -0.918034, 0.000000, 1.000000, 0.000000, 0.936770, -0.000000, 0.349947, 18.356000, -36.450000, -227.479000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="NorthViaduct_SubPier_11_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.139979, 0.000000, -0.374708, 0.000000, 2.018591, 0.000000, 0.599533, -0.000000, 0.223966, 15.207000, -62.026000, -219.048000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="NorthViaduct_SubPier_11_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.139979, 0.000000, -0.374708, 0.000000, 2.089390, 0.000000, 0.599533, -0.000000, 0.223966, 21.506000, -63.000000, -235.910000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="NorthViaduct_Collapsed_12" parent="ViaductCorridors" instance=ExtResource("v5")]
+transform = Transform3D(0.372007, -0.049969, -0.926884, 0.068804, 1.847318, -0.071976, 0.927484, -0.019999, 0.373327, 27.310000, -63.400000, -250.550000)
+metadata/key = "viaduct_collapsed_span"
+metadata/asset_id = "SEA-TIDEWARD-V5"
+
+[node name="NorthViaduct_FallenTram_12" parent="StreetscapeFixtures" instance=ExtResource("c28")]
+transform = Transform3D(0.037647, -0.197241, -0.979632, 0.129539, 0.973019, -0.190931, 0.990859, -0.119712, 0.062181, 32.911000, -62.450000, -264.465000)
+metadata/key = "tram_wreck"
+metadata/asset_id = "SEA-TIDEWARD-C28"
+
+[node name="NorthViaduct_EndRubble_12" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.657373, 0.000000, -0.753565, 0.000000, 1.000000, 0.000000, 0.753565, -0.000000, -0.657373, 28.911000, -62.300000, -261.465000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="SWCauseway_Span_13" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(-0.746104, 0.000000, 0.635397, 0.000000, 1.000000, -0.000000, -0.648364, -0.000000, -0.761330, -124.242000, -21.724000, 131.837000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="SWCauseway_Span_14" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(-0.740910, 0.000000, 0.641445, 0.000000, 1.000000, -0.000000, -0.654536, -0.000000, -0.756031, -142.628000, -26.110000, 147.625000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="SWCauseway_SubPier_14_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.302412, 0.000000, 0.261814, 0.000000, 0.500000, -0.000000, -0.418903, -0.000000, -0.483860, -135.823000, -22.415000, 141.734000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="SWCauseway_SubPier_14_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.302412, 0.000000, 0.261814, 0.000000, 0.532169, -0.000000, -0.418903, -0.000000, -0.483860, -149.432000, -31.233000, 153.516000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="SWCauseway_Hub_15" parent="ViaductCorridors" instance=ExtResource("v11")]
+transform = Transform3D(-1.171345, 0.000000, 1.030316, 0.000000, 1.000000, -0.000000, -0.779342, -0.000000, -0.886017, -160.887000, -28.510000, 163.560000)
+metadata/key = "viaduct_interchange_pier"
+metadata/asset_id = "SEA-TIDEWARD-V11"
+
+[node name="SWCauseway_HubSubPier_15" parent="ViaductCorridors" instance=ExtResource("v11")]
+transform = Transform3D(-0.555638, 0.000000, 0.488740, 0.000000, 1.043721, -0.000000, -0.488740, -0.000000, -0.555638, -160.887000, -49.472000, 163.560000)
+metadata/key = "viaduct_interchange_pier"
+metadata/asset_id = "SEA-TIDEWARD-V11"
+
+[node name="SWCauseway_Span_16" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(-0.730904, 0.000000, 0.652825, 0.000000, 1.000000, -0.000000, -0.666148, -0.000000, -0.745820, -179.022000, -30.910000, 179.635000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="SWCauseway_SubPier_16_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.298328, 0.000000, 0.266459, 0.000000, 1.626000, -0.000000, -0.426334, -0.000000, -0.477325, -172.310000, -51.084000, 173.640000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="SWCauseway_SubPier_16_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.298328, 0.000000, 0.266459, 0.000000, 2.279917, -0.000000, -0.426334, -0.000000, -0.477325, -185.735000, -60.082000, 185.631000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="SWCauseway_Collapsed_17" parent="ViaductCorridors" instance=ExtResource("v5")]
+transform = Transform3D(-0.739303, -0.049969, 0.671516, -0.093322, 1.847318, 0.034721, -0.671481, -0.019999, -0.740752, -197.037000, -63.400000, 195.846000)
+metadata/key = "viaduct_collapsed_span"
+metadata/asset_id = "SEA-TIDEWARD-V5"
+
+[node name="WestOverlookSpur_Span_18" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(-0.908434, 0.000000, -0.367623, 0.000000, 1.000000, 0.000000, 0.375126, -0.000000, -0.926974, -149.089000, -23.930000, -39.059000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="WestOverlookSpur_SubPier_18_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.370790, 0.000000, -0.150050, 0.000000, 0.500000, 0.000000, 0.240081, -0.000000, -0.593263, -140.746000, -20.608000, -35.683000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="WestOverlookSpur_SubPier_18_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.370790, 0.000000, -0.150050, 0.000000, 0.500000, 0.000000, 0.240081, -0.000000, -0.593263, -157.431000, -27.116000, -42.436000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="WestOverlookSpur_Span_19" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(-0.884930, 0.000000, -0.421070, 0.000000, 1.000000, 0.000000, 0.429663, -0.000000, -0.902989, -174.772000, -26.330000, -50.367000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="WestOverlookSpur_SubPier_19_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.361196, 0.000000, -0.171865, 0.000000, 0.605856, 0.000000, 0.274984, -0.000000, -0.577913, -166.645000, -32.467000, -46.500000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="WestOverlookSpur_SubPier_19_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(-0.361196, 0.000000, -0.171865, 0.000000, 1.389100, 0.000000, 0.274984, -0.000000, -0.577913, -182.899000, -43.244000, -54.233000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="WestOverlookSpur_Collapsed_20" parent="ViaductCorridors" instance=ExtResource("v5")]
+transform = Transform3D(-0.877422, -0.049969, -0.477110, -0.063501, 1.847318, -0.076695, 0.478490, -0.019999, -0.877865, -199.767000, -60.008000, -63.125000)
+metadata/key = "viaduct_collapsed_span"
+metadata/asset_id = "SEA-TIDEWARD-V5"
+
+[node name="WestOverlookSpur_FallenTram_20" parent="StreetscapeFixtures" instance=ExtResource("c28")]
+transform = Transform3D(-0.968635, -0.197241, -0.151135, -0.174599, 0.973019, -0.150831, 0.176807, -0.119712, -0.976938, -212.937000, -59.546000, -70.304000)
+metadata/key = "tram_wreck"
+metadata/asset_id = "SEA-TIDEWARD-C28"
+
+[node name="WestOverlookSpur_EndRubble_20" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.824795, 0.000000, 0.565432, 0.000000, 1.000000, -0.000000, -0.565432, -0.000000, -0.824795, -216.937000, -60.669000, -67.304000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="SEHarbourArc_Span_21" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.876487, 0.000000, 0.438373, -0.000000, 1.000000, 0.000000, -0.447319, -0.000000, 0.894374, 132.078000, -21.518000, 98.372000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="SEHarbourArc_Span_22" parent="ViaductCorridors" instance=ExtResource("v4")]
+transform = Transform3D(0.911566, 0.000000, 0.359787, -0.000000, 1.000000, 0.000000, -0.367130, -0.000000, 0.930170, 157.011000, -26.110000, 109.504000)
+metadata/key = "viaduct_high_span"
+metadata/asset_id = "SEA-TIDEWARD-V4"
+
+[node name="SEHarbourArc_SubPier_22_-9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.372068, 0.000000, 0.146852, -0.000000, 0.500000, 0.000000, -0.234963, -0.000000, 0.595309, 148.640000, -23.044000, 106.200000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="SEHarbourArc_SubPier_22_9" parent="ViaductCorridors" instance=ExtResource("c6")]
+transform = Transform3D(0.372068, 0.000000, 0.146852, -0.000000, 0.564741, 0.000000, -0.234963, -0.000000, 0.595309, 165.383000, -31.681000, 112.809000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="SEHarbourArc_Collapsed_23" parent="ViaductCorridors" instance=ExtResource("v5")]
+transform = Transform3D(0.957848, -0.049969, 0.282898, 0.078147, 1.847318, 0.061706, -0.284154, -0.019999, 0.958570, 182.826000, -51.373000, 118.403000)
+metadata/key = "viaduct_collapsed_span"
+metadata/asset_id = "SEA-TIDEWARD-V5"
+
+[node name="SEHarbourArc_FallenTram_23" parent="StreetscapeFixtures" instance=ExtResource("c28")]
+transform = Transform3D(0.978814, -0.197241, -0.054948, 0.202301, 0.973019, 0.110947, 0.031582, -0.119712, 0.992306, 197.208000, -51.933000, 122.666000)
+metadata/key = "tram_wreck"
+metadata/asset_id = "SEA-TIDEWARD-C28"
+
+[node name="SEHarbourArc_EndRubble_23" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.688182, 0.000000, -0.725539, 0.000000, 1.000000, 0.000000, 0.725539, -0.000000, 0.688182, 193.208000, -49.461000, 125.666000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="NETidalSquare_Pavilion" parent="CivicPlazasAndParks" instance=ExtResource("v3")]
+transform = Transform3D(-0.711232, 0.137323, 0.689414, 0.129570, 0.989539, -0.063434, -0.690913, 0.044211, -0.721584, 148.000000, -23.710000, -134.000000)
+metadata/key = "civic_pavilion"
+metadata/asset_id = "SEA-TIDEWARD-V3"
+
+[node name="NETidalSquare_Plaza_0" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(-0.721942, 0.018731, 0.691700, 0.025371, 0.999678, -0.000591, -0.691488, 0.017122, -0.722185, 131.387000, -19.110000, -118.093000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="NETidalSquare_Bench_0" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(0.722291, 0.000000, -0.691590, 0.000000, 1.000000, 0.000000, 0.691590, -0.000000, 0.722291, 128.969000, -18.810000, -110.468000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="NETidalSquare_Lamp_0" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(-0.722291, 0.000000, 0.691590, 0.000000, 1.000000, -0.000000, -0.691590, -0.000000, -0.722291, 133.957000, -19.023000, -126.196000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="NETidalSquare_Plaza_1" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(0.609493, -0.265593, 0.746980, 0.382960, 0.923628, 0.015928, -0.694161, 0.276356, 0.664656, 163.907000, -30.316000, -117.387000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="NETidalSquare_Bench_1" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(-0.691590, 0.000000, -0.722291, 0.000000, 1.000000, 0.000000, 0.722291, -0.000000, -0.691590, 171.532000, -34.847000, -114.969000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="NETidalSquare_Lamp_1" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(0.691590, 0.000000, 0.722291, -0.000000, 1.000000, 0.000000, -0.722291, -0.000000, 0.691590, 155.804000, -25.506000, -119.957000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="NETidalSquare_Plaza_2" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(0.674651, -0.274912, -0.685032, 0.267458, 0.956035, -0.120264, 0.687977, -0.102081, 0.718517, 164.613000, -36.609000, -149.907000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="NETidalSquare_Bench_2" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(-0.722291, 0.000000, 0.691590, 0.000000, 1.000000, -0.000000, -0.691590, -0.000000, -0.722291, 167.031000, -40.669000, -157.532000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="NETidalSquare_Lamp_2" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(0.722291, 0.000000, -0.691590, 0.000000, 1.000000, 0.000000, 0.691590, -0.000000, 0.722291, 162.043000, -32.192000, -141.804000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="NETidalSquare_Plaza_3" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(-0.715313, -0.161681, -0.679843, 0.080416, 0.947358, -0.309914, 0.694161, -0.276356, -0.664656, 132.093000, -24.436000, -150.613000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="NETidalSquare_Bench_3" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(0.691590, 0.000000, 0.722291, -0.000000, 1.000000, 0.000000, -0.722291, -0.000000, 0.691590, 124.468000, -24.331000, -153.031000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="NETidalSquare_Lamp_3" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(-0.691590, 0.000000, -0.722291, 0.000000, 1.000000, 0.000000, 0.722291, -0.000000, -0.691590, 140.196000, -24.889000, -148.043000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="WestBotanicalPark_Terrace_0" parent="CivicPlazasAndParks" instance=ExtResource("v10")]
+transform = Transform3D(0.420669, 0.000000, -0.907214, 0.000000, 1.000000, 0.000000, 0.907214, -0.000000, 0.420669, -220.103000, -62.750000, 0.332000)
+metadata/key = "subsided_terrace_slope"
+metadata/asset_id = "SEA-TIDEWARD-V10"
+
+[node name="WestBotanicalPark_Terrace_1" parent="CivicPlazasAndParks" instance=ExtResource("c21")]
+transform = Transform3D(-0.085712, 0.000000, -0.996320, 0.000000, 1.000000, 0.000000, 0.996320, -0.000000, -0.085712, -223.845000, -62.750000, 21.600000)
+metadata/key = "canal_segment"
+metadata/asset_id = "SEA-TIDEWARD-C21"
+
+[node name="WestBotanicalPark_Terrace_2" parent="CivicPlazasAndParks" instance=ExtResource("v10")]
+transform = Transform3D(-0.569434, 0.000000, -0.822037, 0.000000, 1.000000, 0.000000, 0.822037, -0.000000, -0.569434, -216.526000, -62.750000, 41.916000)
+metadata/key = "subsided_terrace_slope"
+metadata/asset_id = "SEA-TIDEWARD-V10"
+
+[node name="SouthHarbourEsplanade_Pavilion" parent="CivicPlazasAndParks" instance=ExtResource("v3")]
+transform = Transform3D(-0.092824, 0.139481, -0.985865, -0.016918, 0.989775, 0.141627, 0.995539, 0.029825, -0.089515, 22.000000, -42.025000, 178.000000)
+metadata/key = "civic_pavilion"
+metadata/asset_id = "SEA-TIDEWARD-V3"
+
+[node name="SouthHarbourEsplanade_Plaza_0" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(-0.099680, 0.276017, -0.955970, -0.022591, 0.959879, 0.279502, 0.994763, 0.049457, -0.089445, 19.940000, -29.564000, 155.092000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="SouthHarbourEsplanade_Bench_0" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(0.089555, 0.000000, 0.995982, -0.000000, 1.000000, 0.000000, -0.995982, -0.000000, 0.089555, 15.492000, -26.634000, 148.443000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="SouthHarbourEsplanade_Lamp_0" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(-0.089555, 0.000000, -0.995982, 0.000000, 1.000000, 0.000000, 0.995982, -0.000000, -0.089555, 24.667000, -32.574000, 162.157000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="SouthHarbourEsplanade_Plaza_1" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(-0.996014, -0.046472, 0.076140, -0.023441, 0.959931, 0.279254, -0.086067, 0.276356, -0.957194, -0.908000, -43.266000, 180.060000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="SouthHarbourEsplanade_Bench_1" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(0.995982, 0.000000, -0.089555, 0.000000, 1.000000, 0.000000, 0.089555, -0.000000, 0.995982, -7.557000, -45.643000, 184.508000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="SouthHarbourEsplanade_Lamp_1" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(-0.995982, 0.000000, 0.089555, 0.000000, 1.000000, -0.000000, -0.089555, -0.000000, -0.995982, 6.157000, -40.125000, 175.333000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="SouthHarbourEsplanade_Plaza_2" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(0.101708, -0.275909, 0.955787, -0.029644, 0.959502, 0.280136, -0.994373, -0.056826, 0.089410, 24.060000, -55.039000, 200.908000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="SouthHarbourEsplanade_Bench_2" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(-0.089555, 0.000000, -0.995982, 0.000000, 1.000000, 0.000000, 0.995982, -0.000000, -0.089555, 28.508000, -57.625000, 207.557000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="SouthHarbourEsplanade_Lamp_2" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(0.089555, 0.000000, 0.995982, -0.000000, 1.000000, 0.000000, -0.995982, -0.000000, 0.089555, 19.333000, -51.044000, 193.843000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="SouthHarbourEsplanade_Plaza_3" parent="CivicPlazasAndParks" instance=ExtResource("c22")]
+transform = Transform3D(0.990359, 0.128404, -0.051977, -0.108543, 0.952439, 0.284743, 0.086067, -0.276356, 0.957194, 44.908000, -38.429000, 175.940000)
+metadata/key = "plaza_tile"
+metadata/asset_id = "SEA-TIDEWARD-C22"
+
+[node name="SouthHarbourEsplanade_Bench_3" parent="StreetscapeFixtures" instance=ExtResource("c47")]
+transform = Transform3D(-0.995982, 0.000000, 0.089555, 0.000000, 1.000000, -0.000000, -0.089555, -0.000000, -0.995982, 51.557000, -34.821000, 171.492000)
+metadata/key = "bench"
+metadata/asset_id = "SEA-TIDEWARD-C47"
+
+[node name="SouthHarbourEsplanade_Lamp_3" parent="StreetscapeFixtures" instance=ExtResource("c33")]
+transform = Transform3D(0.995982, 0.000000, -0.089555, 0.000000, 1.000000, 0.000000, 0.089555, -0.000000, 0.995982, 37.843000, -41.976000, 180.667000)
+metadata/key = "street_lamp"
+metadata/asset_id = "SEA-TIDEWARD-C33"
+
+[node name="SouthHarbourEsplanade_Kiosk_1" parent="CivicPlazasAndParks" instance=ExtResource("c46")]
+transform = Transform3D(0.110102, 0.000000, -0.993920, 0.000000, 1.000000, 0.000000, 0.993920, -0.000000, 0.110102, 6.000000, -34.735000, 166.000000)
+metadata/key = "kiosk_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C46"
+
+[node name="SouthHarbourEsplanade_Kiosk_3" parent="CivicPlazasAndParks" instance=ExtResource("c46")]
+transform = Transform3D(-0.285640, 0.000000, -0.958337, 0.000000, 1.000000, 0.000000, 0.958337, -0.000000, -0.285640, 38.000000, -32.740000, 166.000000)
+metadata/key = "kiosk_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C46"
+
+[node name="NWReefLagoon_WallArc_0" parent="CivicPlazasAndParks" instance=ExtResource("c44")]
+transform = Transform3D(-0.135195, 0.000000, -0.990819, 0.000000, 1.000000, 0.000000, 0.990819, -0.000000, -0.135195, -115.303000, -23.145000, -150.461000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="NWReefLagoon_WallArc_1" parent="CivicPlazasAndParks" instance=ExtResource("c44")]
+transform = Transform3D(-0.774302, 0.000000, -0.632817, 0.000000, 1.000000, 0.000000, 0.632817, -0.000000, -0.774302, -127.117000, -35.302000, -171.552000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="NWReefLagoon_WallArc_2" parent="CivicPlazasAndParks" instance=ExtResource("c44")]
+transform = Transform3D(-0.997900, 0.000000, 0.064769, 0.000000, 1.000000, -0.000000, -0.064769, -0.000000, -0.997900, -150.137000, -44.822000, -178.931000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="SESteppedOverlook_Terrace_0" parent="CivicPlazasAndParks" instance=ExtResource("v10")]
+transform = Transform3D(-0.954079, 0.000000, 0.299554, 0.000000, 1.000000, -0.000000, -0.299554, -0.000000, -0.954079, 170.987000, -58.419000, 174.622000)
+metadata/key = "subsided_terrace_slope"
+metadata/asset_id = "SEA-TIDEWARD-V10"
+
+[node name="SESteppedOverlook_Terrace_1" parent="CivicPlazasAndParks" instance=ExtResource("c21")]
+transform = Transform3D(-0.679126, 0.000000, 0.734022, 0.000000, 1.000000, -0.000000, -0.734022, -0.000000, -0.679126, 184.021000, -59.349000, 166.374000)
+metadata/key = "canal_segment"
+metadata/asset_id = "SEA-TIDEWARD-C21"
+
+[node name="SESteppedOverlook_Terrace_2" parent="CivicPlazasAndParks" instance=ExtResource("v10")]
+transform = Transform3D(-0.224638, 0.000000, 0.974442, 0.000000, 1.000000, -0.000000, -0.974442, -0.000000, -0.224638, 191.233000, -59.348000, 152.739000)
+metadata/key = "subsided_terrace_slope"
+metadata/asset_id = "SEA-TIDEWARD-V10"
+
+[node name="Highrise_01_stepped_sky_tower" parent="MidRingNeighborhoods" instance=ExtResource("v12")]
+transform = Transform3D(-0.299162, 0.071061, -0.972549, 0.125397, 1.071959, 0.039752, 0.967924, -0.101910, -0.305185, -92.000000, -44.994000, -166.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="Highrise_02_terraced_tower" parent="MidRingNeighborhoods" instance=ExtResource("t4")]
+transform = Transform3D(0.995772, -0.044924, 0.216377, 0.024064, 1.054196, 0.108125, -0.219775, -0.096661, 0.991340, 66.000000, -32.224000, -150.000000)
+metadata/key = "terraced_tower"
+metadata/asset_id = "SEA-TIDEWARD-T4"
+
+[node name="Highrise_03_stepped_sky_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v12")]
+transform = Transform3D(0.930584, 0.279282, -0.423811, -0.181601, 1.116231, 0.336822, 0.480626, -0.200404, 0.923275, 44.000000, -58.566000, -182.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="HighriseTalus_03_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.325657, -0.010975, 0.254975, 0.008491, 1.249934, 0.009653, -0.255046, -0.008505, 1.325662, 55.525000, -43.535000, -184.217000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_03_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(0.774236, 0.069412, -1.103739, -0.020102, 1.248178, 0.064394, 1.105707, -0.022135, 0.774224, 50.732000, -35.558000, -172.386000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_03_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.701731, 0.078178, -1.150635, -0.117810, 1.234653, 0.155735, 1.146248, 0.195872, -0.685748, 37.975000, -36.509000, -171.929000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_04_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(0.257923, -0.277176, -0.990075, 0.523811, 1.216378, -0.204074, 0.940948, -0.347744, 0.342477, -82.000000, -69.970000, -218.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_04_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.375040, 0.050946, 1.295859, -0.125454, 1.240774, -0.085088, -1.289763, -0.155585, -0.367159, -85.107000, -62.400000, -228.913000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_04_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(1.033384, -0.009569, 0.868635, 0.104058, 1.240784, -0.110126, -0.861387, 0.163353, 1.026561, -73.308000, -62.251000, -225.294000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_04_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.210531, 0.164691, -0.574450, -0.098886, 1.237454, 0.146390, 0.587971, -0.096323, 1.211409, -71.792000, -59.536000, -213.045000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_05_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("t0")]
+transform = Transform3D(-0.165823, 0.206367, -1.026409, 0.513672, 1.097980, 0.137770, 0.947056, -0.413436, -0.236127, 44.000000, -67.383000, -234.000000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-T0"
+
+[node name="HighriseTalus_05_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.069114, -0.130175, 0.813971, 0.012728, 1.236750, 0.181070, -0.824200, -0.146579, 1.059107, 51.142000, -62.400000, -239.558000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_05_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(1.190847, -0.183943, -0.608727, 0.083638, 1.229736, -0.207977, 0.629464, 0.157405, 1.183849, 51.991000, -62.400000, -229.751000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_05_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.119656, -0.163922, -1.334658, 0.203939, 1.221709, -0.168333, 1.326526, -0.233865, -0.090204, 43.386000, -62.235000, -224.971000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_06_terrace_residence" parent="OuterSubsidenceBelt" instance=ExtResource("t1")]
+transform = Transform3D(-0.510365, -0.238286, 0.850381, -0.268841, 1.197889, 0.174314, -0.854999, -0.112624, -0.544695, -22.000000, -66.530000, -198.000000)
+metadata/key = "terrace_residence"
+metadata/asset_id = "SEA-TIDEWARD-T1"
+
+[node name="Highrise_07_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(0.970855, -0.301324, -0.300406, 0.219549, 1.202954, -0.497091, 0.387243, 0.315643, 0.934886, -198.000000, -71.067000, -162.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_07_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.251166, 0.119073, -0.492853, 0.156750, 1.236153, -0.099277, 0.477936, -0.161173, -1.252238, -208.601000, -60.628000, -157.954000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_07_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-0.938079, 0.177347, 0.954492, 0.173581, 1.236475, -0.059145, -0.952557, 0.088160, -0.952557, -206.024000, -61.400000, -170.024000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_07_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.463698, 0.169003, 1.256552, -0.157363, 1.235336, -0.108078, -1.256424, -0.118095, 0.479534, -193.954000, -58.675000, -172.601000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_08_slender_tower" parent="MidRingNeighborhoods" instance=ExtResource("t0")]
+transform = Transform3D(0.683867, -0.115024, 0.747994, 0.085101, 1.013444, 0.078039, -0.751986, 0.010085, 0.689068, -150.343000, -32.403000, -14.343000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-T0"
+
+[node name="Highrise_09_stepped_sky_tower" parent="MidRingNeighborhoods" instance=ExtResource("v12")]
+transform = Transform3D(0.570612, -0.158026, 0.830560, 0.141616, 1.035614, 0.099748, -0.834192, 0.057812, 0.584107, -154.000000, -38.246000, 24.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="Highrise_10_terraced_tower" parent="OuterSubsidenceBelt" instance=ExtResource("t4")]
+transform = Transform3D(-0.633885, -0.454379, 0.717865, -0.404023, 1.155371, 0.374544, -0.780926, -0.041107, -0.715587, -232.000000, -68.305000, 4.000000)
+metadata/key = "terraced_tower"
+metadata/asset_id = "SEA-TIDEWARD-T4"
+
+[node name="HighriseTalus_10_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.163312, 0.128342, 0.672854, 0.207276, 1.226398, 0.124436, -0.647373, 0.227380, -1.162629, -241.607000, -62.400000, -1.349000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_10_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(0.153851, 0.225367, 1.322134, 0.185787, 1.214778, -0.228687, -1.326111, 0.224655, 0.116020, -231.042000, -62.400000, -6.954000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_10_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.255229, -0.182388, 0.462208, 0.217939, 1.226103, -0.108041, -0.437607, 0.189079, 1.263032, -221.610000, -61.804000, 0.400000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_11_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(0.389833, -0.339847, 0.925275, 0.437759, 1.156786, 0.240445, -0.914333, 0.247075, 0.475972, -206.000000, -70.176000, 54.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_11_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.325655, 0.005514, -0.255162, 0.009959, 1.249716, -0.024734, 0.254995, -0.028263, -1.325398, -217.143000, -60.821000, 56.144000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_11_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-0.763310, 0.181330, 1.098625, 0.123623, 1.238217, -0.118479, -1.105455, 0.036304, -0.774048, -212.508000, -59.352000, 44.705000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_11_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.702270, 0.220244, 1.131728, -0.001760, 1.227185, -0.237729, -1.152958, 0.131967, 0.689762, -200.175000, -53.563000, 44.263000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_12_terrace_residence" parent="MidRingNeighborhoods" instance=ExtResource("t1")]
+transform = Transform3D(0.325152, -0.135145, 0.957294, 0.233599, 1.173870, 0.086376, -0.946177, 0.162948, 0.344380, -160.000000, -41.553000, 84.000000)
+metadata/key = "terrace_residence"
+metadata/asset_id = "SEA-TIDEWARD-T1"
+
+[node name="Highrise_13_rounded_corner" parent="MidRingNeighborhoods" instance=ExtResource("t3")]
+transform = Transform3D(-0.611367, -0.137060, 0.804888, -0.126796, 1.138813, 0.097612, -0.808692, -0.036853, -0.620531, -146.000000, -31.810000, -98.000000)
+metadata/key = "rounded_corner"
+metadata/asset_id = "SEA-TIDEWARD-T3"
+
+[node name="Highrise_14_stepped_sky_tower" parent="MidRingNeighborhoods" instance=ExtResource("v12")]
+transform = Transform3D(-0.535874, 0.136461, -0.857098, 0.136830, 1.087930, 0.087664, 0.858569, -0.063909, -0.546969, 161.657000, -42.923000, -98.343000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="Highrise_15_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("t0")]
+transform = Transform3D(0.604449, 0.459544, 0.739636, -0.413146, 1.132646, -0.366092, -0.798397, -0.066900, 0.694036, 244.000000, -67.383000, -52.000000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-T0"
+
+[node name="HighriseTalus_15_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.280269, -0.208896, -0.373862, 0.192310, 1.234720, -0.031350, 0.374531, -0.025409, 1.296758, 252.695000, -62.400000, -49.489000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_15_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(0.211386, -0.216782, -1.315607, -0.118601, 1.224607, -0.220844, 1.327181, 0.162173, 0.186523, 245.260000, -62.400000, -43.038000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_15_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.113732, 0.204148, -0.735135, 0.259505, 1.221577, -0.053917, 0.709614, -0.200656, -1.130790, 236.334000, -62.400000, -47.190000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_16_terraced_tower" parent="MidRingNeighborhoods" instance=ExtResource("t4")]
+transform = Transform3D(0.616408, 0.094412, 0.807173, -0.079028, 1.035213, -0.060734, -0.808971, -0.025339, 0.620745, 144.000000, -29.522000, -18.000000)
+metadata/key = "terraced_tower"
+metadata/asset_id = "SEA-TIDEWARD-T4"
+
+[node name="Highrise_17_stepped_sky_tower" parent="MidRingNeighborhoods" instance=ExtResource("v12")]
+transform = Transform3D(-0.804888, 0.137060, -0.611367, 0.089972, 1.049688, 0.116873, 0.620531, 0.036853, -0.808692, 142.000000, -29.660000, 34.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="Highrise_18_terrace_residence" parent="MidRingNeighborhoods" instance=ExtResource("t1")]
+transform = Transform3D(0.502608, 0.179021, -0.869331, -0.207626, 1.195565, 0.126162, 0.870432, 0.095971, 0.523008, 144.000000, -31.118000, 74.000000)
+metadata/key = "terrace_residence"
+metadata/asset_id = "SEA-TIDEWARD-T1"
+
+[node name="Highrise_19_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(0.728319, 0.445214, 0.628439, -0.381599, 1.214538, -0.418185, -0.708541, 0.048329, 0.786914, 238.000000, -68.398000, 98.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_19_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.154215, 0.198701, -0.671421, -0.164781, 1.236334, 0.082613, 0.677213, 0.012228, 1.167790, 247.816000, -62.400000, 103.692000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_19_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-0.132693, 0.047300, -1.342630, 0.221308, 1.230066, 0.021462, 1.322031, -0.235430, -0.138951, 236.814000, -62.400000, 109.285000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_19_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.274976, -0.190896, -0.400617, -0.137344, 1.233276, -0.150559, 0.418250, -0.109549, -1.278892, 227.215000, -62.357000, 101.527000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_20_cutaway_tenement" parent="OuterSubsidenceBelt" instance=ExtResource("t5")]
+transform = Transform3D(0.827349, 0.375882, -0.545716, -0.286620, 1.187190, 0.383182, 0.618672, -0.125478, 0.851528, 196.000000, -65.260000, -34.000000)
+metadata/key = "cutaway_tenement"
+metadata/asset_id = "SEA-TIDEWARD-T5"
+
+[node name="HighriseTalus_20_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(1.320571, 0.216753, -0.177793, -0.223966, 1.216452, -0.180508, 0.141721, 0.222554, 1.323965, 206.231000, -56.681000, -32.905000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_20_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(0.415944, 0.107479, -1.279820, -0.029649, 1.246032, 0.095005, 1.283926, -0.001258, 0.417173, 199.180000, -52.992000, -24.214000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_20_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.001313, -0.024230, -0.905144, -0.018569, 1.249795, -0.012914, 0.905246, 0.003101, -1.001509, 188.366000, -46.298000, -27.100000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_21_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(1.026301, -0.209582, -0.162424, 0.152089, 1.183006, -0.565477, 0.235350, 0.420945, 0.943936, -236.000000, -68.652000, 162.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_21_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.111670, -0.209236, 1.329003, -0.111249, 1.228421, 0.202748, -1.339998, -0.136393, 0.091120, -235.230000, -62.400000, 150.679000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_22_terraced_tower" parent="OuterSubsidenceBelt" instance=ExtResource("t4")]
+transform = Transform3D(-0.982862, -0.284192, 0.277159, -0.190405, 1.111803, 0.464801, -0.360851, 0.331199, -0.940050, -157.393000, -69.971000, 196.607000)
+metadata/key = "terraced_tower"
+metadata/asset_id = "SEA-TIDEWARD-T4"
+
+[node name="HighriseTalus_22_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.219767, -0.196780, -0.544010, -0.175308, 1.236459, -0.054181, 0.546647, 0.023425, -1.234151, -167.447000, -59.852000, 201.060000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_22_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-1.001475, -0.036718, 0.904543, -0.072795, 1.247519, -0.029956, -0.901868, -0.076677, -1.001626, -165.565000, -55.030000, 189.249000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_22_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.417579, -0.059034, 1.282436, -0.052169, 1.246694, 0.074375, -1.282557, -0.078369, 0.414011, -154.015000, -50.148000, 186.142000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_23_stepped_sky_tower" parent="MidRingNeighborhoods" instance=ExtResource("v12")]
+transform = Transform3D(0.129306, 0.032023, -1.011264, -0.128045, 1.052101, 0.016944, 1.004240, 0.120091, 0.132211, -104.000000, -31.998000, 148.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="Highrise_24_rounded_corner" parent="MidRingNeighborhoods" instance=ExtResource("t3")]
+transform = Transform3D(0.084107, -0.028973, 1.016113, 0.193975, 1.163821, 0.017129, -1.002602, 0.165814, 0.087716, -64.000000, -33.261000, 146.000000)
+metadata/key = "rounded_corner"
+metadata/asset_id = "SEA-TIDEWARD-T3"
+
+[node name="Highrise_25_slender_tower" parent="MidRingNeighborhoods" instance=ExtResource("t0")]
+transform = Transform3D(-1.019029, 0.008495, -0.043676, 0.004277, 1.015304, 0.097668, 0.044288, 0.097392, -1.014373, -3.000000, -31.505000, 146.000000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-T0"
+
+[node name="Highrise_26_cutaway_tenement" parent="MidRingNeighborhoods" instance=ExtResource("t5")]
+transform = Transform3D(0.152903, 0.046280, -1.007412, -0.172181, 1.167047, 0.027480, 0.997431, 0.143437, 0.157978, 52.000000, -28.115000, 144.000000)
+metadata/key = "cutaway_tenement"
+metadata/asset_id = "SEA-TIDEWARD-T5"
+
+[node name="Highrise_27_stepped_sky_tower" parent="MidRingNeighborhoods" instance=ExtResource("v12")]
+transform = Transform3D(-0.980288, 0.070262, -0.272945, 0.038333, 1.050942, 0.132859, 0.279420, 0.112997, -0.974452, 98.000000, -29.754000, 144.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="Highrise_28_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(0.959217, 0.300376, 0.336566, -0.208312, 1.161163, -0.442614, -0.415681, 0.281311, 0.933635, 182.000000, -62.389000, 152.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_28_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.558096, -0.153519, -1.219615, -0.062387, 1.234811, -0.183980, 1.227391, 0.143013, 0.543652, 186.595000, -52.858000, 162.375000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_28_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-0.884352, -0.141452, -1.010155, -0.209622, 1.232249, 0.010964, 0.994570, 0.177158, -0.895515, 174.407000, -45.925000, 160.432000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_28_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.263120, -0.197193, 0.433754, -0.222439, 1.226748, -0.090052, -0.411480, -0.168184, -1.274715, 171.202000, -39.746000, 148.514000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_29_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("t0")]
+transform = Transform3D(-1.046434, -0.130398, 0.107575, -0.088545, 1.142593, 0.523681, -0.151747, 0.427359, -0.958091, -66.000000, -67.838000, 218.000000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-T0"
+
+[node name="HighriseTalus_29_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.897549, -0.109397, -1.002466, -0.121609, 1.243781, -0.026850, 0.999828, 0.078248, -0.903726, -72.068000, -62.219000, 224.714000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_29_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-1.276689, 0.192743, 0.394229, 0.131961, 1.230724, -0.174367, -0.415036, -0.136471, -1.277349, -74.607000, -60.261000, 215.203000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_29_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.142356, -0.020098, 1.342323, -0.083626, 1.247161, 0.009804, -1.339432, -0.088686, -0.143377, -66.963000, -58.047000, 209.001000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_30_terraced_tower" parent="OuterSubsidenceBelt" instance=ExtResource("t4")]
+transform = Transform3D(0.127445, 0.163684, -1.039502, -0.547117, 1.151525, 0.114246, 0.949776, 0.432945, 0.184618, 78.000000, -69.929000, 216.000000)
+metadata/key = "terraced_tower"
+metadata/asset_id = "SEA-TIDEWARD-T4"
+
+[node name="HighriseTalus_30_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.029821, 0.187191, -1.336626, 0.133977, 1.231195, 0.169437, 1.341892, -0.139220, -0.049436, 77.595000, -62.344000, 226.989000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_30_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-1.247448, -0.114144, -0.503334, -0.095462, 1.245505, -0.045860, 0.505711, -0.007327, -1.251680, 67.805000, -61.569000, 220.119000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_30_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.943928, -0.204731, 0.943178, -0.242754, 1.225983, 0.023171, -0.928851, -0.165671, -0.965551, 70.075000, -57.685000, 208.377000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_31_fractured_highrise_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v13")]
+transform = Transform3D(-0.997180, 0.264871, -0.243053, 0.194489, 1.216322, 0.527575, 0.324903, 0.357326, -0.943587, 158.000000, -68.398000, 232.000000)
+metadata/key = "fractured_highrise_tower"
+metadata/asset_id = "SEA-TIDEWARD-V13"
+
+[node name="HighriseTalus_31_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(0.318896, -0.045072, -1.311020, 0.147858, 1.241206, -0.006707, 1.302039, -0.153365, 0.321984, 160.724000, -62.400000, 243.015000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_31_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-1.043928, -0.180225, -0.836799, -0.202431, 1.233430, -0.013112, 0.827597, 0.124565, -1.059276, 149.058000, -62.400000, 238.986000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_31_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-1.170301, -0.200438, 0.642433, -0.223340, 1.229667, -0.023197, -0.628264, -0.136503, -1.187077, 147.971000, -62.400000, 226.692000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Highrise_32_stepped_sky_tower" parent="OuterSubsidenceBelt" instance=ExtResource("v12")]
+transform = Transform3D(-1.057358, 0.056522, -0.048987, 0.037271, 1.132915, 0.502707, 0.067671, 0.427190, -0.967745, -14.000000, -68.413000, 234.000000)
+metadata/key = "stepped_sky_tower"
+metadata/asset_id = "SEA-TIDEWARD-V12"
+
+[node name="HighriseTalus_32_0" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.389886, 0.110958, -1.287702, -0.155141, 1.230858, 0.153033, 1.281567, 0.207553, -0.370144, -17.257000, -62.400000, 245.275000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="HighriseTalus_32_1" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-1.324194, -0.206239, -0.162710, -0.171105, 1.227423, -0.163269, 0.186710, -0.150688, -1.328508, -25.622000, -62.400000, 235.633000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="HighriseTalus_32_2" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.721506, 0.033325, 1.140534, -0.137181, 1.236356, -0.122906, -1.131362, -0.196110, -0.709973, -20.238000, -62.203000, 224.059000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Boulevard_01" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.939828, 0.018900, 0.341124, 0.001729, 0.998719, -0.050571, -0.341643, -0.046939, -0.938657, -43.093000, -23.985000, -133.503000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_02" parent="MidRingNeighborhoods" instance=ExtResource("c20")]
+transform = Transform3D(-0.969190, -0.200834, -0.142603, -0.176311, 0.969940, -0.167721, 0.172001, -0.137411, -0.975466, 31.163000, -23.265000, -139.999000)
+metadata/key = "junction"
+metadata/asset_id = "SEA-TIDEWARD-C20"
+
+[node name="Boulevard_03" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.499833, 0.009778, -0.866067, 0.019557, 0.999809, 0.000001, 0.865901, -0.016937, -0.499928, 130.866000, -19.110000, -70.187000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_04" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.326601, 0.073982, -0.942262, 0.216420, 0.976299, 0.001640, 0.920051, -0.203389, -0.334871, 141.474000, -20.342000, -47.438000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_05" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.358099, -0.251487, -0.899177, 0.354444, 0.927568, -0.118269, 0.863791, -0.276356, 0.421299, 178.726000, -39.967000, 85.980000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_06" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.906594, 0.241349, -0.346176, -0.114550, 0.930257, 0.348569, 0.406160, -0.276356, 0.871012, 87.301000, -38.003000, 175.824000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_07" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.892404, -0.254645, 0.372521, 0.115106, 0.926706, 0.357725, -0.436310, -0.276356, 0.856307, -81.008000, -36.042000, 172.886000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_08" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.552955, 0.181646, 0.813170, -0.312534, 0.949906, 0.000333, -0.772375, -0.254328, 0.582026, -147.180000, -22.053000, 117.361000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_09" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.914497, 0.265593, 0.305213, 0.150611, 0.923628, -0.352460, -0.375514, -0.276356, -0.884656, -68.862000, -37.765000, -174.924000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_10" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.878864, -0.254598, -0.403456, -0.102507, 0.926719, -0.361504, 0.465929, -0.276356, -0.840558, 99.241000, -31.686000, -166.114000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Boulevard_11" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.307557, 0.215653, -0.926770, 0.333757, 0.936547, 0.107168, 0.891075, -0.276356, -0.360018, 184.177000, -43.658000, -70.111000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_12" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.898099, -0.271512, 0.345977, 0.318191, 0.944210, -0.084984, -0.303601, 0.186411, 0.934386, 175.446000, -37.750000, 56.818000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_13" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.900738, -0.272994, 0.337856, 0.309014, 0.949363, -0.056742, -0.305258, 0.155511, 0.939486, 200.174000, -53.713000, 64.852000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_14" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.942993, -0.117994, 0.311194, 0.124159, 0.992262, -0.000001, -0.308786, 0.038638, 0.950346, 222.999000, -62.172000, 72.269000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_15" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.600731, -0.265593, 0.754044, -0.065651, 0.923628, 0.377627, -0.796751, -0.276356, 0.537415, 120.233000, -34.767000, 170.937000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_16" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.588269, -0.269462, 0.762450, -0.022312, 0.937082, 0.348395, -0.808358, -0.221962, 0.545244, 133.654000, -48.901000, 190.834000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_17" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.322146, -0.275086, 0.905842, 0.002112, 0.956640, 0.291264, -0.946687, 0.095742, -0.307597, -41.431000, -26.872000, 148.276000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_18" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.355892, -0.269325, 0.894877, 0.119467, 0.936604, 0.329395, -0.926859, 0.224137, -0.301155, -48.847000, -37.823000, 171.101000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_19" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.349741, -0.270731, 0.896876, 0.098073, 0.941494, 0.322443, -0.931699, 0.200731, -0.302727, -56.881000, -51.975000, 195.829000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_20" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.803281, -0.178210, 0.568314, -0.216151, 0.976360, 0.000646, -0.554994, -0.122323, -0.822812, -141.411000, -20.326000, 101.349000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_21" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.757231, -0.267166, 0.596006, -0.366544, 0.929098, -0.049219, -0.540598, -0.255732, -0.801470, -182.863000, -43.253000, 129.309000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_22" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(-0.600731, -0.265593, -0.754044, 0.065651, 0.923628, -0.377627, 0.796751, -0.276356, -0.537415, -121.338000, -45.708000, -187.208000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_23" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.282910, -0.224637, -0.932470, -0.000046, 0.972184, -0.234218, 0.959146, 0.066305, 0.275031, 69.003000, -61.025000, -217.355000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="RadialAve_24" parent="MidRingNeighborhoods" instance=ExtResource("c18")]
+transform = Transform3D(0.755780, -0.266466, -0.598157, 0.371590, 0.926664, 0.056700, 0.539182, -0.265122, 0.799370, 195.179000, -50.924000, -125.683000)
+metadata/key = "street_intact"
+metadata/asset_id = "SEA-TIDEWARD-C18"
+
+[node name="Collar_001_stepped_midrise" parent="MidRingNeighborhoods" instance=ExtResource("v2")]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, -0.000000, 1.000000, -92.000000, -19.608000, -130.000000)
+metadata/key = "stepped_midrise"
+metadata/asset_id = "SEA-TIDEWARD-V2"
+
+[node name="Collar_002_courtyard_villa" parent="MidRingNeighborhoods" instance=ExtResource("v0")]
+transform = Transform3D(0.996802, 0.000000, 0.079915, -0.000000, 1.000000, 0.000000, -0.079915, -0.000000, 0.996802, 98.000000, -19.462000, -129.000000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="Collar_003_stepped_midrise" parent="MidRingNeighborhoods" instance=ExtResource("v2")]
+transform = Transform3D(0.049979, 0.000000, -0.998750, 0.000000, 1.000000, 0.000000, 0.998750, -0.000000, 0.049979, -145.000000, -26.011000, 62.000000)
+metadata/key = "stepped_midrise"
+metadata/asset_id = "SEA-TIDEWARD-V2"
+
+[node name="AveLot_004_electronics_shop" parent="MidRingNeighborhoods" instance=ExtResource("c1")]
+transform = Transform3D(0.926988, 0.000000, -0.375091, 0.000000, 1.000000, 0.000000, 0.375091, -0.000000, 0.926988, -50.631000, -35.855000, -152.452000)
+metadata/key = "electronics_shop"
+metadata/asset_id = "SEA-TIDEWARD-C1"
+
+[node name="Sidewalk_004" parent="StreetscapeFixtures" instance=ExtResource("c36")]
+transform = Transform3D(0.926988, 0.000000, -0.375091, 0.000000, 1.000000, 0.000000, 0.375091, -0.000000, 0.926988, -46.034000, -24.726000, -141.584000)
+metadata/key = "bus_shelter"
+metadata/asset_id = "SEA-TIDEWARD-C36"
+
+[node name="AveLot_005_workshop_shell" parent="MidRingNeighborhoods" instance=ExtResource("c14")]
+transform = Transform3D(0.350808, 0.000000, 0.936447, -0.000000, 1.000000, 0.000000, -0.936447, -0.000000, 0.350808, 161.468000, -38.545000, -50.483000)
+metadata/key = "workshop_shell"
+metadata/asset_id = "SEA-TIDEWARD-C14"
+
+[node name="AveLot_006_courtyard_villa" parent="OuterSubsidenceBelt" instance=ExtResource("v0")]
+transform = Transform3D(-0.918338, -0.092222, 0.384904, -0.017251, 0.980878, 0.193856, -0.395422, 0.171385, -0.902368, 97.412000, -60.112000, 192.538000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="SubsideRubble_006" parent="StreetscapeFixtures" instance=ExtResource("c31")]
+transform = Transform3D(-0.917540, 0.070916, 0.391268, 0.010265, 0.987865, -0.154977, -0.397510, -0.138181, -0.907134, 101.587000, -54.218000, 201.492000)
+metadata/key = "leaning_pole"
+metadata/asset_id = "SEA-TIDEWARD-C31"
+
+[node name="AveLot_007_frame_construction" parent="OuterSubsidenceBelt" instance=ExtResource("c15")]
+transform = Transform3D(-0.918862, 0.093828, -0.383261, 0.018112, 0.980322, 0.196573, 0.394163, 0.173682, -0.902480, -90.803000, -59.571000, 191.765000)
+metadata/key = "frame_construction"
+metadata/asset_id = "SEA-TIDEWARD-C15"
+
+[node name="SubsideRubble_007" parent="StreetscapeFixtures" instance=ExtResource("c31")]
+transform = Transform3D(-0.912421, -0.058838, -0.405000, -0.094411, 0.993180, 0.068409, 0.398213, 0.100654, -0.911754, -95.184000, -53.614000, 200.363000)
+metadata/key = "leaning_pole"
+metadata/asset_id = "SEA-TIDEWARD-C31"
+
+[node name="AveLot_008_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(0.867170, 0.093225, 0.489208, -0.167686, 0.979622, 0.110559, -0.468932, -0.177907, 0.865131, 107.092000, -57.441000, -186.309000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="SubsideRubble_008" parent="StreetscapeFixtures" instance=ExtResource("c41")]
+transform = Transform3D(0.878805, 0.013504, 0.476991, -0.031933, 0.999023, 0.030550, -0.476112, -0.042080, 0.878377, 112.348000, -50.960000, -195.790000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="AveLot_009_stepped_midrise" parent="MidRingNeighborhoods" instance=ExtResource("v2")]
+transform = Transform3D(0.947940, 0.000000, 0.318449, -0.000000, 1.000000, 0.000000, -0.318449, -0.000000, 0.947940, 182.137000, -52.701000, 37.386000)
+metadata/key = "stepped_midrise"
+metadata/asset_id = "SEA-TIDEWARD-V2"
+
+[node name="AveLot_010_half_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c8")]
+transform = Transform3D(-0.947629, 0.203573, -0.246082, 0.175642, 0.975726, 0.130801, 0.266737, 0.080728, -0.960383, 192.938000, -59.706000, 82.524000)
+metadata/key = "half_tower"
+metadata/asset_id = "SEA-TIDEWARD-C8"
+
+[node name="SubsideRubble_010" parent="StreetscapeFixtures" instance=ExtResource("c31")]
+transform = Transform3D(-0.959071, 0.132775, -0.250107, 0.097734, 0.984190, 0.147707, 0.265765, 0.117217, -0.956885, 190.104000, -47.378000, 91.245000)
+metadata/key = "leaning_pole"
+metadata/asset_id = "SEA-TIDEWARD-C31"
+
+[node name="AveLot_011_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(0.952128, 0.104281, 0.287365, -0.076369, 0.991352, -0.106716, -0.296008, 0.079662, 0.951858, 232.407000, -64.025000, 51.909000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="SubsideRubble_011" parent="StreetscapeFixtures" instance=ExtResource("c31")]
+transform = Transform3D(0.953508, 0.069017, 0.293360, -0.053020, 0.996658, -0.062147, -0.296668, 0.043704, 0.953980, 235.757000, -62.350000, 41.600000)
+metadata/key = "leaning_pole"
+metadata/asset_id = "SEA-TIDEWARD-C31"
+
+[node name="AveLot_012_arcade_rowhouse" parent="MidRingNeighborhoods" instance=ExtResource("v1")]
+transform = Transform3D(-0.338230, 0.000000, 0.941064, 0.000000, 1.000000, -0.000000, -0.941064, -0.000000, -0.338230, -23.644000, -39.654000, 156.872000)
+metadata/key = "arcade_rowhouse"
+metadata/asset_id = "SEA-TIDEWARD-V1"
+
+[node name="AveLot_013_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(-0.316098, -0.057631, 0.946975, 0.095080, 0.991204, 0.092060, -0.943950, 0.119138, -0.307838, -37.168000, -64.929000, 202.588000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="AveLot_014_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(-0.235585, -0.086346, 0.968010, -0.006747, 0.996167, 0.087216, -0.971830, 0.014016, -0.235265, 90.343000, -65.839000, -214.610000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="SubsideRubble_014" parent="StreetscapeFixtures" instance=ExtResource("c44")]
+transform = Transform3D(-0.218394, -0.134920, 0.966489, -0.139329, 0.984561, 0.105960, -0.965863, -0.111519, -0.233820, 100.763000, -58.974000, -211.622000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="AveLot_015_collapsed_residence" parent="OuterSubsidenceBelt" instance=ExtResource("c42")]
+transform = Transform3D(-0.786896, -0.094932, 0.609740, -0.149714, 0.987944, -0.039397, -0.598649, -0.122288, -0.791622, 210.491000, -67.259000, -106.488000)
+metadata/key = "collapsed_residence"
+metadata/asset_id = "SEA-TIDEWARD-C42"
+
+[node name="SubsideRubble_015" parent="StreetscapeFixtures" instance=ExtResource("c38")]
+transform = Transform3D(-0.791276, 0.102954, 0.602730, 0.102336, 0.994118, -0.035460, -0.602835, 0.033622, -0.797157, 218.498000, -61.117000, -94.618000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="Cluster_016_terrace_residence" parent="MidRingNeighborhoods" instance=ExtResource("c2")]
+transform = Transform3D(0.856711, 0.000000, -0.515797, 0.000000, 1.000000, 0.000000, 0.515797, -0.000000, 0.856711, 147.285000, -30.615000, -75.040000)
+metadata/key = "terrace_residence"
+metadata/asset_id = "SEA-TIDEWARD-C2"
+
+[node name="Cluster_017_half_tower" parent="MidRingNeighborhoods" instance=ExtResource("c8")]
+transform = Transform3D(0.421251, 0.000000, 0.906944, -0.000000, 1.000000, 0.000000, -0.906944, -0.000000, 0.421251, 170.916000, -44.097000, -73.483000)
+metadata/key = "half_tower"
+metadata/asset_id = "SEA-TIDEWARD-C8"
+
+[node name="Cluster_018_electronics_shop" parent="MidRingNeighborhoods" instance=ExtResource("c1")]
+transform = Transform3D(-0.142823, 0.000000, -0.989748, 0.000000, 1.000000, 0.000000, 0.989748, -0.000000, -0.142823, 179.255000, -49.037000, -10.272000)
+metadata/key = "electronics_shop"
+metadata/asset_id = "SEA-TIDEWARD-C1"
+
+[node name="Cluster_019_leaning_apartment" parent="OuterSubsidenceBelt" instance=ExtResource("v6")]
+transform = Transform3D(-0.383344, -0.042354, 0.922634, -0.081381, 0.996612, 0.011937, -0.920013, -0.070509, -0.385492, 84.518000, -45.585000, -169.564000)
+metadata/key = "leaning_apartment"
+metadata/asset_id = "SEA-TIDEWARD-V6"
+
+[node name="Cluster_020_workshop_shell" parent="MidRingNeighborhoods" instance=ExtResource("c14")]
+transform = Transform3D(0.978306, 0.000000, 0.207164, -0.000000, 1.000000, 0.000000, -0.207164, -0.000000, 0.978306, 32.391000, -36.646000, -153.950000)
+metadata/key = "workshop_shell"
+metadata/asset_id = "SEA-TIDEWARD-C14"
+
+[node name="Cluster_021_courtyard_villa" parent="OuterSubsidenceBelt" instance=ExtResource("v0")]
+transform = Transform3D(0.251562, 0.105420, -0.962083, 0.145038, 0.978719, 0.145167, 0.956912, -0.176057, 0.230919, 70.357000, -62.113000, -196.540000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="Cluster_022_rounded_corner" parent="MidRingNeighborhoods" instance=ExtResource("c11")]
+transform = Transform3D(0.920835, 0.000000, -0.389952, 0.000000, 1.000000, 0.000000, 0.389952, -0.000000, 0.920835, -61.439000, -24.766000, -132.818000)
+metadata/key = "rounded_corner"
+metadata/asset_id = "SEA-TIDEWARD-C11"
+
+[node name="Cluster_023_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(-0.311145, -0.106819, -0.944340, 0.131226, 0.979316, -0.154012, 0.941259, -0.171842, -0.290692, -46.745000, -61.210000, -194.822000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_024_rounded_corner" parent="MidRingNeighborhoods" instance=ExtResource("c11")]
+transform = Transform3D(0.214268, 0.000000, 0.976775, -0.000000, 1.000000, 0.000000, -0.976775, -0.000000, 0.214268, -32.602000, -46.119000, -169.707000)
+metadata/key = "rounded_corner"
+metadata/asset_id = "SEA-TIDEWARD-C11"
+
+[node name="Cluster_025_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(0.409581, -0.085420, 0.908266, -0.123009, 0.981343, 0.147763, -0.903943, -0.172246, 0.391432, -73.475000, -59.365000, -189.611000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="Cluster_026_fallen_hall" parent="OuterSubsidenceBelt" instance=ExtResource("c43")]
+transform = Transform3D(0.458491, -0.180998, -0.870072, 0.032424, 0.981795, -0.187154, 0.888107, 0.057597, 0.456013, -175.306000, -50.582000, -94.250000)
+metadata/key = "fallen_hall"
+metadata/asset_id = "SEA-TIDEWARD-C43"
+
+[node name="Cluster_027_electronics_shop" parent="MidRingNeighborhoods" instance=ExtResource("c1")]
+transform = Transform3D(0.954523, 0.000000, 0.298138, -0.000000, 1.000000, 0.000000, -0.298138, -0.000000, 0.954523, -148.835000, -28.878000, -64.217000)
+metadata/key = "electronics_shop"
+metadata/asset_id = "SEA-TIDEWARD-C1"
+
+[node name="Cluster_028_workshop_shell" parent="OuterSubsidenceBelt" instance=ExtResource("c14")]
+transform = Transform3D(0.865640, -0.015004, -0.500442, -0.019743, 0.997751, -0.064063, 0.500278, 0.065336, 0.863396, -165.592000, -43.259000, 118.751000)
+metadata/key = "workshop_shell"
+metadata/asset_id = "SEA-TIDEWARD-C14"
+
+[node name="Cluster_029_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(0.940025, -0.015402, -0.340759, 0.037380, 0.997615, 0.058027, 0.339052, -0.067285, 0.938358, -189.879000, -56.897000, 76.703000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_030_half_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c8")]
+transform = Transform3D(-0.838405, 0.044125, 0.543259, -0.026513, 0.992236, -0.121508, -0.544403, -0.116276, -0.830726, -181.766000, -53.135000, 101.052000)
+metadata/key = "half_tower"
+metadata/asset_id = "SEA-TIDEWARD-C8"
+
+[node name="Cluster_031_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(-0.891333, -0.156433, -0.425504, -0.128049, 0.987235, -0.094716, 0.434889, -0.029938, -0.899986, -59.881000, -53.199000, 181.270000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_032_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(-0.764553, -0.120921, -0.633117, -0.100491, 0.992596, -0.068226, 0.636679, 0.011460, -0.771044, -114.218000, -45.414000, 171.093000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_033_stepped_midrise" parent="MidRingNeighborhoods" instance=ExtResource("v2")]
+transform = Transform3D(0.441489, 0.000000, 0.897267, -0.000000, 1.000000, 0.000000, -0.897267, -0.000000, 0.441489, 74.863000, -43.322000, 167.490000)
+metadata/key = "stepped_midrise"
+metadata/asset_id = "SEA-TIDEWARD-V2"
+
+[node name="Cluster_034_half_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c8")]
+transform = Transform3D(0.554915, -0.151121, 0.818066, 0.265726, 0.964046, -0.002160, -0.788327, 0.218581, 0.575120, 104.919000, -44.973000, 168.128000)
+metadata/key = "half_tower"
+metadata/asset_id = "SEA-TIDEWARD-C8"
+
+[node name="Cluster_035_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(-0.161712, -0.034212, -0.986245, -0.068050, 0.997407, -0.023441, 0.984489, 0.063323, -0.163620, 215.624000, -65.428000, -13.367000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="Cluster_036_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(-0.961150, -0.028827, 0.274518, -0.054290, 0.994849, -0.085610, -0.270636, -0.097188, -0.957763, 194.478000, -59.493000, -57.884000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_037_frame_construction" parent="OuterSubsidenceBelt" instance=ExtResource("c15")]
+transform = Transform3D(0.163236, -0.097622, 0.981745, -0.058286, 0.992400, 0.108373, -0.984864, -0.074912, 0.156306, 244.270000, -64.027000, -21.578000)
+metadata/key = "frame_construction"
+metadata/asset_id = "SEA-TIDEWARD-C15"
+
+[node name="Cluster_038_half_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c8")]
+transform = Transform3D(-0.236512, -0.127456, -0.963233, -0.151163, 0.984115, -0.093103, 0.959798, 0.123585, -0.252022, 219.879000, -65.117000, -46.976000)
+metadata/key = "half_tower"
+metadata/asset_id = "SEA-TIDEWARD-C8"
+
+[node name="Cluster_039_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(0.255306, -0.020792, -0.966637, 0.083941, 0.996470, 0.000737, 0.963210, -0.081328, 0.256150, 201.776000, -62.486000, 50.077000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_040_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(0.872298, 0.187464, 0.451612, -0.204450, 0.978811, -0.011405, -0.444181, -0.082383, 0.892141, 203.817000, -64.618000, 107.082000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_041_courtyard_villa" parent="OuterSubsidenceBelt" instance=ExtResource("v0")]
+transform = Transform3D(0.768632, 0.163648, 0.618405, -0.241210, 0.969509, 0.043247, -0.592472, -0.182407, 0.784669, 139.694000, -66.887000, -206.888000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="Cluster_042_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(0.293154, 0.102018, -0.950607, 0.045256, 0.991695, 0.120384, 0.954993, -0.078311, 0.286103, 74.017000, -64.060000, -238.814000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="Cluster_043_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(-0.963461, 0.098651, 0.249021, 0.076198, 0.992238, -0.098273, -0.256783, -0.075708, -0.963499, -38.053000, -64.034000, -241.896000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_044_courtyard_villa" parent="OuterSubsidenceBelt" instance=ExtResource("v0")]
+transform = Transform3D(0.986139, 0.160179, -0.043284, -0.164026, 0.980448, -0.108708, 0.025025, 0.114301, 0.993131, -9.156000, -64.461000, -226.283000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="Cluster_045_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(-0.952599, 0.157853, 0.260073, 0.175171, 0.983525, 0.044660, -0.248738, 0.088100, -0.964556, -51.636000, -65.493000, -219.157000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="Cluster_046_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(0.466226, 0.074859, 0.881493, -0.132977, 0.991023, -0.013828, -0.874615, -0.110772, 0.471995, -113.778000, -65.516000, -214.117000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_047_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(0.476356, 0.139752, 0.868075, -0.063363, 0.990177, -0.124638, -0.876966, 0.004368, 0.480532, -98.450000, -57.911000, -190.720000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_048_courtyard_villa" parent="OuterSubsidenceBelt" instance=ExtResource("v0")]
+transform = Transform3D(0.811407, -0.158702, -0.562523, 0.245113, 0.966105, 0.080999, 0.530601, -0.203605, 0.822805, -135.625000, -61.356000, -192.418000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="Cluster_049_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(0.514767, 0.104087, -0.850988, -0.166154, 0.985895, 0.020080, 0.841075, 0.131058, 0.524801, -209.539000, -66.999000, -110.661000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="Cluster_050_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(-0.513556, 0.008867, 0.858010, 0.053127, 0.998357, 0.021481, -0.856410, 0.056615, -0.513183, -194.379000, -60.247000, -136.937000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_051_sheared_corner_ruin" parent="OuterSubsidenceBelt" instance=ExtResource("v7")]
+transform = Transform3D(0.894340, -0.165183, -0.415777, 0.115632, 0.983111, -0.141851, 0.432186, 0.078786, 0.898336, -211.008000, -67.243000, 107.315000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="Cluster_052_frame_construction" parent="OuterSubsidenceBelt" instance=ExtResource("c15")]
+transform = Transform3D(0.925936, -0.136467, -0.352165, 0.163791, 0.985285, 0.048842, 0.340318, -0.102906, 0.934663, -229.793000, -64.311000, 73.288000)
+metadata/key = "frame_construction"
+metadata/asset_id = "SEA-TIDEWARD-C15"
+
+[node name="Cluster_053_leaning_apartment" parent="OuterSubsidenceBelt" instance=ExtResource("v6")]
+transform = Transform3D(-0.812622, -0.031638, -0.581931, -0.069088, 0.996714, 0.042289, 0.578681, 0.074569, -0.812138, -127.018000, -66.231000, 213.687000)
+metadata/key = "leaning_apartment"
+metadata/asset_id = "SEA-TIDEWARD-V6"
+
+[node name="Cluster_054_slender_tower" parent="OuterSubsidenceBelt" instance=ExtResource("c6")]
+transform = Transform3D(0.803219, -0.129253, 0.581492, 0.118133, 0.991350, 0.057177, -0.583852, 0.022768, 0.811540, -133.034000, -53.779000, 182.729000)
+metadata/key = "slender_tower"
+metadata/asset_id = "SEA-TIDEWARD-C6"
+
+[node name="Cluster_055_fallen_hall" parent="OuterSubsidenceBelt" instance=ExtResource("c43")]
+transform = Transform3D(-0.272960, 0.111084, 0.955590, -0.052163, 0.990141, -0.130001, -0.960610, -0.085331, -0.264475, -48.491000, -64.128000, 237.733000)
+metadata/key = "fallen_hall"
+metadata/asset_id = "SEA-TIDEWARD-C43"
+
+[node name="Cluster_056_courtyard_villa" parent="OuterSubsidenceBelt" instance=ExtResource("v0")]
+transform = Transform3D(0.454587, 0.137092, 0.880089, -0.108000, 0.989278, -0.098316, -0.884131, -0.050356, 0.464518, 129.453000, -66.193000, 214.288000)
+metadata/key = "courtyard_villa"
+metadata/asset_id = "SEA-TIDEWARD-V0"
+
+[node name="Cluster_057_leaning_apartment" parent="OuterSubsidenceBelt" instance=ExtResource("v6")]
+transform = Transform3D(0.197946, -0.061578, 0.978277, 0.058504, 0.996988, 0.050918, -0.978466, 0.047154, 0.200952, 66.148000, -63.757000, 241.368000)
+metadata/key = "leaning_apartment"
+metadata/asset_id = "SEA-TIDEWARD-V6"
+
+[node name="Cluster_058_workshop_shell" parent="OuterSubsidenceBelt" instance=ExtResource("c14")]
+transform = Transform3D(-0.282480, -0.164968, -0.944982, -0.179741, 0.976757, -0.116786, 0.942283, 0.136862, -0.305566, 103.351000, -64.616000, 226.688000)
+metadata/key = "workshop_shell"
+metadata/asset_id = "SEA-TIDEWARD-C14"
+
+[node name="RimRuin_01_sheared_corner_ruin" parent="DeepRimRuins" instance=ExtResource("v7")]
+transform = Transform3D(0.626226, -0.306609, 0.716820, -0.064879, 0.895740, 0.439819, -0.776937, -0.321933, 0.541043, 265.316000, -67.888000, 120.549000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="RimRubble_01_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(0.157795, -0.092081, -0.983169, 0.029452, 0.995639, -0.088522, 0.987033, -0.014988, 0.159819, 267.534000, -62.350000, 107.876000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_02_low_foundation" parent="DeepRimRuins" instance=ExtResource("c17")]
+transform = Transform3D(0.780890, 0.225394, 0.582588, -0.064027, 0.956603, -0.284274, -0.621379, 0.184685, 0.761433, 206.562000, -66.686000, 191.623000)
+metadata/key = "low_foundation"
+metadata/asset_id = "SEA-TIDEWARD-C17"
+
+[node name="RimRubble_02_0" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(0.941167, -0.075569, 0.329384, 0.112653, 0.989085, -0.094971, -0.318612, 0.126489, 0.939408, 218.845000, -62.350000, 194.874000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRubble_02_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(0.382240, -0.072063, -0.921249, 0.104663, 0.993915, -0.034321, 0.918117, -0.083302, 0.387457, 211.349000, -62.347000, 181.242000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_03_sunken_foundation_court" parent="DeepRimRuins" instance=ExtResource("v9")]
+transform = Transform3D(0.640498, -0.059890, 0.765621, -0.016754, 0.995627, 0.091898, -0.767777, -0.071688, 0.636694, 91.050000, -63.361000, 270.019000)
+metadata/key = "sunken_foundation_court"
+metadata/asset_id = "SEA-TIDEWARD-V9"
+
+[node name="RimRubble_03_0" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(0.714086, 0.042871, 0.698744, 0.034625, 0.994739, -0.096416, -0.699201, 0.093043, 0.708845, 100.329000, -62.350000, 280.183000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRubble_03_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(0.335358, 0.015327, -0.941966, -0.134428, 0.990415, -0.031743, 0.932451, 0.137272, 0.334203, 95.897000, -62.350000, 256.409000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_04_pancake_ruin_hall" parent="DeepRimRuins" instance=ExtResource("v8")]
+transform = Transform3D(-0.825082, -0.047642, 0.563001, -0.103057, 0.992413, -0.067051, -0.555535, -0.113344, -0.823732, -99.378000, -63.465000, 239.187000)
+metadata/key = "pancake_ruin_hall"
+metadata/asset_id = "SEA-TIDEWARD-V8"
+
+[node name="RimRubble_04_0" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(-0.938140, 0.055266, 0.341817, 0.003150, 0.988501, -0.151180, -0.346241, -0.140751, -0.927527, -112.486000, -62.350000, 243.961000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRubble_04_1" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(0.741793, -0.051016, 0.668685, 0.045144, 0.998639, 0.026109, -0.669107, 0.010820, 0.743087, -88.276000, -62.350000, 247.667000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRuin_05_sunken_foundation_court" parent="DeepRimRuins" instance=ExtResource("v9")]
+transform = Transform3D(-0.997424, -0.030870, -0.064749, -0.037789, 0.993377, 0.108511, 0.060971, 0.110679, -0.991984, -264.315000, -63.397000, 29.445000)
+metadata/key = "sunken_foundation_court"
+metadata/asset_id = "SEA-TIDEWARD-V9"
+
+[node name="RimRubble_05_0" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(-0.919834, -0.049298, -0.389198, -0.117275, 0.981262, 0.152876, 0.374368, 0.186263, -0.908380, -275.864000, -62.350000, 24.377000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRubble_05_1" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(0.544437, -0.024646, 0.838440, 0.022112, 0.999643, 0.015026, -0.838510, 0.010359, 0.544787, -256.147000, -62.350000, 41.191000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRuin_06_sheared_corner_ruin" parent="DeepRimRuins" instance=ExtResource("v7")]
+transform = Transform3D(-0.861085, -0.309143, -0.403687, -0.375949, 0.921641, 0.096126, 0.342338, 0.234538, -0.909833, -245.506000, -67.402000, -25.176000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="RimRubble_06_0" parent="DeepRimRuins" instance=ExtResource("c40")]
+transform = Transform3D(-0.879752, 0.068070, -0.470534, -0.021804, 0.982879, 0.182956, 0.474932, 0.171215, -0.863206, -258.076000, -62.350000, -30.843000)
+metadata/key = "moss_patch"
+metadata/asset_id = "SEA-TIDEWARD-C40"
+
+[node name="RimRubble_06_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(-0.109871, 0.005862, 0.993929, 0.107265, 0.994212, 0.005994, -0.988141, 0.107273, -0.109863, -246.862000, -62.350000, -13.501000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_07_collapsed_residence" parent="DeepRimRuins" instance=ExtResource("c42")]
+transform = Transform3D(-0.977218, 0.211345, 0.019422, 0.199473, 0.945853, -0.256070, -0.072489, -0.246362, -0.966463, -271.621000, -66.944000, -65.390000)
+metadata/key = "collapsed_residence"
+metadata/asset_id = "SEA-TIDEWARD-C42"
+
+[node name="RimRubble_07_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(0.759650, -0.098432, 0.642839, 0.121554, 0.992550, 0.008338, -0.638871, 0.071806, 0.765956, -262.225000, -62.350000, -55.196000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_08_fallen_hall" parent="DeepRimRuins" instance=ExtResource("c43")]
+transform = Transform3D(-0.944449, -0.218346, -0.245644, -0.120423, 0.925339, -0.359507, 0.305801, -0.309955, -0.900230, -234.259000, -67.334000, -80.086000)
+metadata/key = "fallen_hall"
+metadata/asset_id = "SEA-TIDEWARD-C43"
+
+[node name="RimRubble_08_0" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(-0.781813, -0.123047, -0.611252, -0.052796, 0.989878, -0.131738, 0.621274, -0.070723, -0.780395, -244.752000, -62.350000, -88.013000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRubble_08_1" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(0.354384, 0.165581, 0.920323, -0.123391, 0.983872, -0.129501, -0.926923, -0.067666, 0.369100, -229.265000, -62.350000, -67.972000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRuin_09_low_foundation" parent="DeepRimRuins" instance=ExtResource("c17")]
+transform = Transform3D(-0.695519, 0.198751, -0.690472, -0.031401, 0.951654, 0.305562, 0.717821, 0.234205, -0.655653, -246.989000, -66.811000, -115.027000)
+metadata/key = "low_foundation"
+metadata/asset_id = "SEA-TIDEWARD-C17"
+
+[node name="RimRubble_09_0" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(-0.383372, 0.070566, -0.920894, 0.077919, 0.995993, 0.043883, 0.920301, -0.054931, -0.387334, -251.919000, -62.350000, -125.403000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRubble_09_1" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(-0.622201, -0.056659, 0.780804, -0.092183, 0.995741, -0.001202, -0.777411, -0.072724, -0.624775, -255.517000, -62.350000, -105.830000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRuin_10_sunken_foundation_court" parent="DeepRimRuins" instance=ExtResource("v9")]
+transform = Transform3D(-0.332170, 0.059618, -0.941333, -0.095549, 0.990740, 0.096464, 0.938367, 0.121986, -0.323398, -178.889000, -63.527000, -197.504000)
+metadata/key = "sunken_foundation_court"
+metadata/asset_id = "SEA-TIDEWARD-V9"
+
+[node name="RimRubble_10_0" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(-0.100549, -0.143598, -0.984515, 0.176287, 0.971302, -0.159675, 0.979190, -0.189612, -0.072348, -179.947000, -62.334000, -210.038000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRubble_10_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(-0.890605, 0.088965, 0.445991, 0.074782, 0.995978, -0.049342, -0.448587, -0.010592, -0.893676, -191.240000, -61.578000, -190.996000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_11_sunken_foundation_court" parent="DeepRimRuins" instance=ExtResource("v9")]
+transform = Transform3D(-0.901154, 0.090191, -0.424013, 0.116944, 0.992432, -0.037441, 0.417428, -0.083326, -0.904882, -155.326000, -63.509000, -225.849000)
+metadata/key = "sunken_foundation_court"
+metadata/asset_id = "SEA-TIDEWARD-V9"
+
+[node name="RimRubble_11_0" parent="DeepRimRuins" instance=ExtResource("c40")]
+transform = Transform3D(-0.708138, 0.142371, -0.691571, 0.007716, 0.980962, 0.194045, 0.706032, 0.132075, -0.695755, -164.371000, -62.350000, -235.498000)
+metadata/key = "moss_patch"
+metadata/asset_id = "SEA-TIDEWARD-C40"
+
+[node name="RimRubble_11_1" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(-0.191917, -0.107690, 0.975485, -0.180204, 0.980929, 0.072838, -0.964725, -0.161808, -0.207663, -158.499000, -61.501000, -212.415000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRuin_12_collapsed_residence" parent="DeepRimRuins" instance=ExtResource("c42")]
+transform = Transform3D(-0.828661, -0.308909, -0.466792, -0.372873, 0.926602, 0.048735, 0.417476, 0.214439, -0.883023, -111.626000, -67.290000, -248.035000)
+metadata/key = "collapsed_residence"
+metadata/asset_id = "SEA-TIDEWARD-C42"
+
+[node name="RimRubble_12_0" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(-0.662052, 0.134497, -0.737291, 0.119181, 0.990141, 0.073604, 0.739921, -0.039141, -0.671554, -119.009000, -62.350000, -259.931000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRubble_12_1" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(-0.219497, 0.150564, 0.963925, 0.099463, 0.986325, -0.131414, -0.970530, 0.067030, -0.231470, -114.225000, -62.350000, -232.547000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRuin_13_sheared_corner_ruin" parent="DeepRimRuins" instance=ExtResource("v7")]
+transform = Transform3D(0.103600, 0.302573, -0.947479, -0.228825, 0.934303, 0.273344, 0.967939, 0.188488, 0.166030, 114.405000, -67.114000, -239.938000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="RimRubble_13_0" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(0.060154, -0.106207, -0.992523, 0.111921, 0.988771, -0.099022, 0.991895, -0.105128, 0.071365, 115.435000, -62.350000, -252.356000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRubble_13_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(-0.892680, 0.059886, 0.446695, -0.032575, 0.979967, -0.196478, -0.449512, -0.189943, -0.872846, 103.359000, -62.350000, -233.522000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_14_leaning_apartment" parent="DeepRimRuins" instance=ExtResource("v6")]
+transform = Transform3D(0.792735, 0.206690, -0.573454, -0.001697, 0.941503, 0.337001, 0.609564, -0.266179, 0.746713, 212.362000, -67.028000, -173.522000)
+metadata/key = "leaning_apartment"
+metadata/asset_id = "SEA-TIDEWARD-V6"
+
+[node name="RimRubble_14_0" parent="DeepRimRuins" instance=ExtResource("c44")]
+transform = Transform3D(0.489612, 0.097065, -0.866521, -0.185360, 0.982656, 0.005340, 0.852010, 0.158003, 0.499113, 219.042000, -62.350000, -184.929000)
+metadata/key = "retaining_wall_ruin"
+metadata/asset_id = "SEA-TIDEWARD-C44"
+
+[node name="RimRubble_14_1" parent="DeepRimRuins" instance=ExtResource("c41")]
+transform = Transform3D(-0.753252, -0.135307, -0.643664, -0.083630, 0.990371, -0.110321, 0.652394, -0.029270, -0.757315, 202.455000, -61.884000, -180.681000)
+metadata/key = "kelp_clump"
+metadata/asset_id = "SEA-TIDEWARD-C41"
+
+[node name="RimRuin_15_sheared_corner_ruin" parent="DeepRimRuins" instance=ExtResource("v7")]
+transform = Transform3D(0.773625, 0.271913, -0.572336, -0.401045, 0.909427, -0.110028, 0.490579, 0.314653, 0.812604, 276.311000, -67.653000, -47.636000)
+metadata/key = "sheared_corner_ruin"
+metadata/asset_id = "SEA-TIDEWARD-V7"
+
+[node name="RimRubble_15_0" parent="DeepRimRuins" instance=ExtResource("c38")]
+transform = Transform3D(0.846736, -0.125531, -0.516991, 0.063911, 0.988728, -0.135400, 0.528160, 0.081606, 0.845214, 288.232000, -62.350000, -53.883000)
+metadata/key = "rubble_cluster"
+metadata/asset_id = "SEA-TIDEWARD-C38"
+
+[node name="RimRubble_15_1" parent="DeepRimRuins" instance=ExtResource("c40")]
+transform = Transform3D(-0.786587, 0.067696, -0.613757, 0.091030, 0.995825, -0.006827, 0.610732, -0.061240, -0.789466, 266.607000, -62.350000, -56.354000)
+metadata/key = "moss_patch"
+metadata/asset_id = "SEA-TIDEWARD-C40"

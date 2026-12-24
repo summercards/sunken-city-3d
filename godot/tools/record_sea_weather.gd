@@ -116,11 +116,11 @@ func _tour() -> void:
 	await _capture(84, -0.53, 0.43, 13.5, 5.6, 1.35)
 	_check(sea.query().region == "home_seabed" and not sea.query().manual, "home")
 	# Seek an actual pair of differing forecasts. The 16 second change is not accelerated.
-	await _station(1406.158, 1.813)
-	sea.set_region("offshore_e4", true)
+	await _station(931.158, 1.813)
+	sea.set_region("offshore_e3", true)
 	var forecast = preload("res://src/weather/weather_service.gd").new()
 	forecast.configure(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/weather.json")))
-	forecast.set_region("offshore_e4", true)
+	forecast.set_region("offshore_e3", true)
 	var next_label := ""
 	for i in 120:
 		forecast.tick(forecast.remaining)
@@ -130,7 +130,7 @@ func _tour() -> void:
 	var before := str(sea.query().label)
 	var seed_id: int = sea.seed_value
 	sea.tick(sea.remaining - 17.5)
-	_stage("cycle", "东部深海巨沟    /    自动轮换    " + before + " → " + next_label)
+	_stage("cycle", "东部测深台    /    自动轮换    " + before + " → " + next_label)
 	await _capture(498, -1.24, 0.96, 11.6, 3.6, 0.74)
 	_check(sea.seed_value != seed_id and sea.query().label == next_label and not sea.query().manual, "automatic forecast")
 	var max_turn := 0.0
@@ -140,7 +140,7 @@ func _tour() -> void:
 	# Test the production router: choose a different forecast within the same cycle.
 	var chosen := ""
 	var title := ""
-	for sample in [[-1243.842,1.813],[6.158,-1198.187],[6.158,1101.813],[-807.015,-811.360]]:
+	for sample in [[-1868.842,1.813],[6.158,-1873.187],[6.158,1876.813],[-1319.667,-1324.012]]:
 		var where := Vector3(sample[0], home.y, sample[1])
 		chosen = main._dive_source_at(where)
 		forecast.set_region(chosen,true)
@@ -153,7 +153,7 @@ func _tour() -> void:
 	await _capture(157, -0.28, 0.42, 11.6, 3.6, 0.74)
 	_check(sea.query().region == chosen and absf(shots[int(stages.cross)][5]-previous)<0.01, "no jump on crossing")
 	_check(absf(sea.query().swell - forecast.query().swell) < 0.001, "local sea reached")
-	await _station(6.158, 1101.813)
+	await _station(6.158, 1876.813)
 	main.grade.set_open(true)
 	main.grade.set_tab("sea")
 	panel_shift = 2.9
@@ -178,7 +178,7 @@ func _tour() -> void:
 	_stage("gale", "南部沉默之城    /    长涌与浪尖")
 	page.choose("gale")
 	await _capture(97, -0.55, 0.31, 15.0, 9.7, 0.0)
-	await _station(-1243.842, 1.813)
+	await _station(-1868.842, 1.813)
 	page.choose("fog")
 	_stage("mist", "西部无人古城    /    海雾")
 	await _capture(110, 0.41, 0.38, 11.5, 2.85, 0.75)
@@ -191,7 +191,7 @@ func _tour() -> void:
 	main.world_clock.seconds = 21.5 * 3600.0
 	main.world_clock.changed.emit(main.world_clock.query())
 	main.water_node.use_scheme("absorption")
-	await _station(6.158,-1198.187)
+	await _station(6.158,-1873.187)
 	page.choose("rain")
 	_stage("night", "北部海沟巨轮    /    夜雨 · 吸收式水面")
 	await _capture(104, -1.12, 0.55, 10.2, 3.95, 0.9)

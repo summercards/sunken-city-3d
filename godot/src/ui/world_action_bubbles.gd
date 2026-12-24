@@ -144,7 +144,7 @@ func open(query: Callable, options: Array, hint := "", screen_fallback := Vector
 			tween.tween_property(button,"scale",Vector2.ONE,0.24).set_delay(i*0.035).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			tween.tween_property(button,"modulate:a",1.0,0.12).set_delay(i*0.035)
 		else: button.position = destination
-	_build_hint(_title)
+	if presentation != "quick": _build_hint(_title)
 	for i in entries.size():
 		if str(entries[i].get("blocked", "")) == "":
 			selected_index = i

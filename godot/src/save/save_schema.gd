@@ -52,6 +52,8 @@ static func schemas() -> Dictionary:
 		"economy":object({
 			"daily_loop":object({"version":integer(1,1),"cargo":inventory(),"last_morning":integer(-1),"receipt":object({"day":integer(1),"income":integer(),"items":map(integer())})},["version","cargo","last_morning","receipt"]),
 			"inventory":inventory(),"warehouse":inventory(),"ship_level":integer(1,3),
+			"fleet":object({"version":integer(1,1),"active":string,"built":map(boolean),"stories":map(boolean),
+				"gear":map(boolean),"hold":map(integer(1,120)),"hauls":map(integer(1))},["version","active","built","stories","gear","hold"]),
 			"tracked_goal":string,"site_levels":map(integer(1,3)),"facilities":map(boolean),
 			"site_work":map(object({"left":number(),"total":number(0.001)},["left","total"])),
 			# `grow_day` 是生长水位线（SEA-FARM-R14），2026-11-01 新增；不进 required，
@@ -166,6 +168,8 @@ static func validate(data: Dictionary) -> String:
 	if data.has("ranch"):
 		var ranch_error := Ranch.validate(data.ranch, int(data.time.day))
 		if ranch_error != "": return ranch_error
+	var fleet_error := preload("res://src/ship/vessel_catalog.gd").validate(data.economy, int(data.time.day))
+	if fleet_error != "": return fleet_error
 	var fishery_error: String = preload("res://src/aqua/fishery_service.gd").validate_snapshot(data.economy.get("fishery",{}),(int(data.time.day)-1)*24.0+float(data.time.seconds)/3600.0)
 	if fishery_error != "": return fishery_error
 	# Schema 只守字段类型；阶段与兼容旗标的一致性由阳光房状态所有者再守一遍。

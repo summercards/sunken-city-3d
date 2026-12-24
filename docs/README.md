@@ -2,6 +2,8 @@
 
 唯一项目中控：[GDD_V1.0.md](../GDD_V1.0.md)。从主文档进入各功能的 spec.md 和 ledger.md。
 
+- [设计中心主页](../web/home.html)：把 GDD 框架、系统设定、50 个功能入口、规范专题和全部仓库文档整合成一个离线阅读入口；含现有原型、主线任务卡与海面/潜水图册的网页入口。
+
 - [三大系统设计总览](systems/README.md)：潜水、家园牧场、建造三个大系统的系统级导读与待收口差异。
 - [远海探索设计](features/dive/far_seas.md) · [航程与深度](systems/diving.md#far-seas) · [设计核对](development/2026-12-20_far_seas.md)。四向航线、五层大图书馆、巨轮、古城与双层巨沟均为规划。
 - [家园完整设计](systems/ranch.md) · [扩种和房屋图纸](systems/garden_to_home.md) · [小满与生态乐园](systems/sea_paradise.md) · [四季与引航夜](systems/four_seasons.md)

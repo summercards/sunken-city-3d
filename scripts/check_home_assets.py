@@ -33,7 +33,7 @@ def project():
     require(home == {a['manifest'] for a in assets.values() if a['manifest'].startswith('assets/registry/manifests/home/')},
             'Home manifests and primary records disagree')
     kits = []
-    for book in ('building_kit', 'building_kit_5m'):
+    for book in ('building_kit', 'building_kit_5m', 'cottage_kit'):
         for part in read('godot/assets/data/' + book + '.json')['modules']:
             aid = part['asset_id']
             require(assets[aid]['prefab'] == part['prefab'].replace('res://', 'godot/'), aid + ' kit prefab')
@@ -48,6 +48,7 @@ def project():
             'SEA-REF-FACILITY-SALVAGE-STATION', 'SEA-FARM-SOIL-CELL', 'SEA-FARM-CULTIVATION-DECK'],
         '作物与花': crops,
         '拼接建造与旧档构件': kits,
+        '潮汐小筑的门窗与茅顶': [k for k in assets if k.startswith('SEA-SCENE-COAST-')],
         '渔场': [k for k in assets if k.startswith('SEA-FISHERY-')],
         '楼体与修缮组件': [k for k, a in assets.items() if k.startswith('SEA-SCENE-ORF7-') and a['manifest'] not in home],
         '复用的鸟屋与楼顶环境鸟群': ['SEA-SCENE-ORF2-COOP', 'SEA-DECO-RANCH-GULLS'],

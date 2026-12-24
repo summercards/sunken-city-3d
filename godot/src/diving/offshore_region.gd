@@ -14,7 +14,7 @@ signal exited
 
 const Controller = preload("res://src/diving/dive_runtime_controller.gd")
 const Air = preload("res://src/diving/dive_air.gd")
-const LIMIT := 180.0
+const LIMIT := 264.0
 const SHALLOW_Y := -0.82
 const ENTRY_START := 1.6
 const ENTRY_END := 4.8

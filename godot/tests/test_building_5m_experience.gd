@@ -220,14 +220,17 @@ func walk_to(goal: Vector3, label: String, max_frames: int = 2000) -> bool:
 	return ok
 
 func standalone_and_catalog() -> bool:
-	if not check(Catalog.RECIPES.size() == 36 and is_equal_approx(Catalog.LAYER_HEIGHT, H), "36配方与新层高", Catalog.RECIPES.size()): return false
+	if not check(Catalog.RECIPES.size() == 43 and is_equal_approx(Catalog.LAYER_HEIGHT, H), "43配方与新层高", Catalog.RECIPES.size()): return false
 	var menu: Array[String] = []
 	var old_props := 0
+	var cottage_props := 0
 	for kind: String in Catalog.RECIPES:
 		if Catalog.enabled(kind):
 			menu.append(kind)
-			if str(Catalog.RECIPES[kind].get("group", "")) == "decoration": old_props += 1
-	check(menu.size() == 23 and old_props == 10 and menu.has("planter") and menu.has("planter_small") and menu.has("workshop_dock"), "菜单含原有配方和制造区码头", menu)
+			if str(Catalog.RECIPES[kind].get("group", "")) == "decoration":
+				if kind.begins_with("cottage_"): cottage_props += 1
+				else: old_props += 1
+	check(menu.size() == 30 and old_props == 10 and cottage_props == 7 and menu.has("planter") and menu.has("planter_small") and menu.has("workshop_dock"), "菜单含原有配方、制造区码头和七件小筑设施", menu)
 	for kind: String in NEW_KINDS:
 		check(menu.has(kind), "新组件进入正式菜单 " + kind)
 		var pack := load(str(Catalog.RECIPES[kind].prefab)) as PackedScene
@@ -527,15 +530,23 @@ func demolition_mouse() -> bool:
 	check(editor.view.book == editor.book and editor.view.guide == editor.guide and editor.view.demolition == editor.demolition, "正式UI由统一view集中持有")
 	check(editor.book.visible and editor.guide.visible and not editor.book.get_global_rect().intersects(editor.guide.get_global_rect()), "统一工具栏+手册同屏无遮挡")
 	var visible_recipes: Dictionary = {}
-	editor.book.category = "all"
-	for page in 3:
-		editor.book.page = page
-		editor.book.refresh()
-		for kind: String in editor.book.cards:
-			if editor.book.cards[kind].visible: visible_recipes[kind] = true
-	check(visible_recipes.size() == 23, "正式手册三页实际展示23个配方", visible_recipes.keys())
+	for section: String in ["all", "decoration"]:
+		editor.book.category = section
+		var count := 0
+		for page in 2:
+			editor.book.page = page
+			editor.book.refresh()
+			for kind: String in editor.book.cards:
+				if not editor.book.cards[kind].visible: continue
+				var facility: bool = Catalog.RECIPES[kind].get("group", "") == "decoration"
+				check(facility == (section == "decoration") and not visible_recipes.has(kind), "配方分类正确且跨页不重复 " + kind)
+				visible_recipes[kind] = true
+				count += 1
+		check(count == (17 if section == "decoration" else 13), "各分类配方数正确 " + section, count)
+	check(visible_recipes.size() == 30, "正式手册四页实际展示30个配方", visible_recipes.keys())
 	for kind: String in Catalog.RECIPES:
 		check(visible_recipes.has(kind) == Catalog.enabled(kind), "手册可见性与目录一致 " + kind)
+	editor.book.category = "all"
 	editor.book.page = 0
 	editor.book.refresh()
 	check(is_equal_approx(editor.build_level * H, H), "上层打开UI继承实际height而非整数米", editor.build_level)

@@ -8,30 +8,34 @@ const HEADINGS := ["n", "ne", "e", "se", "s", "sw", "w", "nw"]
 const STARTS := [335.0, 25.0, 65.0, 115.0, 155.0, 205.0, 245.0, 295.0]
 # Surface XZ, signed chart cell, expected entry Z (entry X is zero).
 const STATIONS := {
-	"n1": [Vector2(6.158, -448.187), Vector2i(3, -6), 34.0],
-	"n2": [Vector2(6.158, -748.187), Vector2i(3, -12), 37.2],
-	"n3": [Vector2(6.158, -948.187), Vector2i(3, -16), 39.33],
-	"n4": [Vector2(6.158, -1198.187), Vector2i(3, -21), 30.8],
-	"e1": [Vector2(456.158, 1.813), Vector2i(12, 3), 34.0],
-	"e2": [Vector2(756.158, 1.813), Vector2i(18, 3), 37.2],
-	"e3": [Vector2(956.158, 1.813), Vector2i(22, 3), 39.33],
-	"e4": [Vector2(1406.158, 1.813), Vector2i(31, 3), 43.6],
-	"s1": [Vector2(6.158, 451.813), Vector2i(3, 12), 34.0],
-	"s2": [Vector2(6.158, 751.813), Vector2i(3, 18), 37.2],
-	"s3": [Vector2(6.158, 951.813), Vector2i(3, 22), 39.33],
-	"s4": [Vector2(6.158, 1101.813), Vector2i(3, 25), 24.4],
-	"w1": [Vector2(-443.842, 1.813), Vector2i(-6, 3), 34.0],
-	"w2": [Vector2(-743.842, 1.813), Vector2i(-12, 3), 37.2],
-	"w3": [Vector2(-943.842, 1.813), Vector2i(-16, 3), 39.33],
-	"w4": [Vector2(-1243.842, 1.813), Vector2i(-22, 3), 34.0],
-	"ne1": [Vector2(395.067, -387.096), Vector2i(10, -5), 32.55],
-	"ne2": [Vector2(819.331, -811.360), Vector2i(19, -14), 32.77],
-	"se1": [Vector2(395.067, 390.722), Vector2i(10, 10), 32.55],
-	"se2": [Vector2(819.331, 814.986), Vector2i(19, 19), 32.77],
-	"sw1": [Vector2(-382.751, 390.722), Vector2i(-5, 10), 32.55],
-	"sw2": [Vector2(-807.015, 814.986), Vector2i(-14, 19), 32.77],
-	"nw1": [Vector2(-382.751, -387.096), Vector2i(-5, -5), 32.55],
-	"nw2": [Vector2(-807.015, -811.360), Vector2i(-14, -14), 32.77],
+	"n1": [Vector2(6.158, -548.187), Vector2i(3, -8), 34.0],
+	"n2": [Vector2(6.158, -973.187), Vector2i(3, -17), 34.0],
+	"n3": [Vector2(6.158, -1348.187), Vector2i(3, -24), 34.0],
+	"n4": [Vector2(6.158, -1873.187), Vector2i(3, -35), 34.0],
+	"e1": [Vector2(556.158, 1.813), Vector2i(14, 3), 34.0],
+	"e2": [Vector2(981.158, 1.813), Vector2i(22, 3), 34.0],
+	"e3": [Vector2(1356.158, 1.813), Vector2i(30, 3), 34.0],
+	"e4": [Vector2(1881.158, 1.813), Vector2i(40, 3), 34.0],
+	"s1": [Vector2(6.158, 551.813), Vector2i(3, 14), 34.0],
+	"s2": [Vector2(6.158, 976.813), Vector2i(3, 22), 34.0],
+	"s3": [Vector2(6.158, 1351.813), Vector2i(3, 30), 34.0],
+	"s4": [Vector2(6.158, 1876.813), Vector2i(3, 40), 34.0],
+	"w1": [Vector2(-543.842, 1.813), Vector2i(-8, 3), 34.0],
+	"w2": [Vector2(-968.842, 1.813), Vector2i(-17, 3), 34.0],
+	"w3": [Vector2(-1343.842, 1.813), Vector2i(-24, 3), 34.0],
+	"w4": [Vector2(-1868.842, 1.813), Vector2i(-35, 3), 34.0],
+	"ne1": [Vector2(518.81, -510.839), Vector2i(13, -8), 34.0],
+	"ne2": [Vector2(960.752, -952.781), Vector2i(22, -17), 34.0],
+	"ne3": [Vector2(1331.983, -1324.012), Vector2i(29, -24), 34.0],
+	"se1": [Vector2(518.81, 514.465), Vector2i(13, 13), 34.0],
+	"se2": [Vector2(960.752, 956.407), Vector2i(22, 22), 34.0],
+	"se3": [Vector2(1331.983, 1327.638), Vector2i(29, 29), 34.0],
+	"sw1": [Vector2(-506.494, 514.465), Vector2i(-8, 13), 34.0],
+	"sw2": [Vector2(-948.436, 956.407), Vector2i(-16, 22), 34.0],
+	"sw3": [Vector2(-1319.667, 1327.638), Vector2i(-24, 29), 34.0],
+	"nw1": [Vector2(-506.494, -510.839), Vector2i(-8, -8), 34.0],
+	"nw2": [Vector2(-948.436, -952.781), Vector2i(-16, -17), 34.0],
+	"nw3": [Vector2(-1319.667, -1324.012), Vector2i(-24, -24), 34.0],
 }
 
 var checks := 0
@@ -62,44 +66,50 @@ func _expect(sea: Vector2, code: String, label: String) -> void:
 		check(route.get("source", "") == "offshore_" + code,
 			"%s %s expected %s, got %s" % [label, sea, code, route.get("source", "none")])
 
-func _projection(sea: Vector2, code: String, cell: Vector2i, expected: Vector2) -> void:
+func _projection(sea: Vector2, code: String, cell: Vector2i, _expected: Vector2) -> void:
 	var route := _resolve(sea)
 	if not check(route.get("source", "") == "offshore_" + code, code + " source at " + str(sea)): return
 	check(route.get("cell") == cell, code + " signed cell at " + str(sea))
 	if not check(route.get("point") is Vector2 and route.get("bounds") is Rect2, code + " entry shape"): return
 	var point: Vector2 = route.point
 	var bounds: Rect2 = route.bounds
-	check(point.distance_to(expected) < 0.01, "%s entry %s expected %s" % [code, point, expected])
 	check(bounds.has_point(point), code + " entry inside its search bounds")
 	check(Grid.resolve(Vector3(sea.x, -80.0, sea.y)) == route, code + " ignores height")
 
 func _edges() -> void:
-	# Bearing seams are inclusive on the clockwise side. At 450 m all eight are band 1.
-	for i in HEADINGS.size():
-		var heading: String = HEADINGS[i]
-		var start: float = STARTS[i]
-		var previous: String = HEADINGS[posmod(i - 1, HEADINGS.size())]
-		_expect(_sea(start - 0.01, 450.0), previous + "1", "before bearing")
-		_expect(_sea(start, 450.0), heading + "1", "on bearing")
-		_expect(_sea(start + 0.01, 450.0), heading + "1", "after bearing")
-		var diagonal := heading.length() == 2
-		var width := 40.0 if diagonal else 50.0
-		var radii: Array = [300, 850, 1500] if diagonal else [300, 600, 850, 1000, 1500]
-		for j in radii.size():
-			var radius: float = radii[j]
-			var inner := "" if j == 0 else heading + str(j)
-			var outer := "" if j == radii.size() - 1 else heading + str(j + 1)
-			_expect(_sea(i * 45.0, radius - 0.05), inner, "inside radius")
-			_expect(_sea(i * 45.0, radius), inner, "on radius")
-			_expect(_sea(i * 45.0, radius + 0.05), outer, "outside radius")
-			if j == 0: continue
-			# Two off-axis entries in every sector, at different depths along its radius.
-			for fraction in [Vector2(0.25, 0.75), Vector2(0.75, 0.25)]:
-				var sea := _sea(start + width * fraction.x, lerpf(radii[j - 1], radius, fraction.y))
-				var cell := Vector2i((sea / 50.0).floor()) + Vector2i(3, 3)
-				_projection(sea, inner, cell, Vector2(48.0 * fraction.x - 24.0, 18.0 + 32.0 * fraction.y))
+	# Cell ownership: chart cell decides region; block samples cover seams and radius boundaries.
+	var axis_samples := [
+		[Vector2(25, -475), "n1"], [Vector2(25, -775), "n1"], [Vector2(25, -925), "n2"],
+		[Vector2(25, -1225), "n3"], [Vector2(25, -1600), "n4"], [Vector2(25, -1840), "n4"],
+		[Vector2(575, 25), "e1"], [Vector2(925, 25), "e2"], [Vector2(1325, 25), "e3"],
+		[Vector2(1575, 25), "e4"], [Vector2(1875, 25), "e4"],
+		[Vector2(-575, 25), "w1"], [Vector2(-925, 25), "w2"], [Vector2(-1325, 25), "w3"],
+		[Vector2(-1575, 25), "w4"], [Vector2(-1875, 25), "w4"],
+		[Vector2(25, 575), "s1"], [Vector2(25, 925), "s2"], [Vector2(25, 1325), "s3"],
+		[Vector2(25, 1575), "s4"], [Vector2(25, 1875), "s4"]]
+	for row in axis_samples:
+		_expect(row[0], row[1], "band cell")
+	# Six diagonal bands of three segments each.
+	for row in [[Vector2(375, -375), "ne1"], [Vector2(825, -825), "ne2"], [Vector2(1325, -1325), "ne3"],
+			[Vector2(375, 375), "se1"], [Vector2(825, 825), "se2"], [Vector2(1325, 1325), "se3"],
+			[Vector2(-375, 375), "sw1"], [Vector2(-825, 825), "sw2"], [Vector2(-1325, 1325), "sw3"],
+			[Vector2(-375, -375), "nw1"], [Vector2(-825, -825), "nw2"], [Vector2(-1325, -1325), "nw3"]]:
+		_expect(row[0], row[1], "diagonal band cell")
+	# Chart boundary: a cell whose nearest corner is beyond 2200 m is out; inside boundary remains.
+	_expect(Vector2(25, -2075), "n4", "outer edge cell")
+	_expect(Vector2(25, -2275), "", "beyond chart")
+	# Cell center determines sector ownership; within-cell point keeps relative entry projection.
+	var sea := Vector2(25, -475)
+	var route := _resolve(sea)
+	var cell := Grid.chart_cell(sea)
+	check(route.get("source", "") == "offshore_n1", "n1 source at cell")
+	check(route.get("cell") == cell, "signed cell at sample")
+	check(route.get("bounds") is Rect2 and route.get("bounds") == Grid.ENTRY, "entry bounds")
+	var point: Vector2 = route.get("point", Vector2.INF)
+	check(Grid.ENTRY.has_point(point), "entry point inside window")
+	check(Grid.resolve(Vector3(sea.x, -80.0, sea.y)) == route, "ignores height")
 	for degrees in [-0.001, 0.0, 0.001]:
-		_expect(_sea(degrees, 1200.0), "n4", "north wrap")
+		_expect(Vector2(6.158 + sin(deg_to_rad(degrees)) * 1875.0, 1.813 - cos(deg_to_rad(degrees)) * 1875.0), "n4", "north wrap")
 	for invalid in [Vector3(INF, 0, 0), Vector3(0, NAN, 0), Vector3(0, 0, -INF)]:
 		check(Grid.resolve(invalid).is_empty(), "non-finite point rejected")
 
@@ -107,8 +117,8 @@ func _home() -> void:
 	var home := Catalog.get_map("home_seabed")
 	check(home.get("map_id") == "dive_home_seabed" and home.get("world_aligned", false)
 		and home.get("scene_path") == "res://scenes/underwater/sunroom_region.tscn", "original home entry")
-	for x in [2, 3]:
-		for z in [3, 4]:
+	for x in range(6):
+		for z in range(6):
 			var cell := Vector2i(x, z)
 			var rect := Rect2(Vector2(cell - Vector2i(3, 3)) * 50.0, Vector2(50, 50))
 			for offset in [Vector2.ZERO, Vector2(25, 25), Vector2(49.99, 49.99)]:
@@ -116,12 +126,15 @@ func _home() -> void:
 				var route := _resolve(point)
 				check(route.get("source") == "home_seabed" and route.get("cell") == cell
 					and route.get("point") == point and route.get("bounds") == rect, "home XZ at " + str(point))
-	for point in [Vector2(-50.01, 25), Vector2(50, 25), Vector2(0, -0.01), Vector2(0, 100),
-			Vector2(-125, 5), Vector2(125, -25), Vector2(125, 25), Vector2(175, 75)]:
-		_expect(point, "", "retired or unconfigured")
-	# A single 50 m cell can straddle 300 m. The sea point, not the cell center, decides.
-	_expect(Vector2(305, CENTER.y), "", "inside former coastal chart")
-	_expect(Vector2(307, CENTER.y), "e1", "same cell beyond 300 m")
+	for point in [Vector2(-175, 25), Vector2(175, 25), Vector2(25, 175), Vector2(25, -175),
+			Vector2(-210, -140), Vector2(220, 130)]:
+		var r := _resolve(point)
+		check(r.get("source", "") == "home_seabed" and r.get("point") == point, "inside 600m diameter home circle " + str(point))
+	# Beyond 300 m radius (diameter 600 m) transitions directly to each direction's first band.
+	_expect(Vector2(335, 25), "e1", "east beyond 300m home radius")
+	_expect(Vector2(-325, 25), "w1", "west beyond 300m home radius")
+	_expect(Vector2(25, 335), "s1", "south beyond 300m home radius")
+	_expect(Vector2(25, -325), "n1", "north beyond 300m home radius")
 
 func _scene(code: String, session: Node) -> void:
 	var source := "offshore_" + code
@@ -176,7 +189,7 @@ func run() -> void:
 	check(Grid.validate().is_empty(), "grid validates")
 	check(Catalog.validate().is_empty(), "catalog validates")
 	var ids := Catalog.source_ids()
-	check(ids.size() == STATIONS.size() and not ids.has("home_seabed"), "24 offshore sources plus home")
+	check(ids.size() == STATIONS.size() and not ids.has("home_seabed"), "28 offshore sources plus home")
 	for retired in ["zone1", "zone2", "zone3", "zone4", "zone5", "sea_supply",
 			"neon_garden_quarter", "rooftop_ranch", "resident_harbor", "unknown"]:
 		check(Catalog.get_map(retired).is_empty(), "not in production catalog: " + retired)

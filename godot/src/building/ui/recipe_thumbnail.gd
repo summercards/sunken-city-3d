@@ -22,8 +22,8 @@ func request_image() -> void:
 	var world:=Node3D.new();viewport.add_child(world)
 	var environment:=WorldEnvironment.new();var env:=Environment.new()
 	env.background_mode=Environment.BG_COLOR;env.background_color=Color(0,0,0,0)
-	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#fff3dc");env.ambient_light_energy=.75
-	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC;environment.environment=env;world.add_child(environment)
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#e5f0f7");env.ambient_light_energy=.36
+	env.tonemap_mode=Environment.TONE_MAPPER_ACES;environment.environment=env;world.add_child(environment)
 	var model:=_model()
 	world.add_child(model)
 	# Include transforms from the authored model hierarchy.
@@ -35,10 +35,13 @@ func request_image() -> void:
 	var center:=box.get_center()
 	var camera:=Camera3D.new();world.add_child(camera);camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	var radius:=box.size.length()*.5
-	camera.size=maxf(.5,radius*2.0);camera.position=center+Vector3(1.1,.85,1.45).normalized()*maxf(3.0,radius*4.0)
+	camera.position=center+Vector3(1.1,.85,1.45).normalized()*maxf(3.0,radius*4.0)
 	camera.look_at(center);camera.current=true;camera.near=.01;camera.far=100
-	var key:=DirectionalLight3D.new();key.rotation_degrees=Vector3(-40,-35,0);key.light_color=Color("#fff7e6");key.light_energy=1.0;world.add_child(key)
-	var fill:=DirectionalLight3D.new();fill.rotation_degrees=Vector3(-20,135,0);fill.light_color=Color("#dae7e0");fill.light_energy=.4;world.add_child(fill)
+	# Frame the projected bounds, including very long beams and upright posts.
+	var projected: AABB = camera.global_transform.affine_inverse()*box
+	camera.size=maxf(.35,maxf(projected.size.x/1.2,projected.size.y)*1.12)
+	var key:=DirectionalLight3D.new();key.rotation_degrees=Vector3(-40,-35,0);key.light_color=Color("#fff7e6");key.light_energy=.86;world.add_child(key)
+	var fill:=DirectionalLight3D.new();fill.rotation_degrees=Vector3(-20,135,0);fill.light_color=Color("#dae7e0");fill.light_energy=.23;world.add_child(fill)
 	texture=viewport.get_texture()
 	# Allow deferred resources and rendering to settle before copying the transparent frame.
 	for i in 3: await get_tree().process_frame
@@ -59,6 +62,9 @@ func _model() -> Node3D:
 			for i in mesh.mesh.get_surface_count():
 				var source: Material=mesh.mesh.surface_get_material(i);var role:="matte"
 				if source!=null:
+					if source.resource_name=="SEA_SunnyMatte":
+						mesh.set_surface_override_material(i,preload("res://assets/materials/solar_cabin/sunny_matte.tres"))
+						continue
 					for name in ["Metal","Gloss","Emission"]:
 						if name in source.resource_name: role=name.to_lower()
 				mesh.set_surface_override_material(i,load("res://assets/materials/building_kit/"+role+".tres"))

@@ -251,9 +251,9 @@ func _build_line() -> void:
 ## 钓线材质：**不透明**的普通 StandardMaterial3D。
 ##
 ## 2026-12-09 用户反馈「鱼线会和海水的 shader 冲突导致看不见」。根因不在颜色，在透明度：
-## 水面（shaders/water.gdshader）是 `blend_mix` + `depth_draw_never` + `render_priority = 2`，
+## 水面（shaders/water.gdshader）是 `blend_mix` + `depth_draw_always` + `render_priority = 2`，
 ## 并且读 `hint_screen_texture` / `hint_depth_texture` 做折射与深度吸收。钓线原来挂
-## `TRANSPARENCY_ALPHA`，于是和水面挤进同一个透明队列 —— 透明物体不写深度，
+## `TRANSPARENCY_ALPHA`，于是和水面挤进同一个透明队列 —— 钓线不写不透明通道深度，
 ## 水面读到的深度图里根本没有线，折射采样把它当「水下没有东西」，整条线被水色吃掉。
 ##
 ## 改成不透明后，线进的是不透明通道：先写深度，再被水面的折射/吸收按真实深度合成。

@@ -56,3 +56,9 @@
 ## 2026-12-13 · 首航的潜水入口
 
 承接 SEA-QUICKTOOLS-R09。`visual-formal-surface-handoff` 实窗从船上按 Alt、数字 2 进入真实海底，点击上浮回船。未执行旧快捷环全套或完整钓获链。[实测与范围](../../development/2026-12-13_homecoming.md)。
+
+## 2026-12-21 · 船上快捷返航
+
+| 条款 | 说明 |
+|---|---|
+| SEA-QUICKTOOLS-R10 | Alt 快捷环去掉上方标题，船上追加自动返航，途中切换跳过返航。保留 M。打开菜单暂停驾驶，关闭后续航。[实录与验证](../../development/2026-12-21_alt_return.md) |

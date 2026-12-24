@@ -1,0 +1,55 @@
+{
+  "asset_id": "SEA-SCENE-COAST-DOOR",
+  "name": "珊瑚法式门套",
+  "domain": "scenes",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_facade/v001/components/door/door.blend",
+  "source_sha256": "be24ace36101cc89abf1e520bbe46cfa8191a4e2bec36fda7314f10e1bb78519",
+  "manifest": "art_source/scenes/cottage_facade/v001/components/door/asset_manifest.json",
+  "runtime_path": "godot/assets/models/cottage_facade/door.glb",
+  "prefab": "godot/scenes/components/cottage_facade/door.tscn",
+  "license": "pending_user_reference_rights_review",
+  "geometry_fingerprint": "58ed8aea4af57084d23a3843c87f501d3401865b7f5f89dfe6bc3f7205f61293",
+  "category": "structure",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-BUILDING"
+  ],
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "scope": "scene_local",
+  "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+  "stage": "runtime_integrated_verified",
+  "runtime_sha256": "58ed8aea4af57084d23a3843c87f501d3401865b7f5f89dfe6bc3f7205f61293",
+  "prefab_sha256": "95402844ac507de9b20d5de711dd5af2f0e0db74a9cd2f7ef734b125d04eac2f",
+  "category_label": "建筑结构",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_key": "door",
+  "component_contract": "godot/src/ambient/scene_component.gd",
+  "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-COAST-DOOR",
+  "triangles": 2320,
+  "collection": "SEA-SCENE-COAST-DOOR",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "transform_basis": "existing bay bottom centre",
+  "allow_rotation": "yaw in 90-degree steps",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "collision": "owned_by_host",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "bounds_blender_m": [
+    [
+      -2.49,
+      -0.431,
+      0.016
+    ],
+    [
+      2.49,
+      -0.047,
+      5.0625
+    ]
+  ]
+}

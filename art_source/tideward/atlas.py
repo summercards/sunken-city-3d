@@ -5,7 +5,27 @@ import numpy as np, random, math
 rng=random.Random(214)
 rand=np.random.default_rng(95)
 dest=Path('godot/assets/models/tideward')
-C=['f6ebce','39413e','d9b775','ae6046','699c8e','c69077','97ada9','849874','c78957','775243','c29a71','a6a69a','293f41','e6d8bb','64867d','a96d54']
+# Unified analogous coastal sea-blue / powder-slate / soft seafoam-mist palette.
+# Value range is compressed so trims, walls, windows and masonry transition gently
+# without harsh chalk-white or charcoal-black jumps.
+C=[
+    'b4cedc', # 0: soft sea-mist cornice / sill highlight
+    '7696ab', # 1: muted harbor-slate ironwork / mullion
+    'a9c5d4', # 2: pale mist-blue accent line
+    '86a6bc', # 3: dusty periwinkle-blue accent
+    '84abb7', # 4: calm seafoam-teal stone
+    '92b3c4', # 5: powder coastal blue
+    '9cbac9', # 6: mist blue-grey
+    '89afb5', # 7: soft sea-celadon neighbor
+    '89aac0', # 8: soft cerulean-slate
+    '7b9bb0', # 9: muted deep harbor-blue lintel / frame
+    '9ab8c8', # 10: sky-stone trim
+    '8faebe', # 11: coastal pier slate
+    '7292a7', # 12: calm deep slate shadow accent
+    'aec9d7', # 13: pale sea-shell mist
+    '81a6b6', # 14: harbor teal-slate masonry
+    '88a8ba', # 15: soft slate roof shingle
+]
 C=['#'+c for c in C]
 names=['海湾咖啡','旧书屋','海角旅社','海鸥影院','码头鱼铺','唱片室']
 desc=['COFFEE HOUSE','BOOK SHOP','GUEST HOUSE','PICTURES','FISH MARKET','RECORDS']
@@ -29,26 +49,26 @@ for t in range(64):
     d=ImageDraw.Draw(im)
     if t in [9,10,13,14,15,22,23,30,31,60,61,62,63]:
         base={22:0,23:1,30:8,31:6,60:4,61:5,62:7,63:3}.get(t,t)
-        d.rectangle((0,0,512,512),fill="#a9967c")
+        d.rectangle((0,0,512,512),fill="#9bb8c8")
         w,h=(256,42) if t in (9,10) else (128,52) if t in (14,15) else (128,128)
         for y in range(0,512,h):
             for x in range(-w if w==85 else -w+rng.randrange(0,w//8)*8,512,w):
                 a=tuple(int(C[base][j:j+2],16) for j in (1,3,5))
-                b=tuple(max(0,min(255,m+rng.randint(-17,12))) for m in a)
+                b=tuple(max(0,min(255,m+rng.randint(-6,6))) for m in a)
                 d.rounded_rectangle((x,y,x+w-3,y+h-3),5,b)
                 d.line((x+4,y+2,x+w-6,y+2),milk,1)
                 if t in (9,10):
-                    for j in range(6):
+                    for j in range(5):
                         u=rng.randrange(x,x+w);v=rng.randrange(y,y+h)
                         d.line((u,v,min(x+w,u+rng.randrange(16,90)),v),C[t],2)
     if 16<=t<22:
         k=t-16
-        d.rectangle((0,0,512,512),fill=C[9])
-        d.rounded_rectangle((16,16,496,496),26,C[14] if k%2 else C[9],outline=C[2],width=6)
-        title(d,names[k],52,74,408,230,milk,ink)
-        title(d,desc[k],110,354,292,69,C[2],ink)
+        d.rectangle((0,0,512,512),fill='#7394aa')
+        d.rounded_rectangle((16,16,496,496),26,'#7d9fb4' if k%2 else '#7596ac',outline='#a6c3d3',width=6)
+        title(d,names[k],52,74,408,230,'#d4e6ef',ink)
+        title(d,desc[k],110,354,292,69,'#b5cfdd',ink)
     if 32<=t<=37 or 44<=t<=49:
-        # Faded framed harbour prints. Each has a different horizon and sail plan.
+        # Faded framed harbour prints in analogous coastal blues.
         d.rectangle((0,0,512,512),fill=C[9])
         d.rectangle((18,18,494,494),fill=milk)
         d.rectangle((43,43,469,469),fill=C[6])
@@ -65,71 +85,72 @@ for t in range(64):
         for j in range(3):
             u=305+j*40;v=92+24*(j%2)
             d.line([(u-14,v),(u,v+8),(u+14,v-4)],ink,4)
-    if 24<=t<=29:
-        d.rectangle((0,0,512,512),ink)
-        for i in range(3):
-            x=12+165*i
-            d.rectangle((x,17,x+157,490),C[11])
-            q=rng.choice(['#3a514d','#465657','#405453','#344d49','#51685d'])
-            d.rectangle((x+6,26,x+151,480),q)
-            d.polygon([(x+7,415),(x+148,195),(x+148,244),(x+7,462)],'#607d78')
-            d.rectangle((x+6,26,x+151,90),ink)
-            if (t+i)%4==1:
-                for y in range(48,rng.randrange(155,420),16):
-                    d.rectangle((x+6,y,x+151,y+11),C[[10,0,6,13,4,11][t-24]])
-            elif i==t%3:
-                d.polygon([(x+7,355),(x+64,388),(x+51,332),(x+104,375),(x+115,285),(x+149,288),(x+149,480),(x+7,480)],ink)
-            d.rectangle((x,145,x+155,155),C[11])
     if 38<=t<=43:
+        # Soft analogous coastal awning stripes (no high-contrast white/black stripes).
         d.rectangle((0,0,512,512),C[ac[t-38]])
-        for x in range(0,512,112):d.rectangle((x,0,x+48,512),milk)
+        for x in range(0,512,112):d.rectangle((x,0,x+48,512),'#aac6d5')
     if 50<=t<56:
         d.rectangle((0,0,512,512),C[14 if t%2 else 9])
         for j in [20,36,470,486]:
             d.line((j,0,j,512),C[10],4)
-    if t in (22,30,31,60,61,62,63):
-        d.rectangle((0,0,512,512),{22:'#e5d9be',30:'#caa885',31:'#c3c8b9',60:'#a2b6a4',61:'#c6ac95',62:'#c6c0a9',63:'#d7c4a6'}[t])
-        for j in range(14):
-            x=rng.randrange(500)
-            d.line((x,0,x+1,rng.randrange(20,88)),'#b0a38b',2)
     if 56<=t<=59:
-        d.rectangle((0,0,512,512),ink)
+        d.rectangle((0,0,512,512),'#7d9eb3')
         for i in range(15,490,23):
-            d.rectangle((23,i,490,i+13),C[11])
-            d.rectangle((23,i,490,i+4),milk)
-    # Only the three coral trims keep chroma. Everything manufactured belongs
-    # to a single weathered limestone / driftwood value scale.
-    if t in (57,58,59):
-        d.rectangle((0,0,512,512), ['#ff5539','#ffad48','#fb5681'][t-57])
-    else:
-        gray=np.asarray(im.convert('L'),dtype=float)
-        neutral=gray[:,:,None]*np.array([1.02,1.,.961])
-        im=Image.fromarray(np.clip(.035*np.array(im)+.965*neutral,0,255).astype('uint8'))
+            d.rectangle((23,i,490,i+13),'#8fb0c2')
+            d.rectangle((23,i,490,i+4),'#9ebccd')
+    # Harmonize all architectural tiles in the coastal blue-slate-seafoam family,
+    # keeping value transitions soft while preserving coral chroma on 57..59.
+    if t not in (57,58,59):
+        arr=np.asarray(im,dtype=float)
+        lum=arr[:,:,0]*.2126+arr[:,:,1]*.7152+arr[:,:,2]*.0722
+        cool_ref=lum[:,:,None]*np.array([0.855,1.015,1.105])
+        arr=0.84*arr+0.16*cool_ref
+        # Gently compress value span around mid coastal blue so no tile is too dark or chalky.
+        mid=np.array([148.,176.,191.])
+        arr=mid+(arr-mid)*0.74
+        im=Image.fromarray(np.clip(arr,108,216).astype('uint8'))
     if t in (22,30,31,60,61,62,63):
-        # Glazed pale blue cement. Keep broad value changes below one stop.
-        tint=[(151,177,193),(158,180,193),(164,187,200),(146,172,190)][t%4]
-        im=Image.new('RGB',(512,512),tint)
+        # Seven analogous coastal wall tones: mist sky, powder slate, harbor blue-grey,
+        # seafoam mist, soft periwinkle-blue, pale teal-stone, light coastal blue.
+        wall_tints={
+            22:(156,182,197),
+            30:(148,175,192),
+            31:(153,179,194),
+            60:(145,176,188),
+            61:(151,176,195),
+            62:(149,178,191),
+            63:(159,185,199),
+        }
+        im=Image.new('RGB',(512,512),wall_tints[t])
     if 24<=t<=29:
-        # Old window units have a single broad reflection and two slim mullions.
+        # Frosted sea-glass windows harmonized closely with the surrounding walls.
+        win_tints=[
+            (134,162,180),
+            (131,160,178),
+            (136,164,182),
+            (130,159,176),
+            (135,163,180),
+            (132,161,179),
+        ]
         arr=np.zeros((512,512,3))
-        arr[:]=[123,151,169]
-        arr+=((yy-265)*-.033 + 6*np.sin((xx+yy*.68)*.013))[:,:,None]
-        arr[(xx+.68*yy>420)&(xx+.68*yy<487)]+=6
-        im=Image.fromarray(arr.astype('uint8'))
+        arr[:]=win_tints[t-24]
+        arr+=((yy-265)*-.022 + 4.2*np.sin((xx+yy*.68)*.013))[:,:,None]
+        arr[(xx+.68*yy>420)&(xx+.68*yy<487)]+=4.5
+        im=Image.fromarray(np.clip(arr,0,255).astype('uint8'))
         d=ImageDraw.Draw(im)
-        d.rectangle((9,9,502,502),outline=(136,162,179),width=13)
-        d.line((249,8,249,506),fill=(150,172,185),width=8)
-        if t%3==0:d.line((14,151,498,151),fill=(144,166,177),width=8)
+        d.rectangle((9,9,502,502),outline=(147,174,190),width=13)
+        d.line((249,8,249,506),fill=(153,179,194),width=8)
+        if t%3==0:d.line((14,151,498,151),fill=(150,176,191),width=8)
     if t in (57,58,59):
         im=Image.new('RGB',(512,512),[(209,133,121),(225,172,132),(195,128,148)][t-57])
     grain=noise(512,512)
     patch=noise(13,13)+noise(39,39)*.5+noise(105,105)*.22+grain*.12
     streak=noise(5,94)
     dirt=np.clip((patch+.36*streak+.5*yy/512-.62)*3,0,1)
-    shade=.99+.025*patch+.014*grain+.007*streak-.067*np.exp(-edge/23)-.045*(yy/512)**3
+    shade=.994+.016*patch+.009*grain+.005*streak-.034*np.exp(-edge/23)-.024*(yy/512)**3
     a=np.asarray(im)*shade[:,:,None]
-    a=a*(1-.015*dirt[:,:,None])+np.array([36,73,50])*dirt[:,:,None]*.014
-    height=np.array(im.convert('L').filter(ImageFilter.GaussianBlur(1.4)))/112+patch*.28+grain*.075-dirt*.14
+    a=a*(1-.010*dirt[:,:,None])+np.array([68,108,118])*dirt[:,:,None]*.010
+    height=np.array(im.convert('L').filter(ImageFilter.GaussianBlur(1.4)))/112+patch*.24+grain*.065-dirt*.10
     y,x=np.gradient(height)
     v=np.stack([-x,y,np.ones_like(x)],2)
     v/=np.linalg.norm(v,axis=2)[:,:,None]

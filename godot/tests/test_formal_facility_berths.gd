@@ -2,6 +2,8 @@ extends SceneTree
 
 const Transfer = preload("res://src/navigation/berth_transfer.gd")
 const Acceptance = preload("res://tests/fixtures/berth_acceptance.gd")
+# 速度、转向和墙角脱困共用木舟航程内的开阔水面。
+const MOTION_ORIGIN := Vector3(180.0, Boat.WATER_LEVEL, 180.0)
 var count := 0
 var failures := 0
 var acceptance := {}
@@ -143,7 +145,7 @@ func _check_floating_berth(shop: Node3D, boat: Boat, player: CharacterBody3D) ->
 	shop.motion_enabled = true
 
 func _check_cruise_speeds(boat: Boat) -> void:
-	var origin := Vector3(1000.0, Boat.WATER_LEVEL, 1000.0)
+	var origin := MOTION_ORIGIN
 	var fps := Engine.physics_ticks_per_second
 	boat.place_at(origin, 0.0)
 	boat.set_drive(Vector2.ZERO, true)
@@ -172,7 +174,7 @@ func _check_cruise_speeds(boat: Boat) -> void:
 	boat.stop_drive()
 
 func _check_open_water_turn(boat: Boat) -> void:
-	var origin := Vector3(1000.0, boat.WATER_LEVEL, 1000.0)
+	var origin := MOTION_ORIGIN
 	for degrees in [90.0, 180.0]:
 		boat.place_at(origin, 0.0)
 		var target := Vector2.RIGHT.rotated(deg_to_rad(degrees - 90.0))
@@ -188,7 +190,7 @@ func _check_open_water_turn(boat: Boat) -> void:
 		_check(frames <= (56 if degrees == 90.0 else 102), "open-water heading responds promptly from rest")
 
 func _check_wall_release(main: Node3D, boat: Boat) -> void:
-	var origin := Vector3(1000.0, boat.WATER_LEVEL, 1000.0)
+	var origin := MOTION_ORIGIN
 	var wall := _wall(main, origin + Vector3(-0.25, 0, 0), Vector3(0.5, 4, 18))
 	boat.place_at(origin + Vector3(1.61, 0, 0), 0.0)
 	await physics_frame

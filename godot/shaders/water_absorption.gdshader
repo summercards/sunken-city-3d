@@ -30,8 +30,7 @@
 // Deliberately dropped from the reference implementation:
 //   * global shader uniforms for wind / player position — this project already
 //     owns those quantities in gameplay code;
-//   * the screen-space reflection loop — it marches the depth buffer and the
-//     project's reflection probes already cover the visible band;
+//   * full-scene reflection tracing. Storms trace only near the player vessel;
 //   * displacement / edge / ramp textures — the wave field is analytic and the
 //     edge foam is procedural, so this scheme adds no texture slots beyond the
 //     normal strip it shares with the other one.
@@ -39,7 +38,7 @@ shader_type spatial;
 global uniform float world_daylight;
 #include "res://shaders/ocean_night.gdshaderinc"
 #include "res://shaders/submerged_caustic_light.gdshaderinc"
-render_mode blend_mix, depth_draw_never, cull_disabled;
+render_mode blend_mix, depth_draw_always, cull_disabled;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
@@ -194,6 +193,8 @@ vec3 view_position(vec2 uv, float raw, mat4 inverse_projection) {
 	return v.xyz / v.w;
 }
 
+#include "res://shaders/storm_reflection.gdshaderinc"
+
 // Sun glitter, same filtered lobe as the painterly scheme so the two schemes
 // agree on where the light is. The pixel footprint widens the lobe instead of
 // letting it alias.
@@ -225,6 +226,8 @@ void vertex() {
 	v_normal_uv = v_world.xz / max(normal_repeat_metres, 0.1);
 	v_sun_dir = normalize(sun_direction + vec3(0.0, 0.000001, 0.0));
 }
+
+#include "res://shaders/whale_water.gdshaderinc"
 
 void fragment() {
 	vec2 p = v_world.xz;
@@ -279,6 +282,7 @@ void fragment() {
 	vec3 bed_view = view_position(SCREEN_UV, raw, INV_PROJECTION_MATRIX);
 	float thickness = clamp(-bed_view.z - water_depth, 0.0, 45.0);
 	vec3 bed_world = (INV_VIEW_MATRIX * vec4(bed_view, 1.0)).xyz;
+	vec2 whale = whale_column(bed_world, v_world.y - bed_world.y, length(bed_view - VERTEX));
 	float vertical_depth = max(0.0, v_world.y - bed_world.y);
 	// No bottom in view (open sea): treat it as bottomless.
 	if (thickness > 44.0) vertical_depth = 60.0;
@@ -289,11 +293,11 @@ void fragment() {
 		vec2(0.001), vec2(0.999));
 	vec3 ref_view = view_position(refract_uv, textureLod(depth_tex, refract_uv, 0.0).r, INV_PROJECTION_MATRIX);
 	if (-ref_view.z < water_depth + 0.08) refract_uv = SCREEN_UV;
-	vec3 behind = textureLod(screen_tex, refract_uv, 0.0).rgb * screen_gain;
+	vec3 behind = textureLod(screen_tex, refract_uv, whale.y).rgb * screen_gain;
 
 	// ---- absorption: the whole body model ----------------------------------
 	vec3 opposing = vec3(1.0) - absorption_color;
-	float depth_blend = clamp(vertical_depth / max(depth_distance, 0.001), 0.0, 1.0);
+	float depth_blend = clamp((vertical_depth + whale.x) / max(depth_distance, 0.001), 0.0, 1.0);
 	depth_blend = 1.0 - exp(-depth_blend * beers_law);
 	vec3 color = clamp(behind - absorption_color * depth_blend, vec3(0.0), vec3(1.0));
 	color = mix(color, opposing, depth_blend * depth_blend);
@@ -361,6 +365,11 @@ void fragment() {
 	// Static interleaved gradient noise: an animated dither boils in motion.
 	float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 	emission += (ign - 0.5) * 0.0045 * dither_strength;
+	emission = weather_exposure(emission, view_range, vessel_mask, wave);
+	if (sea_spectrum[8].x > 0.001) {
+		emission = storm_reflection(emission, v_world, normal, to_eye, vessel_mask,
+			VIEW_MATRIX, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
+	}
 	EMISSION = emission * world_daylight * (1.0 - world_night);
 	SPECULAR = 0.5 * world_night;
 	ROUGHNESS = mix(1.0, night_roughness, world_night);

@@ -43,7 +43,7 @@ func _voyage(main, session) -> void:
 	if main.actor_controller.mode() == 0: main.actor_controller.board_player()
 	var boat: Node3D = main.boat
 	if not _check(main.actor_controller.mode() == 1 and main.player.get_parent() == boat, "boarding"): return
-	boat.global_position = Vector3(6.158, boat.global_position.y, 451.813)
+	boat.global_position = Vector3(6.158, boat.global_position.y, 551.813)
 	await _watch(12)
 	var from: Vector3 = boat.global_position
 	if not _check(main._dive_source_at(from) == "offshore_s1", "S1 boat position %s" % from): return
@@ -168,7 +168,7 @@ func _run() -> void:
 		await _review(id)
 	overlay.free()
 	await process_frame
-	_check(marks.size() == 31 and frames > 1100, "complete voyage and 24 reviews")
+	_check(marks.size() == 35 and frames > 1100, "complete voyage and 28 reviews")
 	var report := FileAccess.open(OUT.path_join("capture.json"), FileAccess.WRITE)
 	report.store_string(JSON.stringify({"fps": FPS, "frames": frames, "marks": marks, "checks": checks, "failures": failures}, "\t"))
 	report.close()

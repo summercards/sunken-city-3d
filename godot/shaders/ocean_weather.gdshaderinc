@@ -183,3 +183,18 @@ vec3 weather_body(vec3 body, vec3 wave, float view_range, float deep_water,
 	water = mix(water,reflected,glancing);
 	return mix(result,water,activity*face);
 }
+
+// Preserve the authored calm exposure and retain whitewater detail in the dark.
+vec3 weather_exposure(vec3 light, float range_m, float foam, vec3 wave) {
+	vec3 weather = sea_spectrum[8].xyz;
+	if (weather.x > 0.0) {
+		float crest = smoothstep(-1.8, 1.9, wave.x);
+		float lit_face = smoothstep(-0.39, 0.26, dot(wave.yz,sea_spectrum[1].xy));
+		vec3 storm = light * vec3(0.15,0.16,0.20) * (0.72 + crest*0.48);
+		storm += vec3(0.20,0.24,0.28) * foam;
+		storm += weather.z * (0.1 + 0.9 * lit_face) * vec3(0.06,0.10,0.16);
+		storm = mix(storm,vec3(0.017,0.041,0.077),smoothstep(32.0,153.0,range_m));
+		light = mix(light, storm, weather.x);
+	}
+	return mix(light, vec3(0.47,0.59,0.67), weather.y * smoothstep(16.0,48.0,range_m));
+}

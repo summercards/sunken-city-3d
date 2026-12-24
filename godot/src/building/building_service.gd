@@ -4,6 +4,7 @@ const Assembly = preload("res://src/building/assembly_rules.gd")
 const Catalog = preload("res://src/building/building_catalog.gd")
 signal changed
 signal completed(id: String)
+signal restored
 var _rows: Array = []
 var _fixed: Dictionary = {}
 var _next_id := 1
@@ -105,6 +106,18 @@ func geometry_reason(request: Dictionary, strict_join: bool=true) -> String:
 	var geometry_request:=request
 	if grid:
 		geometry_request=request.duplicate();geometry_request.px=0.0;geometry_request.pz=0.0;geometry_request.support=""
+	if strict_join and site_reserved():
+		for area: Rect2 in Estate.areas(site):
+			if area.grow(-0.001).intersects(Catalog.footprint_rect(request)) or (Catalog.is_dock(kind) and area.intersects(Catalog.dock_water(request))):
+				return "图纸预留范围内不能建造"
+	elif strict_join and site.is_empty() and _estate_phase>0 and _estate_phase<Estate.STAGES.size() and _fixed.has("@starter/DeckSE"):
+		var anchor: Dictionary=_fixed["@starter/DeckSE"]
+		var center:=Vector2(anchor.px+25,anchor.pz+Estate.OFFSETS[_estate_plot])
+		var site:=Rect2(center-Vector2(17.5,12.5),Vector2(35,25)).grow(-0.001)
+		var claimed:=site.intersects(Catalog.footprint_rect(request))
+		if Catalog.is_dock(kind): claimed=claimed or site.intersects(Catalog.dock_water(request))
+		if claimed and not _repair_in_site(request,anchor):
+			return "木头叔正在这里施工，请在区块外拼装。"
 	var geometry:=Assembly.reason(geometry_request,layout(),strict_join)
 	if geometry!="": return geometry
 	return _platform_join_reason(request) if strict_join else ""
@@ -140,12 +153,35 @@ func _record(request: Dictionary, id: String, seconds: float) -> Dictionary:
 	if request.has("py") or not Catalog.same_level(Catalog.elevation(request),0.0): result.py=Catalog.elevation(request)
 	return result
 
+## Optional cosmetic selection belongs to the finished instance, never to a
+## placement request. Old rows omit the field. No geometry or timer is touched.
+const AMBIENCE_MAX := {"cottage_lantern":2, "window_wall_5m":1, "cottage_solar":1,"table":2, "flower_pot":2, "oil_lamp":2, "lamp_post":2}
+
+func set_ambience(id: String, value: int) -> bool:
+	if _committing or not _by_id.has(id): return false
+	var item: Dictionary = _by_id[id]
+	if item.left > 0 or value < 0 or value > int(AMBIENCE_MAX.get(item.kind,-1)): return false
+	if int(item.get("ambience",0)) == value: return true
+	var after := query()
+	for row in after:
+		if row.id != id: continue
+		if value == 0: row.erase("ambience")
+		else: row.ambience = value
+		break
+	if _layout_bytes(after,_next_id) > Catalog.MAX_LAYOUT_BYTES: return false
+	if _ports.get("capacity_reason",Callable()).is_valid() and _ports.capacity_reason.call(after) != "": return false
+	if value == 0: item.erase("ambience")
+	else: item.ambience = value
+	return true
+
 func _proposed(request: Dictionary, operation: String, id: String) -> Array:
 	var result: Array=[]
 	for item in _rows:
 		if item.id!=id: result.append(item.duplicate(true))
 	if operation!="remove":
-		result.append(_record(request,id,0.0 if operation=="move" else float(Catalog.RECIPES[request.kind].seconds)))
+		var next := _record(request,id,0.0 if operation=="move" else float(Catalog.RECIPES[request.kind].seconds))
+		if operation=="move" and _by_id.get(id,{}).has("ambience"): next.ambience=_by_id[id].ambience
+		result.append(next)
 	return _rebind(result) if operation=="remove" else result
 
 func _layout_reason(request: Dictionary, operation: String, id: String) -> String:
@@ -261,6 +297,7 @@ func _spend_energy(action: String) -> void:
 	if _ports.has("spend_energy") and _ports.spend_energy.is_valid(): _ports.spend_energy.call(action)
 
 func can_move(id: String, request: Dictionary) -> String:
+	if site_reserved() and (id==site.anchor or row(id).has("estate")): return "请等工程竣工"
 	if _fixed.has(id): return "初始建造区不能搬移"
 	var drift:=Catalog.verify_content()
 	if drift!="": return drift
@@ -278,16 +315,25 @@ func move(id: String, request: Dictionary) -> Dictionary:
 	if _committing: return {"ok":false,"reason":"正在提交建造"}
 	var reason:=can_move(id,request)
 	if reason!="": return {"ok":false,"reason":reason}
+	var target: Dictionary=_by_id[id]
+	var candidate:=target.duplicate(true)
+	candidate.merge(request,true)
+	var updated:=_record(candidate,id,0.0)
+	if target.has("paint"): updated.paint = target.paint
+	if target.has("estate"): updated.estate = target.estate
+	if target.has("ambience"): updated.ambience = target.ambience
+	# Tapping twice at the same pose must not count as work. A piece on a
+	# seam may resolve to another equivalent support, so keep its old binding.
+	if int(updated.turn)==int(target.turn) and absf(float(updated.px)-float(target.px))<0.0001 \
+			and absf(float(updated.pz)-float(target.pz))<0.0001 \
+			and absf(Catalog.elevation(updated)-Catalog.elevation(target))<0.0001:
+		return {"ok":true,"id":id,"unchanged":true}
 	var tired:=_energy_blocked("move")
 	if tired!="": return {"ok":false,"reason":tired}
 	reason=Catalog.verify_content()
 	if reason!="": return {"ok":false,"reason":reason}
 	_committing=true
 	_spend_energy("move")
-	var target: Dictionary=_by_id[id]
-	var candidate:=target.duplicate(true)
-	candidate.merge(request,true)
-	var updated:=_record(candidate,id,0.0)
 	target.clear();target.merge(updated)
 	_reindex()
 	_committing=false
@@ -295,6 +341,7 @@ func move(id: String, request: Dictionary) -> Dictionary:
 	return {"ok":true,"id":id}
 
 func can_remove(id: String) -> String:
+	if site_reserved() and (id==site.anchor or row(id).has("estate")): return "请等工程竣工"
 	if _fixed.has(id): return "初始建造区不能拆除"
 	var drift:=Catalog.verify_content()
 	if drift!="": return drift
@@ -343,6 +390,9 @@ func _rebind(rows: Array) -> Array:
 	return Assembly.rebind_supports(_fixed.values() + rows).filter(func(item): return not _fixed.has(item.id))
 
 func tick(delta: float) -> void:
+	if work_left>0:
+		work_left=maxf(0.0,work_left-maxf(delta,0.0))
+		if work_left==0: changed.emit()
 	# 公开目录没有可追踪写入代次；逐字段检查，不复用上一帧的安全结论。
 	if Catalog.content_reason()!="": return
 	var done: Array[String]=[]
@@ -356,6 +406,14 @@ func tick(delta: float) -> void:
 		for id in done: completed.emit(id)
 func to_dict() -> Dictionary:
 	var snapshot := {"version":1,"next_id":_next_id,"instances":query()}
+	if surveyor: snapshot.surveyor=true
+	if not site.is_empty(): snapshot.site=site.duplicate()
+	if work_left>0: snapshot.work_left=work_left
+	if _estate_phase>0:
+		snapshot.estate_phase=_estate_phase
+		snapshot.estate_plot=_estate_plot
+		if not _estate_borrowed.is_empty(): snapshot.estate_borrowed=_estate_borrowed.duplicate(true)
+		if not _old_estate: snapshot.cottage=true
 	if _starter_planters_initialized:
 		snapshot.starter_planters = true
 		snapshot.starter_planters_packed = true
@@ -365,6 +423,16 @@ func validate_layout_snapshot(data: Dictionary) -> String:
 
 func from_dict(data: Dictionary) -> bool:
 	if validate_layout_snapshot(data)!="": return false
+	surveyor=data.get("surveyor",false)
+	site=data.get("site",{}).duplicate()
+	work_left=float(data.get("work_left",0))
+	_estate_phase=int(data.get("estate_phase",0))
+	_estate_plot=int(data.get("estate_plot",0)) if _estate_phase>0 or not site.is_empty() else -1
+	_old_estate=_estate_phase>=6 and not data.get("cottage",false)
+	_estate_borrowed.clear()
+	for key in data.get("estate_borrowed",{}):
+		if str(key) in ["wood","soil","coins"]:
+			_estate_borrowed[str(key)]=int(data.estate_borrowed[key])
 	_rows=data.instances.duplicate(true);_next_id=int(data.next_id)
 	_introduced_planters.clear()
 	_starter_planters_initialized = bool(data.get("starter_planters", false))
@@ -374,7 +442,9 @@ func from_dict(data: Dictionary) -> bool:
 			_place_starter_planters(beds)
 		elif not data.get("starter_planters_packed", false):
 			_reposition_starter_planters(beds)
-	_reindex();changed.emit()
+	_reindex()
+	restored.emit()
+	changed.emit()
 	return true
 
 func take_introduced_planters() -> Array[String]:
@@ -451,6 +521,36 @@ static func empty_snapshot() -> Dictionary: return {"version":1,"next_id":1,"ins
 static func validate_snapshot(data: Dictionary, fixed: Array = []) -> String:
 	var drift:=Catalog.verify_content()
 	if drift!="": return drift
+	if not data.get("cottage",false) is bool: return "Invalid cottage plan"
+	var phase: Variant=data.get("estate_phase",0)
+	if not (phase is float or phase is int) or not is_finite(float(phase)) or phase!=floor(phase) or phase<0 or phase>Estate.STAGES.size(): return "Invalid estate phase"
+	if not data.get("surveyor",false) is bool: return "Invalid survey tool"
+	var remaining: Variant=data.get("work_left",0)
+	if typeof(remaining) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(remaining) or remaining<0 or remaining>WORK_SECONDS or (remaining>0 and phase==0): return "Invalid site time"
+	if data.has("site"):
+		var mark: Variant=data.site
+		if not mark is Dictionary or mark.size()!=4 or not mark.get("anchor") is String or not data.get("surveyor",false): return "Invalid site"
+		for key in ["x","z","turn"]:
+			if typeof(mark.get(key)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(mark[key]) or absf(mark[key])>100000: return "Invalid dimensions"
+		if mark.turn!=floor(mark.turn) or mark.turn<0 or mark.turn>3: return "Invalid orientation"
+		if not data.get("instances") is Array: return "Invalid site data"
+		if phase<Estate.STAGES.size() or remaining>0:
+			var found:=false
+			for part in fixed+data.instances:
+				if not part is Dictionary: return "Invalid component"
+				if part.get("id")==mark.anchor and part.get("kind")=="platform_5x5" and part.get("px")==mark.x and part.get("pz")==mark.z and part.get("left")==0 and part.get("py",0)==0: found=true
+			if not found and (not fixed.is_empty() or not mark.anchor.begins_with("@starter/")): return "Missing anchor"
+	if data.has("estate_plot"):
+		var plot: Variant=data.estate_plot
+		if phase==0 or not (plot is int or plot is float) or not is_finite(plot) or plot!=floor(plot) or plot<0 or plot>=Estate.PLOTS.size(): return "Invalid estate plot"
+	if data.has("estate_borrowed"):
+		var borrowed: Variant=data.estate_borrowed
+		if not borrowed is Dictionary or borrowed.is_empty() or float(phase)<=0.0: return "Invalid estate borrowed supplies"
+		for key in borrowed:
+			if not str(key) in ["wood","soil","coins"]: return "Invalid estate borrowed supplies"
+			var amount: Variant=borrowed[key]
+			if typeof(amount) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(amount)) or float(amount)!=floor(float(amount)) or float(amount)<=0.0 or float(amount)>1000000.0:
+				return "Invalid estate borrowed supplies"
 	for key in ["starter_planters", "starter_planters_packed"]:
 		if data.has(key) and not data[key] is bool: return "Invalid starter planter state"
 	if data.get("version")!=1 or not data.get("instances") is Array: return "Invalid building snapshot"
@@ -476,6 +576,14 @@ static func validate_snapshot(data: Dictionary, fixed: Array = []) -> String:
 			if raw[key]!=floor(raw[key]): return "Fractional building grid"
 		if raw.turn<0 or raw.turn>3 or raw.left<0: return "Invalid building rotation/timer"
 		if not Catalog.RECIPES.has(raw.kind) or raw.left>Catalog.RECIPES[raw.kind].seconds: return "Invalid building recipe/timer"
+		if raw.has("estate") and (not raw.estate is String or not raw.estate in Estate.TRIMS): return "Invalid estate finish"
+		if raw.has("paint"):
+			var colour: Variant=raw.paint
+			if not (colour is int or colour is float) or not is_finite(float(colour)) or colour!=floor(colour) or colour<1 or colour>=Paint.COLORS.size() or not Paint.accepts(raw.kind) or raw.left>0: return "Invalid paint"
+		if raw.has("ambience"):
+			var choice: Variant = raw.ambience
+			if not (choice is int or choice is float) or not is_finite(choice) or choice != floor(choice) or choice < 0 or choice > int(AMBIENCE_MAX.get(raw.kind,-1)) or raw.left > 0:
+				return "Invalid furnishing ambience"
 		needs_starter = needs_starter or raw.support.begins_with("@starter/") or Catalog.is_dock(raw.kind)
 		var suffix: String=raw.id.trim_prefix("built_")
 		if not suffix.is_valid_int() or raw.id!="built_%d"%int(suffix) or int(suffix)<1 or int(suffix)>=sequence or ids.has(raw.id):
@@ -502,3 +610,220 @@ static func validate_snapshot(data: Dictionary, fixed: Array = []) -> String:
 		for raw in elevated_platforms:
 			if not rooted.has(str(raw.id)): return "Elevated building platform has no rooted support"
 	return ""
+
+## One carpentry commission per stage. Construct a private candidate in support
+## order. Only after the last check do we settle and publish the whole batch.
+const Estate = preload("res://src/building/estate_plan.gd")
+var _estate_phase := 0
+var _old_estate := false
+var _commissioning := false
+## Materials and caps Woodworker has let the player use for the delivered stage.
+var _estate_borrowed: Dictionary = {}
+
+var _estate_plot := -1
+
+# Permit exact replacements for dismantled supports in finished phases.
+func _repair_in_site(request: Dictionary, anchor: Dictionary) -> bool:
+	if Catalog.is_furnishing(request.kind): return false
+	for phase in _estate_phase:
+		for piece in Estate.new(anchor,phase,_old_estate,_estate_plot).rows:
+			if piece.kind!=request.kind or piece.turn!=request.get("turn",0): continue
+			if Catalog.same_level(piece.py,Catalog.elevation(request)) and Catalog.footprint_rect(request).is_equal_approx(Catalog.footprint_rect(piece)):
+				return true
+	return false
+
+const WORK_SECONDS := 6.0
+var surveyor := false
+var site: Dictionary={}
+var work_left := 0.0
+
+func take_surveyor() -> Dictionary:
+	var reason:=recipe_reason("estate_cottage")
+	if reason!="": return {"ok":false,"reason":reason}
+	if _estate_phase>0 or not site.is_empty(): return {"ok":false,"reason":"已有住宅工程，请查看施工单。"}
+	surveyor=true
+	return {"ok":true,"message":"已领取测量器 · 到制造区木台边按 K 使用"}
+
+func awaiting_foundation() -> bool:
+	return not site.is_empty() and (_estate_phase<3 or (_estate_phase==3 and work_left>0))
+
+func site_reserved() -> bool:
+	return not site.is_empty() and (_estate_phase<Estate.STAGES.size() or work_left>0)
+
+func measure(turn: int) -> Dictionary:
+	var report: Dictionary={"reason":"请到制造区已完工的木台边测量","mark":{}}
+	if not surveyor or not site.is_empty() or _estate_phase!=0 or turn<0 or turn>3 or not _ports.has("actor"): return report
+	var actor: Dictionary=_ports.actor.call()
+	if actor.mode!=0 or context_reason()!="": return report
+	var at: Vector3=actor.position-Catalog.ORIGIN
+	if absf(at.y)>0.5: return report
+	var tiles:=layout()
+	for tile in tiles:
+		if tile.kind!="platform_5x5" or tile.left>0 or Catalog.elevation(tile)>0.01: continue
+		if not Catalog.footprint_rect(tile).has_point(Vector2(at.x,at.z)): continue
+		report.mark={"anchor":tile.id,"x":tile.px,"z":tile.pz,"turn":turn}
+		report.reason=_site_issue(report.mark,tiles)
+		break
+	return report
+
+func _site_issue(mark: Dictionary, tiles: Array) -> String:
+	for area: Rect2 in Estate.areas(mark):
+		for item in tiles:
+			if area.grow(-0.002).intersects(Catalog.footprint_rect(item)): return "已有建筑占地，请换方向或换一块木台"
+			if Catalog.is_dock(item.kind) and area.intersects(Catalog.dock_water(item)): return "请保留码头水道"
+	for phase in 3:
+		var plan:=Estate.new({"px":mark.x,"pz":mark.z},phase)
+		plan.align(mark)
+		for tile in plan.rows:
+			var reason: String=_ports.space_reason.call(tile)
+			if reason!="": return reason
+	return ""
+
+func stake(mark: Dictionary) -> Dictionary:
+	if _commissioning or _committing or mark.is_empty(): return {"ok":false,"reason":"请重新测量"}
+	var actual:=measure(int(mark.turn))
+	if actual.mark!=mark or actual.reason!="": return {"ok":false,"reason":"位置已变或有阻挡，请重新测量"}
+	var reason:=recipe_reason("estate_cottage")
+	if reason!="": return {"ok":false,"reason":reason}
+	site=actual.mark.duplicate()
+	_estate_plot=0
+	changed.emit()
+	return {"ok":true}
+
+# Preserve the original save cursor. Only older paid projects can be
+# partway through the former three floor batches.
+func _stage_number() -> int:
+	return maxi(0,_estate_phase-2) if _estate_phase>=3 else 0
+
+func _current_plan():
+	var plan:=Estate.new(_fixed["@starter/DeckSE"],_estate_phase,_old_estate,maxi(0,_estate_plot))
+	if _estate_phase<3:
+		for batch in range(_estate_phase+1,3):
+			plan.rows.append_array(Estate.new(_fixed["@starter/DeckSE"],batch,_old_estate,maxi(0,_estate_plot)).rows)
+	if not site.is_empty(): plan.align(site)
+	return plan
+
+func estate_status() -> Dictionary:
+	var info := {"stage":_stage_number(),"stages":["引桥与整片木台"]+Estate.STAGES.slice(3),"cost":{},"reason":"","done":_estate_phase==Estate.STAGES.size() and work_left<=0,"owed":_estate_borrowed.duplicate(true),"working":work_left>0.0}
+	info.measured=not site.is_empty() or _estate_phase>0
+	info.tool=surveyor
+	if info.done: return info
+	if work_left>0:
+		info.reason="正在施工 · 还需 %d 秒"%ceili(work_left)
+		info.stage=maxi(0,_stage_number()-1)
+		return info
+	if not info.measured:
+		info.reason="站在制造区木台边，用测量器朝外划地。" if surveyor else "去隧道街找木头叔，选择潮汐小筑领取测量器。"
+		return info
+	info.reason=context_reason()
+	if info.reason!="" or not _fixed.has("@starter/DeckSE"): return info
+	var plan=_current_plan()
+	info.cost=plan.cost()
+	info.cost.coins=[18,13,7][_estate_phase] if _estate_phase<3 else 5+_estate_phase
+	if not _estate_borrowed.is_empty():
+		info.reason="上一期先借的料还没还清。还上了，木头叔就接着建下一期。"
+		return info
+	for part in plan.rows:
+		info.reason = recipe_reason(part.kind)
+		if info.reason != "": return info
+	info.reason = _energy_blocked("build")
+	return info
+
+func commission_estate(expected: int, borrow := false) -> Dictionary:
+	if _committing or _commissioning or expected!=_stage_number(): return {"ok":false,"reason":"进度已变，请重看图纸。"}
+	if work_left>0: return {"ok":false,"reason":"本期尚未竣工"}
+	var info := estate_status()
+	if info.done: return {"ok":false,"reason":"庄园已竣工。"}
+	if info.reason!="": return {"ok":false,"reason":info.reason}
+	_commissioning=true
+	var result := _estate_transaction(info, borrow)
+	_commissioning=false
+	_committing=false
+	if result.ok:
+		changed.emit()
+		for id in result.ids: completed.emit(id)
+	return result
+
+func repay_estate() -> Dictionary:
+	if _committing or _commissioning: return {"ok":false,"reason":"正在结算，请稍后再来。"}
+	if work_left>0: return {"ok":false,"reason":"正在施工，等这一期交付完成再还。"}
+	if _estate_borrowed.is_empty(): return {"ok":false,"reason":"没有待还的借料。"}
+	var drift := Catalog.verify_content()
+	if drift != "": return {"ok":false,"reason":drift}
+	_committing = true
+	var paid: bool = _ports.pay.call(_estate_borrowed.duplicate(true))
+	_committing = false
+	if not paid: return {"ok":false,"reason":"木板、泥土或瓶盖还不够，备齐了再来还清。"}
+	_estate_borrowed.clear()
+	changed.emit()
+	return {"ok":true,"reason":"上一期的借料还清了，木头叔说下一期随时可以开工。"}
+
+func _estate_transaction(info: Dictionary, borrow := false) -> Dictionary:
+	var plan=_current_plan()
+	var before := layout()
+	var candidate := before.duplicate()
+	var additions: Array[Dictionary] = []
+	var ids: Array[String] = []
+	for part in plan.rows:
+		if not Catalog.api_enabled(part.kind): return {"ok":false,"reason":"本期配方已停用。"}
+		var row: Dictionary = _record(part,"built_%d"%(_next_id+ids.size()),0.0)
+		row.estate = part.estate
+		if row.kind in ["oil_lamp","lamp_post","cottage_lantern"]: row.ambience=2
+		if part.has("ambience"): row.ambience=part.ambience
+		var supports := Assembly.support_ids(row,candidate)
+		if Assembly.profile(row)=="roof": supports=Assembly.bearing_ids(row,candidate)
+		if Catalog.is_platform(row.kind):
+			if supports.is_empty() and Assembly.bearing_ids(row,candidate).is_empty():
+				return {"ok":false,"reason":"缺少连接木台，请先补回拆掉的支撑。"}
+		elif not supports.is_empty(): row.support=supports.front()
+		var reason := Assembly.reason(row,candidate)
+		if reason=="": reason=_ports.space_reason.call(row)
+		if reason!="": return {"ok":false,"reason":Catalog.RECIPES[row.kind].name+" · "+reason}
+		candidate.append(row)
+		additions.append(row)
+		ids.append(row.id)
+	var proposed := query()+additions
+	if _layout_bytes(proposed,_next_id+ids.size())>Catalog.MAX_LAYOUT_BYTES:
+		return {"ok":false,"reason":"建造存档空间不足"}
+	if _ports.has("capacity_reason"):
+		var limit: String = _ports.capacity_reason.call(proposed)
+		if limit!="": return {"ok":false,"reason":limit}
+	if _ports.has("layout_reason"):
+		var command: Dictionary = additions.front().duplicate()
+		command.operation="estate"
+		var issue: String = _ports.layout_reason.call(before,candidate,command)
+		if issue!="": return {"ok":false,"reason":issue}
+	var drift := Catalog.verify_content()
+	if drift!="": return {"ok":false,"reason":drift}
+	_committing=true
+	if not borrow:
+		if not _ports.pay.call(info.cost.duplicate()):
+			return {"ok":false,"reason":"材料不足，备齐本期再来。"}
+	else:
+		_estate_borrowed=info.cost.duplicate(true)
+	_spend_energy("build")
+	_rows.append_array(additions)
+	_next_id+=ids.size()
+	work_left=WORK_SECONDS
+	_estate_phase=maxi(3,_estate_phase+1)
+	_reindex()
+	return {"ok":true,"ids":ids,"reason":"","borrowed":borrow}
+
+const Paint = preload("res://src/building/cottage_paint.gd")
+func paint_piece(bucket: String,id: String,colour: int) -> bool:
+	if _committing or _commissioning or context_reason()!="" or colour<0 or colour>=Paint.COLORS.size(): return false
+	var tool := row(bucket)
+	if tool.get("kind")!="cottage_paint" or tool.left>0 or not _by_id.has(id): return false
+	var item: Dictionary=_by_id[id]
+	if item.left>0 or not Paint.accepts(item.kind): return false
+	var after := query()
+	for piece in after:
+		if piece.id==id:
+			if colour: piece.paint=colour
+			else: piece.erase("paint")
+			break
+	if _layout_bytes(after,_next_id)>Catalog.MAX_LAYOUT_BYTES: return false
+	if _ports.get("capacity_reason",Callable()).is_valid() and _ports.capacity_reason.call(after)!="": return false
+	if colour: item.paint=colour
+	else: item.erase("paint")
+	return true

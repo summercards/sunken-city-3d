@@ -1,0 +1,57 @@
+{
+  "asset_id": "SEA-DECO-ANIMAL-SILVER-SHOAL",
+  "source_id": "SEA-DECO-ANIMAL-SILVER-SHOAL-SRC-V003",
+  "name": "外海观赏·银色鱼群",
+  "domain": "scenes",
+  "category": "surface_animal_decoration",
+  "category_label": "水面动物装饰",
+  "version": "v003",
+  "stage": "runtime_registered_rights_pending",
+  "license": "pending_source_and_dependency_rights_review",
+  "source": "godot/src/ambient/silver_shoal.gd",
+  "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+  "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-silver-shoal.json",
+  "runtime_path": "godot/src/ambient/silver_shoal.gd",
+  "consumer_features": [
+    "SEA-AMBIENT"
+  ],
+  "verification": "docs/development/2026-12-21_breach.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "classification": {
+    "category": "decoration",
+    "subcategory": "animals"
+  },
+  "visual_only": true,
+  "variant": "silver",
+  "note": "近表层群游，随船和其他生物接近而转向、避让、再聚拢。",
+  "previous_sources": [
+    {
+      "version": "v001",
+      "source": "godot/src/ambient/silver_shoal.gd",
+      "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+      "verification": "docs/development/2026-12-21_wild.md"
+    },
+    {
+      "version": "v002",
+      "source": "godot/src/ambient/silver_shoal.gd",
+      "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+      "verification": "docs/development/2026-12-21_pelagic_review.md"
+    }
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-DECO-ANIMAL-SILVER-SHOAL",
+  "source_kind": "godot_procedural",
+  "provenance": "项目内 Godot 程序网格与动画。纪录片和研究资料用于观察行为，未导入其画面或模型。",
+  "feature_check": "visual-wild",
+  "dependencies": [
+    "godot/src/ambient/pelagic_models.gd",
+    "godot/src/ambient/pelagic_life.gd",
+    "godot/shaders/silver_shoal.gdshader"
+  ],
+  "dependency_sha256": {
+    "godot/src/ambient/pelagic_models.gd": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+    "godot/src/ambient/pelagic_life.gd": "c276d8b5138563115aaff72c9dc486ec7c8b283a60f509182337b724da029b89",
+    "godot/shaders/silver_shoal.gdshader": "3737c81af9ac9aa3540b8d9a2c0d7e870cc0c3d55596751172761a7e65c7a1c1"
+  }
+}

@@ -1052,8 +1052,9 @@ func _refresh_build() -> void:
 		_tab_body.add_child(row2.box)
 		_add_goal_button(str(id))
 
-	var ship_text := "小船 Lv.%d · %s\n2 级开放远海与平台种植床；3 级航速提高 15%%" % [economy.ship_level, economy.construction_progress(economy.ship_cost()) if economy.ship_level < 3 else "满级"]
-	var row3 := _row(ship_text, "升级", economy.can_upgrade_ship())
+	var vessel: Dictionary = economy.ship.active_spec()
+	var ship_text := "%s · 航程 %d 米\n到霓虹花园找船老大造船或换船" % [vessel.title, vessel.range_m]
+	var row3 := _row(ship_text, "找船老大", true)
 	row3.button.pressed.connect(func(): ship_upgrade_requested.emit())
 	_tab_body.add_child(row3.box)
 	_add_goal_button("ship" if economy.ship_level < 2 else "ship3")

@@ -1,0 +1,55 @@
+{
+  "asset_id": "SEA-SCENE-COAST-WALL",
+  "name": "海松石竖板墙",
+  "domain": "scenes",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_facade/v001/components/wall/wall.blend",
+  "source_sha256": "d78189d3be9e438a0e8449789a028dddf3d2a2a584cb6d59b04dc7a4cfc7487f",
+  "manifest": "art_source/scenes/cottage_facade/v001/components/wall/asset_manifest.json",
+  "runtime_path": "godot/assets/models/cottage_facade/wall.glb",
+  "prefab": "godot/scenes/components/cottage_facade/wall.tscn",
+  "license": "pending_user_reference_rights_review",
+  "geometry_fingerprint": "9cf890051c4945015aae92894be06f1e73bfc91635988940d9805bf428ab61c1",
+  "category": "structure",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-BUILDING"
+  ],
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "scope": "scene_local",
+  "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+  "stage": "runtime_integrated_verified",
+  "runtime_sha256": "9cf890051c4945015aae92894be06f1e73bfc91635988940d9805bf428ab61c1",
+  "prefab_sha256": "e0f47fb3fb18be3a848bf96833fd98a7d248353938ce8de95cbcd123e79f0421",
+  "category_label": "建筑结构",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_key": "wall",
+  "component_contract": "godot/src/ambient/scene_component.gd",
+  "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-COAST-WALL",
+  "triangles": 1320,
+  "collection": "SEA-SCENE-COAST-WALL",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "transform_basis": "existing bay bottom centre",
+  "allow_rotation": "yaw in 90-degree steps",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "collision": "owned_by_host",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "bounds_blender_m": [
+    [
+      -2.49,
+      -0.3325,
+      0.0175
+    ],
+    [
+      2.49,
+      -0.1,
+      5.0625
+    ]
+  ]
+}

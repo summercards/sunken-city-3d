@@ -682,3 +682,18 @@ v4 按用户反馈缩短装配节奏，保留画外入场与固定镜头，改�
 | 条款 | 现行规则 |
 |---|---|
 | SEA-ASSET-R116 | 按 ledger_index 路由维护家园资产。可独立复用的程序装配、形体和插画按实际源登记，复用既有 AssetID 的模型保留历史。共用文件保留单份哈希和多项引用。逐件检验源、分类、清单回链、预制体与运行文件，授权待核须保留。 |
+
+## 2026-12-21 · 外海观赏动物
+
+| 条款 | 现行规则 |
+|---|---|
+| SEA-ASSET-R117 | 飞鱼、抹香鲸、海豚、鲨鱼、银色鱼群、风暴触手按海面动物装饰独立登记，飞鸟沿用原 ID。程序网格记录生成代码、材质、运行入口和版本。运行节点可反查登记身份，不占捕获、图鉴和物品编号。 |
+
+<a id="sunroom-seabed-600m-asset"></a>
+## 2026-12-22 · 阳光房海底 v004 扩展变体模组与邻近色图集
+
+[开发与验收记录](../../development/2026-12-22_sunroom_seabed_600m.md)
+
+| 条款 | 现行规则 |
+|---|---|
+| SEA-ASSET-R118 | SEA-SCENE-SUNROOM-UNDERWATER-REGION 升为 v004，保留既有 AssetID、内城 62 款局部包围盒契约与 27 栋室内入口。art_source/tideward/ 新增 variants.py（v0..v11 共 12 款变体、高架与坍塌模组，登记身份 SEA-TIDEWARD-V0..V11）并统一打包至 Tideward.blend，与重调后的邻近色 boardwalk.png / boardwalk_n.png 一并导出至 godot/assets/models/tideward/；运行清单同步登记 outer_city_layout.tscn、outer_reef_landscape.gd 与烘焙布局。 |

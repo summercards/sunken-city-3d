@@ -71,7 +71,7 @@ func run() -> void:
 	check(is_equal_approx(scene.get_node("Water").position.y,101.587442) and scene.get_node("Water").transform.basis.is_equal_approx(Basis.IDENTITY),"water surface raised to 101.587442 with identity basis")
 	check(city.get_meta("local_layout",false) and seabed.get_meta("local_layout",false),"home scene uses editable local layout wrappers")
 	check(is_equal_approx(scene.water_level,101.587442),"sea surface sits exactly 120m above the -18.412558 street datum")
-	check(is_equal_approx(scene.target_depth_m,120.0) and is_equal_approx(scene.viewer_min_y,-18.412558),"depth budget 120m from surface down to the upper street")
+	check(is_equal_approx(scene.target_depth_m,120.0) and is_equal_approx(scene.viewer_min_y,-18.412558) and is_equal_approx(scene.outer_target_depth_m,150.0) and is_equal_approx(scene.outer_viewer_min_y,-48.412558),"inner 120m street datum plus 150m deepened outer basin contract")
 	# 2026-11-08 用户要求外圈围高楼。这一圈只新增，不删任何原有实例：
 	# 位置归用户所有，与旧矮楼在基座处重叠的地方由他手工取舍。
 	var ring_count := 0
@@ -118,7 +118,7 @@ func run() -> void:
 	check(same_path and components.size()==62 and sealed_count==48 and interior_count==27,"all home components rebuilt with the same roles and expected access")
 	check(hand_adjusted==39,"39 local instances are user hand placement, left untouched (drift stays visible)")
 	reference.free()
-	check(scene.city_bounds==Rect2(-120,-120,240,240),"same 240m by 240m city domain")
+	check(scene.city_bounds==Rect2(-300,-300,600,600),"600m diameter (600m by 600m) home seabed domain")
 	check(scene.terrain_bounds==Rect2(-512,-512,1024,1024),"same full 1024m terrain coverage")
 	check(seabed.data.get_region_count()==4 and seabed.vertex_spacing==2.0,"same four-region 2m terrain data")
 	check(seabed.data_directory=="res://terrain/sunken_seabed","same terrain source, no regenerated heightmap")
@@ -140,7 +140,12 @@ func run() -> void:
 	check(total==262144 and is_equal_approx(minimum,-62.0),"same full seabed pixels and -62m minimum")
 	check(absf((scene.water_level-minimum)-163.587)<0.05,"maximum terrain depth %.3fm under the raised surface" % (scene.water_level-minimum))
 	var bbox := bounds_of(city)
-	check(bbox.size.x>=239.0 and bbox.size.z>=239.0,"reused city full horizontal mesh coverage")
+	check(bbox.size.x>=239.0 and bbox.size.z>=239.0,"reused inner city full horizontal mesh coverage")
+	var outer_city := scene.get_node_or_null("ExistingModels/OuterCity") as Node3D
+	check(outer_city != null, "outer 600m urban expansion node present")
+	if outer_city != null:
+		var full_box := bbox.merge(bounds_of(outer_city))
+		check(full_box.size.x >= 530.0 and full_box.size.z >= 530.0, "full 600m diameter world horizontal coverage (%.1f x %.1f m)" % [full_box.size.x, full_box.size.z])
 	var ecological: Node3D = scene.get_node("Ecology")
 	check(ecological.get_node("CoralClusters").get_child_count()==32,"32 individually editable coral clusters")
 	check(ecological.get_node("FacilityLights").get_child_count()==24,"24 independently editable facility lamps")
@@ -239,8 +244,8 @@ func run() -> void:
 		if patch is MultiMeshInstance3D and str(patch.name).begins_with("Meadow"):
 			meadow_count+=patch.multimesh.instance_count
 	check(meadow_count==2394, "all meadow plants and reef clusters loaded")
-	check(emitters.size() == 46 and total_fish == 4188 and fish_changed == total_fish,
-		"四十六条景观路线、4188 尾鱼，全部随时间移动（实测 routes=%d fish=%d animated=%d）"
+	check(emitters.size() == 66 and total_fish == 6048 and fish_changed == total_fish,
+		"六十六条景观路线、6048 尾鱼，全部随时间移动（实测 routes=%d fish=%d animated=%d）"
 		% [emitters.size(), total_fish, fish_changed])
 	check(emitters_ok, "每个发射器都绑在一条真实曲线上（长度 > 10 m）")
 	check(in_water, "所有路径全程在水面以下")
@@ -255,7 +260,12 @@ func run() -> void:
 		var assembly: String = body.get_meta("proxy_assembly_path")
 		if assembly.begins_with("ExistingModels/SunkenCity/"): blocked_lots[assembly]=true
 		if assembly=="ExistingModels/SolarCabinBase2": blocked_base=true
-	check(blocked_lots.size()==423 and blocked_base,"every home lot and quay has exact mesh blocking")
+	var blocked_outer := {}
+	for body in scene.collision_runtime.get_children():
+		if body.has_meta("proxy_assembly_path") and body.has_node("ExactMesh"):
+			var ap: String = body.get_meta("proxy_assembly_path")
+			if ap.begins_with("ExistingModels/OuterCity/"): blocked_outer[ap] = true
+	check(blocked_lots.size()==423 and blocked_outer.size()>=250 and blocked_base,"every inner lot, outer 600m urban assembly and quay has exact mesh blocking")
 	check(seabed.collision_mode==3,"local seabed enables full game collision")
 	var environment_main: Environment = scene.get_node("WorldEnvironment").environment
 	check(not environment_main.fog_enabled and scene.has_node("Camera/WaterFogPass"),"one common depth fog composite, no double environmental fog")

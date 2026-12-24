@@ -384,6 +384,7 @@ func snapshot_event_sources() -> Array:
 
 func publish_restored() -> void:
 	# State is already complete across every feature; these are refreshes, not rewards.
+	ship.vessel_changed.emit()
 	construction.sites_changed.emit()
 	facility.sites_changed.emit()
 	farm.plots_changed.emit()
@@ -479,6 +480,7 @@ func _configure_services() -> void:
 	facility.configure(facilities_ports)
 	facility.site_names = SITES.duplicate(true)
 	ship.configure(payments)
+	ship.bind_supplies(inventory,energy)
 	goals.configure({"facility_unlocked":facility.facility_unlocked, "site_level":construction.site_level, "ship_cost":ship.ship_cost, "site_next_cost":construction.site_next_cost, "ship_level":func() -> int: return ship.ship_level})
 	goals.SITES = SITES.duplicate(true)
 	goals.FACILITIES = FACILITIES.duplicate(true)

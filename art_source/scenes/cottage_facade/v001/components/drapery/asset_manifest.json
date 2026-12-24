@@ -1,0 +1,55 @@
+{
+  "asset_id": "SEA-SCENE-COAST-DRAPERY",
+  "name": "奶油绑带双层帘",
+  "domain": "scenes",
+  "version": "v001",
+  "source": "art_source/scenes/cottage_facade/v001/components/drapery/drapery.blend",
+  "source_sha256": "8cd6fb913382f3e712852c3821fc49dc169ebee184f9006e18ef987150a1de5b",
+  "manifest": "art_source/scenes/cottage_facade/v001/components/drapery/asset_manifest.json",
+  "runtime_path": "godot/assets/models/cottage_facade/drapery.glb",
+  "prefab": "godot/scenes/components/cottage_facade/drapery.tscn",
+  "license": "pending_user_reference_rights_review",
+  "geometry_fingerprint": "c566fb68cdfb497621ce00272bb73fe7abcb833630fa15efedf985855b6bbe19",
+  "category": "fixture",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-BUILDING"
+  ],
+  "building_class": "above_water",
+  "water_layer": "surface",
+  "water_layer_role": "part",
+  "scope": "scene_local",
+  "note": "海边大宅 · 外观组件，碰撞及承载归已有 5 米构件。",
+  "stage": "runtime_integrated_verified",
+  "runtime_sha256": "c566fb68cdfb497621ce00272bb73fe7abcb833630fa15efedf985855b6bbe19",
+  "prefab_sha256": "0833848cbebeeb461ba061ed14da79d40e4da5839ed56b77ce834277df099061",
+  "category_label": "固定设施",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "asset_key": "drapery",
+  "component_contract": "godot/src/ambient/scene_component.gd",
+  "instance_manifest": "art_source/scenes/cottage_facade/v001/component_instances.json",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-COAST-DRAPERY",
+  "triangles": 4484,
+  "collection": "SEA-SCENE-COAST-DRAPERY",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "transform_basis": "existing bay bottom centre",
+  "allow_rotation": "yaw in 90-degree steps",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "collision": "owned_by_host",
+  "verification": "docs/development/2026-12-21_tide_cottage.md",
+  "bounds_blender_m": [
+    [
+      -1.891,
+      0.07453,
+      0.84394
+    ],
+    [
+      1.891,
+      0.553,
+      4.051
+    ]
+  ]
+}

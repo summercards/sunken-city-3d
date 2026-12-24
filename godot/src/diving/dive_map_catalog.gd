@@ -89,13 +89,17 @@ const _OFFSHORE := {
 	"offshore_w3": "无声门",
 	"offshore_w4": "无人古城",
 	"offshore_ne1": "风琴石林",
-	"offshore_ne2": "悬帘裂谷",
+	"offshore_ne2": "石笛回廊",
+	"offshore_ne3": "悬帘裂谷",
 	"offshore_se1": "玻璃浅滩",
-	"offshore_se2": "浮翼花园",
+	"offshore_se2": "折光长廊",
+	"offshore_se3": "浮翼花园",
 	"offshore_sw1": "潮池果园",
-	"offshore_sw2": "银潮回湾",
+	"offshore_sw2": "沙堤浅湾",
+	"offshore_sw3": "银潮回湾",
 	"offshore_nw1": "雾锚林",
-	"offshore_nw2": "蜕鳞峡",
+	"offshore_nw2": "锚影峡口",
+	"offshore_nw3": "蜕鳞峡",
 }
 
 

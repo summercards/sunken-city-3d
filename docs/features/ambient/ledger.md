@@ -395,3 +395,51 @@ b2-session51/0中暂停雨夜/晴昼互读即时同步、clock.changed计数0，
 | 条款 | 实施与验证 |
 |---|---|
 | SEA-AMBIENT-R46 | SEA-DECO-WINTER-BEACONS 只构造星标，SEA-DECO-SUMMER-JELLIES 独立回应。扫全年并切档验证。 |
+
+## 2026-12-21 · 外海航行与银色鱼群
+
+[实机验收记录](../../development/2026-12-21_wild.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-AMBIENT-R47 | 沿用海图来源，按分区复用鸟、鱼、鲸豚和鲨鱼。wild 逐区检查日夜、返家与隐藏。 |
+| SEA-AMBIENT-R48 | 仅 E2–E4 暴风雨启用三条错峰伸展的触手，接近时下沉。wild 检查水域、间歇和距离，visual-wild 录制风暴。 |
+| SEA-AMBIENT-R49 | 64–256 尾小鱼按局部避让、速度对齐、延迟转身和聚拢规则运动。实录无声门与双音礁。 |
+| SEA-AMBIENT-R50 | 起飞、点水、收鳍、喷气、浪面接触与摆尾动画。实录玻璃浅滩、钟楼街及沉默之城。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-AMBIENT",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/ambient/pelagic_life.gd",
+    "godot/src/ambient/pelagic_models.gd",
+    "godot/src/ambient/silver_shoal.gd",
+    "godot/shaders/pelagic.gdshader",
+    "godot/shaders/pelagic_spray.gdshader",
+    "godot/shaders/silver_shoal.gdshader",
+    "godot/shaders/storm_arm.gdshader"
+  ],
+  "verification": [
+    "wild",
+    "visual-wild"
+  ]
+}
+```
+
+## 2026-12-21 · 外海观赏动物体量与受光
+
+| 条款 | 变更与验证目标 |
+|---|---|
+| SEA-AMBIENT-R51 | 飞鱼原标称 0.82 米、鲸原标称 14.5 米，按游船参照调至 1.55 米、24 米。沿用既有海域和观赏用途，身份见 SEA-ASSET-R117。 |
+| SEA-AMBIENT-R52 | 旧版银色鱼群转身写入自发光。鲸鱼和飞鱼材质无自发光，存在背面绕序、鳍部法线和统一白边问题。按[受光复核](../../development/2026-12-21_pelagic_review.md)进行几何和镜头复验。 |
+
+## 2026-12-21 · 飞鱼出水与抹香鲸下潜
+
+[实机记录](../../development/2026-12-21_breach.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-AMBIENT-R53 | 飞鱼主个体改为 2 米，修长轮廓。飞行弧线保留进出水速度，胸鳍收展、尾鳍拍水、水花定位及入水复潜已录制。 |
+| SEA-AMBIENT-R54 | 头部上浮、呼气、脊背拱起和尾叶入水分段驱动。两只鲸错时，鲸皮高光减弱。 |

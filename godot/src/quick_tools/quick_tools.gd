@@ -42,6 +42,10 @@ func toggle() -> bool:
 		if not _option_available(source):
 			continue
 		entries.append(_make_option(source))
+	if _context == "boat" and snapshot.has("returning"):
+		var text := "跳过返航" if snapshot.returning else "自动返航"
+		entries.append(_make_option({"id":"homeward","label":text,"caption":text,
+			"icon":"quick_skip" if snapshot.returning else "quick_home"}))
 	if entries.is_empty():
 		return false
 	if menu == null or not menu.has_method("open"):

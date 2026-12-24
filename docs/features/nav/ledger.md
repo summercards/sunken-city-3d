@@ -429,3 +429,62 @@ R29/R30：正式手动推进已扫掠凸壳，仍逐步执行 WaterNavigation �
 | 条款 | 实施状态与后续核对 |
 |---|---|
 | SEA-NAV-R44 | 规划，尚未接入。后续按[整备反例](../dive/expedition_loadout.md#ownership)核验本条，设计页不作为实机证据。 |
+
+<a id="fleet"></a>
+## 2026-12-20 · 船型、航程与自动前进
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-NAV-R45 | Boat 与 FormalHullMotion 共用转向、加速和靠泊规则。VesselFit 负责船型净空和碰撞尺寸，fleet-nav 核对航程和接管。 |
+
+<a id="voyage"></a>
+## 2026-12-20 · 迎浪与停航
+
+[总设计](../../../GDD_V1.0.md) · [实机验证](../../development/2026-12-20_voyage.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-NAV-R46 | Boat 以当前船型和当地暴风雨值共同判断推进。Main 同步船上待机状态，停航保留整备和小屋。原船壳扫掠与航程不变。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-NAV",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/navigation/boat.gd"
+  ],
+  "verification": [
+    "fleet-nav",
+    "visual-voyage"
+  ]
+}
+```
+
+<a id="cape"></a>
+## 2026-12-20 · 深海巨沟的进入与返航
+
+[总设计](../../../GDD_V1.0.md) · [验证记录](../../development/2026-12-20_cape.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-NAV-R47 | 正式推进先用潜水海图核对下一步。常驻风暴拦截与普通航程上限分开提示。房船与救援艇在泊位冲突时保留码头和船向，仅在 2.5 米内找完整船壳可放下的位置。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-NAV",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/navigation/boat.gd",
+    "godot/src/ship/vessel_fit.gd"
+  ],
+  "verification": [
+    "fleet-nav",
+    "formal-facility-berths",
+    "visual-cape"
+  ]
+}
+```

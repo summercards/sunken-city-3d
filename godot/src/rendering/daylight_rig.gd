@@ -135,6 +135,15 @@ var _water_bases := {}
 var _applied := false
 var _sea_weather := Vector4.ZERO # 超出晴天的风、云、雨、雾，均已平滑。
 var _cloud_offset := Vector2.ZERO
+var _tempest := 0.0
+var _tempest_clock := 0.0
+var _flash := 0.0
+const STORM_SKY := {
+	"sky_top_color":Color("#091322"), "sky_horizon_color":Color("#23394e"),
+	"ground_horizon_color":Color("#1a3045"), "ground_bottom_color":Color("#07121e"),
+	"cloud_lit":Color("#38546a"), "cloud_mid":Color("#1a2c41"),
+	"cloud_shade":Color("#0a1422"), "haze_color":Color("#23394e"),
+}
 
 # ---- 分时段偏移 -------------------------------------------------------------
 #
@@ -369,6 +378,7 @@ func suspend() -> void:
 	_write_base()
 	if _sky is OceanSkyMaterial:
 		(_sky as OceanSkyMaterial).set_sea_weather(Vector4.ZERO, Vector2.ZERO)
+		(_sky as OceanSkyMaterial).set_shader_parameter("sea_flash", null)
 
 
 func resume() -> void:
@@ -787,7 +797,18 @@ func set_sea_weather(snapshot: Dictionary, delta: float) -> void:
 	)
 	var direction: Vector2 = snapshot.get("wind_dir", Vector2.RIGHT)
 	_cloud_offset += direction * (wind * 0.095 * maxf(delta, 0.0))
+	_tempest = clampf(float(snapshot.get("tempest", 0.0)), 0.0, 1.0)
+	# 每 13 秒一次远处云闪，单次柔和起落。只推进游戏时钟，不使用 TIME。
+	_tempest_clock = _tempest_clock + maxf(delta, 0.0) if _tempest > 0.0 else 0.0
+	var phase := fposmod(_tempest_clock, 13.0)
+	_flash = _tempest * smoothstep(1.7, 1.9, phase) * (1.0 - smoothstep(1.9, 2.8, phase))
 
+
+func lightning_index() -> float:
+	return floorf(_tempest_clock / 13.0)
+
+func lightning_intensity() -> float:
+	return _flash
 
 func apply(hour: float) -> void:
 	if _preview_hour >= 0.0:
@@ -1075,18 +1096,26 @@ static func _marine_tint(source: Color, amount: float, brightness: float) -> Col
 func _apply_sea_weather(day: float = 1.0) -> void:
 	if _sky is OceanSkyMaterial:
 		(_sky as OceanSkyMaterial).set_sea_weather(_sea_weather, _cloud_offset)
+		var sky := _sky as OceanSkyMaterial
+		if _tempest > 0.0:
+			sky.set_shader_parameter("sea_flash", Vector3(_flash, floorf(_tempest_clock / 13.0), _tempest))
+		elif sky.get_shader_parameter("sea_flash") != null:
+			sky.set_shader_parameter("sea_flash", null)
 	if _sea_weather == Vector4.ZERO:
 		return
 	var wind := _sea_weather.x
 	var cloud := _sea_weather.y
 	var rain := _sea_weather.z
 	var mist := _sea_weather.w
+	var dense := smoothstep(0.88, 1.0, mist) * (1.0 - _tempest)
 	var storm := maxf(rain, wind * cloud)
 	var shade := clampf(cloud * 0.62 + storm * 0.34 + mist * 0.34, 0.0, 1.0)
 	var veil := clampf(mist + rain * 0.36 + cloud * 0.10, 0.0, 1.0)
 	var direct := 1.0 - shade * 0.86
 	# 漫射补光也照在船舷上，厚云下收暗日间补光，但不压黑夜间月色。
 	var diffuse := 1.0 - storm * 0.21 - cloud * 0.07 - shade * day * 0.19
+	direct *= 1.0 - 0.82 * _tempest
+	diffuse *= 1.0 - _tempest * day * 0.54 + _flash * 0.22
 	if is_instance_valid(_sun):
 		_sun.light_energy *= direct
 		_sun.shadow_opacity *= 1.0 - shade * 0.88
@@ -1095,26 +1124,42 @@ func _apply_sea_weather(day: float = 1.0) -> void:
 		_water_moon.light_energy *= 1.0 - shade * 0.56
 	for entry in _fill_lights:
 		entry.node.light_energy *= diffuse
+	if _tempest > 0.0:
+		# 白天风暴中也留一盏船灯，不改变昼夜时钟或住家的灯光作息。
+		for entry in _boat_lights:
+			if is_instance_valid(entry.node):
+				entry.node.light_energy = maxf(entry.node.light_energy, float(entry.energy) * _tempest * 0.75)
 	if _sky != null:
 		for key in ["sky_top_color", "sky_horizon_color", "ground_horizon_color", "ground_bottom_color"]:
-			_sky_write(key, _marine_tint(_sky_read(key), shade, 1.08 - 0.28 * storm))
+			var sky_colour := _marine_tint(_sky_read(key), shade, 1.08 - 0.28 * storm)
+			_sky_write(key, sky_colour.lerp(STORM_SKY[key], _tempest))
 	if _sky is OceanSkyMaterial:
 		for key in ["cloud_lit", "cloud_mid", "cloud_shade"]:
-			_sky_write(key, _marine_tint(_sky_read(key), shade * 0.84, 1.0 - storm * 0.21))
+			var cloud_colour := _marine_tint(_sky_read(key), shade * 0.84, 1.0 - storm * 0.21)
+			_sky_write(key, cloud_colour.lerp(STORM_SKY[key], _tempest))
 		_sky_write("star_strength", float(_sky_read("star_strength")) * direct)
 		_sky_write("haze_strength", lerpf(float(_sky_read("haze_strength")), 1.0, veil))
-		_write_haze(_marine_tint(_sky_read("haze_color"), shade, 1.07 - 0.23 * storm))
+		var horizon := _marine_tint(_sky_read("haze_color"), shade, 1.07 - 0.23 * storm)
+		_write_haze(horizon.lerp(STORM_SKY.haze_color, _tempest))
 	if _env != null:
+		# 默认低对比会将深蓝压成灰色。和夜间相同，从本帧日照值恢复暗部。
+		_env.adjustment_contrast = lerpf(_env.adjustment_contrast, 1.0, _tempest)
 		_env.ambient_light_energy *= diffuse
 		_env.ambient_light_color = _marine_tint(_env.ambient_light_color, shade * 0.65, 1.0)
+		_env.ambient_light_color = _env.ambient_light_color.lerp(Color("#93afcc"), _tempest)
 		_env.background_energy_multiplier *= 1.0 - storm * 0.13
 		# 深度雾覆盖船与地标。低角度的水面还会使用自己的距离雾。
 		_env.fog_depth_begin = lerpf(_env.fog_depth_begin, 14.0, 1.0 - pow(1.0 - veil, 2.0))
 		_env.fog_depth_end = lerpf(_env.fog_depth_end, 145.0, veil)
 		_env.fog_depth_curve = lerpf(_env.fog_depth_curve, 0.85, veil)
 		_env.fog_density = lerpf(_env.fog_density, 0.92, veil)
+		# 最浓一档保留近船视野，普通海雾及暴风雨仍走原有距离曲线。
+		_env.fog_depth_begin = lerpf(_env.fog_depth_begin, 16.0, dense)
+		_env.fog_depth_end = lerpf(_env.fog_depth_end, 48.0, dense)
+		_env.fog_depth_curve = lerpf(_env.fog_depth_curve, 0.72, dense)
+		_env.fog_density = lerpf(_env.fog_density, 1.0, dense)
 		if _sky is OceanSkyMaterial:
-			_env.fog_light_color = _env.fog_light_color.lerp(_sky_read("haze_color"), shade)
+			_env.fog_light_color = _env.fog_light_color.lerp(_sky_read("haze_color"), maxf(shade, dense))
 	_apply_weather_reflection(shade, direct, storm, veil)
 
 
@@ -1125,7 +1170,7 @@ func _apply_weather_reflection(shade: float, direct: float, storm: float, veil: 
 	for key in ["sky_top_color", "sky_horizon_color", "sky_ground_color"]:
 		if base.has(key):
 			var reflected := _as_colour(_water.get_shader_parameter(key))
-			_water.set_shader_parameter(key, _marine_tint(reflected, shade, 1.08 - 0.17 * storm))
+			_water.set_shader_parameter(key, _marine_tint(reflected, shade, 1.08 - 0.17 * storm - 0.30 * _tempest + 0.23 * _flash))
 	for key in ["sky_sun_glow", "sun_highlight_strength"]:
 		if base.has(key):
 			_water.set_shader_parameter(key, float(_water.get_shader_parameter(key)) * direct)

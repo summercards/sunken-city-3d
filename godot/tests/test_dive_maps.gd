@@ -20,8 +20,8 @@ func check_grid(host: Node) -> void:
 	check(Grid.validate().is_empty(), "dive chart validates")
 	check(Grid.label(Grid.chart_cell(Vector2(-150, 50))) == "A5", "A5 chart address")
 	check(Grid.label(Grid.chart_cell(Vector2(-100, 50))) == "B5", "half-open chart edge")
-	check(host._dive_source_at(Vector3(1600, 0, 0)).is_empty(), "uncharted sea has no fallback")
-	check(host._dive_source_at(Vector3(110, 0, 2)).is_empty(), "former garden cell no longer routes")
+	check(host._dive_source_at(Vector3(2250, 0, 0)).is_empty(), "uncharted sea has no fallback")
+	check(host._dive_source_at(Vector3(110, 0, 2)) == "home_seabed", "home A1-F6 block routes former garden cell")
 	var a := Grid.resolve(Vector3(410, 0, 2))
 	var b := Grid.resolve(Vector3(460, 0, 2))
 	var c := Grid.resolve(Vector3(410, 0, 30))
@@ -60,7 +60,7 @@ func run() -> void:
 	main.cam.set_process(false)
 	main.player.set_process(false)
 	check(Catalog.validate()=="","catalog validates")
-	check(Catalog.source_ids().size()==24 and Catalog.retired_ids().size()==9, "offshore catalog excludes nine preview fixtures")
+	check(Catalog.source_ids().size()==28 and Catalog.retired_ids().size()==9, "offshore catalog excludes nine preview fixtures")
 	check(Catalog.get_map("unknown").is_empty(),"unknown map has no fallback")
 	check(Catalog.get_map("zone1").is_empty(), "retired map has no player entry")
 	var copy: Dictionary = Catalog.preview_map("zone1")
@@ -227,7 +227,7 @@ func run() -> void:
 		check(absf(region.water_level-diver.y-float(region.entry_depth_below_surface))<0.05,"home entry reaches the exported 4.8m depth target")
 		controller.transition_frozen=false
 		controller.set_physics_process(true)
-		check(is_equal_approx(region.target_depth_m,120.0) and is_equal_approx(region.viewer_min_y,-18.412558) and is_equal_approx(region.water_level,101.587442),"home seabed depth contract is 120m from surface to the upper street")
+		check(is_equal_approx(region.target_depth_m,120.0) and is_equal_approx(region.viewer_min_y,-18.412558) and is_equal_approx(region.outer_target_depth_m,150.0) and is_equal_approx(region.water_level,101.587442),"home seabed depth contract is 120m inner street and 150m deepened outer basin")
 		var diver_visual = region.get_node_or_null("DiverVisual")
 		check(diver_visual!=null and diver_visual.get_node_or_null("DiverCharacter")!=null,"home dive has third-person character")
 		if diver_visual!=null:

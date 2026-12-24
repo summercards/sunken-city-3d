@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "id": "cottage_bed",
+      "name": "亚麻单人床",
+      "asset_id": "SEA-KIT-COTTAGE-BED",
+      "profile": "decoration",
+      "footprint": [
+        1.32,
+        2.2
+      ],
+      "height": 1.1,
+      "cost": {
+        "wood": 12
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_bed.tscn",
+      "description": "夜里好好睡一觉，迎接明天。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    },
+    {
+      "id": "cottage_sofa",
+      "name": "藤编沙发",
+      "asset_id": "SEA-KIT-COTTAGE-SOFA",
+      "profile": "decoration",
+      "footprint": [
+        2.4,
+        1
+      ],
+      "height": 1.08,
+      "cost": {
+        "wood": 10
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_sofa.tscn",
+      "description": "在靠垫前坐下，朝向沙发正面。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    },
+    {
+      "id": "cottage_kitchen",
+      "name": "海盐厨房",
+      "asset_id": "SEA-KIT-COTTAGE-KITCHEN",
+      "profile": "decoration",
+      "footprint": [
+        2.8,
+        1
+      ],
+      "height": 1.86,
+      "cost": {
+        "wood": 16
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_kitchen.tscn",
+      "description": "用一份蔬菜煮汤，恢复 20 点体力。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    },
+    {
+      "id": "cottage_lantern",
+      "name": "老船灯",
+      "asset_id": "SEA-KIT-COTTAGE-LANTERN",
+      "profile": "lamp",
+      "footprint": [
+        0.46,
+        0.46
+      ],
+      "height": 0.76,
+      "cost": {
+        "wood": 4
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_lantern.tscn",
+      "description": "暖铜灯罩，走近可点亮或吹熄。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    },
+    {
+      "id": "cottage_solar",
+      "name": "太阳能板",
+      "asset_id": "SEA-KIT-COTTAGE-SOLAR",
+      "profile": "decoration",
+      "footprint": [
+        2.4,
+        1.5
+      ],
+      "height": 1.2,
+      "cost": {
+        "wood": 14
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_solar.tscn",
+      "description": "白天接通面板，给附近的净水器供电。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    },
+    {
+      "id": "cottage_purifier",
+      "name": "海水净化器",
+      "asset_id": "SEA-KIT-COTTAGE-PURIFIER",
+      "profile": "decoration",
+      "footprint": [
+        1.5,
+        0.9
+      ],
+      "height": 1.75,
+      "cost": {
+        "wood": 14
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_purifier.tscn",
+      "description": "使用 30 米内的太阳能板，淡化海水并灌满水壶。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    },
+    {
+      "id": "cottage_paint",
+      "name": "海岛油漆桶",
+      "asset_id": "SEA-KIT-COTTAGE-PAINT",
+      "profile": "decoration",
+      "footprint": [
+        0.58,
+        0.58
+      ],
+      "height": 0.75,
+      "cost": {
+        "wood": 5
+      },
+      "seconds": 3.6,
+      "category": "decoration",
+      "role": "furnishing",
+      "placement": "deck",
+      "active": true,
+      "blocks_actor": true,
+      "movable": true,
+      "removable": true,
+      "prefab": "res://scenes/buildables/kit/cottage_paint.tscn",
+      "description": "使用后点选墙面、楼板、屋顶或栏杆，分块上色。",
+      "source_origin": "bottom_center",
+      "front_axis": "+Z"
+    }
+  ]
+}

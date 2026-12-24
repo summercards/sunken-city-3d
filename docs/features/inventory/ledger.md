@@ -208,3 +208,12 @@ b2-transactions103/0、b2-pickup-transactions191/0、真实会话51/0均PASS/exi
 | 条款 ID | 实现与证据 |
 |---|---|
 | SEA-INVENTORY-R16 | items.json、illustrated_icons、TideCatch，visual-seabed-materials 及 canopy。 |
+
+<a id="fleet"></a>
+## 2026-12-20 · 随身背包与船舱
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-INVENTORY-R17 | ShipService.stow 使用 InventoryTransfer 在背包和独立船舱间转移。VesselCatalog 校验类别和件数，器械位单独计数。 |

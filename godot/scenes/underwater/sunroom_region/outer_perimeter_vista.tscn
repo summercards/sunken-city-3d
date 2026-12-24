@@ -1,0 +1,722 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c17.tscn" id="c17"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c21.tscn" id="c21"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c38.tscn" id="c38"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c40.tscn" id="c40"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c41.tscn" id="c41"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c42.tscn" id="c42"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/c44.tscn" id="c44"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v10.tscn" id="v10"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v8.tscn" id="v8"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/tideward/v9.tscn" id="v9"]
+
+[node name="OuterPerimeterVista" type="Node3D"]
+metadata/visual_only = true
+metadata/collision = false
+metadata/water_layer = "submerged"
+metadata/note = "r>292m 四角与圆外视距景观带（玩家在边缘远眺可见，不参与物理碰撞）"
+
+[node name="NWCornerAtollA_001" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-0.829824, -0.191599, -0.942815, -0.212845, 1.007428, -0.017393, 0.925556, 0.180848, -0.851385, -206.460000, -63.770000, -274.020000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_001_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-1.153945, -0.004384, -0.823401, -0.130888, 1.283572, 0.176597, 0.709496, 0.209302, -0.995430, -214.640000, -62.350000, -267.120000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_001_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.046424, -0.044298, 1.442016, 0.117874, 1.174071, 0.032272, -1.037840, 0.103191, 0.036582, -206.100000, -62.350000, -282.460000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_002" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.245551, 0.141826, -1.154685, 0.023155, 0.852293, 0.109609, 1.162921, -0.062413, 0.239637, -204.340000, -64.060000, -228.870000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_002_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.673107, 0.110001, -0.803196, 0.057808, 1.180290, 0.210090, 0.811608, -0.156991, 0.658656, -197.060000, -62.350000, -219.230000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_002_1" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-1.003623, -0.042836, 0.511665, -0.101860, 1.205950, -0.098835, -0.544910, -0.134546, -1.080098, -214.020000, -62.350000, -233.980000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_003" parent="." instance=ExtResource("c42")]
+transform = Transform3D(0.902181, -0.160495, -0.169974, 0.143866, 0.972949, -0.155086, 0.191093, 0.115963, 0.904775, -227.570000, -63.740000, -190.930000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_003_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.942197, -0.241288, -0.757917, 0.142605, 1.300372, -0.236705, 0.904073, 0.099660, 1.092161, -220.260000, -62.350000, -183.870000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_003_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.596391, 0.002919, -0.879010, -0.031561, 1.079058, 0.024997, 1.035141, 0.046542, -0.702168, -232.290000, -62.350000, -181.830000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_004" parent="." instance=ExtResource("c21")]
+transform = Transform3D(0.977463, 0.075621, -0.070384, -0.060372, 0.819644, 0.042211, 0.073981, -0.044973, 0.979086, -254.500000, -63.100000, -181.780000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_004_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(1.180961, -0.196948, -0.713214, 0.037568, 1.231556, -0.277879, 0.761559, 0.245969, 1.193090, -247.460000, -62.350000, -174.730000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_004_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.731755, 0.263265, -1.100693, 0.009219, 1.129677, 0.264069, 0.969824, 0.135239, -0.612406, -259.720000, -62.350000, -171.650000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_005" parent="." instance=ExtResource("v8")]
+transform = Transform3D(1.121447, 0.024631, 0.212162, -0.014871, 1.064902, -0.045024, -0.212992, 0.044407, 1.120680, -283.260000, -63.400000, -193.140000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_005_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.920185, 0.113525, 0.529044, -0.138311, 1.055323, 0.014112, -0.610901, -0.094545, 1.082851, -271.270000, -62.350000, -197.650000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollA_Rock_005_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.364960, -0.039548, -1.152749, 0.174375, 1.015346, -0.090041, 1.041246, -0.207426, -0.322542, -286.900000, -62.350000, -181.440000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollB_006" parent="." instance=ExtResource("v10")]
+transform = Transform3D(0.640927, -0.096303, -0.802057, 0.057529, 0.785291, -0.048318, 0.804310, -0.019234, 0.645036, -248.470000, -63.670000, -144.460000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollB_Rock_006_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-0.947149, -0.037066, -0.407988, 0.012967, 1.322591, -0.150261, 0.456308, -0.123549, -1.048098, -261.300000, -62.350000, -140.210000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollB_007" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.885505, -0.121996, -0.219024, 0.145063, 0.957131, 0.053364, 0.209508, -0.081510, 0.892433, -283.110000, -63.390000, -121.730000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollB_Rock_007_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(1.123475, -0.032598, -0.179442, 0.046306, 1.180314, 0.075498, 0.166467, -0.074058, 1.055695, -274.800000, -62.350000, -120.400000)
+metadata/visual_only = true
+
+[node name="NWCornerAtollB_Rock_007_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.896787, -0.022859, -0.673574, 0.080821, 1.117475, -0.145528, 0.762154, -0.186445, -1.008395, -292.180000, -62.350000, -115.780000)
+metadata/visual_only = true
+
+[node name="NWTopRidge_008" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-0.058876, -0.125248, -1.023762, -0.071315, 0.893367, -0.105194, 1.028159, 0.074046, -0.068187, -137.650000, -63.310000, -276.070000)
+metadata/visual_only = true
+
+[node name="NWTopRidge_Rock_008_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(0.068250, -0.124003, -1.317672, -0.064258, 1.105535, -0.107367, 1.243704, 0.077834, 0.057094, -137.260000, -62.350000, -266.120000)
+metadata/visual_only = true
+
+[node name="NWTopRidge_Rock_008_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-0.578597, -0.214979, 1.048985, -0.097452, 1.130213, 0.177873, -1.193711, 0.000675, -0.658287, -143.530000, -62.350000, -287.320000)
+metadata/visual_only = true
+
+[node name="NWTopRidge_009" parent="." instance=ExtResource("c44")]
+transform = Transform3D(1.140193, -0.172857, 0.547436, 0.173511, 0.977630, -0.052694, -0.529095, 0.155956, 1.151235, -180.690000, -64.030000, -245.240000)
+metadata/visual_only = true
+
+[node name="NWTopRidge_Rock_009_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(1.118434, 0.172157, -0.033762, -0.186304, 1.212831, 0.012697, 0.039558, -0.007255, 1.273438, -169.870000, -62.350000, -244.840000)
+metadata/visual_only = true
+
+[node name="NWTopRidge_Rock_009_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.060452, 0.107676, -1.378287, -0.110494, 1.105051, 0.091176, 1.105032, 0.113758, -0.039580, -181.090000, -62.350000, -234.140000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_010" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.891644, -0.213621, -0.596852, 0.074267, 0.940345, -0.225612, 0.628370, 0.161710, 0.880851, 292.650000, -63.870000, -190.520000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_010_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.734372, 0.167980, -0.752961, 0.034424, 1.009782, 0.258848, 0.754968, -0.202886, 0.691068, 301.220000, -62.350000, -181.010000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_010_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.818026, 0.009451, -0.661066, 0.165689, 1.291952, -0.186560, 0.671328, -0.206480, -0.833676, 282.390000, -62.350000, -184.110000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_011" parent="." instance=ExtResource("c17")]
+transform = Transform3D(1.009233, 0.189106, 0.565884, -0.147994, 0.795896, -0.002029, -0.556819, -0.100921, 1.026793, 242.570000, -63.110000, -191.280000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_011_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(0.972144, -0.043091, 0.988171, -0.073576, 1.132830, 0.121782, -0.868279, -0.147530, 0.847763, 248.550000, -62.350000, -198.900000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_011_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.094120, 0.060357, -1.412125, 0.126651, 1.200389, 0.059749, 1.062399, -0.115371, 0.065879, 243.250000, -62.350000, -179.230000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_012" parent="." instance=ExtResource("v10")]
+transform = Transform3D(1.087388, 0.060250, 0.601864, -0.051027, 0.879348, 0.004162, -0.600562, -0.040005, 1.089040, 222.610000, -63.390000, -206.570000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_012_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.973952, 0.083404, 0.231550, -0.040934, 1.025834, -0.197327, -0.340065, 0.244627, 1.342274, 236.100000, -62.350000, -210.000000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_012_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.229238, 0.165413, -1.355689, -0.148796, 1.167595, 0.117303, 1.349349, 0.147231, 0.246130, 224.140000, -62.350000, -195.930000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_013" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.544371, -0.153923, 0.889245, 0.152241, 0.920783, 0.066184, -0.886024, 0.106186, 0.560780, 214.030000, -64.180000, -231.720000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_013_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.388554, -0.188884, 0.903664, -0.070632, 0.983493, 0.235940, -0.973640, -0.162222, 0.384734, 217.320000, -62.350000, -242.790000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_013_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.515286, -0.197695, -1.301035, -0.064563, 1.094815, -0.191930, 1.076417, 0.134630, 0.405867, 217.960000, -62.350000, -222.550000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_014" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.541040, 0.102531, 0.983514, -0.115391, 1.073417, -0.175381, -0.981668, -0.190516, -0.520163, 211.240000, -63.390000, -259.820000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_014_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.440242, 0.065374, 1.082584, -0.114030, 1.268976, -0.123001, -1.251407, -0.160837, -0.499183, 206.070000, -62.350000, -269.090000)
+metadata/visual_only = true
+
+[node name="NECornerAtollA_Rock_014_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(1.214062, 0.242920, 0.314261, -0.211722, 1.104374, -0.035738, -0.336759, -0.021912, 1.317915, 222.770000, -62.350000, -262.710000)
+metadata/visual_only = true
+
+[node name="NECornerAtollB_015" parent="." instance=ExtResource("v10")]
+transform = Transform3D(1.236945, 0.027073, 0.151821, -0.027972, 1.042999, 0.041914, -0.150558, -0.053717, 1.236229, 290.450000, -64.060000, -124.640000)
+metadata/visual_only = true
+
+[node name="NECornerAtollB_Rock_015_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(1.132106, 0.164586, 0.584116, -0.194229, 1.059257, 0.077980, -0.444642, -0.148044, 0.903499, 300.460000, -62.350000, -128.370000)
+metadata/visual_only = true
+
+[node name="NECornerAtollB_Rock_015_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.889884, -0.050405, -0.830745, -0.062469, 1.292494, -0.011505, 0.808869, 0.031364, -0.868353, 281.030000, -62.350000, -118.960000)
+metadata/visual_only = true
+
+[node name="NECornerAtollB_016" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.393084, 0.084034, 0.917674, -0.109515, 1.127593, -0.056346, -0.916423, -0.069074, 0.398873, 253.870000, -64.210000, -160.630000)
+metadata/visual_only = true
+
+[node name="NECornerAtollB_Rock_016_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.001609, -0.055976, 1.054811, -0.263506, 1.300863, 0.068631, -1.366007, -0.275820, -0.016721, 253.720000, -62.350000, -171.380000)
+metadata/visual_only = true
+
+[node name="NETopRidge_017" parent="." instance=ExtResource("c44")]
+transform = Transform3D(1.126984, -0.139101, 0.310028, 0.124145, 1.133109, 0.057115, -0.314759, -0.022675, 1.134007, 175.860000, -63.720000, -245.140000)
+metadata/visual_only = true
+
+[node name="NETopRidge_Rock_017_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.863281, -0.167615, 0.500394, 0.237009, 0.973847, -0.082683, -0.529124, 0.212317, 0.983964, 184.790000, -62.350000, -251.700000)
+metadata/visual_only = true
+
+[node name="NETopRidge_018" parent="." instance=ExtResource("c42")]
+transform = Transform3D(1.072092, -0.109225, 0.661376, 0.060341, 0.929414, 0.055678, -0.665328, -0.021203, 1.074997, 150.040000, -63.680000, -253.470000)
+metadata/visual_only = true
+
+[node name="NETopRidge_Rock_018_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(1.076946, -0.088286, 0.474909, 0.017727, 1.305097, 0.202419, -0.491242, -0.161450, 1.083970, 159.190000, -62.350000, -258.830000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_019" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-1.064784, 0.233923, 0.503758, 0.219630, 1.031108, -0.014574, -0.495891, 0.090220, -1.090050, -275.990000, -64.270000, 190.950000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_019_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.935029, -0.052616, 0.671813, 0.048999, 1.077879, 0.152614, -0.771913, 0.185151, -1.059847, -285.370000, -62.350000, 184.120000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_019_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(1.245743, -0.110832, 0.310029, 0.084422, 1.152198, 0.072678, -0.294613, -0.051914, 1.165242, -266.480000, -62.350000, 188.670000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_020" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-1.141169, -0.054191, -0.253538, -0.084739, 1.134061, 0.139011, 0.244390, 0.157215, -1.133597, -236.190000, -63.520000, 197.950000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_020_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.928427, -0.175122, -0.525556, -0.092443, 1.066004, -0.191900, 0.524099, -0.114361, -0.887746, -244.650000, -62.350000, 204.480000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_020_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.398002, -0.070180, 1.058306, 0.118309, 1.205719, 0.035463, -1.156825, 0.100519, 0.441718, -232.670000, -62.350000, 188.400000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_021" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.075652, -0.018340, -1.143376, 0.040487, 0.987181, -0.018513, 1.142559, -0.048262, -0.074824, -203.960000, -63.690000, 236.140000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_021_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.527483, 0.056560, -1.161331, 0.181732, 1.228657, 0.142382, 1.275710, -0.254403, 0.567044, -200.440000, -62.350000, 245.300000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_021_1" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.744599, 0.022356, 0.913410, 0.075320, 1.336481, 0.028690, -0.857181, 0.063342, -0.700313, -209.460000, -62.350000, 225.990000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_022" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-0.061949, -0.145795, -1.025166, 0.141138, 0.823148, -0.125593, 1.020867, -0.180535, -0.036015, -201.260000, -63.630000, 259.690000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_022_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.027170, 0.043037, -1.349613, 0.173235, 1.154881, 0.033340, 1.427517, -0.213105, -0.035534, -201.570000, -62.350000, 267.960000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollA_Rock_022_1" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.596530, -0.043455, 1.281375, 0.021079, 1.090534, 0.046796, -1.047109, 0.041098, -0.486076, -206.040000, -62.350000, 250.420000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollB_023" parent="." instance=ExtResource("c21")]
+transform = Transform3D(-0.965402, 0.003113, 0.244685, -0.011964, 0.811391, -0.057526, -0.244266, -0.071865, -0.962835, -281.890000, -63.950000, 132.120000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollB_Rock_023_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-0.815376, 0.072107, 0.608001, 0.046314, 1.110141, -0.069549, -0.691220, -0.029021, -0.923538, -289.540000, -62.350000, 123.840000)
+metadata/visual_only = true
+
+[node name="SWCornerAtollB_Rock_023_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.505890, -0.092749, 0.911702, 0.001580, 1.237257, 0.124992, -1.243892, -0.067446, 0.683356, -276.120000, -62.350000, 123.810000)
+metadata/visual_only = true
+
+[node name="SWBotRidge_024" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.959132, 0.180002, -0.102199, 0.175183, 1.033364, 0.175963, 0.129174, 0.141957, -0.962259, -157.770000, -63.350000, 243.830000)
+metadata/visual_only = true
+
+[node name="SWBotRidge_Rock_024_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-1.168299, 0.095001, -0.344352, 0.137310, 1.122027, -0.156308, 0.336311, -0.208108, -1.198430, -166.470000, -62.350000, 247.200000)
+metadata/visual_only = true
+
+[node name="SWBotRidge_025" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-0.330890, -0.103159, -1.032667, 0.112624, 1.059709, -0.141948, 1.031515, -0.151869, -0.315349, -137.390000, -63.830000, 280.720000)
+metadata/visual_only = true
+
+[node name="SWBotRidge_Rock_025_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.822382, -0.076182, -0.816682, -0.085063, 1.278360, -0.033591, 0.869427, 0.034762, -0.878738, -146.120000, -62.350000, 290.220000)
+metadata/visual_only = true
+
+[node name="SWBotRidge_Rock_025_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-0.288986, -0.000964, 1.327078, -0.110698, 1.004824, -0.023376, -1.286495, -0.148248, -0.280257, -139.570000, -62.350000, 272.830000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_026" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.740430, -0.138688, 0.902343, 0.107440, 1.120950, 0.084126, -0.906063, 0.030692, 0.748199, 219.880000, -64.270000, 281.460000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_026_0" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.359511, 0.038114, 1.334428, -0.036759, 1.072540, -0.020731, -1.379755, -0.040081, 0.372868, 223.330000, -62.350000, 273.260000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_026_1" parent="." instance=ExtResource("c40")]
+transform = Transform3D(0.206542, 0.157739, -1.384530, 0.153510, 0.996618, 0.136444, 1.095272, -0.188141, 0.141956, 221.260000, -62.350000, 295.020000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_027" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-0.165015, 0.140901, 0.996613, 0.178012, 1.091004, -0.124772, -0.993203, 0.140968, -0.184380, 214.870000, -64.370000, 239.960000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_027_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.126773, -0.138824, 1.431834, 0.004559, 1.242059, 0.120828, -1.220724, 0.014855, -0.106641, 213.760000, -62.350000, 231.150000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_027_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.755346, 0.162981, -0.741746, -0.224928, 1.116780, 0.016333, 0.962234, 0.178895, 1.019185, 224.810000, -62.350000, 247.120000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_028" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-1.067324, -0.035565, 0.216439, -0.036035, 1.013707, -0.011129, -0.215899, -0.019398, -1.067849, 241.050000, -63.690000, 203.550000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_028_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-1.283330, -0.003237, 0.091342, 0.014134, 1.242260, 0.242603, -0.092305, 0.252568, -1.287906, 231.110000, -62.350000, 202.960000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_028_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.921727, -0.167248, 0.456831, 0.183054, 1.143789, 0.049406, -0.596130, 0.042775, 1.218445, 250.440000, -62.350000, 199.610000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_029" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-1.080903, -0.169451, 0.422051, -0.103829, 1.068660, 0.163147, -0.440762, 0.122028, -1.079828, 264.410000, -64.170000, 189.300000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_029_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-1.135554, 0.138405, 0.567656, 0.019710, 0.988093, -0.201487, -0.621099, -0.229554, -1.186494, 254.800000, -62.350000, 185.430000)
+metadata/visual_only = true
+
+[node name="SECornerAtollA_Rock_029_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(1.231268, 0.029259, 0.579806, -0.038827, 1.305470, 0.016573, -0.511833, -0.029040, 1.088387, 272.480000, -62.350000, 184.560000)
+metadata/visual_only = true
+
+[node name="SECornerAtollB_030" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.012925, 0.035270, 0.969364, -0.049715, 1.080353, -0.038645, -0.968981, -0.044071, 0.014523, 254.040000, -63.940000, 164.700000)
+metadata/visual_only = true
+
+[node name="SECornerAtollB_Rock_030_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.422642, 0.129839, -1.022518, -0.031504, 1.156095, 0.133779, 0.989975, -0.020078, 0.406642, 258.130000, -62.350000, 173.720000)
+metadata/visual_only = true
+
+[node name="SEBotRidge_031" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.477265, -0.169772, 0.851246, -0.070882, 0.862739, 0.132323, -0.864299, 0.003215, -0.483942, 147.450000, -63.250000, 274.700000)
+metadata/visual_only = true
+
+[node name="SEBotRidge_Rock_031_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.969203, 0.083141, 0.935872, 0.000962, 1.291739, -0.113758, -0.833917, -0.074848, -0.856967, 138.520000, -62.350000, 265.690000)
+metadata/visual_only = true
+
+[node name="SEBotRidge_Rock_031_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(1.032198, -0.065585, 0.076332, 0.062594, 1.008239, 0.019852, -0.088262, -0.017720, 1.178288, 159.060000, -62.350000, 274.080000)
+metadata/visual_only = true
+
+[node name="SEBotRidge_032" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-0.926913, -0.182023, 0.197368, -0.182403, 0.920092, -0.008073, -0.192027, -0.046356, -0.944579, 171.160000, -63.980000, 254.150000)
+metadata/visual_only = true
+
+[node name="SEBotRidge_Rock_032_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.943463, -0.194227, 0.271741, 0.202977, 1.061518, 0.054001, -0.334628, 0.004711, 1.165168, 181.960000, -62.350000, 250.460000)
+metadata/visual_only = true
+
+[node name="NorthRimLedge_033" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.495212, -0.002414, 0.783563, 0.070232, 1.062573, -0.041113, -0.781181, 0.070744, 0.493925, -36.890000, -63.590000, -293.870000)
+metadata/visual_only = true
+
+[node name="NorthRimLedge_Rock_033_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.801068, 0.196003, 0.903034, -0.114587, 1.054471, -0.127223, -0.882035, -0.001409, 0.782746, -28.810000, -62.350000, -303.500000)
+metadata/visual_only = true
+
+[node name="NorthRimLedge_034" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.517796, -0.152349, -0.828579, -0.043822, 0.813971, -0.177048, 0.840866, 0.153430, 0.497264, 52.520000, -63.820000, -289.300000)
+metadata/visual_only = true
+
+[node name="NorthRimLedge_Rock_034_1" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-1.093849, 0.046949, 0.131435, 0.040884, 1.264224, -0.111334, -0.125942, -0.085540, -1.017580, 43.060000, -62.350000, -290.740000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_035" parent="." instance=ExtResource("c42")]
+transform = Transform3D(-0.448987, -0.087856, -0.959831, -0.113842, 0.750761, -0.015466, 0.950575, 0.134727, -0.456989, 56.720000, -63.200000, 303.360000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_Rock_035_0" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.424402, 0.218133, -1.145925, 0.163366, 1.024415, 0.134499, 1.090558, -0.117937, -0.426347, 51.700000, -62.350000, 310.870000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_Rock_035_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.208322, -0.108442, 1.342736, -0.001228, 1.235695, 0.099607, -1.153077, 0.013189, -0.177831, 55.480000, -62.350000, 290.000000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_036" parent="." instance=ExtResource("c21")]
+transform = Transform3D(0.262785, -0.172889, -0.921450, -0.041762, 1.020833, -0.203447, 0.936716, 0.088260, 0.250578, 47.000000, -64.220000, 346.980000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_Rock_036_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-1.341683, -0.235673, 0.046708, -0.214409, 1.211954, -0.043763, -0.032220, -0.047835, -1.166869, 35.430000, -62.350000, 346.720000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_037" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.477004, 0.065386, 1.185520, -0.067906, 0.838615, -0.018930, -1.182824, -0.084930, 0.480603, -32.250000, -63.180000, 344.080000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_Rock_037_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(0.587495, -0.183639, 0.794471, 0.079959, 1.157714, 0.208472, -0.876721, -0.053947, 0.635848, -25.920000, -62.350000, 333.260000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_038" parent="." instance=ExtResource("c42")]
+transform = Transform3D(-0.292098, 0.124539, 1.124642, 0.046756, 1.022069, -0.101036, -1.130267, 0.022441, -0.296044, -31.190000, -63.410000, 303.520000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_Rock_038_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-0.431439, 0.253906, 1.223942, -0.087221, 1.022022, -0.242763, -1.194060, -0.192401, -0.380992, -34.640000, -62.350000, 292.200000)
+metadata/visual_only = true
+
+[node name="SouthRimLedge_Rock_038_1" parent="." instance=ExtResource("c44")]
+transform = Transform3D(1.039776, 0.152339, -0.939910, -0.265185, 1.231012, -0.093841, 0.680691, 0.206590, 0.786498, -20.740000, -62.350000, 310.790000)
+metadata/visual_only = true
+
+[node name="EastRimLedge_039" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.901820, -0.180569, 0.303329, 0.139919, 0.984495, 0.170071, -0.326454, -0.109962, 0.905112, 305.450000, -64.100000, 57.770000)
+metadata/visual_only = true
+
+[node name="EastRimLedge_Rock_039_0" parent="." instance=ExtResource("c44")]
+transform = Transform3D(1.234231, 0.038488, 0.577120, -0.078661, 1.048339, 0.098312, -0.592139, -0.164214, 1.277302, 313.030000, -62.350000, 52.800000)
+metadata/visual_only = true
+
+[node name="EastRimLedge_Rock_039_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.253543, -0.065538, -1.184029, 0.203135, 1.276664, -0.114164, 1.297570, -0.230169, -0.265116, 303.290000, -62.350000, 66.470000)
+metadata/visual_only = true
+
+[node name="EastRimLedge_040" parent="." instance=ExtResource("c21")]
+transform = Transform3D(-0.911340, -0.184751, 0.426327, -0.120159, 0.804904, 0.091951, -0.439731, 0.039770, -0.922759, 303.690000, -64.060000, -38.430000)
+metadata/visual_only = true
+
+[node name="EastRimLedge_Rock_040_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(1.221205, -0.137117, 0.469896, 0.106415, 1.009669, 0.018065, -0.362295, 0.021227, 0.947757, 313.930000, -62.350000, -41.690000)
+metadata/visual_only = true
+
+[node name="WestRimLedge_041" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-1.094851, 0.169379, -0.360976, 0.191130, 1.088273, -0.069059, 0.344277, -0.130615, -1.105488, -288.080000, -63.890000, -32.470000)
+metadata/visual_only = true
+
+[node name="WestRimLedge_Rock_041_0" parent="." instance=ExtResource("c40")]
+transform = Transform3D(-1.120861, 0.198279, -0.795813, 0.154752, 1.260059, 0.095987, 0.602097, -0.009172, -0.850307, -296.370000, -62.350000, -27.800000)
+metadata/visual_only = true
+
+[node name="WestRimLedge_Rock_041_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.472892, -0.199505, 0.926887, -0.009624, 1.004565, 0.221135, -1.090367, -0.126891, 0.528986, -282.560000, -62.350000, -41.980000)
+metadata/visual_only = true
+
+[node name="WestRimLedge_042" parent="." instance=ExtResource("v8")]
+transform = Transform3D(1.156833, -0.036420, -0.381577, 0.071464, 1.093993, 0.112240, 0.375076, -0.142563, 1.150732, -287.570000, -63.100000, 50.780000)
+metadata/visual_only = true
+
+[node name="WestRimLedge_Rock_042_1" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-1.035566, -0.207698, -0.579553, -0.173705, 1.175388, -0.110849, 0.667397, -0.013382, -1.187734, -297.200000, -62.350000, 56.370000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_043" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.354064, -0.095215, -1.191404, 0.081167, 1.113710, -0.113127, 1.077377, -0.110147, -0.311374, -324.450000, -62.970000, -281.630000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_044" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.102750, -0.070917, -1.178041, 0.094089, 0.846505, -0.059166, 1.194931, -0.139514, -0.095825, -339.870000, -63.060000, -141.440000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_045" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.148369, 0.077918, -1.140174, -0.103209, 1.136884, 0.091124, 0.933138, 0.093930, -0.115009, -324.640000, -63.090000, -94.740000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_046" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.670732, -0.186440, 0.811969, -0.194516, 0.826399, 0.029072, -0.771547, -0.157908, -0.673600, -326.550000, -62.910000, -73.430000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_047" parent="." instance=ExtResource("v10")]
+transform = Transform3D(0.894343, 0.061378, 0.305282, -0.030128, 0.869165, -0.086486, -0.376081, 0.094699, 1.082714, -326.110000, -63.290000, -35.920000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_048" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.716051, 0.129732, -0.777459, -0.012202, 1.055842, 0.164946, 0.668394, -0.086199, 0.601217, -337.150000, -63.280000, 53.740000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_049" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.264400, 0.127640, -0.911794, 0.043011, 1.126122, 0.145171, 1.045343, -0.000834, -0.303243, -325.460000, -63.550000, 83.780000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_050" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-1.064372, -0.183371, -0.376323, -0.169601, 1.056109, -0.034919, 0.410638, 0.027107, -1.174636, -340.880000, -63.450000, 152.080000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_051" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.852234, -0.027268, -0.397455, -0.034700, 1.030624, -0.145111, 0.523053, 0.173844, 1.109617, -333.470000, -62.850000, 285.870000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_052" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-0.617631, 0.093187, 0.701607, -0.025554, 0.948435, -0.148466, -0.680552, -0.109834, -0.584508, -339.620000, -63.440000, 304.660000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_053" parent="." instance=ExtResource("c17")]
+transform = Transform3D(0.319209, -0.095077, 0.898455, 0.012328, 1.166577, 0.119071, -1.054191, -0.026799, 0.371704, -289.090000, -62.880000, -335.130000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_054" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.982142, 0.118350, -0.703697, 0.005922, 1.031750, 0.181788, 0.643924, -0.157381, 0.872248, -291.530000, -63.590000, -284.840000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_055" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.863821, 0.077679, -0.579119, -0.007899, 1.181838, 0.170306, 0.632751, 0.137577, -0.925364, -293.370000, -63.330000, -145.270000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_056" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.589355, 0.187872, 1.136540, 0.004513, 1.183321, -0.197945, -1.111751, 0.097967, 0.560307, -293.830000, -63.470000, 14.210000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_057" parent="." instance=ExtResource("c38")]
+transform = Transform3D(0.928178, -0.076053, -0.723910, 0.065781, 0.988333, -0.019490, 0.625054, -0.025745, 0.804131, -280.130000, -63.570000, 85.890000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_058" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.666359, -0.019367, -0.963127, -0.075057, 1.100715, 0.029796, 0.897196, 0.078025, -0.622312, -303.290000, -62.890000, 210.880000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_059" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-0.967001, 0.011760, -0.255665, 0.036296, 0.998047, -0.091377, 0.256159, -0.098436, -0.973398, -288.770000, -63.720000, 327.340000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_060" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.773762, 0.093659, -0.496507, -0.063229, 0.806525, 0.053602, 0.699926, -0.017402, 1.087491, -263.500000, -63.120000, -339.890000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_061" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-1.057517, -0.029058, 0.392025, -0.025387, 1.070713, 0.010880, -0.357301, 0.001321, -0.963748, -248.330000, -63.500000, -252.370000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_062" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.938579, 0.120501, -0.425988, 0.059809, 1.065079, 0.169506, 0.521021, 0.146829, -1.106433, -258.540000, -63.630000, 248.530000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_063" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.964263, 0.029509, 0.217695, -0.019308, 1.179093, -0.074301, -0.267672, 0.069734, 1.176181, -265.050000, -63.980000, 280.610000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_064" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.005703, -0.068135, -0.929344, -0.029460, 0.861941, -0.063374, 0.998888, 0.034406, 0.003607, -260.780000, -63.620000, 304.320000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_065" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.987155, -0.169274, -0.245890, -0.113728, 0.867802, -0.140832, 0.294044, -0.137660, -1.085707, -208.790000, -63.870000, -337.690000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_066" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.911431, -0.060511, -0.454091, 0.100953, 0.849099, 0.089480, 0.407436, -0.136540, 0.835982, -226.420000, -62.960000, 310.280000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_067" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.280396, 0.185034, 1.144944, 0.024551, 0.957170, -0.160700, -0.980996, 0.063767, 0.229940, -173.850000, -63.890000, -296.380000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_068" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.918784, -0.074005, 0.475471, -0.032039, 1.013089, 0.095772, -0.419602, 0.062462, -0.801104, -178.910000, -63.190000, 312.440000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_069" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.296839, -0.160095, 0.881043, 0.032580, 0.825913, 0.161054, -1.229128, 0.124815, -0.391434, -130.010000, -63.840000, -340.470000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_070" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.279303, 0.111183, 1.150493, -0.110563, 0.833947, -0.107433, -0.889151, -0.143899, -0.201951, -133.730000, -63.240000, 308.270000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_071" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.476816, -0.104677, 1.152897, -0.091273, 1.181762, 0.069549, -0.979093, -0.051514, -0.409612, -108.830000, -63.780000, -322.810000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_072" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.281631, -0.070451, 0.920286, -0.064626, 1.091629, 0.103345, -1.051536, -0.092050, 0.314751, -96.960000, -63.210000, 280.550000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_073" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.944495, -0.132114, -0.076946, 0.172806, 1.162830, 0.124601, 0.077897, -0.139742, 1.196100, -92.280000, -63.100000, 312.090000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_074" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.722374, 0.062527, 0.838177, 0.117315, 0.834970, 0.038819, -0.791916, 0.143495, -0.693209, -64.530000, -63.610000, -322.870000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_075" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.225894, -0.134058, 0.973306, -0.097706, 0.855018, 0.140443, -0.874391, -0.130305, 0.184989, -61.000000, -62.990000, -298.650000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_076" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-0.100874, 0.006314, 1.163476, 0.039846, 0.862427, -0.001226, -1.045045, 0.048154, -0.090867, -62.620000, -63.640000, 307.330000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_077" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.325268, 0.217071, 1.211335, 0.074881, 1.008650, -0.200857, -1.223155, 0.150827, 0.301414, -16.040000, -63.280000, -318.020000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_078" parent="." instance=ExtResource("c17")]
+transform = Transform3D(0.947407, 0.040872, -0.110920, -0.038914, 0.976266, 0.027355, 0.137101, -0.027068, 1.161053, 21.290000, -63.840000, -333.330000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_079" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.233260, -0.133011, 1.169488, -0.016601, 0.980181, 0.108169, -1.100323, 0.005514, -0.218838, 16.280000, -62.870000, -301.200000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_080" parent="." instance=ExtResource("v8")]
+transform = Transform3D(0.722427, -0.180022, -0.742646, 0.059665, 0.884319, -0.156324, 0.934067, 0.093592, 0.885949, 20.430000, -63.630000, 318.190000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_081" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.980033, 0.171039, 0.583230, 0.107690, 0.963936, -0.101729, -0.652694, -0.041543, -1.084574, 81.270000, -63.990000, -336.470000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_082" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.327448, 0.053171, 1.126305, -0.026901, 1.063273, -0.058016, -1.003294, -0.041193, -0.289741, 128.980000, -63.660000, -338.320000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_083" parent="." instance=ExtResource("v10")]
+transform = Transform3D(1.243606, 0.043470, 0.327842, -0.055626, 0.832268, 0.100650, -0.308448, -0.164756, 1.191884, 129.240000, -63.140000, 320.640000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_084" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.089960, -0.028323, -1.012997, 0.106883, 0.806512, -0.032041, 1.186959, -0.161311, -0.100899, 163.900000, -63.460000, -321.670000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_085" parent="." instance=ExtResource("v8")]
+transform = Transform3D(-0.316729, -0.016066, -1.199921, 0.094103, 0.957384, -0.037658, 0.945322, -0.102678, -0.248151, 166.010000, -63.050000, -291.620000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_086" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-1.228551, -0.099672, 0.310015, -0.063385, 0.988575, 0.066645, -0.248867, 0.049458, -0.970329, 169.820000, -63.100000, 322.110000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_087" parent="." instance=ExtResource("v8")]
+transform = Transform3D(1.176960, 0.183325, 0.291662, -0.123400, 1.094196, -0.189794, -0.261421, 0.138410, 0.967928, 193.110000, -62.970000, -323.440000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_088" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-0.892738, 0.003017, -0.245641, 0.036264, 1.188616, -0.117199, 0.291312, -0.113416, -1.060112, 195.390000, -63.600000, -294.250000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_089" parent="." instance=ExtResource("c41")]
+transform = Transform3D(0.630984, -0.139070, -0.780242, 0.131279, 1.182092, -0.104530, 0.754589, -0.029377, 0.615475, 195.470000, -63.480000, 289.250000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_090" parent="." instance=ExtResource("c17")]
+transform = Transform3D(0.183118, 0.166847, 0.917988, -0.013066, 1.102622, -0.197798, -1.209085, 0.028025, 0.236092, 248.760000, -63.720000, -282.740000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_091" parent="." instance=ExtResource("c44")]
+transform = Transform3D(-0.417678, -0.140456, -0.944650, -0.193400, 1.149539, -0.085408, 1.074161, 0.143842, -0.496328, 249.500000, -63.820000, 241.390000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_092" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.761057, -0.058403, -0.512850, -0.052806, 0.876430, -0.021444, 0.686482, 0.016391, -1.020590, 279.030000, -63.450000, -324.690000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_093" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.921924, -0.137295, -0.035599, 0.128338, 0.877146, -0.059271, 0.057402, 0.073023, 1.204954, 277.190000, -63.020000, -283.340000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_094" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.027887, -0.014448, 1.067562, 0.052772, 1.191915, 0.014752, -1.011031, 0.044429, 0.027011, 267.360000, -62.930000, -223.670000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_095" parent="." instance=ExtResource("c41")]
+transform = Transform3D(-0.941447, -0.005180, 0.367392, -0.056102, 1.050592, -0.128949, -0.417518, -0.153880, -1.072066, 267.080000, -63.990000, -180.550000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_096" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.541754, 0.093013, 1.144520, 0.074356, 1.118212, -0.126071, -1.003893, 0.119237, 0.465499, 282.430000, -63.300000, 243.840000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_097" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-0.127394, 0.072148, -1.240614, -0.061568, 0.836116, 0.054946, 0.908920, 0.072784, -0.089101, 288.870000, -63.850000, 277.140000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_098" parent="." instance=ExtResource("c17")]
+transform = Transform3D(-0.102963, 0.060554, 1.089015, 0.160045, 1.070733, -0.044405, -0.924485, 0.134251, -0.094872, 269.790000, -62.870000, 309.400000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_099" parent="." instance=ExtResource("v8")]
+transform = Transform3D(1.081492, -0.121253, -0.303411, 0.161361, 1.151880, 0.114835, 0.235130, -0.121326, 0.886596, 307.210000, -62.850000, -298.710000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_100" parent="." instance=ExtResource("v10")]
+transform = Transform3D(-0.630869, 0.093357, 0.995225, 0.126782, 0.989432, -0.012447, -0.840533, 0.100881, -0.542274, 323.550000, -63.480000, -257.900000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_101" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.209883, 0.072274, 0.905194, 0.133944, 1.123063, -0.058612, -1.199148, 0.127974, -0.288258, 327.540000, -63.890000, -208.860000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_102" parent="." instance=ExtResource("v9")]
+transform = Transform3D(-0.850237, -0.102023, 0.648919, -0.165680, 1.040072, -0.053560, -0.737860, -0.168689, -0.993292, 316.440000, -63.340000, -177.840000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_103" parent="." instance=ExtResource("v9")]
+transform = Transform3D(0.950579, 0.087713, -0.491365, -0.086034, 1.159537, 0.040548, 0.431769, 0.002809, 0.835788, 316.900000, -63.930000, -15.210000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_104" parent="." instance=ExtResource("c44")]
+transform = Transform3D(0.271820, -0.163398, 1.027895, 0.158903, 1.155362, 0.141640, -1.236708, 0.127513, 0.347309, 304.870000, -63.660000, 9.140000)
+metadata/visual_only = true
+
+[node name="VistaOutcrop_105" parent="." instance=ExtResource("c38")]
+transform = Transform3D(-0.261319, 0.070622, -1.055573, -0.058066, 1.182013, 0.093456, 1.092837, 0.074681, -0.265547, 309.520000, -63.760000, 327.180000)
+metadata/visual_only = true

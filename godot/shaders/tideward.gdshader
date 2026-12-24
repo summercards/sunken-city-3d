@@ -30,7 +30,7 @@ void fragment() {
  bool trim=tile>=57 && tile<=59;
  bool concrete=tile==22 || tile==30 || tile==31 || tile>=60;
  // Large wall panels span many small projections. Limit interpolated corner occlusion.
- if(vertex_color) { original*=mix(vec3(1.),mesh_color.rgb,concrete?.27:(pane?.42:.86)); }
+ if(vertex_color) { original*=mix(vec3(1.),mesh_color.rgb,concrete?.18:(pane?.22:.30)); }
  float depth=max(0.0,water_level-world_position.y);
  float luminance=dot(original,vec3(0.2126,0.7152,0.0722));
  vec3 saturated=mix(vec3(luminance),original,saturation_gain);

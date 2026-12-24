@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/atmosphere.tscn" id="atmosphere"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/solar_cabin_submerged_base_layout.tscn" id="base_layout"]
 [ext_resource type="PackedScene" uid="uid://broushxet0rao" path="res://scenes/underwater/sunroom_region/sunken_city_layout.tscn" id="city_layout"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/outer_city_layout.tscn" id="outer_city"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/outer_perimeter_vista.tscn" id="outer_vista"]
+[ext_resource type="Script" path="res://src/diving/outer_reef_landscape.gd" id="outer_reefs"]
 [ext_resource type="Script" uid="uid://dwcg3ftw4kv3m" path="res://src/diving/sunroom_diver_visual.gd" id="diver_visual"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/ecology.tscn" id="ecology"]
 [ext_resource type="PackedScene" path="res://scenes/underwater/sunroom_region/keepsake_layout.tscn" id="keepsake_layout"]
@@ -70,7 +73,7 @@ size = Vector2(1280, 1280)
 [node name="SunroomUnderwaterRegion" type="Node3D" unique_id=702955557]
 script = ExtResource("region")
 metadata/asset_id = "SEA-SCENE-SUNROOM-UNDERWATER-REGION"
-metadata/asset_version = "v003"
+metadata/asset_version = "v004"
 metadata/source_scene = "res://scenes/main.tscn"
 metadata/standalone_only = true
 metadata/replaces_existing_dive_map = false
@@ -79,9 +82,12 @@ metadata/interactive = false
 metadata/visual_only = false
 metadata/collision_scope = "standalone_region_only_not_surface_prefabs"
 metadata/local_layout = true
-metadata/depth_contract = "viewer_min_y=-18.41m; target_depth=120.0m; water_level=101.587442 m; entry=surface_minus_1m; lower_geometry_visual_only"
+metadata/depth_contract = "viewer_min_y=-18.41m; outer_viewer_min_y=-48.41m; target_depth=120.0m; outer_target_depth=150.0m; water_level=101.587442 m; diameter=600.0m; lower_geometry_visual_only"
 metadata/viewer_min_y = -18.412558
+metadata/outer_viewer_min_y = -48.412558
 metadata/target_depth_m = 120.0
+metadata/outer_target_depth_m = 150.0
+metadata/diameter_m = 600.0
 metadata/water_level = 101.587442
 metadata/city_deepened_by_m = 50.0
 metadata/depth_basis = "sea_surface_raised_50m_geometry_unchanged"
@@ -115,6 +121,10 @@ metadata/role = "aligned_with_zone1_ambient_only_no_fill"
 [node name="SunkenCity" parent="ExistingModels" unique_id=1652659817 instance=ExtResource("city_layout")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 43.487442, 0)
 
+[node name="OuterCity" parent="ExistingModels" instance=ExtResource("outer_city")]
+
+[node name="OuterPerimeterVista" parent="ExistingModels" instance=ExtResource("outer_vista")]
+
 [node name="SunkenSeabed" parent="ExistingModels" unique_id=1491073859 instance=ExtResource("seabed_layout")]
 
 [node name="SolarCabinBase2" parent="ExistingModels" unique_id=244096627 instance=ExtResource("base_layout")]
@@ -138,6 +148,9 @@ metadata/role = "same_water_level_local_underwater_view_surface"
 [node name="MaterialLayout" parent="." instance=ExtResource("material_layout")]
 
 [node name="TerraceGardens" parent="." instance=ExtResource("terrace")]
+
+[node name="OuterReefLandscape" type="Node3D" parent="."]
+script = ExtResource("outer_reefs")
 
 [node name="UpperTurtles" type="Node3D" parent="."]
 script = ExtResource("upper_turtles")

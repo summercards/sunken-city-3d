@@ -1458,3 +1458,48 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 | 条款 | 实施与验证 |
 |---|---|
 | SEA-ASSET-R116 | 新增 18 条程序源记录，补鸟屋版本、渔场场景和作物运行引用。以 [家园资产规范](../../../assets/registry/HOME.md) 与 [逐件索引](../../generated/home_assets.md) 定位。check_home_assets.py 只写派生视图。 |
+
+## 2026-12-21 · 外海观赏动物
+
+| 条款 | 资产与职责 |
+|---|---|
+| SEA-ASSET-R117 | [场景分账本](../../../assets/registry/ledgers/scenes.json) 的 surface_animal_decoration 分类，统一前缀 SEA-DECO-ANIMAL-。FLYING-FISH 飞鱼、SPERM-WHALE 抹香鲸、DOLPHIN 海豚、SHARK 鲨鱼、SILVER-SHOAL 银色鱼群、STORM-ARMS 风暴触手。复用 BIRD 飞鸟。登记与核验见[外海观赏资产记录](../../development/2026-12-21_pelagic_review.md)。 |
+
+## 2026-12-21 · 飞鱼出水与抹香鲸下潜
+
+[实机记录](../../development/2026-12-21_breach.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R117 | 外海六项共用程序源更新为 v003，原编号不变，记录 v002 指纹。飞鱼体长更新，鲸鱼清单增加两套水面依赖。 |
+
+<a id="sunroom-seabed-600m-asset-ledger"></a>
+## 2026-12-22 · 阳光房海底 v004 模组变体与邻近色图集登记
+
+[设计条款](spec.md#sunroom-seabed-600m-asset) · [实施与验收记录](../../development/2026-12-22_sunroom_seabed_600m.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-ASSET",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "sunroom-underwater",
+    "visual-sunroom-underwater",
+    "sunroom-ambience",
+    "sunroom-collision",
+    "visual-sunroom-600m"
+  ],
+  "code_paths": [
+    "art_source/tideward/atlas.py",
+    "art_source/tideward/variants.py",
+    "art_source/tideward/build.py",
+    "godot/scenes/underwater/sunroom_region.tscn",
+    "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R118 | Tideward.blend 重新构建并经 art_source/tideward/audit.py 校验原 62 款包围盒误差 <1mm 及新增 v0..v11 12 款 UV/顶点色/面数一致；SEA-SCENE-SUNROOM-UNDERWATER-REGION 在 scenes.json 与组件 manifest 更新至 v004 并保留历史指纹，本次涉及的水下运行文件在 runtime_resource_inventory.json 同步哈希。 |

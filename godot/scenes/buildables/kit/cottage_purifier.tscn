@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/building/kit_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/building_kit/cottage_purifier/cottage_purifier.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="Stand"]
+size = Vector3(1.49, 0.23, 0.895)
+
+[sub_resource type="CylinderShape3D" id="Tank"]
+radius = 0.387
+height = 1.416
+
+[sub_resource type="BoxShape3D" id="Filters"]
+size = Vector3(0.52, 1.162, 0.48)
+
+[node name="cottage_purifier" type="Node3D"]
+script = ExtResource("1")
+content_id = "cottage_purifier"
+metadata/water_layer = "none"
+metadata/water_layer_role = "none"
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="SurfaceCollision" type="StaticBody3D" parent="."]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Stand" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(0, 0.115, 0)
+shape = SubResource("Stand")
+
+[node name="Tank" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(-0.29, 0.938, 0)
+shape = SubResource("Tank")
+
+[node name="Filters" type="CollisionShape3D" parent="SurfaceCollision"]
+position = Vector3(0.468, 0.811, 0)
+shape = SubResource("Filters")

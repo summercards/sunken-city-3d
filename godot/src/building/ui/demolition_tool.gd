@@ -146,14 +146,16 @@ func set_target(row: Dictionary, reason: String) -> void:
 	if cursor!=null:
 		cursor.tint=Color("#a95543") if reason!="" else Color("#527b60");cursor.queue_redraw()
 
-func ask(row: Dictionary, refund: Dictionary) -> bool:
+func ask(row: Dictionary, refund: Dictionary, undo := false) -> bool:
 	if not active or confirmation_open() or str(row.get("id",""))=="": return false
 	if str(target.get("id",""))==str(row.id) and target_reason!="": return false
 	_pending_id=str(row.id)
 	var name:=str(Catalog.RECIPES.get(str(row.get("kind","")),{}).get("name","自建物件"))
 	var parts: Array[String]=[]
 	for id in refund: parts.append("%s ×%d"%[ItemDB.label(str(id)),int(refund[id])])
-	details.text="%s\n全额返还：%s\n角色会先走近，安全检查通过后拆除。"%[name,"、".join(parts) if not parts.is_empty() else "无材料"]
+	question.text="撤销上一次建造？" if undo else "确认拆除？"
+	yes_button.text="是 · 撤销" if undo else "是 · 拆除"
+	details.text="%s\n全额返还：%s\n安全检查通过后拆除，消耗 3 点体力。"%[name,"、".join(parts) if not parts.is_empty() else "无材料"]
 	_focus_before=get_viewport().gui_get_focus_owner()
 	blocker.show();cursor.hide();target_tip.hide();_restore_cursor()
 	no_button.grab_focus()

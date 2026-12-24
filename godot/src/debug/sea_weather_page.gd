@@ -1,6 +1,6 @@
 extends VBoxContainer
 ## Live controls, deliberately separate from the saved colour/lighting offsets.
-const PRESETS := {"clear":"晴", "cloudy":"多云", "fog":"海雾", "rain":"阵雨", "gale":"大风浪"}
+const PRESETS := {"clear":"晴", "cloudy":"多云", "fog":"海雾", "rain":"阵雨", "gale":"大风浪", "tempest":"暴风雨"}
 const FIELDS := {"cloud":"云量", "mist":"海雾", "rain":"降雨", "wind":"风力", "direction":"吹向", "swell":"浪涌"}
 var _query: Callable
 var _preset: Callable
@@ -11,6 +11,7 @@ var _values := {}
 var sliders := {}
 var buttons := {}
 var _left := 0.0
+var _tempest := 0.0
 
 func build(panel) -> void:
 	name = "SeaWeather"
@@ -23,7 +24,8 @@ func build(panel) -> void:
 	line.add_child(_status)
 	_badge = panel._label("", 12, Color("#88552b"))
 	line.add_child(_badge)
-	var row := HBoxContainer.new()
+	var row := GridContainer.new()
+	row.columns = 3
 	add_child(row)
 	for id: String in PRESETS:
 		var b: Button = panel._button(PRESETS[id], choose.bind(id))
@@ -85,9 +87,16 @@ func refresh() -> void:
 	var state: Dictionary = _query.call()
 	_status.text = "%s  ·  %s" % [state.area_name, state.label]
 	_badge.text = "手动" if state.manual else "自动   %d s" % ceili(state.remaining)
+	var chance := int(state.get("tempest_chance",0))
+	for id in PRESETS:
+		buttons[id].disabled = chance == 100 or (id == "tempest" and chance == 0)
+	buttons.fog.text = "大雾" if state.get("dense_fog_area",false) else "海雾"
+	for slider in sliders.values(): slider.editable = chance != 100
+	if chance == 100: _badge.text = "终年风暴"
 	if not state.manual: _fill(state)
 
 func _fill(values: Dictionary) -> void:
+	_tempest = float(values.get("tempest", 0.0))
 	for id: String in sliders:
 		if id == "direction":
 			var v: Vector2 = values.wind_dir
@@ -115,7 +124,7 @@ func choose(id: String) -> void:
 func _adjust(_value: float, field: String) -> void:
 	if not _submit.is_valid(): return
 	_format(field)
-	var data := {}
+	var data := {"tempest":_tempest}
 	for key: String in sliders:
 		if key == "direction":
 			data.wind_dir = Vector2.UP.rotated(deg_to_rad(sliders[key].value))

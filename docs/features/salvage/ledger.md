@@ -82,3 +82,30 @@ b2-session51/0包含真实NPC0/1/2空格全部拒绝或全量成功、不半奖�
 | SEA-SALVAGE-R05 | `SalvageRewards.standard_haul` 统一委托预览和整笔结算，按真实背包容量和冷却显示。`b2-session` 53/0 含 0/1/2 格和中间态拒存；`npc-integration` 966/0 含实际到账与冷却。 |
 
 [本轮实现、实际报告与未测范围](../../development/2026-12-14_neighbors.md)
+
+<a id="voyage"></a>
+## 2026-12-20 · 工作船吊臂打捞
+
+[总设计](../../../GDD_V1.0.md) · [实机验证](../../development/2026-12-20_voyage.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-SALVAGE-R06 | Dredge 管阶段与判定，DredgeView 用甲板上的吊机和独立近景展示绳索、挂钩、吊具、锁扣及翻盖。ShipService 负责整箱收取。沿用原水面拾取和委托打捞。 |
+| SEA-SALVAGE-R07 | 入账时才记日期。落空、开箱前取消、暴风雨中止均可重试。开盖时已经入账，退出或重读不能重领。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-SALVAGE",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/ship/dredge.gd",
+    "godot/src/ship/dredge_view.gd",
+    "godot/src/ship/ship_service.gd"
+  ],
+  "verification": [
+    "voyage",
+    "visual-voyage"
+  ]
+}
+```

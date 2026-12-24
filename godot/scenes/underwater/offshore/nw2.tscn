@@ -1,4 +1,4 @@
-[gd_scene load_steps=164 format=3]
+[gd_scene load_steps=161 format=3]
 
 [ext_resource type="Script" path="res://src/diving/offshore_region.gd" id="1_map"]
 
@@ -21,31 +21,31 @@ albedo_color = Color(0.23, 0.55, 0.66, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_3"]
 material = SubResource("StandardMaterial3D_2")
-size = Vector2(640, 640)
+size = Vector2(860, 860)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
 albedo_color = Color(0.42353, 0.60784, 0.64706, 1)
 roughness = 0.84
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
-size = Vector3(400, 4, 400)
+size = Vector3(586.66667, 4, 586.66667)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6"]
 material = SubResource("StandardMaterial3D_4")
-size = Vector3(400, 4, 400)
+size = Vector3(586.66667, 4, 586.66667)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
 albedo_color = Color(0.27059, 0.47451, 0.56863, 1)
 roughness = 0.84
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_8"]
-radius = 15
+radius = 22.0
 height = 68
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_9"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 15
-bottom_radius = 15
+top_radius = 22.0
+bottom_radius = 22.0
 height = 68
 radial_segments = 8
 rings = 1
@@ -55,85 +55,85 @@ albedo_color = Color(0.19608, 0.35686, 0.45098, 1)
 roughness = 0.84
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_11"]
-radius = 10.95
+radius = 16.06
 height = 24.48
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_12"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 10.95
-bottom_radius = 10.95
+top_radius = 16.06
+bottom_radius = 16.06
 height = 24.48
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_13"]
-radius = 17
+radius = 24.93333
 height = 40
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_14"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 17
-bottom_radius = 17
+top_radius = 24.93333
+bottom_radius = 24.93333
 height = 40
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_15"]
-radius = 12.41
+radius = 18.20133
 height = 14.4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_16"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 12.41
-bottom_radius = 12.41
+top_radius = 18.20133
+bottom_radius = 18.20133
 height = 14.4
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_17"]
-radius = 17
+radius = 24.93333
 height = 75
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_18"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 17
-bottom_radius = 17
+top_radius = 24.93333
+bottom_radius = 24.93333
 height = 75
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_19"]
-radius = 12.41
+radius = 18.20133
 height = 27.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_20"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 12.41
-bottom_radius = 12.41
+top_radius = 18.20133
+bottom_radius = 18.20133
 height = 27.0
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_21"]
-radius = 20
+radius = 29.33333
 height = 87
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_22"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 20
-bottom_radius = 20
+top_radius = 29.33333
+bottom_radius = 29.33333
 height = 87
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_23"]
-radius = 14.6
+radius = 21.41333
 height = 31.32
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_24"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 14.6
-bottom_radius = 14.6
+top_radius = 21.41333
+bottom_radius = 21.41333
 height = 31.32
 radial_segments = 9
 rings = 1
@@ -143,601 +143,601 @@ albedo_color = Color(0.13333, 0.27451, 0.37255, 1)
 roughness = 0.84
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_26"]
-radius = 16
+radius = 23.46667
 height = 62
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_27"]
 material = SubResource("StandardMaterial3D_25")
-top_radius = 16
-bottom_radius = 16
+top_radius = 23.46667
+bottom_radius = 23.46667
 height = 62
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_28"]
-radius = 11.68
+radius = 17.13067
 height = 22.32
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_29"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 11.68
-bottom_radius = 11.68
+top_radius = 17.13067
+bottom_radius = 17.13067
 height = 22.32
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_30"]
-radius = 22
+radius = 32.26667
 height = 64
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_31"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 22
-bottom_radius = 22
+top_radius = 32.26667
+bottom_radius = 32.26667
 height = 64
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_32"]
-radius = 16.06
+radius = 23.55467
 height = 23.04
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_33"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 16.06
-bottom_radius = 16.06
+top_radius = 23.55467
+bottom_radius = 23.55467
 height = 23.04
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_34"]
-radius = 15
+radius = 22.0
 height = 83
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_35"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 15
-bottom_radius = 15
+top_radius = 22.0
+bottom_radius = 22.0
 height = 83
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_36"]
-radius = 10.95
+radius = 16.06
 height = 29.88
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_37"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 10.95
-bottom_radius = 10.95
+top_radius = 16.06
+bottom_radius = 16.06
 height = 29.88
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_38"]
-radius = 14
+radius = 20.53333
 height = 75
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_39"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 14
-bottom_radius = 14
+top_radius = 20.53333
+bottom_radius = 20.53333
 height = 75
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_40"]
-radius = 10.22
+radius = 14.98933
 height = 27.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_41"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 10.22
-bottom_radius = 10.22
+top_radius = 14.98933
+bottom_radius = 14.98933
 height = 27.0
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_42"]
-radius = 22
+radius = 32.26667
 height = 56
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_43"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 22
-bottom_radius = 22
+top_radius = 32.26667
+bottom_radius = 32.26667
 height = 56
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_44"]
-radius = 16.06
+radius = 23.55467
 height = 20.16
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_45"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 16.06
-bottom_radius = 16.06
+top_radius = 23.55467
+bottom_radius = 23.55467
 height = 20.16
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_46"]
-radius = 20
+radius = 29.33333
 height = 78
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_47"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 20
-bottom_radius = 20
+top_radius = 29.33333
+bottom_radius = 29.33333
 height = 78
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_48"]
-radius = 14.6
+radius = 21.41333
 height = 28.08
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_49"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 14.6
-bottom_radius = 14.6
+top_radius = 21.41333
+bottom_radius = 21.41333
 height = 28.08
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_50"]
-radius = 17
+radius = 24.93333
 height = 78
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_51"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 17
-bottom_radius = 17
+top_radius = 24.93333
+bottom_radius = 24.93333
 height = 78
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_52"]
-radius = 12.41
+radius = 18.20133
 height = 28.08
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_53"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 12.41
-bottom_radius = 12.41
+top_radius = 18.20133
+bottom_radius = 18.20133
 height = 28.08
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_54"]
-radius = 18
+radius = 26.4
 height = 37
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_55"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 18
-bottom_radius = 18
+top_radius = 26.4
+bottom_radius = 26.4
 height = 37
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_56"]
-radius = 13.14
+radius = 19.272
 height = 13.32
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_57"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 13.14
-bottom_radius = 13.14
+top_radius = 19.272
+bottom_radius = 19.272
 height = 13.32
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_58"]
-radius = 17
+radius = 24.93333
 height = 62
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_59"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 17
-bottom_radius = 17
+top_radius = 24.93333
+bottom_radius = 24.93333
 height = 62
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_60"]
-radius = 12.41
+radius = 18.20133
 height = 22.32
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_61"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 12.41
-bottom_radius = 12.41
+top_radius = 18.20133
+bottom_radius = 18.20133
 height = 22.32
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_62"]
-radius = 17
+radius = 24.93333
 height = 57
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_63"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 17
-bottom_radius = 17
+top_radius = 24.93333
+bottom_radius = 24.93333
 height = 57
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_64"]
-radius = 12.41
+radius = 18.20133
 height = 20.52
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_65"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 12.41
-bottom_radius = 12.41
+top_radius = 18.20133
+bottom_radius = 18.20133
 height = 20.52
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_66"]
-radius = 19
+radius = 27.86667
 height = 71
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_67"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 19
-bottom_radius = 19
+top_radius = 27.86667
+bottom_radius = 27.86667
 height = 71
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_68"]
-radius = 13.87
+radius = 20.34267
 height = 25.56
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_69"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 13.87
-bottom_radius = 13.87
+top_radius = 20.34267
+bottom_radius = 20.34267
 height = 25.56
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_70"]
-radius = 15
+radius = 22.0
 height = 72
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_71"]
 material = SubResource("StandardMaterial3D_25")
-top_radius = 15
-bottom_radius = 15
+top_radius = 22.0
+bottom_radius = 22.0
 height = 72
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_72"]
-radius = 10.95
+radius = 16.06
 height = 25.92
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_73"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 10.95
-bottom_radius = 10.95
+top_radius = 16.06
+bottom_radius = 16.06
 height = 25.92
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_74"]
-radius = 18
+radius = 26.4
 height = 77
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_75"]
 material = SubResource("StandardMaterial3D_25")
-top_radius = 18
-bottom_radius = 18
+top_radius = 26.4
+bottom_radius = 26.4
 height = 77
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_76"]
-radius = 13.14
+radius = 19.272
 height = 27.72
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_77"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 13.14
-bottom_radius = 13.14
+top_radius = 19.272
+bottom_radius = 19.272
 height = 27.72
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_78"]
-radius = 14
+radius = 20.53333
 height = 87
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_79"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 14
-bottom_radius = 14
+top_radius = 20.53333
+bottom_radius = 20.53333
 height = 87
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_80"]
-radius = 10.22
+radius = 14.98933
 height = 31.32
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_81"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 10.22
-bottom_radius = 10.22
+top_radius = 14.98933
+bottom_radius = 14.98933
 height = 31.32
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_82"]
-radius = 20
+radius = 29.33333
 height = 19
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_83"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 20
-bottom_radius = 20
+top_radius = 29.33333
+bottom_radius = 29.33333
 height = 19
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_84"]
-radius = 14.6
+radius = 21.41333
 height = 6.84
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_85"]
 material = SubResource("StandardMaterial3D_10")
-top_radius = 14.6
-bottom_radius = 14.6
+top_radius = 21.41333
+bottom_radius = 21.41333
 height = 6.84
 radial_segments = 9
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_86"]
-radius = 5
+radius = 7.33333
 height = 1.51627
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_87"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.51627
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_88"]
-radius = 2
+radius = 2.93333
 height = 1.86696
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_89"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 1.86696
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_90"]
-radius = 5
+radius = 7.33333
 height = 1.73993
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_91"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.73993
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_92"]
-radius = 4
+radius = 5.86667
 height = 1.97084
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_93"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 4
-bottom_radius = 4
+top_radius = 5.86667
+bottom_radius = 5.86667
 height = 1.97084
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_94"]
-radius = 3
+radius = 4.4
 height = 1.52898
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_95"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 3
-bottom_radius = 3
+top_radius = 4.4
+bottom_radius = 4.4
 height = 1.52898
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_96"]
-radius = 2
+radius = 2.93333
 height = 1.90415
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_97"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 1.90415
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_98"]
-radius = 2
+radius = 2.93333
 height = 1.63145
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_99"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 1.63145
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_100"]
-radius = 5
+radius = 7.33333
 height = 2.12328
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_101"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 2.12328
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_102"]
-radius = 5
+radius = 7.33333
 height = 1.49029
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_103"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.49029
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_104"]
-radius = 2
+radius = 2.93333
 height = 2.0215
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_105"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 2.0215
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_106"]
-radius = 2
+radius = 2.93333
 height = 1.53026
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_107"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 1.53026
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_108"]
-radius = 6
+radius = 8.8
 height = 1.38672
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_109"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 6
-bottom_radius = 6
+top_radius = 8.8
+bottom_radius = 8.8
 height = 1.38672
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_110"]
-radius = 5
+radius = 7.33333
 height = 1.80276
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_111"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.80276
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_112"]
-radius = 6
+radius = 8.8
 height = 1.12723
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_113"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 6
-bottom_radius = 6
+top_radius = 8.8
+bottom_radius = 8.8
 height = 1.12723
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_114"]
-radius = 5
+radius = 7.33333
 height = 1.60482
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_115"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.60482
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_116"]
-radius = 5
+radius = 7.33333
 height = 1.70125
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_117"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.70125
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_118"]
-radius = 2
+radius = 2.93333
 height = 1.25795
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_119"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 1.25795
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_120"]
-radius = 5
+radius = 7.33333
 height = 1.36858
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_121"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.36858
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_122"]
-radius = 2
+radius = 2.93333
 height = 1.15946
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_123"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 2
-bottom_radius = 2
+top_radius = 2.93333
+bottom_radius = 2.93333
 height = 1.15946
 radial_segments = 7
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_124"]
-radius = 5
+radius = 7.33333
 height = 1.6249
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_125"]
 material = SubResource("StandardMaterial3D_7")
-top_radius = 5
-bottom_radius = 5
+top_radius = 7.33333
+bottom_radius = 7.33333
 height = 1.6249
 radial_segments = 7
 rings = 1
@@ -747,13 +747,13 @@ albedo_color = Color(0.21176, 0.51765, 0.53333, 1)
 roughness = 0.84
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_127"]
-radius = 2.1
+radius = 3.08
 height = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_128"]
 material = SubResource("StandardMaterial3D_126")
-top_radius = 2.1
-bottom_radius = 2.1
+top_radius = 3.08
+bottom_radius = 3.08
 height = 5
 radial_segments = 12
 rings = 1
@@ -765,13 +765,13 @@ emission_enabled = true
 emission = Color(0.41569, 0.89412, 0.87451, 1)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_130"]
-radius = 2.19
+radius = 3.212
 height = 1.1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_131"]
 material = SubResource("StandardMaterial3D_129")
-top_radius = 2.19
-bottom_radius = 2.19
+top_radius = 3.212
+bottom_radius = 3.212
 height = 1.1
 radial_segments = 16
 rings = 1
@@ -781,13 +781,13 @@ albedo_color = Color(0.7098, 0.83922, 0.85098, 1)
 roughness = 0.84
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_133"]
-radius = 0.23
+radius = 0.33733
 height = 12
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_134"]
 material = SubResource("StandardMaterial3D_132")
-top_radius = 0.23
-bottom_radius = 0.23
+top_radius = 0.33733
+bottom_radius = 0.33733
 height = 12
 radial_segments = 8
 rings = 1
@@ -797,11 +797,11 @@ albedo_color = Color(0.74118, 0.58039, 0.41961, 1)
 roughness = 0.84
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_136"]
-size = Vector3(4, 1.5, 1.2)
+size = Vector3(5.86667, 1.5, 1.76)
 
 [sub_resource type="BoxMesh" id="BoxMesh_137"]
 material = SubResource("StandardMaterial3D_135")
-size = Vector3(4, 1.5, 1.2)
+size = Vector3(5.86667, 1.5, 1.76)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_138"]
 albedo_color = Color(0.27451, 0.5098, 0.65098, 1)
@@ -809,8 +809,8 @@ roughness = 0.84
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_139"]
 material = SubResource("StandardMaterial3D_138")
-top_radius = 2.1
-bottom_radius = 2.1
+top_radius = 3.08
+bottom_radius = 3.08
 height = 5
 radial_segments = 12
 rings = 1
@@ -823,32 +823,32 @@ emission = Color(1.0, 0.81176, 0.52549, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_141"]
 material = SubResource("StandardMaterial3D_140")
-top_radius = 2.19
-bottom_radius = 2.19
+top_radius = 3.212
+bottom_radius = 3.212
 height = 1.1
 radial_segments = 16
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_142"]
-radius = 0.34
-height = 215
+radius = 0.49867
+height = 135
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_143"]
 material = SubResource("StandardMaterial3D_132")
-top_radius = 0.34
-bottom_radius = 0.34
-height = 215
+top_radius = 0.49867
+bottom_radius = 0.49867
+height = 135
 radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_144"]
-radius = 1.1
+radius = 1.61333
 height = 2
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_145"]
 material = SubResource("StandardMaterial3D_129")
-top_radius = 1.1
-bottom_radius = 1.1
+top_radius = 1.61333
+bottom_radius = 1.61333
 height = 2
 radial_segments = 10
 rings = 1
@@ -858,87 +858,86 @@ albedo_color = Color(0.15686, 0.31765, 0.41961, 1)
 roughness = 0.84
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_147"]
-radius = 4
+radius = 5.86667
 height = 2
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_148"]
 material = SubResource("StandardMaterial3D_146")
-top_radius = 4
-bottom_radius = 4
+top_radius = 5.86667
+bottom_radius = 5.86667
 height = 2
 radial_segments = 16
 rings = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_149"]
-size = Vector3(17, 29, 14)
+size = Vector3(7.33333, 22, 13.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_150"]
-material = SubResource("StandardMaterial3D_138")
-size = Vector3(17, 29, 14)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_151"]
-size = Vector3(5, 28.23119, 5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_152"]
 material = SubResource("StandardMaterial3D_7")
-size = Vector3(5, 28.23119, 5)
+size = Vector3(7.33333, 22, 13.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_153"]
-size = Vector3(17, 33, 14)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_151"]
+radius = 1.1
+height = 2.4
 
-[sub_resource type="BoxMesh" id="BoxMesh_154"]
-material = SubResource("StandardMaterial3D_10")
-size = Vector3(17, 33, 14)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_155"]
-size = Vector3(17, 37, 14)
-
-[sub_resource type="BoxMesh" id="BoxMesh_156"]
-material = SubResource("StandardMaterial3D_138")
-size = Vector3(17, 37, 14)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_157"]
-size = Vector3(17, 41, 14)
-
-[sub_resource type="BoxMesh" id="BoxMesh_158"]
-material = SubResource("StandardMaterial3D_10")
-size = Vector3(17, 41, 14)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_159"]
-albedo_color = Color(0.52549, 0.71765, 0.80784, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_160"]
-radius = 4
-height = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_161"]
-material = SubResource("StandardMaterial3D_159")
-top_radius = 4
-bottom_radius = 4
-height = 1
+[sub_resource type="CylinderMesh" id="CylinderMesh_152"]
+material = SubResource("StandardMaterial3D_140")
+top_radius = 1.1
+bottom_radius = 1.1
+height = 2.4
 radial_segments = 8
 rings = 1
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_162"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_153"]
+radius = 0.49867
+height = 26
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_154"]
 material = SubResource("StandardMaterial3D_132")
-top_radius = 4
-bottom_radius = 4
-height = 1
+top_radius = 0.49867
+bottom_radius = 0.49867
+height = 26
 radial_segments = 8
 rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_155"]
+material = SubResource("StandardMaterial3D_135")
+top_radius = 1.61333
+bottom_radius = 1.61333
+height = 2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_156"]
+radius = 5.13333
+height = 2.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_157"]
+material = SubResource("StandardMaterial3D_135")
+top_radius = 5.13333
+bottom_radius = 5.13333
+height = 2.8
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_158"]
+size = Vector3(3.22667, 49.86667, 3.22667)
+
+[sub_resource type="BoxMesh" id="BoxMesh_159"]
+material = SubResource("StandardMaterial3D_135")
+size = Vector3(3.22667, 49.86667, 3.22667)
 
 [node name="OffshoreNW2" type="Node3D"]
 script = ExtResource("1_map")
 map_id = "dive_offshore_nw2"
-label = "蜕鳞峡"
-max_depth_m = 215.0
+label = "锚影峡口"
+max_depth_m = 135.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
 
 [node name="Camera" type="Camera3D" parent="."]
-position = Vector3(0, -3, 41)
+position = Vector3(0, -3, 12)
 rotation = Vector3(-0.20944, 0, 0)
 fov = 66.0
 near = 0.06
@@ -961,10 +960,10 @@ mesh = SubResource("PlaneMesh_3")
 cast_shadow = 0
 
 [node name="Basin" type="Node3D" parent="."]
-position = Vector3(0, -215, -60)
+position = Vector3(0, -135, -88.0)
 
 [node name="Bed_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(0, -2, 60)
+position = Vector3(0, -2, 88.0)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Bed_001"]
@@ -974,7 +973,7 @@ mesh = SubResource("BoxMesh_6")
 shape = SubResource("BoxShape3D_5")
 
 [node name="ColumnarReef_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(81.83285, 34.0, 61.66548)
+position = Vector3(120.02151, 34.0, 90.4427)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_001"]
@@ -984,7 +983,7 @@ mesh = SubResource("CylinderMesh_9")
 shape = SubResource("CylinderShape3D_8")
 
 [node name="Terrace_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(67.92127, 12.24, 51.18235)
+position = Vector3(99.61786, 12.24, 75.06744)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_001"]
@@ -994,7 +993,7 @@ mesh = SubResource("CylinderMesh_12")
 shape = SubResource("CylinderShape3D_11")
 
 [node name="ColumnarReef_002" type="StaticBody3D" parent="Basin"]
-position = Vector3(98.14489, 20.0, 41.66004)
+position = Vector3(143.94584, 20.0, 61.10138)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_002"]
@@ -1004,7 +1003,7 @@ mesh = SubResource("CylinderMesh_14")
 shape = SubResource("CylinderShape3D_13")
 
 [node name="Terrace_002" type="StaticBody3D" parent="Basin"]
-position = Vector3(81.46026, 7.2, 34.57783)
+position = Vector3(119.47505, 7.2, 50.71415)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_002"]
@@ -1014,7 +1013,7 @@ mesh = SubResource("CylinderMesh_16")
 shape = SubResource("CylinderShape3D_15")
 
 [node name="ColumnarReef_003" type="StaticBody3D" parent="Basin"]
-position = Vector3(77.48706, 37.5, 12.27274)
+position = Vector3(113.64768, 37.5, 18.00002)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_003"]
@@ -1024,7 +1023,7 @@ mesh = SubResource("CylinderMesh_18")
 shape = SubResource("CylinderShape3D_17")
 
 [node name="Terrace_003" type="StaticBody3D" parent="Basin"]
-position = Vector3(64.31426, 13.5, 10.18638)
+position = Vector3(94.32758, 13.5, 14.94002)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_003"]
@@ -1034,7 +1033,7 @@ mesh = SubResource("CylinderMesh_20")
 shape = SubResource("CylinderShape3D_19")
 
 [node name="ColumnarReef_004" type="StaticBody3D" parent="Basin"]
-position = Vector3(80.63055, 43.5, -7.05426)
+position = Vector3(118.25814, 43.5, -10.34625)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_004"]
@@ -1044,7 +1043,7 @@ mesh = SubResource("CylinderMesh_22")
 shape = SubResource("CylinderShape3D_21")
 
 [node name="Terrace_004" type="StaticBody3D" parent="Basin"]
-position = Vector3(66.92336, 15.66, -5.85504)
+position = Vector3(98.15426, 15.66, -8.58738)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_004"]
@@ -1054,7 +1053,7 @@ mesh = SubResource("CylinderMesh_24")
 shape = SubResource("CylinderShape3D_23")
 
 [node name="ColumnarReef_005" type="StaticBody3D" parent="Basin"]
-position = Vector3(91.13258, 31.0, -31.37946)
+position = Vector3(133.66111, 31.0, -46.02321)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_005"]
@@ -1064,7 +1063,7 @@ mesh = SubResource("CylinderMesh_27")
 shape = SubResource("CylinderShape3D_26")
 
 [node name="Terrace_005" type="StaticBody3D" parent="Basin"]
-position = Vector3(75.64004, 11.16, -26.04495)
+position = Vector3(110.93872, 11.16, -38.19927)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_005"]
@@ -1074,7 +1073,7 @@ mesh = SubResource("CylinderMesh_29")
 shape = SubResource("CylinderShape3D_28")
 
 [node name="ColumnarReef_006" type="StaticBody3D" parent="Basin"]
-position = Vector3(71.10138, 32.0, -46.17377)
+position = Vector3(104.28202, 32.0, -67.72153)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_006"]
@@ -1084,7 +1083,7 @@ mesh = SubResource("CylinderMesh_31")
 shape = SubResource("CylinderShape3D_30")
 
 [node name="Terrace_006" type="StaticBody3D" parent="Basin"]
-position = Vector3(59.01414, 11.52, -38.32423)
+position = Vector3(86.55408, 11.52, -56.20887)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_006"]
@@ -1094,7 +1093,7 @@ mesh = SubResource("CylinderMesh_33")
 shape = SubResource("CylinderShape3D_32")
 
 [node name="ColumnarReef_007" type="StaticBody3D" parent="Basin"]
-position = Vector3(63.81263, 41.5, -68.43067)
+position = Vector3(93.59186, 41.5, -100.36499)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_007"]
@@ -1104,7 +1103,7 @@ mesh = SubResource("CylinderMesh_35")
 shape = SubResource("CylinderShape3D_34")
 
 [node name="Terrace_007" type="StaticBody3D" parent="Basin"]
-position = Vector3(52.96449, 14.94, -56.79746)
+position = Vector3(77.68125, 14.94, -83.30294)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_007"]
@@ -1114,7 +1113,7 @@ mesh = SubResource("CylinderMesh_37")
 shape = SubResource("CylinderShape3D_36")
 
 [node name="ColumnarReef_008" type="StaticBody3D" parent="Basin"]
-position = Vector3(43.95717, 37.5, -79.30084)
+position = Vector3(64.47052, 37.5, -116.3079)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_008"]
@@ -1124,7 +1123,7 @@ mesh = SubResource("CylinderMesh_39")
 shape = SubResource("CylinderShape3D_38")
 
 [node name="Terrace_008" type="StaticBody3D" parent="Basin"]
-position = Vector3(36.48445, 13.5, -65.8197)
+position = Vector3(53.51053, 13.5, -96.53556)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_008"]
@@ -1134,7 +1133,7 @@ mesh = SubResource("CylinderMesh_41")
 shape = SubResource("CylinderShape3D_40")
 
 [node name="ColumnarReef_009" type="StaticBody3D" parent="Basin"]
-position = Vector3(20.54334, 28.0, -76.66878)
+position = Vector3(30.13023, 28.0, -112.44754)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_009"]
@@ -1144,7 +1143,7 @@ mesh = SubResource("CylinderMesh_43")
 shape = SubResource("CylinderShape3D_42")
 
 [node name="Terrace_009" type="StaticBody3D" parent="Basin"]
-position = Vector3(17.05097, 10.08, -63.63508)
+position = Vector3(25.00809, 10.08, -93.33146)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_009"]
@@ -1154,7 +1153,7 @@ mesh = SubResource("CylinderMesh_45")
 shape = SubResource("CylinderShape3D_44")
 
 [node name="ColumnarReef_010" type="StaticBody3D" parent="Basin"]
-position = Vector3(1.5903, 39.0, -91.10839)
+position = Vector3(2.33244, 39.0, -133.62565)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_010"]
@@ -1164,7 +1163,7 @@ mesh = SubResource("CylinderMesh_47")
 shape = SubResource("CylinderShape3D_46")
 
 [node name="Terrace_010" type="StaticBody3D" parent="Basin"]
-position = Vector3(1.31995, 14.04, -75.61997)
+position = Vector3(1.93593, 14.04, -110.90929)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_010"]
@@ -1174,7 +1173,7 @@ mesh = SubResource("CylinderMesh_49")
 shape = SubResource("CylinderShape3D_48")
 
 [node name="ColumnarReef_011" type="StaticBody3D" parent="Basin"]
-position = Vector3(-20.39915, 39.0, -88.35841)
+position = Vector3(-29.91875, 39.0, -129.59233)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_011"]
@@ -1184,7 +1183,7 @@ mesh = SubResource("CylinderMesh_51")
 shape = SubResource("CylinderShape3D_50")
 
 [node name="Terrace_011" type="StaticBody3D" parent="Basin"]
-position = Vector3(-16.93129, 14.04, -73.33748)
+position = Vector3(-24.83256, 14.04, -107.56163)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_011"]
@@ -1194,7 +1193,7 @@ mesh = SubResource("CylinderMesh_53")
 shape = SubResource("CylinderShape3D_52")
 
 [node name="ColumnarReef_012" type="StaticBody3D" parent="Basin"]
-position = Vector3(-45.43766, 18.5, -89.17643)
+position = Vector3(-66.6419, 18.5, -130.7921)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_012"]
@@ -1204,7 +1203,7 @@ mesh = SubResource("CylinderMesh_55")
 shape = SubResource("CylinderShape3D_54")
 
 [node name="Terrace_012" type="StaticBody3D" parent="Basin"]
-position = Vector3(-37.71326, 6.66, -74.01644)
+position = Vector3(-55.31278, 6.66, -108.55744)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_012"]
@@ -1214,7 +1213,7 @@ mesh = SubResource("CylinderMesh_57")
 shape = SubResource("CylinderShape3D_56")
 
 [node name="ColumnarReef_013" type="StaticBody3D" parent="Basin"]
-position = Vector3(-53.54509, 31.0, -61.59658)
+position = Vector3(-78.5328, 31.0, -90.34166)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_013"]
@@ -1224,7 +1223,7 @@ mesh = SubResource("CylinderMesh_59")
 shape = SubResource("CylinderShape3D_58")
 
 [node name="Terrace_013" type="StaticBody3D" parent="Basin"]
-position = Vector3(-44.44243, 11.16, -51.12517)
+position = Vector3(-65.18223, 11.16, -74.98358)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_013"]
@@ -1234,7 +1233,7 @@ mesh = SubResource("CylinderMesh_61")
 shape = SubResource("CylinderShape3D_60")
 
 [node name="ColumnarReef_014" type="StaticBody3D" parent="Basin"]
-position = Vector3(-78.83318, 28.5, -55.19958)
+position = Vector3(-115.62199, 28.5, -80.95939)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_014"]
@@ -1244,7 +1243,7 @@ mesh = SubResource("CylinderMesh_63")
 shape = SubResource("CylinderShape3D_62")
 
 [node name="Terrace_014" type="StaticBody3D" parent="Basin"]
-position = Vector3(-65.43154, 10.26, -45.81565)
+position = Vector3(-95.96625, 10.26, -67.19629)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_014"]
@@ -1254,7 +1253,7 @@ mesh = SubResource("CylinderMesh_65")
 shape = SubResource("CylinderShape3D_64")
 
 [node name="ColumnarReef_015" type="StaticBody3D" parent="Basin"]
-position = Vector3(-91.63342, 35.5, -35.17478)
+position = Vector3(-134.39569, 35.5, -51.58967)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_015"]
@@ -1264,7 +1263,7 @@ mesh = SubResource("CylinderMesh_67")
 shape = SubResource("CylinderShape3D_66")
 
 [node name="Terrace_015" type="StaticBody3D" parent="Basin"]
-position = Vector3(-76.05574, 12.78, -29.19506)
+position = Vector3(-111.54842, 12.78, -42.81943)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_015"]
@@ -1274,7 +1273,7 @@ mesh = SubResource("CylinderMesh_69")
 shape = SubResource("CylinderShape3D_68")
 
 [node name="ColumnarReef_016" type="StaticBody3D" parent="Basin"]
-position = Vector3(-100.16158, 36.0, -12.2983)
+position = Vector3(-146.90366, 36.0, -18.0375)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_016"]
@@ -1284,7 +1283,7 @@ mesh = SubResource("CylinderMesh_71")
 shape = SubResource("CylinderShape3D_70")
 
 [node name="Terrace_016" type="StaticBody3D" parent="Basin"]
-position = Vector3(-83.13411, 12.96, -10.20759)
+position = Vector3(-121.93004, 12.96, -14.97113)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_016"]
@@ -1294,7 +1293,7 @@ mesh = SubResource("CylinderMesh_73")
 shape = SubResource("CylinderShape3D_72")
 
 [node name="ColumnarReef_017" type="StaticBody3D" parent="Basin"]
-position = Vector3(-99.88918, 38.5, 12.26485)
+position = Vector3(-146.50413, 38.5, 17.98845)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_017"]
@@ -1304,7 +1303,7 @@ mesh = SubResource("CylinderMesh_75")
 shape = SubResource("CylinderShape3D_74")
 
 [node name="Terrace_017" type="StaticBody3D" parent="Basin"]
-position = Vector3(-82.90802, 13.86, 10.17982)
+position = Vector3(-121.59843, 13.86, 14.93041)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_017"]
@@ -1314,7 +1313,7 @@ mesh = SubResource("CylinderMesh_77")
 shape = SubResource("CylinderShape3D_76")
 
 [node name="ColumnarReef_018" type="StaticBody3D" parent="Basin"]
-position = Vector3(-85.26626, 43.5, 32.73065)
+position = Vector3(-125.05718, 43.5, 48.00495)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_018"]
@@ -1324,7 +1323,7 @@ mesh = SubResource("CylinderMesh_79")
 shape = SubResource("CylinderShape3D_78")
 
 [node name="Terrace_018" type="StaticBody3D" parent="Basin"]
-position = Vector3(-70.77099, 15.66, 27.16644)
+position = Vector3(-103.79746, 15.66, 39.84411)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_018"]
@@ -1334,7 +1333,7 @@ mesh = SubResource("CylinderMesh_81")
 shape = SubResource("CylinderShape3D_80")
 
 [node name="ColumnarReef_019" type="StaticBody3D" parent="Basin"]
-position = Vector3(-75.921, 9.5, 53.16046)
+position = Vector3(-111.3508, 9.5, 77.96867)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_019"]
@@ -1344,7 +1343,7 @@ mesh = SubResource("CylinderMesh_83")
 shape = SubResource("CylinderShape3D_82")
 
 [node name="Terrace_019" type="StaticBody3D" parent="Basin"]
-position = Vector3(-63.01443, 3.42, 44.12318)
+position = Vector3(-92.42117, 3.42, 64.714)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_019"]
@@ -1354,7 +1353,7 @@ mesh = SubResource("CylinderMesh_85")
 shape = SubResource("CylinderShape3D_84")
 
 [node name="Shingle_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(-49, 0.35, 26)
+position = Vector3(-71.86667, 0.35, 38.13333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_001"]
@@ -1364,7 +1363,7 @@ mesh = SubResource("CylinderMesh_87")
 shape = SubResource("CylinderShape3D_86")
 
 [node name="Shingle_002" type="StaticBody3D" parent="Basin"]
-position = Vector3(53, 0.35, -33)
+position = Vector3(77.73333, 0.35, -48.4)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_002"]
@@ -1374,7 +1373,7 @@ mesh = SubResource("CylinderMesh_89")
 shape = SubResource("CylinderShape3D_88")
 
 [node name="Shingle_003" type="StaticBody3D" parent="Basin"]
-position = Vector3(-51, 0.35, 3)
+position = Vector3(-74.8, 0.35, 4.4)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_003"]
@@ -1384,7 +1383,7 @@ mesh = SubResource("CylinderMesh_91")
 shape = SubResource("CylinderShape3D_90")
 
 [node name="Shingle_004" type="StaticBody3D" parent="Basin"]
-position = Vector3(-32, 0.35, -5)
+position = Vector3(-46.93333, 0.35, -7.33333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_004"]
@@ -1394,7 +1393,7 @@ mesh = SubResource("CylinderMesh_93")
 shape = SubResource("CylinderShape3D_92")
 
 [node name="Shingle_005" type="StaticBody3D" parent="Basin"]
-position = Vector3(71, 0.35, -23)
+position = Vector3(104.13333, 0.35, -33.73333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_005"]
@@ -1404,7 +1403,7 @@ mesh = SubResource("CylinderMesh_95")
 shape = SubResource("CylinderShape3D_94")
 
 [node name="Shingle_006" type="StaticBody3D" parent="Basin"]
-position = Vector3(-66, 0.35, -4)
+position = Vector3(-96.8, 0.35, -5.86667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_006"]
@@ -1414,7 +1413,7 @@ mesh = SubResource("CylinderMesh_97")
 shape = SubResource("CylinderShape3D_96")
 
 [node name="Shingle_007" type="StaticBody3D" parent="Basin"]
-position = Vector3(-39, 0.35, -37)
+position = Vector3(-57.2, 0.35, -54.26667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_007"]
@@ -1424,7 +1423,7 @@ mesh = SubResource("CylinderMesh_99")
 shape = SubResource("CylinderShape3D_98")
 
 [node name="Shingle_008" type="StaticBody3D" parent="Basin"]
-position = Vector3(33, 0.35, 54)
+position = Vector3(48.4, 0.35, 79.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_008"]
@@ -1434,7 +1433,7 @@ mesh = SubResource("CylinderMesh_101")
 shape = SubResource("CylinderShape3D_100")
 
 [node name="Shingle_009" type="StaticBody3D" parent="Basin"]
-position = Vector3(-72, 0.35, 56)
+position = Vector3(-105.6, 0.35, 82.13333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_009"]
@@ -1444,7 +1443,7 @@ mesh = SubResource("CylinderMesh_103")
 shape = SubResource("CylinderShape3D_102")
 
 [node name="Shingle_010" type="StaticBody3D" parent="Basin"]
-position = Vector3(46, 0.35, -44)
+position = Vector3(67.46667, 0.35, -64.53333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_010"]
@@ -1454,7 +1453,7 @@ mesh = SubResource("CylinderMesh_105")
 shape = SubResource("CylinderShape3D_104")
 
 [node name="Shingle_011" type="StaticBody3D" parent="Basin"]
-position = Vector3(67, 0.35, 54)
+position = Vector3(98.26667, 0.35, 79.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_011"]
@@ -1464,7 +1463,7 @@ mesh = SubResource("CylinderMesh_107")
 shape = SubResource("CylinderShape3D_106")
 
 [node name="Shingle_012" type="StaticBody3D" parent="Basin"]
-position = Vector3(57, 0.35, -49)
+position = Vector3(83.6, 0.35, -71.86667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_012"]
@@ -1474,7 +1473,7 @@ mesh = SubResource("CylinderMesh_109")
 shape = SubResource("CylinderShape3D_108")
 
 [node name="Shingle_013" type="StaticBody3D" parent="Basin"]
-position = Vector3(65, 0.35, 37)
+position = Vector3(95.33333, 0.35, 54.26667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_013"]
@@ -1484,7 +1483,7 @@ mesh = SubResource("CylinderMesh_111")
 shape = SubResource("CylinderShape3D_110")
 
 [node name="Shingle_014" type="StaticBody3D" parent="Basin"]
-position = Vector3(39, 0.35, -44)
+position = Vector3(57.2, 0.35, -64.53333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_014"]
@@ -1494,7 +1493,7 @@ mesh = SubResource("CylinderMesh_113")
 shape = SubResource("CylinderShape3D_112")
 
 [node name="Shingle_015" type="StaticBody3D" parent="Basin"]
-position = Vector3(-65, 0.35, -32)
+position = Vector3(-95.33333, 0.35, -46.93333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_015"]
@@ -1504,7 +1503,7 @@ mesh = SubResource("CylinderMesh_115")
 shape = SubResource("CylinderShape3D_114")
 
 [node name="Shingle_016" type="StaticBody3D" parent="Basin"]
-position = Vector3(38, 0.35, 4)
+position = Vector3(55.73333, 0.35, 5.86667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_016"]
@@ -1514,7 +1513,7 @@ mesh = SubResource("CylinderMesh_117")
 shape = SubResource("CylinderShape3D_116")
 
 [node name="Shingle_017" type="StaticBody3D" parent="Basin"]
-position = Vector3(-43, 0.35, -23)
+position = Vector3(-63.06667, 0.35, -33.73333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_017"]
@@ -1524,7 +1523,7 @@ mesh = SubResource("CylinderMesh_119")
 shape = SubResource("CylinderShape3D_118")
 
 [node name="Shingle_018" type="StaticBody3D" parent="Basin"]
-position = Vector3(31, 0.35, 50)
+position = Vector3(45.46667, 0.35, 73.33333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_018"]
@@ -1534,7 +1533,7 @@ mesh = SubResource("CylinderMesh_121")
 shape = SubResource("CylinderShape3D_120")
 
 [node name="Shingle_019" type="StaticBody3D" parent="Basin"]
-position = Vector3(-48, 0.35, -11)
+position = Vector3(-70.4, 0.35, -16.13333)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_019"]
@@ -1544,7 +1543,7 @@ mesh = SubResource("CylinderMesh_123")
 shape = SubResource("CylinderShape3D_122")
 
 [node name="Shingle_020" type="StaticBody3D" parent="Basin"]
-position = Vector3(-71, 0.35, -39)
+position = Vector3(-104.13333, 0.35, -57.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_020"]
@@ -1556,7 +1555,7 @@ shape = SubResource("CylinderShape3D_124")
 [node name="Descent" type="Node3D" parent="."]
 
 [node name="Float_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22, -3.2, -10)
+position = Vector3(-32.26667, -3.2, -14.66667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Float_001"]
@@ -1566,7 +1565,7 @@ mesh = SubResource("CylinderMesh_128")
 shape = SubResource("CylinderShape3D_127")
 
 [node name="Stripe_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22, -3.3, -10)
+position = Vector3(-32.26667, -3.3, -14.66667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Stripe_001"]
@@ -1576,7 +1575,7 @@ mesh = SubResource("CylinderMesh_131")
 shape = SubResource("CylinderShape3D_130")
 
 [node name="Mooring_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22, -11, -10)
+position = Vector3(-32.26667, -11, -14.66667)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Mooring_001"]
@@ -1586,7 +1585,7 @@ mesh = SubResource("CylinderMesh_134")
 shape = SubResource("CylinderShape3D_133")
 
 [node name="Fin_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22, -16, -10)
+position = Vector3(-32.26667, -16, -14.66667)
 rotation = Vector3(0, 0, -0.55851)
 collision_layer = 1
 
@@ -1597,7 +1596,7 @@ mesh = SubResource("BoxMesh_137")
 shape = SubResource("BoxShape3D_136")
 
 [node name="Float_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(15, -3.2, 3)
+position = Vector3(22.0, -3.2, 4.4)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Float_002"]
@@ -1607,7 +1606,7 @@ mesh = SubResource("CylinderMesh_139")
 shape = SubResource("CylinderShape3D_127")
 
 [node name="Stripe_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(15, -3.3, 3)
+position = Vector3(22.0, -3.3, 4.4)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Stripe_002"]
@@ -1617,7 +1616,7 @@ mesh = SubResource("CylinderMesh_141")
 shape = SubResource("CylinderShape3D_130")
 
 [node name="Mooring_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(15, -11, 3)
+position = Vector3(22.0, -11, 4.4)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Mooring_002"]
@@ -1627,7 +1626,7 @@ mesh = SubResource("CylinderMesh_134")
 shape = SubResource("CylinderShape3D_133")
 
 [node name="Fin_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(15, -16, 3)
+position = Vector3(22.0, -16, 4.4)
 rotation = Vector3(0, 0, 0.55851)
 collision_layer = 1
 
@@ -1638,7 +1637,7 @@ mesh = SubResource("BoxMesh_137")
 shape = SubResource("BoxShape3D_136")
 
 [node name="Cable_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -107.5, 9)
+position = Vector3(46.93333, -67.5, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Cable_001"]
@@ -1648,7 +1647,7 @@ mesh = SubResource("CylinderMesh_143")
 shape = SubResource("CylinderShape3D_142")
 
 [node name="CableLight_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -7, 9)
+position = Vector3(46.93333, -7, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_001"]
@@ -1658,7 +1657,7 @@ mesh = SubResource("CylinderMesh_145")
 shape = SubResource("CylinderShape3D_144")
 
 [node name="CableLight_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -33, 9)
+position = Vector3(46.93333, -33, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_002"]
@@ -1668,7 +1667,7 @@ mesh = SubResource("CylinderMesh_145")
 shape = SubResource("CylinderShape3D_144")
 
 [node name="CableLight_003" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -59, 9)
+position = Vector3(46.93333, -59, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_003"]
@@ -1678,7 +1677,7 @@ mesh = SubResource("CylinderMesh_145")
 shape = SubResource("CylinderShape3D_144")
 
 [node name="CableLight_004" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -85, 9)
+position = Vector3(46.93333, -85, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_004"]
@@ -1688,7 +1687,7 @@ mesh = SubResource("CylinderMesh_145")
 shape = SubResource("CylinderShape3D_144")
 
 [node name="CableLight_005" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -111, 9)
+position = Vector3(46.93333, -111, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_005"]
@@ -1697,38 +1696,8 @@ mesh = SubResource("CylinderMesh_145")
 [node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_005"]
 shape = SubResource("CylinderShape3D_144")
 
-[node name="CableLight_006" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -137, 9)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_006"]
-mesh = SubResource("CylinderMesh_145")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_006"]
-shape = SubResource("CylinderShape3D_144")
-
-[node name="CableLight_007" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -163, 9)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_007"]
-mesh = SubResource("CylinderMesh_145")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_007"]
-shape = SubResource("CylinderShape3D_144")
-
-[node name="CableLight_008" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -189, 9)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_008"]
-mesh = SubResource("CylinderMesh_145")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_008"]
-shape = SubResource("CylinderShape3D_144")
-
 [node name="Foot_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(32, -214, 9)
+position = Vector3(46.93333, -134, 13.2)
 collision_layer = 1
 
 [node name="Mesh" type="MeshInstance3D" parent="Descent/Foot_001"]
@@ -1738,420 +1707,431 @@ mesh = SubResource("CylinderMesh_148")
 shape = SubResource("CylinderShape3D_147")
 
 [node name="Landmark" type="Node3D" parent="."]
-position = Vector3(0, -215, -60)
+position = Vector3(0, -135, -88.0)
 
-[node name="Outcrop_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-21, 14.5, 20)
+[node name="PassWall_001" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-17.6, 11, -49.86667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_001"]
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_001"]
 mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_001"]
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_001"]
 shape = SubResource("BoxShape3D_149")
 
-[node name="StoneArch_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-6.0, 32.5, 20.0)
-rotation = Vector3(1.17056, 1.5708, 0)
+[node name="ShadowLantern_001" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-13.2, 23, -49.86667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_001"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_001"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_001"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_001"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Outcrop_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(35, 14.5, 20)
+[node name="PassWall_002" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-23.46667, 11, -26.4)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_002"]
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_002"]
 mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_002"]
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_002"]
 shape = SubResource("BoxShape3D_149")
 
-[node name="StoneArch_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(20.0, 32.5, 20.0)
-rotation = Vector3(1.17056, -1.5708, 0)
+[node name="ShadowLantern_002" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-19.06667, 23, -26.4)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_002"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_002"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_002"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_002"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Outcrop_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-35, 16.5, 4)
+[node name="PassWall_003" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-17.6, 11, -2.93333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_003"]
-mesh = SubResource("BoxMesh_154")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_003"]
+mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_003"]
-shape = SubResource("BoxShape3D_153")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_003"]
+shape = SubResource("BoxShape3D_149")
 
-[node name="StoneArch_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-20.0, 36.5, 4.0)
-rotation = Vector3(1.17056, 1.5708, 0)
+[node name="ShadowLantern_003" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-13.2, 23, -2.93333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_003"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_003"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_003"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_003"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Outcrop_004" type="StaticBody3D" parent="Landmark"]
-position = Vector3(21, 16.5, 4)
+[node name="PassWall_004" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-23.46667, 11, 20.53333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_004"]
-mesh = SubResource("BoxMesh_154")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_004"]
+mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_004"]
-shape = SubResource("BoxShape3D_153")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_004"]
+shape = SubResource("BoxShape3D_149")
 
-[node name="StoneArch_004" type="StaticBody3D" parent="Landmark"]
-position = Vector3(6.0, 36.5, 4.0)
-rotation = Vector3(1.17056, -1.5708, 0)
+[node name="ShadowLantern_004" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-19.06667, 23, 20.53333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_004"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_004"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_004"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_004"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Outcrop_005" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-21, 18.5, -12)
+[node name="AnchorRope_001" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-7.33333, 13, -44.0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_005"]
-mesh = SubResource("BoxMesh_156")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_001"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_005"]
-shape = SubResource("BoxShape3D_155")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_001"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="StoneArch_005" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-6.0, 40.5, -12.0)
-rotation = Vector3(1.17056, 1.5708, 0)
+[node name="RopeKnot_001" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-7.33333, 8, -44.0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_005"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_001"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_005"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_001"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Outcrop_006" type="StaticBody3D" parent="Landmark"]
-position = Vector3(35, 18.5, -12)
+[node name="AnchorRope_002" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-10.26667, 13, -29.33333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_006"]
-mesh = SubResource("BoxMesh_156")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_002"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_006"]
-shape = SubResource("BoxShape3D_155")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_002"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="StoneArch_006" type="StaticBody3D" parent="Landmark"]
-position = Vector3(20.0, 40.5, -12.0)
-rotation = Vector3(1.17056, -1.5708, 0)
+[node name="RopeKnot_002" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-10.26667, 12, -29.33333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_006"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_002"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_006"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_002"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Outcrop_007" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-35, 20.5, -28)
+[node name="AnchorRope_003" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-7.33333, 13, -14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_007"]
-mesh = SubResource("BoxMesh_158")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_003"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_007"]
-shape = SubResource("BoxShape3D_157")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_003"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="StoneArch_007" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-20.0, 44.5, -28.0)
-rotation = Vector3(1.17056, 1.5708, 0)
+[node name="RopeKnot_003" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-7.33333, 8, -14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_007"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_003"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_007"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_003"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Outcrop_008" type="StaticBody3D" parent="Landmark"]
-position = Vector3(21, 20.5, -28)
+[node name="AnchorRope_004" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-10.26667, 13, 0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Outcrop_008"]
-mesh = SubResource("BoxMesh_158")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_004"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Outcrop_008"]
-shape = SubResource("BoxShape3D_157")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_004"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="StoneArch_008" type="StaticBody3D" parent="Landmark"]
-position = Vector3(6.0, 44.5, -28.0)
-rotation = Vector3(1.17056, -1.5708, 0)
+[node name="RopeKnot_004" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-10.26667, 12, 0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneArch_008"]
-mesh = SubResource("BoxMesh_152")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_004"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneArch_008"]
-shape = SubResource("BoxShape3D_151")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_004"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 19.0, 30)
-rotation = Vector3(0.2618, 0, 0)
+[node name="AnchorRope_005" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-7.33333, 13, 14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_001"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_005"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_001"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_005"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(8.75429, 18.36276, 27)
-rotation = Vector3(0.2618, 0, 0.18189)
+[node name="RopeKnot_005" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-7.33333, 8, 14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_002"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_005"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_002"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_005"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(15.91469, 16.56706, 24)
-rotation = Vector3(0.2618, 0, 0.33067)
+[node name="AnchorRope_006" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-10.26667, 13, 29.33333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_003"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_006"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_003"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_006"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_004" type="StaticBody3D" parent="Landmark"]
-position = Vector3(20.17754, 13.93985, 21)
-rotation = Vector3(0.2618, 0, 0.41924)
+[node name="RopeKnot_006" type="StaticBody3D" parent="Landmark"]
+position = Vector3(-10.26667, 12, 29.33333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_004"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_006"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_004"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_006"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_005" type="StaticBody3D" parent="Landmark"]
-position = Vector3(20.76669, 10.95945, 18)
-rotation = Vector3(0.2618, 0, 0.43148)
+[node name="PassWall_005" type="StaticBody3D" parent="Landmark"]
+position = Vector3(17.6, 11, -49.86667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_005"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_005"]
+mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_005"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_005"]
+shape = SubResource("BoxShape3D_149")
 
-[node name="Moult_006" type="StaticBody3D" parent="Landmark"]
-position = Vector3(17.57487, 8.1685, 15)
-rotation = Vector3(0.2618, 0, 0.36517)
+[node name="ShadowLantern_005" type="StaticBody3D" parent="Landmark"]
+position = Vector3(13.2, 23, -49.86667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_006"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_005"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_006"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_005"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Moult_007" type="StaticBody3D" parent="Landmark"]
-position = Vector3(11.18323, 6.07514, 12)
-rotation = Vector3(0.2618, 0, 0.23236)
+[node name="PassWall_006" type="StaticBody3D" parent="Landmark"]
+position = Vector3(23.46667, 11, -26.4)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_007"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_006"]
+mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_007"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_006"]
+shape = SubResource("BoxShape3D_149")
 
-[node name="Moult_008" type="StaticBody3D" parent="Landmark"]
-position = Vector3(2.75548, 5.06052, 9)
-rotation = Vector3(0.2618, 0, 0.05725)
+[node name="ShadowLantern_006" type="StaticBody3D" parent="Landmark"]
+position = Vector3(19.06667, 23, -26.4)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_008"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_006"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_008"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_006"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Moult_009" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-6.17396, 5.30936, 6)
-rotation = Vector3(0.2618, 0, -0.12828)
+[node name="PassWall_007" type="StaticBody3D" parent="Landmark"]
+position = Vector3(17.6, 11, -2.93333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_009"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_007"]
+mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_009"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_007"]
+shape = SubResource("BoxShape3D_149")
 
-[node name="Moult_010" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-13.97932, 6.77635, 3)
-rotation = Vector3(0.2618, 0, -0.29046)
+[node name="ShadowLantern_007" type="StaticBody3D" parent="Landmark"]
+position = Vector3(13.2, 23, -2.93333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_010"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_007"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_010"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_007"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Moult_011" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-19.23948, 9.19441, 0)
-rotation = Vector3(0.2618, 0, -0.39975)
+[node name="PassWall_008" type="StaticBody3D" parent="Landmark"]
+position = Vector3(23.46667, 11, 20.53333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_011"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassWall_008"]
+mesh = SubResource("BoxMesh_150")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_011"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassWall_008"]
+shape = SubResource("BoxShape3D_149")
 
-[node name="Moult_012" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-20.99674, 12.12327, -3)
-rotation = Vector3(0.2618, 0, -0.43626)
+[node name="ShadowLantern_008" type="StaticBody3D" parent="Landmark"]
+position = Vector3(19.06667, 23, 20.53333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_012"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/ShadowLantern_008"]
+mesh = SubResource("CylinderMesh_152")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_012"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/ShadowLantern_008"]
+shape = SubResource("CylinderShape3D_151")
 
-[node name="Moult_013" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-18.93116, 15.02969, -6)
-rotation = Vector3(0.2618, 0, -0.39335)
+[node name="AnchorRope_007" type="StaticBody3D" parent="Landmark"]
+position = Vector3(7.33333, 13, -44.0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_013"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_007"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_013"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_007"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_014" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-13.4188, 17.3845, -9)
-rotation = Vector3(0.2618, 0, -0.27881)
+[node name="RopeKnot_007" type="StaticBody3D" parent="Landmark"]
+position = Vector3(7.33333, 8, -44.0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_014"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_007"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_014"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_007"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_015" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-5.46331, 18.75896, -12)
-rotation = Vector3(0.2618, 0, -0.11352)
+[node name="AnchorRope_008" type="StaticBody3D" parent="Landmark"]
+position = Vector3(10.26667, 13, -29.33333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_015"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_008"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_015"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_008"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_016" type="StaticBody3D" parent="Landmark"]
-position = Vector3(3.48688, 18.90283, -15)
-rotation = Vector3(0.2618, 0, 0.07245)
+[node name="RopeKnot_008" type="StaticBody3D" parent="Landmark"]
+position = Vector3(10.26667, 12, -29.33333)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_016"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_008"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_016"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_008"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_017" type="StaticBody3D" parent="Landmark"]
-position = Vector3(11.80222, 17.78991, -18)
-rotation = Vector3(0.2618, 0, 0.24522)
+[node name="AnchorRope_009" type="StaticBody3D" parent="Landmark"]
+position = Vector3(7.33333, 13, -14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_017"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_009"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_017"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_009"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_018" type="StaticBody3D" parent="Landmark"]
-position = Vector3(17.96875, 15.62283, -21)
-rotation = Vector3(0.2618, 0, 0.37335)
+[node name="RopeKnot_009" type="StaticBody3D" parent="Landmark"]
+position = Vector3(7.33333, 8, -14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_018"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_009"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_018"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_009"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_019" type="StaticBody3D" parent="Landmark"]
-position = Vector3(20.86373, 12.79614, -24)
-rotation = Vector3(0.2618, 0, 0.4335)
+[node name="AnchorRope_010" type="StaticBody3D" parent="Landmark"]
+position = Vector3(10.26667, 13, 0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_019"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_010"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_019"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_010"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_020" type="StaticBody3D" parent="Landmark"]
-position = Vector3(19.96009, 9.82451, -27)
-rotation = Vector3(0.2618, 0, 0.41473)
+[node name="RopeKnot_010" type="StaticBody3D" parent="Landmark"]
+position = Vector3(10.26667, 12, 0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_020"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_010"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_020"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_010"]
+shape = SubResource("CylinderShape3D_144")
 
-[node name="Moult_021" type="StaticBody3D" parent="Landmark"]
-position = Vector3(15.42234, 7.24896, -30)
-rotation = Vector3(0.2618, 0, 0.32044)
+[node name="AnchorRope_011" type="StaticBody3D" parent="Landmark"]
+position = Vector3(7.33333, 13, 14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_021"]
-mesh = SubResource("CylinderMesh_161")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_011"]
+mesh = SubResource("CylinderMesh_154")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_021"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_011"]
+shape = SubResource("CylinderShape3D_153")
 
-[node name="Moult_022" type="StaticBody3D" parent="Landmark"]
-position = Vector3(8.07667, 5.53843, -33)
-rotation = Vector3(0.2618, 0, 0.16781)
+[node name="RopeKnot_011" type="StaticBody3D" parent="Landmark"]
+position = Vector3(7.33333, 8, 14.66667)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Moult_022"]
-mesh = SubResource("CylinderMesh_162")
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_011"]
+mesh = SubResource("CylinderMesh_155")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Moult_022"]
-shape = SubResource("CylinderShape3D_160")
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_011"]
+shape = SubResource("CylinderShape3D_144")
+
+[node name="AnchorRope_012" type="StaticBody3D" parent="Landmark"]
+position = Vector3(10.26667, 13, 29.33333)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/AnchorRope_012"]
+mesh = SubResource("CylinderMesh_154")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmark/AnchorRope_012"]
+shape = SubResource("CylinderShape3D_153")
+
+[node name="RopeKnot_012" type="StaticBody3D" parent="Landmark"]
+position = Vector3(10.26667, 12, 29.33333)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/RopeKnot_012"]
+mesh = SubResource("CylinderMesh_155")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmark/RopeKnot_012"]
+shape = SubResource("CylinderShape3D_144")
+
+[node name="PassMarker_001" type="StaticBody3D" parent="Landmark"]
+position = Vector3(0, 1.4, 17.6)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/PassMarker_001"]
+mesh = SubResource("CylinderMesh_157")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmark/PassMarker_001"]
+shape = SubResource("CylinderShape3D_156")
+
+[node name="GateBeam_001" type="StaticBody3D" parent="Landmark"]
+position = Vector3(0, 20.0, -25.81333)
+rotation = Vector3(1.5708, 1.5708, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Landmark/GateBeam_001"]
+mesh = SubResource("BoxMesh_159")
+
+[node name="Collision" type="CollisionShape3D" parent="Landmark/GateBeam_001"]
+shape = SubResource("BoxShape3D_158")
 
 [node name="ReviewEye" type="Marker3D" parent="."]
-position = Vector3(17, -181, 12)
+position = Vector3(26.4, -106, 16.13333)
 
 [node name="ReviewTarget" type="Marker3D" parent="."]
-position = Vector3(0, -195, -60)
+position = Vector3(0, -122, -99.73333)

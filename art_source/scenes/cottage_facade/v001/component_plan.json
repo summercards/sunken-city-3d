@@ -1,0 +1,145 @@
+{
+  "suite": "cottage_facade",
+  "version": "v001",
+  "palette": "art_source/shared/palettes/sea_cabin_timber_8x8_512.png",
+  "visual_priorities": [
+    "厚实错层、慵懒海边小屋",
+    "松石绿竖板、奶油白百叶、珊瑚红山墙木框",
+    "金色麦秆分层、圆鼓厚檐与长短不齐的流苏",
+    "前后有山墙和半圆双扇阁窗，前檐挂暖光灯线"
+  ],
+  "reference": "用户参考图 2 与 4，仅参考轮廓和用色，未导入原图或模型，授权待确认。",
+  "units": "metres",
+  "layout_revision": "4 个 5 米模块合成 10×10 米屋面。局部 +Z 朝前，坐标原点对应现有构件底中心，墙面保留门洞宽 1.85 高 3.10；窗 2.80 × 2.35。",
+  "bevel": "1 segment on timber edges, softened fabric sheets and individually tapered straw",
+  "components": [
+    {
+      "asset_id": "SEA-SCENE-COAST-WINDOW",
+      "name": "海沫百叶花窗",
+      "key": "window",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.064,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "window"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-DOOR",
+      "name": "珊瑚法式门套",
+      "key": "door",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.064,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "door"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-WALL",
+      "name": "海松石竖板墙",
+      "key": "wall",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.064,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "wall"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-DRAPERY",
+      "name": "奶油绑带双层帘",
+      "key": "drapery",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.0,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "drapery"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-SW",
+      "name": "麦浪茅顶 · 前左",
+      "key": "thatch_sw",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.5,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "thatch"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-SE",
+      "name": "麦浪茅顶 · 前右",
+      "key": "thatch_se",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.5,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "thatch"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-NW",
+      "name": "麦浪茅顶 · 后左",
+      "key": "thatch_nw",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.5,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "thatch"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-NE",
+      "name": "麦浪茅顶 · 后右",
+      "key": "thatch_ne",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "basis": "kit bay, Godot +Z forward",
+      "thickness_m": 0.5,
+      "bevel": {
+        "tier": "trim",
+        "radius_m": 0.012,
+        "segments": 1
+      },
+      "triangle_limit": 18000,
+      "family": "thatch"
+    }
+  ]
+}

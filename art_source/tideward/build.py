@@ -11,6 +11,7 @@ from streets import build_street
 from weather import shade
 from roof_coral import colony as grow, overgrowth
 from interiors import furnish
+from variants import VARIANT_BOUNDS, build_variant
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 mat=bpy.data.materials.new('Salt Enamel')
@@ -30,12 +31,17 @@ for i,file in enumerate(['boardwalk','boardwalk_n']):
     img.image.pack()
 models=json.loads((src/'bounds.json').read_text())
 models['quay']=dict(lo=[-2.351374,-17.02,-4.82],hi=[11.569836,1.46,9.18805],key='quay')
+for _vk, _vd in VARIANT_BOUNDS.items():
+    models[_vk] = dict(lo=_vd['lo'], hi=_vd['hi'], key=_vd['key'])
 items={}
 report={}
 def build(id,data,i):
     g=Builder();r=random.Random(230+i)
     B=g.box;C=g.cyl;R=g.rod;O=g.ball
     w,H,d=[b-a for a,b in zip(data['lo'],data['hi'])]
+    if id in VARIANT_BOUNDS:
+        vtheme = build_variant(g, id, data)
+        return g, 0, vtheme
     if id=='quay':
         # Continuous watertight envelope, modest recessed bays and a full-height stair core.
         g.group='Quay shell'

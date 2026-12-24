@@ -19,6 +19,8 @@ var _submitted := false
 var _feedback := ""
 var _offer_list := ""  # repairs / buyer 共用列表、确认和退层。
 var _offer_id := ""
+var _vessel_id := ""
+var vessel_preview := Callable()
 var _serial := 0
 var _opened_frame := -1
 var _last_event: InputEvent
@@ -34,7 +36,7 @@ var _work_label: Label
 var _work_refresh := 0.0
 
 ## query(action:String)->Dictionary：公共 display_name/role/description/ok/reason。
-## ship：ship_level/cost:Dictionary/item_labels:Dictionary/can_execute:bool。
+## ship：ship_level/cost/item_labels/can_execute 及已知船只 offerings、active_id。
 ## salvage：cooldown_left:float/can_execute:bool；不在UI倒计时或计算产出。
 ## cultivation：crops:Array[{display_name,growth_text,status_text}]。
 ## archive：events:Array[{id,title,completed,npc_id?}]，未完成项不进入回看列表。
@@ -79,6 +81,7 @@ func close() -> void:
 	_view.clear()
 	_offer_list = ""
 	_offer_id = ""
+	_vessel_id = ""
 	_feedback = ""
 	_npc_id = ""
 	_action_id = ""
@@ -96,6 +99,7 @@ func panel_snapshot() -> Dictionary:
 		"view": _view.duplicate(true), "confirming": _confirming, "offer_list": _offer_list,
 		"repair_id": _offer_id if _offer_list == "repairs" else "",
 		"sell_id": _offer_id if _offer_list == "buyer" else "",
+		"vessel_id": _vessel_id,
 		"submitted": _submitted, "busy": _busy, "feedback": _feedback}
 
 func suspend() -> void:
@@ -120,9 +124,24 @@ func _exit_tree() -> void:
 func _read_view() -> void:
 	var value: Variant = _query.call(_action_id) if _query.is_valid() else null
 	_view = value.duplicate(true) if value is Dictionary else {"ok": false, "reason": "职业查询未返回有效信息"}
+	if _action_id == "ship" and _view.has("offerings") and _vessel(_vessel_id).is_empty():
+		_vessel_id = str(_view.get("active_id", ""))
+		for row in _view.offerings:
+			if row.kind == "upgrade_ship":
+				_vessel_id = row.id
+				break
+
+func _vessel(id: String) -> Dictionary:
+	for row in _view.get("offerings", []):
+		if row.id == id: return row
+	return {}
 
 func _can_execute() -> bool:
-	return bool(_view.get("ok", true)) and bool(_view.get("can_execute", false)) and _perform.is_valid()
+	if not _perform.is_valid() or not _view.get("ok", true): return false
+	if _action_id == "ship" and _view.has("offerings"):
+		var row := _vessel(_vessel_id)
+		return not row.is_empty() and not row.active and row.kind != "" and row.reason == ""
+	return bool(_view.get("can_execute", false))
 
 func _process(delta: float) -> void:
 	if not _open or not is_instance_valid(_work_label) or get_tree().paused: return
@@ -192,7 +211,7 @@ func _move_focus(step: int) -> void:
 		var next := posmod(index + step * offset, _buttons.size())
 		if not _buttons[next].disabled:
 			_buttons[next].grab_focus()
-			_scroll.ensure_control_visible(_buttons[next])
+			if _scroll.is_ancestor_of(_buttons[next]): _scroll.ensure_control_visible(_buttons[next])
 			return
 
 func _on_button(id: String, event: Dictionary, stamp: int) -> void:
@@ -202,6 +221,13 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 		return
 	if get_tree().paused: return
 	match id:
+		"vessel_select":
+			var selected := str(event.get("vessel_id", ""))
+			if _action_id != "ship" or _confirming or _vessel(selected).is_empty(): return
+			_vessel_id = selected
+			_submitted = false
+			_feedback = ""
+			_render()
 		"repairs", "buyer":
 			if not _confirming and _view.has(id): _offer_page(id)
 		"repair_back", "buyer_back":
@@ -232,8 +258,10 @@ func _on_button(id: String, event: Dictionary, stamp: int) -> void:
 			_render()
 		"confirm":
 			var command_id := str(CONFIRM_COMMAND.get(_action_id, ""))
+			if _action_id == "ship" and _view.has("offerings"):
+				command_id = str(_vessel(_vessel_id).get("kind", ""))
 			if command_id.is_empty() or not _confirming or _submitted or not _can_execute(): return
-			_confirming = false
+			if _action_id != "ship": _confirming = false
 			_submitted = true
 			_execute(command_id)
 		_:
@@ -246,6 +274,7 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	var stamp := _serial
 	var command := {"id": id, "npc_id": _npc_id}
 	if id in ["repair_confirm", "sell_confirm"]: command.item_id = _offer_id
+	if id in ["build_vessel", "switch_vessel"]: command.vessel_id = _vessel_id
 	if id == "upgrade_home":
 		command["expected_level"] = int(_view.get("home_level", 0))
 	if id == "replay_event":
@@ -260,8 +289,8 @@ func _execute(id: String, event: Dictionary = {}) -> void:
 	var ok := bool(result.get("ok", false))
 	_feedback = str(result.get("message", "已完成")) if ok else str(result.get("reason", "暂未完成，请稍后再试"))
 	_submitted = ok
+	_confirming = false
 	if id in ["repair_confirm", "sell_confirm"]:
-		_confirming = false
 		_offer_id = ""
 	_read_view()
 	if ok and bool(result.get("close", false)):
@@ -281,17 +310,17 @@ func _ensure_ui() -> void:
 func _label(parent: Node, text: String, font_size := 22) -> Label:
 	return Sheet.label(parent, text, font_size)
 
-func _button(text: String, id: String, disabled := false, event: Dictionary = {}) -> void:
-	var button := _sheet.button(text, disabled, id in ["refresh", "close", "cancel"])
+func _button(text: String, id: String, disabled := false, event: Dictionary = {}, placement := Sheet.Placement.BODY) -> Button:
+	var button := _sheet.button(text, disabled, id in ["refresh", "close", "cancel", "vessel_select"], placement)
 	button.set_meta("career_command", id)
 	button.set_meta("career_event", event.duplicate(true))
 	button.pressed.connect(_on_button.bind(id, event.duplicate(true), _serial))
 	_buttons.append(button)
+	return button
 
-func _cost_text() -> String:
+func _cost_text(cost: Dictionary) -> String:
 	var parts: Array[String] = []
 	var labels: Dictionary = _view.get("item_labels", {})
-	var cost: Dictionary = _view.get("cost", {})
 	for item in cost: parts.append("%s × %s" % [labels.get(item, item), cost[item]])
 	return "、".join(parts)
 
@@ -306,6 +335,10 @@ func _render() -> void:
 	_title.text = str(Catalog.snapshot_npc(_npc_id).service_label)
 	_identity.text = "%s · %s" % [_view.get("display_name", _npc_id), _view.get("role", _title.text)]
 	if not _feedback.is_empty(): Sheet.label(_body, _feedback, 22, Color("#285e53"))
+	if _action_id == "ship" and _view.has("offerings"):
+		_render_vessels()
+		_focus_first()
+		return
 	if not _offer_list.is_empty():
 		if _offer_list == "buyer": _render_buyer()
 		else: _render_repairs()
@@ -315,7 +348,7 @@ func _render() -> void:
 	match _action_id:
 		"ship":
 			_label(_body, "当前船只等级  %s" % _view.get("ship_level", "—"))
-			if not _cost_text().is_empty(): _label(_body, "升级所需：" + _cost_text())
+			if not _view.get("cost", {}).is_empty(): _label(_body, "升级所需：" + _cost_text(_view.cost))
 			if not _view.get("maxed", false): _render_confirmation("请船匠升级船只", "确认按以上费用升级船只？", "确认升级")
 		"salvage":
 			if _view.has("cooldown_left"):
@@ -335,11 +368,13 @@ func _render() -> void:
 				if bool(_view.get("working", false)):
 					_work_label = _label(_body, _home_progress_text())
 					_work_refresh = 0.25
-				elif not _cost_text().is_empty():
+				elif not _view.get("cost", {}).is_empty():
 					_label(_body, "扩建至 Lv.%d · 主卧预计净深 %.2f 米%s" % [int(_view.home_level) + 1, _view.get("next_room_depth", 0.0), " · 新增两间房" if int(_view.home_level) == 2 else ""])
-					_label(_body, "费用：%s\n工期：%d 秒" % [_cost_text(), _view.get("seconds", 0)])
+					_label(_body, "费用：%s\n工期：%d 秒" % [_cost_text(_view.cost), _view.get("seconds", 0)])
 					_render_confirmation("请木头叔扩建", "按以上报价付费开工？竣工后才能使用新空间。", "确认付费开工")
-			if not _confirming: _route_button("打开自建平台手册", "open_building")
+			if not _confirming:
+				_route_button("潮汐小筑 · 领取测量器", "survey_cottage")
+				_route_button("打开自建平台手册", "open_building")
 		"archive":
 			if _view.has("buyer"): _button("收购收藏品", "buyer")
 			var completed := 0
@@ -354,6 +389,66 @@ func _render() -> void:
 	if not _confirming: _button("再看看", "refresh")
 	_button("告别", "close")
 	_focus_first()
+
+func _render_vessels() -> void:
+	var row := _vessel(_vessel_id)
+	if row.is_empty():
+		_label(_body, "图纸还没理好，稍后再来看看吧。")
+		_button("再看看", "refresh")
+		_button("告别", "close")
+		return
+	var active := _vessel(str(_view.active_id))
+	if not active.is_empty(): _identity.text += "　·　当前用船　" + str(active.title)
+	var change: bool = row.kind == "switch_vessel"
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 18)
+	_body.add_child(columns)
+	# Keep the primary button first in keyboard order and fixed below the
+	# scroll area. Choosing a drawing never submits a command.
+	if _confirming:
+		_button("确认换船" if change else "确认建造", "confirm", not _can_execute(), {}, Sheet.Placement.FOOTER)
+		_button("再想想", "cancel", false, {}, Sheet.Placement.FOOTER)
+	else:
+		if not row.active and not _submitted and row.kind != "":
+			_button("免费换用" if change else "委托建造", "prepare", not _can_execute(), {}, Sheet.Placement.FOOTER)
+		var choices := VBoxContainer.new()
+		choices.custom_minimum_size.x = 216
+		choices.add_theme_constant_override("separation", 6)
+		columns.add_child(choices)
+		for offer in _view.offerings:
+			var status := "在用" if offer.active else ("已造" if offer.owned else "图纸")
+			var selected: bool = offer.id == _vessel_id
+			var choice := _button("%s  ·  %s" % [status, offer.title], "vessel_select", selected,
+				{"id":offer.id, "vessel_id":offer.id})
+			choice.reparent(choices)
+			choice.add_theme_font_size_override("font_size", 18)
+			if selected:
+				choice.add_theme_stylebox_override("disabled", Sheet.Cozy.surface(Color("#347669"), 16))
+				choice.add_theme_color_override("font_disabled_color", Color("#fff9e8"))
+		_button("更新报价", "refresh", false, {}, Sheet.Placement.FOOTER)
+	_button("告别", "close", false, {}, Sheet.Placement.FOOTER)
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", Sheet.Cozy.surface(Color("#eef2e4"), 18))
+	columns.add_child(card)
+	var details := VBoxContainer.new()
+	details.add_theme_constant_override("separation", 9)
+	card.add_child(details)
+	Sheet.label(details, "%s　 %.1f × %.1f 米　 %s" % [row.title,row.length_m,row.beam_m,row.handling], 21, Color("#285e53"))
+	if vessel_preview.is_valid(): vessel_preview.call(details, row.id)
+	_label(details, row.story, 19)
+	var stats := "航程 %d 米　航速 ×%.2f　抗浪 %d%%\n船舱 %d 件　器械位 %d　%s" % [
+		row.range_m, row.speed, roundi(float(row.resistance) * 100.0), row.capacity, row.racks,
+		"R 自动前进" if row.cruise else "手动驾驶"]
+	Sheet.label(details, stats, 19, Color("#285e53"))
+	if not row.owned:
+		_label(details, "建造报价　" + _cost_text(row.cost), 19)
+	if _confirming:
+		_label(details, "这就把船换过来？不用花瓶盖。" if change else "照这张单子收料，开工吗？", 22)
+	elif row.reason != "":
+		Sheet.label(details, row.reason, 19, Color("#9c472d"))
+	elif _feedback.is_empty():
+		_label(details, str(_view.description), 19)
 
 func _offer_page(list: String, id := "") -> void:
 	_offer_list = list

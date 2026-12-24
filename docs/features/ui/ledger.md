@@ -569,3 +569,44 @@ UI条款集合差异已定位：门禁按`\| (SEA-UI-R\d+) \|`提取集合，原
 | 条款 | 实施与验证 |
 |---|---|
 | SEA-UI-R79 | SeasonGathering 的 sea_invitation 和 visit 同源。共用笔记、对话和原镜头归还。家书与项目图分别登记 UI-HOME-LETTER-001、UI-HOME-ILLUSTRATIONS-001，现场操作为 UI-HOME-RANCH-001。 |
+
+## 2026-12-20 · 楼顶散席前的九位邻居
+
+[逐夜设计与人物分工](../../systems/four_seasons.md#neighbors) · [实现与验收](../../development/2026-12-20_festival_neighbors.md)
+
+| 条款 | 实施与验证 |
+|---|---|
+| SEA-UI-R80 | SeasonGathering 复用 Notes.card、GroveStory、常规居民对白和键鼠选项。取消时清空跟随对象。禁用动态效果时直接采用目标构图。season-festivals、visual-four-seasons、visual-corner-notebook 和 npc-conversation 验证回访与还权。 |
+
+<a id="fleet"></a>
+## 2026-12-20 · 船务报价与航行提示
+
+[本轮实现与验证](../../development/2026-12-20_fleet.md)
+
+| 条款 | 实施与核对 |
+|---|---|
+| SEA-UI-R81 | NpcCareerPanel 使用职业页原确认流程，VesselPreview 展示选中船，Main 根据当前船与行驶状态提示按键，HoldPanel 显示舱量、器械和用餐结果。 |
+
+<a id="voyage"></a>
+## 2026-12-20 · 船上操作与风暴提示
+
+[总设计](../../../GDD_V1.0.md) · [实机验证](../../development/2026-12-20_voyage.md)
+
+| 条款 | 实施与验收 |
+|---|---|
+| SEA-UI-R82 | Main 将船屋、物资箱和作业镜头接至已有模态输入。物资箱打开时冻结舱内移动，关闭先回屋内。作业按钮或 E、空格执行当前动作，Esc 收起。 |
+
+```ledger-update
+{
+  "feature_id": "SEA-UI",
+  "from_status": "partial",
+  "status": "partial",
+  "code_paths": [
+    "godot/src/ship/cabin.gd",
+    "godot/src/ship/dredge_view.gd"
+  ],
+  "verification": [
+    "visual-voyage"
+  ]
+}
+```

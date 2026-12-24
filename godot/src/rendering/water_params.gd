@@ -10,13 +10,17 @@ class_name WaterParams
 ## 会把 `water.gdshader`（含 4 个 include）里的每个 uniform 和这张表对一遍，
 ## 表里多写、着色器里漏写都会报出来。
 ##
-## 刻意不进面板的 4 个：
+## 另行控制的参数：
 ##   water_level   —— 由 `main.gd` 的 `WATER_LEVEL` 每帧写入，还牵着场景里
 ##                    Water 节点的 Y 和船的吃水；单独改一处只会让三者对不上。
 ##   u_reverse_z   —— 渲染后端约定，`render_flags.gd` 按后端算。
 ##   emission_gain —— gl_compatibility 的实测补偿系数，也是后端算的。
 ##   shore_enabled / shore_bounds / shore_texel
 ##                 —— `shore_distance.gd` 每次重建岸线时写。
+##   haze_color / outer_sea_color —— 昼夜装置将雾色同步至天际线，外海色按
+##                    时段转为线性 RGB。向量不支持时段偏移，不能单独调色。
+##   船壳、船桨、建筑接触点计数由各自的缓冲区提供。船壳与桨强度是
+##   test_boat_water_contact.gd 的对照开关，正式两套水面都保持 1。
 ## 采样器（贴图）和数组（4 条波、8 圈涟漪、32 个尾迹点）同样不进：
 ## 前者要在资源里换图，后者的每个分量在着色器里是整体参与运算的。
 
@@ -54,6 +58,32 @@ const GROUPS := [
 			{"key": "refraction_strength", "label": "折射强度", "kind": "float",
 				"min": 0.0, "max": 80.0, "step": 0.5,
 				"hint": "水下物体随波扭动的像素量。水下物体边缘出现撕裂时调小。"},
+		],
+	},
+	{
+		"name": "atmosphere",
+		"label": "外海与海雾",
+		"note": "外海渐变按世界坐标计算。海雾按视距计算，雾色跟随天空。",
+		"rows": [
+			{"key": "outer_sea_enabled", "label": "外海渐变", "kind": "bool"},
+			{"key": "outer_sea_center", "label": "近海中心", "kind": "vec2",
+				"min": -2000.0, "max": 2000.0, "step": 1.0, "unit": "m",
+				"fmt": "%.0f", "sub": ["X", "Z"],
+				"hint": "只移动水色渐变的中心，海域边界与船只航程保持原位。"},
+			{"key": "outer_sea_radius", "label": "近海半径", "kind": "float",
+				"min": 0.0, "max": 1000.0, "step": 5.0, "unit": "m"},
+			{"key": "outer_sea_transition", "label": "渐变宽度", "kind": "float",
+				"min": 10.0, "max": 600.0, "step": 5.0, "unit": "m"},
+			{"key": "outer_sea_strength", "label": "外海色强度", "kind": "float",
+				"min": 0.0, "max": 1.0, "step": 0.01},
+			{"key": "haze_enabled", "label": "水面远雾", "kind": "bool"},
+			{"key": "haze_start", "label": "起雾距离", "kind": "float",
+				"min": 0.0, "max": 1200.0, "step": 5.0, "unit": "m"},
+			{"key": "haze_falloff", "label": "雾化距离", "kind": "float",
+				"min": 1.0, "max": 1600.0, "step": 5.0, "unit": "m",
+				"hint": "从起雾处向远方看，距离越短，海面消失得越快。"},
+			{"key": "haze_strength", "label": "远雾强度", "kind": "float",
+				"min": 0.0, "max": 1.0, "step": 0.01},
 		],
 	},
 	{

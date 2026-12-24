@@ -34,7 +34,8 @@ shader_type spatial;
 global uniform float world_daylight;
 #include "res://shaders/ocean_night.gdshaderinc"
 #include "res://shaders/submerged_caustic_light.gdshaderinc"
-render_mode blend_mix, depth_draw_never, cull_disabled;
+// Keep the closest wave at grazing angles, including its foam. Later rain tests this depth.
+render_mode blend_mix, depth_draw_always, cull_disabled;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
@@ -296,6 +297,8 @@ vec3 view_position(vec2 uv, float raw, mat4 inverse_projection) {
 	return v.xyz / v.w;
 }
 
+#include "res://shaders/storm_reflection.gdshaderinc"
+
 // One anisotropic ripple layer: ridges run across `wind`, amplitude in metres.
 void add_ripple(vec2 p, vec2 wind, float along_k, float across_k, float speed, float amp, float fade, inout vec2 slope) {
 	vec2 across = vec2(-wind.y, wind.x);
@@ -412,6 +415,8 @@ void vertex() {
 	v_sun_dir = normalize(sun_direction + vec3(0.0, 0.000001, 0.0));
 }
 
+#include "res://shaders/whale_water.gdshaderinc"
+
 void fragment() {
 	vec2 p = v_world.xz;
 	vec3 wave = ocean_sample(p);
@@ -480,6 +485,7 @@ void fragment() {
 	// Axial path length, used for the refraction taper and the absorption.
 	float thickness = clamp(-bed_view.z - water_depth, 0.0, 45.0);
 	vec3 bed_world = (INV_VIEW_MATRIX * vec4(bed_view, 1.0)).xyz;
+	vec2 whale = whale_column(bed_world, v_world.y - bed_world.y, length(bed_view - VERTEX));
 
 	// Refraction fades out at the waterline and again once the bed is too far to
 	// resolve; the browser tapers it over exactly this range.
@@ -488,7 +494,7 @@ void fragment() {
 	vec2 refract_uv = clamp(SCREEN_UV + view_slope * (refraction_strength / VIEWPORT_SIZE) * refract_fade, vec2(0.001), vec2(0.999));
 	vec3 ref_view = view_position(refract_uv, textureLod(depth_tex, refract_uv, 0.0).r, INV_PROJECTION_MATRIX);
 	if (-ref_view.z < water_depth + 0.08) refract_uv = SCREEN_UV;
-	vec3 submerged = textureLod(screen_tex, refract_uv, 0.0).rgb;
+	vec3 submerged = textureLod(screen_tex, refract_uv, whale.y).rgb;
 
 	// ---- body: bed seen through water, then the deep colour -----------------
 	//
@@ -497,7 +503,7 @@ void fragment() {
 	// package's model turns the surface opaque exactly when the player is looking
 	// across it — which would hide the drowned city this game is about. Vertical
 	// depth keeps a shallow shelf readable from any angle, which is the project's
-	// established look; the axial length still drives absorption and refraction.
+	// established look; whale_column restores the longer optical path for passing whales.
 	// True vertical depth of the geometry under this pixel. Kept separately
 	// because `vertical_depth` below gets inflated for open sea, and the caustics
 	// fade must use the real depth or it would light up the empty ocean floor.
@@ -515,7 +521,8 @@ void fragment() {
 	// is still there, it just no longer has a step across it.
 	float open_sea = smoothstep(26.0, 44.0, thickness);
 	vertical_depth = mix(vertical_depth, 60.0, open_sea);
-	float depth_amount = vertical_depth / max(depth_half_distance, 0.001);
+	float optical_depth = vertical_depth + whale.x;
+	float depth_amount = optical_depth / max(depth_half_distance, 0.001);
 	float depth_blend = 1.0 - exp2(-depth_amount);
 	float body_opacity = clamp(depth_amount, 0.0, 1.0);
 	float clear_view = 1.0 - smoothstep(0.15, 0.85, grazing) * view_occlusion_strength;
@@ -537,7 +544,7 @@ void fragment() {
 		caustic_term = mark * caustics_strength * depth_band * on_geometry;
 	}
 
-	vec3 bed = submerged * exp(-vertical_depth * absorption);
+	vec3 bed = submerged * exp(-optical_depth * absorption);
 	// 以世界中心（outer_sea_center）往外半径 outer_sea_radius（200m）之外，
 	// 深水体色平滑过渡为参考图的深海钴蓝（内圈 200m 保持原家园清透水色不变）。
 	float outer_sea_mask = 0.0;
@@ -562,7 +569,7 @@ void fragment() {
 	// ---- sky and sun, screen-blended so they cannot wash the body out -------
 	// Resolve the sky on short offshore facets as well as long crests. Keep
 	// the authored harbour curve and taper small facets before the horizon.
-	float offshore = outer_sea_mask * smoothstep(3.0, 11.0, vertical_depth);
+	float offshore = outer_sea_mask * smoothstep(3.0, 11.0, optical_depth);
 	float close_sea = offshore * (1.0 - smoothstep(78.0, 230.0, view_dist));
 	vec3 facet = normalize(vec3(normal.xz * (1.0 + close_sea * 0.84 * (1.0-developed)), normal.y)).xzy;
 	float surface_grazing = 1.0 - clamp(dot(facet, to_eye), 0.0, 1.0);
@@ -676,8 +683,13 @@ void fragment() {
 		clamp(contact * contact_foam_strength * contact_foam_color.a, 0.0, 1.0));
 
 	// ---- remaining foam: swell tops, thin solids, boat wake ---------------
-	float foam = max(crest_foam(p, shore_d, view_dist, wave.x) * (1.0 - developed),
-		contact_edge(p, thickness, view_dist));
+	float rim = contact_edge(p, thickness, view_dist);
+	if (rim > 0. && (whale_track_a.zw != vec2(0.) || whale_track_b.zw != vec2(0.))) {
+		float animal = max(near_whale(p,whale_track_a),near_whale(p,whale_track_b));
+		float flecks = smoothstep(.5,.86,noise(p*2.7+u_time*.37));
+		rim *= mix(1.,.075+.36*flecks,animal);
+	}
+	float foam = max(crest_foam(p, shore_d, view_dist, wave.x) * (1.0 - developed),rim);
 	float rain_and_caps = max(rain_rim, breaking_caps(p, wave, shore_d, view_dist));
 	foam = max(foam, rain_and_caps);
 	vec3 trail = wake_profile(p);
@@ -720,7 +732,7 @@ void fragment() {
 
 	// Keep the approved daytime emission. At night the actual scene lights
 	// illuminate the water albedo and its world-space optical normal.
-	float night_depth = 1.0 - exp(-vertical_depth / max(night_depth_distance, 0.01));
+	float night_depth = 1.0 - exp(-optical_depth / max(night_depth_distance, 0.01));
 	ALBEDO = mix(night_albedo, night_deep_albedo, night_depth) * world_night;
 	ALBEDO=mix(ALBEDO,vec3(.72,.84,.88)*world_night,max(vessel_mask,rain_and_caps)*.72*world_night);
 	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
@@ -730,6 +742,11 @@ void fragment() {
 	// an animated dither boils in motion and reads as grain.
 	float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 	emission += (ign - 0.5) * 0.0045 * dither_strength;
+	emission = weather_exposure(emission, view_dist, max(vessel_mask,rain_and_caps), wave);
+	if (sea_spectrum[8].x > 0.001) {
+		emission = storm_reflection(emission, v_world, normal, to_eye, max(vessel_mask,rain_and_caps),
+			VIEW_MATRIX, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
+	}
 	EMISSION = emission * world_daylight * (1.0 - world_night);
 	SPECULAR = 0.5 * world_night;
 	ROUGHNESS = mix(1.0, night_roughness, world_night);

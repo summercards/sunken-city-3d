@@ -5379,7 +5379,7 @@
     {
       "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
       "source": "godot/scenes/underwater/sunroom_region.tscn",
-      "source_sha256": "c2635b7270f7080143affaa04d2be0da37475e16af934ae571ee30e1c76e375d",
+      "source_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
       "manifest": "assets/registry/manifests/scene_components/sea-scene-sunroom-underwater-region.json"
     },
     {
@@ -7759,6 +7759,132 @@
       "manifest": "assets/registry/manifests/home/sea-deco-summer-jellies.json"
     },
     {
+      "asset_id": "SEA-DECO-ANIMAL-FLYING-FISH",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-flying-fish.json"
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-SPERM-WHALE",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-sperm-whale.json"
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-DOLPHIN",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-dolphin.json"
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-SHARK",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-shark.json"
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-SILVER-SHOAL",
+      "source": "godot/src/ambient/silver_shoal.gd",
+      "source_sha256": "6c05a2d2430dd72e158c5ef7d06c26f353db66da597d337ea2eb6fb581404f3e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-silver-shoal.json"
+    },
+    {
+      "asset_id": "SEA-DECO-ANIMAL-STORM-ARMS",
+      "source": "godot/src/ambient/pelagic_models.gd",
+      "source_sha256": "9fb4645eed6a2b806962c6aff30018d4c349caa4ac0cd7a660dbe080e3692b5e",
+      "manifest": "assets/registry/manifests/pelagic/sea-deco-animal-storm-arms.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-BED",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/cottage_bed.blend",
+      "source_sha256": "9296a02fc7ab5ea8539c6af4af22c64007b33bda0adf9d9c88c745855cb2c0fa",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-SOFA",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/cottage_sofa.blend",
+      "source_sha256": "499de1237190913a5005f0755843663a1fe6c1b80c27119776a053b4d4783c2c",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-KITCHEN",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_kitchen/cottage_kitchen.blend",
+      "source_sha256": "6e232b8a0cf173ce520951a6a42876d0d8f9f401bdbfb4b92cf913c18f821d60",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_kitchen/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-LANTERN",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_lantern/cottage_lantern.blend",
+      "source_sha256": "fcab74d9b888047dc438f6e320ae39cf17f03e77200d45a60dca7a0d294130cd",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_lantern/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-SOLAR",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_solar/cottage_solar.blend",
+      "source_sha256": "de0652bb311582ba73781901e4b08ce906d7e14efbd056ab5f6367cd69496822",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_solar/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-PURIFIER",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_purifier/cottage_purifier.blend",
+      "source_sha256": "709f88d84d7acc3262221e7e75d8e81621e500cc6897b72a0b0434e4d80c2e91",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_purifier/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-KIT-COTTAGE-PAINT",
+      "source": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_paint/cottage_paint.blend",
+      "source_sha256": "64520415e64b7d1b7d93c8006bf115f43128d5a82b776a2e7df18909263a1f65",
+      "manifest": "art_source/scenes/cottage_furnishings/v001/component_packages/cottage_paint/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-WINDOW",
+      "source": "art_source/scenes/cottage_facade/v001/components/window/window.blend",
+      "source_sha256": "ea84b90b132c8c21f539710aa2169728db755a003a48dbc9bfcf936b9cd1d439",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/window/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-DOOR",
+      "source": "art_source/scenes/cottage_facade/v001/components/door/door.blend",
+      "source_sha256": "be24ace36101cc89abf1e520bbe46cfa8191a4e2bec36fda7314f10e1bb78519",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/door/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-WALL",
+      "source": "art_source/scenes/cottage_facade/v001/components/wall/wall.blend",
+      "source_sha256": "d78189d3be9e438a0e8449789a028dddf3d2a2a584cb6d59b04dc7a4cfc7487f",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/wall/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-DRAPERY",
+      "source": "art_source/scenes/cottage_facade/v001/components/drapery/drapery.blend",
+      "source_sha256": "8cd6fb913382f3e712852c3821fc49dc169ebee184f9006e18ef987150a1de5b",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/drapery/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-SW",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_sw/thatch_sw.blend",
+      "source_sha256": "1482d9ecee451df567dfede4d362535fb759a53f1922f0b4f7752d4dc9a6ca07",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_sw/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-SE",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_se/thatch_se.blend",
+      "source_sha256": "dd02d3e923e2740305e05b4f993e462385bcb7b7611fd23652136c1e284c39bb",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_se/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-NW",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_nw/thatch_nw.blend",
+      "source_sha256": "8be05286bcb8ec52164cbf6b4cc658551d987d0206747a790446aa10cd649605",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_nw/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-COAST-THATCH-NE",
+      "source": "art_source/scenes/cottage_facade/v001/components/thatch_ne/thatch_ne.blend",
+      "source_sha256": "b494d1fa2c11ceb6531665176d58e7c55a7667f1f5c33b5101c17ac17d22865d",
+      "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_ne/asset_manifest.json"
+    },
+    {
       "asset_id": "UI-FONT-LXGW975YUAN-SC-700",
       "source": "godot/src/ui/fonts/LXGW975YuanSC-700W.ttf",
       "source_sha256": "f392de4cba941f3c44c7770cfed7ac3c658b46b7e3a4b2546fe155010109d403",
@@ -8001,7 +8127,7 @@
     {
       "asset_id": "SEA-CHAR-NPC-XIAOMAN",
       "source": "godot/src/npc/npc_world_presenter.gd",
-      "source_sha256": "623d308bf472c06aeed700f8c6dc7719dea01ea18c95fbb9c8a354a935cd8db0",
+      "source_sha256": "969ad56314b8a397e52395fa669faaa3d360213385d0f77abf38f0db0413723c",
       "manifest": "assets/registry/manifests/home/sea-char-npc-xiaoman.json"
     },
     {

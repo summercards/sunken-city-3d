@@ -2,7 +2,7 @@
 
 [家园设计](../systems/ranch.md) · [资产规范与范围](../../assets/registry/HOME.md) · [路由](../../assets/registry/ledger_index.json)
 
-由 `python3 scripts/check_home_assets.py --sync` 生成，共 137 条主记录。请在域账本维护。编号链接到来源清单，运行列优先打开场景。授权沿用主记录原文，接入状态不代表授权完成。
+由 `python3 scripts/check_home_assets.py --sync` 生成，共 152 条主记录。请在域账本维护。编号链接到来源清单，运行列优先打开场景。授权沿用主记录原文，接入状态不代表授权完成。
 
 ## 木屋、打捞台与种植地格（5）
 
@@ -25,7 +25,7 @@
 | 晨光花 · 四阶段 | [SEA-CROP-FLOWER-SUN](../../assets/registry/manifests/sea-crop-flower-sun.json) | [v001](../../godot/src/crops/flower_view.gd) | [打开](../../godot/scenes/crops/flower_sun.tscn) | source_registered_runtime_visual_pending | project_authored_procedural_source |
 | 珊瑚花 · 四阶段 | [SEA-CROP-FLOWER-CORAL](../../assets/registry/manifests/sea-crop-flower-coral.json) | [v001](../../godot/src/crops/flower_view.gd) | [打开](../../godot/scenes/crops/flower_coral.tscn) | source_registered_runtime_visual_pending | project_authored_procedural_source |
 
-## 拼接建造与旧档构件（33）
+## 拼接建造与旧档构件（40）
 
 | 名称 | AssetID | 源 | 运行 | 接入阶段 | 授权 |
 |---|---|---|---|---|---|
@@ -62,6 +62,26 @@
 | 5米27级连续楼梯 | [SEA-KIT-STAIRS-5M](../../art_source/scenes/ocean_building_kit/v002/component_packages/stairs_5m/asset_manifest.json) | [v003](../../art_source/scenes/ocean_building_kit/v002/component_packages/stairs_5m/stairs_5m.blend) | [打开](../../godot/scenes/buildables/kit/stairs_5m.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
 | 5×5米斜面屋顶 | [SEA-KIT-ROOF-SLOPE-5X5](../../art_source/scenes/ocean_building_kit/v002/component_packages/roof_slope_5x5/asset_manifest.json) | [v003](../../art_source/scenes/ocean_building_kit/v002/component_packages/roof_slope_5x5/roof_slope_5x5.blend) | [打开](../../godot/scenes/buildables/kit/roof_slope_5x5.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
 | 5×5米平顶遮棚 | [SEA-KIT-ROOF-FLAT-5X5](../../art_source/scenes/ocean_building_kit/v002/component_packages/roof_flat_5x5/asset_manifest.json) | [v003](../../art_source/scenes/ocean_building_kit/v002/component_packages/roof_flat_5x5/roof_flat_5x5.blend) | [打开](../../godot/scenes/buildables/kit/roof_flat_5x5.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 亚麻单人床 | [SEA-KIT-COTTAGE-BED](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_bed/cottage_bed.blend) | [打开](../../godot/scenes/buildables/kit/cottage_bed.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 藤编沙发 | [SEA-KIT-COTTAGE-SOFA](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_sofa/cottage_sofa.blend) | [打开](../../godot/scenes/buildables/kit/cottage_sofa.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 海盐厨房 | [SEA-KIT-COTTAGE-KITCHEN](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_kitchen/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_kitchen/cottage_kitchen.blend) | [打开](../../godot/scenes/buildables/kit/cottage_kitchen.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 老船灯 | [SEA-KIT-COTTAGE-LANTERN](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_lantern/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_lantern/cottage_lantern.blend) | [打开](../../godot/scenes/buildables/kit/cottage_lantern.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 太阳能板 | [SEA-KIT-COTTAGE-SOLAR](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_solar/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_solar/cottage_solar.blend) | [打开](../../godot/scenes/buildables/kit/cottage_solar.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 海水净化器 | [SEA-KIT-COTTAGE-PURIFIER](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_purifier/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_purifier/cottage_purifier.blend) | [打开](../../godot/scenes/buildables/kit/cottage_purifier.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+| 海岛油漆桶 | [SEA-KIT-COTTAGE-PAINT](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_paint/asset_manifest.json) | [v001](../../art_source/scenes/cottage_furnishings/v001/component_packages/cottage_paint/cottage_paint.blend) | [打开](../../godot/scenes/buildables/kit/cottage_paint.tscn) | runtime_integrated_verified | project_authored_procedural_geometry |
+
+## 潮汐小筑的门窗与茅顶（8）
+
+| 名称 | AssetID | 源 | 运行 | 接入阶段 | 授权 |
+|---|---|---|---|---|---|
+| 海沫百叶花窗 | [SEA-SCENE-COAST-WINDOW](../../art_source/scenes/cottage_facade/v001/components/window/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/window/window.blend) | [打开](../../godot/scenes/components/cottage_facade/window.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 珊瑚法式门套 | [SEA-SCENE-COAST-DOOR](../../art_source/scenes/cottage_facade/v001/components/door/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/door/door.blend) | [打开](../../godot/scenes/components/cottage_facade/door.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 海松石竖板墙 | [SEA-SCENE-COAST-WALL](../../art_source/scenes/cottage_facade/v001/components/wall/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/wall/wall.blend) | [打开](../../godot/scenes/components/cottage_facade/wall.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 奶油绑带双层帘 | [SEA-SCENE-COAST-DRAPERY](../../art_source/scenes/cottage_facade/v001/components/drapery/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/drapery/drapery.blend) | [打开](../../godot/scenes/components/cottage_facade/drapery.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 麦浪茅顶 · 前左 | [SEA-SCENE-COAST-THATCH-SW](../../art_source/scenes/cottage_facade/v001/components/thatch_sw/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/thatch_sw/thatch_sw.blend) | [打开](../../godot/scenes/components/cottage_facade/thatch_sw.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 麦浪茅顶 · 前右 | [SEA-SCENE-COAST-THATCH-SE](../../art_source/scenes/cottage_facade/v001/components/thatch_se/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/thatch_se/thatch_se.blend) | [打开](../../godot/scenes/components/cottage_facade/thatch_se.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 麦浪茅顶 · 后左 | [SEA-SCENE-COAST-THATCH-NW](../../art_source/scenes/cottage_facade/v001/components/thatch_nw/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/thatch_nw/thatch_nw.blend) | [打开](../../godot/scenes/components/cottage_facade/thatch_nw.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
+| 麦浪茅顶 · 后右 | [SEA-SCENE-COAST-THATCH-NE](../../art_source/scenes/cottage_facade/v001/components/thatch_ne/asset_manifest.json) | [v001](../../art_source/scenes/cottage_facade/v001/components/thatch_ne/thatch_ne.blend) | [打开](../../godot/scenes/components/cottage_facade/thatch_ne.tscn) | runtime_integrated_verified | pending_user_reference_rights_review |
 
 ## 渔场（13）
 

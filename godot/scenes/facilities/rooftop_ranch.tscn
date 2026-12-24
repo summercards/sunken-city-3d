@@ -120,8 +120,20 @@
 
 [ext_resource type="PackedScene" path="res://scenes/components/facilities/rooftop_ranch/v014/submerged_levels.tscn" id="deep"]
 
+[sub_resource type="ConcavePolygonShape3D" id="FrontBridgeFloor"]
+data = PackedVector3Array(-0.81704, 0.332, -0.83, 0.1344, 0.332, 0.83, -0.81704, 0.332, 0.83, -0.81704, 0.332, -0.83, 0.1344, 0.332, -0.83, 0.1344, 0.332, 0.83, 0.1344, 0.332, -0.27, 0.81536, 0.332, 0.83, 0.1344, 0.332, 0.83, 0.1344, 0.332, -0.27, 0.81536, 0.332, -0.27, 0.81536, 0.332, 0.83)
+
+[sub_resource type="BoxShape3D" id="Stop_Divider"]
+size = Vector3(4.68, 4.35, 0.1)
+
+[sub_resource type="BoxShape3D" id="Stop_PierLip"]
+size = Vector3(4.6, 1.1, 0.12)
+
+[sub_resource type="BoxShape3D" id="Stop_HeadCorner"]
+size = Vector3(0.12, 1.1, 0.32)
+
 [sub_resource type="ConcavePolygonShape3D" id="Floor_Pier_Dock_123"]
-data = PackedVector3Array(-2.3, 0.81, -1.36, 2.3, 0.81, 1.35, -2.3, 0.81, 1.35, -2.3, 0.81, -1.36, 2.3, 0.81, -1.36, 2.3, 0.81, 1.35, -1.2, 0.99971, -1.07, 0.14, 0.81, -0.42, -1.2, 0.81, -0.42, -1.2, 0.99971, -1.07, 0.14, 0.99971, -1.07, 0.14, 0.81, -0.42)
+data = PackedVector3Array(-2.3, 0.81, -1.36, 2.3, 0.81, 1.35, -2.3, 0.81, 1.35, -2.3, 0.81, -1.36, 2.3, 0.81, -1.36, 2.3, 0.81, 1.35, -2.31, 0.99971, -1.23, -1.58, 0.81, 0.11, -2.31, 0.99971, 0.11, -2.31, 0.99971, -1.23, -1.58, 0.81, -1.23, -1.58, 0.81, 0.11)
 
 [sub_resource type="ConcavePolygonShape3D" id="Floor_Paving_05_01_162"]
 data = PackedVector3Array(-1.077, 0.2, -1.148, 0.613, 0.2, 1.148, -1.077, 0.2, 1.148, -1.077, 0.2, -1.148, 0.613, 0.2, -1.148, 0.613, 0.2, 1.148)
@@ -365,8 +377,8 @@ metadata/component_key = "rail_section"
 metadata/placement = "Rail Section.006"
 
 [node name="Rail_Section_007_081" parent="Models" instance=ExtResource("rail_section")]
-position = Vector3(14.98, 10.202, 6.6)
-quaternion = Quaternion(0, 0, 0, 1)
+position = Vector3(16.9, 10.202, 4.28)
+quaternion = Quaternion(0, 0.7071068, 0, 0.7071068)
 scale = Vector3(1, 1, 1)
 visible = true
 metadata/component_key = "rail_section"
@@ -588,8 +600,74 @@ visible = true
 metadata/component_key = "rail_pier"
 metadata/placement = "Rail Pier.013"
 
+[node name="FrontRails" type="Node3D" parent="Models"]
+
+[node name="RoofWest" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(13.6550, 10.2, 6.6000)
+scale = Vector3(0.411765, 1, 1)
+
+[node name="RoofEast" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(16.285, 10.2, 6.6000)
+scale = Vector3(0.350588, 1, 1)
+
+[node name="HeadEast" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(15.575, 10.2, 7.3400)
+rotation = Vector3(0, 1.570796327, 0)
+scale = Vector3(0.381176, 1, 1)
+
+[node name="HeadFront" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(15.04, 10.2, 8.1600)
+scale = Vector3(0.263529, 1, 1)
+
+[node name="HeadWest" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(14.5000, 10.2, 6.7500)
+rotation = Vector3(0, 1.570796327, 0)
+scale = Vector3(0.089412, 1, 1)
+
+[node name="TurnBack" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(10.3750, 8.74, 6.8700)
+scale = Vector3(0.195294, 1, 1)
+
+[node name="TurnFront" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(10.3750, 8.74, 9.6300)
+scale = Vector3(0.195294, 1, 1)
+
+[node name="FootFront" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(14.8550, 7.29, 9.6300)
+scale = Vector3(0.185882, 1, 1)
+
+[node name="PierBack" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(17.5050, 7.1, 8.2200)
+scale = Vector3(1.075294, 1, 1)
+
+[node name="PierEast" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(19.7700, 7.1, 9.4300)
+rotation = Vector3(0, 1.570796327, 0)
+scale = Vector3(0.569412, 1, 1)
+
+[node name="PierWest" parent="Models/FrontRails" instance=ExtResource("rail_section")]
+position = Vector3(15.3000, 7.1, 10.1350)
+rotation = Vector3(0, 1.570796327, 0)
+scale = Vector3(0.237647, 1, 1)
+
+[node name="EdgeStops" type="StaticBody3D" parent="Models/FrontRails"]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Divider" type="CollisionShape3D" parent="Models/FrontRails/EdgeStops"]
+position = Vector3(13.03, 8.85, 8.25)
+shape = SubResource("Stop_Divider")
+
+[node name="PierLip" type="CollisionShape3D" parent="Models/FrontRails/EdgeStops"]
+position = Vector3(17.54, 7.43, 10.85)
+shape = SubResource("Stop_PierLip")
+
+[node name="HeadCorner" type="CollisionShape3D" parent="Models/FrontRails/EdgeStops"]
+position = Vector3(14.52, 10.55, 6.79)
+shape = SubResource("Stop_HeadCorner")
+
 [node name="Pier_Dock_123" parent="Models" instance=ExtResource("pier_dock")]
-position = Vector3(18.360001, 6.29, 5.88)
+position = Vector3(17.54, 6.29, 9.53)
 quaternion = Quaternion(0, 0, 0, 1)
 scale = Vector3(1, 1, 1)
 visible = true
@@ -617,20 +695,26 @@ position = Vector3(0, -0.01, 0.95)
 position = Vector3(0, -0.30, 1.45)
 
 [node name="Access_Stairs_124" parent="Models" instance=ExtResource("access_stairs")]
-position = Vector3(18.549999, 7.00871, 2.14)
-quaternion = Quaternion(0, 0, 0, 1)
+position = Vector3(12.5, 7.00871, 8.25)
+quaternion = Quaternion(0, 0.7071068, 0, 0.7071068)
 scale = Vector3(1, 1, 1)
 visible = true
 metadata/component_key = "access_stairs"
 metadata/placement = "Access Stairs"
 
 [node name="Continuous_connector_from_upper_landing_125" parent="Models" instance=ExtResource("upper_stair_bridge")]
-position = Vector3(18.35, 9.867999, 4.46)
+position = Vector3(15.398, 9.867999, 7.35)
 quaternion = Quaternion(0, 0, 0, 1)
 scale = Vector3(1, 1, 1)
 visible = true
 metadata/component_key = "upper_stair_bridge"
 metadata/placement = "Continuous connector from upper landing"
+
+[node name="Visual" parent="Models/Continuous_connector_from_upper_landing_125" index="0"]
+scale = Vector3(0.56, 1, 1)
+
+[node name="Floor" parent="Models/Continuous_connector_from_upper_landing_125/Solid" index="0"]
+shape = SubResource("FrontBridgeFloor")
 
 [node name="Paving_01_01_126" parent="Models" instance=ExtResource("deck_tile_a")]
 position = Vector3(-16.125, 10.36, 5.725)
@@ -4074,6 +4158,8 @@ metadata/visual_only = true
 [node name="west" type="Node3D" parent="Models/RuinVegetation/Regions"]
 
 [editable path="Models/Pier_Dock_123"]
+
+[editable path="Models/Continuous_connector_from_upper_landing_125"]
 
 [editable path="Models/Paving_01_02_127"]
 

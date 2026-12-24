@@ -18,6 +18,8 @@ var _dumpling := -1
 var _lantern := -1
 var _dish := false
 var _water := false
+var _closeup := false
+var _focus := Vector3.ZERO
 var _zoom := 0.0
 var _previewed_day := -1
 var _stamp := Vector2i(-1,-1)
@@ -72,6 +74,7 @@ func _on_time(clock: Dictionary, silent := false) -> void:
 	# display changes seasons early, never the world clock or saved memory.
 	var scene := day.duplicate()
 	scene.season = day.occasion
+	if day.festival_active: scene.trio = Festivals.supper(day).cast
 	if day.preparing:
 		var crew: Array = Festivals.PREPARATIONS[day.occasion][day.prep_index]
 		scene.helpers = [crew[1],crew[3]]
@@ -93,7 +96,7 @@ func _on_time(clock: Dictionary, silent := false) -> void:
 		return
 	if day.preparing:
 		if day.day==_previewed_day or day.hour<9.0: return
-	elif not day.festival_active or day.day==_notified_day or not record.is_empty(): return
+	elif not day.festival_active or day.day==_notified_day or record.get("day",-1)==day.day: return
 	if not _hud.visible or _hud.is_modal() or not _can_visit.call(): return
 	var notice: Dictionary = _hud.toast_snapshot()
 	if notice.text!="" and notice.alpha>0: return
@@ -103,7 +106,11 @@ func _on_time(clock: Dictionary, silent := false) -> void:
 		_hud.toast("%s捎话 · %s\n海岛笔记 → 生活" % [cue[1],cue[0]],5.0)
 		_previewed_day = day.day
 	else:
-		_hud.toast("%s喊你来楼顶 · %s\n海岛笔记 → 生活" % [program.host,program.name],5.0)
+		if record.is_empty():
+			_hud.toast("%s喊你来楼顶 · %s\n海岛笔记 → 生活" % [program.host,program.name],5.0)
+		else:
+			var tonight := Festivals.supper(day)
+			_hud.toast("%s留了个位子 · %s\n海岛笔记 → 生活" % [tonight.cast[0][0],tonight.title],5.0)
 		_notified_day = day.day
 
 func _sea_reminder(day: Dictionary, sea: Dictionary) -> void:
@@ -123,6 +130,8 @@ func sea_invitation() -> Dictionary:
 	if sea.is_empty(): return {}
 	var story: Dictionary = Festivals.WATCH
 	var body: String = story.early[2-sea.days_left] if sea.days_left else story.invite
+	if date.season_day==sea.end:
+		body = "灯伯来借铅笔了。今晚得把最后一条船记上。小满说，屋顶朝里那一边，留给鸟儿睡觉。"
 	var subtitle := "去海边点灯" if sea.active else "今晚七点见"
 	if sea.days_left: subtitle = "明晚见" if sea.days_left==1 else "后天见"
 	elif date.hour>=23: subtitle = "今夜已收灯"
@@ -153,14 +162,14 @@ func invitation() -> Dictionary:
 	elif day.festival_active:
 		if events.attended(day):
 			button = "再坐一会儿"
-			subtitle = "还有个空位"
-			body = program.after
+			var evening := Festivals.supper(day)
+			subtitle = evening.title
+			var tip: Array = evening.cast[0 if day.season=="spring" else 2]
+			body = "%s\n%s说，「%s」" % [evening.note,tip[0],tip[2]]
 			var record := events.memory(day.season)
 			facts[2] = program.answers[record.choice][0]
 			if day.season=="spring":
 				button = "猜个灯谜"
-				subtitle = "灯下有张小纸条"
-				body = "%s出了个新谜面。三晚各有一题，猜错也有热饺子吃。" % Festivals.RIDDLES[day.season_day-1][0]
 				if record.has("dumpling"):
 					facts[1] = "%s · %s" % [["元宝饺","花边饺"][record.dumpling],["金鱼灯","星星灯"][record.lantern]]
 		else:
@@ -205,7 +214,9 @@ func visit(seaward := false) -> void:
 	_lantern = -1
 	_dish = false
 	_zoom = 0.0
-	_water = date.glow and not date.preparing and (not date.festival_active or events.attended(date))
+	_water = date.glow and not date.preparing and not date.festival_active
+	_closeup = date.festival_active and events.attended(date)
+	_focus = feast.camera_target()
 	if not _story.celebrate(self,pages):
 		_visit.clear()
 		return
@@ -215,7 +226,6 @@ func visit(seaward := false) -> void:
 	if date.preparing: _previewed_day = date.day
 	elif date.festival_active:
 		_notified_day = date.day
-		if events.attended(date): feast.respond()
 	if _water: shoal.respond()
 
 # Use the same dialogue page as the camera cue. A reveal/skip is idempotent.
@@ -223,7 +233,7 @@ func stage(page: String, speaker: String) -> void:
 	if _sea_page!="":
 		_sea_page = page
 		return
-	if _visit.preparing: feast.greet(speaker)
+	if _visit.preparing or _visit.festival_active: feast.greet(speaker)
 	_dish = page.begins_with("dumpling") or (page=="tomorrow" and _visit.setup_step==2) or (page=="ask" and _visit.season!="spring")
 
 func frame(camera: Camera3D) -> void:
@@ -235,6 +245,14 @@ func frame(camera: Camera3D) -> void:
 		else:
 			camera.global_position = flotilla.camera_eye()
 			camera.look_at(flotilla.camera_target())
+		return
+	if _closeup:
+		var speed := 1.0-exp(-6.5*camera.get_process_delta_time())
+		if not preload("res://src/ui/cozy_ui.gd").motion_enabled: speed = 1.0
+		_focus = _focus.lerp(feast.speaker_target(),speed)
+		camera.fov = 38
+		camera.global_position = _focus+feast.global_basis*Vector3(.05,1.46,4.3)
+		camera.look_at(_focus)
 		return
 	if _water:
 		camera.fov = 46
@@ -264,10 +282,12 @@ func react(id: String) -> void:
 			feast.respond(choice)
 			_water = _visit.glow
 		"evening": _water = choice==0
-		"riddle": feast.respond()
+		"help","riddle": return
 	if _water: shoal.respond()
 
 func leave(completed: bool) -> void:
+	feast.end_conversation()
+	_closeup = false
 	_sea_page = ""
 	if completed and _answer>=0:
 		events.finish(_clock.call(),_visit.day,_answer,_dumpling,_lantern)

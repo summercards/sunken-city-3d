@@ -900,3 +900,106 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 | SEA-DIVE-R174 | 已接入。现行目录为家园及远海 24 图。历史来源仅用于旧档校验和显式预览。见 offshore-grid、dive-maps 与 home-seabed-keepsakes。 |
 | SEA-DIVE-R175 | 已接入。offshore-grid 核对 24 个参考位、偏位、接缝、旧图拒绝、家园原坐标。dive-transition 验证北向偏位进图与返回，visual-offshore 覆盖南向下潜与回原船。 |
 | SEA-DIVE-R176 | 已搭白盒。visual-offshore 检查浅水入口、特殊地标与游动，visual-dive-atlas 导出 25 图。深层使用检查镜头，装备、奖励与生物仍按 R170–173 规划。 |
+
+<a id="sea-grid-framework"></a>
+## 2026-12-21 · 经纬大格真实构架与阳光房大格区（规划）
+
+[构架规范与格表](../../development/2026-12-21_sea_grid_framework.md) · [设计条款](spec.md#sea-grid-framework)
+
+| 对应设计条款 | 实施状态 | 后续验收 |
+|---|---|---|
+| SEA-DIVE-R177 | 已接入。`dive_grid.gd` 的 `zone_for_cell` 按 50 m 格归属选图，与 `sea_grid.json` 的 6,258 格、29 区逐格比对一致；`offshore-grid` 核对带状样本、斜向三段、外缘与北向跨零。 | 逐格核对接缝、负格、外缘格与各区连通性。 |
+| SEA-DIVE-R178 | 已接入。`dive_grid.gd` 家园登记改为 A1–F6（`Rect2i(0,0,6,6)`）；`offshore-grid` 验 36 格每格入水与原世界 X/Z，`dive-maps`、`home-seabed-keepsakes`、`dive-progression` 通过。 | 场景保持不动；复验 A1–F6 真实入水安全点与返回原船。 |
+| SEA-DIVE-R179 | 已接入。海面 50 m 格归属直接决定外海潜图，场景文件与本地大格占用在 `sea_grid.json` 同步；28 张外海白盒逐一加载和几何核对。 | 扩图时逐大格核对入口窗、地标与回程。 |
+| SEA-DIVE-R180 | 已接入。`ocean.html`、`ocean-square.html`、`grid/grid-map.html` 与 `dive_grid.gd` 口径一致；`check_architecture.py`、`check_placed_positions.py` 通过。 | 复验旧图拒绝、存档与界面无回归。 |
+
+<a id="outer-rings-2000"></a>
+## 2026-12-21 · 外圈海域放大至 2,000 米
+
+[设计条款](spec.md#outer-rings-2000)
+
+| 对应设计条款 | 实施与证据 |
+|---|---|
+| SEA-DIVE-R181（历史，由 R183–R184 取代） | 已接入。`dive_grid.gd` 半径表改为 300/800/1150/1350/2000 与 300/1150/2000；`vessel_catalog.gd` 三级船 range_m=2000；`boat.gd` 巨沟风暴门槛 890→1340、提示阈值 2000；`ocean.html`/`ocean-square.html`/`grid-map.html` 重生成。 |
+| SEA-DIVE-R182（历史，由 R183–R184 取代） | 已接入。`scripts/build_offshore_whiteboxes.py` 水平放大 4/3，经 `create_generation_candidate.py` 工程外生成后逐文件审阅接入 24 张 `offshore/*.tscn`；`offshore_region.gd` LIMIT 180→240。验证：`offshore-grid`、`dive-maps`、`sea-weather`、`fleet-nav`、`dive-transition`、`dive-control`、`dive-progression`、`voyage` 均退出 0。 |
+
+<a id="outer-rings-2200"></a>
+## 2026-12-21 · 外圈 2,200 米与斜向中段过渡
+
+[设计条款](spec.md#outer-rings-2200)
+
+| 对应设计条款 | 实施与证据 |
+|---|---|
+| SEA-DIVE-R183 | 已接入。`dive_grid.gd` 半径表 300/800/1150/1550/2200 与 300/1150/1550/2200；`dive_map_catalog.gd` 登记 28 个外海来源；`weather.json` 与海面环境组新增四个中段。海图 `ocean.html`、`ocean-square.html`、`grid/grid-map.html` 与 50 m 大格格表重生成（6,258 格、29 区）。 |
+| SEA-DIVE-R184 | 已接入。24 张旧白盒重生成并水平放大 22/15，新增 `ne2.tscn`、`se2.tscn`、`sw2.tscn`、`nw2.tscn`，原 NE2/SE2/SW2/NW2 对应改为 NE3/SE3/SW3/NW3。`offshore-grid`、`dive-maps`、`sea-weather`、`fleet-nav`、`wild` 全部退出 0。 |
+
+<a id="blueprint-inspiration-dive-ledger"></a>
+## 2026-12-21 · 海底建筑见闻与取证点（规划）
+
+[设计条款](spec.md#blueprint-inspiration-dive) · [海图关联](ocean_regions.md#blueprint-inspiration)
+
+| 条款 ID | 实施状态与后续核对 |
+|---|---|
+| SEA-DIVE-R185 | 规划，未实现。当前没有残页点、摄影观察点或新场景节点；后续按海图地标核对稳定 ID、落位、可达与不新增潜水路由。 |
+| SEA-DIVE-R186 | 规划，未实现。后续验照片目标可见性、摘要/图片异步、残页 8 格电包/容量/缺氧规则、正常回岸事件与不在水下解锁。 |
+| SEA-DIVE-R187 | 规划，未实现。后续验新点不改变碰撞/通路/鱼群巨兽、接入 R146 分区、不占 R69 资源日配额、重复照片不重复解锁及旧档迁移。 |
+
+<a id="sunroom-seabed-600m-ledger"></a>
+## 2026-12-22 · 阳光房海底直径 600 米扩展与邻近色配色实施
+
+[设计条款](spec.md#sunroom-seabed-600m) · [实施与验收记录](../../development/2026-12-22_sunroom_seabed_600m.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "offshore-grid",
+    "sunroom-underwater",
+    "visual-sunroom-underwater",
+    "sunroom-ambience",
+    "visual-sunroom-seaweed-layout",
+    "sunroom-collision",
+    "visual-tideward",
+    "dive-maps",
+    "underwater-experience",
+    "visual-underwater-experience",
+    "visual-diver-touch",
+    "seabed-materials",
+    "home-seabed-keepsakes",
+    "dive-pickup-spacing",
+    "visual-sunroom-600m"
+  ],
+  "code_paths": [
+    "godot/src/diving/dive_grid.gd",
+    "godot/src/diving/sunroom_region.gd",
+    "godot/src/diving/sunroom_region_collision.gd",
+    "godot/src/diving/outer_reef_landscape.gd",
+    "godot/scenes/underwater/sunroom_region.tscn",
+    "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+    "godot/shaders/tideward.gdshader"
+  ]
+}
+```
+
+| 条款 ID | 实施状态与实机证据 |
+|---|---|
+| SEA-DIVE-R188 | 已接入。dive_grid.gd 放开 r <= 300m 全圆域 1:1 路由至 home_seabed；sunroom_region 扩至 600×600m 并实现内圈 120m 至外圈 150m 径向可游水深下界。offshore-grid、dive-maps、home-seabed-keepsakes、dive-pickup-spacing 全部 exit=0。 |
+| SEA-DIVE-R189 | 已接入。保留内城 423 处手摆与 27 栋室内不变，OuterCity 新增 273 处规划建筑、5 条跨谷/断落高架桥、5 处开阔广场空地及外圈倾斜坍塌带。sunroom-underwater、sunroom-collision、visual-tideward 全部 exit=0。 |
+| SEA-DIVE-R190 | 已接入。atlas.py、weather.py 与 tideward.gdshader 完成邻近色低反差重调并重导全部 75 款 GLB；外圈新增 2,916 处珊瑚/水母/草甸、20 丛巨藻海草（共 61 丛）与 12 条鱼群路线（共 58 路 5,298 尾）。sunroom-ambience、visual-sunroom-seaweed-layout、visual-sunroom-600m 全部 exit=0，正交顶视图、规划顶视图与 33 秒实机验收视频位于 sea-work/sunroom-600-20261222/。 |
+
+
+<a id="blueprint-cultures-dive-ledger"></a>
+## 2026-12-22 · 六地域海底遗迹取证与水下特殊任务（规划）
+
+[设计条款](spec.md#blueprint-cultures-dive)
+
+| 条款 ID | 实施状态与后续核对 |
+|---|---|
+| SEA-DIVE-R191 | 规划，尚未落位。后续按六处地域遗迹逐点建场景/模型，核对不挪动现有白盒地标与规则。 |
+| SEA-DIVE-R192 | 规划，尚未实现。后续核对四个拍摄点、照片摘要/首次日期/可选相对引用、正常回岸与错拍过滤。 |
+| SEA-DIVE-R193 | 规划，尚未实现。后续核对 S4 塔下图书馆任务分段、既有门墙与环廊路线不受破坏、无第二套氧气/路由。 |
+| SEA-DIVE-R194 | 规划，尚未实现。后续核对东/西唐代遗迹分段、不改变 W4 Boss 主动触发与离场规则。 |
+| SEA-DIVE-R195 | 规划，尚未实现。后续核对通路、电包/缺氧、资源配额与重复拍摄幂等。 |
+| SEA-DIVE-R196 | 设计替代已登记：旧 12-21 六图取证点为历史；当前无新场景节点、模型、任务 UI 或资产。 |

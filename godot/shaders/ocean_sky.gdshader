@@ -72,22 +72,10 @@ uniform float cloud_time = 0.0;
 // 运行时风、云、雨、雾及沿海面 XZ 积分的位移。全零即沿用晴天。
 uniform vec4 sea_weather = vec4(0.0);
 uniform vec2 weather_offset = vec2(0.0);
+// Intensity of this flash, event index, and amount of low storm cloud.
+uniform vec3 sea_flash = vec3(0.0);
 
-const float TWO_PI = 6.28318530718;
-
-float hash21(vec2 p) {
-	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-	p3 += dot(p3, p3.yzx + 33.33);
-	return fract((p3.x + p3.y) * p3.z);
-}
-
-float stratus_noise(vec2 p) {
-	vec2 cell = floor(p);
-	vec2 t = fract(p);
-	t = t * t * (3.0 - 2.0 * t);
-	return mix(mix(hash21(cell), hash21(cell + vec2(1.0, 0.0)), t.x),
-		mix(hash21(cell + vec2(0.0, 1.0)), hash21(cell + vec2(1.0)), t.x), t.y);
-}
+#include "res://shaders/storm_sky.gdshaderinc"
 
 // 以水平面投影云底，远层慢、近层快。在地平线压低细节，避免薄云在远处闪烁。
 vec3 stratus(vec3 beneath, vec3 ray, float cover) {
@@ -99,6 +87,10 @@ vec3 stratus(vec3 beneath, vec3 ray, float cover) {
 	float low = stratus_noise(fold * vec2(1.8, 4.4) + high);
 	float detail = stratus_noise(lower * vec2(7.0, 12.0) + low);
 	float density = high * 0.48 + low * 0.36 + detail * 0.16;
+	if (sea_flash.z > 0.0) {
+		float folds = stratus_noise(fold * vec2(3.4, 7.8) + vec2(low, high) * 2.5);
+		density = mix(density, clamp(0.53 + (density - 0.5) * 1.6 + (folds - 0.5) * 0.32, 0.0, 1.0), sea_flash.z);
+	}
 	float storm = max(sea_weather.z, sea_weather.x * sea_weather.y);
 	float opacity = smoothstep(0.70, 1.05, density + cover * 0.72);
 	opacity = mix(opacity, 1.0, storm * 0.86);
@@ -300,8 +292,13 @@ void sky() {
 
 		// ---- 6. 海雾沿海平线向上扩散，色调与水面远雾保持一致。--------------
 		float height = haze_height + 0.055 * sea_weather.z + 0.18 * sea_weather.w;
+		height = mix(height, 0.055, sea_flash.z);
+		height += 0.38 * smoothstep(0.88, 1.0, sea_weather.w) * (1.0 - sea_flash.z);
 		float haze = exp(-max(elev, 0.0) / max(height, 0.004));
 		colour = mix(colour, haze_color, haze * haze_strength);
+		if (sea_flash.x > 0.0 && up > 0.0 && up < 0.72) {
+			colour += distant_lightning(EYEDIR, sea_flash.y, weather_offset) * sea_flash.x;
+		}
 	}
 
 	COLOR = colour;

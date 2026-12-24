@@ -97,6 +97,7 @@ FAMILIES = [
     # 家园外围残楼围挡：水上实体，自己带船阻挡；不是观赏件（水下/观赏应为 visual only）。
     ('SEA-SCENE-SBW-', 'surface', 'part'),
     ('SEA-SCENE-SBR-', 'surface', 'part'),
+    ('SEA-SCENE-COAST-', 'surface', 'part'),
     # 室内房间（SEA-ROOM）：挂在太阳房上的房间壳体与家具。房间是独立空间，
     # 自己带可走面，但「水面阻挡」不属于它 —— 它不接触水面，由宿主建筑负责。
     ('SEA-SCENE-BDR-', 'surface', 'part'),
@@ -128,6 +129,9 @@ KIT_FURNITURE = {
     'SEA-KIT-OIL-LAMP', 'SEA-KIT-LAMP-POST', 'SEA-KIT-WINDMILL', 'SEA-KIT-FLOWER-POT',
     'SEA-KIT-STORAGE-CRATE', 'SEA-KIT-WATER-BARREL', 'SEA-KIT-FLAG', 'SEA-KIT-TABLE',
     'SEA-KIT-STOOL', 'SEA-KIT-WIND-CHIME',
+    'SEA-KIT-COTTAGE-BED', 'SEA-KIT-COTTAGE-SOFA', 'SEA-KIT-COTTAGE-KITCHEN',
+    'SEA-KIT-COTTAGE-LANTERN', 'SEA-KIT-COTTAGE-SOLAR', 'SEA-KIT-COTTAGE-PURIFIER',
+    'SEA-KIT-COTTAGE-PAINT',
 }
 
 

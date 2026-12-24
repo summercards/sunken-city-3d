@@ -570,7 +570,10 @@ func hail_resident(id: String) -> bool:
 	if not check(world.is_modal() and world.panel.session.npc_id == id and daily.active and daily.total == 1,
 		"隔水再谈只读一条日常 " + id): return false
 	var lines: Array = Catalog.dialogue_for(id).daily.filter(func(entry): return entry.id == daily.dialogue_id)
-	check(lines.size() == 1 and (daily.page.text == lines[0].text or daily.page.text in lines[0].variants)
+	# A festival replaces the spoken text while retaining the resident's daily ID.
+	var greeting: String = preload("res://src/npc/season_festivals.gd").greeting(id, main.world_clock.day)
+	check(lines.size() == 1 and (daily.page.text == greeting if not greeting.is_empty()
+			else daily.page.text == lines[0].text or daily.page.text in lines[0].variants)
 		and main.hud.dialogue.line_label.text == daily.page.text and main.hud.dialogue.choice_buttons.is_empty(),
 		"隔水日常为本人正式台词，没有额外入口 " + id)
 	if not await finish_dialogue(): return false

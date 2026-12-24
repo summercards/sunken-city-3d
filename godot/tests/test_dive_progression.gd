@@ -3,7 +3,7 @@ extends "res://tests/test_home_seabed_keepsakes.gd"
 const Session = preload("res://src/diving/dive_session.gd")
 const Danger = preload("res://src/diving/dive_danger.gd")
 const Air = preload("res://src/diving/dive_air.gd")
-const LEGACY_ZONE5 := Vector3(150,1.12,-75)
+const LEGACY_ZONE5 := Vector3(2250,1.12,0)
 var _level := 1
 
 
@@ -180,7 +180,7 @@ func verify_game() -> void:
 	if not await surface(): return
 	_level = 3
 	if not await enter(HOME_ENTRY,"home_seabed",HOME): return
-	_depth(120,Vector2(-65.7,-35.7))
+	_depth(148,Vector2(-65.7,-35.7))
 	if not await surface(): return
 	await _shark()
 	print("[dive-progression] %d checks, %d failures" % [checks, failures])

@@ -35,6 +35,13 @@ var _party := Node3D.new()
 var _guests: Array[Actor] = []
 var _helpers: Array = []
 var _speaker := ""
+var _trio: Array = []
+var _places: Array[int] = []
+var _focus: Actor
+var _shift := 0
+var _until_shift := 1.6
+const CENTER := {"spring":[1,2,3],"summer":[2,3,4],"autumn":[2,3,4],"winter":[1,2,3]}
+const MOTIONS := ["look","listen","signal","write","fold","count","offer"]
 const WORK_PLACES := {"spring":[1,3],"summer":[1,5],"autumn":[1,4],"winter":[1,3]}
 var _tag := Label3D.new()
 var _finery: Array[MeshInstance3D] = []
@@ -102,6 +109,8 @@ func _invite(season: String) -> void:
 		actor.position = Vector3(seat.x,0,seat.y)
 		actor.scale = Vector3.ONE/global_basis.get_scale().y
 		actor.configure(rows[i])
+		for gesture in MOTIONS:
+			actor.register_action("feast_"+gesture,TableGesture.new(gesture),TableGesture.LENGTH)
 		actor.set_grounded_motion(false)
 		actor.set_preview_yaw(seat.z)
 		actor.preview_expression("happy",6.0+i)
@@ -126,23 +135,53 @@ func present_count() -> int:
 		if actor.is_visible_in_tree(): count += 1
 	return count
 
+func _motion(speaker: String) -> String:
+	for role in _trio:
+		if role[0]==speaker: return role[1]
+	return "signal"
+
 func greet(speaker: String) -> void:
 	if _speaker==speaker: return
 	_speaker = speaker
 	for actor in _guests:
 		if actor.visible and actor.display_name==speaker:
+			_focus = actor
 			actor.preview_expression("happy",2.2)
-			actor.celebrate()
+			actor.play_action("feast_"+_motion(speaker))
+			return
 
-func _seat_index(i: int) -> int:
-	if _helpers.is_empty(): return i
-	var index := _helpers.find(_guests[i].display_name)
-	return WORK_PLACES[_season][index] if index>=0 else -1
+func speaker_target() -> Vector3:
+	if not is_instance_valid(_focus): return camera_target()
+	var pos := _focus.position
+	return to_global(Vector3(pos.x*.73,1.02,pos.z*.57))
+
+func end_conversation() -> void:
+	_speaker = ""
+	_focus = null
+	_until_shift = 1.6
+	for actor in _guests: actor.cancel_action("end_feast")
+
+# Keep the authored seats. Bring the three neighbours working together to the
+# middle, swapping the occupants rather than stacking guests on the same spot.
+func _assign_places() -> void:
+	_places.clear()
+	for i in _guests.size():
+		var index := _helpers.find(_guests[i].display_name)
+		if _helpers.is_empty(): _places.append(i)
+		else: _places.append(WORK_PLACES[_season][index] if index>=0 else -1)
+	for j in _trio.size():
+		var guest := _guests.find_custom(func(actor): return actor.display_name==_trio[j][0])
+		if guest<0: continue
+		var seat: int = CENTER[_season][j]
+		var previous := _places.find(seat)
+		if previous>=0: _places[previous] = _places[guest]
+		_places[guest] = seat
 
 func _seat_guests() -> void:
+	_assign_places()
 	for i in _guests.size():
 		var actor := _guests[i]
-		var index := _seat_index(i)
+		var index := _places[i]
 		actor.visible = index>=0
 		actor.process_mode = Node.PROCESS_MODE_INHERIT if actor.visible else Node.PROCESS_MODE_DISABLED
 		if not actor.visible: continue
@@ -157,10 +196,13 @@ func sync(snapshot: Dictionary) -> void:
 	set_process(set_table)
 	var helpers: Array = snapshot.get("helpers",[])
 	var occupied := feast or not helpers.is_empty()
-	var reseat := _party.visible!=occupied or helpers!=_helpers
+	var trio: Array = snapshot.get("trio",[])
+	var reseat := _party.visible!=occupied or helpers!=_helpers or trio!=_trio
 	if reseat:
 		_helpers = helpers
-		_speaker = ""
+		end_conversation()
+		_trio = trio
+		_shift = 0
 		_party.visible = occupied
 		_party.process_mode = Node.PROCESS_MODE_INHERIT if occupied else Node.PROCESS_MODE_DISABLED
 		if occupied: _invite(snapshot.season)
@@ -210,11 +252,6 @@ func _process(delta: float) -> void:
 	_time += delta
 	var pulse := 0.0
 	if _response >= 0:
-		for i in _guests.size():
-			var delay := .04+.072*i
-			if _response < delay and _response+delta >= delay:
-				_guests[i].celebrate()
-				_guests[i].preview_expression("happy",3.0)
 		_response += delta
 		pulse = sin(minf(_response/1.82,1.)*PI)
 		if _response>1.82: _response = -1
@@ -229,10 +266,22 @@ func _process(delta: float) -> void:
 		if _season=="summer" and i!=2: energy *= 1.39
 		light.light_energy = energy
 	if not _party.visible: return
+	if _speaker=="" and not _trio.is_empty():
+		_until_shift -= delta
+		if _until_shift<=0.0:
+			var role: Array = _trio[_shift]
+			for actor in _guests:
+				if actor.display_name==role[0]: actor.play_action("feast_"+role[1])
+			_shift = (_shift+1)%_trio.size()
+			_until_shift = 2.8
 	for i in _guests.size():
 		if not _guests[i].visible: continue
 		var gaze := .17*sin(i*3.1+_time*1.52) + .13*cos(_time*.82+i*3.07)
-		_guests[i].set_preview_yaw(lerpf(SEATS[_season][_seat_index(i)].z+gaze,0.0,absf(pulse)*.83))
+		var facing: float = SEATS[_season][_places[i]].z+gaze
+		if _focus!=null:
+			var dx := _focus.position.x-_guests[i].position.x
+			facing = lerpf(facing,clampf(dx*.5,-1.1,1.1),.7)
+		_guests[i].set_preview_yaw(facing)
 
 func _mark(choice: int) -> void:
 	if _choice==choice: return
@@ -278,3 +327,55 @@ func dish_target() -> Vector3:
 		"summer": return to_global(Vector3(-1.69,.63,.25))
 		"autumn": return to_global(Vector3(1.25,.81,.6))
 	return to_global(Vector3(1.14,.84,.12))
+
+# Pose on the existing Character joints. Each motion returns to rest before
+# playback hands control back to idle. No extra animated rig or guest service.
+class TableGesture extends RefCounted:
+	const LENGTH := 1.85
+	var task: String
+
+	func _init(id: String) -> void:
+		task = id
+
+	func sample(actor, delta: float) -> void:
+		var t := clampf(actor.action_progress()+delta/LENGTH,0.,1.)
+		var lift := sin(PI*t)
+		var beat := sin(2.*TAU*t)*lift
+		actor.body_pivot.rotation.x = .056*lift
+		actor.head_pivot.rotation.x = .18*lift
+		match task:
+			"look":
+				actor.head_pivot.rotation.y = .36*sin(TAU*t)*lift
+				actor.right_arm.rotation.x = -.63*lift
+				actor.right_elbow.rotation.x = -.52*lift
+			"listen":
+				actor.head_pivot.rotation.z = -.29*lift
+				actor.right_arm.rotation.z = .45*lift
+				actor.right_arm.rotation.x = -.65*lift
+				actor.right_elbow.rotation.x = -1.45*lift
+			"signal":
+				actor.head_pivot.rotation.x = -.14*lift
+				actor.right_arm.rotation.x = -1.56*lift
+				actor.right_arm.rotation.z = (.53+.15*sin(TAU*t))*lift
+				actor.right_elbow.rotation.x = -.78*lift
+			"write":
+				actor.right_arm.rotation.x = -.62*lift
+				actor.right_arm.rotation.y = .24*beat
+				actor.right_elbow.rotation.x = -.48*lift
+				actor.left_arm.rotation.x = -.74*lift
+			"fold":
+				actor.left_arm.rotation.x = -.52*lift
+				actor.right_arm.rotation.x = -.52*lift
+				actor.left_elbow.rotation.x = -.67*lift+.22*beat
+				actor.right_elbow.rotation.x = -.67*lift-.22*beat
+			"count":
+				actor.head_pivot.rotation.x += .09*beat
+				actor.right_arm.rotation.x = -.71*lift-.13*beat
+				actor.right_elbow.rotation.x = -.38*lift
+				actor.right_arm.rotation.y = .48*lift*sin(TAU*t)
+			"offer":
+				actor.body_pivot.rotation.x = .13*lift
+				actor.left_arm.rotation.x = -.97*lift
+				actor.right_arm.rotation.x = -.97*lift
+				actor.left_elbow.rotation.x = -.39*lift
+				actor.right_elbow.rotation.x = -.39*lift
