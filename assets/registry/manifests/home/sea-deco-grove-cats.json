@@ -1,21 +1,21 @@
 {
   "asset_id": "SEA-DECO-GROVE-CATS",
-  "source_id": "SEA-DECO-GROVE-CATS-SRC-V001",
+  "source_id": "SEA-DECO-GROVE-CATS-SRC-V002",
   "name": "漂流猫、木筏和避风窝",
   "domain": "scenes",
   "category": "surface_animal_decoration",
   "category_label": "水面动物装饰",
-  "version": "v001",
+  "version": "v002",
   "stage": "runtime_registered_rights_pending",
   "license": "pending_source_and_dependency_rights_review",
   "source": "godot/src/facilities/grove_cats.gd",
-  "source_sha256": "e8791fd8f3f538bb0cc95f63b4a2298880a9e6a6f3c034cbf5de30a8f5016aa5",
+  "source_sha256": "263a29922397dd32940de076d238ac80849abf4b8cc85fe6ae31e73c06f4df98",
   "manifest": "assets/registry/manifests/home/sea-deco-grove-cats.json",
   "runtime_path": "godot/src/facilities/grove_cats.gd",
   "consumer_features": [
     "SEA-RANCH"
   ],
-  "verification": "docs/development/2026-12-20_home_review.md",
+  "verification": "docs/development/2026-12-28_round_home.md",
   "water_layer": "none",
   "water_layer_role": "none",
   "building_class": null,
@@ -28,5 +28,11 @@
   "feature_check": "grove-deck",
   "dependencies": [
     "godot/src/facilities/grove_geometry.gd"
-  ]
+  ],
+  "previous_source": {
+    "version": "v001",
+    "source_id": "SEA-DECO-GROVE-CATS-SRC-V001",
+    "source_sha256": "e8791fd8f3f538bb0cc95f63b4a2298880a9e6a6f3c034cbf5de30a8f5016aa5",
+    "verification": "docs/development/2026-12-20_home_review.md"
+  }
 }

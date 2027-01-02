@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-TRAIN",
+  "name": "橙带轻轨车厢",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/s1_train.blend",
+  "source_sha256": "95cb6e8da6c9f87a86745d4a06142e0186293a01ec900024dbd7ed3fb23ba77e",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_train.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_train.glb",
+  "runtime_sha256": "800002762425e79c652144c80016261781c2a677252088b5a20422a9a873419a",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_train.tscn",
+  "prefab_sha256": "936beb2977b8f8d33419db22f423d3dc99b9b8317a36b98df05c5dc87d3f102d",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_train",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/s1_train.blend",
+      "source_sha256": "d5b9101229401214f66446e133acf0ac2f8f11ac2269a0b4ba96ff63c4f6086c",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_train.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_train.glb",
+      "runtime_sha256": "9e0e3ff925a328407787cbde7bd4121531ac19b5b2115416fba917e559a98e9c",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_train.tscn",
+      "prefab_sha256": "c53bd59e93fec16cc9e1d6751248f032977e6c9d6e6358ba8e2f3c0b12e82cdc",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/s1_train.glb",
+      "runtime_sha256": "800002762425e79c652144c80016261781c2a677252088b5a20422a9a873419a",
+      "triangles": 2980
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/s1_train_lod1.glb",
+      "runtime_sha256": "1eb306e57836160ac249d0f93d6ffdc8e603f55c34a1d1078f6f32a838d43d09",
+      "triangles": 1604
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/s1_train_lod2.glb",
+      "runtime_sha256": "6535a1338401b7deae66c2a194a8f84a8fcfdda96d8509f1cdfa3e3b99990052",
+      "triangles": 1172
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-TRAIN",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2980,
+  "bounds_blender_m": [
+    [
+      -1.881,
+      -9.17,
+      0.0
+    ],
+    [
+      1.881,
+      9.17,
+      4.99
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

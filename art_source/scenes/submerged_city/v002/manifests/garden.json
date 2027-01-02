@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-GARDEN",
+  "name": "层盘珊瑚与鹿角珊瑚",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/garden.blend",
+  "source_sha256": "2444236b7f0cdfc3cf2767a5c40b6dff86e6be4f62b89889aea4332bb338bbb2",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/garden.json",
+  "runtime_path": "godot/assets/models/submerged_city/garden.glb",
+  "runtime_sha256": "e612d70af69e7e57a4bdcd9ed0eb6018f6f9b931287630a061eba192a7d1836b",
+  "prefab": "godot/scenes/underwater/submerged_city/garden.tscn",
+  "prefab_sha256": "b33ba9a4c0340095a2f4da25f1d63034b4f8d834348c640c14d5f85f9456ae2c",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "garden",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/garden.blend",
+      "source_sha256": "726cce9fb26c245fb646dfb2d3d14960024ad979cc9217634771326127a8b624",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/garden.json",
+      "runtime_path": "godot/assets/models/submerged_city/garden.glb",
+      "runtime_sha256": "8a0740234429fc67cb98e3dbbff0327ec87e105471373be8573523b90704cd73",
+      "prefab": "godot/scenes/underwater/submerged_city/garden.tscn",
+      "prefab_sha256": "1bd75fc22dc32c5d1867eb9219c6e6dff38787fff6c51e1f12c4944c1e071ec7",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/garden.glb",
+      "runtime_sha256": "e612d70af69e7e57a4bdcd9ed0eb6018f6f9b931287630a061eba192a7d1836b",
+      "triangles": 2340
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/garden_lod1.glb",
+      "runtime_sha256": "3805ab93da238837dbd7c1765407786c5945febd63a7cf354eea522d3ee450f0",
+      "triangles": 1404
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/garden_lod2.glb",
+      "runtime_sha256": "20311055518aa0fad621adfd79d1b95faaa2b81d4482bc06018388c5ddf39057",
+      "triangles": 744
+    }
+  ],
+  "lod_range_m": [
+    22,
+    50
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-GARDEN",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2340,
+  "bounds_blender_m": [
+    [
+      -2.7164,
+      -1.9465,
+      0.0
+    ],
+    [
+      2.7164,
+      1.9465,
+      3.4574
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-TERMINAL",
+  "name": "客运码头候船楼",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_terminal.blend",
+  "source_sha256": "61ef1eb68e2135e1d6d54fb646ee1cf69d05893bb92c511ced294a1f8e8f294c",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_terminal.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+  "runtime_sha256": "d3ecc5b42de27024f9e0ac0d73f4db9dc95c8c6a88ba8d95b262ebb09700fa33",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_terminal.tscn",
+  "prefab_sha256": "9ff919984ae0b6b23097d902688df25e8d4bd2bee74ba92ae4160246146d3538",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_terminal",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-TERMINAL",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 3264,
+  "bounds_blender_m": [
+    [
+      -16.5,
+      -15.6,
+      0.0
+    ],
+    [
+      16.5,
+      15.5,
+      13.11
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

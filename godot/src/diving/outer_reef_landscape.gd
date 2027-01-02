@@ -19,8 +19,12 @@ func _ready() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	if not parsed is Dictionary:
 		return
-	var data := parsed as Dictionary
+	populate(parsed)
 
+
+## Each district owns its placements. All use the same meshes, material
+## ordering (INSTANCE_CUSTOM.x) and visibility chunks as the home seabed.
+func populate(data: Dictionary) -> void:
 	_shelf_material = ShaderMaterial.new()
 	_shelf_material.shader = preload("res://shaders/lagoon_reef.gdshader")
 	MATERIAL_LIB.register_external(_shelf_material)
@@ -41,6 +45,12 @@ func _ready() -> void:
 		"meadow": _spawn_group(data.get("meadow", {}), preload("res://assets/models/underwater/meadow.glb"),
 			_meadow_material, ["MeadowGrass", "MeadowFan", "MeadowKelp", "MeadowReef"], 64.0, 86.0, false),
 	}
+
+func _exit_tree() -> void:
+	for material in [_shelf_material, _reef_material, _meadow_material]:
+		if material != null:
+			MATERIAL_LIB.unregister_external(material)
+
 
 func _spawn_group(group_data: Dictionary, packed: PackedScene, mat: ShaderMaterial, types: Array, cell_m: float, vis_end: float, cast_shadows: bool) -> int:
 	var source := packed.instantiate()

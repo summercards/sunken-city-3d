@@ -118,9 +118,9 @@ func _run() -> void:
 	main.hud.hide()
 	await _watch(3)
 	print("Tour starts ",frames)
-	_place(Vector3(-17,6,23),Vector3(-7,-1,8))
+	_place(garden.deck.transform*Vector3(-17,6,23),garden.deck.transform*Vector3(-7,-1,8))
 	await _shot(82)
-	_place(Vector3(-8.7,-.68,10.95),Vector3(-9,-1.24,8.24))
+	_place(garden.deck.transform*Vector3(-8.7,-.68,10.95),garden.deck.transform*Vector3(-9,-1.24,8.24))
 	await _shot(64)
 	_place(garden.ROOT+Vector3(-2.9,1.55,4.15),garden.ROOT+Vector3.UP*.84)
 	await _shot(62)
@@ -302,11 +302,11 @@ func _blue_cloth() -> void:
 	var porch = garden.porch
 	var vine = garden.trellis
 	if not _check(porch.blanket and not porch.table and garden.stage==1,"a blanket in the breeze"): return
-	await _porch_cut("steps",Vector3(-10,4.7,25),Vector3(-5,-.3,5),Vector3(3,-.85,-2),65)
+	await _porch_cut("steps",garden.deck.transform*Vector3(-10,4.7,25),garden.deck.transform*Vector3(-5,-.3,5),Vector3(3,-.85,-2),65)
 	await _porch_cut("cloth",porch.shot_eye("line"),porch.shot_target("line"),Vector3(-.8,-.14,-.33),78)
 	if not _send_to_roof(2): return
 	await _mornings(2)
-	var bed: Vector3 = garden.cats.BED
+	var bed: Vector3 = garden.cats.transform*garden.cats.BED
 	if not _check(garden.stage==2 and porch.blanket,"arrival day"): return
 	await _porch_cut("cats arrive",bed+Vector3(.42,.94,2.51),bed+Vector3(0,.46,.14),Vector3(-.24,0,-.2),58)
 	if not _send_to_roof(3): return

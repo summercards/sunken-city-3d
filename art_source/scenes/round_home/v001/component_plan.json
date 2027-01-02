@@ -1,0 +1,321 @@
+{
+  "asset_id": "SEA-SCENE-ORF7-ROUND",
+  "version": "v001",
+  "building_class": "above_water",
+  "inputs": {
+    "roots.jpg": "c2707b32d7e4cf507726fa676299aa7894e484dc62867916af368c678d8cb0cc",
+    "stage0.jpg": "a161e75be10b24f1ee5e4e6b31798311469fa7ed2c2cc38a8823d825668db9f5",
+    "stage1.jpg": "48cf0f6975a52ffb993581f1fe55ae217a9615b628411c8dc2554fb9c4c1709f",
+    "stage2.jpg": "a7bee105b98b7f01f0dab4a9f630599aede22e9e6dc62bf8f10835d1abe098ec",
+    "stage3.jpg": "b425817873341f62d9fff6aec875f578086deff4be29c44e75e5457fda1f7e08",
+    "stage4.jpg": "3444f4940f9ee4d4d4e8efdacffe2a38bf3ea9d08dfd7ab44fbca303cd7b005f",
+    "stage5.jpg": "a072c2fd8e73e611ed6ede82102f756345b64fa5bc70a30dc47489874e1e4bb5",
+    "stage6.jpg": "8a6fa662ac1ae113f705440c4d30e68f83749ed7eb7ba6d31b82f1ca0fa18b21",
+    "stage7.jpg": "ac62abdc8d1f62450f171d43be4a6bf4f7e23ae12ae0d8019903772109febe9a"
+  },
+  "stages": [
+    "旧楼",
+    "缺砖",
+    "新芽",
+    "扎根",
+    "漂流猫",
+    "海鸟",
+    "雏鸟",
+    "归巢"
+  ],
+  "basis": "Blender X,-Z,Y from Models local XYZ. metres. front -Y. preserve Main transform",
+  "stylized_form": "R17.40 cylindrical high rise. South balcony follows original 16x6 repair grid. Weathered salt, algae, boarded glass. No sand.",
+  "visual_priorities": [
+    "roof 10.20, tide 6.862, rear rim 17.14, western terrace 10.56",
+    "retained east return stair and west cat refuge",
+    "one missing tile over old soil",
+    "main shells separated from vines, back rail, glass and services"
+  ],
+  "atlas": {
+    "model": "gemini-nano-banana-3",
+    "source": "maps/swatch.jpg",
+    "hash": "b79a714112c4f4a94367896b8c8a2e890ddd93c7c326eb644119504c20bbc719",
+    "grid": 4,
+    "pad": 10,
+    "commercial_review": "pending",
+    "standard": "海上整屋制作流程 · 1024 PBR"
+  },
+  "components": [
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-STOREY",
+      "family": "Storey",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "underwater"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-DRUM",
+      "family": "Drum",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-APRON",
+      "family": "Apron",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-REARPAVING",
+      "family": "RearPaving",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.2,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-GUARD",
+      "family": "Guard",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-GLAZING",
+      "family": "Glazing",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-IRONWORK",
+      "family": "Ironwork",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-REPAIR",
+      "family": "Repair",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-WIND",
+      "family": "Wind",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-RAINTANK",
+      "family": "RainTank",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-PAVILION",
+      "family": "Pavilion",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-DOME",
+      "family": "Dome",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-DOMEGLASS",
+      "family": "DomeGlass",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-DECK",
+      "family": "Deck",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.2,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-TRELLIS",
+      "family": "Trellis",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-SOLAR",
+      "family": "Solar",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-SALTGARDEN",
+      "family": "SaltGarden",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-GREENROOF",
+      "family": "GreenRoof",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-MEADOW",
+      "family": "Meadow",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-IVY",
+      "family": "Ivy",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-FLOWERS",
+      "family": "Flowers",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-TREE",
+      "family": "Tree",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-ANIMALS",
+      "family": "Animals",
+      "front_axis": "-Y",
+      "origin": "bottom_center",
+      "bevel": {
+        "segments": 1,
+        "radius_m": 0.025
+      },
+      "thickness_m": 0.16,
+      "building_class": "above_water"
+    }
+  ]
+}

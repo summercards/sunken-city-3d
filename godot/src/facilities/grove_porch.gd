@@ -1,6 +1,7 @@
 extends Node3D
 ## F04–07 face the little wooden landing. The counter rests on the back rail,
 ## leaving the cats' route and the open edge of the landing clear.
+const Deck := preload("res://src/facilities/grove_deck.gd")
 const Shape := preload("res://src/facilities/grove_geometry.gd")
 const Breeze := preload("res://src/facilities/grove_foliage.gdshader")
 const BLUE := Color("388cb0")
@@ -66,14 +67,14 @@ func observe(life: Dictionary) -> void:
 	_light()
 
 func shot_target(subject := "") -> Vector3:
-	if subject == "windows": return Vector3(3.5,-1.14,7)
-	if subject == "table" or (subject.is_empty() and table): return BOARD+Vector3(0,.095,.07)
-	return LINE+Vector3(0,-.68,0)
+	if subject == "windows": return Vector3(1.2,-1.62,20.1)
+	if subject == "table" or (subject.is_empty() and table): return transform * (BOARD+Vector3(0,.095,.07))
+	return transform * (LINE+Vector3(0,-.68,0))
 
 func shot_eye(subject := "") -> Vector3:
-	if subject == "windows": return Vector3(-.5,1.7,21)
-	if subject == "table" or (subject.is_empty() and table): return BOARD+Vector3(-.76,1.19,2.06)
-	return LINE+Vector3(.96,.19,3.43)
+	if subject == "windows": return Vector3(1.1,2.6,35)
+	if subject == "table" or (subject.is_empty() and table): return transform * (BOARD+Vector3(-.76,1.19,2.06))
+	return transform * (LINE+Vector3(.96,.19,3.43))
 
 func _piece(id: String, g: Shape, paint: Material) -> MeshInstance3D:
 	var piece := MeshInstance3D.new()
@@ -125,8 +126,10 @@ func _rope(x: float) -> Vector3:
 func _line(g: Shape, stage: int) -> void:
 	for x in [-2.14,2.14]:
 		var tip := _rope(x)
-		g._tube([tip+Vector3(0,0,-.61),tip],[.063,.053],WOOD)
-		g._tube([tip+Vector3(0,-.29,-.54),tip],[.036,.036],HONEY)
+		var foot := Vector3(-5.26,Deck.MID,7.09) if x<0 else Vector3(0,Deck.LOW,7.21)
+		var hook := Vector3(foot.x,tip.y,foot.z)
+		g._tube([foot,hook,tip],[.077,.063,.053],WOOD)
+		g._tube([hook-Vector3.UP*.41,tip],[.036,.036],HONEY)
 		g._dome(tip,Vector3.ONE*.074,CREAM)
 	for i in 16:
 		g._tube([_rope((i-8)*.2675),_rope((i-7)*.2675)],[.019,.019],HONEY,5)
@@ -166,17 +169,18 @@ func _dry(g: Shape, mid: float, width: float, height: float, tint: Color, patche
 func _lights_in_the_windows(g: Shape) -> void:
 	# Behind the sash rails, in front of the old cracked panes.
 	var glass := Shape.new()
+	var local := transform.affine_inverse()
 	for i in lit_windows:
-		var x: float = [2.14,-2.14,6.42,10.7][i]
-		for side in [-1,1]:
-			var sill := Vector3(x+.81*side,-3.355,6.42)
-			var across := Vector3.RIGHT*.68
-			var up := Vector3.UP*1.785
-			_panel(glass,sill+up-across,sill+up+across,sill+across,sill-across,
-				Color("fff1db") if (i+side)%3 else Color("efa36a"))
-			var brace := sill+Vector3(0,1.14,.036)
-			g._tube([brace-across,brace+across],[.034,.034],WOOD,6)
-			g._tube([sill+Vector3.BACK*.038,sill+up+Vector3.BACK*.038],[.025,.025],WOOD,6)
+		var angle: float = ([0,-1,1,2][i]+.5)*TAU/96.
+		var sill := local * (Deck.CENTER+Vector3(0,-2.84,21.36).rotated(Vector3.UP,angle))
+		var across := local.basis * Vector3.RIGHT.rotated(Vector3.UP,angle)*.56
+		var outward := local.basis * Vector3.BACK.rotated(Vector3.UP,angle)*.038
+		var up := Vector3.UP*1.74
+		_panel(glass,sill+up-across,sill+up+across,sill+across,sill-across,
+			Color("fff1db") if i%3 else Color("efa36a"))
+		var brace := sill+Vector3.UP*1.14+outward
+		g._tube([brace-across,brace+across],[.034,.034],WOOD,6)
+		g._tube([sill+outward,sill+up+outward],[.025,.025],WOOD,6)
 	var pane := _piece("WindowPanes",glass,_window)
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

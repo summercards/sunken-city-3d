@@ -4770,6 +4770,8 @@ func restore_world_state(data: Dictionary) -> void:
 	if building_access!=null and building_access.is_dynamic(GameState.landing_id) and building_access.landing_data(GameState.landing_id).is_empty():
 		GameState.landing_id="main"
 		retired_berth = true
+	if zone_id == "rooftop_ranch":
+		data = _zone_nodes.rooftop_ranch.relocate_v016(data)
 	var pose: Array = data.get("boat",[])
 	if zone_id == "zone5" and GameState.landing_id == "main" and pose.size() == 4:
 		var park := _zone_nodes.zone5.landing_point("main").get_node("BoatPark") as Marker3D
@@ -4905,6 +4907,8 @@ func _exit_tree() -> void:
 	navigation.shape_query = Callable()
 
 func validate_world_state(data: Dictionary, layout: Variant = null, fishery_state: Variant = null, repairs: Array = [], grove_stage := 0, saved_vessel := "") -> String:
+	if data.get("zone") == "rooftop_ranch" and _zone_nodes.has("rooftop_ranch"):
+		data = _zone_nodes.rooftop_ranch.relocate_v016(data)
 	var landing: String=str(data.get("landing","main"))
 	if building_access!=null and building_access.is_dynamic(landing):
 		if str(data.get("zone",""))!="zone5":

@@ -25,12 +25,12 @@ func _run() -> void:
 	main.set_physics_process(false)
 	actor = main.player
 	ranch = main.get_node("World/SeaStructures/rooftop_ranch")
-	_check(ranch.get_meta("asset_id") == "SEA-SCENE-ORF7-ASSEMBLY" and ranch.get_meta("asset_version") == "v014", "official v014 assembly")
+	_check(ranch.get_meta("asset_id") == "SEA-SCENE-ORF7-ASSEMBLY" and ranch.get_meta("asset_version") == "v017", "official v017 assembly")
 	drop = ranch.get_meta("lowered_m")
 	for node: Node3D in ranch.get_node("Models").get_children():
 		if node.has_meta("component_key"):
 			pieces[node.get_meta("placement")] = node
-	_check(pieces.size() == 453, "453 separate placements, with the new shell and furnishings")
+	_check(pieces.size() == 277, "277 retained placements plus the round home")
 	_check(ranch.find_children("*", "*", true, false).all(
 		func(node: Node) -> bool:
 			return not node.name.begins_with("ORF") and not node.scene_file_path.ends_with("ranch_collision.scn") \
@@ -53,7 +53,7 @@ func _run() -> void:
 	await physics_frame
 	if visual:
 		await _shot("01_damaged", Vector3(0, 61.1, 0), Vector3(-26, 26, 37), 40.0)
-		await _shot("02_damaged_access", Vector3(14.8, 60, 8.5), Vector3(3, 10, 18), 12.0)
+		await _shot("02_damaged_access", _stair(Vector3(14.8, 60, 8.5)), Vector3(3, 10, 18), 12.0)
 		await _shot("10_wild_growth_close", Vector3(1, 62.4, -0.3), Vector3(-10, 16, 22), 27.0)
 	var berth: Node3D = ranch.landing_point("main")
 	var park := berth.get_node("BoatPark") as Node3D
@@ -84,16 +84,18 @@ func _run() -> void:
 	_check(actor.global_position.distance_to(stand) < .05, "save above a collapsed tile recovers the berth")
 	var boat_pose := Transform3D(park.global_basis, park.global_position)
 	var contact := KinematicCollision3D.new()
-	_check(main.boat.test_move(boat_pose, -ranch.global_basis.z * 4.0, contact)
+	_check(main.boat.test_move(boat_pose, -berth.global_basis.z * 4.0, contact)
 		and ranch.is_ancestor_of(contact.get_collider()), "hull hits the new waterline structure")
 	_place_actor(stand)
 	var path_points := [
 		Vector3(17.54, 57.35 + drop, 8.97), Vector3(14.91, 57.53 + drop, 8.97),
 		Vector3(10.37, 58.97871 + drop, 8.97), Vector3(10.37, 58.97871 + drop, 7.53),
 		Vector3(15.12, 62.24, 7.53), Vector3(15.12, 62.24, 5.65),
+		Vector3(11.1, 62.24, 8.1), Vector3(11.1, 62.24, 5.65),
 		Vector3(-11.825, 62.60, 5.65),
 		Vector3(-11.825, 62.60, 1.72),
 	]
+	for i in 6: path_points[i] = _stair(path_points[i])
 	filming = visual and OS.get_environment("FRONT_STAIRS")=="1"
 	if filming:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FILM))
@@ -104,8 +106,8 @@ func _run() -> void:
 		var cam := root.get_node("RanchReviewCamera") as Camera3D
 		cam.make_current()
 		cam.size = 12.5
-		cam.position = ranch.to_global(Vector3(18,72,26))
-		cam.look_at(ranch.to_global(Vector3(14.55,59.15,8.5)))
+		cam.position = ranch.to_global(_stair(Vector3(18,72,26)))
+		cam.look_at(ranch.to_global(_stair(Vector3(14.55,59.15,8.5))))
 		await _record(16)
 	for point: Vector3 in path_points:
 		if not await _walk_to(point):
@@ -202,8 +204,9 @@ func _run() -> void:
 			and absf(plant.position.z - planter.position.z) < 0.17, "foliage lands in relocated planter")
 	_check(greenhouse.get_node("Solid").get_child_count() >= 20
 		and greenhouse.get_node("Solid").collision_layer == 8192, "plinth segments engage at completion")
-	for point: Vector3 in [Vector3(1.0, 62.24, 5.65), Vector3(15.12, 62.24, 5.65),
-			Vector3(15.12, 62.24, 7.53)]:
+	for point: Vector3 in [Vector3(1.0, 62.24, 5.65), Vector3(11.1, 62.24, 5.65),
+			Vector3(11.1, 62.24, 8.1), _stair(Vector3(15.12, 62.24, 5.65)),
+			_stair(Vector3(15.12, 62.24, 7.53))]:
 		if not await _walk_to(point):
 			break
 	var before_move: Vector3 = wall.global_position
@@ -214,7 +217,7 @@ func _run() -> void:
 		await _shot("05_finished", Vector3(0, 62.6, 0), Vector3(-26, 30, 36), 41.0)
 		await _shot("06_house", Vector3(-11, 64.5, -1.9), Vector3(-10, 9, 15), 13.0)
 		await _shot("07_main_facade", Vector3(3.0, 59.4, 6.0), Vector3(-11, 8, 24), 34.0)
-		await _shot("08_corner_and_stair", Vector3(15.6, 60.0, 4.1), Vector3(15, 8, 12), 15.0)
+		await _shot("08_corner_and_stair", _stair(Vector3(15.6, 60.0, 4.1)), Vector3(15, 8, 12), 15.0)
 		await _shot("09_greenhouse_paving", Vector3(10.3, 63.4, 1.9), Vector3(-9, 8, 12), 14.0)
 	current_scene = null
 	root.remove_child(main)
@@ -247,30 +250,30 @@ func _verify_assets() -> void:
 					and material.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST, "common palette " + key)
 				if material != null:
 					colors[material.resource_path] = true
-	_check(catalog.size() == 50 and colors.size() == 4, "50 models use four shared material roles")
+	_check(catalog.size() == 42 and colors.size() == 4, "42 retained models use four shared material roles")
 
 func _verify_submerged_levels() -> void:
+	var home := ranch.get_node("Models/RoundHome") as Node3D
+	_check(home.has_node("SurfaceCollision/Roof/Floor") and home.has_node("SurfaceCollision/Hull"),
+		"round house owns separate support and hull shapes")
+	_check(not home.find_children("*", "MeshInstance3D", true, false).is_empty(), "round facade loaded")
 	var extension := ranch.get_node("SubmergedLevels") as Node3D
-	_check(extension.get_child_count() == 7 and extension.get_meta("visual_only"), "seven visual-only storeys")
+	_check(extension.get_child_count() == 20 and extension.get_meta("visual_only"), "twenty visual-only storeys")
 	_check(extension.find_children("*", "CollisionObject3D", true, false).is_empty(), "lower storeys have no physics bodies or triggers")
-	var types := {}
-	var count := 0
-	var highest := -INF
-	for floor_node: Node3D in extension.get_children():
-		var damage := 0
-		for piece: Node3D in floor_node.get_children():
-			count += 1
-			var key: String = piece.get_meta("component_key")
-			types[key] = true
-			if key.ends_with("_broken") or key.ends_with("_open") or key.ends_with("_spalled"):
-				damage += 1
-			_check(piece.get_meta("visual_only") and piece.get_meta("building_class") == "underwater",
-				"submerged module remains a separate visual resource")
-			for mesh: MeshInstance3D in piece.find_children("*", "MeshInstance3D", true, false):
-				var bounds: AABB = mesh.global_transform * mesh.get_aabb()
-				highest = maxf(highest, bounds.end.y)
-		_check(damage >= 7, str(floor_node.name) + " has genuine missing and fractured components")
-	_check(types.size() == 9 and count == 674 and highest < 1.12, "all lower-storey geometry stays submerged")
+	var previous := INF
+	for index in range(1, 21):
+		var storey := extension.get_node("Storey%02d" % index) as Node3D
+		var meshes := storey.find_children("*", "MeshInstance3D", true, false)
+		if storey is MeshInstance3D:
+			meshes.append(storey)
+		_check(not meshes.is_empty(), "round submerged model " + str(index))
+		var highest := -INF
+		for mesh: MeshInstance3D in meshes:
+			var bounds: AABB = mesh.global_transform * mesh.get_aabb()
+			highest = maxf(highest, bounds.end.y)
+		_check(highest < Boat.WATER_LEVEL and highest < previous,
+			"%s stays below water and upper floor at %f" % [storey.name, highest])
+		previous = highest
 
 func _place_actor(point: Vector3) -> void:
 	main.actor_controller.restore_pose({"mode": 0, "player": [point.x, point.y, point.z]})
@@ -285,6 +288,9 @@ func _record(count: int) -> void:
 		var error := root.get_texture().get_image().save_jpg(FILM.path_join("%05d.jpg"%frames),.94)
 		if error!=OK: _check(false,"capture stairs")
 		frames += 1
+
+func _stair(point: Vector3) -> Vector3:
+	return (ranch.get_node("Models/FrontRails") as Node3D).transform * point
 
 func _check_edges() -> void:
 	# Drive the real capsule into exposed edges, including both sides of the
@@ -302,10 +308,10 @@ func _check_edges() -> void:
 		[Vector3(15.12,10.21,7.53),Vector3.BACK],
 		[Vector3(15.12,10.21,7.53),Vector3.RIGHT],
 		[Vector3(15.12,10.21,6.89),Vector3.RIGHT],
-		[Vector3(16.05,10.21,4.55),Vector3.RIGHT]]:
-		var start: Vector3 = probe[0]
+		[Vector3(14.80,10.21,6.79),Vector3.LEFT]]:
+		var start: Vector3 = _stair(probe[0])
 		_place_actor(models.to_global(start))
-		var direction: Vector3 = (models.global_basis*probe[1]).normalized()
+		var direction: Vector3 = ((models.get_node("FrontRails") as Node3D).global_basis*probe[1]).normalized()
 		for tick in 42: actor.move_on_scene(direction*4.8,1./60.)
 		var end := models.to_local(actor.global_position)
 		_check(absf(end.y-start.y)<.08 and start.distance_to(end)<1.0 and actor.is_on_floor(),
@@ -380,7 +386,7 @@ func _shot(name: String, target: Vector3, offset: Vector3, size: float) -> void:
 	for i in 8:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	var output := ProjectSettings.globalize_path("res://outputs/rooftop_ranch_v014")
+	var output := ProjectSettings.globalize_path("res://outputs/rooftop_ranch_v017")
 	DirAccess.make_dir_recursive_absolute(output)
 	_check(root.get_texture().get_image().save_png(output.path_join(name + ".png")) == OK, "render " + name)
 

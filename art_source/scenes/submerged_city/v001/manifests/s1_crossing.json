@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-CROSSING",
+  "name": "钟楼街与缆车路",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_crossing.blend",
+  "source_sha256": "95b2e79bbbb52083af9254c7f572e6213ee81ea75b662fcbc017249acbd692dd",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_crossing.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_crossing.glb",
+  "runtime_sha256": "ccec82f9ee0384eae8539bbce50e2e9f8df41bc9a909f9f863311673b951cb7b",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_crossing.tscn",
+  "prefab_sha256": "399091f5123800380754e3436a177dfda1164ac381a8a16d9068b1326a45a529",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_crossing",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-CROSSING",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 7212,
+  "bounds_blender_m": [
+    [
+      -85.0,
+      -85.0,
+      0.0
+    ],
+    [
+      85.0,
+      85.0,
+      1.86
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

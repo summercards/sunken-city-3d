@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-HANGAR",
+  "name": "货运站与卷帘月台",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_hangar.blend",
+  "source_sha256": "230629ac209b1cc27a60ff478adb379f8676d91e7c764e3f6a3021c1214716e7",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_hangar.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+  "runtime_sha256": "f137a924122d5a068fddc84ebc7a2335dcd15b526a9c3bf9a5771570ad320b01",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_hangar.tscn",
+  "prefab_sha256": "305881444a30dd5dc5382c7268f2568eb8c47dea0226359fbd0e4f2284913013",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_hangar",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-HANGAR",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 5396,
+  "bounds_blender_m": [
+    [
+      -18.45,
+      -12.3,
+      0.0
+    ],
+    [
+      18.45,
+      9.9,
+      13.815
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

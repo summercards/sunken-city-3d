@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-UNDERPASS",
+  "name": "下穿通道与东西向高架",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/e1_underpass.blend",
+  "source_sha256": "18b0a60de6696d6ddcd870d587537eaa2277fe2bdddd4b210aa2a0b5fcc16d6a",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_underpass.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_underpass.glb",
+  "runtime_sha256": "b817a92033d73fe32b4a798c7d511ba754f7040e7df348c5aa126366b2bb8fb3",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_underpass.tscn",
+  "prefab_sha256": "4e2a555e9850cb250f9edba8d7e6eda8ffc25976e0eea8a328a73988d64ac7a1",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_underpass",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-UNDERPASS",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 12608,
+  "bounds_blender_m": [
+    [
+      -84.07,
+      -7.3028,
+      0.0
+    ],
+    [
+      84.07,
+      7.3028,
+      11.32
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

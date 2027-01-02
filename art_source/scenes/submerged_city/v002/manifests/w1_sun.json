@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-SUN",
+  "name": "日轮石页",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/w1_sun.blend",
+  "source_sha256": "bdcca78e32b0612c0f022044ce44620ea940637100c19bac2bb4eedca36cc702",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_sun.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_sun.glb",
+  "runtime_sha256": "e5a454771c2c30b8a254a722a73e90dae8c290fb85933baa4b9a9bd805210f6f",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_sun.tscn",
+  "prefab_sha256": "41f89131257d46d2feb195de5d935e295f32bdd08f017d3cf1a5b6403df4b384",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_sun",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/w1_sun.blend",
+      "source_sha256": "9e64be514b4358d6fd1380d2239853918f49558c27aa3d90dc266a0fc41f155c",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_sun.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_sun.glb",
+      "runtime_sha256": "d853cd9eedca482cde57d8a29bf90c40b743b6486ffe9da5bc33e4807a95ef83",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_sun.tscn",
+      "prefab_sha256": "185b4a14980411f6ae7588636cf1bd08dff255c805c77735cb1067ec8fb5db95",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/w1_sun.glb",
+      "runtime_sha256": "e5a454771c2c30b8a254a722a73e90dae8c290fb85933baa4b9a9bd805210f6f",
+      "triangles": 2292
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/w1_sun_lod1.glb",
+      "runtime_sha256": "dae9e823cbe981cbbde9ca919c3d54cdb587c873fc63855e7c0911e12c084416",
+      "triangles": 1712
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/w1_sun_lod2.glb",
+      "runtime_sha256": "08dd3d83327beb88b9ff53e7b4d2684ecacef2b93f0a8d378e65397129840e96",
+      "triangles": 1448
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-SUN",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2292,
+  "bounds_blender_m": [
+    [
+      -6.49,
+      -6.49,
+      0.0
+    ],
+    [
+      6.49,
+      6.49,
+      16.695
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

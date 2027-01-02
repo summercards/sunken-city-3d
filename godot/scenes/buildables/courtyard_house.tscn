@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/building/courtyard_house.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/courtyard_house/courtyard.scn" id="2"]
+
+[node name="CourtyardHouse" type="Node3D"]
+script = ExtResource("1")
+metadata/water_layer = "surface"
+metadata/water_layer_role = "entity"
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="MoonBounce" type="OmniLight3D" parent="."]
+position = Vector3(7.5, 18.75, 7.5)
+visible = false
+light_color = Color(0.62, 0.76, 1, 1)
+light_energy = 0.19
+light_specular = 0.03
+light_cull_mask = 262144
+omni_range = 35.0
+omni_attenuation = 0.18

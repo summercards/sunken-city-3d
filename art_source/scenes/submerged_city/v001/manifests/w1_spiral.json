@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-SPIRAL",
+  "name": "潮涡石页",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/w1_spiral.blend",
+  "source_sha256": "a5dc38c5fde40e236525dfe8845794915e83667f7d600450d4a88cb697d45bd0",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_spiral.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_spiral.glb",
+  "runtime_sha256": "ba663fdbe28e81efcb7a21fe0aa22efb630d6fa31a8c917d5f1cfe20cc43a096",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_spiral.tscn",
+  "prefab_sha256": "bea9b8c493165c7739cba680551feee8ed720614ae191981434a52f5c5b513ce",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_spiral",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-SPIRAL",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2128,
+  "bounds_blender_m": [
+    [
+      -6.49,
+      -6.49,
+      0.0
+    ],
+    [
+      6.49,
+      6.49,
+      16.465
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

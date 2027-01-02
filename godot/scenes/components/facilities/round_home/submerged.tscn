@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/round_home/SubmergedLevels.scn" id="levels"]
+
+[node name="SubmergedLevels" instance=ExtResource("levels")]
+metadata/asset_id = "SEA-SCENE-ORF7-ROUND-STOREY"
+metadata/visual_only = true
+metadata/building_class = "underwater"

@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-DIAL",
+  "name": "东向站钟",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/s1_dial.blend",
+  "source_sha256": "6f1bd707e7930b0eb4dcfe918b340e7a316e11d3f39f223eb4090cba13547159",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_dial.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_dial.glb",
+  "runtime_sha256": "28e1e4e322a699a43e3bef4f673b95477014657f27ec1407d5bd42346708f324",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_dial.tscn",
+  "prefab_sha256": "4c1bee1ca66298b1431fa6107e54eb3507be2bb96cd2c74880dfe74a70db03b1",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_dial",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/s1_dial.blend",
+      "source_sha256": "a66f61c5b23c21bf1c4aed9c2745b17248d16df900edd1261bf09b278c7b5182",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_dial.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_dial.glb",
+      "runtime_sha256": "df9827ca4a1e39e5fe7b3a104bd91baac34a318412207a462d1dba36a900ed15",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_dial.tscn",
+      "prefab_sha256": "af7354eacf882a0980f39ef95577ea89a8df084222dda1f3cc2093cf8d8a26a1",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/s1_dial.glb",
+      "runtime_sha256": "28e1e4e322a699a43e3bef4f673b95477014657f27ec1407d5bd42346708f324",
+      "triangles": 2392
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/s1_dial_lod1.glb",
+      "runtime_sha256": "924e48498de3296b4192abd9490610158a662b62f34786c03dd4f2c71aa1e50e",
+      "triangles": 1472
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/s1_dial_lod2.glb",
+      "runtime_sha256": "faa08a5e862041222531593f859a2b493c1874be9e26b3614fac79752969875f",
+      "triangles": 444
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-DIAL",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2392,
+  "bounds_blender_m": [
+    [
+      -3.922,
+      -0.7363,
+      0.0
+    ],
+    [
+      3.922,
+      0.7363,
+      7.844
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

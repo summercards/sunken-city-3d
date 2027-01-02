@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-CORNER",
+  "name": "转角便利店与弧角阳台公寓",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_corner.blend",
+  "source_sha256": "e0ec6d1e2487f8eebac06e173f4dbfebd06c2876d29456a0be2d47b6ea8e08da",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_corner.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_corner.glb",
+  "runtime_sha256": "11ce7793d474192d7bb617fcb0a56bb505274a365660f4ed120e75fe6d03025a",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_corner.tscn",
+  "prefab_sha256": "51c66e61696b1705edcb88967b62df65715ec5039046733ade7cae0f0ba77b5c",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_corner",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-CORNER",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 6704,
+  "bounds_blender_m": [
+    [
+      -10.01,
+      -9.5,
+      0.0
+    ],
+    [
+      10.03,
+      9.5,
+      28.07
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

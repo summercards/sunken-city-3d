@@ -15,6 +15,8 @@ shader_type spatial;
 render_mode diffuse_lambert, specular_schlick_ggx, cull_disabled, depth_draw_opaque;
 
 #include "res://shaders/uw_common.gdshaderinc"
+#include "res://shaders/coastal_foliage.gdshaderinc"
+uniform float coastal_wash : hint_range(0.0, 1.0) = 0.0;
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float sway_amplitude : hint_range(0.0, 2.0) = 0.34;
@@ -59,7 +61,7 @@ const float CELL_INSET = 0.03;
 varying vec2 v_atlas_uv;
 varying float v_height;
 varying float v_backlight;
-varying vec3 v_pigment;
+varying vec4 v_pigment;
 
 void vertex() {
 	// UV.y：0 = 根（贴图底部），1 = 尖（贴图顶部）。苔藓的 UV.y 只是四边形的一条边。
@@ -85,7 +87,7 @@ void vertex() {
 	// Patch-scale mineral color, with a smaller variation between individual blades.
 	float band = 0.5 + 0.36 * sin(dot(root.xz, vec2(0.41, 0.19))) + 0.14 * cos(phase);
 	vec3 wash = mix(vec3(0.66, 1.05, 1.64), vec3(1.42, 1.06, 0.76), band);
-	v_pigment = mix(vec3(1.0), wash, upright);
+	v_pigment = vec4(mix(vec3(1.0), wash, upright), band);
 	float t = uw_time() * sway_speed;
 	// 摆动沿世界方向传播：整片海草像被同一股水流推着，但每株有相位差。
 	vec2 flow = normalize(vec2(0.86, 0.5));
@@ -144,7 +146,7 @@ void fragment() {
 	// 翻了会让背光面整片变暗，植株随水流摆动时就会一明一暗地闪。
 	vec3 n_w = normalize(v_normal_w);
 
-	vec3 base = texel.rgb * tint * v_pigment;
+	vec3 base = texel.rgb * tint * v_pigment.rgb;
 	base += upright * smoothstep(0.57, 0.96, v_height) * vec3(0.055, 0.086, 0.022);
 	// 根部压暗：和海床接触处自然过渡。苔藓没有「根」，整片不压。
 	float root_shade = mix(root_darkness, 1.0, smoothstep(0.0, 0.35, v_height));
@@ -159,7 +161,12 @@ void fragment() {
 	// 仍有根暗尖亮的层次，但不再是一截黑。
 	// 苔藓整片一样厚（thin 恒为 1），否则会在四边形上画出一条亮带。
 	float thin = mix(1.0, smoothstep(0.15, 1.0, v_height), upright);
-	vec3 through = base * translucency_tint * translucency * v_backlight * (0.62 + 0.38 * thin);
+	vec3 transmission = translucency_tint;
+	if (coastal_wash > 0.0) {
+		base = coastal_foliage(base, v_pigment.a, coastal_wash);
+		transmission = mix(transmission, vec3(0.66, 0.79, 0.90), coastal_wash);
+	}
+	vec3 through = base * transmission * translucency * v_backlight * (0.62 + 0.38 * thin);
 
 	ALBEDO = base;
 	ROUGHNESS = 0.78;

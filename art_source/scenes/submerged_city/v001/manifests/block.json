@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-BLOCK",
+  "name": "错层街坊",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/block.blend",
+  "source_sha256": "cd214788c5580b9ea73f08b33dbfe6bf921a30c62eaf8c18a387ef011918d982",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/block.json",
+  "runtime_path": "godot/assets/models/submerged_city/block.glb",
+  "runtime_sha256": "a8e58b9a0ac4f29f669a85286908f3b6af9a614cbbdf966d6092f39e6855b8f8",
+  "prefab": "godot/scenes/underwater/submerged_city/block.tscn",
+  "prefab_sha256": "2e84698b13fef0cddf7edd36532895ecac97b867906108a831bd3f5f78ec6db0",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "block",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-BLOCK",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2212,
+  "bounds_blender_m": [
+    [
+      -12.0,
+      -10.225,
+      0.0
+    ],
+    [
+      12.0,
+      10.0,
+      15.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

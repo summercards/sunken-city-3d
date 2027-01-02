@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-KELP",
+  "name": "波叶巨藻",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/kelp.blend",
+  "source_sha256": "cd64994fd6d8eaf5c35a962ff3c43cd6688645e3a77fa25ac837e1af32366548",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/kelp.json",
+  "runtime_path": "godot/assets/models/submerged_city/kelp.glb",
+  "runtime_sha256": "58efaeec9913ddd274fbfc8323d4988ad2a65a832c861f0c4a1321f240e79fb4",
+  "prefab": "godot/scenes/underwater/submerged_city/kelp.tscn",
+  "prefab_sha256": "da3ca15378d7442bd8221689b8ea4b52627d2973e93ca4ff819e35d13704d12e",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "kelp",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-KELP",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1224,
+  "bounds_blender_m": [
+    [
+      -2.7746,
+      -2.2395,
+      -0.08
+    ],
+    [
+      3.2536,
+      1.4495,
+      7.0425
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

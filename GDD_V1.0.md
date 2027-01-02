@@ -1491,3 +1491,43 @@ import及每项exit0、passed=true、completion_marker=true、unexpected_errors=
 ## 2026-12-22 · 顶层牧场正面折返梯
 
 从正面右侧的码头登楼，先向左上行，在转台折返向右，再走进屋顶。原侧面入口封栏。沿用同一泊位身份和整楼手摆位置。见 [SEA-WORLD-R109](docs/features/world/spec.md#front-stairs)。
+
+## 2026-12-27 · 四向近海的沉没街区
+
+[SEA-DIVE-R197～R200](docs/features/dive/spec.md#coastal-city) 依次覆盖石刻滩、钟楼街、双音礁和浮箱湾。海图沿用原有四个扇区，通过滨海公园、城市轨道交通、科研园区与现代港区识别方位。建筑与游线已接入。解谜进度、奖励与存档仍按原规划另行实施。见 [组件登记](docs/features/asset/spec.md#coastal-city) 和 [实测记录](docs/development/2026-12-27_submerged_city.md)。
+
+## 2026-12-27 · 近海街区水下精修
+
+[四区景观鱼与游线](docs/features/dive/spec.md#coastal-lod) 沿用既有鱼库。近海模型增加[近中远三档](docs/features/asset/spec.md#coastal-lod)，潜水员靠近时保留入口、细部和固定碰撞。
+
+## 2026-12-28 · 独立潜水关卡共用阳光房光影
+
+[SEA-DIVE-R203～R204](docs/features/dive/spec.md#underwater-optics) 与 [SEA-ASSET-R121](docs/features/asset/spec.md#underwater-optics) 将[水深与光影制作标准](docs/standards/underwater-lighting.md)列入正式关卡的交付要求。阳光房、W1、S1、E1 和 N1 共用同一套日照衰减、远雾、折射光柱、焦散及头灯。各地可保留自己的水色和现代城市地貌。新增、重制或从白盒转正式的区域须提交同水深实拍与分级模型检查记录。见[四区对照验收](docs/development/2026-12-28_underwater_optics.md)。
+
+## 2026-12-28 · 近海四区复用阳光房海底生态
+
+[SEA-DIVE-R205](docs/features/dive/spec.md#coastal-reef-reuse) 与 [SEA-ASSET-R122](docs/features/asset/spec.md#coastal-reef-reuse) 规定近海关卡先复用阳光房的海草、巨藻、珊瑚和附着物，各区按水深、地形和游线安排落点。见[四区验收](docs/development/2026-12-28_coastal_reef_reuse.md)。
+
+## 2026-12-29 · 独立海底关卡制作与逐栋破损
+
+[SEA-DIVE-R206](docs/features/dive/spec.md#subsea-workflow) 按[海底场景制作流程](docs/standards/海底场景制作流程.md)逐区核对海图、概念、装配、生态、采集和返航。可游与可获得分开签收。[SEA-ASSET-R123](docs/features/asset/spec.md#subsea-damage) 要求沉城逐栋具有大块构造缺口，结构破损 15%–30%，有玻璃另计 30%–80%，详见[验收规范](docs/standards/海底建筑破损验收规范.md)。
+
+## 2026-12-29 · 近海四区的水流与微小生物
+
+[潜水关卡](docs/features/dive/spec.md#coastal-waterlife)与[环境表现](docs/features/ambient/spec.md#coastal-waterlife)按海图区分悬沙、气泡和浮游生物。各区复用阳光房水下光雾，沿石页、街角、礁管、船边设置局部流动。[布置与验收](docs/standards/海底场景制作流程.md#water-effects) · [实测](docs/development/2026-12-29_coastal_waterlife.md)
+
+## 2026-12-29 · 近海草带与珊瑚群
+
+[关卡布置](docs/features/dive/spec.md#reef-spacing)与[植被验收](docs/features/asset/spec.md#reef-spacing)要求小花坛单类成片，草叶摆动时也要露出草带与珊瑚群之间的底面。[四区实测](docs/development/2026-12-29_garden_spacing.md)
+
+## 2026-12-30 · 近海道路塌陷
+
+[四区关卡](docs/features/dive/spec.md#road-collapse)沿主路与支路交错布置完整路段、深陷断口和倾搭残板。[道路模型](docs/features/asset/spec.md#road-collapse)保留标线和路缘的方向，实测可下探的坑口、断边和返程。[实测记录](docs/development/2026-12-30_road_falls.md)
+
+## 2026-12-30 · 近海道路浅沉降
+
+四区道路的景观破坏保留宽断口、大块斜板和错台。浅陷以相邻完好路面为准，替代上一版的深陷要求。仅有明确关卡用途才可设计深坑，并须实测安全退出。[潜水关卡](docs/features/dive/spec.md#road-shallows) · [道路支承](docs/features/asset/spec.md#road-shallows) · [实测记录](docs/development/2026-12-30_road_shallows.md)
+
+## 2026-12-30 · 海底残块与留白
+
+[沉没街区](docs/features/dive/spec.md#road-debris)以主断面和成段留白表现破坏。墙脚和路面上的[残块](docs/features/asset/spec.md#road-debris)按同一破口合计，沿倒向成组摆放。保留连续可辨的道路、交互和回望视线。[复核记录](docs/development/2026-12-30_road_debris.md)

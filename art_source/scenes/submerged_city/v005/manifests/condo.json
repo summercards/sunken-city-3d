@@ -1,0 +1,124 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-CONDO",
+  "name": "海湾高层",
+  "domain": "scenes",
+  "version": "v005",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v005/components/condo.blend",
+  "source_sha256": "840a79cf5767d151abeb954e087085bc74632c52bf5c2913ef994ccb5006589a",
+  "manifest": "art_source/scenes/submerged_city/v005/manifests/condo.json",
+  "runtime_path": "godot/assets/models/submerged_city/condo.glb",
+  "runtime_sha256": "cc6b8feed5e46126db02c399e1ea9c20a6a8700c57ba2a9747e926c390307fc6",
+  "prefab": "godot/scenes/underwater/submerged_city/condo.tscn",
+  "prefab_sha256": "c51edae5b0a1de2bb9407ea164afaa5eb4feed255364e73ce69f2701a328367d",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_city_polish.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "condo",
+  "note": "近海四区建筑结构切面、分组缺窗与檐边附着，三档模型共用近景碰撞。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/condo.blend",
+      "source_sha256": "f64f751945d58ddba5f169193bc9e6f85c13bed5d832f2663d26f99e2924697d",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/condo.json",
+      "runtime_path": "godot/assets/models/submerged_city/condo.glb",
+      "runtime_sha256": "f812766dc4745da33a62cf1832c45cfdf4f0a24f783d5119f4d9de00e5051527",
+      "prefab": "godot/scenes/underwater/submerged_city/condo.tscn",
+      "prefab_sha256": "737c59f7f4cb64948b6240280ccc322b6a8c9e3b0bb42b9b39c071ba3382ab53",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/condo.blend",
+      "source_sha256": "d7aceff285d12e8411ecd738781e7e0b3907498510966121439e8279e0890326",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/condo.json",
+      "runtime_path": "godot/assets/models/submerged_city/condo.glb",
+      "runtime_sha256": "67b725cc7d5c4c3972f2299b68ff551696971dd92e6bc543b1810bde6881de77",
+      "prefab": "godot/scenes/underwater/submerged_city/condo.tscn",
+      "prefab_sha256": "64bbd0fb148e921828500eca4c595c54c4b620399b94c44b4ab3537a6cf12ce0",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/condo.glb",
+          "runtime_sha256": "67b725cc7d5c4c3972f2299b68ff551696971dd92e6bc543b1810bde6881de77",
+          "triangles": 23368
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/condo_lod1.glb",
+          "runtime_sha256": "746d9d01e8e7d253554e94e2f470f14a1d2e846882b72ffd8c4896777f149199",
+          "triangles": 6488
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/condo_lod2.glb",
+          "runtime_sha256": "92321f99dd07f48d8f2a70ca0471e73c614fff9aaaed1918dfd6813e85f503a6",
+          "triangles": 1200
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/condo.glb",
+      "runtime_sha256": "cc6b8feed5e46126db02c399e1ea9c20a6a8700c57ba2a9747e926c390307fc6",
+      "triangles": 7388
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/condo_lod1.glb",
+      "runtime_sha256": "3715837b0517c10f6d45a223b1981ed9492026b64cf3c7278bfa7334d3339015",
+      "triangles": 5444
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/condo_lod2.glb",
+      "runtime_sha256": "dac9ee3820e74f9806f20053381a44ec378afe3c47f374f73bf0c3fbcf41737f",
+      "triangles": 1364
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-CONDO",
+  "component_plan": "art_source/scenes/submerged_city/v005/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 7388,
+  "collision_triangles": 688,
+  "bounds_blender_m": [
+    [
+      -11.427,
+      -8.1125,
+      0.0
+    ],
+    [
+      12.3281,
+      8.1125,
+      43.0
+    ]
+  ]
+}

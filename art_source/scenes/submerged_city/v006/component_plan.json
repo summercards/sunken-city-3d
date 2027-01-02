@@ -1,0 +1,1318 @@
+{
+  "version": "v006",
+  "components": [
+    {
+      "key": "flats",
+      "name": "退台公寓",
+      "asset_id": "SEA-SCENE-SUBCITY-FLATS",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 21080,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          794.12,
+          172.31,
+          21.7
+        ],
+        [
+          1168.81,
+          541.8,
+          46.35
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 9
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 2114,
+      "triangles": 4280,
+      "collision_triangles": 440,
+      "bounds_blender_m": [
+        [
+          -12.0,
+          -9.1125,
+          0.0
+        ],
+        [
+          12.0,
+          9.1125,
+          24.0
+        ]
+      ],
+      "lod_triangles": [
+        4280,
+        3080,
+        804
+      ],
+      "normal": [
+        -0.6314460039138794,
+        0.6188170909881592,
+        0.46727004647254944
+      ],
+      "cut": 16.62426513206482,
+      "pane": 6.9227284766387935,
+      "original_pivot": [
+        0.0,
+        -0.11249971389770508,
+        0.0
+      ]
+    },
+    {
+      "key": "office",
+      "name": "商务楼",
+      "asset_id": "SEA-SCENE-SUBCITY-OFFICE",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 16560,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          635.94,
+          128.03,
+          20.13
+        ],
+        [
+          1348.38,
+          508.03,
+          37.68
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 7
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 2284,
+      "triangles": 4624,
+      "collision_triangles": 448,
+      "bounds_blender_m": [
+        [
+          -9.2201,
+          -9.1125,
+          0.0
+        ],
+        [
+          9.2201,
+          9.1125,
+          32.0
+        ]
+      ],
+      "lod_triangles": [
+        4624,
+        3616,
+        1200
+      ],
+      "normal": [
+        -0.5166242718696594,
+        0.4956800043582916,
+        -0.6981408596038818
+      ],
+      "cut": 18.5504168249321,
+      "pane": 10.179184374923706,
+      "original_pivot": [
+        0.0,
+        -0.11249971389770508,
+        0.0
+      ]
+    },
+    {
+      "key": "shop",
+      "name": "社区店铺",
+      "asset_id": "SEA-SCENE-SUBCITY-SHOP",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 20800,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          320.76,
+          76.86,
+          23.96
+        ],
+        [
+          275.78,
+          104.96,
+          38.06
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 3
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 829,
+      "triangles": 1696,
+      "collision_triangles": 188,
+      "bounds_blender_m": [
+        [
+          -8.0,
+          -6.175,
+          0.0
+        ],
+        [
+          8.0,
+          6.175,
+          9.0
+        ]
+      ],
+      "lod_triangles": [
+        1696,
+        1072,
+        468
+      ],
+      "normal": [
+        -0.5066295862197876,
+        0.7903421521186829,
+        0.3445081114768982
+      ],
+      "cut": 8.767601606960296,
+      "pane": 3.6638150788497925,
+      "original_pivot": [
+        0.0,
+        -0.17500019073486328,
+        0.0
+      ]
+    },
+    {
+      "key": "condo",
+      "name": "海湾高层",
+      "asset_id": "SEA-SCENE-SUBCITY-CONDO",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 27780,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          866.63,
+          212.94,
+          24.57
+        ],
+        [
+          1978.4,
+          1017.52,
+          51.43
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 15
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 3451,
+      "triangles": 6940,
+      "collision_triangles": 688,
+      "bounds_blender_m": [
+        [
+          -11.0,
+          -8.1125,
+          0.0
+        ],
+        [
+          11.0,
+          8.1125,
+          43.0
+        ]
+      ],
+      "lod_triangles": [
+        6940,
+        5264,
+        1364
+      ],
+      "normal": [
+        0.7344012260437012,
+        0.3965766727924347,
+        -0.5508009195327759
+      ],
+      "cut": 17.482474742050172,
+      "pane": 8.479634103889465,
+      "original_pivot": [
+        0.0,
+        -0.11249971389770508,
+        0.0
+      ]
+    },
+    {
+      "key": "block",
+      "name": "错层街坊",
+      "asset_id": "SEA-SCENE-SUBCITY-BLOCK",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 17060,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          724.59,
+          169.42,
+          23.38
+        ],
+        [
+          743.17,
+          412.27,
+          55.47
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 5
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 1217,
+      "triangles": 2444,
+      "collision_triangles": 260,
+      "bounds_blender_m": [
+        [
+          -12.0,
+          -10.1125,
+          0.0
+        ],
+        [
+          12.0,
+          10.1125,
+          15.0
+        ]
+      ],
+      "lod_triangles": [
+        2444,
+        1788,
+        464
+      ],
+      "normal": [
+        0.545666515827179,
+        0.8075864315032959,
+        0.22372326254844666
+      ],
+      "cut": 12.795885858650207,
+      "pane": 4.0307078934860225,
+      "original_pivot": [
+        0.0,
+        -0.11249971389770508,
+        0.0
+      ]
+    },
+    {
+      "key": "w1_gallery",
+      "name": "滨海美术馆与双排架空廊",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-GALLERY",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 79160,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          2771.51,
+          655.67,
+          23.66
+        ],
+        [
+          1605.87,
+          700.13,
+          43.6
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 5
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 4
+        }
+      ],
+      "polygons": 4601,
+      "triangles": 8448,
+      "collision_triangles": 4564,
+      "bounds_blender_m": [
+        [
+          -23.94,
+          -14.4175,
+          0.0
+        ],
+        [
+          23.94,
+          14.4175,
+          26.785
+        ]
+      ],
+      "lod_triangles": [
+        8448,
+        6080,
+        4756
+      ],
+      "normal": [
+        0.5039206147193909,
+        0.8163514137268066,
+        0.2821955382823944
+      ],
+      "cut": 23.54188126098633,
+      "pane": 13.083311972732544,
+      "original_pivot": [
+        0.0,
+        -0.04250001907348633,
+        0.0
+      ]
+    },
+    {
+      "key": "w1_bays",
+      "name": "错层阳台住宅",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-BAYS",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 86440,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          1823.02,
+          470.52,
+          25.81
+        ],
+        [
+          1499.31,
+          736.15,
+          49.1
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 45
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 2
+        }
+      ],
+      "polygons": 3858,
+      "triangles": 7740,
+      "collision_triangles": 2428,
+      "bounds_blender_m": [
+        [
+          -15.22,
+          -9.955,
+          0.0
+        ],
+        [
+          15.22,
+          9.955,
+          33.435
+        ]
+      ],
+      "lod_triangles": [
+        7740,
+        3112,
+        2700
+      ],
+      "normal": [
+        0.6446248888969421,
+        0.6961948871612549,
+        0.3158662021160126
+      ],
+      "cut": 24.074708638305665,
+      "pane": 12.142862854118347,
+      "original_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "key": "w1_slip",
+      "name": "西岸倾斜塔楼",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SLIP",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 158980,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          2504.03,
+          598.7,
+          23.91
+        ],
+        [
+          2370.17,
+          1348.9,
+          56.91
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 68
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 6267,
+      "triangles": 12792,
+      "collision_triangles": 4932,
+      "bounds_blender_m": [
+        [
+          -10.22,
+          -9.955,
+          0.0
+        ],
+        [
+          10.22,
+          9.955,
+          63.87
+        ]
+      ],
+      "lod_triangles": [
+        12792,
+        5924,
+        5084
+      ],
+      "normal": [
+        -0.7105793356895447,
+        0.241596981883049,
+        0.660838782787323
+      ],
+      "cut": 15.514162240142822,
+      "pane": 5.690581021423339,
+      "original_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "key": "s1_library",
+      "name": "市图书馆与退台阅览厅",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LIBRARY",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 80540,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          3722.36,
+          667.64,
+          17.94
+        ],
+        [
+          1889.71,
+          738.34,
+          39.07
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 18
+        }
+      ],
+      "polygons": 3653,
+      "triangles": 7916,
+      "collision_triangles": 3728,
+      "bounds_blender_m": [
+        [
+          -22.0,
+          -29.0,
+          0.0
+        ],
+        [
+          22.0,
+          29.0,
+          27.42
+        ]
+      ],
+      "lod_triangles": [
+        7916,
+        5576,
+        3664
+      ],
+      "normal": [
+        -0.5733790397644043,
+        0.6937886476516724,
+        0.4357680678367615
+      ],
+      "cut": 20.26176684867859,
+      "pane": 10.90998381149292,
+      "original_pivot": [
+        0.0,
+        -4.0,
+        0.0
+      ]
+    },
+    {
+      "key": "s1_station",
+      "name": "钟楼街站与双向扶梯",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STATION",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 69100,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          2359.15,
+          430.29,
+          18.24
+        ],
+        [
+          497.27,
+          181.71,
+          36.54
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 115
+        }
+      ],
+      "polygons": 8065,
+      "triangles": 17128,
+      "collision_triangles": 3988,
+      "bounds_blender_m": [
+        [
+          -14.865,
+          -27.0,
+          0.0
+        ],
+        [
+          16.165,
+          27.0,
+          20.9073
+        ]
+      ],
+      "lod_triangles": [
+        17128,
+        3976,
+        3272
+      ],
+      "normal": [
+        -0.33086714148521423,
+        0.7694584727287292,
+        -0.5463154911994934
+      ],
+      "cut": 21.184599337692262,
+      "pane": 13.780807016010284,
+      "original_pivot": [
+        -0.13499927520751953,
+        0.0,
+        -0.6523323059082031
+      ]
+    },
+    {
+      "key": "s1_clock",
+      "name": "双面站钟与玻璃升降井",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CLOCK",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 28860,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          1378.78,
+          242.48,
+          17.59
+        ],
+        [
+          499.45,
+          205.76,
+          41.2
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 1
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 1569,
+      "triangles": 3864,
+      "collision_triangles": 1088,
+      "bounds_blender_m": [
+        [
+          -6.865,
+          -6.3451,
+          0.0
+        ],
+        [
+          6.865,
+          6.2651,
+          39.675
+        ]
+      ],
+      "lod_triangles": [
+        3864,
+        2744,
+        1272
+      ],
+      "normal": [
+        -0.7812261581420898,
+        0.09374713897705078,
+        -0.617168664932251
+      ],
+      "cut": 7.297498954052925,
+      "pane": 3.5958930827331543,
+      "original_pivot": [
+        -0.00500035285949707,
+        -0.49507999420166016,
+        0.0
+      ]
+    },
+    {
+      "key": "s1_corner",
+      "name": "转角便利店与弧角阳台公寓",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CORNER",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 39520,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          1466.95,
+          349.78,
+          23.84
+        ],
+        [
+          660.64,
+          303.37,
+          45.92
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 1
+        }
+      ],
+      "polygons": 861,
+      "triangles": 2460,
+      "collision_triangles": 2364,
+      "bounds_blender_m": [
+        [
+          -10.02,
+          -9.5,
+          0.0
+        ],
+        [
+          10.02,
+          9.5,
+          28.07
+        ]
+      ],
+      "lod_triangles": [
+        2460,
+        2304,
+        2268
+      ],
+      "normal": [
+        0.4420444071292877,
+        0.627831220626831,
+        0.6406440734863281
+      ],
+      "cut": 17.225796822051407,
+      "pane": 7.1749891616058346,
+      "original_pivot": [
+        0.009999999776482582,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "key": "s1_books",
+      "name": "社区书店",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BOOKS",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 25540,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          564.25,
+          94.84,
+          16.81
+        ],
+        [
+          535.05,
+          216.88,
+          40.53
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 4
+        }
+      ],
+      "polygons": 1411,
+      "triangles": 2920,
+      "collision_triangles": 308,
+      "bounds_blender_m": [
+        [
+          -11.5,
+          -8.1699,
+          0.0
+        ],
+        [
+          11.5,
+          8.1699,
+          11.03
+        ]
+      ],
+      "lod_triangles": [
+        2920,
+        2452,
+        1088
+      ],
+      "normal": [
+        0.5031482577323914,
+        0.7798797488212585,
+        0.3723297119140625
+      ],
+      "cut": 11.472657022590637,
+      "pane": 4.666142163391113,
+      "original_pivot": [
+        0.0,
+        -0.1698756217956543,
+        0.0
+      ]
+    },
+    {
+      "key": "e1_lab",
+      "name": "海洋声学实验楼",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LAB",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 75460,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          1268.55,
+          262.39,
+          20.68
+        ],
+        [
+          1051.85,
+          479.05,
+          45.54
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 19
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 3170,
+      "triangles": 6692,
+      "collision_triangles": 916,
+      "bounds_blender_m": [
+        [
+          -12.5,
+          -11.78,
+          0.0
+        ],
+        [
+          12.5,
+          11.78,
+          24.72
+        ]
+      ],
+      "lod_triangles": [
+        6692,
+        4340,
+        2112
+      ],
+      "normal": [
+        -0.5214490294456482,
+        0.7091706991195679,
+        0.47451862692832947
+      ],
+      "cut": 18.247848642582895,
+      "pane": 7.686029148812294,
+      "original_pivot": [
+        0.0,
+        -1.7800002098083496,
+        0.0
+      ]
+    },
+    {
+      "key": "e1_parking",
+      "name": "科研区螺旋停车楼",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PARKING",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 77700,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          2326.48,
+          436.21,
+          18.75
+        ],
+        [
+          29.74,
+          15.43,
+          51.89
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 40
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 1
+        }
+      ],
+      "polygons": 7782,
+      "triangles": 12448,
+      "collision_triangles": 4204,
+      "bounds_blender_m": [
+        [
+          -16.2367,
+          -24.455,
+          0.0
+        ],
+        [
+          16.2367,
+          24.455,
+          16.0
+        ]
+      ],
+      "lod_triangles": [
+        12448,
+        7732,
+        6048
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cut": 99.0,
+      "pane": 6.224869904632568,
+      "original_pivot": [
+        0.0,
+        0.5799999833106995,
+        0.0
+      ]
+    },
+    {
+      "key": "n1_hangar",
+      "name": "货运站与卷帘月台",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-HANGAR",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 32980,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          1950.75,
+          376.96,
+          19.32
+        ],
+        [
+          86.4,
+          43.2,
+          50.0
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 6
+        },
+        {
+          "tier": "L0",
+          "radius_m": 0.04,
+          "segments": 3,
+          "boxes": 5
+        }
+      ],
+      "polygons": 1782,
+      "triangles": 3948,
+      "collision_triangles": 1000,
+      "bounds_blender_m": [
+        [
+          -18.45,
+          -11.18,
+          0.0
+        ],
+        [
+          18.0,
+          11.18,
+          13.815
+        ]
+      ],
+      "lod_triangles": [
+        3948,
+        2204,
+        768
+      ],
+      "normal": [
+        0.568834125995636,
+        0.7508610486984253,
+        0.33561211824417114
+      ],
+      "cut": 13.90317183506012,
+      "pane": -2.6499019287872314,
+      "original_pivot": [
+        0.0,
+        -1.2800002098083496,
+        0.0
+      ]
+    },
+    {
+      "key": "n1_terminal",
+      "name": "客运码头候船楼",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TERMINAL",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22320,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ],
+      "surface_estimate_m2": [
+        [
+          1251.22,
+          277.29,
+          22.16
+        ],
+        [
+          988.33,
+          510.79,
+          51.68
+        ]
+      ],
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 2
+        }
+      ],
+      "polygons": 663,
+      "triangles": 1428,
+      "collision_triangles": 516,
+      "bounds_blender_m": [
+        [
+          -16.5,
+          -15.55,
+          0.0
+        ],
+        [
+          16.5,
+          15.55,
+          12.835
+        ]
+      ],
+      "lod_triangles": [
+        1428,
+        1092,
+        996
+      ],
+      "normal": [
+        -0.4156504273414612,
+        0.8271443247795105,
+        0.3782418966293335
+      ],
+      "cut": 14.182423887367248,
+      "pane": 5.3074142314147945,
+      "original_pivot": [
+        0.0,
+        -0.05000019073486328,
+        0.0
+      ]
+    }
+  ]
+}

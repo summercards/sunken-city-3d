@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-LIBRARY",
+  "name": "市图书馆与退台阅览厅",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_library.blend",
+  "source_sha256": "13c7697ebebcdf6862b7435a18c78ba00ab0f96789de09ecf5e53b98f88f4afb",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_library.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_library.glb",
+  "runtime_sha256": "f091e5919cac3ec85514ad7d0eae3c6a7d62560bcfb3166baa138c50f0a6925b",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_library.tscn",
+  "prefab_sha256": "37cfb189b68ccf14e26e127474204b37680425f37f3e17c907e2f7e02504c8ed",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_library",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-LIBRARY",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 14908,
+  "bounds_blender_m": [
+    [
+      -22.0,
+      -33.0,
+      0.0
+    ],
+    [
+      22.0,
+      25.0,
+      27.42
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

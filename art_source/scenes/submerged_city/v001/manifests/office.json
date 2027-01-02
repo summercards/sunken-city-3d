@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-OFFICE",
+  "name": "商务楼",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/office.blend",
+  "source_sha256": "0ba4313bfc137ef473eea484495558c062db2f4a541c368d2f51930ae2f2bc3b",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/office.json",
+  "runtime_path": "godot/assets/models/submerged_city/office.glb",
+  "runtime_sha256": "e209e0d12cfa69cac47726afc156e78b36b7d17e0393b220d710078b122c10ce",
+  "prefab": "godot/scenes/underwater/submerged_city/office.tscn",
+  "prefab_sha256": "9f2e57a589b7e9957eecb408983437928c9c3a9d055e98fa918d35e937fd4439",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "office",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-OFFICE",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2112,
+  "bounds_blender_m": [
+    [
+      -9.0,
+      -9.225,
+      0.0
+    ],
+    [
+      9.0,
+      9.0,
+      32.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

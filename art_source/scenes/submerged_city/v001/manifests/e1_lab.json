@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-LAB",
+  "name": "海洋声学实验楼",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/e1_lab.blend",
+  "source_sha256": "d318306e88bb28fcaa90161a85544551318e878a56e71e49d6bce2a5fe0986b3",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_lab.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_lab.glb",
+  "runtime_sha256": "f0637e6011ae5ba715bcea4293f8ba125433b66aab372ec485a989ca0d24252a",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_lab.tscn",
+  "prefab_sha256": "61a144d17b358b0442dd28ec31c87ab6cda738eac0a45e2946c24f8b60542507",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_lab",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-LAB",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 13892,
+  "bounds_blender_m": [
+    [
+      -12.5,
+      -13.73,
+      0.0
+    ],
+    [
+      12.5,
+      10.0,
+      26.3278
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

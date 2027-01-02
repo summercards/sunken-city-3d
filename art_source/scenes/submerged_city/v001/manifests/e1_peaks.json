@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-PEAKS",
+  "name": "石隙双峰标牌",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/e1_peaks.blend",
+  "source_sha256": "00b10fdff1065f1859ce66a6e118b96a4031d2ae3e1a011a82242c97947034df",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_peaks.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_peaks.glb",
+  "runtime_sha256": "eb1309d34c2a1821810236d80e6d93bdcfb28e661a097b9ee69b37d58568226e",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_peaks.tscn",
+  "prefab_sha256": "110caae8adf03462080ad388c8bfd39f28435ac5b5d184f00c27d91e2d9901c7",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_peaks",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-PEAKS",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 208,
+  "bounds_blender_m": [
+    [
+      -3.3294,
+      -1.1889,
+      -0.4965
+    ],
+    [
+      3.4364,
+      1.7393,
+      3.63
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

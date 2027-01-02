@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-CRANE",
+  "name": "双轨岸桥",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/n1_crane.blend",
+  "source_sha256": "ad3d893bca15c9ebaaeaf410905c63e13c4b48318633422c9855b56fa7779ecb",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_crane.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_crane.glb",
+  "runtime_sha256": "06d6ec5769fee41b359215e556b0bbb06bcd2735c1a9b41f6455723cbb7b670e",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_crane.tscn",
+  "prefab_sha256": "b4534ba0c42c297b0d296fd5870fa0516c0b9623bdc0b705736128ed5d733c74",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_crane",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_crane.blend",
+      "source_sha256": "4287dba31fb37e55def1d1cf34d2c5f74de645a7cc93fc662606a4b17e9e3ed6",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_crane.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_crane.glb",
+      "runtime_sha256": "0dcad18e2d984712767ecc01f9fc5ec8bc86226ef5b44ba0763e84bf619feec9",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_crane.tscn",
+      "prefab_sha256": "a60ff0b475e484c09d45915136544384728528a2de128f5224d116e50a3e3a28",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_crane.glb",
+      "runtime_sha256": "06d6ec5769fee41b359215e556b0bbb06bcd2735c1a9b41f6455723cbb7b670e",
+      "triangles": 6824
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_crane_lod1.glb",
+      "runtime_sha256": "b34fd836b094202e0bc79ab0891d15a5f5df842db5f55dd881336ea497c8dcba",
+      "triangles": 2144
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_crane_lod2.glb",
+      "runtime_sha256": "59e86c4e20d24dd0b72787e239aab60a84fdaf73f4f178e3255a7308f51fb318",
+      "triangles": 716
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-CRANE",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 6824,
+  "bounds_blender_m": [
+    [
+      -28.5,
+      -10.09,
+      0.0
+    ],
+    [
+      28.5,
+      10.09,
+      37.53
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

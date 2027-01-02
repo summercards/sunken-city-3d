@@ -84,15 +84,15 @@ func _relight(anchors: PackedVector3Array) -> void:
 func camera_eye(tier: int = 6) -> Vector3:
 	match tier:
 		1: return to_global(Vector3(-13.,6.7,14.))
-		2,3: return to_global(Vector3(-14.,4.42,24.7))
-		4: return to_global(Vector3(-10.,5.41,22.9))
-		5: return to_global(Vector3(-12.8,6.6,30.7))
-	return to_global(Vector3(-13.4,11.4,36.7))
+		2,3: return to_global(Deck.pose()*Vector3(-14.,4.42,24.7))
+		4: return to_global(Vector3(-10.,9.6,34.5))
+		5: return to_global(Vector3(-12.8,11.2,42.7))
+	return to_global(Vector3(-13.4,15.7,50.2))
 
 func camera_target(tier: int = 6) -> Vector3:
 	match tier:
 		1: return to_global(Vector3(-10.,1.79,.89))
-		2,3: return to_global(Vector3(-7.96,-.51,8.88))
+		2,3: return to_global(Deck.pose()*Vector3(-7.96,-.51,8.88))
 		4: return to_global(Vector3(-.81,3.62,1.67))
 		5: return to_global(Vector3(-.96,2.62,1.8))
 	return to_global(Vector3(-.67,4.18,.24))
@@ -213,6 +213,9 @@ class Garland extends "res://src/facilities/grove_geometry.gd":
 				_pennant(p,axis,size*1.01,i)
 		_tube(points,widths,BRASS if kind=="spring" else TWINE,4)
 
+	func _rim(degrees:float, height:float, radius := 21.04) -> Vector3:
+		return Deck.CENTER+Vector3(0,height,radius).rotated(UP,deg_to_rad(degrees))
+
 	func _roof() -> void:
 		# House_Roof_301 uses the same yaw as GroveGeometry.beds().
 		var center := Vector3(-11.2834,3.127,-3.049)
@@ -224,16 +227,16 @@ class Garland extends "res://src/facilities/grove_geometry.gd":
 		lanterns.append(middle+Vector3(0,-.723,.713))
 		# Two deck corners frame the sea view while the entrance remains open.
 		for side: float in [-1.,1.]:
-			var corner := Vector3(side*16.96,.93,6.71)
+			var corner := _rim(side*56.25,.93)
 			var pin := corner+UP*2.26
 			_cord(corner-UP*.91,pin,.064)
 			_dome(pin,Vector3.ONE*.141,CREAM,0,1.44)
 			var banner := pin-Vector3.RIGHT*side*.563
 			_cord(pin,banner,.033,BRASS)
 			_drop(banner,.394,2 if side<0 else 1)
-			_festoon(pin,Vector3(side*17.14,1.02,1.86),.48,1.06,.234)
+			_festoon(pin,_rim(side*67.5,1.02),.48,1.06,.234)
 			if pass_no>=2:
-				var peg := Vector3(side*11.378,.91,6.748)
+				var peg := _rim(side*45.,.91)
 				_festoon(pin,peg,.795,.91,.285)
 		if pass_no==3:
 			_festoon(Vector3(6.65,3.29,.863),Vector3(10.21,3.442,.936),.266,.747,.202)
@@ -273,23 +276,29 @@ class Garland extends "res://src/facilities/grove_geometry.gd":
 		lanterns.append(low+Vector3(-1.221,-.69,1.22))
 
 	func _front() -> void:
-		# Raised edge of the parapet and the open eastern windows.
-		var points := [-16.96,-12.72,-8.48,-4.24,0.,4.24,8.48,12.72,16.96]
-		for j in range(1,points.size()):
-			var a := Vector3(points[j-1],1.44,6.998)
-			var b := Vector3(points[j],1.44,6.998)
+		# Stop short of both stairways, with a post on each end of the cord.
+		var start := -26.25
+		var spacing := 7.5
+		var a := _rim(start,1.44)
+		_cord(a-UP*.78,a,.051)
+		for j in range(1,8):
+			var angle := start+j*spacing
+			var b := _rim(angle,1.44)
 			_cord(b-UP*.78,b,.051)
 			_festoon(a,b,.309,.736,.231)
-			if j>=6:
-				_festoon(Vector3(a.x,.07,7.523),Vector3(b.x,.07,7.523),.46,.983,.227)
-				if pass_no==3:
-					var end := Vector3(b.x,.11,7.558)
-					_cord(end,end-Vector3.BACK*.79,.035)
-					_cord(end,end-UP*1.63)
-					for k in 5:
-						_dome(end-UP*(.061+k*.388),Vector3.ONE*.079,dye[k%2],0,1.37,6)
-					_drop(end-UP*1.638,.237,j)
-		lanterns.append(Vector3(10.01,-1.4,8.63))
+			a = b
+			if j<5: continue
+			var end := _rim(angle,.07,21.53)
+			var begin := _rim(angle-spacing,.07,21.53)
+			_festoon(begin,end,.46,.983,.227)
+			_cord(end,_rim(angle,.07),.035)
+			if j==5: _cord(begin,_rim(angle-spacing,.07),.035)
+			if pass_no==3:
+				_cord(end,end-UP*1.63)
+				for k in 5:
+					_dome(end-UP*(.061+k*.388),Vector3.ONE*.079,dye[k%2],0,1.37,6)
+				_drop(end-UP*1.638,.237,j)
+		lanterns.append(_rim(15.,-1.4,22.4))
 
 	func _crown() -> void:
 		# Two soft curves cross the seaward face of the mature crown, each
@@ -319,7 +328,7 @@ class Garland extends "res://src/facilities/grove_geometry.gd":
 			"autumn": _sunflower(top,1.024)
 			"winter": _star(top,1.254,dye[0])
 		for side:float in [-1.,1.]:
-			var corner := Vector3(16.96*side,3.19,6.71)
+			var corner := _rim(side*56.25,3.19)
 			var bough := Garden.ROOT+Vector3(7.12*side,7.513,3.017)
 			_festoon(corner,bough,1.21,1.025,.358)
 
@@ -329,8 +338,17 @@ class Garland extends "res://src/facilities/grove_geometry.gd":
 		pass_no = step
 		rng.seed = 48301
 		_roof()
-		if tier>=2: _stairs()
-		if tier>=3: _refuge()
+		if tier>=2:
+			var first := v.size()
+			var lights := lanterns.size()
+			var shore := Deck.pose()
+			_stairs()
+			if tier>=3: _refuge()
+			for i in range(first,v.size()):
+				v[i] = shore * v[i]
+				n[i] = shore.basis * n[i]
+			for i in range(lights,lanterns.size()):
+				lanterns[i] = shore * lanterns[i]
 		if tier>=4: _low_boughs(tier)
 		if tier>=5: _front()
 		if tier>=6: _crown()

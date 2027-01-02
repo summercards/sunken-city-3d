@@ -1,0 +1,1373 @@
+[
+  {
+    "id": "Storey",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1450004577636719,
+      3.2100000381469727
+    ],
+    "support": "submerged floors",
+    "slots": [
+      1,
+      3,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 1,
+    "settle": 19,
+    "source": "runtime",
+    "vertices": 2304,
+    "triangles": 3456
+  },
+  {
+    "id": "Drum",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      6.809999942779541
+    ],
+    "support": "Storey",
+    "slots": [
+      0,
+      1
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 3,
+    "settle": 21,
+    "source": "runtime",
+    "vertices": 2304,
+    "triangles": 3456
+  },
+  {
+    "id": "Slab",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0750007629394531,
+      1.1450004577636719,
+      8.869999885559082
+    ],
+    "support": "Drum",
+    "slots": [
+      1
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 4,
+    "settle": 22,
+    "source": "runtime",
+    "vertices": 448,
+    "triangles": 828
+  },
+  {
+    "id": "Glazing",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      7.320000171661377
+    ],
+    "support": "WindowFrames",
+    "slots": [
+      3
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 5,
+    "settle": 23,
+    "source": "runtime",
+    "vertices": 1472,
+    "triangles": 2208
+  },
+  {
+    "id": "WindowFrames",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      7.119999885559082
+    ],
+    "support": "Drum",
+    "slots": [
+      0,
+      1,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 6,
+    "settle": 24,
+    "source": "runtime",
+    "vertices": 3968,
+    "triangles": 5952
+  },
+  {
+    "id": "Sills",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0750007629394531,
+      1.1450004577636719,
+      7.159999847412109
+    ],
+    "support": "Drum",
+    "slots": [
+      0,
+      1,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 7,
+    "settle": 25,
+    "source": "runtime",
+    "vertices": 3072,
+    "triangles": 4608
+  },
+  {
+    "id": "Ironwork",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0750007629394531,
+      1.1450004577636719,
+      6.809999942779541
+    ],
+    "support": "WindowFrames",
+    "slots": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 8,
+    "settle": 26,
+    "source": "runtime",
+    "vertices": 6176,
+    "triangles": 10464
+  },
+  {
+    "id": "Apron",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      9.505000114440918
+    ],
+    "support": "Slab",
+    "slots": [
+      0,
+      1
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 9,
+    "settle": 27,
+    "source": "runtime",
+    "vertices": 1664,
+    "triangles": 2496
+  },
+  {
+    "id": "Piles",
+    "group": "01_房子结构",
+    "pivot": [
+      11.71173095703125,
+      -18.415510177612305,
+      5.289999961853027
+    ],
+    "support": "Storey",
+    "slots": [
+      4,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 10,
+    "settle": 28,
+    "source": "runtime",
+    "vertices": 432,
+    "triangles": 792
+  },
+  {
+    "id": "StairBraces",
+    "group": "01_房子结构",
+    "pivot": [
+      11.665271759033203,
+      -18.45733642578125,
+      6.591705799102783
+    ],
+    "support": "Piles",
+    "slots": [
+      4,
+      5,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 11,
+    "settle": 29,
+    "source": "runtime",
+    "vertices": 544,
+    "triangles": 1008
+  },
+  {
+    "id": "RearPaving",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      10.0
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      1,
+      2
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 12,
+    "settle": 30,
+    "source": "runtime",
+    "vertices": 3132,
+    "triangles": 5304
+  },
+  {
+    "id": "Guard",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      10.199999809265137
+    ],
+    "support": "RearPaving",
+    "slots": [
+      5,
+      6,
+      7
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 13,
+    "settle": 31,
+    "source": "runtime",
+    "vertices": 6080,
+    "triangles": 10640
+  },
+  {
+    "id": "Dome",
+    "group": "03_户外装饰",
+    "pivot": [
+      7.0,
+      12.5,
+      10.199999809265137
+    ],
+    "support": "RearPaving",
+    "slots": [
+      1,
+      5,
+      6,
+      7
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 14,
+    "settle": 32,
+    "source": "runtime",
+    "vertices": 3520,
+    "triangles": 6192
+  },
+  {
+    "id": "DomeGlass",
+    "group": "03_户外装饰",
+    "pivot": [
+      7.0,
+      12.5,
+      10.779999732971191
+    ],
+    "support": "RearPaving",
+    "slots": [
+      3,
+      14
+    ],
+    "stage": 1,
+    "until": 8,
+    "appear": 44,
+    "settle": 62,
+    "source": "runtime",
+    "vertices": 768,
+    "triangles": 1152
+  },
+  {
+    "id": "WinterLights",
+    "group": "03_户外装饰",
+    "pivot": [
+      7.0,
+      12.5,
+      15.720000267028809
+    ],
+    "support": "RearPaving",
+    "slots": [
+      13
+    ],
+    "stage": 6,
+    "until": 8,
+    "appear": 254,
+    "settle": 272,
+    "source": "runtime",
+    "vertices": 34,
+    "triangles": 64
+  },
+  {
+    "id": "RainTank",
+    "group": "03_户外装饰",
+    "pivot": [
+      -6.0,
+      13.0,
+      10.161128044128418
+    ],
+    "support": "RearPaving",
+    "slots": [
+      1,
+      4,
+      7
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 15,
+    "settle": 33,
+    "source": "runtime",
+    "vertices": 528,
+    "triangles": 980
+  },
+  {
+    "id": "Cistern",
+    "group": "03_户外装饰",
+    "pivot": [
+      -6.0,
+      12.959999084472656,
+      10.199999809265137
+    ],
+    "support": "RearPaving",
+    "slots": [
+      1,
+      6,
+      7
+    ],
+    "stage": 1,
+    "until": 8,
+    "appear": 45,
+    "settle": 63,
+    "source": "runtime",
+    "vertices": 800,
+    "triangles": 1464
+  },
+  {
+    "id": "Wind",
+    "group": "03_户外装饰",
+    "pivot": [
+      -10.0,
+      12.0,
+      10.199999809265137
+    ],
+    "support": "RearPaving",
+    "slots": [
+      0,
+      1,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 16,
+    "settle": 34,
+    "source": "runtime",
+    "vertices": 432,
+    "triangles": 828
+  },
+  {
+    "id": "Rotor",
+    "group": "03_户外装饰",
+    "pivot": [
+      -10.07211685180664,
+      11.579299926757812,
+      14.469625473022461
+    ],
+    "support": "RearPaving",
+    "slots": [
+      12,
+      15
+    ],
+    "stage": 1,
+    "until": 8,
+    "appear": 46,
+    "settle": 64,
+    "source": "runtime",
+    "vertices": 102,
+    "triangles": 184
+  },
+  {
+    "id": "Pavilion",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.0,
+      16.0,
+      10.199999809265137
+    ],
+    "support": "RearPaving",
+    "slots": [
+      0,
+      3,
+      5,
+      6,
+      7
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 17,
+    "settle": 35,
+    "source": "runtime",
+    "vertices": 1920,
+    "triangles": 3628
+  },
+  {
+    "id": "Solar",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.0,
+      16.0,
+      13.434000015258789
+    ],
+    "support": "RearPaving",
+    "slots": [
+      3,
+      6
+    ],
+    "stage": 2,
+    "until": 8,
+    "appear": 86,
+    "settle": 104,
+    "source": "runtime",
+    "vertices": 320,
+    "triangles": 552
+  },
+  {
+    "id": "RingPath",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.0749998092651367,
+      1.1449995040893555,
+      10.166000366210938
+    ],
+    "support": "RearPaving",
+    "slots": [
+      4,
+      5
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 2656,
+    "triangles": 4404
+  },
+  {
+    "id": "Ivy3",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.059305191040039,
+      1.1724634170532227,
+      7.690000057220459
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      9,
+      10
+    ],
+    "stage": 3,
+    "until": 8,
+    "appear": 128,
+    "settle": 146,
+    "source": "runtime",
+    "vertices": 8794,
+    "triangles": 15948
+  },
+  {
+    "id": "Ivy4",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.0483293533325195,
+      1.1363763809204102,
+      7.75
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      15
+    ],
+    "stage": 4,
+    "until": 8,
+    "appear": 170,
+    "settle": 188,
+    "source": "runtime",
+    "vertices": 12114,
+    "triangles": 21924
+  },
+  {
+    "id": "Ivy5",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.0902729034423828,
+      1.1821794509887695,
+      7.5
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      15
+    ],
+    "stage": 5,
+    "until": 8,
+    "appear": 212,
+    "settle": 230,
+    "source": "runtime",
+    "vertices": 13340,
+    "triangles": 24144
+  },
+  {
+    "id": "Ivy6",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.047952651977539,
+      1.0689935684204102,
+      7.179999828338623
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      15
+    ],
+    "stage": 6,
+    "until": 8,
+    "appear": 255,
+    "settle": 273,
+    "source": "runtime",
+    "vertices": 13174,
+    "triangles": 23832
+  },
+  {
+    "id": "Ivy7",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.121352195739746,
+      1.1526174545288086,
+      7.179999828338623
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      15
+    ],
+    "stage": 7,
+    "until": 8,
+    "appear": 296,
+    "settle": 314,
+    "source": "runtime",
+    "vertices": 13734,
+    "triangles": 24840
+  },
+  {
+    "id": "SaltGarden",
+    "group": "03_户外装饰",
+    "pivot": [
+      -0.7248468399047852,
+      -0.2470083236694336,
+      9.989999771118164
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      12,
+      13,
+      15
+    ],
+    "stage": 3,
+    "until": 8,
+    "appear": 129,
+    "settle": 147,
+    "source": "runtime",
+    "vertices": 4558,
+    "triangles": 8268
+  },
+  {
+    "id": "Meadow",
+    "group": "03_户外装饰",
+    "pivot": [
+      -0.8994507789611816,
+      0.3732128143310547,
+      9.890547752380371
+    ],
+    "support": "RearPaving",
+    "slots": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      15
+    ],
+    "stage": 4,
+    "until": 8,
+    "appear": 171,
+    "settle": 189,
+    "source": "runtime",
+    "vertices": 24681,
+    "triangles": 42270
+  },
+  {
+    "id": "Storm",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -0.7546405792236328,
+      0.5506858825683594,
+      9.994681358337402
+    ],
+    "support": "RearPaving",
+    "slots": [
+      1,
+      4,
+      6,
+      7
+    ],
+    "stage": 0,
+    "until": 1,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 2432,
+    "triangles": 4028
+  },
+  {
+    "id": "RuptureWest",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -11.829900741577148,
+      -2.2899999618530273,
+      9.739999771118164
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      1,
+      2,
+      6
+    ],
+    "stage": 0,
+    "until": 1,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 1639,
+    "triangles": 2902
+  },
+  {
+    "id": "RuptureCenter",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -2.1499998569488525,
+      0.0,
+      9.380000114440918
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      1,
+      2,
+      6
+    ],
+    "stage": 0,
+    "until": 1,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 2296,
+    "triangles": 4156
+  },
+  {
+    "id": "RuptureEast",
+    "group": "00_阶段替换件",
+    "pivot": [
+      4.300000190734863,
+      -1.1449999809265137,
+      9.380000114440918
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      1,
+      2,
+      6
+    ],
+    "stage": 0,
+    "until": 1,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 1010,
+    "triangles": 1812
+  },
+  {
+    "id": "RuptureTower",
+    "group": "00_阶段替换件",
+    "pivot": [
+      15.050000190734863,
+      1.1449999809265137,
+      9.380000114440918
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      1,
+      2,
+      6
+    ],
+    "stage": 0,
+    "until": 1,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 1547,
+    "triangles": 2758
+  },
+  {
+    "id": "RuptureGreenhouse",
+    "group": "00_阶段替换件",
+    "pivot": [
+      9.674999237060547,
+      2.2899999618530273,
+      9.380000114440918
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      1,
+      2,
+      6
+    ],
+    "stage": 0,
+    "until": 1,
+    "appear": 18,
+    "settle": 36,
+    "source": "runtime",
+    "vertices": 1509,
+    "triangles": 2758
+  },
+  {
+    "id": "Pavement",
+    "group": "01_房子结构",
+    "pivot": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      2
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 18,
+    "settle": 36,
+    "source": "presentation",
+    "vertices": 1504,
+    "triangles": 2820
+  },
+  {
+    "id": "Repair",
+    "group": "01_房子结构",
+    "pivot": [
+      0.0,
+      1.1449999809265137,
+      10.0
+    ],
+    "support": "Apron",
+    "slots": [
+      0,
+      2
+    ],
+    "stage": 1,
+    "until": 8,
+    "appear": 47,
+    "settle": 65,
+    "source": "presentation",
+    "vertices": 1536,
+    "triangles": 2880
+  },
+  {
+    "id": "RootSoil",
+    "group": "01_房子结构",
+    "pivot": [
+      -1.0750000476837158,
+      1.1449998617172241,
+      9.234999656677246
+    ],
+    "support": "Apron",
+    "slots": [
+      4
+    ],
+    "stage": 1,
+    "until": 8,
+    "appear": 48,
+    "settle": 66,
+    "source": "presentation",
+    "vertices": 32,
+    "triangles": 60
+  },
+  {
+    "id": "Dock",
+    "group": "01_房子结构",
+    "pivot": [
+      14.31513786315918,
+      -17.388086318969727,
+      6.909999847412109
+    ],
+    "support": "Apron",
+    "slots": [
+      5
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 18,
+    "settle": 36,
+    "source": "presentation",
+    "vertices": 320,
+    "triangles": 600
+  },
+  {
+    "id": "Stairs",
+    "group": "01_房子结构",
+    "pivot": [
+      11.791373252868652,
+      -18.339933395385742,
+      7.036592960357666
+    ],
+    "support": "Dock",
+    "slots": [
+      4,
+      5,
+      6
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 18,
+    "settle": 36,
+    "source": "presentation",
+    "vertices": 1264,
+    "triangles": 2296
+  },
+  {
+    "id": "CatDeck",
+    "group": "01_房子结构",
+    "pivot": [
+      -10.873230934143066,
+      -20.003206253051758,
+      6.996250152587891
+    ],
+    "support": "Apron",
+    "slots": [
+      5,
+      6
+    ],
+    "stage": 3,
+    "until": 8,
+    "appear": 130,
+    "settle": 148,
+    "source": "presentation",
+    "vertices": 1288,
+    "triangles": 2360
+  },
+  {
+    "id": "SeaDeck",
+    "group": "01_房子结构",
+    "pivot": [
+      -8.08957290649414,
+      -21.99513053894043,
+      5.199999809265137
+    ],
+    "support": "Apron",
+    "slots": [
+      4,
+      5,
+      6
+    ],
+    "stage": 3,
+    "until": 8,
+    "appear": 131,
+    "settle": 149,
+    "source": "presentation",
+    "vertices": 688,
+    "triangles": 1240
+  },
+  {
+    "id": "Cabin",
+    "group": "01_房子结构",
+    "pivot": [
+      -11.299999237060547,
+      2.822499990463257,
+      10.5600004196167
+    ],
+    "support": "Pavement",
+    "slots": [
+      0,
+      3,
+      5
+    ],
+    "stage": 0,
+    "until": 8,
+    "appear": 18,
+    "settle": 36,
+    "source": "presentation",
+    "vertices": 384,
+    "triangles": 720
+  },
+  {
+    "id": "Eaves",
+    "group": "01_房子结构",
+    "pivot": [
+      -11.300000190734863,
+      2.879999876022339,
+      13.539999961853027
+    ],
+    "support": "Cabin",
+    "slots": [
+      0
+    ],
+    "stage": 1,
+    "until": 8,
+    "appear": 49,
+    "settle": 67,
+    "source": "presentation",
+    "vertices": 32,
+    "triangles": 60
+  },
+  {
+    "id": "Counter",
+    "group": "02_室内装饰",
+    "pivot": [
+      -11.299999237060547,
+      4.400000095367432,
+      10.5600004196167
+    ],
+    "support": "Cabin",
+    "slots": [
+      5,
+      7
+    ],
+    "stage": 2,
+    "until": 8,
+    "appear": 87,
+    "settle": 105,
+    "source": "presentation",
+    "vertices": 104,
+    "triangles": 192
+  },
+  {
+    "id": "Planters",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.0,
+      -0.009999990463256836,
+      10.199999809265137
+    ],
+    "support": "Pavement",
+    "slots": [
+      5,
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "stage": 3,
+    "until": 8,
+    "appear": 132,
+    "settle": 150,
+    "source": "presentation",
+    "vertices": 4572,
+    "triangles": 8604
+  },
+  {
+    "id": "EcoTree2",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -0.9950000047683716,
+      1.1744234561920166,
+      10.048569679260254
+    ],
+    "support": "Pavement",
+    "slots": [
+      8,
+      9,
+      10
+    ],
+    "stage": 2,
+    "until": 3,
+    "appear": 85,
+    "settle": 103,
+    "source": "presentation",
+    "vertices": 34,
+    "triangles": 52
+  },
+  {
+    "id": "EcoTree3",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -0.9734925031661987,
+      1.0404188632965088,
+      9.80398941040039
+    ],
+    "support": "Pavement",
+    "slots": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "stage": 3,
+    "until": 4,
+    "appear": 127,
+    "settle": 145,
+    "source": "presentation",
+    "vertices": 6999,
+    "triangles": 10432
+  },
+  {
+    "id": "EcoTree4",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -0.701396107673645,
+      0.8728076219558716,
+      9.7173490524292
+    ],
+    "support": "Pavement",
+    "slots": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "stage": 4,
+    "until": 5,
+    "appear": 169,
+    "settle": 187,
+    "source": "presentation",
+    "vertices": 9912,
+    "triangles": 14620
+  },
+  {
+    "id": "EcoTree5",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -0.5219714641571045,
+      0.6417007446289062,
+      9.607149124145508
+    ],
+    "support": "Pavement",
+    "slots": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11
+    ],
+    "stage": 5,
+    "until": 6,
+    "appear": 211,
+    "settle": 229,
+    "source": "presentation",
+    "vertices": 13276,
+    "triangles": 19406
+  },
+  {
+    "id": "EcoBirds5",
+    "group": "00_阶段替换件",
+    "pivot": [
+      0.47499990463256836,
+      -0.007782116532325745,
+      13.069499015808105
+    ],
+    "support": "EcoTree5",
+    "slots": [
+      2,
+      6,
+      13,
+      15
+    ],
+    "stage": 5,
+    "until": 6,
+    "appear": 227,
+    "settle": 245,
+    "source": "presentation",
+    "vertices": 284,
+    "triangles": 520
+  },
+  {
+    "id": "EcoTree6",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -0.20595502853393555,
+      0.35410165786743164,
+      9.487448692321777
+    ],
+    "support": "Pavement",
+    "slots": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11
+    ],
+    "stage": 6,
+    "until": 7,
+    "appear": 253,
+    "settle": 271,
+    "source": "presentation",
+    "vertices": 17510,
+    "triangles": 25448
+  },
+  {
+    "id": "EcoBirds6",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -1.7399550676345825,
+      -0.854477047920227,
+      13.696499824523926
+    ],
+    "support": "EcoTree6",
+    "slots": [
+      0,
+      2,
+      3,
+      6,
+      13,
+      15
+    ],
+    "stage": 6,
+    "until": 7,
+    "appear": 269,
+    "settle": 287,
+    "source": "presentation",
+    "vertices": 656,
+    "triangles": 1200
+  },
+  {
+    "id": "EcoTree7",
+    "group": "03_户外装饰",
+    "pivot": [
+      0.0762028694152832,
+      0.9196338653564453,
+      9.325749397277832
+    ],
+    "support": "Pavement",
+    "slots": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "stage": 7,
+    "until": 8,
+    "appear": 295,
+    "settle": 313,
+    "source": "presentation",
+    "vertices": 21960,
+    "triangles": 32266
+  },
+  {
+    "id": "EcoBirds7",
+    "group": "03_户外装饰",
+    "pivot": [
+      -1.9384549856185913,
+      -1.1150132417678833,
+      13.3149995803833
+    ],
+    "support": "EcoTree7",
+    "slots": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      13,
+      15
+    ],
+    "stage": 7,
+    "until": 8,
+    "appear": 311,
+    "settle": 329,
+    "source": "presentation",
+    "vertices": 940,
+    "triangles": 1720
+  },
+  {
+    "id": "EcoShelter",
+    "group": "03_户外装饰",
+    "pivot": [
+      -9.89468002319336,
+      -20.135162353515625,
+      8.57699966430664
+    ],
+    "support": "CatDeck",
+    "slots": [
+      0,
+      5,
+      14
+    ],
+    "stage": 3,
+    "until": 8,
+    "appear": 134,
+    "settle": 152,
+    "source": "presentation",
+    "vertices": 464,
+    "triangles": 852
+  },
+  {
+    "id": "EcoCatTabby",
+    "group": "03_户外装饰",
+    "pivot": [
+      -10.423763275146484,
+      -19.99150848388672,
+      8.857000350952148
+    ],
+    "support": "EcoShelter",
+    "slots": [
+      6,
+      7,
+      12,
+      15
+    ],
+    "stage": 4,
+    "until": 8,
+    "appear": 173,
+    "settle": 191,
+    "source": "presentation",
+    "vertices": 242,
+    "triangles": 444
+  },
+  {
+    "id": "EcoCatCream",
+    "group": "03_户外装饰",
+    "pivot": [
+      -9.422855377197266,
+      -20.367721557617188,
+      8.857000350952148
+    ],
+    "support": "EcoShelter",
+    "slots": [
+      0,
+      6,
+      12,
+      15
+    ],
+    "stage": 4,
+    "until": 8,
+    "appear": 174,
+    "settle": 192,
+    "source": "presentation",
+    "vertices": 242,
+    "triangles": 444
+  },
+  {
+    "id": "EcoSealAdult",
+    "group": "03_户外装饰",
+    "pivot": [
+      -2.199037551879883,
+      -23.932331085205078,
+      7.069000244140625
+    ],
+    "support": "SeaDeck",
+    "slots": [
+      0,
+      2,
+      6
+    ],
+    "stage": 5,
+    "until": 8,
+    "appear": 215,
+    "settle": 233,
+    "source": "presentation",
+    "vertices": 392,
+    "triangles": 740
+  },
+  {
+    "id": "EcoSealPup",
+    "group": "03_户外装饰",
+    "pivot": [
+      -0.8224740028381348,
+      -24.335430145263672,
+      7.072849750518799
+    ],
+    "support": "SeaDeck",
+    "slots": [
+      0,
+      6,
+      15
+    ],
+    "stage": 6,
+    "until": 8,
+    "appear": 258,
+    "settle": 276,
+    "source": "presentation",
+    "vertices": 392,
+    "triangles": 740
+  },
+  {
+    "id": "WestGate",
+    "group": "00_阶段替换件",
+    "pivot": [
+      -13.85290241241455,
+      -15.507486343383789,
+      10.487500190734863
+    ],
+    "support": "RearPaving",
+    "slots": [
+      5
+    ],
+    "stage": 0,
+    "until": 3,
+    "appear": 18,
+    "settle": 36,
+    "source": "presentation",
+    "vertices": 64,
+    "triangles": 120
+  }
+]

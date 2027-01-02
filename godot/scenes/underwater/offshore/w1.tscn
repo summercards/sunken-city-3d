@@ -1,944 +1,57 @@
-[gd_scene load_steps=166 format=3]
-
-[ext_resource type="Script" path="res://src/diving/offshore_region.gd" id="1_map"]
-
-[sub_resource type="Environment" id="Environment_1"]
-background_mode = 1
-background_color = Color(0.046, 0.167, 0.255, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.61, 0.78, 0.95, 1)
-ambient_light_energy = 1.05
-fog_enabled = true
-fog_light_color = Color(0.11, 0.32, 0.44, 1)
-fog_light_energy = 0.85
-fog_density = 0.005
-fog_sky_affect = 0.72
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(0.23, 0.55, 0.66, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_3"]
-material = SubResource("StandardMaterial3D_2")
-size = Vector2(860, 860)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
-albedo_color = Color(0.42353, 0.60784, 0.64706, 1)
-roughness = 0.84
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
-size = Vector3(586.66667, 4, 586.66667)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = SubResource("StandardMaterial3D_4")
-size = Vector3(586.66667, 4, 586.66667)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
-albedo_color = Color(0.13333, 0.27451, 0.37255, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_8"]
-radius = 32.26667
-height = 63
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
-material = SubResource("StandardMaterial3D_7")
-top_radius = 32.26667
-bottom_radius = 32.26667
-height = 63
-radial_segments = 8
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
-albedo_color = Color(0.19608, 0.35686, 0.45098, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_11"]
-radius = 23.55467
-height = 22.68
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 23.55467
-bottom_radius = 23.55467
-height = 22.68
-radial_segments = 9
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
-albedo_color = Color(0.27059, 0.47451, 0.56863, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_14"]
-radius = 23.46667
-height = 20
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_15"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 23.46667
-bottom_radius = 23.46667
-height = 20
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_16"]
-radius = 17.13067
-height = 7.2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_17"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 17.13067
-bottom_radius = 17.13067
-height = 7.2
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_18"]
-radius = 32.26667
-height = 65
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_19"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 32.26667
-bottom_radius = 32.26667
-height = 65
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_20"]
-radius = 23.55467
-height = 23.4
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_21"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 23.55467
-bottom_radius = 23.55467
-height = 23.4
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_22"]
-radius = 30.8
-height = 64
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_23"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 30.8
-bottom_radius = 30.8
-height = 64
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_24"]
-radius = 22.484
-height = 23.04
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_25"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 22.484
-bottom_radius = 22.484
-height = 23.04
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_26"]
-radius = 26.4
-height = 56
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_27"]
-material = SubResource("StandardMaterial3D_7")
-top_radius = 26.4
-bottom_radius = 26.4
-height = 56
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_28"]
-radius = 19.272
-height = 20.16
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_29"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 19.272
-bottom_radius = 19.272
-height = 20.16
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_30"]
-radius = 20.53333
-height = 31
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_31"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 20.53333
-bottom_radius = 20.53333
-height = 31
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_32"]
-radius = 14.98933
-height = 11.16
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_33"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 14.98933
-bottom_radius = 14.98933
-height = 11.16
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_34"]
-radius = 27.86667
-height = 68
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_35"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 27.86667
-bottom_radius = 27.86667
-height = 68
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_36"]
-radius = 20.34267
-height = 24.48
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_37"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 20.34267
-bottom_radius = 20.34267
-height = 24.48
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_38"]
-radius = 26.4
-height = 54
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_39"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 26.4
-bottom_radius = 26.4
-height = 54
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_40"]
-radius = 19.272
-height = 19.44
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_41"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 19.272
-bottom_radius = 19.272
-height = 19.44
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_42"]
-radius = 29.33333
-height = 27
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_43"]
-material = SubResource("StandardMaterial3D_7")
-top_radius = 29.33333
-bottom_radius = 29.33333
-height = 27
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_44"]
-radius = 21.41333
-height = 9.72
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_45"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 21.41333
-bottom_radius = 21.41333
-height = 9.72
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_46"]
-radius = 22.0
-height = 68
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_47"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 22.0
-bottom_radius = 22.0
-height = 68
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_48"]
-radius = 16.06
-height = 24.48
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_49"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 16.06
-bottom_radius = 16.06
-height = 24.48
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_50"]
-radius = 22.0
-height = 45
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_51"]
-material = SubResource("StandardMaterial3D_7")
-top_radius = 22.0
-bottom_radius = 22.0
-height = 45
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_52"]
-radius = 16.06
-height = 16.2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_53"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 16.06
-bottom_radius = 16.06
-height = 16.2
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_54"]
-radius = 23.46667
-height = 48
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_55"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 23.46667
-bottom_radius = 23.46667
-height = 48
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_56"]
-radius = 17.13067
-height = 17.28
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_57"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 17.13067
-bottom_radius = 17.13067
-height = 17.28
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_58"]
-radius = 20.53333
-height = 45
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_59"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 20.53333
-bottom_radius = 20.53333
-height = 45
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_60"]
-radius = 14.98933
-height = 16.2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_61"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 14.98933
-bottom_radius = 14.98933
-height = 16.2
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_62"]
-radius = 23.46667
-height = 39
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_63"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 23.46667
-bottom_radius = 23.46667
-height = 39
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_64"]
-radius = 17.13067
-height = 14.04
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_65"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 17.13067
-bottom_radius = 17.13067
-height = 14.04
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_66"]
-radius = 22.0
-height = 25
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_67"]
-material = SubResource("StandardMaterial3D_7")
-top_radius = 22.0
-bottom_radius = 22.0
-height = 25
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_68"]
-radius = 16.06
-height = 9.0
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_69"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 16.06
-bottom_radius = 16.06
-height = 9.0
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_70"]
-radius = 29.33333
-height = 33
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_71"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 29.33333
-bottom_radius = 29.33333
-height = 33
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_72"]
-radius = 21.41333
-height = 11.88
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_73"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 21.41333
-bottom_radius = 21.41333
-height = 11.88
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_74"]
-radius = 20.53333
-height = 49
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_75"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 20.53333
-bottom_radius = 20.53333
-height = 49
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_76"]
-radius = 14.98933
-height = 17.64
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_77"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 14.98933
-bottom_radius = 14.98933
-height = 17.64
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_78"]
-radius = 23.46667
-height = 69
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_79"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 23.46667
-bottom_radius = 23.46667
-height = 69
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_80"]
-radius = 17.13067
-height = 24.84
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_81"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 17.13067
-bottom_radius = 17.13067
-height = 24.84
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_82"]
-radius = 30.8
-height = 47
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_83"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 30.8
-bottom_radius = 30.8
-height = 47
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_84"]
-radius = 22.484
-height = 16.92
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_85"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 22.484
-bottom_radius = 22.484
-height = 16.92
-radial_segments = 9
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_86"]
-radius = 8.8
-height = 1.28364
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_87"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 8.8
-bottom_radius = 8.8
-height = 1.28364
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_88"]
-radius = 4.4
-height = 1.19455
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_89"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 4.4
-bottom_radius = 4.4
-height = 1.19455
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_90"]
-radius = 2.93333
-height = 1.81352
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_91"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 2.93333
-bottom_radius = 2.93333
-height = 1.81352
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_92"]
-radius = 2.93333
-height = 2.10289
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_93"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 2.93333
-bottom_radius = 2.93333
-height = 2.10289
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_94"]
-radius = 8.8
-height = 1.85308
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_95"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 8.8
-bottom_radius = 8.8
-height = 1.85308
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_96"]
-radius = 4.4
-height = 1.2247
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_97"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 4.4
-bottom_radius = 4.4
-height = 1.2247
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_98"]
-radius = 8.8
-height = 1.14584
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_99"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 8.8
-bottom_radius = 8.8
-height = 1.14584
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_100"]
-radius = 8.8
-height = 1.48087
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_101"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 8.8
-bottom_radius = 8.8
-height = 1.48087
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_102"]
-radius = 7.33333
-height = 1.32744
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_103"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 7.33333
-bottom_radius = 7.33333
-height = 1.32744
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_104"]
-radius = 7.33333
-height = 1.98273
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_105"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 7.33333
-bottom_radius = 7.33333
-height = 1.98273
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_106"]
-radius = 2.93333
-height = 1.41935
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_107"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 2.93333
-bottom_radius = 2.93333
-height = 1.41935
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_108"]
-radius = 7.33333
-height = 1.7497
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_109"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 7.33333
-bottom_radius = 7.33333
-height = 1.7497
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_110"]
-radius = 8.8
-height = 1.36152
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_111"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 8.8
-bottom_radius = 8.8
-height = 1.36152
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_112"]
-radius = 2.93333
-height = 2.19193
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_113"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 2.93333
-bottom_radius = 2.93333
-height = 2.19193
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_114"]
-radius = 7.33333
-height = 1.79793
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_115"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 7.33333
-bottom_radius = 7.33333
-height = 1.79793
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_116"]
-radius = 2.93333
-height = 1.1685
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_117"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 2.93333
-bottom_radius = 2.93333
-height = 1.1685
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_118"]
-radius = 7.33333
-height = 1.08285
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_119"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 7.33333
-bottom_radius = 7.33333
-height = 1.08285
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_120"]
-radius = 4.4
-height = 1.77948
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_121"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 4.4
-bottom_radius = 4.4
-height = 1.77948
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_122"]
-radius = 4.4
-height = 1.11534
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_123"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 4.4
-bottom_radius = 4.4
-height = 1.11534
-radial_segments = 7
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_124"]
-radius = 4.4
-height = 2.01492
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_125"]
-material = SubResource("StandardMaterial3D_13")
-top_radius = 4.4
-bottom_radius = 4.4
-height = 2.01492
-radial_segments = 7
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_126"]
-albedo_color = Color(0.21176, 0.51765, 0.53333, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_127"]
-radius = 3.08
-height = 5
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_128"]
-material = SubResource("StandardMaterial3D_126")
-top_radius = 3.08
-bottom_radius = 3.08
-height = 5
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_129"]
-albedo_color = Color(1.0, 0.81176, 0.52549, 1)
-roughness = 0.84
-emission_enabled = true
-emission = Color(1.0, 0.81176, 0.52549, 1)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_130"]
-radius = 3.212
-height = 1.1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_131"]
-material = SubResource("StandardMaterial3D_129")
-top_radius = 3.212
-bottom_radius = 3.212
-height = 1.1
-radial_segments = 16
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_132"]
-albedo_color = Color(0.7098, 0.83922, 0.85098, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_133"]
-radius = 0.33733
-height = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_134"]
-material = SubResource("StandardMaterial3D_132")
-top_radius = 0.33733
-bottom_radius = 0.33733
-height = 12
-radial_segments = 8
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_135"]
-albedo_color = Color(0.74118, 0.58039, 0.41961, 1)
-roughness = 0.84
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_136"]
-size = Vector3(5.86667, 1.5, 1.76)
-
-[sub_resource type="BoxMesh" id="BoxMesh_137"]
-material = SubResource("StandardMaterial3D_135")
-size = Vector3(5.86667, 1.5, 1.76)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_138"]
-albedo_color = Color(0.27451, 0.5098, 0.65098, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_139"]
-material = SubResource("StandardMaterial3D_138")
-top_radius = 3.08
-bottom_radius = 3.08
-height = 5
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_140"]
-albedo_color = Color(0.41569, 0.89412, 0.87451, 1)
-roughness = 0.84
-emission_enabled = true
-emission = Color(0.41569, 0.89412, 0.87451, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_141"]
-material = SubResource("StandardMaterial3D_140")
-top_radius = 3.212
-bottom_radius = 3.212
-height = 1.1
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_142"]
-radius = 0.49867
-height = 75
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_143"]
-material = SubResource("StandardMaterial3D_132")
-top_radius = 0.49867
-bottom_radius = 0.49867
-height = 75
-radial_segments = 8
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_144"]
-radius = 1.61333
-height = 2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_145"]
-material = SubResource("StandardMaterial3D_140")
-top_radius = 1.61333
-bottom_radius = 1.61333
-height = 2
-radial_segments = 10
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_146"]
-albedo_color = Color(0.15686, 0.31765, 0.41961, 1)
-roughness = 0.84
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_147"]
-radius = 5.86667
-height = 2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_148"]
-material = SubResource("StandardMaterial3D_146")
-top_radius = 5.86667
-bottom_radius = 5.86667
-height = 2
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_149"]
-radius = 11.73333
-height = 2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_150"]
-material = SubResource("StandardMaterial3D_10")
-top_radius = 11.73333
-bottom_radius = 11.73333
-height = 2
-radial_segments = 8
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_151"]
-albedo_color = Color(0.52549, 0.71765, 0.80784, 1)
-roughness = 0.84
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_152"]
-size = Vector3(19.06667, 18, 4.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_153"]
-material = SubResource("StandardMaterial3D_151")
-size = Vector3(19.06667, 18, 4.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_154"]
-size = Vector3(13.2, 0.8, 0.73333)
-
-[sub_resource type="BoxMesh" id="BoxMesh_155"]
-material = SubResource("StandardMaterial3D_135")
-size = Vector3(13.2, 0.8, 0.73333)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_156"]
-albedo_color = Color(0.07843, 0.21176, 0.30588, 1)
-roughness = 0.84
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_157"]
-size = Vector3(11.0, 0.8, 0.73333)
-
-[sub_resource type="BoxMesh" id="BoxMesh_158"]
-material = SubResource("StandardMaterial3D_156")
-size = Vector3(11.0, 0.8, 0.73333)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_159"]
-size = Vector3(8.8, 0.8, 0.73333)
-
-[sub_resource type="BoxMesh" id="BoxMesh_160"]
-material = SubResource("StandardMaterial3D_156")
-size = Vector3(8.8, 0.8, 0.73333)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_161"]
-size = Vector3(19.06667, 25, 4.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_162"]
-material = SubResource("StandardMaterial3D_151")
-size = Vector3(19.06667, 25, 4.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_163"]
-size = Vector3(11.73333, 0.6, 5.86667)
-
-[sub_resource type="BoxMesh" id="BoxMesh_164"]
-material = SubResource("StandardMaterial3D_13")
-size = Vector3(11.73333, 0.6, 5.86667)
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Environment" path="res://assets/materials/underwater_environment.tres" id="water_environment"]
+[ext_resource type="Script" path="res://src/diving/submerged_city_lod.gd" id="5_lod"]
+[ext_resource type="Script" path="res://src/diving/submerged_city_region.gd" id="1_map"]
+[ext_resource type="Script" path="res://src/diving/submerged_city_life.gd" id="2_life"]
+[ext_resource type="Material" path="res://assets/models/submerged_city/sand.tres" id="3_sand"]
+[ext_resource type="Material" path="res://assets/models/submerged_city/water.tres" id="4_water"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/block.tscn" id="p_block"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/car.tscn" id="p_car"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/condo.tscn" id="p_condo"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/flats.tscn" id="p_flats"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/lamp.tscn" id="p_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/office.tscn" id="p_office"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/shop.tscn" id="p_shop"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/street.tscn" id="p_street"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_avenue.tscn" id="p_w1_avenue"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_bays.tscn" id="p_w1_bays"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_court.tscn" id="p_w1_court"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_gallery.tscn" id="p_w1_gallery"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_park.tscn" id="p_w1_park"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_seat.tscn" id="p_w1_seat"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_slip.tscn" id="p_w1_slip"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_spiral.tscn" id="p_w1_spiral"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_streets.tscn" id="p_w1_streets"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_sun.tscn" id="p_w1_sun"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/w1_wave.tscn" id="p_w1_wave"]
+
+[ext_resource type="Script" path="res://src/diving/submerged_city_floor.gd" id="road_bed"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/street_fold.tscn" id="p_street_fold"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/street_shift.tscn" id="p_street_shift"]
+[ext_resource type="PackedScene" path="res://scenes/underwater/submerged_city/street_scour.tscn" id="p_street_scour"]
+
+[sub_resource type="PlaneMesh" id="Sea"]
+material = ExtResource("4_water")
+size = Vector2(1280, 1280)
+
+[sub_resource type="BoxMesh" id="Bed"]
+material = ExtResource("3_sand")
+size = Vector3(620, 12, 620)
+
+[sub_resource type="BoxShape3D" id="Base"]
+size = Vector3(620, 12, 620)
 
 [node name="OffshoreW1" type="Node3D"]
 script = ExtResource("1_map")
+water_tint = Vector3(1, 1, 0.98)
 map_id = "dive_offshore_w1"
 label = "石刻滩"
 max_depth_m = 75.0
+metadata/review = {"depth": 69, "route": [[0, 64.2, 34], [-6, 34, 31], [-12, 14, 24], [-14, 7.1, 12], [-4, 7.6, 1], [6, 7.8, -8], [1, 6.5, -17], [3, 4.7, -30], [3, 4.6, -41]], "pois": [["双浪石页", [-19.4, 8.1, 3.7]], ["潮涡石页", [-5.82, 8.1, -7.3]], ["日轮石页", [8.91, 8.1, -18.3]], ["美术馆柱廊", [8, 4.56, -34.36]], ["沉降大道", [4, 0.49, 30]], ["社区球场", [50, 0.72, -13]]], "views": [[[14, 16, 39], [-8, 8, -4]], [[-12, 7.7, 17], [-18, 7.79, 7]], [[8, 6.41, 1], [9, 7.79, -15]], [[38, 5, 6], [51, 7, -31]]]}
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_1")
+environment = ExtResource("water_environment")
 
 [node name="Camera" type="Camera3D" parent="."]
 position = Vector3(0, -3, 12)
@@ -952,975 +65,2557 @@ far = 1600.0
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.85521, -0.57596, 0)
 light_color = Color(0.93, 0.98, 1, 1)
-light_energy = 1.48
+light_energy = 0.0
+light_angular_distance = 1.6
+shadow_bias = 0.055
+shadow_normal_bias = 0.95
+sky_mode = 1
+shadow_enabled = true
+shadow_opacity = 0.87
+directional_shadow_max_distance = 88.0
+directional_shadow_blend_splits = true
 
 [node name="Rim" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.36652, 2.60054, 0)
 light_color = Color(0.49, 0.83, 1, 1)
-light_energy = 0.67
+light_energy = 0.0
+sky_mode = 1
+
+[node name="Detail" type="Node" parent="."]
+script = ExtResource("5_lod")
 
 [node name="Water" type="MeshInstance3D" parent="."]
-mesh = SubResource("PlaneMesh_3")
+mesh = SubResource("Sea")
 cast_shadow = 0
 
-[node name="Basin" type="Node3D" parent="."]
-position = Vector3(0, -75, -88.0)
-
-[node name="Bed_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(0, -2, 88.0)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Bed_001"]
-mesh = SubResource("BoxMesh_6")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Bed_001"]
-shape = SubResource("BoxShape3D_5")
-
-[node name="ColumnarReef_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(98.42823, 31.5, 74.17099)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_001"]
-mesh = SubResource("CylinderMesh_9")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_001"]
-shape = SubResource("CylinderShape3D_8")
-
-[node name="Terrace_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(81.69543, 11.34, 61.56192)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_001"]
-mesh = SubResource("CylinderMesh_12")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_001"]
-shape = SubResource("CylinderShape3D_11")
-
-[node name="ColumnarReef_002" type="StaticBody3D" parent="Basin"]
-position = Vector3(112.69847, 10.0, 47.83766)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_002"]
-mesh = SubResource("CylinderMesh_15")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_002"]
-shape = SubResource("CylinderShape3D_14")
-
-[node name="Terrace_002" type="StaticBody3D" parent="Basin"]
-position = Vector3(93.53973, 3.6, 39.70526)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_002"]
-mesh = SubResource("CylinderMesh_17")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_002"]
-shape = SubResource("CylinderShape3D_16")
-
-[node name="ColumnarReef_003" type="StaticBody3D" parent="Basin"]
-position = Vector3(142.39726, 32.5, 22.55351)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_003"]
-mesh = SubResource("CylinderMesh_19")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_003"]
-shape = SubResource("CylinderShape3D_18")
-
-[node name="Terrace_003" type="StaticBody3D" parent="Basin"]
-position = Vector3(118.18972, 11.7, 18.71941)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_003"]
-mesh = SubResource("CylinderMesh_21")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_003"]
-shape = SubResource("CylinderShape3D_20")
-
-[node name="ColumnarReef_004" type="StaticBody3D" parent="Basin"]
-position = Vector3(148.35853, 32.0, -12.97969)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_004"]
-mesh = SubResource("CylinderMesh_23")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_004"]
-shape = SubResource("CylinderShape3D_22")
-
-[node name="Terrace_004" type="StaticBody3D" parent="Basin"]
-position = Vector3(123.13758, 11.52, -10.77314)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_004"]
-mesh = SubResource("CylinderMesh_25")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_004"]
-shape = SubResource("CylinderShape3D_24")
-
-[node name="ColumnarReef_005" type="StaticBody3D" parent="Basin"]
-position = Vector3(135.19352, 28.0, -46.55086)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_005"]
-mesh = SubResource("CylinderMesh_27")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_005"]
-shape = SubResource("CylinderShape3D_26")
-
-[node name="Terrace_005" type="StaticBody3D" parent="Basin"]
-position = Vector3(112.21062, 10.08, -38.63722)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_005"]
-mesh = SubResource("CylinderMesh_29")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_005"]
-shape = SubResource("CylinderShape3D_28")
-
-[node name="ColumnarReef_006" type="StaticBody3D" parent="Basin"]
-position = Vector3(130.21871, 15.5, -84.56502)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_006"]
-mesh = SubResource("CylinderMesh_31")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_006"]
-shape = SubResource("CylinderShape3D_30")
-
-[node name="Terrace_006" type="StaticBody3D" parent="Basin"]
-position = Vector3(108.08153, 5.58, -70.18896)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_006"]
-mesh = SubResource("CylinderMesh_33")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_006"]
-shape = SubResource("CylinderShape3D_32")
-
-[node name="ColumnarReef_007" type="StaticBody3D" parent="Basin"]
-position = Vector3(86.51487, 34.0, -92.77584)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_007"]
-mesh = SubResource("CylinderMesh_35")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_007"]
-shape = SubResource("CylinderShape3D_34")
-
-[node name="Terrace_007" type="StaticBody3D" parent="Basin"]
-position = Vector3(71.80734, 12.24, -77.00394)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_007"]
-mesh = SubResource("CylinderMesh_37")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_007"]
-shape = SubResource("CylinderShape3D_36")
-
-[node name="ColumnarReef_008" type="StaticBody3D" parent="Basin"]
-position = Vector3(58.88647, 27.0, -106.23401)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_008"]
-mesh = SubResource("CylinderMesh_39")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_008"]
-shape = SubResource("CylinderShape3D_38")
-
-[node name="Terrace_008" type="StaticBody3D" parent="Basin"]
-position = Vector3(48.87577, 9.72, -88.17423)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_008"]
-mesh = SubResource("CylinderMesh_41")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_008"]
-shape = SubResource("CylinderShape3D_40")
-
-[node name="ColumnarReef_009" type="StaticBody3D" parent="Basin"]
-position = Vector3(31.14671, 13.5, -116.24111)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_009"]
-mesh = SubResource("CylinderMesh_43")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_009"]
-shape = SubResource("CylinderShape3D_42")
-
-[node name="Terrace_009" type="StaticBody3D" parent="Basin"]
-position = Vector3(25.85177, 4.86, -96.48012)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_009"]
-mesh = SubResource("CylinderMesh_45")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_009"]
-shape = SubResource("CylinderShape3D_44")
-
-[node name="ColumnarReef_010" type="StaticBody3D" parent="Basin"]
-position = Vector3(2.72723, 34.0, -156.24281)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_010"]
-mesh = SubResource("CylinderMesh_47")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_010"]
-shape = SubResource("CylinderShape3D_46")
-
-[node name="Terrace_010" type="StaticBody3D" parent="Basin"]
-position = Vector3(2.2636, 12.24, -129.68153)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_010"]
-mesh = SubResource("CylinderMesh_49")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_010"]
-shape = SubResource("CylinderShape3D_48")
-
-[node name="ColumnarReef_011" type="StaticBody3D" parent="Basin"]
-position = Vector3(-28.76037, 22.5, -124.57483)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_011"]
-mesh = SubResource("CylinderMesh_51")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_011"]
-shape = SubResource("CylinderShape3D_50")
-
-[node name="Terrace_011" type="StaticBody3D" parent="Basin"]
-position = Vector3(-23.8711, 8.1, -103.39711)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_011"]
-mesh = SubResource("CylinderMesh_53")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_011"]
-shape = SubResource("CylinderShape3D_52")
-
-[node name="ColumnarReef_012" type="StaticBody3D" parent="Basin"]
-position = Vector3(-62.74949, 24.0, -123.15281)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_012"]
-mesh = SubResource("CylinderMesh_55")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_012"]
-shape = SubResource("CylinderShape3D_54")
-
-[node name="Terrace_012" type="StaticBody3D" parent="Basin"]
-position = Vector3(-52.08208, 8.64, -102.21683)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_012"]
-mesh = SubResource("CylinderMesh_57")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_012"]
-shape = SubResource("CylinderShape3D_56")
-
-[node name="ColumnarReef_013" type="StaticBody3D" parent="Basin"]
-position = Vector3(-91.69629, 22.5, -105.48451)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_013"]
-mesh = SubResource("CylinderMesh_59")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_013"]
-shape = SubResource("CylinderShape3D_58")
-
-[node name="Terrace_013" type="StaticBody3D" parent="Basin"]
-position = Vector3(-76.10792, 8.1, -87.55214)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_013"]
-mesh = SubResource("CylinderMesh_61")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_013"]
-shape = SubResource("CylinderShape3D_60")
-
-[node name="ColumnarReef_014" type="StaticBody3D" parent="Basin"]
-position = Vector3(-114.52712, 19.5, -80.19275)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_014"]
-mesh = SubResource("CylinderMesh_63")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_014"]
-shape = SubResource("CylinderShape3D_62")
-
-[node name="Terrace_014" type="StaticBody3D" parent="Basin"]
-position = Vector3(-95.05751, 7.02, -66.55998)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_014"]
-mesh = SubResource("CylinderMesh_65")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_014"]
-shape = SubResource("CylinderShape3D_64")
-
-[node name="ColumnarReef_015" type="StaticBody3D" parent="Basin"]
-position = Vector3(-130.10462, 12.5, -49.94248)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_015"]
-mesh = SubResource("CylinderMesh_67")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_015"]
-shape = SubResource("CylinderShape3D_66")
-
-[node name="Terrace_015" type="StaticBody3D" parent="Basin"]
-position = Vector3(-107.98683, 4.5, -41.45226)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_015"]
-mesh = SubResource("CylinderMesh_69")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_015"]
-shape = SubResource("CylinderShape3D_68")
-
-[node name="ColumnarReef_016" type="StaticBody3D" parent="Basin"]
-position = Vector3(-136.52305, 16.5, -16.76292)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_016"]
-mesh = SubResource("CylinderMesh_71")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_016"]
-shape = SubResource("CylinderShape3D_70")
-
-[node name="Terrace_016" type="StaticBody3D" parent="Basin"]
-position = Vector3(-113.31414, 5.94, -13.91323)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_016"]
-mesh = SubResource("CylinderMesh_73")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_016"]
-shape = SubResource("CylinderShape3D_72")
-
-[node name="ColumnarReef_017" type="StaticBody3D" parent="Basin"]
-position = Vector3(-146.3835, 24.5, 17.97363)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_017"]
-mesh = SubResource("CylinderMesh_75")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_017"]
-shape = SubResource("CylinderShape3D_74")
-
-[node name="Terrace_017" type="StaticBody3D" parent="Basin"]
-position = Vector3(-121.4983, 8.82, 14.91812)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_017"]
-mesh = SubResource("CylinderMesh_77")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_017"]
-shape = SubResource("CylinderShape3D_76")
-
-[node name="ColumnarReef_018" type="StaticBody3D" parent="Basin"]
-position = Vector3(-109.28807, 34.5, 41.95176)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_018"]
-mesh = SubResource("CylinderMesh_79")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_018"]
-shape = SubResource("CylinderShape3D_78")
-
-[node name="Terrace_018" type="StaticBody3D" parent="Basin"]
-position = Vector3(-90.7091, 12.42, 34.81996)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_018"]
-mesh = SubResource("CylinderMesh_81")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_018"]
-shape = SubResource("CylinderShape3D_80")
-
-[node name="ColumnarReef_019" type="StaticBody3D" parent="Basin"]
-position = Vector3(-117.74185, 23.5, 82.44373)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/ColumnarReef_019"]
-mesh = SubResource("CylinderMesh_83")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/ColumnarReef_019"]
-shape = SubResource("CylinderShape3D_82")
-
-[node name="Terrace_019" type="StaticBody3D" parent="Basin"]
-position = Vector3(-97.72574, 8.46, 68.4283)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Terrace_019"]
-mesh = SubResource("CylinderMesh_85")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Terrace_019"]
-shape = SubResource("CylinderShape3D_84")
-
-[node name="Shingle_001" type="StaticBody3D" parent="Basin"]
-position = Vector3(-66.0, 0.35, 8.8)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_001"]
-mesh = SubResource("CylinderMesh_87")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_001"]
-shape = SubResource("CylinderShape3D_86")
-
-[node name="Shingle_002" type="StaticBody3D" parent="Basin"]
-position = Vector3(98.26667, 0.35, 22.0)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_002"]
-mesh = SubResource("CylinderMesh_89")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_002"]
-shape = SubResource("CylinderShape3D_88")
-
-[node name="Shingle_003" type="StaticBody3D" parent="Basin"]
-position = Vector3(57.2, 0.35, 70.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_003"]
-mesh = SubResource("CylinderMesh_91")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_003"]
-shape = SubResource("CylinderShape3D_90")
-
-[node name="Shingle_004" type="StaticBody3D" parent="Basin"]
-position = Vector3(68.93333, 0.35, -11.73333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_004"]
-mesh = SubResource("CylinderMesh_93")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_004"]
-shape = SubResource("CylinderShape3D_92")
-
-[node name="Shingle_005" type="StaticBody3D" parent="Basin"]
-position = Vector3(58.66667, 0.35, -32.26667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_005"]
-mesh = SubResource("CylinderMesh_95")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_005"]
-shape = SubResource("CylinderShape3D_94")
-
-[node name="Shingle_006" type="StaticBody3D" parent="Basin"]
-position = Vector3(44.0, 0.35, 49.86667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_006"]
-mesh = SubResource("CylinderMesh_97")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_006"]
-shape = SubResource("CylinderShape3D_96")
-
-[node name="Shingle_007" type="StaticBody3D" parent="Basin"]
-position = Vector3(102.66667, 0.35, -57.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_007"]
-mesh = SubResource("CylinderMesh_99")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_007"]
-shape = SubResource("CylinderShape3D_98")
-
-[node name="Shingle_008" type="StaticBody3D" parent="Basin"]
-position = Vector3(-68.93333, 0.35, 70.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_008"]
-mesh = SubResource("CylinderMesh_101")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_008"]
-shape = SubResource("CylinderShape3D_100")
-
-[node name="Shingle_009" type="StaticBody3D" parent="Basin"]
-position = Vector3(58.66667, 0.35, -64.53333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_009"]
-mesh = SubResource("CylinderMesh_103")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_009"]
-shape = SubResource("CylinderShape3D_102")
-
-[node name="Shingle_010" type="StaticBody3D" parent="Basin"]
-position = Vector3(46.93333, 0.35, 49.86667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_010"]
-mesh = SubResource("CylinderMesh_105")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_010"]
-shape = SubResource("CylinderShape3D_104")
-
-[node name="Shingle_011" type="StaticBody3D" parent="Basin"]
-position = Vector3(-101.2, 0.35, 61.6)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_011"]
-mesh = SubResource("CylinderMesh_107")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_011"]
-shape = SubResource("CylinderShape3D_106")
-
-[node name="Shingle_012" type="StaticBody3D" parent="Basin"]
-position = Vector3(-48.4, 0.35, 64.53333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_012"]
-mesh = SubResource("CylinderMesh_109")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_012"]
-shape = SubResource("CylinderShape3D_108")
-
-[node name="Shingle_013" type="StaticBody3D" parent="Basin"]
-position = Vector3(-52.8, 0.35, -30.8)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_013"]
-mesh = SubResource("CylinderMesh_111")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_013"]
-shape = SubResource("CylinderShape3D_110")
-
-[node name="Shingle_014" type="StaticBody3D" parent="Basin"]
-position = Vector3(49.86667, 0.35, -23.46667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_014"]
-mesh = SubResource("CylinderMesh_113")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_014"]
-shape = SubResource("CylinderShape3D_112")
-
-[node name="Shingle_015" type="StaticBody3D" parent="Basin"]
-position = Vector3(-73.33333, 0.35, -26.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_015"]
-mesh = SubResource("CylinderMesh_115")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_015"]
-shape = SubResource("CylinderShape3D_114")
-
-[node name="Shingle_016" type="StaticBody3D" parent="Basin"]
-position = Vector3(90.93333, 0.35, -68.93333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_016"]
-mesh = SubResource("CylinderMesh_117")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_016"]
-shape = SubResource("CylinderShape3D_116")
-
-[node name="Shingle_017" type="StaticBody3D" parent="Basin"]
-position = Vector3(-55.73333, 0.35, -39.6)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_017"]
-mesh = SubResource("CylinderMesh_119")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_017"]
-shape = SubResource("CylinderShape3D_118")
-
-[node name="Shingle_018" type="StaticBody3D" parent="Basin"]
-position = Vector3(-64.53333, 0.35, 73.33333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_018"]
-mesh = SubResource("CylinderMesh_121")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_018"]
-shape = SubResource("CylinderShape3D_120")
-
-[node name="Shingle_019" type="StaticBody3D" parent="Basin"]
-position = Vector3(80.66667, 0.35, 35.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_019"]
-mesh = SubResource("CylinderMesh_123")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_019"]
-shape = SubResource("CylinderShape3D_122")
-
-[node name="Shingle_020" type="StaticBody3D" parent="Basin"]
-position = Vector3(70.4, 0.35, -36.66667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Basin/Shingle_020"]
-mesh = SubResource("CylinderMesh_125")
-
-[node name="Collision" type="CollisionShape3D" parent="Basin/Shingle_020"]
-shape = SubResource("CylinderShape3D_124")
-
-[node name="Descent" type="Node3D" parent="."]
-
-[node name="Float_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22.0, -3.2, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Float_001"]
-mesh = SubResource("CylinderMesh_128")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Float_001"]
-shape = SubResource("CylinderShape3D_127")
-
-[node name="Stripe_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22.0, -3.3, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Stripe_001"]
-mesh = SubResource("CylinderMesh_131")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Stripe_001"]
-shape = SubResource("CylinderShape3D_130")
-
-[node name="Mooring_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22.0, -11, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Mooring_001"]
-mesh = SubResource("CylinderMesh_134")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Mooring_001"]
-shape = SubResource("CylinderShape3D_133")
-
-[node name="Fin_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-22.0, -16, 4.4)
-rotation = Vector3(0, 0, -0.55851)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Fin_001"]
-mesh = SubResource("BoxMesh_137")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Fin_001"]
-shape = SubResource("BoxShape3D_136")
-
-[node name="Float_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(32.26667, -3.2, -14.66667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Float_002"]
-mesh = SubResource("CylinderMesh_139")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Float_002"]
-shape = SubResource("CylinderShape3D_127")
-
-[node name="Stripe_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(32.26667, -3.3, -14.66667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Stripe_002"]
-mesh = SubResource("CylinderMesh_141")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Stripe_002"]
-shape = SubResource("CylinderShape3D_130")
-
-[node name="Mooring_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(32.26667, -11, -14.66667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Mooring_002"]
-mesh = SubResource("CylinderMesh_134")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Mooring_002"]
-shape = SubResource("CylinderShape3D_133")
-
-[node name="Fin_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(32.26667, -16, -14.66667)
-rotation = Vector3(0, 0, 0.55851)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Fin_002"]
-mesh = SubResource("BoxMesh_137")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Fin_002"]
-shape = SubResource("BoxShape3D_136")
-
-[node name="Cable_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-46.93333, -37.5, 13.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Cable_001"]
-mesh = SubResource("CylinderMesh_143")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Cable_001"]
-shape = SubResource("CylinderShape3D_142")
-
-[node name="CableLight_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-46.93333, -7, 13.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_001"]
-mesh = SubResource("CylinderMesh_145")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_001"]
-shape = SubResource("CylinderShape3D_144")
-
-[node name="CableLight_002" type="StaticBody3D" parent="Descent"]
-position = Vector3(-46.93333, -33, 13.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_002"]
-mesh = SubResource("CylinderMesh_145")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_002"]
-shape = SubResource("CylinderShape3D_144")
-
-[node name="CableLight_003" type="StaticBody3D" parent="Descent"]
-position = Vector3(-46.93333, -59, 13.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/CableLight_003"]
-mesh = SubResource("CylinderMesh_145")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/CableLight_003"]
-shape = SubResource("CylinderShape3D_144")
-
-[node name="Foot_001" type="StaticBody3D" parent="Descent"]
-position = Vector3(-46.93333, -74, 13.2)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Descent/Foot_001"]
-mesh = SubResource("CylinderMesh_148")
-
-[node name="Collision" type="CollisionShape3D" parent="Descent/Foot_001"]
-shape = SubResource("CylinderShape3D_147")
-
-[node name="Landmark" type="Node3D" parent="."]
-position = Vector3(0, -75, -88.0)
-
-[node name="StoneBase_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-26.4, 1, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneBase_001"]
-mesh = SubResource("CylinderMesh_150")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneBase_001"]
-shape = SubResource("CylinderShape3D_149")
-
-[node name="Tablet_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-26.4, 9.0, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Tablet_001"]
-mesh = SubResource("BoxMesh_153")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Tablet_001"]
-shape = SubResource("BoxShape3D_152")
-
-[node name="Carving_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-26.4, 14.0, 6.74667)
-rotation = Vector3(0, 0, -0.43633)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_001"]
-mesh = SubResource("BoxMesh_155")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_001"]
-shape = SubResource("BoxShape3D_154")
-
-[node name="Carving_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-26.4, 10.5, 6.74667)
-rotation = Vector3(0, 0, -0.43633)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_002"]
-mesh = SubResource("BoxMesh_158")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_002"]
-shape = SubResource("BoxShape3D_157")
-
-[node name="Carving_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(-26.4, 7.0, 6.74667)
-rotation = Vector3(0, 0, -0.43633)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_003"]
-mesh = SubResource("BoxMesh_160")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_003"]
-shape = SubResource("BoxShape3D_159")
-
-[node name="StoneBase_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 1, -11.73333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneBase_002"]
-mesh = SubResource("CylinderMesh_150")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneBase_002"]
-shape = SubResource("CylinderShape3D_149")
-
-[node name="Tablet_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 12.5, -11.73333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Tablet_002"]
-mesh = SubResource("BoxMesh_162")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Tablet_002"]
-shape = SubResource("BoxShape3D_161")
-
-[node name="Carving_004" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 21.0, -9.38667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_004"]
-mesh = SubResource("BoxMesh_155")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_004"]
-shape = SubResource("BoxShape3D_154")
-
-[node name="Carving_005" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 17.5, -9.38667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_005"]
-mesh = SubResource("BoxMesh_158")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_005"]
-shape = SubResource("BoxShape3D_157")
-
-[node name="Carving_006" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 14.0, -9.38667)
+[node name="Floor" type="StaticBody3D" parent="."]
+script = ExtResource("road_bed")
+cuts = Array[Rect2]([Rect2(143.15, 24.35, 21.7, 9.3), Rect2(-233.65, -27.85, 9.3, 21.7), Rect2(-40.65, 189.15, 9.3, 21.7), Rect2(-210, 26.1, 16, 7.6), Rect2(66, -185.9, 16, 7.6), Rect2(-233.7, 111, 7.6, 16), Rect2(23.3, -118, 7.6, 16), Rect2(-163.3, -187.85, 18.6, 8.9), Rect2(-98.3, 224.15, 18.6, 8.9), Rect2(-6.3, 224.15, 18.6, 8.9), Rect2(-40.05, -117.3, 8.9, 18.6), Rect2(-6, 25.95, 14, 9.4), Rect2(23.55, -27.5, 8.9, 21), Rect2(24.3, 65, 7.4, 14)])
+metadata/road_probes = [["street_005", [154.1302, -69.78, 28.79075], [154.72695, -68.44, 31.6412], [143.4755, -68.88, 24.629]], ["street_027", [-228.79075, -69.78, -16.8698], [-231.6412, -68.44, -16.27305], [-224.629, -68.88, -27.5245]], ["street_043", [-35.79075, -69.78, 200.1302], [-38.6412, -68.44, 200.72695], [-31.629, -68.88, 189.4755]], ["street_001", [-202.096, -69.38, 29.729], [-202.24, -68.38928, 32.1496], [-194.24, -68.88, 26.328]], ["street_013", [73.904, -69.38, -182.271], [73.76, -68.38928, -179.8504], [81.76, -68.88, -185.672]], ["street_030", [-229.729, -69.38, 118.904], [-232.1496, -68.38928, 118.76], [-226.328, -68.88, 126.76]], ["street_040", [27.271, -69.38, -110.096], [24.8504, -68.38928, -110.24], [30.672, -68.88, -102.24]], ["street_008", [-153.8884, -69.58, -183.19975], [-154.7626, -68.34, -185.8208], [-163.021, -68.88, -179.217]], ["street_016", [-88.8884, -69.58, 228.80025], [-89.7626, -68.34, 226.1792], [-98.021, -68.88, 232.783]], ["street_018", [3.1116, -69.58, 228.80025], [2.2374, -68.34, 226.1792], [-6.021, -68.88, 232.783]], ["street_039", [-35.80025, -69.58, -107.8884], [-33.1792, -68.34, -108.7626], [-39.783, -68.88, -117.021]], ["w1_avenue_001", [1.084, -69.41, 30.4385], [1.469, -68.27023, 33.3196], [-5.79, -68.51, 26.232]], ["w1_streets_001", [28.20025, -69.49, -17.126], [25.5792, -68.225, -16.139], [32.183, -68.74, -6.815]], ["w1_streets_001", [27.8335, -69.19, 72.084], [30.1904, -68.26562, 72.21], [24.522, -68.74, 65.21]]]
+position = Vector3(0, -75, 0)
 collision_layer = 1
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_006"]
-mesh = SubResource("BoxMesh_160")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_006"]
-shape = SubResource("BoxShape3D_159")
-
-[node name="StoneBase_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(26.4, 1, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StoneBase_003"]
-mesh = SubResource("CylinderMesh_150")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StoneBase_003"]
-shape = SubResource("CylinderShape3D_149")
-
-[node name="Tablet_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(26.4, 9.0, 4.4)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Tablet_003"]
-mesh = SubResource("BoxMesh_153")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Tablet_003"]
-shape = SubResource("BoxShape3D_152")
-
-[node name="Carving_007" type="StaticBody3D" parent="Landmark"]
-position = Vector3(26.4, 14.0, 6.74667)
-rotation = Vector3(0, 0, 0.43633)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_007"]
-mesh = SubResource("BoxMesh_155")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_007"]
-shape = SubResource("BoxShape3D_154")
-
-[node name="Carving_008" type="StaticBody3D" parent="Landmark"]
-position = Vector3(26.4, 10.5, 6.74667)
-rotation = Vector3(0, 0, 0.43633)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_008"]
-mesh = SubResource("BoxMesh_158")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_008"]
-shape = SubResource("BoxShape3D_157")
-
-[node name="Carving_009" type="StaticBody3D" parent="Landmark"]
-position = Vector3(26.4, 7.0, 6.74667)
-rotation = Vector3(0, 0, 0.43633)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/Carving_009"]
-mesh = SubResource("BoxMesh_160")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/Carving_009"]
-shape = SubResource("BoxShape3D_159")
-
-[node name="StonePath_001" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 0.3, 7.33333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_001"]
-mesh = SubResource("BoxMesh_164")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_001"]
-shape = SubResource("BoxShape3D_163")
-
-[node name="StonePath_002" type="StaticBody3D" parent="Landmark"]
-position = Vector3(2.93333, 0.3, 14.66667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_002"]
-mesh = SubResource("BoxMesh_164")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_002"]
-shape = SubResource("BoxShape3D_163")
-
-[node name="StonePath_003" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 0.3, 22.0)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_003"]
-mesh = SubResource("BoxMesh_164")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_003"]
-shape = SubResource("BoxShape3D_163")
-
-[node name="StonePath_004" type="StaticBody3D" parent="Landmark"]
-position = Vector3(2.93333, 0.3, 29.33333)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_004"]
-mesh = SubResource("BoxMesh_164")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_004"]
-shape = SubResource("BoxShape3D_163")
-
-[node name="StonePath_005" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 0.3, 36.66667)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_005"]
-mesh = SubResource("BoxMesh_164")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_005"]
-shape = SubResource("BoxShape3D_163")
-
-[node name="StonePath_006" type="StaticBody3D" parent="Landmark"]
-position = Vector3(2.93333, 0.3, 44.0)
-collision_layer = 1
-
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_006"]
-mesh = SubResource("BoxMesh_164")
-
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_006"]
-shape = SubResource("BoxShape3D_163")
-
-[node name="StonePath_007" type="StaticBody3D" parent="Landmark"]
-position = Vector3(0, 0.3, 51.33333)
-collision_layer = 1
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Bed")
 
-[node name="Mesh" type="MeshInstance3D" parent="Landmark/StonePath_007"]
-mesh = SubResource("BoxMesh_164")
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Base")
 
-[node name="Collision" type="CollisionShape3D" parent="Landmark/StonePath_007"]
-shape = SubResource("BoxShape3D_163")
+[node name="Life" type="Node3D" parent="."]
+script = ExtResource("2_life")
 
 [node name="ReviewEye" type="Marker3D" parent="."]
-position = Vector3(36.66667, -49, -2.93333)
+position = Vector3(14, -53, 39)
 
 [node name="ReviewTarget" type="Marker3D" parent="."]
-position = Vector3(0, -65, -88.0)
+position = Vector3(-8, -61, -4)
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="w1_avenue_001" parent="Landmarks" instance=ExtResource("p_w1_avenue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -69.59, 29)
+
+[node name="w1_park_001" parent="Landmarks" instance=ExtResource("p_w1_park")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -69, -7.8125)
+
+[node name="w1_seat_001" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -8.9924507, -67.9400001, 5.0302777)
+
+[node name="w1_seat_002" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(0.1045284, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.1045284, 5.031034, -67.9400001, -3.9967382)
+
+[node name="w1_seat_003" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(0.9063078, 0, 0.4226183, 0, 1, 0, -0.4226183, 0, 0.9063078, -19.9868126, -67.9400001, -20.9717197)
+
+[node name="w1_seat_004" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(0.9205049, 0, 0.3907311, 0, 1, 0, -0.3907311, 0, 0.9205049, -9.9878073, -67.9400001, -22.9712753)
+
+[node name="w1_seat_005" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(-0.0174524, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, -0.0174524, 10.9687996, -67.9400001, 7.9994555)
+
+[node name="w1_seat_006" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(0.1564345, 0, 0.9876884, 0, 1, 0, -0.9876884, 0, 0.1564345, -23.9691792, -67.9400001, -9.9951181)
+
+[node name="w1_seat_007" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -67.9400001, 4.0312047)
+
+[node name="w1_wave_001" parent="Landmarks" instance=ExtResource("p_w1_wave")]
+transform = Transform3D(0.9135454, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, 0.9135454, -20, -67.9400001, 3)
+
+[node name="w1_spiral_001" parent="Landmarks" instance=ExtResource("p_w1_spiral")]
+transform = Transform3D(0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659258, -6, -67.9400001, -8)
+
+[node name="w1_sun_001" parent="Landmarks" instance=ExtResource("p_w1_sun")]
+transform = Transform3D(0.9902681, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.9902681, 9, -67.9400001, -19)
+
+[node name="w1_gallery_001" parent="Landmarks" instance=ExtResource("p_w1_gallery")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -69, -45.4575005)
+
+[node name="w1_seat_008" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -67.9400001, -48.5687943)
+
+[node name="w1_seat_009" parent="Landmarks" instance=ExtResource("p_w1_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -67.9400001, -48.5687943)
+
+[node name="w1_court_001" parent="Landmarks" instance=ExtResource("p_w1_court")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, -69, -13)
+
+[node name="w1_slip_001" parent="Landmarks" instance=ExtResource("p_w1_slip")]
+transform = Transform3D(0.9271839, -0.3746066, 0, 0.3746066, 0.9271839, 0, 0, 0, 1, -47, -73.6799998, -5)
+
+[node name="w1_bays_001" parent="Landmarks" instance=ExtResource("p_w1_bays")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, -69, -49)
+
+[node name="w1_bays_002" parent="Landmarks" instance=ExtResource("p_w1_bays")]
+transform = Transform3D(0.9902681, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.9902681, -47, -69, -57)
+
+[node name="w1_bays_003" parent="Landmarks" instance=ExtResource("p_w1_bays")]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -49, -69, 62)
+
+[node name="w1_streets_001" parent="Landmarks" instance=ExtResource("p_w1_streets")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, -69.962769, 0)
+
+[node name="w1_court_002" parent="Landmarks" instance=ExtResource("p_w1_court")]
+transform = Transform3D(0.9848077, 0, 0.1736482, 0, 1, 0, -0.1736482, 0, 0.9848077, -138, -69, -46)
+
+[node name="w1_bays_004" parent="Landmarks" instance=ExtResource("p_w1_bays")]
+transform = Transform3D(0.9396926, 0, 0.3420201, 0, 1, 0, -0.3420201, 0, 0.9396926, -124, -69, -101)
+
+[node name="w1_bays_005" parent="Landmarks" instance=ExtResource("p_w1_bays")]
+transform = Transform3D(0.9396926, 0, 0.3420201, 0, 1, 0, -0.3420201, 0, 0.9396926, -164, -69, -89)
+
+[node name="w1_bays_006" parent="Landmarks" instance=ExtResource("p_w1_bays")]
+transform = Transform3D(0.8191521, 0, -0.5735765, 0, 1, 0, 0.5735765, 0, 0.8191521, 131, -69, -138)
+
+[node name="w1_court_003" parent="Landmarks" instance=ExtResource("p_w1_court")]
+transform = Transform3D(0.9455186, 0, -0.3255681, 0, 1, 0, 0.3255681, 0, 0.9455186, 161, -69, 104)
+
+[node name="Traffic" type="Node3D" parent="."]
+
+[node name="car_001" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0174524, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.0174524, -77, -67.65, 25)
+
+[node name="car_002" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.155343, -0.1179215, -0.9807972, 0.018447, 0.9930229, -0.1164697, 0.9876884, 0, 0.1564345, -49, -64.3187499, 32)
+
+[node name="car_003" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.101749, 0.2290755, -0.9680762, 0.0239449, 0.9734086, 0.2278206, 0.9945219, 0, -0.1045285, -30, -65.6033332, 31)
+
+[node name="car_004" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.2923717, 0, 0.9563048, 0, 1, 0, -0.9563048, 0, 0.2923717, -5, -68.56, 24)
+
+[node name="car_005" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9816272, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.9816272, 13, -68.56, 33)
+
+[node name="car_006" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0340604, -0.2179637, 0.9753624, -0.0076068, 0.9759569, 0.2178309, -0.9993908, 0, -0.0348995, 34, -66.21, 26)
+
+[node name="car_007" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.1380118, -0.1289152, 0.9820049, -0.0179415, 0.9916556, 0.1276606, -0.9902681, 0, -0.1391731, 49, -63.4200001, 24)
+
+[node name="car_008" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0342771, 0.1880147, -0.9815679, 0.0065616, 0.9821662, 0.1879001, 0.9993908, 0, -0.0348995, 67, -65.2585714, 33)
+
+[node name="car_009" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.5030091, 0.2148618, -0.8371477, -0.110662, 0.9766445, 0.1841725, 0.8571673, 0, 0.5150381, 75, -66.99, 31)
+
+[node name="car_010" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6000004, -68.74, 4)
+
+[node name="car_011" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9925461, 0, -0.1218693, 0, 1, 0, 0.1218693, 0, 0.9925461, 25.6000004, -68.74, -39)
+
+[node name="car_012" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9975641, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, -0.9975641, 30.2000008, -68.74, -3)
+
+[node name="car_013" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9998477, 0, -0.0174524, 0, 1, 0, 0.0174524, 0, -0.9998477, 30.2000008, -68.74, 59)
+
+[node name="car_014" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9975641, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, -0.9975641, -33.7999992, -68.74, -20)
+
+[node name="car_015" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -33.7999992, -68.74, -28)
+
+[node name="car_016" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -17.5, -68.74, -65)
+
+[node name="car_017" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.8829476, 0, 0.4694716, 0, 1, 0, -0.4694716, 0, 0.8829476, 7.5, -68.74, -66)
+
+[node name="car_018" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9876884, 0, -0.1564345, 0, 1, 0, 0.1564345, 0, 0.9876884, 62.5, -68.74, 54)
+
+[node name="car_019" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9975641, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, 0.9975641, -14.5, -68.74, 65)
+
+[node name="car_020" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9945219, 0, 0.1045285, 0, 1, 0, -0.1045285, 0, 0.9945219, 68.5, -68.74, -13)
+
+[node name="lamp_001" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.9069042, -69, -74)
+
+[node name="lamp_002" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 33.0930939, -69, -48)
+
+[node name="lamp_003" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.9069042, -69, -11)
+
+[node name="lamp_004" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.9069042, -69, 3)
+
+[node name="lamp_005" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.9069042, -69, 56)
+
+[node name="lamp_006" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.0930958, -69, -69)
+
+[node name="lamp_007" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.0930958, -69, -7)
+
+[node name="lamp_008" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.0930958, -69, -23)
+
+[node name="lamp_009" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.0930958, -69, 47)
+
+[node name="lamp_010" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.0930958, -69, 61)
+
+[node name="lamp_011" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23.9069042, -69, 43)
+
+[node name="street_001" parent="Traffic" instance=ExtResource("p_street_scour")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -200, -69.56, 29)
+
+[node name="street_002" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -154, -69.06, 29)
+
+[node name="street_003" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -108, -69.06, 29)
+
+[node name="street_004" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 108, -69.06, 29)
+
+[node name="street_005" parent="Traffic" instance=ExtResource("p_street_fold")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 154, -69.96, 29)
+
+[node name="street_006" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 200, -69.06, 29)
+
+[node name="street_007" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -200, -69.06, -183)
+
+[node name="street_008" parent="Traffic" instance=ExtResource("p_street_shift")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -154, -69.76, -183)
+
+[node name="street_009" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -108, -69.06, -183)
+
+[node name="street_010" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -62, -69.06, -183)
+
+[node name="street_011" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, -69.06, -183)
+
+[node name="street_012" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30, -69.06, -183)
+
+[node name="street_013" parent="Traffic" instance=ExtResource("p_street_scour")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 76, -69.56, -183)
+
+[node name="street_014" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 122, -69.06, -183)
+
+[node name="street_015" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -135, -69.06, 229)
+
+[node name="street_016" parent="Traffic" instance=ExtResource("p_street_shift")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -89, -69.76, 229)
+
+[node name="street_017" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -43, -69.06, 229)
+
+[node name="street_018" parent="Traffic" instance=ExtResource("p_street_shift")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, -69.76, 229)
+
+[node name="street_019" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 49, -69.06, 229)
+
+[node name="street_020" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 95, -69.06, 229)
+
+[node name="street_021" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 141, -69.06, 229)
+
+[node name="street_022" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 187, -69.06, 229)
+
+[node name="street_023" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, -201)
+
+[node name="street_024" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, -155)
+
+[node name="street_025" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, -109)
+
+[node name="street_026" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, -63)
+
+[node name="street_027" parent="Traffic" instance=ExtResource("p_street_fold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.96, -17)
+
+[node name="street_028" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, 29)
+
+[node name="street_029" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, 75)
+
+[node name="street_030" parent="Traffic" instance=ExtResource("p_street_scour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.56, 121)
+
+[node name="street_031" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229, -69.06, 167)
+
+[node name="street_032" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, -69.06, -130)
+
+[node name="street_033" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, -69.06, -84)
+
+[node name="street_034" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, -69.06, -38)
+
+[node name="street_035" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, -69.06, 8)
+
+[node name="street_036" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, -69.06, 54)
+
+[node name="street_037" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229, -69.06, 100)
+
+[node name="street_038" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -69.06, -154)
+
+[node name="street_039" parent="Traffic" instance=ExtResource("p_street_shift")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -69.76, -108)
+
+[node name="street_040" parent="Traffic" instance=ExtResource("p_street_scour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -69.56, -108)
+
+[node name="street_041" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -69.06, 108)
+
+[node name="street_042" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -69.06, 154)
+
+[node name="street_043" parent="Traffic" instance=ExtResource("p_street_fold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, -69.96, 200)
+
+[node name="street_044" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -69.06, 108)
+
+[node name="street_045" parent="Traffic" instance=ExtResource("p_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -69.06, 154)
+
+[node name="lamp_012" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -212, -68.755, 24.3769035)
+
+[node name="lamp_013" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -188, -68.755, 33.6230927)
+
+[node name="car_021" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.0523361, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.0523361, -149, -68.88, 31.4500008)
+
+[node name="lamp_014" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166, -68.755, 24.3769035)
+
+[node name="car_022" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, -0.0348993, -110, -68.88, 31.4500008)
+
+[node name="lamp_015" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, -68.755, 24.3769035)
+
+[node name="car_023" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.0174523, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, 0.0174523, 112, -68.88, 31.4500008)
+
+[node name="lamp_016" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, -68.755, 24.3769035)
+
+[node name="lamp_017" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 142, -68.755, 33.6230927)
+
+[node name="lamp_018" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166, -68.755, 24.3769035)
+
+[node name="car_024" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, 0.0348993, 198, -68.88, 31.4500008)
+
+[node name="lamp_019" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, -68.755, 24.3769035)
+
+[node name="car_025" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0523361, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, -0.0523361, -198, -68.88, -180.5500031)
+
+[node name="lamp_020" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -212, -68.755, -187.6230927)
+
+[node name="lamp_021" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -188, -68.755, -178.3769073)
+
+[node name="lamp_022" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -166, -68.755, -178.3769073)
+
+[node name="lamp_023" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, -68.755, -187.6230927)
+
+[node name="lamp_024" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -96, -68.755, -178.3769073)
+
+[node name="car_026" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0523359, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.0523359, -69, -68.88, -185.4499969)
+
+[node name="lamp_025" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -74, -68.755, -178.3769073)
+
+[node name="car_027" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -25, -68.88, -180.5500031)
+
+[node name="lamp_026" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -68.755, -187.6230927)
+
+[node name="car_028" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.0174523, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, 0.0174523, 22, -68.88, -180.5500031)
+
+[node name="lamp_027" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -68.755, -187.6230927)
+
+[node name="lamp_028" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, -68.755, -187.6230927)
+
+[node name="car_029" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 112, -68.88, -185.4499969)
+
+[node name="lamp_029" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 110, -68.755, -178.3769073)
+
+[node name="lamp_030" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147, -68.755, 224.3769073)
+
+[node name="lamp_031" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -101, -68.755, 233.6230927)
+
+[node name="lamp_032" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -55, -68.755, 233.6230927)
+
+[node name="lamp_033" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -68.755, 224.3769073)
+
+[node name="lamp_034" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, -68.755, 233.6230927)
+
+[node name="car_030" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 45, -68.88, 226.5500031)
+
+[node name="lamp_035" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 37, -68.755, 233.6230927)
+
+[node name="lamp_036" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, -68.755, 224.3769073)
+
+[node name="car_031" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.0174523, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, -0.0174523, 96, -68.88, 231.4499969)
+
+[node name="lamp_037" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, -68.755, 224.3769073)
+
+[node name="car_032" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.052336, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052336, 134, -68.88, 226.5500031)
+
+[node name="lamp_038" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 129, -68.755, 233.6230927)
+
+[node name="car_033" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.0523361, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.0523361, 189, -68.88, 231.4499969)
+
+[node name="lamp_039" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -68.755, 224.3769073)
+
+[node name="car_034" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9986295, 0, -0.052336, 0, 1, 0, 0.052336, 0, -0.9986295, -231.4499969, -68.88, -201)
+
+[node name="lamp_040" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, -213)
+
+[node name="car_035" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9998477, 0, 0.0174525, 0, 1, 0, -0.0174525, 0, -0.9998477, -231.4499969, -68.88, -153)
+
+[node name="lamp_041" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, -167)
+
+[node name="car_036" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.9993908, -226.5500031, -68.88, -114)
+
+[node name="lamp_042" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -233.6230927, -68.755, -121)
+
+[node name="car_037" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -231.4499969, -68.88, -70)
+
+[node name="lamp_043" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, -75)
+
+[node name="lamp_044" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -233.6230927, -68.755, -29)
+
+[node name="lamp_045" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, 17)
+
+[node name="lamp_046" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -233.6230927, -68.755, 41)
+
+[node name="car_038" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9993908, 0, -0.0348994, 0, 1, 0, 0.0348994, 0, -0.9993908, -231.4499969, -68.88, 71)
+
+[node name="lamp_047" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, 63)
+
+[node name="lamp_048" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -233.6230927, -68.755, 87)
+
+[node name="lamp_049" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, 109)
+
+[node name="car_039" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -231.4499969, -68.88, 170)
+
+[node name="lamp_050" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -224.3769073, -68.755, 155)
+
+[node name="car_040" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9986295, 0, -0.052336, 0, 1, 0, 0.052336, 0, -0.9986295, 226.5500031, -68.88, -139)
+
+[node name="lamp_051" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 233.6230927, -68.755, -142)
+
+[node name="car_041" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9986295, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.9986295, 231.4499969, -68.88, -96)
+
+[node name="lamp_052" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 224.3769073, -68.755, -96)
+
+[node name="lamp_053" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 233.6230927, -68.755, -72)
+
+[node name="car_042" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 231.4499969, -68.88, -33)
+
+[node name="lamp_054" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 224.3769073, -68.755, -50)
+
+[node name="car_043" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 231.4499969, -68.88, 17)
+
+[node name="lamp_055" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 224.3769073, -68.755, -4)
+
+[node name="car_044" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9986295, 0, -0.052336, 0, 1, 0, 0.052336, 0, -0.9986295, 226.5500031, -68.88, 53)
+
+[node name="lamp_056" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 233.6230927, -68.755, 42)
+
+[node name="car_045" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.9993908, 231.4499969, -68.88, 91)
+
+[node name="lamp_057" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 224.3769073, -68.755, 88)
+
+[node name="car_046" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5499992, -68.88, -155)
+
+[node name="lamp_058" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40.6230927, -68.755, -166)
+
+[node name="lamp_059" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40.6230927, -68.755, -120)
+
+[node name="lamp_060" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.3769035, -68.755, -120)
+
+[node name="lamp_061" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.6230927, -68.755, -96)
+
+[node name="car_047" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, -0.9993908, -38.4500008, -68.88, 96)
+
+[node name="lamp_062" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -31.3769035, -68.755, 96)
+
+[node name="lamp_063" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40.6230927, -68.755, 120)
+
+[node name="car_048" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9998477, 0, 0.0174524, 0, 1, 0, -0.0174524, 0, 0.9998477, -33.5499992, -68.88, 160)
+
+[node name="lamp_064" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40.6230927, -68.755, 142)
+
+[node name="lamp_065" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -31.3769035, -68.755, 166)
+
+[node name="lamp_066" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40.6230927, -68.755, 188)
+
+[node name="car_049" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(-0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, -0.9993908, 25.5499992, -68.88, 110)
+
+[node name="lamp_067" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.6230927, -68.755, 96)
+
+[node name="car_050" parent="Traffic" instance=ExtResource("p_car")]
+transform = Transform3D(0.9998477, 0, 0.0174524, 0, 1, 0, -0.0174524, 0, 0.9998477, 30.4500008, -68.88, 142)
+
+[node name="lamp_068" parent="Traffic" instance=ExtResource("p_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.3769035, -68.755, 142)
+
+[node name="Reef" type="Node3D" parent="."]
+
+[node name="kelp_287" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9702958, 0, -0.2419218, 0, 1, 0, 0.2419218, 0, 0.9702958, -63.4248238, -69.08, 11.9466772)
+
+[node name="kelp_289" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5877852, 0, 0.809017, 0, 1, 0, -0.809017, 0, 0.5877852, -62.501358, -69.08, 8.1212654)
+
+[node name="meadow_210" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3746066, 0, 0.9271839, 0, 1, 0, -0.9271839, 0, -0.3746066, -64.9701309, -69.08, 9.4971485)
+
+[node name="meadow_212" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9925461, 0, 0.1218693, 0, 1, 0, -0.1218693, 0, 0.9925461, -67.7679901, -69.08, 12.4930258)
+
+[node name="meadow_216" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.656059, 0, 0.7547096, 0, 1, 0, -0.7547096, 0, -0.656059, -65.6660156, -69.08, 13.9361811)
+
+[node name="kelp_291" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.1218693, 0, 0.9925461, 0, 1, 0, -0.9925461, 0, -0.1218693, -68.2838745, -69.08, 77.2575836)
+
+[node name="kelp_292" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.0174524, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.0174524, -72.6613998, -69.08, 77.8273239)
+
+[node name="kelp_293" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.544639, 0, 0.8386706, 0, 1, 0, -0.8386706, 0, 0.544639, -72.1681976, -69.08, 73.2444229)
+
+[node name="kelp_295" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9702958, 0, -0.2419218, 0, 1, 0, 0.2419218, 0, 0.9702958, 1.2667631, -69.08, 50.6782341)
+
+[node name="kelp_296" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.3907312, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, -0.3907312, 6.4009643, -69.08, 55.475914)
+
+[node name="meadow_226" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3907312, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, -0.3907312, 1.1285807, -69.08, 53.7761993)
+
+[node name="kelp_300" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, -0.8660254, 13.23633, -69.08, 65.6037598)
+
+[node name="meadow_231" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1218693, 0, 0.9925461, 0, 1, 0, -0.9925461, 0, 0.1218693, 10.6094217, -69.08, 63.6546936)
+
+[node name="meadow_233" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.0174524, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.0174524, 16.0946827, -69.08, 66.0137405)
+
+[node name="meadow_235" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9335804, 0, -0.3583681, 0, 1, 0, 0.3583681, 0, 0.9335804, 12.7399874, -69.08, 61.7252121)
+
+[node name="garden_094" type="Marker3D" parent="Reef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.0697565, 0, -0.997564, 0, 1, 0, 0.997564, 0, -0.0697565, 56.2203751, -69.09, 9.1699009)
+
+[node name="kelp_307" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5299193, 0, 0.8480481, 0, 1, 0, -0.8480481, 0, 0.5299193, 41.4307213, -69.08, 67.6412125)
+
+[node name="kelp_308" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4067366, 0, 0.9135455, 0, 1, 0, -0.9135455, 0, 0.4067366, 35.5175056, -69.08, 62.553936)
+
+[node name="meadow_248" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9902681, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, -0.9902681, 39.2478981, -69.08, 62.2260895)
+
+[node name="meadow_250" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9335805, 0, -0.3583679, 0, 1, 0, 0.3583679, 0, -0.9335805, 41.7236099, -69.08, 64.1370163)
+
+[node name="garden_101" type="Marker3D" parent="Reef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.4999999, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.4999999, -24.1744404, -69.09, -26.3258648)
+
+[node name="kelp_315" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9925461, 0, -0.1218694, 0, 1, 0, 0.1218694, 0, 0.9925461, -56.7818718, -69.08, -73.8787079)
+
+[node name="kelp_316" type="Marker3D" parent="Reef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8910065, 0, -0.4539905, 0, 1, 0, 0.4539905, 0, 0.8910065, -60.1172447, -69.08, -70.5659943)
+
+[node name="meadow_261" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.224951, 0, 0.9743701, 0, 1, 0, -0.9743701, 0, 0.224951, -61.4345284, -69.08, -74.1791992)
+
+[node name="meadow_263" type="Marker3D" parent="Reef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.1045283, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.1045283, -54.9708138, -69.08, -71.5915604)
+
+[node name="garden_106" type="Marker3D" parent="Reef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.548851, -38.2399998, -74.5678329)
+
+[node name="garden_107" type="Marker3D" parent="Reef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 69.5678329, -61.2400002, 77.451149)
+
+[node name="garden_108" type="Marker3D" parent="Reef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 76.5678329, -38.2399998, -62.5488548)
+
+[node name="Neighbourhood" type="Node3D" parent="."]
+
+[node name="office_001" parent="Neighbourhood" instance=ExtResource("p_office")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, -69, -71.8874969)
+
+[node name="flats_001" parent="Neighbourhood" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -73.8874969, -69, -39)
+
+[node name="shop_001" parent="Neighbourhood" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -76.8249969, -69, 1)
+
+[node name="shop_002" parent="Neighbourhood" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -73.8249969, -69, 55)
+
+[node name="flats_002" parent="Neighbourhood" instance=ExtResource("p_flats")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, -69, 77.8874969)
+
+[node name="shop_003" parent="Neighbourhood" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 66.8249969, -69, 73)
+
+[node name="office_002" parent="Neighbourhood" instance=ExtResource("p_office")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 73.8874969, -69, -67)
+
+[node name="flats_003" parent="Neighbourhood" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 74.8874969, -69, -33)
+
+[node name="shop_004" parent="Neighbourhood" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 74.8249969, -69, 6)
+
+[node name="flats_004" parent="Neighbourhood" instance=ExtResource("p_flats")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, -69, -74.8874969)
+
+[node name="flats_005" parent="Neighbourhood" instance=ExtResource("p_flats")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -69, -75.8874969)
+
+[node name="office_003" parent="Neighbourhood" instance=ExtResource("p_office")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -69, -74.8874969)
+
+[node name="Skyline" type="Node3D" parent="."]
+
+[node name="shop_005" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 251.2187805, -69, 88)
+
+[node name="condo_001" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 252.7710266, -69, 112)
+
+[node name="flats_006" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 207.5473785, -69, -96)
+
+[node name="condo_002" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 249.5768585, -69, 42)
+
+[node name="flats_007" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -250.7196198, -69, -167)
+
+[node name="shop_006" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -188, -69, -162.8301849)
+
+[node name="condo_003" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142, -69, 9.3796825)
+
+[node name="condo_004" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166, -69, 5.9333291)
+
+[node name="condo_005" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -69, -206.0469666)
+
+[node name="condo_006" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, -69, -160.6148529)
+
+[node name="block_001" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -69, -207.2408905)
+
+[node name="shop_007" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -69, -204.7350006)
+
+[node name="flats_008" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, -69, 208.2750854)
+
+[node name="shop_008" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, -69, 204.9653625)
+
+[node name="condo_007" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -69, 205.5405426)
+
+[node name="flats_009" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147, -69, 205.6632996)
+
+[node name="condo_008" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -147, -69, 250.9008331)
+
+[node name="condo_009" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166, -69, -207.2798767)
+
+[node name="condo_010" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142, -69, -203.6831055)
+
+[node name="condo_011" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -166, -69, -162.3541412)
+
+[node name="condo_012" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -142, -69, -160.5565643)
+
+[node name="flats_010" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, -69, -206.8004303)
+
+[node name="condo_013" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -74, -69, -160.3636322)
+
+[node name="shop_009" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188, -69, 5.3649282)
+
+[node name="condo_014" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129, -69, 204.4728851)
+
+[node name="shop_010" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153, -69, 207.7434692)
+
+[node name="block_002" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 51.2590752, -69, -120)
+
+[node name="shop_011" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -204.3124542, -69, -75)
+
+[node name="condo_015" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -206.2416229, -69, -51)
+
+[node name="flats_011" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 120, -69, 52.0530701)
+
+[node name="shop_012" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, -69, 6.0041184)
+
+[node name="condo_016" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 188, -69, 53.3640099)
+
+[node name="shop_013" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 212, -69, 49.6164665)
+
+[node name="condo_017" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -56.4152985, -69, 142)
+
+[node name="shop_014" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -55.5223923, -69, 166)
+
+[node name="shop_015" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 205.7628479, -69, -50)
+
+[node name="flats_012" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 204.3668365, -69, -26)
+
+[node name="condo_018" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 248.8489227, -69, -50)
+
+[node name="condo_019" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 249.2364349, -69, -26)
+
+[node name="condo_020" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166, -69, 6.3695059)
+
+[node name="condo_021" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142, -69, 5.6418929)
+
+[node name="shop_016" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -166, -69, 49.1238823)
+
+[node name="shop_017" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -142, -69, 50.4588013)
+
+[node name="flats_013" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -57.7721519, -69, 188)
+
+[node name="condo_022" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -252.6104736, -69, 155)
+
+[node name="block_003" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -205.6564331, -69, 155)
+
+[node name="flats_014" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -252.0307312, -69, -213)
+
+[node name="shop_018" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -248.8699951, -69, -189)
+
+[node name="condo_023" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -205.7463837, -69, -213)
+
+[node name="condo_024" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -252.6119537, -69, 109)
+
+[node name="condo_025" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -205.7589569, -69, 109)
+
+[node name="shop_019" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.0963821, -69, 142)
+
+[node name="condo_026" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.3315783, -69, 166)
+
+[node name="flats_015" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14.1153927, -69, 120)
+
+[node name="flats_016" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -205.002655, -69, 63)
+
+[node name="condo_027" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -252.8918915, -69, -121)
+
+[node name="shop_020" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -205.3768158, -69, -121)
+
+[node name="flats_017" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -208.4649811, -69, -97)
+
+[node name="block_004" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, -69, 204.24617)
+
+[node name="condo_028" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, -69, -203.7478485)
+
+[node name="condo_029" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101, -69, 205.5705719)
+
+[node name="block_005" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, -69, -203.4011536)
+
+[node name="flats_018" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -56.8252525, -69, -120)
+
+[node name="shop_021" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -96, -69, -160.2667999)
+
+[node name="condo_030" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9063078, 0, 0.4226183, 0, 1, 0, -0.4226183, 0, 0.9063078, -170.9524536, -69, 145.1019592)
+
+[node name="flats_019" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(-0.9063078, 0, -0.4226183, 0, 1, 0, 0.4226183, 0, -0.9063078, -128.0992889, -69, 161.2824097)
+
+[node name="block_006" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(-0.9063078, 0, -0.4226183, 0, 1, 0, 0.4226183, 0, -0.9063078, -186.1029968, -69, 188.3299866)
+
+[node name="condo_031" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.8754261, 0.4226183, -0.2345697, -0.4082179, 0.9063078, 0.1093817, 0.258819, 0, 0.9659258, -180.0263824, -75.0478358, -242.8913269)
+
+[node name="flats_020" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.9659258, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.9659258, -210.938736, -69, -251.1735382)
+
+[node name="condo_032" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9659258, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.9659258, -171.2292633, -69, -275.7328186)
+
+[node name="flats_021" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.9659258, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.9659258, -202.1388855, -69, -284.0150146)
+
+[node name="block_007" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 147.0605316, -69, -224.050827)
+
+[node name="condo_033" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-0.7771459, 0, 0.6293205, 0, 1, 0, -0.6293205, 0, -0.7771459, 176.1719055, -69, -158.30336)
+
+[node name="flats_022" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 193.3260956, -69, -230.3355255)
+
+[node name="flats_023" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.8290376, 0, -0.5591929, 0, 1, 0, 0.5591929, 0, 0.8290376, 166.4078827, -69, 166.1990814)
+
+[node name="flats_024" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.8290376, 0, -0.5591929, 0, 1, 0, 0.5591929, 0, 0.8290376, 211.949646, -69, 155.9059906)
+
+[node name="condo_034" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9354072, 0.2923717, 0.1988269, -0.2859827, 0.9563048, -0.0607875, -0.2079117, 0, 0.9781476, -60.9776306, -73.3093419, 261.1100464)
+
+[node name="block_008" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -92.2773285, -69, 267.7632141)
+
+[node name="condo_035" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, 117.0403137, -69, -48.8949738)
+
+[node name="flats_025" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, 146.9148865, -69, -60.3627472)
+
+[node name="condo_036" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-0.9335805, 0, -0.3583679, 0, 1, 0, 0.3583679, 0, -0.9335805, 128.7858276, -69, -18.296875)
+
+[node name="flats_026" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(-0.9335805, 0, -0.3583679, 0, 1, 0, 0.3583679, 0, -0.9335805, 158.6604004, -69, -29.7646484)
+
+[node name="condo_037" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, 104.8558044, -69, -80.6367111)
+
+[node name="condo_038" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.3287709, -0.2756374, 0.9032905, 0.0942735, 0.9612617, 0.2590144, -0.9396926, 0, 0.3420202, -266.8983765, -72.8494921, 32.0384789)
+
+[node name="flats_027" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(0.3420202, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420202, -255.949646, -69, 1.9683133)
+
+[node name="condo_039" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9876884, 0, 0.1564345, 0, 1, 0, -0.1564345, 0, 0.9876884, -114.982399, -69, 77.1111145)
+
+[node name="condo_040" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(-0.9876884, 0, -0.1564344, 0, 1, 0, 0.1564344, 0, -0.9876884, -109.8552628, -69, 109.4825974)
+
+[node name="flats_028" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(-0.9876884, 0, -0.1564344, 0, 1, 0, 0.1564344, 0, -0.9876884, -78.2492371, -69, 104.4766998)
+
+[node name="shop_022" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-0.9876884, 0, -0.1564344, 0, 1, 0, 0.1564344, 0, -0.9876884, -141.4710693, -69, 114.4267731)
+
+[node name="condo_041" parent="Skyline" instance=ExtResource("p_condo")]
+transform = Transform3D(0.9135454, 0, -0.4067366, 0, 1, 0, 0.4067366, 0, 0.9135454, 72.9542389, -69, 147.1027679)
+
+[node name="flats_029" parent="Skyline" instance=ExtResource("p_flats")]
+transform = Transform3D(-0.9135455, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, -0.9135455, 59.6234474, -69, 177.0442352)
+
+[node name="shop_023" parent="Skyline" instance=ExtResource("p_shop")]
+transform = Transform3D(-0.9135455, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, -0.9135455, 88.8823242, -69, 190.0027008)
+
+[node name="block_009" parent="Skyline" instance=ExtResource("p_block")]
+transform = Transform3D(0.9135454, 0, -0.4067366, 0, 1, 0, 0.4067366, 0, 0.9135454, 86.783287, -69, 116.0422287)
+
+[node name="OuterReef" type="Node3D" parent="."]
+
+[node name="garden_004" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.3255682, 0, -0.9455186, 0, 1, 0, 0.9455186, 0, 0.3255682, -199.668457, -69.09, 12.2716656)
+
+[node name="garden_005" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9612617, 0, 0.2756374, 0, 1, 0, -0.2756374, 0, -0.9612617, -202.2580414, -69.09, 41.5068245)
+
+[node name="kelp_010" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1218691, 0, -0.9925462, 0, 1, 0, 0.9925462, 0, 0.1218691, -111.5908203, -69.08, 15.1773109)
+
+[node name="kelp_011" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.2419219, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, -0.2419219, -108.837822, -69.08, 19.7854576)
+
+[node name="kelp_013" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3907311, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, 0.3907311, -108.0216827, -69.08, 13.9204569)
+
+[node name="meadow_006" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.3746068, 0, -0.9271837, 0, 1, 0, 0.9271837, 0, 0.3746068, -106.1023636, -69.08, 18.605442)
+
+[node name="garden_006" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.1736481, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.1736481, -110.9920578, -69.09, 41.9235916)
+
+[node name="kelp_018" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.052336, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052336, 108.1089172, -69.08, 15.155818)
+
+[node name="kelp_020" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 111.4613647, -69.08, 18.3398018)
+
+[node name="kelp_023" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4694717, 0, -0.8829476, 0, 1, 0, 0.8829476, 0, 0.4694717, 102.0496216, -69.08, 43.3975143)
+
+[node name="kelp_024" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.0174523, 0, -0.9998477, 0, 1, 0, 0.9998477, 0, 0.0174523, 107.4906921, -69.08, 39.4825325)
+
+[node name="kelp_026" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8571674, 0, -0.515038, 0, 1, 0, 0.515038, 0, -0.8571674, 195.517395, -69.08, 16.0107613)
+
+[node name="kelp_027" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 202.6525726, -69.08, 17.8319244)
+
+[node name="garden_009" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, 0.5591929, 198.9933929, -69.09, 38.9636421)
+
+[node name="kelp_029" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8746197, 0, -0.4848097, 0, 1, 0, 0.4848097, 0, -0.8746197, -196.0361481, -69.08, -195.4099884)
+
+[node name="kelp_030" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.2756372, 0, -0.9612617, 0, 1, 0, 0.9612617, 0, -0.2756372, -201.3292847, -69.08, -193.8399353)
+
+[node name="kelp_033" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8746198, 0, 0.4848095, 0, 1, 0, -0.4848095, 0, -0.8746198, -197.8681793, -69.08, -198.3525543)
+
+[node name="garden_010" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.0174524, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.0174524, -200.060379, -69.09, -171.2431488)
+
+[node name="kelp_036" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 121.4096985, -69.08, -171.4265289)
+
+[node name="kelp_037" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9702958, 0, -0.2419218, 0, 1, 0, 0.2419218, 0, 0.9702958, 125.9356155, -69.08, -173.3851471)
+
+[node name="kelp_040" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9510565, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.9510565, -134.0596008, -69.08, 219.7070465)
+
+[node name="kelp_041" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6018152, 0, -0.7986354, 0, 1, 0, 0.7986354, 0, -0.6018152, -137.8860931, -69.08, 219.3877716)
+
+[node name="kelp_042" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9993908, 0, -0.0348994, 0, 1, 0, 0.0348994, 0, -0.9993908, -130.3748016, -69.08, 216.7724915)
+
+[node name="meadow_011" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6156614, 0, 0.7880108, 0, 1, 0, -0.7880108, 0, -0.6156614, 190.5579071, -69.08, 215.4303436)
+
+[node name="kelp_043" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4694716, 0, 0.8829476, 0, 1, 0, -0.8829476, 0, -0.4694716, 186.0196381, -69.08, 241.8659973)
+
+[node name="kelp_046" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 189.3717499, -69.08, 240.1760712)
+
+[node name="kelp_047" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9816272, 0, 0.190809, 0, 1, 0, -0.190809, 0, -0.9816272, -239.9420471, -69.08, -206.7308807)
+
+[node name="garden_013" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.8571674, 0, -0.515038, 0, 1, 0, 0.515038, 0, -0.8571674, -239.2500153, -69.09, -195.1800385)
+
+[node name="kelp_048" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5735763, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, 0.5735763, -216.9902496, -69.08, -193.0359955)
+
+[node name="kelp_049" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.6691306, 0, 0.7431449, 0, 1, 0, -0.7431449, 0, 0.6691306, -242.9109497, -69.08, 173.8433685)
+
+[node name="kelp_050" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, -240.6885223, -69.08, 165.1813507)
+
+[node name="meadow_014" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9396926, 0, -0.3420202, 0, 1, 0, 0.3420202, 0, -0.9396926, -237.9746857, -69.08, 167.4577484)
+
+[node name="kelp_052" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3746068, 0, -0.9271837, 0, 1, 0, 0.9271837, 0, 0.3746068, 213.760849, -69.08, -130.724884)
+
+[node name="kelp_053" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9945219, 0, 0.1045285, 0, 1, 0, -0.1045285, 0, 0.9945219, 219.0681152, -69.08, -127.1099319)
+
+[node name="kelp_054" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3090171, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, 0.3090171, 217.4033661, -69.08, -130.4305115)
+
+[node name="kelp_057" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.224951, 0, 0.9743701, 0, 1, 0, -0.9743701, 0, -0.224951, 240.0341187, -69.08, -134.0925598)
+
+[node name="kelp_058" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9902681, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, -0.9902681, 238.3547363, -69.08, -130.3720703)
+
+[node name="kelp_059" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.052336, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052336, 248.1639557, -69.08, -124.0009079)
+
+[node name="kelp_061" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.6946583, 0, -0.7193398, 0, 1, 0, 0.7193398, 0, 0.6946583, 219.3135834, -69.08, 103.3968201)
+
+[node name="kelp_062" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, -0.9993908, 216.422699, -69.08, 99.880928)
+
+[node name="kelp_063" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.6018152, 0, -0.7986354, 0, 1, 0, 0.7986354, 0, 0.6018152, 215.374176, -69.08, 96.4639359)
+
+[node name="kelp_064" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.2249512, 0, -0.97437, 0, 1, 0, 0.97437, 0, 0.2249512, 215.5202484, -69.08, 105.0142746)
+
+[node name="kelp_066" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5446391, 0, -0.8386706, 0, 1, 0, 0.8386706, 0, -0.5446391, 238.4443665, -69.08, 94.2543335)
+
+[node name="kelp_067" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9781476, 0, -0.2079118, 0, 1, 0, 0.2079118, 0, 0.9781476, 240.594696, -69.08, 102.708168)
+
+[node name="kelp_069" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6018151, 0, 0.7986355, 0, 1, 0, -0.7986355, 0, -0.6018151, -51.9912758, -69.08, -158.3896332)
+
+[node name="kelp_070" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9993908, 0, -0.0348996, 0, 1, 0, 0.0348996, 0, 0.9993908, -50.0083694, -69.08, -153.1594238)
+
+[node name="kelp_073" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9945219, 0, 0.1045285, 0, 1, 0, -0.1045285, 0, 0.9945219, -26.6338062, -69.08, -159.884201)
+
+[node name="kelp_074" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8290376, 0, 0.5591928, 0, 1, 0, -0.5591928, 0, -0.8290376, -20.972847, -69.08, -154.5403137)
+
+[node name="kelp_075" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4539907, 0, -0.8910065, 0, 1, 0, 0.8910065, 0, -0.4539907, -25.6572151, -69.08, -154.390686)
+
+[node name="kelp_077" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, -24.6883221, -69.08, -149.2674866)
+
+[node name="kelp_078" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9510565, 0, -0.3090169, 0, 1, 0, 0.3090169, 0, 0.9510565, -50.7113037, -69.08, -103.5592117)
+
+[node name="garden_019" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9455186, 0, -0.3255683, 0, 1, 0, 0.3255683, 0, -0.9455186, -26.3593845, -69.09, -108.1420517)
+
+[node name="kelp_083" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.6293204, 0, 0.777146, 0, 1, 0, -0.777146, 0, 0.6293204, 15.0233707, -69.08, -108.0076294)
+
+[node name="kelp_084" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7771459, 0, 0.6293204, 0, 1, 0, -0.6293204, 0, 0.7771459, 18.5125866, -69.08, -106.4183655)
+
+[node name="kelp_088" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.0348995, 0, 0.9993908, 0, 1, 0, -0.9993908, 0, -0.0348995, 38.2025223, -69.08, -108.9196777)
+
+[node name="kelp_090" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9816272, 0, -0.190809, 0, 1, 0, 0.190809, 0, -0.9816272, -50.1338081, -69.08, 109.0456467)
+
+[node name="kelp_092" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4539907, 0, -0.8910065, 0, 1, 0, 0.8910065, 0, -0.4539907, -46.7999306, -69.08, 110.573555)
+
+[node name="meadow_022" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736482, -47.1230621, -69.08, 107.2292404)
+
+[node name="kelp_094" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1736481, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.1736481, -26.278944, -69.08, 105.5640717)
+
+[node name="kelp_095" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9998477, 0, -0.0174526, 0, 1, 0, 0.0174526, 0, 0.9998477, -44.7153931, -69.08, 201.3227081)
+
+[node name="kelp_096" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.6293204, 0, 0.777146, 0, 1, 0, -0.777146, 0, 0.6293204, -50.6147728, -69.08, 203.1572266)
+
+[node name="kelp_097" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -22.6878433, -69.08, 199.6463165)
+
+[node name="meadow_024" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.8829476, 0, 0.4694716, 0, 1, 0, -0.4694716, 0, -0.8829476, -25.669611, -69.08, 200.8584747)
+
+[node name="kelp_100" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9455186, 0, -0.325568, 0, 1, 0, 0.325568, 0, 0.9455186, 15.9249382, -69.08, 105.6670532)
+
+[node name="kelp_103" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5299193, 0, 0.8480481, 0, 1, 0, -0.8480481, 0, 0.5299193, 41.6259346, -69.08, 106.7122879)
+
+[node name="kelp_105" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.1564344, 0, 0.9876884, 0, 1, 0, -0.9876884, 0, -0.1564344, 38.2595673, -69.08, 113.5589905)
+
+[node name="kelp_106" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 38.4583893, -69.08, 109.6997986)
+
+[node name="kelp_108" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 15.9711542, -69.08, 147.8555908)
+
+[node name="kelp_109" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9945219, 0, 0.1045285, 0, 1, 0, -0.1045285, 0, -0.9945219, 15.3618431, -69.08, 152.3781586)
+
+[node name="kelp_110" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3090171, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, 0.3090171, 18.9059181, -69.08, 154.8138428)
+
+[node name="kelp_111" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.190809, 0, 0.9816272, 0, 1, 0, -0.9816272, 0, -0.190809, 42.2248421, -69.08, 153.629837)
+
+[node name="kelp_112" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1564345, 0, -0.9876883, 0, 1, 0, 0.9876883, 0, 0.1564345, 44.5725479, -69.08, 157.759903)
+
+[node name="kelp_114" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.898794, 0, -0.4383712, 0, 1, 0, 0.4383712, 0, 0.898794, 37.4709969, -69.08, 155.8047028)
+
+[node name="kelp_117" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.1045285, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.1045285, 270.3071594, -69.08, -228.2733307)
+
+[node name="kelp_118" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.438371, 0, -0.8987941, 0, 1, 0, 0.8987941, 0, 0.438371, 253.6568604, -69.08, -222.2940826)
+
+[node name="meadow_029" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.1045283, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.1045283, 267.250946, -69.08, -229.7245178)
+
+[node name="meadow_030" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.4383711, 0, 0.8987941, 0, 1, 0, -0.8987941, 0, -0.4383711, 259.7550049, -69.08, -235.210144)
+
+[node name="meadow_031" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5735765, 0, 0.819152, 0, 1, 0, -0.819152, 0, -0.5735765, 258.8174438, -69.08, -225.4811859)
+
+[node name="garden_029" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9205049, 0, 0.3907312, 0, 1, 0, -0.3907312, 0, -0.9205049, 253.0489349, -69.09, -232.1212921)
+
+[node name="meadow_032" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8987941, 0, 0.4383712, 0, 1, 0, -0.4383712, 0, 0.8987941, 266.105011, -69.08, -233.3864899)
+
+[node name="meadow_033" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3583678, 0, -0.9335805, 0, 1, 0, 0.9335805, 0, -0.3583678, 241.4541168, -69.08, -231.2816772)
+
+[node name="kelp_120" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -271.2304993, -69.08, 277.3204651)
+
+[node name="kelp_121" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6427875, 0, -0.7660446, 0, 1, 0, 0.7660446, 0, -0.6427875, -267.6933594, -69.08, 287.4679871)
+
+[node name="kelp_122" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, -0.0348993, -283.6878052, -69.08, 270.8466187)
+
+[node name="meadow_034" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9975641, 0, -0.0697564, 0, 1, 0, 0.0697564, 0, -0.9975641, -276.1151733, -69.08, 282.7649841)
+
+[node name="kelp_123" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.3746068, 0, -0.9271838, 0, 1, 0, 0.9271838, 0, -0.3746068, -248.6348572, -69.08, 207.5317993)
+
+[node name="kelp_124" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.1391733, 0, -0.9902681, 0, 1, 0, 0.9902681, 0, -0.1391733, -236.0395203, -69.08, 211.6180725)
+
+[node name="kelp_125" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9612616, 0, -0.2756375, 0, 1, 0, 0.2756375, 0, 0.9612616, -253.7359924, -69.08, 209.2168884)
+
+[node name="kelp_126" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.258819, -244.6389771, -69.08, 202.6924744)
+
+[node name="meadow_035" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9135454, 0, -0.4067367, 0, 1, 0, 0.4067367, 0, -0.9135454, -231.351944, -69.08, 198.0635223)
+
+[node name="meadow_036" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3255682, 0, -0.9455186, 0, 1, 0, 0.9455186, 0, -0.3255682, -238.3333893, -69.08, 201.0758209)
+
+[node name="meadow_037" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, 0.5591929, -231.8491058, -69.08, 204.6161804)
+
+[node name="meadow_041" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, -0.7431448, -251.3638458, -69.08, 205.5217896)
+
+[node name="kelp_129" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8191521, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, -0.8191521, 236.4406128, -69.08, -258.760498)
+
+[node name="kelp_130" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.3746068, 0, -0.9271838, 0, 1, 0, 0.9271838, 0, -0.3746068, 244.825943, -69.08, -241.3225708)
+
+[node name="kelp_131" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, 0.0348993, 237.4981689, -69.08, -238.8619385)
+
+[node name="meadow_043" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.2419219, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, 0.2419219, 233.196167, -69.08, -245.5732117)
+
+[node name="garden_034" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.0871558, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.0871558, 240.918457, -69.09, -250.9549561)
+
+[node name="meadow_045" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, 0.2756374, 240.6423035, -69.08, -228.1643982)
+
+[node name="kelp_132" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9510565, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.9510565, 37.6205978, -69.08, -282.934082)
+
+[node name="kelp_133" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659258, 51.7085724, -69.08, -287.7066956)
+
+[node name="meadow_047" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, -0.5591929, 43.7377853, -69.08, -297.1758423)
+
+[node name="meadow_048" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3255682, 0, -0.9455186, 0, 1, 0, 0.9455186, 0, -0.3255682, 43.463028, -69.08, -293.9739075)
+
+[node name="meadow_049" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9743701, 0, -0.224951, 0, 1, 0, 0.224951, 0, 0.9743701, 44.1321297, -69.08, -281.5498962)
+
+[node name="meadow_050" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8386706, 0, 0.5446391, 0, 1, 0, -0.5446391, 0, 0.8386706, 39.0835037, -69.08, -290.8033752)
+
+[node name="meadow_051" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9743701, 0, 0.2249511, 0, 1, 0, -0.2249511, 0, -0.9743701, 35.3043022, -69.08, -269.3340759)
+
+[node name="meadow_052" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4226182, 0, -0.9063078, 0, 1, 0, 0.9063078, 0, 0.4226182, 41.9083519, -69.08, -279.7851257)
+
+[node name="kelp_135" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.258819, 210.0432587, -69.08, 185.2522888)
+
+[node name="kelp_136" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6427876, 0, 0.7660444, 0, 1, 0, -0.7660444, 0, -0.6427876, 222.8081818, -69.08, 195.5975037)
+
+[node name="kelp_137" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8829476, 0, -0.4694715, 0, 1, 0, 0.4694715, 0, -0.8829476, 215.0122986, -69.08, 192.9617615)
+
+[node name="meadow_053" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.0174524, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, -0.0174524, 216.4811401, -69.08, 186.9715576)
+
+[node name="kelp_138" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9135455, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, -0.9135455, -141.7891541, -69.08, -237.6434479)
+
+[node name="meadow_054" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7660444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.7660444, -137.0859528, -69.08, -234.4311371)
+
+[node name="meadow_055" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9925461, 0, -0.1218694, 0, 1, 0, 0.1218694, 0, 0.9925461, -142.6602325, -69.08, -216.0772247)
+
+[node name="kelp_139" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8386706, 0, 0.5446391, 0, 1, 0, -0.5446391, 0, -0.8386706, 121.091507, -69.08, -97.6557312)
+
+[node name="kelp_140" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, 114.1857452, -69.08, -107.7118988)
+
+[node name="kelp_141" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7431449, 0, -0.6691306, 0, 1, 0, 0.6691306, 0, 0.7431449, 132.4992676, -69.08, -96.389473)
+
+[node name="meadow_056" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6427875, 0, -0.7660446, 0, 1, 0, 0.7660446, 0, -0.6427875, 125.8085556, -69.08, -94.7162476)
+
+[node name="meadow_057" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9205049, 0, -0.3907311, 0, 1, 0, 0.3907311, 0, 0.9205049, 127.1822586, -69.08, -103.4361725)
+
+[node name="kelp_142" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9455186, 0, -0.325568, 0, 1, 0, 0.325568, 0, 0.9455186, 119.2579956, -69.08, -100.7799988)
+
+[node name="meadow_058" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7547095, 0, -0.6560591, 0, 1, 0, 0.6560591, 0, 0.7547095, 116.868042, -69.08, -102.5674286)
+
+[node name="meadow_060" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5877852, 0, 0.809017, 0, 1, 0, -0.809017, 0, 0.5877852, 123.4909973, -69.08, -89.7595673)
+
+[node name="meadow_061" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9455186, 0, -0.325568, 0, 1, 0, 0.325568, 0, 0.9455186, 119.6942902, -69.08, -109.6405182)
+
+[node name="meadow_062" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 107.8047409, -69.08, -115.4865112)
+
+[node name="kelp_144" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4539905, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.4539905, 101.0888519, -69.08, -110.7455521)
+
+[node name="meadow_063" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9925461, 0, 0.1218693, 0, 1, 0, -0.1218693, 0, -0.9925461, 96.760849, -69.08, -117.6753235)
+
+[node name="kelp_145" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7660443, 0, -0.6427878, 0, 1, 0, 0.6427878, 0, 0.7660443, 119.9500809, -69.08, -267.6289062)
+
+[node name="kelp_146" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9563047, 0, -0.2923718, 0, 1, 0, 0.2923718, 0, -0.9563047, 126.0941544, -69.08, -271.2018738)
+
+[node name="kelp_147" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.2756372, 0, -0.9612617, 0, 1, 0, 0.9612617, 0, -0.2756372, 120.9231033, -69.08, -261.6680908)
+
+[node name="meadow_065" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.2419219, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, -0.2419219, 116.7155914, -69.08, -276.8815002)
+
+[node name="meadow_066" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, 0.0348993, 117.5318298, -69.08, -271.4751892)
+
+[node name="meadow_067" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.848048, 0, 0.5299193, 0, 1, 0, -0.5299193, 0, -0.848048, 122.2075043, -69.08, -252.2515869)
+
+[node name="meadow_068" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7547097, 0, 0.656059, 0, 1, 0, -0.656059, 0, -0.7547097, 106.5295563, -69.08, -261.6399841)
+
+[node name="meadow_069" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.0523359, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, -0.0523359, 118.7697678, -69.08, -256.5635681)
+
+[node name="kelp_148" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, -0.0348993, 115.7815399, -69.08, -267.06073)
+
+[node name="meadow_070" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9335804, 0, -0.3583681, 0, 1, 0, 0.3583681, 0, 0.9335804, 113.1932983, -69.08, -272.1199951)
+
+[node name="meadow_071" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9396926, 0, -0.3420202, 0, 1, 0, 0.3420202, 0, -0.9396926, 122.61866, -69.08, -276.2583618)
+
+[node name="kelp_149" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4383711, 0, 0.8987941, 0, 1, 0, -0.8987941, 0, -0.4383711, 186.5737152, -69.08, 136.5704346)
+
+[node name="kelp_150" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, -0.5591929, 179.8495941, -69.08, 135.0976868)
+
+[node name="kelp_151" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4067366, 0, -0.9135454, 0, 1, 0, 0.9135454, 0, -0.4067366, 179.3709412, -69.08, 129.9537964)
+
+[node name="meadow_072" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7313538, 0, -0.6819983, 0, 1, 0, 0.6819983, 0, -0.7313538, 176.1123962, -69.08, 131.5289612)
+
+[node name="meadow_073" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.4539907, 0, -0.8910065, 0, 1, 0, 0.8910065, 0, -0.4539907, 181.9127197, -69.08, 131.2638702)
+
+[node name="meadow_074" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3420201, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.3420201, 183.6713104, -69.08, 146.0223389)
+
+[node name="meadow_075" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7986355, 0, 0.6018151, 0, 1, 0, -0.6018151, 0, -0.7986355, 184.9491577, -69.08, 129.7692108)
+
+[node name="kelp_153" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9945219, 0, 0.1045285, 0, 1, 0, -0.1045285, 0, -0.9945219, 141.0134735, -69.08, 172.2121735)
+
+[node name="kelp_154" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5877852, 0, 0.809017, 0, 1, 0, -0.809017, 0, -0.5877852, 138.1674347, -69.08, 166.1821442)
+
+[node name="meadow_076" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659258, 145.778717, -69.08, 182.3431091)
+
+[node name="kelp_156" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9271838, 0, -0.3746066, 0, 1, 0, 0.3746066, 0, -0.9271838, 143.777832, -69.08, 166.1636963)
+
+[node name="meadow_078" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.2756372, 0, -0.9612617, 0, 1, 0, 0.9612617, 0, -0.2756372, 147.4883881, -69.08, 173.5996246)
+
+[node name="kelp_157" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9902681, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.9902681, 224.9977417, -69.08, 278.8763733)
+
+[node name="kelp_158" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4848095, 0, 0.8746197, 0, 1, 0, -0.8746197, 0, -0.4848095, 213.5809479, -69.08, 259.949646)
+
+[node name="kelp_160" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8746197, 0, 0.4848096, 0, 1, 0, -0.4848096, 0, 0.8746197, 231.4574585, -69.08, 281.177063)
+
+[node name="meadow_079" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.2079119, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, -0.2079119, 221.7991028, -69.08, 285.558136)
+
+[node name="meadow_080" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8386706, 0, -0.5446389, 0, 1, 0, 0.5446389, 0, 0.8386706, 225.5940704, -69.08, 270.4977417)
+
+[node name="meadow_081" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 216.6960754, -69.08, 289.3718567)
+
+[node name="meadow_082" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5877852, 0, 0.809017, 0, 1, 0, -0.809017, 0, -0.5877852, 214.0827484, -69.08, 277.5020142)
+
+[node name="meadow_083" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1391731, 0, 0.9902681, 0, 1, 0, -0.9902681, 0, 0.1391731, 217.4927063, -69.08, 280.1942749)
+
+[node name="meadow_084" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5299194, 0, -0.848048, 0, 1, 0, 0.848048, 0, 0.5299194, 222.7449646, -69.08, 274.9675598)
+
+[node name="kelp_161" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8746197, 0, 0.4848096, 0, 1, 0, -0.4848096, 0, 0.8746197, -256.9445801, -69.08, 293.4369202)
+
+[node name="kelp_162" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9510565, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.9510565, -264.9409485, -69.08, 283.5300903)
+
+[node name="kelp_163" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.3907312, 0, -0.9205048, 0, 1, 0, 0.9205048, 0, -0.3907312, -260.932373, -69.08, 278.2001648)
+
+[node name="meadow_085" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9848078, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.9848078, -262.4116516, -69.08, 269.2051086)
+
+[node name="meadow_086" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, -0.9848077, -265.6930847, -69.08, 296.324646)
+
+[node name="kelp_164" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.052336, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052336, -259.1978455, -69.08, 287.1686096)
+
+[node name="meadow_088" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.2079115, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.2079115, -261.5180664, -69.08, 294.9119263)
+
+[node name="meadow_089" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5446391, 0, -0.8386705, 0, 1, 0, 0.8386705, 0, 0.5446391, -263.7831726, -69.08, 291.7039795)
+
+[node name="meadow_091" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9271839, 0, -0.3746066, 0, 1, 0, 0.3746066, 0, 0.9271839, 32.7300644, -69.08, -285.02005)
+
+[node name="meadow_092" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9335804, 0, -0.3583681, 0, 1, 0, 0.3583681, 0, 0.9335804, 39.1894455, -69.08, -286.5310364)
+
+[node name="meadow_093" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7880108, 0, 0.6156614, 0, 1, 0, -0.6156614, 0, -0.7880108, 40.5528221, -69.08, -271.858551)
+
+[node name="meadow_094" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3746066, 0, 0.9271839, 0, 1, 0, -0.9271839, 0, -0.3746066, 23.2646828, -69.08, -279.2249146)
+
+[node name="kelp_169" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9925461, 0, 0.1218693, 0, 1, 0, -0.1218693, 0, -0.9925461, 35.6988144, -69.08, -276.2850952)
+
+[node name="kelp_170" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6819983, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, -0.6819983, -240.5604858, -69.08, 233.8417969)
+
+[node name="kelp_172" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8571673, 0, 0.5150381, 0, 1, 0, -0.5150381, 0, 0.8571673, -252.533493, -69.08, 241.6402283)
+
+[node name="kelp_173" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.3907312, 0, -0.9205048, 0, 1, 0, 0.9205048, 0, -0.3907312, -252.0948181, -69.08, 237.368103)
+
+[node name="meadow_096" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5000001, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5000001, -251.1137848, -69.08, 251.0458374)
+
+[node name="kelp_174" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.6946583, 0, -0.7193398, 0, 1, 0, 0.7193398, 0, 0.6946583, -246.9581604, -69.08, 240.9647675)
+
+[node name="meadow_097" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9986295, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.9986295, -240.9145966, -69.08, 228.7901459)
+
+[node name="kelp_175" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7547096, 0, 0.656059, 0, 1, 0, -0.656059, 0, 0.7547096, -152.5557861, -69.08, -141.2489929)
+
+[node name="kelp_176" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -158.5797729, -69.08, -137.2811279)
+
+[node name="meadow_098" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6018152, 0, -0.7986354, 0, 1, 0, 0.7986354, 0, -0.6018152, -155.682785, -69.08, -143.086319)
+
+[node name="meadow_099" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9975641, 0, -0.0697564, 0, 1, 0, 0.0697564, 0, 0.9975641, -145.6150208, -69.08, -138.7875214)
+
+[node name="meadow_100" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7193398, 0, 0.6946584, 0, 1, 0, -0.6946584, 0, 0.7193398, -148.7363586, -69.08, -139.1907501)
+
+[node name="kelp_179" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.7193397, 0, 0.6946585, 0, 1, 0, -0.6946585, 0, -0.7193397, -70.3177261, -69.08, -271.8243408)
+
+[node name="kelp_180" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8910065, 0, 0.4539906, 0, 1, 0, -0.4539906, 0, -0.8910065, -71.1397476, -69.08, -267.3786011)
+
+[node name="kelp_181" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4999999, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.4999999, -72.3592224, -69.08, -259.4645996)
+
+[node name="meadow_101" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5150381, 0, 0.8571673, 0, 1, 0, -0.8571673, 0, 0.5150381, -69.3992386, -69.08, -275.0805054)
+
+[node name="kelp_182" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4383712, 0, 0.8987941, 0, 1, 0, -0.8987941, 0, 0.4383712, -57.7946854, -69.08, -266.3516846)
+
+[node name="meadow_103" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5446391, 0, -0.8386705, 0, 1, 0, 0.8386705, 0, 0.5446391, -74.1354294, -69.08, -265.207489)
+
+[node name="meadow_104" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9975641, 0, -0.0697564, 0, 1, 0, 0.0697564, 0, -0.9975641, -66.4079819, -69.08, -274.5212097)
+
+[node name="garden_048" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.71934, 0, -0.6946582, 0, 1, 0, 0.6946582, 0, 0.71934, -74.5739975, -69.09, -246.4414978)
+
+[node name="meadow_105" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9925461, 0, 0.1218693, 0, 1, 0, -0.1218693, 0, 0.9925461, -64.7229538, -69.08, -267.2668762)
+
+[node name="meadow_106" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5299193, 0, 0.848048, 0, 1, 0, -0.848048, 0, -0.5299193, -61.6408958, -69.08, -272.5385437)
+
+[node name="kelp_183" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7771459, 0, 0.6293204, 0, 1, 0, -0.6293204, 0, 0.7771459, -76.2768021, -69.08, -275.778656)
+
+[node name="kelp_184" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9945219, 0, -0.1045284, 0, 1, 0, 0.1045284, 0, -0.9945219, -60.6699677, -69.08, -290.0700378)
+
+[node name="kelp_185" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8571673, 0, 0.515038, 0, 1, 0, -0.515038, 0, -0.8571673, -65.1016235, -69.08, -285.2839661)
+
+[node name="kelp_186" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, -71.0571289, -69.08, -285.6247253)
+
+[node name="meadow_108" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.656059, 0, 0.7547095, 0, 1, 0, -0.7547095, 0, 0.656059, -64.7397308, -69.08, -277.4739075)
+
+[node name="meadow_109" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6156615, 0, -0.7880107, 0, 1, 0, 0.7880107, 0, -0.6156615, -63.0473557, -69.08, -280.6406555)
+
+[node name="kelp_187" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.7547097, 0, 0.656059, 0, 1, 0, -0.656059, 0, -0.7547097, 96.6433868, -69.08, -228.6717224)
+
+[node name="kelp_188" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9455186, 0, 0.3255681, 0, 1, 0, -0.3255681, 0, -0.9455186, 106.1421051, -69.08, -226.7435303)
+
+[node name="kelp_189" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1218691, 0, -0.9925462, 0, 1, 0, 0.9925462, 0, 0.1218691, 99.2668381, -69.08, -234.8233032)
+
+[node name="meadow_111" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7771459, 0, 0.6293204, 0, 1, 0, -0.6293204, 0, 0.7771459, 105.8206863, -69.08, -243.212738)
+
+[node name="meadow_112" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7986355, 0, -0.601815, 0, 1, 0, 0.601815, 0, -0.7986355, 100.099884, -69.08, -230.5863342)
+
+[node name="kelp_190" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8987941, 0, 0.4383711, 0, 1, 0, -0.4383711, 0, -0.8987941, 99.9346008, -69.08, -240.7294769)
+
+[node name="kelp_193" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.2419219, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, 0.2419219, -9.0530167, -69.08, 159.6484985)
+
+[node name="meadow_113" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4226182, 0, 0.9063078, 0, 1, 0, -0.9063078, 0, 0.4226182, -8.2281723, -69.08, 152.3675079)
+
+[node name="garden_052" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.3746068, 0, -0.9271838, 0, 1, 0, 0.9271838, 0, -0.3746068, -16.9462852, -69.09, 154.2425385)
+
+[node name="kelp_194" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, -272.787262, -69.08, 207.7264862)
+
+[node name="kelp_195" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.8090169, 0, -0.5877853, 0, 1, 0, 0.5877853, 0, 0.8090169, -260.3168335, -69.08, 210.2281494)
+
+[node name="meadow_118" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9510565, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.9510565, -249.5240021, -69.08, 223.4145966)
+
+[node name="meadow_119" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8290377, 0, -0.5591927, 0, 1, 0, 0.5591927, 0, 0.8290377, -277.1206055, -69.08, 209.2984924)
+
+[node name="garden_053" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.8571673, 0, 0.5150381, 0, 1, 0, -0.5150381, 0, 0.8571673, -268.087677, -69.09, 221.8170624)
+
+[node name="meadow_120" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.4694716, 0, -0.8829476, 0, 1, 0, 0.8829476, 0, -0.4694716, -264.4911499, -69.08, 214.4762878)
+
+[node name="kelp_197" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5446391, 0, -0.8386705, 0, 1, 0, 0.8386705, 0, 0.5446391, 266.469635, -69.08, 194.1794128)
+
+[node name="kelp_198" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 270.4522705, -69.08, 181.6048889)
+
+[node name="kelp_200" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9986295, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.9986295, 273.1462402, -69.08, 176.8201141)
+
+[node name="meadow_121" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9902681, 0, 0.1391732, 0, 1, 0, -0.1391732, 0, -0.9902681, 283.1495361, -69.08, 196.771225)
+
+[node name="meadow_123" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9986295, 0, 0.052336, 0, 1, 0, -0.052336, 0, -0.9986295, 285.4172974, -69.08, 193.1648254)
+
+[node name="meadow_124" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6156615, 0, -0.7880107, 0, 1, 0, 0.7880107, 0, -0.6156615, 278.2997742, -69.08, 186.4174194)
+
+[node name="garden_055" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.8571674, 0, -0.515038, 0, 1, 0, 0.515038, 0, -0.8571674, 262.6527405, -69.09, 174.3846588)
+
+[node name="kelp_201" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.9993908, 201.3331451, -69.08, -142.0440674)
+
+[node name="kelp_202" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9335804, 0, -0.3583681, 0, 1, 0, 0.3583681, 0, 0.9335804, 193.1979523, -69.08, -137.5805664)
+
+[node name="meadow_126" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.1045283, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.1045283, 203.9662628, -69.08, -155.1344299)
+
+[node name="meadow_127" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9945219, 0, -0.1045284, 0, 1, 0, 0.1045284, 0, -0.9945219, 212.2945709, -69.08, -148.8132477)
+
+[node name="meadow_128" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.0174524, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.0174524, 190.3909912, -69.08, -129.1816254)
+
+[node name="meadow_129" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4848096, 0, -0.8746197, 0, 1, 0, 0.8746197, 0, 0.4848096, 202.0767975, -69.08, -146.0701904)
+
+[node name="meadow_130" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.0871557, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, 0.0871557, 189.8736725, -69.08, -135.100647)
+
+[node name="meadow_131" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8191521, 0, 0.5735765, 0, 1, 0, -0.5735765, 0, 0.8191521, 184.7217102, -69.08, -139.2088318)
+
+[node name="kelp_205" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5735763, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.5735763, -91.0028687, -69.08, -134.1064148)
+
+[node name="kelp_206" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.1908088, 0, -0.9816272, 0, 1, 0, 0.9816272, 0, -0.1908088, -94.0965881, -69.08, -137.8581848)
+
+[node name="kelp_207" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9455186, 0, 0.3255681, 0, 1, 0, -0.3255681, 0, -0.9455186, -100.6421661, -69.08, -144.1273651)
+
+[node name="meadow_132" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9902681, 0, 0.1391732, 0, 1, 0, -0.1391732, 0, -0.9902681, -81.2848587, -69.08, -127.6718903)
+
+[node name="meadow_133" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.8290376, 0, 0.5591928, 0, 1, 0, -0.5591928, 0, -0.8290376, -77.8241272, -69.08, -134.0632019)
+
+[node name="kelp_209" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1218691, 0, -0.9925462, 0, 1, 0, 0.9925462, 0, 0.1218691, -3.8518353, -69.08, -270.6671448)
+
+[node name="kelp_210" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3907311, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, 0.3907311, -13.8699408, -69.08, -282.256958)
+
+[node name="meadow_135" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736482, -12.6354122, -69.08, -271.3735657)
+
+[node name="meadow_136" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659258, -4.2542667, -69.08, -259.2360535)
+
+[node name="meadow_137" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9925461, 0, 0.1218693, 0, 1, 0, -0.1218693, 0, -0.9925461, -13.9836931, -69.08, -265.6547852)
+
+[node name="meadow_138" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.6819984, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, 0.6819984, -10.5839872, -69.08, -277.9208984)
+
+[node name="garden_059" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.1908089, 0, -0.9816272, 0, 1, 0, 0.9816272, 0, 0.1908089, 2.816745, -69.09, -258.7725525)
+
+[node name="meadow_139" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.4848096, 0, -0.8746197, 0, 1, 0, 0.8746197, 0, -0.4848096, -6.2771468, -69.08, -261.4007568)
+
+[node name="kelp_211" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9743701, 0, 0.224951, 0, 1, 0, -0.224951, 0, 0.9743701, 67.1335831, -69.08, -225.6570129)
+
+[node name="meadow_141" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4694716, 0, 0.8829476, 0, 1, 0, -0.8829476, 0, 0.4694716, 56.6840668, -69.08, -219.0597687)
+
+[node name="meadow_142" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.3255681, 0, 0.9455186, 0, 1, 0, -0.9455186, 0, 0.3255681, 70.0066681, -69.08, -230.0997772)
+
+[node name="meadow_143" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7431449, 0, -0.6691306, 0, 1, 0, 0.6691306, 0, 0.7431449, 63.8345947, -69.08, -224.0451355)
+
+[node name="meadow_144" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1908089, 0, -0.9816272, 0, 1, 0, 0.9816272, 0, 0.1908089, 66.6710739, -69.08, -228.7240295)
+
+[node name="kelp_217" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9455186, 0, -0.3255683, 0, 1, 0, 0.3255683, 0, -0.9455186, -30.9056377, -69.08, 245.5370026)
+
+[node name="garden_061" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.7193397, 0, 0.6946585, 0, 1, 0, -0.6946585, 0, -0.7193397, -21.0133781, -69.09, 241.5817413)
+
+[node name="kelp_219" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, -0.2756374, 142.9569092, -69.08, -167.6524811)
+
+[node name="kelp_220" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9998477, 0, -0.0174526, 0, 1, 0, 0.0174526, 0, 0.9998477, 144.4752808, -69.08, -163.7121735)
+
+[node name="kelp_221" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.3583678, 0, -0.9335805, 0, 1, 0, 0.9335805, 0, -0.3583678, 153.5645599, -69.08, -166.2514496)
+
+[node name="kelp_222" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8571673, 0, 0.515038, 0, 1, 0, -0.515038, 0, -0.8571673, 152.2601471, -69.08, -169.7278137)
+
+[node name="kelp_223" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1736481, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.1736481, -8.7072296, -69.08, -280.8544617)
+
+[node name="kelp_224" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4848095, 0, 0.8746197, 0, 1, 0, -0.8746197, 0, -0.4848095, 6.188107, -69.08, -289.1569214)
+
+[node name="kelp_225" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8829476, 0, -0.4694715, 0, 1, 0, 0.4694715, 0, -0.8829476, -7.5943604, -69.08, -272.1988525)
+
+[node name="meadow_151" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.6946583, 0, -0.7193398, 0, 1, 0, 0.7193398, 0, 0.6946583, -6.2226343, -69.08, -279.1964111)
+
+[node name="kelp_226" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.71934, 0, -0.6946582, 0, 1, 0, 0.6946582, 0, 0.71934, -3.1425047, -69.08, -278.2487793)
+
+[node name="meadow_154" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.5877852, 0, 0.809017, 0, 1, 0, -0.809017, 0, 0.5877852, -0.6647649, -69.08, -280.2314758)
+
+[node name="kelp_228" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736482, -102.465683, -69.08, -251.3750153)
+
+[node name="kelp_229" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9961947, 0, -0.0871558, 0, 1, 0, 0.0871558, 0, -0.9961947, -100.6140366, -69.08, -255.0757294)
+
+[node name="kelp_230" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.0523361, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, -0.0523361, -102.6025391, -69.08, -259.5733337)
+
+[node name="meadow_156" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5735763, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.5735763, -96.0049362, -69.08, -272.2881775)
+
+[node name="meadow_158" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4694716, 0, 0.8829476, 0, 1, 0, -0.8829476, 0, 0.4694716, -99.323616, -69.08, -243.6657257)
+
+[node name="meadow_159" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4848096, 0, -0.8746197, 0, 1, 0, 0.8746197, 0, 0.4848096, -105.8192825, -69.08, -253.0613098)
+
+[node name="meadow_160" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9135454, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, 0.9135454, -94.2612305, -69.08, -267.2214355)
+
+[node name="kelp_231" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4848095, 0, 0.8746197, 0, 1, 0, -0.8746197, 0, -0.4848095, -94.7979279, -69.08, -261.3852539)
+
+[node name="meadow_161" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9396926, 0, -0.3420204, 0, 1, 0, 0.3420204, 0, 0.9396926, -95.6464462, -69.08, -258.2352905)
+
+[node name="meadow_162" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.5591928, 0, 0.8290376, 0, 1, 0, -0.8290376, 0, -0.5591928, -97.7315598, -69.08, -255.6830902)
+
+[node name="kelp_232" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6691307, 0, 0.7431448, 0, 1, 0, -0.7431448, 0, -0.6691307, -277.6039734, -69.08, -38.3044662)
+
+[node name="kelp_233" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.6427875, 0, -0.7660446, 0, 1, 0, 0.7660446, 0, -0.6427875, -279.6125488, -69.08, -26.0893517)
+
+[node name="kelp_234" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, 0.0348993, -275.7499695, -69.08, -48.0107002)
+
+[node name="meadow_164" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.8571673, 0, 0.515038, 0, 1, 0, -0.515038, 0, -0.8571673, -280.3945923, -69.08, -30.8108463)
+
+[node name="garden_066" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9975641, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, -0.9975641, -286.2738647, -69.09, -34.6488647)
+
+[node name="kelp_237" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9986295, 0, -0.052336, 0, 1, 0, 0.052336, 0, 0.9986295, -274.5781555, -69.08, -34.8469124)
+
+[node name="kelp_240" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.8829476, 0, -0.4694715, 0, 1, 0, 0.4694715, 0, -0.8829476, 141.679184, -69.08, -197.9907379)
+
+[node name="kelp_241" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4539906, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, -0.4539906, 140.4138336, -69.08, -193.1574097)
+
+[node name="meadow_170" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9563048, 0, 0.2923716, 0, 1, 0, -0.2923716, 0, -0.9563048, 156.0526733, -69.08, -195.5668488)
+
+[node name="garden_067" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.0348993, 0, -0.9993908, 0, 1, 0, 0.9993908, 0, 0.0348993, 158.3642883, -69.09, -202.5725708)
+
+[node name="meadow_171" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9975641, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, 0.9975641, 153.9456482, -69.08, -187.7092438)
+
+[node name="garden_068" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9510565, 0, -0.309017, 0, 1, 0, 0.309017, 0, -0.9510565, 163.138504, -69.09, -202.4206085)
+
+[node name="meadow_172" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9986295, 0, 0.052336, 0, 1, 0, -0.052336, 0, -0.9986295, 153.1105804, -69.08, -189.8113403)
+
+[node name="kelp_243" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, -0.7771459, 138.1943207, -69.08, -263.509491)
+
+[node name="kelp_244" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9743701, 0, -0.224951, 0, 1, 0, 0.224951, 0, 0.9743701, 151.4519196, -69.08, -254.3894043)
+
+[node name="kelp_245" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.052336, 0, 0.9986295, 0, 1, 0, -0.9986295, 0, 0.052336, 142.890274, -69.08, -264.3023682)
+
+[node name="meadow_175" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.1391731, 0, 0.9902681, 0, 1, 0, -0.9902681, 0, -0.1391731, 135.1439056, -69.08, -266.9210815)
+
+[node name="meadow_176" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9205049, 0, -0.3907311, 0, 1, 0, 0.3907311, 0, 0.9205049, 137.6526489, -69.08, -259.724823)
+
+[node name="meadow_177" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8571672, 0, -0.5150381, 0, 1, 0, 0.5150381, 0, 0.8571672, -15.1625071, -69.08, -260.3878479)
+
+[node name="garden_070" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9659258, 0, -0.2588191, 0, 1, 0, 0.2588191, 0, -0.9659258, -19.5929012, -69.09, -253.4067841)
+
+[node name="meadow_179" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9743701, 0, -0.224951, 0, 1, 0, 0.224951, 0, 0.9743701, -10.025363, -69.08, -260.0917053)
+
+[node name="meadow_180" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.9998477, 0, 0.0174525, 0, 1, 0, -0.0174525, 0, -0.9998477, -8.5729513, -69.08, -257.4129028)
+
+[node name="garden_071" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.9781476, 0, -0.2079118, 0, 1, 0, 0.2079118, 0, 0.9781476, -15.9070168, -69.09, -244.93573)
+
+[node name="kelp_250" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9986295, 0, -0.052336, 0, 1, 0, 0.052336, 0, -0.9986295, 116.0891953, -69.08, 246.9865417)
+
+[node name="kelp_251" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.1391733, 0, -0.9902681, 0, 1, 0, 0.9902681, 0, 0.1391733, 126.3599854, -69.08, 239.8178253)
+
+[node name="kelp_252" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9993908, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.9993908, 120.2815475, -69.08, 246.129303)
+
+[node name="meadow_181" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6427876, 0, 0.7660444, 0, 1, 0, -0.7660444, 0, -0.6427876, 129.6580811, -69.08, 247.1603241)
+
+[node name="meadow_182" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4067367, 0, -0.9135454, 0, 1, 0, 0.9135454, 0, 0.4067367, 122.7209549, -69.08, 243.0003204)
+
+[node name="kelp_254" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4067367, 0, -0.9135454, 0, 1, 0, 0.9135454, 0, 0.4067367, -275.5906067, -69.08, 261.7470398)
+
+[node name="kelp_255" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9396926, 0, 0.3420201, 0, 1, 0, -0.3420201, 0, 0.9396926, -284.6827393, -69.08, 250.4306183)
+
+[node name="kelp_256" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -278.4529419, -69.08, 255.5552826)
+
+[node name="meadow_183" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.898794, 0, -0.4383712, 0, 1, 0, 0.4383712, 0, 0.898794, -281.5653381, -69.08, 256.9358521)
+
+[node name="kelp_258" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9998477, 0, 0.0174524, 0, 1, 0, -0.0174524, 0, 0.9998477, -271.2913208, -69.08, 260.6894836)
+
+[node name="meadow_184" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.224951, 0, 0.9743701, 0, 1, 0, -0.9743701, 0, 0.224951, -272.7582092, -69.08, 257.8439941)
+
+[node name="meadow_185" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1564345, 0, -0.9876883, 0, 1, 0, 0.9876883, 0, 0.1564345, -284.6942444, -69.08, 257.3979492)
+
+[node name="kelp_259" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.7880108, 0, 0.6156614, 0, 1, 0, -0.6156614, 0, -0.7880108, 157.5484467, -69.08, 266.9519043)
+
+[node name="kelp_260" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5735765, 0, 0.819152, 0, 1, 0, -0.819152, 0, -0.5735765, 151.4668274, -69.08, 267.3169861)
+
+[node name="meadow_186" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6018152, 0, -0.7986354, 0, 1, 0, 0.7986354, 0, -0.6018152, 166.7208405, -69.08, 263.1061707)
+
+[node name="meadow_187" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.7660443, 0, -0.6427878, 0, 1, 0, 0.6427878, 0, 0.7660443, 169.2938385, -69.08, 262.5471497)
+
+[node name="garden_074" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, -0.5591929, 135.5860596, -69.09, 269.7961426)
+
+[node name="kelp_262" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, -0.5591929, 160.5383453, -69.08, 264.2478638)
+
+[node name="kelp_263" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3907311, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, 0.3907311, -149.3451538, -69.08, -222.9454498)
+
+[node name="kelp_264" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5591929, 0, -0.8290376, 0, 1, 0, 0.8290376, 0, 0.5591929, -133.0276184, -69.08, -237.8673401)
+
+[node name="kelp_265" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.9925461, 0, -0.1218695, 0, 1, 0, 0.1218695, 0, -0.9925461, -127.4697342, -69.08, -229.4132843)
+
+[node name="meadow_188" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.309017, 0, 0.9510565, 0, 1, 0, -0.9510565, 0, -0.309017, -139.8717957, -69.08, -231.6805573)
+
+[node name="meadow_189" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.601815, 0, 0.7986355, 0, 1, 0, -0.7986355, 0, 0.601815, -134.5342712, -69.08, -231.713913)
+
+[node name="kelp_267" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9063078, 0, 0.4226183, 0, 1, 0, -0.4226183, 0, 0.9063078, -281.9232788, -69.08, 227.110672)
+
+[node name="kelp_268" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9396926, 0, 0.3420201, 0, 1, 0, -0.3420201, 0, 0.9396926, -286.6390686, -69.08, 238.4538727)
+
+[node name="kelp_269" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7771461, 0, -0.6293202, 0, 1, 0, 0.6293202, 0, 0.7771461, -286.0577698, -69.08, 226.269516)
+
+[node name="meadow_190" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.2079115, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.2079115, -282.4019165, -69.08, 203.7712708)
+
+[node name="garden_076" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.1045283, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.1045283, -290.7158203, -69.09, 216.8808441)
+
+[node name="kelp_270" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4226182, 0, -0.9063078, 0, 1, 0, 0.9063078, 0, -0.4226182, -277.7167358, -69.08, 217.1644592)
+
+[node name="kelp_272" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9335804, 0, 0.3583679, 0, 1, 0, -0.3583679, 0, 0.9335804, -97.0613937, -69.08, 165.1230011)
+
+[node name="kelp_273" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.4226182, 0, -0.9063078, 0, 1, 0, 0.9063078, 0, -0.4226182, -100.9839401, -69.08, 153.9691925)
+
+[node name="kelp_274" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.7986355, 0, 0.601815, 0, 1, 0, -0.601815, 0, 0.7986355, -107.1811905, -69.08, 157.5637512)
+
+[node name="meadow_192" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.8829476, 0, 0.4694716, 0, 1, 0, -0.4694716, 0, -0.8829476, -93.6305237, -69.08, 165.8697815)
+
+[node name="garden_077" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9876884, 0, -0.1564344, 0, 1, 0, 0.1564344, 0, -0.9876884, -96.3217087, -69.09, 147.0595703)
+
+[node name="meadow_193" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.6819984, 0, -0.7313536, 0, 1, 0, 0.7313536, 0, 0.6819984, -103.3781204, -69.08, 162.7383881)
+
+[node name="kelp_275" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.309017, 0, 0.9510565, 0, 1, 0, -0.9510565, 0, 0.309017, -98.8327255, -69.08, 158.1033173)
+
+[node name="meadow_197" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.809017, 0, 0.5877852, 0, 1, 0, -0.5877852, 0, 0.809017, -103.7556, -69.08, 155.5798492)
+
+[node name="kelp_276" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4848096, 0, 0.8746197, 0, 1, 0, -0.8746197, 0, 0.4848096, 41.0286369, -69.08, 119.663269)
+
+[node name="kelp_277" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9612616, 0, -0.2756375, 0, 1, 0, 0.2756375, 0, 0.9612616, 51.577652, -69.08, 110.8060989)
+
+[node name="kelp_278" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, -0.7771459, 47.4004555, -69.08, 106.2540588)
+
+[node name="meadow_198" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.3420201, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.3420201, 51.7323494, -69.08, 114.9784851)
+
+[node name="meadow_199" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4848096, 0, 0.8746197, 0, 1, 0, -0.8746197, 0, 0.4848096, 39.851963, -69.08, 97.8083344)
+
+[node name="kelp_279" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9998477, 0, 0.0174524, 0, 1, 0, -0.0174524, 0, 0.9998477, 53.7133598, -69.08, 106.0635834)
+
+[node name="kelp_280" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(-0.5446391, 0, 0.8386706, 0, 1, 0, -0.8386706, 0, -0.5446391, -137.9903717, -69.08, -132.3887177)
+
+[node name="kelp_281" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.9396926, 0, -0.3420204, 0, 1, 0, 0.3420204, 0, 0.9396926, -152.1486206, -69.08, -125.9962234)
+
+[node name="kelp_282" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3746068, 0, -0.9271837, 0, 1, 0, 0.9271837, 0, 0.3746068, -141.8546448, -69.08, -121.1043777)
+
+[node name="meadow_200" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.2249512, 0, -0.97437, 0, 1, 0, 0.97437, 0, 0.2249512, -150.5947266, -69.08, -121.6298981)
+
+[node name="meadow_201" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.1564345, 0, -0.9876883, 0, 1, 0, 0.9876883, 0, 0.1564345, -147.0791931, -69.08, -125.0651474)
+
+[node name="meadow_202" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6293203, 0, 0.777146, 0, 1, 0, -0.777146, 0, -0.6293203, -135.0789337, -69.08, -135.7544708)
+
+[node name="meadow_203" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.4848096, 0, -0.8746197, 0, 1, 0, 0.8746197, 0, 0.4848096, -137.3702698, -69.08, -124.3744507)
+
+[node name="meadow_205" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.9975641, 0, -0.0697564, 0, 1, 0, 0.0697564, 0, 0.9975641, -142.6688995, -69.08, -128.2083893)
+
+[node name="meadow_206" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(0.8480481, 0, 0.5299193, 0, 1, 0, -0.5299193, 0, 0.8480481, -153.1278839, -69.08, -134.1510773)
+
+[node name="kelp_283" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.4383712, 0, 0.8987941, 0, 1, 0, -0.8987941, 0, 0.4383712, -147.2842102, -69.08, -119.6190948)
+
+[node name="kelp_284" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.3907311, 0, 0.9205049, 0, 1, 0, -0.9205049, 0, 0.3907311, -130.201889, -69.08, -148.7237701)
+
+[node name="kelp_285" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "kelp"
+transform = Transform3D(0.5150379, 0, -0.8571674, 0, 1, 0, 0.8571674, 0, 0.5150379, -124.9566956, -69.08, -151.7591705)
+
+[node name="meadow_207" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.7193397, 0, 0.6946585, 0, 1, 0, -0.6946585, 0, -0.7193397, -128.4149628, -69.08, -157.0096588)
+
+[node name="meadow_208" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.6427875, 0, -0.7660446, 0, 1, 0, 0.7660446, 0, -0.6427875, -122.3685379, -69.08, -149.7107697)
+
+[node name="meadow_209" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "meadow"
+transform = Transform3D(-0.8386706, 0, 0.5446391, 0, 1, 0, -0.5446391, 0, -0.8386706, -116.3333664, -69.08, -142.916275)
+
+[node name="garden_109" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -192.4511414, -61.2400002, -160.0873566)
+
+[node name="garden_110" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.4511414, -27.2400017, 6.699357)
+
+[node name="garden_111" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.4511414, -46.2399998, 205.5947723)
+
+[node name="garden_112" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.5488586, -46.2399998, 202.9829712)
+
+[node name="garden_113" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.5488586, -27.2400017, -209.9602051)
+
+[node name="garden_114" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.5488586, -27.2400017, -206.3634338)
+
+[node name="garden_115" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -170.4511414, -27.2400017, -159.6738129)
+
+[node name="garden_116" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.548851, -46.2399998, -209.4807434)
+
+[node name="garden_117" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -78.451149, -27.2400017, -157.6833191)
+
+[node name="garden_118" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.4511414, -61.2400002, 205.0006561)
+
+[node name="garden_119" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 207.5488586, -61.2400002, 52.3592949)
+
+[node name="garden_120" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.5488586, -27.2400017, 2.9615664)
+
+[node name="garden_121" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -170.4511414, -61.2400002, 51.8667068)
+
+[node name="garden_122" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -254.7110596, -46.2399998, -217.4511414)
+
+[node name="garden_123" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -203.0660553, -27.2400017, -208.5488586)
+
+[node name="garden_124" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -203.0786285, -27.2400017, 113.451149)
+
+[node name="garden_125" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -202.3223267, -46.2399998, 67.451149)
+
+[node name="garden_126" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -202.6339874, -61.2400002, -116.548851)
+
+[node name="garden_127" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -205.7846527, -46.2399998, -92.548851)
+
+[node name="garden_128" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.548851, -27.2400017, 202.8902435)
+
+[node name="garden_129" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.9063078, 0, 0.4226183, 0, 1, 0, -0.4226183, 0, 0.9063078, -168.0511017, -27.2400017, 140.791626)
+
+[node name="garden_130" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.7771459, 0, 0.6293205, 0, 1, 0, -0.6293205, 0, -0.7771459, 171.0259247, -27.2400017, -159.0215454)
+
+[node name="garden_131" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9876884, 0, -0.1564344, 0, 1, 0, 0.1564344, 0, -0.9876884, -113.8323135, -27.2400017, 112.8262405)
+
+[node name="garden_132" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9876884, 0, -0.1564344, 0, 1, 0, 0.1564344, 0, -0.9876884, -82.2262878, -46.2399998, 107.8203354)
+
+[node name="garden_133" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.9135454, 0, -0.4067366, 0, 1, 0, 0.4067366, 0, 0.9135454, 78.1107559, -27.2400017, 146.4646301)
+
+[node name="garden_134" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(-0.9135455, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, -0.9135455, 54.466938, -46.2399998, 177.682373)
+
+[node name="garden_135" type="Marker3D" parent="OuterReef"]
+metadata/habitat = "garden"
+transform = Transform3D(0.9135454, 0, -0.4067366, 0, 1, 0, 0.4067366, 0, 0.9135454, 91.9398041, -55.2399998, 115.404068)

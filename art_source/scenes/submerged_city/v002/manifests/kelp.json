@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-KELP",
+  "name": "波叶巨藻",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/kelp.blend",
+  "source_sha256": "cdb10090a10ad968074880d9e4f22b7cee3c94eb1d3ab6af8cb6e0c403e84be1",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/kelp.json",
+  "runtime_path": "godot/assets/models/submerged_city/kelp.glb",
+  "runtime_sha256": "5acd3e2e4987970c7d31a60a80b565ad7528e0f967bd5911212240013ae46d82",
+  "prefab": "godot/scenes/underwater/submerged_city/kelp.tscn",
+  "prefab_sha256": "b280b9e7f30c7481ff0520d310dc82c8dfb10aa5acd2185a3468796e4b4b0b80",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "kelp",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/kelp.blend",
+      "source_sha256": "cd64994fd6d8eaf5c35a962ff3c43cd6688645e3a77fa25ac837e1af32366548",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/kelp.json",
+      "runtime_path": "godot/assets/models/submerged_city/kelp.glb",
+      "runtime_sha256": "58efaeec9913ddd274fbfc8323d4988ad2a65a832c861f0c4a1321f240e79fb4",
+      "prefab": "godot/scenes/underwater/submerged_city/kelp.tscn",
+      "prefab_sha256": "da3ca15378d7442bd8221689b8ea4b52627d2973e93ca4ff819e35d13704d12e",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/kelp.glb",
+      "runtime_sha256": "5acd3e2e4987970c7d31a60a80b565ad7528e0f967bd5911212240013ae46d82",
+      "triangles": 1224
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/kelp_lod1.glb",
+      "runtime_sha256": "8986a0eb0da22971d7f089f03e4c144cc34ccae7a0de61612b19aa2c3044e879",
+      "triangles": 432
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/kelp_lod2.glb",
+      "runtime_sha256": "e0b8e3485a1b53c41d2528cb8cf418f7df8ababc27f1565c7f90407ae0f2c875",
+      "triangles": 180
+    }
+  ],
+  "lod_range_m": [
+    22,
+    50
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-KELP",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1224,
+  "bounds_blender_m": [
+    [
+      -3.0141,
+      -1.8445,
+      0.0
+    ],
+    [
+      3.0141,
+      1.8445,
+      7.1225
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-FERRY",
+  "name": "海湾客轮与环窗客舱",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/n1_ferry.blend",
+  "source_sha256": "70e585ccd2e9f30a09a5357fffedf3c1e31271b32b64d8864eeadf4551a41d68",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_ferry.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_ferry.glb",
+  "runtime_sha256": "a1a427d1d3fb57f5b9d5ebbbec84c96d770e3a80e59cee5c6dd6052f4db056f1",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_ferry.tscn",
+  "prefab_sha256": "3f099b01d7448b580ab02f354b948650e924325a9c1e0ccba9047418c2b01f4d",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_ferry",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_ferry.blend",
+      "source_sha256": "5ef8ba49308600d8084701d6fefcccdb98282c1dd2ce454642af6bbd313be409",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_ferry.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_ferry.glb",
+      "runtime_sha256": "5ffe8a35126fe4ae4c52509e66017a41d755c044606e26aa6959b422447b2e07",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_ferry.tscn",
+      "prefab_sha256": "4b31b4e11bfda9cb31d85cce9ab17bbf4cfd63bfaa827155a6fe3f3313599bb1",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_ferry.glb",
+      "runtime_sha256": "a1a427d1d3fb57f5b9d5ebbbec84c96d770e3a80e59cee5c6dd6052f4db056f1",
+      "triangles": 25580
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_ferry_lod1.glb",
+      "runtime_sha256": "0101df22f6557742a53ec73b998f963628ecf2f15f07f350120ca1bf3e8c1f39",
+      "triangles": 14732
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_ferry_lod2.glb",
+      "runtime_sha256": "bc31e0b1d7cb4df0b47750b4b46ccedd43e45c0ad42d3dd0e09cb1fe9b0de43f",
+      "triangles": 12324
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-FERRY",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 25580,
+  "bounds_blender_m": [
+    [
+      -8.16,
+      -27.9888,
+      0.0
+    ],
+    [
+      8.16,
+      27.9888,
+      23.18
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

@@ -1,0 +1,1487 @@
+{
+  "schema": "sea.scene.component_plan",
+  "version": "v002",
+  "feature_id": "SEA-ASSET",
+  "status": "frozen_before_geometry",
+  "source_policy": "v001 都市组件与四区街网。保留各入口、路线与原始尺寸，深化公共和专属建筑，鱼类复用潜水鱼库。",
+  "references": [
+    {
+      "path": "sea-work/city-underwater-20261227/E1-A.png",
+      "sha256": "b5b69b386a0a380547c9608c679a388fab51ea317e8c1516d381033db153f575",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/E1-B.png",
+      "sha256": "0d91dbe79f1e4d0c88a098520451f1beaf6d8724eb5ae93d1173223ff76fe3dd",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/E1-C.png",
+      "sha256": "847bbe600dc6d6f59b9167a85a02b66095fec2057b4474423277a5264be8fc50",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/E1-D.png",
+      "sha256": "6cc50d2fd0e6dd54ba225aa0790b400a1245bb27745a59d04be1b1c1953f4d21",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/E1-E.png",
+      "sha256": "3c13e1d216a16f4d47ab7f2424827728f3183a85e2182a47dde9a6bc7141df82",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/N1-A.png",
+      "sha256": "9156d1d7d117ac4295f403040c97b18aa4af10a46c2ec670fd6ea61b60071582",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/N1-B.png",
+      "sha256": "08a77dfd414c5612810a4f2e6f6b39787bf7362493bba263218159be49980f64",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/N1-C.png",
+      "sha256": "1202ddf90aad6bc1b49e33b6444853444a3e6999501cd0723bb03a812c76dba3",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/N1-D.png",
+      "sha256": "3786fb0b23f49170871d3e780159c9c0b256bae67c3d14240f3cd04752f33666",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/N1-E.png",
+      "sha256": "e9f60b0f265e6e8d426504ef80f05431e05f9794e2d94fb0d40393d3a3d08279",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/S1-A.png",
+      "sha256": "1692ea27e7ea9733a5d73d45291f173e380d365c788cfff85bd0cd16bda9a431",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/S1-B.png",
+      "sha256": "fc575e69830fd4f43b669248b0781a638f6dd52d3146d882f4e79c9270a55d8c",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/S1-C.png",
+      "sha256": "a7836ef678c06fe46c04d7241d4ad947291842f071448a3b8a98cb11517e411f",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/S1-D.png",
+      "sha256": "65504b86b70d1f39859d010fb14c959f10f85fa710a8cbe47acbc3ec7a74ee07",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/S1-E.png",
+      "sha256": "0528e1f7aa0bc942afb773e830cf503ab086e4d941a5ef28c01bd794efaf4531",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/W1-A.png",
+      "sha256": "341f176cd34b95aa71e38b0f1dd652bc6b0a46819f9a365e977caea223574928",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/W1-B.png",
+      "sha256": "332e4a10a15dc8820771ce6ad84f3be0d767460b461195ce30053a2a36ecafec",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/W1-C.png",
+      "sha256": "3202b591383315a6224b6a7349a3741991b3d727e5bc8f24d7c782286159d7b1",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/W1-D.png",
+      "sha256": "966ca11d97ff2455dfc542d3117c2cb71c12bfcedb8df738eaa2be5b751acd08",
+      "license": "pending"
+    },
+    {
+      "path": "sea-work/city-underwater-20261227/W1-E.png",
+      "sha256": "91f3879d2fd69be33d19ac7e9188be7702793cdb82f64c4128a03b69d0e750f7",
+      "license": "pending"
+    }
+  ],
+  "reference_license": "pending",
+  "dimensions_assumption": {
+    "units": "m",
+    "front": "-Y",
+    "floor_depths": [
+      69,
+      54,
+      64,
+      59
+    ],
+    "slab": [
+      0.16,
+      0.22
+    ],
+    "wall": [
+      0.12,
+      0.18
+    ],
+    "glazing": [
+      0.03,
+      0.05
+    ],
+    "note": "壳体、承重、道路及箱体沿用 v001 截面。幕墙体块含背衬，画线与发光贴条为非承重饰件。"
+  },
+  "visual_priorities": [
+    "现代海滨市区，邻近青蓝、暖木、低饱和混凝土",
+    "W1 雕塑公园、美术馆、社区球场",
+    "S1 钟楼换乘站与图书馆",
+    "E1 声学实验室、双塔与下穿车道",
+    "N1 码头箱阵与渡轮",
+    "远档保留通行孔洞、轮廓、路标和鱼群"
+  ],
+  "origin": "bottom_center",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "component_limit": 50,
+  "limit_scope": "shared / W1 / S1 / E1 / N1, one shared kit per zone",
+  "scene_triangle_limit": null,
+  "layout_revision": {
+    "assembly_scale_over_previous": 1,
+    "scale_pivot_blender": [
+      0,
+      0,
+      0
+    ],
+    "note": "统一底中心，实例和碰撞反向补偿，建筑整体不缩放"
+  },
+  "components": [
+    {
+      "key": "flats",
+      "name": "退台公寓",
+      "asset_id": "SEA-SCENE-SUBCITY-FLATS",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 21080,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "office",
+      "name": "商务楼",
+      "asset_id": "SEA-SCENE-SUBCITY-OFFICE",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 16560,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "shop",
+      "name": "社区店铺",
+      "asset_id": "SEA-SCENE-SUBCITY-SHOP",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 20800,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "condo",
+      "name": "海湾高层",
+      "asset_id": "SEA-SCENE-SUBCITY-CONDO",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 27780,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "block",
+      "name": "错层街坊",
+      "asset_id": "SEA-SCENE-SUBCITY-BLOCK",
+      "family": "shared",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 17060,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "car",
+      "name": "家用轿车",
+      "asset_id": "SEA-SCENE-SUBCITY-CAR",
+      "family": "shared",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9260,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "lamp",
+      "name": "街灯",
+      "asset_id": "SEA-SCENE-SUBCITY-LAMP",
+      "family": "shared",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 6740,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "street",
+      "name": "双车道与路缘",
+      "asset_id": "SEA-SCENE-SUBCITY-STREET",
+      "family": "shared",
+      "category": "deck",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 6660,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "kelp",
+      "name": "波叶巨藻",
+      "asset_id": "SEA-SCENE-SUBCITY-KELP",
+      "family": "shared",
+      "category": "plant",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 12120,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "meadow",
+      "name": "海草丛",
+      "asset_id": "SEA-SCENE-SUBCITY-MEADOW",
+      "family": "shared",
+      "category": "plant",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 12120,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "garden",
+      "name": "层盘珊瑚与鹿角珊瑚",
+      "asset_id": "SEA-SCENE-SUBCITY-GARDEN",
+      "family": "shared",
+      "category": "plant",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 17700,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "w1_avenue",
+      "name": "潮痕大道与沉降车道",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-AVENUE",
+      "family": "w1",
+      "category": "deck",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 65300,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_park",
+      "name": "雕塑公园与折线滨海步道",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-PARK",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 18100,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_seat",
+      "name": "滨海长椅",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SEAT",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 8040,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_wave",
+      "name": "双浪石页",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-WAVE",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 15860,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_spiral",
+      "name": "潮涡石页",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SPIRAL",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 16640,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_sun",
+      "name": "日轮石页",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SUN",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 15560,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_gallery",
+      "name": "滨海美术馆与双排架空廊",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-GALLERY",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 79160,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_court",
+      "name": "滨海球场与阶梯看台",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-COURT",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 54000,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_bays",
+      "name": "错层阳台住宅",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-BAYS",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 86440,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_slip",
+      "name": "西岸倾斜塔楼",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SLIP",
+      "family": "w1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 158980,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "w1_streets",
+      "name": "球场支路与滨海住宅支路",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-STREETS",
+      "family": "w1",
+      "category": "deck",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 25220,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_crossing",
+      "name": "钟楼街与缆车路",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CROSSING",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 42060,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_stop",
+      "name": "玻璃公交站亭与候车椅",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STOP",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 13040,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_signal",
+      "name": "悬臂交通灯",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-SIGNAL",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9220,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_library",
+      "name": "市图书馆与退台阅览厅",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LIBRARY",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 80540,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_return",
+      "name": "共时钟与自助还书口",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-RETURN",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 18540,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_station",
+      "name": "钟楼街站与双向扶梯",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STATION",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 69100,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_link",
+      "name": "玻璃顶换乘天桥",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LINK",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 13220,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_clock",
+      "name": "双面站钟与玻璃升降井",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CLOCK",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 28860,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_dial",
+      "name": "东向站钟",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-DIAL",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 14860,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_guideway",
+      "name": "跨街轻轨桥与断口",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-GUIDEWAY",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 41420,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_train",
+      "name": "橙带轻轨车厢",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-TRAIN",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 19300,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_bus",
+      "name": "低地板公交",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BUS",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 17900,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_corner",
+      "name": "转角便利店与弧角阳台公寓",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CORNER",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 39520,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "s1_books",
+      "name": "社区书店",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BOOKS",
+      "family": "s1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 25540,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_avenue",
+      "name": "科研环路与自行车道",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-AVENUE",
+      "family": "e1",
+      "category": "deck",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 26720,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_underpass",
+      "name": "下穿通道与东西向高架",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-UNDERPASS",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 69040,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_flyover",
+      "name": "双音弧线高架",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-FLYOVER",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 67180,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_single",
+      "name": "单回音管珊瑚",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-SINGLE",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 23440,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_double",
+      "name": "双回音管珊瑚",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-DOUBLE",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 25840,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_peaks",
+      "name": "石隙双峰标牌",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PEAKS",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 7040,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_lab",
+      "name": "海洋声学实验楼",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LAB",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 75460,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_link",
+      "name": "通透斜撑连廊",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LINK",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 14840,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "e1_parking",
+      "name": "科研区螺旋停车楼",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PARKING",
+      "family": "e1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 77700,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_quay",
+      "name": "双岸堆场与防撞泊位",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-QUAY",
+      "family": "n1",
+      "category": "deck",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 54740,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_buoy",
+      "name": "双箍浮箱",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BUOY",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 8640,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_stay_01",
+      "name": "浮箱锚座与编号 01",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-01",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9300,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_02",
+      "name": "浮箱锚座与编号 02",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-02",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9480,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_03",
+      "name": "浮箱锚座与编号 03",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-03",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9480,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_04",
+      "name": "浮箱锚座与编号 04",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-04",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9420,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_05",
+      "name": "浮箱锚座与编号 05",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-05",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9480,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_06",
+      "name": "浮箱锚座与编号 06",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-06",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9540,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_07",
+      "name": "浮箱锚座与编号 07",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-07",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9360,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_stay_08",
+      "name": "浮箱锚座与编号 08",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-08",
+      "family": "n1",
+      "category": "fixture",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 9600,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": null,
+      "lod_range": [
+        22,
+        50
+      ]
+    },
+    {
+      "key": "n1_crane",
+      "name": "双轨岸桥",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-CRANE",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 34440,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_box",
+      "name": "港区货柜蓝",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BOX",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 10460,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_coral_box",
+      "name": "港区货柜橙",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-CORAL-BOX",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 10460,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_hangar",
+      "name": "货运站与卷帘月台",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-HANGAR",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 32980,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_truck",
+      "name": "码头接驳货车",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TRUCK",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 12480,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_ferry",
+      "name": "海湾客轮与环窗客舱",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-FERRY",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 115920,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_terminal",
+      "name": "客运码头候船楼",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TERMINAL",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 22320,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    },
+    {
+      "key": "n1_bridge",
+      "name": "登船廊与开放式入口",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BRIDGE",
+      "family": "n1",
+      "category": "structure",
+      "scope": "scene_local",
+      "origin": "bottom_center",
+      "front_axis": "-Y",
+      "triangle_budget": 11500,
+      "bevel": {
+        "tier": "L0",
+        "radius_m": 0.04,
+        "segments": 3
+      },
+      "thickness_m": 0.18,
+      "lod_range": [
+        42,
+        94
+      ]
+    }
+  ]
+}

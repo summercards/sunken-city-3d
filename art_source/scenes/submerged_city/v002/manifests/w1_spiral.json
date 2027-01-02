@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-SPIRAL",
+  "name": "潮涡石页",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/w1_spiral.blend",
+  "source_sha256": "f5212854efc808e4f162604c3332a5bc658d66071cc7b0f16193dedde937d8e4",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_spiral.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_spiral.glb",
+  "runtime_sha256": "1da7bfc9960ae3090da619677df086fb45ac4721f592b1024594b0bd5a6295e0",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_spiral.tscn",
+  "prefab_sha256": "7e343769bf2d664400cf467ce92f7350670da21dcfb00c12e99a14098e641762",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_spiral",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/w1_spiral.blend",
+      "source_sha256": "a5dc38c5fde40e236525dfe8845794915e83667f7d600450d4a88cb697d45bd0",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_spiral.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_spiral.glb",
+      "runtime_sha256": "ba663fdbe28e81efcb7a21fe0aa22efb630d6fa31a8c917d5f1cfe20cc43a096",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_spiral.tscn",
+      "prefab_sha256": "bea9b8c493165c7739cba680551feee8ed720614ae191981434a52f5c5b513ce",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/w1_spiral.glb",
+      "runtime_sha256": "1da7bfc9960ae3090da619677df086fb45ac4721f592b1024594b0bd5a6295e0",
+      "triangles": 2496
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/w1_spiral_lod1.glb",
+      "runtime_sha256": "fbf8ed696570c8f453625b1dffac4ba785eef5b76aa85c41f9956f3a65258f64",
+      "triangles": 1916
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/w1_spiral_lod2.glb",
+      "runtime_sha256": "4a97c468bd4924222bebd8cdc2977a01dc8ef4d64907811a4c6cb9c3f7d01477",
+      "triangles": 1664
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-SPIRAL",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2496,
+  "bounds_blender_m": [
+    [
+      -6.49,
+      -6.49,
+      0.0
+    ],
+    [
+      6.49,
+      6.49,
+      16.465
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

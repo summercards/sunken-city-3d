@@ -24,10 +24,10 @@ func configure(paint: ShaderMaterial) -> void:
 	hide()
 
 func target() -> Vector3:
-	return Vector3(-15.47,Deck.TOP+.64,OUT+.29)
+	return transform * Vector3(-15.47,Deck.TOP+.64,OUT+.29)
 
 func eye() -> Vector3:
-	return target()+Vector3(-1.12,.79,2.17)
+	return target()+transform.basis * Vector3(-1.12,.79,2.17)
 
 func observe(life: Dictionary) -> void:
 	var stage := int(life.stage)

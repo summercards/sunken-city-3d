@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-MEADOW",
+  "name": "海草丛",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/meadow.blend",
+  "source_sha256": "414bb8d2d269f19ab5460bc5f0591e21258219a24f9668ab036dcee58250df8b",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/meadow.json",
+  "runtime_path": "godot/assets/models/submerged_city/meadow.glb",
+  "runtime_sha256": "ec197a72c382abd05c756efcbe3ea569df5d8bf96d2c22fdbbd0e73b3d4c07cf",
+  "prefab": "godot/scenes/underwater/submerged_city/meadow.tscn",
+  "prefab_sha256": "7020a0735707c8b13b690392e9561c02fc908a53480ee3df14c35b64f5d6b4a4",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "meadow",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/meadow.blend",
+      "source_sha256": "9054cb1eb1abcbacad227a3096213d5d56861b5dcd187f18ef220ab7c5422a19",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/meadow.json",
+      "runtime_path": "godot/assets/models/submerged_city/meadow.glb",
+      "runtime_sha256": "305ae45ac1dae375942b477935011bbea20f24716145e480da7bb858136022f4",
+      "prefab": "godot/scenes/underwater/submerged_city/meadow.tscn",
+      "prefab_sha256": "6a75f7b94598b99be3ddae245476a155ef57e301713280d4cd821631ec650a4d",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/meadow.glb",
+      "runtime_sha256": "ec197a72c382abd05c756efcbe3ea569df5d8bf96d2c22fdbbd0e73b3d4c07cf",
+      "triangles": 1224
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/meadow_lod1.glb",
+      "runtime_sha256": "e78c8483f169b441c461cb038cdddd07f73e0268838798901a353457e939727d",
+      "triangles": 432
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/meadow_lod2.glb",
+      "runtime_sha256": "c118e84abab183e022abd524f7628250fc214ea360af256d151b231d0d0ad03f",
+      "triangles": 180
+    }
+  ],
+  "lod_range_m": [
+    22,
+    50
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-MEADOW",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1224,
+  "bounds_blender_m": [
+    [
+      -1.8691,
+      -1.2917,
+      0.0
+    ],
+    [
+      1.8691,
+      1.2917,
+      2.1177
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

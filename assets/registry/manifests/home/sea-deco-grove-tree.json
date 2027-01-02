@@ -1,21 +1,21 @@
 {
   "asset_id": "SEA-DECO-GROVE-TREE",
-  "source_id": "SEA-DECO-GROVE-TREE-SRC-V001",
+  "source_id": "SEA-DECO-GROVE-TREE-SRC-V003",
   "name": "砖下旧土、树根、树冠与花床",
   "domain": "scenes",
   "category": "flora",
   "category_label": "植物",
-  "version": "v001",
+  "version": "v003",
   "stage": "runtime_registered_rights_pending",
   "license": "pending_source_and_dependency_rights_review",
   "source": "godot/src/facilities/grove_geometry.gd",
-  "source_sha256": "8d81629e36270382be126458910a32ce5950536a4b5aa7485e06a9e6bd1377b0",
+  "source_sha256": "1adc5a7ad27bc29c015f23ee36ba092d383412611001fe238c5676c279e48b22",
   "manifest": "assets/registry/manifests/home/sea-deco-grove-tree.json",
   "runtime_path": "godot/src/facilities/grove_geometry.gd",
   "consumer_features": [
     "SEA-RANCH"
   ],
-  "verification": "docs/development/2026-12-20_home_review.md",
+  "verification": "docs/development/2026-12-28_round_home.md",
   "water_layer": "none",
   "water_layer_role": "none",
   "building_class": null,
@@ -29,5 +29,19 @@
   "dependencies": [
     "godot/src/facilities/grove_foliage.gdshader",
     "godot/src/plant_authoring/geometry.gd"
+  ],
+  "previous_source": {
+    "version": "v002",
+    "source_id": "SEA-DECO-GROVE-TREE-SRC-V002",
+    "source_sha256": "0f32b286429dc88f9d8ac98541546b91bd7d8026f710c09d77cac1363bdb7b4c",
+    "verification": "docs/development/2026-12-27_round_home.md"
+  },
+  "source_history": [
+    {
+      "source_id": "SEA-DECO-GROVE-TREE-SRC-V001",
+      "source_sha256": "8d81629e36270382be126458910a32ce5950536a4b5aa7485e06a9e6bd1377b0",
+      "version": "v001",
+      "verification": "docs/development/2026-12-20_home_review.md"
+    }
   ]
 }

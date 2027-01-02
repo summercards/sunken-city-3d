@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-COURT",
+  "name": "滨海球场与阶梯看台",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/w1_court.blend",
+  "source_sha256": "8b8c19e50e872b173689dbb75f0cc899404f7489286a4e0df65b301540573d54",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_court.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_court.glb",
+  "runtime_sha256": "674b35b50213ca9ce340dc5f748e7c065c8fbefd88206f42ffc3930d1d829986",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_court.tscn",
+  "prefab_sha256": "2a4d7d22aca0251dc52f2ad184f1690d732f2a82758c7371469a368415ee08b1",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_court",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-COURT",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 9600,
+  "bounds_blender_m": [
+    [
+      -13.0,
+      -18.0,
+      0.0
+    ],
+    [
+      13.0,
+      18.0,
+      5.289
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

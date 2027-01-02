@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-STREETS",
+  "name": "球场支路与滨海住宅支路",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/w1_streets.blend",
+  "source_sha256": "fda8adcd5079f9ad97f1c55f2b76e73b2a8ad0e3dd1503502524eb9f30b3704a",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_streets.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_streets.glb",
+  "runtime_sha256": "117ed61eca8ea81e7275695e7a585147e4a7e3da6872720d05714491d15c1532",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_streets.tscn",
+  "prefab_sha256": "875ac13faeebc13890687ac3423742f29999f31ee1ba917106e72c36e22b1ac1",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_streets",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-STREETS",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 3844,
+  "bounds_blender_m": [
+    [
+      -56.0,
+      -85.0,
+      -0.9628
+    ],
+    [
+      74.5,
+      85.0,
+      2.2828
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

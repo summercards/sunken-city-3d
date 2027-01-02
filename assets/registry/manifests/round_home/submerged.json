@@ -1,0 +1,77 @@
+{
+  "asset_id": "SEA-SCENE-ORF7-ROUND-STOREY",
+  "asset_key": "round_home_submerged",
+  "domain": "scenes",
+  "name": "海上圆楼 · 水下二十层观赏结构",
+  "category": "structure",
+  "category_label": "建筑结构",
+  "version": "v003",
+  "stage": "runtime_integrated_verified",
+  "source": "art_source/scenes/round_home/v003/round_home.blend",
+  "source_sha256": "18ecc87b74bc18a8781ca959abd6d7eac0669d4e16a2adcafb55c26095da6b24",
+  "manifest": "assets/registry/manifests/round_home/submerged.json",
+  "building_class": "underwater",
+  "water_layer": "submerged",
+  "water_layer_role": "part",
+  "front_axis": "-Y",
+  "license": "project_authored_geometry_ai_atlas_review_pending",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-WORLD",
+    "SEA-RANCH"
+  ],
+  "verification": "docs/development/2026-12-28_round_home_structure.md",
+  "origin": "building_local",
+  "runtime_path": "godot/assets/models/round_home/SubmergedLevels.scn",
+  "runtime_sha256": "e38384b9c77065608e0669b3b93fec41077c128e58dfa6fc6b0aaacca59da0c4",
+  "prefab": "godot/scenes/components/facilities/round_home/submerged.tscn",
+  "prefab_sha256": "775fa7a74443beabb9095d411a5d7bac0dc04feae48b6048083c3c9d19003e19",
+  "collision_responsibility": "visual_only",
+  "instance_count": 20,
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-ORF7-ROUND-STOREY",
+  "assembly": "SEA-SCENE-ORF7-ASSEMBLY",
+  "parts": [
+    "Storey"
+  ],
+  "component_plan": "art_source/scenes/round_home/v003/component_plan.json",
+  "component_instances": "art_source/scenes/round_home/v003/component_instances.json",
+  "atlas": {
+    "model": "gemini-nano-banana-3",
+    "source": "maps/swatch.jpg",
+    "hash": "b79a714112c4f4a94367896b8c8a2e890ddd93c7c326eb644119504c20bbc719",
+    "grid": 4,
+    "pad": 10,
+    "commercial_review": "pending",
+    "standard": "海上整屋制作流程 · 1024 PBR"
+  },
+  "conversion": [
+    "tools/blender/round_home/build.py",
+    "godot/tools/bake_round_home.gd"
+  ],
+  "basis": "Blender (x,y,z) → Models (x,z,-y)",
+  "repeat": {
+    "count": 20,
+    "direction": "-Y (Godot)",
+    "pitch_local": 3.6
+  },
+  "previous_source": {
+    "version": "v002",
+    "source": "art_source/scenes/round_home/v002/round_home.blend",
+    "source_sha256": "3e9b8e05202d069eb9a76ea8fa90396e0e87b25930bc9c25355593d38b2f29b8",
+    "runtime_sha256": "3148babedd7ade6ae11672509c4829f26dfe2b6c82ced486f51d669b4d31f8a2",
+    "prefab_sha256": "775fa7a74443beabb9095d411a5d7bac0dc04feae48b6048083c3c9d19003e19",
+    "verification": "docs/development/2026-12-28_round_home.md",
+    "instance_count": 20
+  },
+  "source_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/round_home/v001/round_home.blend",
+      "source_sha256": "e4af7ba5a7a49599a2cab7514fdf7a4b0007920c88d3526519310455f2a37477",
+      "runtime_sha256": "6af5d13af94bd48f8ad4313eabbf3e9bb4586e8f44d959d94aef5a3ca397ad8e",
+      "prefab_sha256": "775fa7a74443beabb9095d411a5d7bac0dc04feae48b6048083c3c9d19003e19",
+      "verification": "docs/development/2026-12-27_round_home.md",
+      "instance_count": 20
+    }
+  ]
+}

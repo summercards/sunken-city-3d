@@ -1,0 +1,159 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-TERMINAL",
+  "name": "客运码头候船楼",
+  "domain": "scenes",
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v006/components/n1_terminal.blend",
+  "source_sha256": "6b8be37d20683d4799b52e1fd9e14f3b7297f7737e5c1153cfffa7c774b918a9",
+  "manifest": "art_source/scenes/submerged_city/v006/manifests/n1_terminal.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+  "runtime_sha256": "4c25b70f7f10e6f0dfecae9a7690d37c4e004d65324644136bac946a40fa5dfb",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_terminal.tscn",
+  "prefab_sha256": "9cb2b771961689184b6f5581c4ad80b19c285e08faa91add7cc70343f0b84204",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_coastal_native.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_terminal",
+  "note": "楼体去除临时叶片与叠盘。近海四区定点复用正式海草与草甸，撤除随机墙贴。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_terminal.blend",
+      "source_sha256": "61ef1eb68e2135e1d6d54fb646ee1cf69d05893bb92c511ced294a1f8e8f294c",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_terminal.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+      "runtime_sha256": "d3ecc5b42de27024f9e0ac0d73f4db9dc95c8c6a88ba8d95b262ebb09700fa33",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_terminal.tscn",
+      "prefab_sha256": "9ff919984ae0b6b23097d902688df25e8d4bd2bee74ba92ae4160246146d3538",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_terminal.blend",
+      "source_sha256": "dc7803849ae9d9a4f8ecd5f41107ef2427622bac4ac748772713f12f08b97746",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_terminal.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+      "runtime_sha256": "24d5778ed3e663f0c341f06cb21c724f520c2042fbb73ac21cb872bc95fc7f99",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_terminal.tscn",
+      "prefab_sha256": "31b82ca8ef8f4c35fec4f36c3e96354f3b99f16b68adbf76746e6a2547699b7d",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+          "runtime_sha256": "24d5778ed3e663f0c341f06cb21c724f520c2042fbb73ac21cb872bc95fc7f99",
+          "triangles": 5532
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/n1_terminal_lod1.glb",
+          "runtime_sha256": "496a40a2e59d1d6ea764c4844ddf6e4629ac6c55b360bb8550412432e894165d",
+          "triangles": 1628
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/n1_terminal_lod2.glb",
+          "runtime_sha256": "be955faa2b70369d25038c84caa64bb63ec888e0a82198f6dc0dab1b64f655a8",
+          "triangles": 1500
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    },
+    {
+      "version": "v005",
+      "source": "art_source/scenes/submerged_city/v005/components/n1_terminal.blend",
+      "source_sha256": "6f508bec65868506baada2a6a093a017bca7d7bbe3f78b9249a1a6f989ab3914",
+      "manifest": "art_source/scenes/submerged_city/v005/manifests/n1_terminal.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+      "runtime_sha256": "623c32378327d9eb9847855423a3b71a5f18d7f05f3c301e528dc873c1db06e4",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_terminal.tscn",
+      "prefab_sha256": "9cb2b771961689184b6f5581c4ad80b19c285e08faa91add7cc70343f0b84204",
+      "verification": "docs/development/2026-12-30_city_polish.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+          "runtime_sha256": "623c32378327d9eb9847855423a3b71a5f18d7f05f3c301e528dc873c1db06e4",
+          "triangles": 2968
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/n1_terminal_lod1.glb",
+          "runtime_sha256": "913d6896c5c78c27d8531bceee564ae741eded6d01bdb40e2836436059d3ae31",
+          "triangles": 1752
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/n1_terminal_lod2.glb",
+          "runtime_sha256": "cb7ccee311c775ba4f531ae3d78925f31e9ce85999eb1b5f9d2d5f7f83ec85bf",
+          "triangles": 996
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_terminal.glb",
+      "runtime_sha256": "4c25b70f7f10e6f0dfecae9a7690d37c4e004d65324644136bac946a40fa5dfb",
+      "triangles": 1428
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_terminal_lod1.glb",
+      "runtime_sha256": "eb16c4c918756a6abfc8983b2cd7add80496bd35c77ffbfa3cd33125428064f9",
+      "triangles": 1092
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_terminal_lod2.glb",
+      "runtime_sha256": "cb7ccee311c775ba4f531ae3d78925f31e9ce85999eb1b5f9d2d5f7f83ec85bf",
+      "triangles": 996
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-TERMINAL",
+  "component_plan": "art_source/scenes/submerged_city/v006/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1428,
+  "collision_triangles": 516,
+  "bounds_blender_m": [
+    [
+      -16.5,
+      -15.55,
+      0.0
+    ],
+    [
+      16.5,
+      15.55,
+      12.835
+    ]
+  ]
+}

@@ -1503,3 +1503,199 @@ SEA-ASSET-R82、R83、R95、R99–R101 的制作要求已补入海上场景组�
 | 条款 | 实施与核验 |
 |---|---|
 | SEA-ASSET-R118 | Tideward.blend 重新构建并经 art_source/tideward/audit.py 校验原 62 款包围盒误差 <1mm 及新增 v0..v11 12 款 UV/顶点色/面数一致；SEA-SCENE-SUNROOM-UNDERWATER-REGION 在 scenes.json 与组件 manifest 更新至 v004 并保留历史指纹，本次涉及的水下运行文件在 runtime_resource_inventory.json 同步哈希。 |
+
+<a id="coastal-city"></a>
+
+## 2026-12-27 · 四向近海的沉没街区
+
+[功能条款](spec.md#coastal-city) · [逐区检查与影像](../../development/2026-12-27_submerged_city.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-ASSET",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "art_source/scenes/submerged_city/v001/build.py",
+    "art_source/scenes/submerged_city/v001/audit.py",
+    "art_source/scenes/submerged_city/v001/component_plan.json",
+    "art_source/scenes/submerged_city/v001/component_instances.json",
+    "art_source/scenes/submerged_city/v001/assemble.py",
+    "godot/shaders/submerged_city.gdshader"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R119 | 63 件 SEA-SCENE-SUBCITY 组件及实例清单已登记，四张独立场景使用同一套资源。模型、UV、贴图重定位和预制件三角数检查通过，授权复核待审。 |
+
+<a id="coastal-lod"></a>
+
+## 2026-12-27 · 近海四区水下精修与分级模型
+
+[实施与核验](../../development/2026-12-27_submerged_city_lod.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-ASSET",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "art_source/scenes/submerged_city/v002/build.py",
+    "art_source/scenes/submerged_city/v002/audit.py",
+    "art_source/scenes/submerged_city/v002/assemble.py",
+    "art_source/scenes/submerged_city/v002/component_plan.json",
+    "art_source/scenes/submerged_city/v002/render.py",
+    "art_source/scenes/submerged_city/v002/asset_manifest.json"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R120 | 63 件 v002 组件和 189 个 GLB 已核对，源件重开与三档三角面递减检查通过。 |
+
+## 2026-12-27 · 海上家园圆楼与八期树冠
+
+SEA-SCENE-ORF7-ASSEMBLY v015 沿用牧场入口。SEA-SCENE-ORF7-ROUND 与 SEA-SCENE-ORF7-ROUND-STOREY 分别归水上、水下，树木程序件升至 v002。母版与 51 件独立包已重开，四图、分期动画、碰撞代理和实机核对见[圆形家园验收](../../development/2026-12-27_round_home.md)。新图集商业授权待复核。
+
+<a id="underwater-optics"></a>
+
+## 2026-12-28 · 独立潜水关卡水深与光影
+
+[制作标准](../../standards/underwater-lighting.md) · [四区实测](../../development/2026-12-28_underwater_optics.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-ASSET",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city"
+  ],
+  "code_paths": [
+    "godot/assets/materials/underwater_environment.tres",
+    "godot/shaders/uw_direct_sun.gdshaderinc",
+    "godot/shaders/uw_water_color.gdshaderinc",
+    "godot/shaders/tideward.gdshader",
+    "godot/shaders/submerged_city.gdshader",
+    "art_source/scenes/submerged_city/v002/assemble.py"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R121 | 家园海底场景 v005，四区组件沿用 v002。共享环境按场景隔离，三档 LOD 沿用同一表面处理。Blender 用现有清单重组四区，输出逐字节一致。 |
+
+## 2026-12-28 · 顶层牧场整圆装配
+
+沿用 SEA-SCENE-ORF7-ASSEMBLY，装配 v016 关联圆楼源件 v002。修缮组件内收，护栏与船阻跟随同一圆周。保留 v001 作为过程记录。[整圆验收](../../development/2026-12-28_round_home.md) 关联分期、安装点、贴图和通行证据。
+
+## 2026-12-28 · 圆楼结构复核
+
+SEA-SCENE-ORF7-ASSEMBLY v017 关联圆楼源件 v003，延续 96 段圆周和二十层水下外观。复用原图集色样，调整玻璃材质，分离外窗、受力构件与五块修复区网格。详见[结构、贴图与实机证据](../../development/2026-12-28_round_home_structure.md)。
+
+<a id="coastal-reef-reuse"></a>
+
+## 2026-12-28 · 近海四区复用阳光房海底生态
+
+[植被标准](../../standards/植被视效制作规范.md#coastal-reef-reuse) · [四区实测](../../development/2026-12-28_coastal_reef_reuse.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-ASSET",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "sunroom-ambience",
+    "sunroom-underwater",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "godot/src/diving/submerged_city_gardens.gd",
+    "godot/src/diving/submerged_city_region.gd",
+    "godot/src/diving/outer_reef_landscape.gd",
+    "godot/src/diving/seaweed_patch.gd",
+    "godot/tools/review_city_levels.gd"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R122 | 直接引用阳光房三份礁群与草甸模型、海草三套图集及对应着色器。实机逐批核对网格引用、图集、三档海草 LOD 和水位参数。没有新增模型与纹理。 |
+
+<a id="subsea-damage"></a>
+## 2026-12-29 · 独立海底关卡建筑破损
+
+[逐栋验收规范](../../standards/海底建筑破损验收规范.md) · [工具验证](../../development/2026-12-29_underwater_workflow.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R123 | 已建立按实例登记、分别量算结构和玻璃的表格及校验工具，覆盖边界、漏项和原本无玻璃等情况。四区已预列候选。历史楼房尚未按新标准逐栋量算、改模或签收，造型、支承、碰撞、三档与水下实拍须随实际关卡复验。 |
+
+<a id="reef-spacing"></a>
+
+## 2026-12-29 · 海草与珊瑚分片留白
+
+[植被规范](../../standards/植被视效制作规范.md#reef-spacing) · [四区实测](../../development/2026-12-29_garden_spacing.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R124 | 保留阳光房原模型与材质，调整四区装配及落点。检查三档冠幅、草叶最大伸展和同高度群落，实窗复核实例数量与间隙。 |
+
+<a id="road-collapse"></a>
+
+## 2026-12-30 · 近海断路与斜搭废墟
+
+[制作与验收](../../standards/海底场景制作流程.md#road-collapse) · [实测记录](../../development/2026-12-30_road_falls.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R125 | 五件原路与码头升至 v003，增加三款外围街段。沿用原色板和光雾。8 件源、24 档模型、固定碰撞和支承检查通过。原有参考授权待复核。 |
+
+<a id="road-shallows"></a>
+
+## 2026-12-30 · 道路浅沉降与支承
+
+[制作与验收](../../standards/海底场景制作流程.md#road-collapse) · [四区实测](../../development/2026-12-30_road_shallows.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R126 | 8 件原组件升至 v004。14 组造型、三档模型和固定碰撞抽测 112 组端部支承。S1 前街单侧收回 0.60 米避让桥墩。保留原有授权待复核状态。 |
+
+<a id="road-debris"></a>
+
+## 2026-12-30 · 海底残块分组与留白
+
+[制作与验收](../../standards/海底场景制作流程.md#debris) · [四区复核](../../development/2026-12-30_road_debris.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-ASSET-R127 | 四区 v004 道路源布局中，21 处有 1 块额外残块，41 处有 3 块。三档投影合计占比 12.40%–18.46%。已加入数量、占地与路心留白检查，未改运行资产。 |
+
+## 2026-12-30 · 近海建筑 v005
+
+[SEA-ASSET-R123 执行记录](../../development/2026-12-30_city_polish.md) 记录 17 款建筑和 468 处组件实例，更新三档几何与固定碰撞。五向投影抽样在目标范围内，重复实例按组件引用。精确逐面净面积和逐栋支承仍待签收。
+
+## 2026-12-30 · 近海建筑 v006 正式生态复用
+
+[四区验收记录](../../development/2026-12-30_coastal_native.md) 更新 17 款建筑的近中景，清除随楼导出的简化叶片和叠盘，撤销随机墙贴。八处台面复用阳光房海草和草甸。保留三档分级、原碰撞和关卡布局。

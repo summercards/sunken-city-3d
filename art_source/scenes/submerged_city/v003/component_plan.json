@@ -1,0 +1,381 @@
+{
+  "version": "v003",
+  "components": [
+    {
+      "key": "street_fold",
+      "name": "沉折路板",
+      "asset_id": "SEA-SCENE-SUBCITY-STREET-FOLD",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -5.327499866485596,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 2
+        }
+      ],
+      "polygons": 543,
+      "triangles": 1068,
+      "collision_triangles": 908,
+      "bounds_blender_m": [
+        [
+          -6.0,
+          -23.0,
+          0.0
+        ],
+        [
+          6.0,
+          23.0,
+          8.6334
+        ]
+      ],
+      "lod_triangles": [
+        1068,
+        876,
+        648
+      ]
+    },
+    {
+      "key": "street_shift",
+      "name": "错台断路",
+      "asset_id": "SEA-SCENE-SUBCITY-STREET-SHIFT",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -4.139999866485596,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 2
+        }
+      ],
+      "polygons": 531,
+      "triangles": 1032,
+      "collision_triangles": 848,
+      "bounds_blender_m": [
+        [
+          -6.0,
+          -23.0,
+          0.0
+        ],
+        [
+          6.0,
+          23.0,
+          7.7454
+        ]
+      ],
+      "lod_triangles": [
+        1032,
+        872,
+        612
+      ]
+    },
+    {
+      "key": "street_scour",
+      "name": "冲蚀槽谷",
+      "asset_id": "SEA-SCENE-SUBCITY-STREET-SCOUR",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -3.8299999237060547,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 2
+        }
+      ],
+      "polygons": 498,
+      "triangles": 948,
+      "collision_triangles": 788,
+      "bounds_blender_m": [
+        [
+          -6.0,
+          -23.0,
+          0.0
+        ],
+        [
+          6.0,
+          23.0,
+          5.0652
+        ]
+      ],
+      "lod_triangles": [
+        948,
+        800,
+        580
+      ]
+    },
+    {
+      "key": "w1_avenue",
+      "name": "潮痕大道与沉降车道",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-AVENUE",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -5.065833568572998,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 18
+        }
+      ],
+      "polygons": 5695,
+      "triangles": 13836,
+      "collision_triangles": 10740,
+      "bounds_blender_m": [
+        [
+          -85.0,
+          -12.08,
+          0.0
+        ],
+        [
+          85.0,
+          12.08,
+          19.9058
+        ]
+      ],
+      "lod_triangles": [
+        13836,
+        8100,
+        5288
+      ]
+    },
+    {
+      "key": "w1_streets",
+      "name": "球场支路与滨海住宅支路",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-STREETS",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        9.25,
+        -4.0,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 8
+        },
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 18
+        }
+      ],
+      "polygons": 2897,
+      "triangles": 5684,
+      "collision_triangles": 1900,
+      "bounds_blender_m": [
+        [
+          -65.25,
+          -85.0,
+          0.0
+        ],
+        [
+          65.25,
+          85.0,
+          7.7454
+        ]
+      ],
+      "lod_triangles": [
+        5684,
+        3872,
+        2236
+      ]
+    },
+    {
+      "key": "s1_crossing",
+      "name": "钟楼街与缆车路",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CROSSING",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -5.489999771118164,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 26
+        },
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 16
+        }
+      ],
+      "polygons": 5228,
+      "triangles": 10532,
+      "collision_triangles": 3364,
+      "bounds_blender_m": [
+        [
+          -85.0,
+          -85.0,
+          0.0
+        ],
+        [
+          85.0,
+          85.0,
+          10.1189
+        ]
+      ],
+      "lod_triangles": [
+        10532,
+        7536,
+        5644
+      ]
+    },
+    {
+      "key": "e1_avenue",
+      "name": "科研环路与自行车道",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-AVENUE",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -5.663943767547607,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 9
+        },
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 12
+        }
+      ],
+      "polygons": 3440,
+      "triangles": 6752,
+      "collision_triangles": 2672,
+      "bounds_blender_m": [
+        [
+          -84.2,
+          -84.0,
+          0.0
+        ],
+        [
+          84.2,
+          84.0,
+          9.3294
+        ]
+      ],
+      "lod_triangles": [
+        6752,
+        5036,
+        2300
+      ]
+    },
+    {
+      "key": "n1_quay",
+      "name": "双岸堆场与防撞泊位",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-QUAY",
+      "origin": "bottom_center",
+      "lod_range": [
+        42,
+        94
+      ],
+      "pivot": [
+        0.0,
+        -0.08649999648332596,
+        0.0
+      ],
+      "category": "deck",
+      "bevels": [
+        {
+          "tier": "L2",
+          "radius_m": 0.009,
+          "segments": 1,
+          "boxes": 4
+        },
+        {
+          "tier": "L1",
+          "radius_m": 0.016,
+          "segments": 2,
+          "boxes": 35
+        }
+      ],
+      "polygons": 4794,
+      "triangles": 11172,
+      "collision_triangles": 6352,
+      "bounds_blender_m": [
+        [
+          -84.0,
+          -84.0,
+          0.0
+        ],
+        [
+          84.0,
+          84.0,
+          9.9079
+        ]
+      ],
+      "lod_triangles": [
+        11172,
+        5828,
+        4000
+      ]
+    }
+  ]
+}

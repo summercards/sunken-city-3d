@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-SIGNAL",
+  "name": "悬臂交通灯",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_signal.blend",
+  "source_sha256": "1e43c03c9799a1518dc474ab2cecf70a218c1d0baaa893c2a081ebcede53cc88",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_signal.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_signal.glb",
+  "runtime_sha256": "4d4df943634bc81b047f3d42adcaa0b8327ae630fb782c5a130837d67ba48a48",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_signal.tscn",
+  "prefab_sha256": "9e183be6b292992fa4f5b2c1fb6a68d46163bb2598e2b9f1bd23e89d0ea203be",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_signal",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-SIGNAL",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 644,
+  "bounds_blender_m": [
+    [
+      -0.28,
+      -0.662,
+      0.0
+    ],
+    [
+      6.45,
+      0.28,
+      7.76
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

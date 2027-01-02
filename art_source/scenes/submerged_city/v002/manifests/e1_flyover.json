@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-FLYOVER",
+  "name": "双音弧线高架",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/e1_flyover.blend",
+  "source_sha256": "20344eba3e691672d2eea5a0b9a0f913950699306086e93e9be1dd56b2003f9f",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_flyover.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_flyover.glb",
+  "runtime_sha256": "537cf870a2afc5bc877a13ee2ee67927866a874972bd076c7d50f9e5ed483dc6",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_flyover.tscn",
+  "prefab_sha256": "ad5560a82bba8915c0f8df0e8ee75f1affb1bebed91c6afef01800321e8604b0",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_flyover",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/e1_flyover.blend",
+      "source_sha256": "2a996f8ca670abe4179afc3be8c51db8d2f9916d029dd61c38a2a451367f7ab7",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_flyover.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_flyover.glb",
+      "runtime_sha256": "2ae23d768b2966be5425f7550cfa28cc603c3f66b93d2bcb21158d0fdf7d7702",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_flyover.tscn",
+      "prefab_sha256": "1dfa1a4132c1b877d2b2f8e68685182219e1c2d235e3a606d76047770e6e0ee1",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/e1_flyover.glb",
+      "runtime_sha256": "537cf870a2afc5bc877a13ee2ee67927866a874972bd076c7d50f9e5ed483dc6",
+      "triangles": 15596
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/e1_flyover_lod1.glb",
+      "runtime_sha256": "0411a31983b79ffd887e97c82086a17fafe7d18abd1aadc78ed1710964573a10",
+      "triangles": 9196
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/e1_flyover_lod2.glb",
+      "runtime_sha256": "0fb087e8a6bf30dbffdf3d4bfb20417cfbcb954c7f81d01e19df505d251cbcf9",
+      "triangles": 5668
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-FLYOVER",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 15596,
+  "bounds_blender_m": [
+    [
+      -60.011,
+      -56.1435,
+      0.0
+    ],
+    [
+      60.011,
+      56.1435,
+      31.81
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

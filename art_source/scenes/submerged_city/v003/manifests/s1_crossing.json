@@ -1,0 +1,125 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-CROSSING",
+  "name": "钟楼街与缆车路",
+  "domain": "scenes",
+  "version": "v003",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v003/components/s1_crossing.blend",
+  "source_sha256": "1935ed0581eba19fe4ad0d72b71c4aec50ace2cf66ec8de51340b37ffd25e376",
+  "manifest": "art_source/scenes/submerged_city/v003/manifests/s1_crossing.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_crossing.glb",
+  "runtime_sha256": "d1eba4ea7f9b9fb8252c37bcda9ccb8533fab695816e16e995c1e2173f3bd550",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_crossing.tscn",
+  "prefab_sha256": "09269880e6030e563f8d5252034e5d787d5012f43c0ebfddb5e4cb66b9a08fad",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_road_falls.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_crossing",
+  "note": "近海潜图路面塌陷、斜搭断板和大块废墟，三档模型共用固定碰撞。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/s1_crossing.blend",
+      "source_sha256": "95b2e79bbbb52083af9254c7f572e6213ee81ea75b662fcbc017249acbd692dd",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_crossing.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_crossing.glb",
+      "runtime_sha256": "ccec82f9ee0384eae8539bbce50e2e9f8df41bc9a909f9f863311673b951cb7b",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_crossing.tscn",
+      "prefab_sha256": "399091f5123800380754e3436a177dfda1164ac381a8a16d9068b1326a45a529",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_crossing.blend",
+      "source_sha256": "e482b2b2e5d0c244c39188ea21705ad36e40fbff6bbe0427e44362735912e664",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_crossing.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_crossing.glb",
+      "runtime_sha256": "83ed40176faa5335909bb4b3b383f0a82e7e23c68a094697c93387fa509e2759",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_crossing.tscn",
+      "prefab_sha256": "7d7254f71c432b5fc5a0b896e1e22465398597ea0b6726d17ec8b6c4ebbd7401",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/s1_crossing.glb",
+          "runtime_sha256": "83ed40176faa5335909bb4b3b383f0a82e7e23c68a094697c93387fa509e2759",
+          "triangles": 8236
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/s1_crossing_lod1.glb",
+          "runtime_sha256": "63269c99ed90c60611248f13829ec7a7add832dcf3d07025fab102c2f581b56c",
+          "triangles": 5436
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/s1_crossing_lod2.glb",
+          "runtime_sha256": "6c6119400ffd19b9bd169a5a2e28a4e7b32d3b7d5fcc85c0c9d5c82b58b82443",
+          "triangles": 3988
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/s1_crossing.glb",
+      "runtime_sha256": "d1eba4ea7f9b9fb8252c37bcda9ccb8533fab695816e16e995c1e2173f3bd550",
+      "triangles": 10532
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/s1_crossing_lod1.glb",
+      "runtime_sha256": "2e4210123033efec065263beb78c0c1209d52bcce04bf5da1e92965047b7ab48",
+      "triangles": 7536
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/s1_crossing_lod2.glb",
+      "runtime_sha256": "60af13064e86716fca7f54405eee42edce62f8c9c91323733268fe5b637274c5",
+      "triangles": 5644
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-CROSSING",
+  "component_plan": "art_source/scenes/submerged_city/v003/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 10532,
+  "collision_triangles": 3364,
+  "bounds_blender_m": [
+    [
+      -85.0,
+      -85.0,
+      0.0
+    ],
+    [
+      85.0,
+      85.0,
+      10.1189
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v003/component_instances.json"
+}

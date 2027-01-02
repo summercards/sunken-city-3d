@@ -12,6 +12,7 @@ signal exited
 @export var label: String
 @export var max_depth_m: float
 
+const Optics = preload("res://src/diving/underwater_optics.gd")
 const Controller = preload("res://src/diving/dive_runtime_controller.gd")
 const Air = preload("res://src/diving/dive_air.gd")
 const LIMIT := 264.0
@@ -63,14 +64,7 @@ func _ready() -> void:
 	_body.add_child(collider)
 	_camera_probe.shape = _camera_sphere
 	_camera_probe.collision_mask = 1
-	_lamp = SpotLight3D.new()
-	_lamp.name = "DiveLamp"
-	_lamp.light_color = Color(1.0, 0.93, 0.78)
-	_lamp.light_energy = 2.2
-	_lamp.spot_range = 26.0
-	_lamp.spot_angle = 40.0
-	_lamp.hide()
-	$Camera.add_child(_lamp)
+	_lamp = Optics.create_lamp($Camera)
 	dive_controller = Controller.new()
 	dive_controller.name = "DiveRuntimeController"
 	add_child(dive_controller)

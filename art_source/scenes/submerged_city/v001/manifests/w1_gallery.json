@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-GALLERY",
+  "name": "滨海美术馆与双排架空廊",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/w1_gallery.blend",
+  "source_sha256": "1264873fa502e5662846aee1a7b6072cc8be908f42de79e00b6bcaceaf9d82d5",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_gallery.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_gallery.glb",
+  "runtime_sha256": "972e2ac03bfdffc0015c9f31d0e5b1871513c5724f425e0d88bbbb4fb9f9bf14",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_gallery.tscn",
+  "prefab_sha256": "bd2fb2fd44bb19c4e7fc79b94f69605c39a5dc33e769a5b76217d1e79d44bf79",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_gallery",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-GALLERY",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 14632,
+  "bounds_blender_m": [
+    [
+      -23.94,
+      -14.375,
+      0.0
+    ],
+    [
+      23.94,
+      14.375,
+      26.93
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

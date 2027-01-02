@@ -1,0 +1,159 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-HANGAR",
+  "name": "货运站与卷帘月台",
+  "domain": "scenes",
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v006/components/n1_hangar.blend",
+  "source_sha256": "d6cdf47e2c190528aed1f34d1b45c7bd4cc70198f0e13ef6702f68d65457f95e",
+  "manifest": "art_source/scenes/submerged_city/v006/manifests/n1_hangar.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+  "runtime_sha256": "d229911ab4fa9800fb126d9f241aee83a24f4525656a335c4c341a04930a7f8a",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_hangar.tscn",
+  "prefab_sha256": "4eec4d015b3d7215fbdf7a07fb2145569aa76381ec2520cefac02ce513608cf6",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_coastal_native.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_hangar",
+  "note": "楼体去除临时叶片与叠盘。近海四区定点复用正式海草与草甸，撤除随机墙贴。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_hangar.blend",
+      "source_sha256": "230629ac209b1cc27a60ff478adb379f8676d91e7c764e3f6a3021c1214716e7",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_hangar.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+      "runtime_sha256": "f137a924122d5a068fddc84ebc7a2335dcd15b526a9c3bf9a5771570ad320b01",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_hangar.tscn",
+      "prefab_sha256": "305881444a30dd5dc5382c7268f2568eb8c47dea0226359fbd0e4f2284913013",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_hangar.blend",
+      "source_sha256": "42ea834124ba0ce9a86479f35cb69db4d76edd620b1e2acf71556acf8b2df225",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_hangar.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+      "runtime_sha256": "9aba0fce14e1783d7d75718f595cda726463db57c7aeef2211bcd1b5fb72e0f3",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_hangar.tscn",
+      "prefab_sha256": "d06ab99839632dd08d61d6b5178109be44ba2ac16638c4665e3a429d3f3b2c37",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+          "runtime_sha256": "9aba0fce14e1783d7d75718f595cda726463db57c7aeef2211bcd1b5fb72e0f3",
+          "triangles": 8240
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/n1_hangar_lod1.glb",
+          "runtime_sha256": "7ff8f48d2257e52378ca2d2ed402a1cbd2495d84284adceb12671630f08cab93",
+          "triangles": 2784
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/n1_hangar_lod2.glb",
+          "runtime_sha256": "c548147c35270ab6a08a33697879c34a8868c3c00b6498c690a8a16f2c229c8d",
+          "triangles": 924
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    },
+    {
+      "version": "v005",
+      "source": "art_source/scenes/submerged_city/v005/components/n1_hangar.blend",
+      "source_sha256": "8d6e97d2faff4d1f3bf7662840b9bfffc2385d324c5b54e1d8464e348b2f3e23",
+      "manifest": "art_source/scenes/submerged_city/v005/manifests/n1_hangar.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+      "runtime_sha256": "31d80ad8e9a6d99b9567655c89a291083fe050fed72922e676e17c3d1a8595d7",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_hangar.tscn",
+      "prefab_sha256": "4eec4d015b3d7215fbdf7a07fb2145569aa76381ec2520cefac02ce513608cf6",
+      "verification": "docs/development/2026-12-30_city_polish.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+          "runtime_sha256": "31d80ad8e9a6d99b9567655c89a291083fe050fed72922e676e17c3d1a8595d7",
+          "triangles": 5012
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/n1_hangar_lod1.glb",
+          "runtime_sha256": "942c404941a4016ac6fb9260afa1246af46b7d486bc239aff88c9eadc7a9a2b5",
+          "triangles": 2648
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/n1_hangar_lod2.glb",
+          "runtime_sha256": "62c1c630164d3262cd0b18d4dc407c1751b5a7aa4eeea675b1c80f7e62c089e6",
+          "triangles": 768
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_hangar.glb",
+      "runtime_sha256": "d229911ab4fa9800fb126d9f241aee83a24f4525656a335c4c341a04930a7f8a",
+      "triangles": 3948
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_hangar_lod1.glb",
+      "runtime_sha256": "04aa57b6d1280091d544e19a6305ff49957180a1978c818b2bb2d96314329752",
+      "triangles": 2204
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_hangar_lod2.glb",
+      "runtime_sha256": "62c1c630164d3262cd0b18d4dc407c1751b5a7aa4eeea675b1c80f7e62c089e6",
+      "triangles": 768
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-HANGAR",
+  "component_plan": "art_source/scenes/submerged_city/v006/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 3948,
+  "collision_triangles": 1000,
+  "bounds_blender_m": [
+    [
+      -18.45,
+      -11.18,
+      0.0
+    ],
+    [
+      18.0,
+      11.18,
+      13.815
+    ]
+  ]
+}

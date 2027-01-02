@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-QUAY",
+  "name": "双岸堆场与防撞泊位",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_quay.blend",
+  "source_sha256": "b3ce334a1d5f317390e042587ab1b9a3b62aa92fc8ab64f300efed2922bda9c0",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_quay.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_quay.glb",
+  "runtime_sha256": "820c350c48a1bccf0ad76dcb8e14927ef03909733edb62f27dfe31b72c56bb18",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_quay.tscn",
+  "prefab_sha256": "9dc24e219f52cf2ce5c6a834f3bfc49c670a578c8d1d3028563fd162edb2c2a6",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_quay",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-QUAY",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 9748,
+  "bounds_blender_m": [
+    [
+      -84.0,
+      -84.0,
+      0.0
+    ],
+    [
+      84.0,
+      84.0,
+      7.67
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

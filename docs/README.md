@@ -10,6 +10,8 @@
 - [家园资产规范](../assets/registry/HOME.md) · [逐件索引](generated/home_assets.md) · [经营账本](features/ranch/ledger.md) · [本版验收](development/2026-12-20_home_review.md)
 - [工程管理规范](standards/工程管理规范.md)：文档、账本、目录与验收职责。
 - 海上建筑的新制、替换、分区修复与上下船规则见[海上建筑与设施交互规范](standards/海上建筑与设施交互规范.md)。
+- [海底场景制作流程](standards/海底场景制作流程.md) · 用 `$sea-underwater-scene` 从海图分区做到实机返航，配套[逐栋破损验收](standards/海底建筑破损验收规范.md)、[水深光影](standards/underwater-lighting.md)和[生态复用](standards/植被视效制作规范.md#coastal-reef-reuse)。
+- [海上整屋制作流程](standards/海上整屋制作流程.md) · 在项目中用 `$sea-blender-house` 完成拆件建模与图集、整屋装配与建造动画、阻挡制作与通行验收。
 - [资产账本](../assets/registry/README.md)：制作生产登记。
 - 收藏品（SEA-KEEPSAKE）：[正式独立设计](features/keepsakes/spec.md) · [实施账本](features/keepsakes/ledger.md) · [资料网页](../../sea-work/outputs/collectibles/collectibles.html) · [制作总控操作](development/2026-12-06_collectibles.md)。日常按网页查单件，规则与扩展以独立设计为准。
 - [潜水电包与房间摆件阻挡](development/2026-12-07_dive_bag_and_room_pedestal.md)：8 格电包、上浮门禁、深度耗氧阶梯与摆件底座。

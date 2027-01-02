@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-CONDO",
+  "name": "海湾高层",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/condo.blend",
+  "source_sha256": "f64f751945d58ddba5f169193bc9e6f85c13bed5d832f2663d26f99e2924697d",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/condo.json",
+  "runtime_path": "godot/assets/models/submerged_city/condo.glb",
+  "runtime_sha256": "f812766dc4745da33a62cf1832c45cfdf4f0a24f783d5119f4d9de00e5051527",
+  "prefab": "godot/scenes/underwater/submerged_city/condo.tscn",
+  "prefab_sha256": "737c59f7f4cb64948b6240280ccc322b6a8c9e3b0bb42b9b39c071ba3382ab53",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "condo",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-CONDO",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 4356,
+  "bounds_blender_m": [
+    [
+      -11.0,
+      -8.225,
+      0.0
+    ],
+    [
+      11.0,
+      8.0,
+      43.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

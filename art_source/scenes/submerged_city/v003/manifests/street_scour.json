@@ -1,0 +1,77 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-STREET-SCOUR",
+  "name": "冲蚀槽谷",
+  "domain": "scenes",
+  "version": "v003",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v003/components/street_scour.blend",
+  "source_sha256": "a1406870ae5a7752b651b28c99c4506c994b7e8edf5e251fd476c35ad3f29646",
+  "manifest": "art_source/scenes/submerged_city/v003/manifests/street_scour.json",
+  "runtime_path": "godot/assets/models/submerged_city/street_scour.glb",
+  "runtime_sha256": "09510ca508189a69a8215d5d3d6d5a90a88f851c0e14604de528e75fec4b87fd",
+  "prefab": "godot/scenes/underwater/submerged_city/street_scour.tscn",
+  "prefab_sha256": "f88ce6a44087cbb0c363ac42eaab014be11ed092a6e91c12b869b63fdf855a46",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_road_falls.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "category_label": "潜水场景组件",
+  "asset_key": "street_scour",
+  "note": "近海潜图路面塌陷、斜搭断板和大块废墟，三档模型共用固定碰撞。",
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/street_scour.glb",
+      "runtime_sha256": "09510ca508189a69a8215d5d3d6d5a90a88f851c0e14604de528e75fec4b87fd",
+      "triangles": 948
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/street_scour_lod1.glb",
+      "runtime_sha256": "cd171f0f08fd478bb232f872ce9abd7490cbc6ec1950a7a0f58ec405022381db",
+      "triangles": 800
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/street_scour_lod2.glb",
+      "runtime_sha256": "ea416184358b2130bad3557dff94de98346e8689531744ccaab45621d549e30c",
+      "triangles": 580
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-STREET-SCOUR",
+  "component_plan": "art_source/scenes/submerged_city/v003/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 948,
+  "collision_triangles": 788,
+  "bounds_blender_m": [
+    [
+      -6.0,
+      -23.0,
+      0.0
+    ],
+    [
+      6.0,
+      23.0,
+      5.0652
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v003/component_instances.json"
+}

@@ -1003,3 +1003,244 @@ R09/R76：同一实体船通过海面按键航行后按正式指令下潜，家�
 | SEA-DIVE-R194 | 规划，尚未实现。后续核对东/西唐代遗迹分段、不改变 W4 Boss 主动触发与离场规则。 |
 | SEA-DIVE-R195 | 规划，尚未实现。后续核对通路、电包/缺氧、资源配额与重复拍摄幂等。 |
 | SEA-DIVE-R196 | 设计替代已登记：旧 12-21 六图取证点为历史；当前无新场景节点、模型、任务 UI 或资产。 |
+
+<a id="coastal-city"></a>
+
+## 2026-12-27 · 四向近海的沉没街区
+
+[功能条款](spec.md#coastal-city) · [逐区检查与影像](../../development/2026-12-27_submerged_city.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "godot/src/diving/submerged_city_life.gd",
+    "godot/tools/review_city_levels.gd",
+    "godot/scenes/underwater/offshore/w1.tscn",
+    "godot/scenes/underwater/offshore/s1.tscn",
+    "godot/scenes/underwater/offshore/e1.tscn",
+    "godot/scenes/underwater/offshore/n1.tscn"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R197 | W1 石页、球场、倾斜公寓与美术馆就位，主路线八段双向胶囊扫掠通过。 |
+| SEA-DIVE-R198 | S1 站台、轻轨和图书馆就位，还书口有气泡，主路线七段双向胶囊扫掠通过。 |
+| SEA-DIVE-R199 | E1 高架、车道、科研楼和停车楼就位，主路线七段双向胶囊扫掠通过。未接入声音谜题。 |
+| SEA-DIVE-R200 | N1 岸桥、仓库、浮箱、客运码头和轮渡就位，主路线八段双向胶囊扫掠通过。 |
+
+<a id="coastal-lod"></a>
+
+## 2026-12-27 · 近海四区水下精修与分级模型
+
+[实施与核验](../../development/2026-12-27_submerged_city_lod.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "godot/src/diving/submerged_city_lod.gd",
+    "godot/shaders/submerged_city_water.gdshader"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R201 | 28 条路线共 185 群，复用 13 种鱼，四区鱼群采样通过。 |
+| SEA-DIVE-R202 | 4224 处实例逐档切换，四处主楼距离往返与四区潜游路线通过。 |
+
+<a id="underwater-optics"></a>
+
+## 2026-12-28 · 独立潜水关卡水深与光影
+
+[制作标准](../../standards/underwater-lighting.md) · [四区实测](../../development/2026-12-28_underwater_optics.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "sunroom-underwater",
+    "underwater-experience",
+    "visual-underwater-experience",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "godot/src/diving/underwater_optics.gd",
+    "godot/src/diving/sunroom_region.gd",
+    "godot/src/diving/offshore_region.gd",
+    "godot/src/diving/submerged_city_region.gd",
+    "godot/tools/review_city_levels.gd"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R203 | 阳光房与 W1、S1、E1、N1 复用同一观察水深、太阳折射、天空、焦散和单次水雾计算。默认白天 5、25、50 米主光能量分别为 1.3700、1.2129 和 0.7926。 |
+| SEA-DIVE-R204 | 同版本重取家园基准并逐区对照。固定 25 米三档日照、零日照头灯近区与锥外、50 米仰视、下潜和 LOD 往返均留有记录。切图与逐项覆盖范围见实测记录。 |
+
+<a id="coastal-reef-reuse"></a>
+
+## 2026-12-28 · 近海四区复用阳光房海底生态
+
+[植被标准](../../standards/植被视效制作规范.md#coastal-reef-reuse) · [四区实测](../../development/2026-12-28_coastal_reef_reuse.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": [
+    "submerged-city",
+    "visual-submerged-city",
+    "sunroom-ambience",
+    "sunroom-underwater",
+    "offshore-grid",
+    "dive-maps"
+  ],
+  "code_paths": [
+    "godot/src/diving/submerged_city_gardens.gd",
+    "godot/src/diving/submerged_city_region.gd",
+    "godot/src/diving/outer_reef_landscape.gd",
+    "godot/src/diving/seaweed_patch.gd",
+    "godot/tools/review_city_levels.gd"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R205 | 四区各有独立落点，按海床、街缘、屋顶、码头与墙面取样。共 112 株巨藻，离主游线最近的根部水平距离约 10.4 米。主游线往返、鱼群及切图检查通过。 |
+
+<a id="subsea-workflow"></a>
+## 2026-12-29 · 独立潜水关卡逐区交付
+
+[制作流程](../../standards/海底场景制作流程.md) · [工具与往返复核](../../development/2026-12-29_underwater_workflow.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R206 | 新增 29 区工作单生成和四区隔离往返检查。W1、S1、E1、N1 短程往返 4/4，通过。四区未检测到采集组件，S1 要求采集时按预期失败。实物入包、返船结算和完整游线未验。本次仅补流程和工具。 |
+
+<a id="coastal-waterlife"></a>
+
+## 2026-12-29 · 近海水下气泡、浮游生物与悬沙
+
+[水体流程](../../standards/海底场景制作流程.md#water-effects) · [四区实测](../../development/2026-12-29_coastal_waterlife.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": ["submerged-city", "visual-submerged-city", "offshore-grid", "dive-maps"],
+  "code_paths": [
+    "godot/src/diving/submerged_city_waterlife.gd",
+    "godot/shaders/coastal_plankton.gdshader",
+    "godot/tools/check_city_waterlife.gd"
+  ]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R207 | 四区各自绑定水位、光照与区域色。检查 17 处新泡源、S1 原有引路曲线 160 个位置及距离裁减、水面隐藏。海图预览时推迟特效节点创建至进场。近海、家园、海图和切图六项复测通过。主场景四区短游返船 4/4。切图与返船退出警告见实测。 |
+
+<a id="reef-spacing"></a>
+
+## 2026-12-29 · 海草与珊瑚分片留白
+
+[植被规范](../../standards/植被视效制作规范.md#reef-spacing) · [四区实测](../../development/2026-12-29_garden_spacing.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": ["submerged-city", "visual-submerged-city"],
+  "code_paths": ["godot/tools/check_city_gardens.gd"]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R208 | 四区疏开 Reef 和 OuterReef，分别指定阳光房草甸和珊瑚落点。四区全摆幅估算净距均超过 1 米。逻辑、实窗、主场景短游返船通过，退出警告见实测。 |
+
+<a id="road-collapse"></a>
+
+## 2026-12-30 · 近海断路与斜搭废墟
+
+[制作与验收](../../standards/海底场景制作流程.md#road-collapse) · [实测记录](../../development/2026-12-30_road_falls.md)
+
+```ledger-update
+{
+  "feature_id": "SEA-DIVE",
+  "from_status": "partial",
+  "status": "partial",
+  "verification": ["submerged-city", "visual-submerged-city"],
+  "code_paths": ["godot/src/diving/submerged_city_floor.gd"]
+}
+```
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R209 | W1、S1、E1、N1 分别 14、17、17、14 处。60 处切开沙面，另两处切入码头。186 处接触点及各坑胶囊升降验证通过。主游线往返与短游返船通过。 |
+
+<a id="road-shallows"></a>
+
+## 2026-12-30 · 道路浅沉降与支承
+
+[制作与验收](../../standards/海底场景制作流程.md#road-collapse) · [四区实测](../../development/2026-12-30_road_shallows.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R210 | 四区 62 处均为环境沉降。两轮正式检查各测浅底、斜板、路肩 186 点。逐处通过双向胶囊扫掠，四区主游线与短游返船通过。 |
+
+<a id="road-debris"></a>
+
+## 2026-12-30 · 海底残块分组与留白
+
+[制作与验收](../../standards/海底场景制作流程.md#debris) · [四区复核](../../development/2026-12-30_road_debris.md)
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-DIVE-R211 | 工作单新增 04b 项。四区 v004 道路 62 处三档源布局检查通过，路心最窄连续留白占 23.90%。实景摆件、生态叠放与回望视线另验。 |
+
+## 2026-12-30 · 近海四区建筑精修
+
+[SEA-DIVE-R206 执行记录](../../development/2026-12-30_city_polish.md) 涵盖 17 款三档建筑、实机同机位对比和四区短程返船。保留共用水深光学、区域路网和鱼路。采集结算及低配设备未验。
+
+## 2026-12-30 · 近海建筑 v006 正式生态复用
+
+[四区验收记录](../../development/2026-12-30_coastal_native.md) 更新 17 款建筑的近中景，清除随楼导出的简化叶片和叠盘，撤销随机墙贴。八处台面复用阳光房海草和草甸。保留三档分级、原碰撞和关卡布局。
+
+## 2026-12-30 · 近海四区海草配色
+
+[同机位对照与实录](../../development/2026-12-30_coastal_teal.md) 记录蓝绿色海草、低草和巨藻的着色调整，保留阳光房原色。四区专项通过，阳光房独立测试有一项墙面苔藓株数不足。
+
+## 2026-12-31 · 近海四区景观鱼与原位生态
+
+[SEA-DIVE-R201、R205 四区实测](../../development/2026-12-31_reef_life.md) 沿原有 28 条路线增至 193 群。外围三类旧植被换为阳光房正式批次，保留原坐标与辨向地标。五类通用楼沿原门洞装配正式门框。

@@ -1,21 +1,21 @@
 {
   "asset_id": "SEA-DECO-FEAST-GARLANDS",
-  "source_id": "SEA-DECO-FEAST-GARLANDS-SRC-V001",
+  "source_id": "SEA-DECO-FEAST-GARLANDS-SRC-V002",
   "name": "屋檐至树冠的节庆挂饰",
   "domain": "scenes",
   "category": "furnishing",
   "category_label": "室内外陈设",
-  "version": "v001",
+  "version": "v002",
   "stage": "runtime_registered_rights_pending",
   "license": "pending_source_and_dependency_rights_review",
   "source": "godot/src/facilities/festival_garlands.gd",
-  "source_sha256": "3ea3f1a98622e20d1f91efa78c786edf5563bc30c651659abe5eea96af19a08c",
+  "source_sha256": "afc4ba98d540cf8b45638db5a657082221414396929b8283f0a3080062086707",
   "manifest": "assets/registry/manifests/home/sea-deco-feast-garlands.json",
   "runtime_path": "godot/src/facilities/festival_garlands.gd",
   "consumer_features": [
     "SEA-RANCH"
   ],
-  "verification": "docs/development/2026-12-20_home_review.md",
+  "verification": "docs/development/2026-12-28_round_home.md",
   "water_layer": "none",
   "water_layer_role": "none",
   "building_class": null,
@@ -32,5 +32,11 @@
     "godot/src/facilities/grove_geometry.gd",
     "godot/src/facilities/grove_trellis.gd",
     "godot/src/facilities/grove_view.gd"
-  ]
+  ],
+  "previous_source": {
+    "version": "v001",
+    "source_id": "SEA-DECO-FEAST-GARLANDS-SRC-V001",
+    "source_sha256": "3ea3f1a98622e20d1f91efa78c786edf5563bc30c651659abe5eea96af19a08c",
+    "verification": "docs/development/2026-12-20_home_review.md"
+  }
 }

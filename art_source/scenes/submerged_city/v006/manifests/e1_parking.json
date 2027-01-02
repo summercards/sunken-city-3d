@@ -1,0 +1,159 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-PARKING",
+  "name": "科研区螺旋停车楼",
+  "domain": "scenes",
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v006/components/e1_parking.blend",
+  "source_sha256": "0fbd0ffb3c7426115cb4af2507db3bd77b0c72f6aedb7538210ac8f8691d20ce",
+  "manifest": "art_source/scenes/submerged_city/v006/manifests/e1_parking.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+  "runtime_sha256": "433e37ec52084956b4c8375a6fd61f4215f975674417c0d85e5f8e6e7c654791",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_parking.tscn",
+  "prefab_sha256": "99af479011ecbd6ff14eae80efab21bb7047f622e352c6f296770c6b5185f6b0",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_coastal_native.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_parking",
+  "note": "楼体去除临时叶片与叠盘。近海四区定点复用正式海草与草甸，撤除随机墙贴。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/e1_parking.blend",
+      "source_sha256": "cde4dfbaef72ce41c3e681008bbf478648c9fa3dcb3f39335e557267b277dae7",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_parking.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+      "runtime_sha256": "9a632930637e6bcb71e053fa8e61d78b4ee5d572883212a44cf9d05edc94ae33",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_parking.tscn",
+      "prefab_sha256": "bc0e3105e39f1f351c387b8cdff669116b17b7961ad62fb3587613af8db3c417",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_parking.blend",
+      "source_sha256": "fdc5b6d1c0034eeb701c79343ca6a0c4d5136264eb83615d8fa5e0dd6537ebed",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_parking.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+      "runtime_sha256": "a49ca67460459d5009dc054d64fc174f606a08445c5072240ac16d2bb09a218e",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_parking.tscn",
+      "prefab_sha256": "661e5636d2155d52b852ea30409406ec477a71c4e194e221dfc73cd10976e2c9",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+          "runtime_sha256": "a49ca67460459d5009dc054d64fc174f606a08445c5072240ac16d2bb09a218e",
+          "triangles": 21580
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/e1_parking_lod1.glb",
+          "runtime_sha256": "1f2cda28fa9c40c3aa7a6de4ae3a39c12dda61d2e6fff99a6c8660956426a95f",
+          "triangles": 10116
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/e1_parking_lod2.glb",
+          "runtime_sha256": "c27525e41fedf16ce2cf7fccbe07a02d8a2408ce1a45ab4dc579840ccb0af0a1",
+          "triangles": 7940
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    },
+    {
+      "version": "v005",
+      "source": "art_source/scenes/submerged_city/v005/components/e1_parking.blend",
+      "source_sha256": "53c46ee3c45a795e0f984eee3eb417125c8ab6ad355a99bb953828926e3ce5a8",
+      "manifest": "art_source/scenes/submerged_city/v005/manifests/e1_parking.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+      "runtime_sha256": "3e7d28c99fea2f1bb2368c5ecca53c55ad4abdcb2d887d8eb58420c7716f5f93",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_parking.tscn",
+      "prefab_sha256": "99af479011ecbd6ff14eae80efab21bb7047f622e352c6f296770c6b5185f6b0",
+      "verification": "docs/development/2026-12-30_city_polish.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+          "runtime_sha256": "3e7d28c99fea2f1bb2368c5ecca53c55ad4abdcb2d887d8eb58420c7716f5f93",
+          "triangles": 13820
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/e1_parking_lod1.glb",
+          "runtime_sha256": "81822f1bea34a0fe99804c789de5c9e79f3fd22654c8442607010db77c2ec157",
+          "triangles": 8308
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/e1_parking_lod2.glb",
+          "runtime_sha256": "4749ecef3a51bb7e795598f19e053d205d311be981dffbba3254a5c92dfeb979",
+          "triangles": 6048
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+      "runtime_sha256": "433e37ec52084956b4c8375a6fd61f4215f975674417c0d85e5f8e6e7c654791",
+      "triangles": 12448
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/e1_parking_lod1.glb",
+      "runtime_sha256": "8bd9679604bfc81d62b1e29804ffcae64a9bfac46402da654d688d1eedab10cb",
+      "triangles": 7732
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/e1_parking_lod2.glb",
+      "runtime_sha256": "4749ecef3a51bb7e795598f19e053d205d311be981dffbba3254a5c92dfeb979",
+      "triangles": 6048
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-PARKING",
+  "component_plan": "art_source/scenes/submerged_city/v006/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 12448,
+  "collision_triangles": 4204,
+  "bounds_blender_m": [
+    [
+      -16.2367,
+      -24.455,
+      0.0
+    ],
+    [
+      16.2367,
+      24.455,
+      16.0
+    ]
+  ]
+}

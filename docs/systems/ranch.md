@@ -138,7 +138,7 @@
 | 家园培育页 | `building/home_projects.gd`、`building/ui/building_book.gd` | 按权限和位置汇总可以做的事，交给原有服务处理。`facilities/rooftop_pet_view.gd` 只负责鸟巢、栖息和飞行动画 |
 | 顶层牧场经营 | `ranch_service.gd`、`ranch_controller.gd`、`ui/ranch_panel.gd` | 规则服务保存修复与批次，控制器连接交互和笔记，面板处理选料、开工与领取 |
 | 海上乐园 | `building/ui/grove_page.gd`、`facilities/grove_view.gd`、`grove_geometry.gd`、`grove_deck.gd`、`grove_cats.gd`、`grove_seabirds.gd`、`grove_story.gd` | 笔记与手册共用小满来信和寄件命令。场景按牧场记录和游戏日期恢复通海木梯、树、猫和野鸟。小满使用共用角色对话框，日常观察走 HUD 轻提示 |
-| 顶层牧场场景 | `godot/scenes/facilities/rooftop_ranch.tscn` + `godot/src/facilities/rooftop_ranch_zone.gd` | v014 楼体（下沉 1.8 m）、八处修复入口 + 一次落装（`RepairPrompts`、`Models` 453 个摆件、动画库 9 段 clip）、破损屋面防坠护栏、野生植被分区清理 |
+| 顶层牧场场景 | `godot/scenes/facilities/rooftop_ranch.tscn` + `godot/src/facilities/rooftop_ranch_zone.gd` | v017 整圆楼体与中央缺砖，八处修复、一次落装、沿圆周防坠及分区植被。详见[正俯视与实走](../development/2026-12-28_round_home.md)和[结构修正](../development/2026-12-28_round_home_structure.md) |
 | 顶层牧场旧小屋修理脚本 | `godot/src/facilities/rooftop_house_repair.gd`（`rooftop_house.tscn` v010） | 旧版小屋单独修复；正式 `rooftop_ranch.tscn` 已不再实例化它，仅保留脚本、场景和测试 |
 | 仓库/保管 | `godot/src/warehouse/warehouse_service.gd` | 48 格材料/物品储存；固定施工与渔场付款合并计数，自建只看背包；默认范围下对收获/鱼/种子/材料开放存取 |
 
@@ -194,8 +194,8 @@
 
 ### 3.4 顶层牧场（`rooftop_ranch`）
 
-- **场景与规模**：正式场景 `godot/scenes/facilities/rooftop_ranch.tscn` 为 `SEA-SCENE-ORF7-ASSEMBLY` v014，453 个独立摆件（组件），楼体整体下沉 1.8 m，码头留在海面交接标高；从正面右侧码头登岸，沿正面折返梯向左上行，在转台折返向右，过接板进屋顶。原右侧入口以栏杆封闭。左侧后期木台仍由小满的成长线开放。主场景 `main.tscn` 中的节点路径与用户手摆变换是位置真值（见 `placed_positions.md`）。
-- **破损态与八处修复**：场景默认以破损态加载：五处塌陷地块（`west` 西侧地块、`center` 中央地块、`east` 露台东侧地块、`greenhouse_floor` 温室地块、`tower_floor` 水塔地块）、小屋、倒塌温室清理（`greenhouse`）、倒塌水塔清理（`tower`）。八个岸上交互点各播放一段 30 fps 修复 clip（`repair_layout.json`：west 11–30、center 31–51、east 52–71、greenhouse_floor 72–91、tower_floor 92–111、house 112–145、greenhouse 146–166、tower 167–188 帧），修复期间/完成后同步更新铺面支撑、实体碰撞、破损屋面防坠护栏（对应地块完成后撤除）与野生植被清理区。
+- **楼体与动线**。正式场景 `godot/scenes/facilities/rooftop_ranch.tscn` 使用 `SEA-SCENE-ORF7-ASSEMBLY` v017。现代圆楼在海面露出一层，水下二十层供观赏。大树从圆心的一块缺砖下长出，原八处修缮都在圆周内。右前码头接折返梯，先左上、再右上。沿天台走到左前方，护苗后可以下木梯，经过猫窝到海边。主场景 `main.tscn` 的手摆变换决定楼位。
+- **破损态与八处修复**：场景默认以破损态加载：五处塌陷地块各有独立断面、碎屑与下沉区域，按对应工序逐区恢复。五区包括（`west` 西侧地块、`center` 中央地块、`east` 露台东侧地块、`greenhouse_floor` 温室地块、`tower_floor` 水塔地块）、小屋、倒塌温室清理（`greenhouse`）、倒塌水塔清理（`tower`）。八个岸上交互点各播放一段 30 fps 修复 clip（`repair_layout.json`：west 11–30、center 31–51、east 52–71、greenhouse_floor 72–91、tower_floor 92–111、house 112–145、greenhouse 146–166、tower 167–188 帧），修复期间/完成后同步更新铺面支撑、实体碰撞、破损屋面防坠护栏（对应地块完成后撤除）与野生植被清理区。
 - **一次落装**：八处全部完成后，第九个交互点「牧场设施」（`construction`，194–300 帧，约 3.57 s）可触发一次逐件落装：共用家园建造的垂直下降、触地回弹和归位曲线（`construction_animation.gd` / `SEA-BUILDING-R39`），温室、水塔、风车及陈设逐件归位并启用碰撞。
 - **第一次接触**。登顶不要求修复。当面找小满，或认识木头叔后在海岛笔记的生活页读「屋顶来的信」。读完三页才开放小任务和热区，修好任一处即完成教学。认识木头叔后，小满每天自主修好一处未完成的区域，八处修完再总装。手动修缮仍可任选顺序，两人共用一份修复进度。测试页全开只跳过权限。阿海与灯伯原有服务保留。
 - **完工后**。原「搭建」热区变为「经营」。在笔记的总目录或生活页查看进度、今天随身可用原料、批次是否能取，并可打开航海图。温室与风车的投料和领取都要登顶，在前沿中央进行。给小满的包裹可在信里直接寄。

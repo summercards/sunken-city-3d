@@ -1,21 +1,21 @@
 {
   "asset_id": "SEA-DECO-GROVE-TRELLIS",
-  "source_id": "SEA-DECO-GROVE-TRELLIS-SRC-V001",
+  "source_id": "SEA-DECO-GROVE-TRELLIS-SRC-V002",
   "name": "木梯蓝星花与藤蔓",
   "domain": "scenes",
   "category": "flora",
   "category_label": "植物",
-  "version": "v001",
+  "version": "v002",
   "stage": "runtime_registered_rights_pending",
   "license": "pending_source_and_dependency_rights_review",
   "source": "godot/src/facilities/grove_trellis.gd",
-  "source_sha256": "d4f33ccc45f9046dba9378c9469f17a0e22331ea209eaaf4d3111f6d72440360",
+  "source_sha256": "e3b40a5fd44755bd0bdf4f2a8a5d2f1c99a13742e209f62a61e3815600283c0a",
   "manifest": "assets/registry/manifests/home/sea-deco-grove-trellis.json",
   "runtime_path": "godot/src/facilities/grove_trellis.gd",
   "consumer_features": [
     "SEA-RANCH"
   ],
-  "verification": "docs/development/2026-12-20_home_review.md",
+  "verification": "docs/development/2026-12-28_round_home.md",
   "water_layer": "none",
   "water_layer_role": "none",
   "building_class": null,
@@ -29,5 +29,11 @@
   "dependencies": [
     "godot/src/facilities/grove_deck.gd",
     "godot/src/facilities/grove_geometry.gd"
-  ]
+  ],
+  "previous_source": {
+    "version": "v001",
+    "source_id": "SEA-DECO-GROVE-TRELLIS-SRC-V001",
+    "source_sha256": "d4f33ccc45f9046dba9378c9469f17a0e22331ea209eaaf4d3111f6d72440360",
+    "verification": "docs/development/2026-12-20_home_review.md"
+  }
 }

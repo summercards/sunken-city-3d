@@ -10,6 +10,8 @@ uniform float sun_disk_strength : hint_range(0.0, 2.0, 0.01) = 0.14;
 uniform float sun_glint_strength : hint_range(0.0, 2.0, 0.01) = 0.28;
 // Display-space RGB from the active underside palette (not source_color).
 // A negative component denotes the original palette, e.g. without a custom P preset.
+// Small display-space water hue offset. Depth and sunlight still come from the common curve.
+uniform vec3 uw_region_tint = vec3(1.0);
 uniform vec3 uw_fog_palette_top = vec3(-1.0);
 uniform vec3 uw_fog_palette_bottom = vec3(-1.0);
 
@@ -71,7 +73,7 @@ vec3 uw_water_palette_display(vec2 screen_uv, float depth, bool follow_surface) 
         vec3 clear_sea = min(gradient + vec3(0.008, 0.18, 0.22) * mix(1.0, 0.10, upper), vec3(1.0));
         gradient = mix(gradient, clear_sea, midwater);
     }
-    return gradient * uw_depth_light(depth) * mix(0.28, 1.0, sun_strength);
+    return gradient * uw_region_tint * uw_depth_light(depth) * mix(0.28, 1.0, sun_strength);
 }
 vec3 uw_gradient_display(vec2 screen_uv, float depth) {
     return uw_water_palette_display(screen_uv, depth, false);

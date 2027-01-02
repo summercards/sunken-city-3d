@@ -1,0 +1,37 @@
+{
+  "asset_id": "SEA-BUILDING-COURTYARD-HOUSE",
+  "name": "海心四合院小楼",
+  "domain": "scenes",
+  "version": "v003",
+  "stage": "runtime_prefab_verified",
+  "source": "art_source/scenes/courtyard_house/v003/house_v3.blend",
+  "source_sha256": "5c3b5875ec88a4e8b800e0ad0ba2872acd89b39ec49965e9f74903677a70eace",
+  "manifest": "art_source/scenes/courtyard_house/v003/asset_manifest.json",
+  "runtime_path": "godot/assets/models/courtyard_house/courtyard.scn",
+  "runtime_sha256": "a73da5671450582125a3b608616ddfae90d2e4f013be8fbfb2543caaf329e911",
+  "prefab": "godot/scenes/buildables/courtyard_house.tscn",
+  "prefab_sha256": "f42bd860e26e0c902b74f97cdb0bbb8f25c7040cbf54840d9b1b43e315148e07",
+  "license": "project_authored_geometry_ai_atlas_review_pending",
+  "consumer_features": [
+    "SEA-BUILDING"
+  ],
+  "verification": "docs/development/2026-12-26_courtyard_night.md",
+  "water_layer": "surface",
+  "water_layer_role": "entity",
+  "building_class": "above_water",
+  "note": "隔离 Main 已验证成屋碰撞及自动灯光，整屋建造接线待完成。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-BUILDING-COURTYARD-HOUSE",
+  "parts": 165,
+  "actor_shapes": 170,
+  "screen": {
+    "leaves": 3,
+    "wood_depth_m": 0.07,
+    "game_face_clearance_m": 0.18
+  },
+  "lamps": {
+    "outdoor": 7,
+    "bedside": 2,
+    "on_inclusive": 18,
+    "off_exclusive": 6
+  }
+}

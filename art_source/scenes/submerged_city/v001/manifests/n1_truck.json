@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-TRUCK",
+  "name": "码头接驳货车",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_truck.blend",
+  "source_sha256": "d4b1c1605169527abaddecf6b157a67e6388bd471250873363833f20e2d15d94",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_truck.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_truck.glb",
+  "runtime_sha256": "20fd840c503287715c62091b3e19da233e034cd3671dcd6811ae360f0bd0342d",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_truck.tscn",
+  "prefab_sha256": "c42806ef9e7f4f80819f7dd3cd1c7c1d9dfaa641e4585b71a0dde102975a7368",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_truck",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-TRUCK",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1296,
+  "bounds_blender_m": [
+    [
+      -1.66,
+      -4.165,
+      0.0
+    ],
+    [
+      1.66,
+      4.07,
+      3.89
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

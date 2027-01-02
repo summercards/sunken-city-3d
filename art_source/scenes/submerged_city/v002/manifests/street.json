@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-STREET",
+  "name": "双车道与路缘",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/street.blend",
+  "source_sha256": "d0327a31edcd1a32d6d1720dab7576e08e7db3705ceb8b34aa4cb344a8f5ef24",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/street.json",
+  "runtime_path": "godot/assets/models/submerged_city/street.glb",
+  "runtime_sha256": "1ff5cdfcd84c71b4d77a3af6d6826e7da2a2c3e87804767d77cf9293d6933109",
+  "prefab": "godot/scenes/underwater/submerged_city/street.tscn",
+  "prefab_sha256": "6ca3f1c58e88604c070c73f3310165060cdbf222c92d0345ed2a9d9f8cb35cde",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "street",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/street.blend",
+      "source_sha256": "03b9b730054ac681591e7d202e19e413e21ab28e77204d5662b61059805415d8",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/street.json",
+      "runtime_path": "godot/assets/models/submerged_city/street.glb",
+      "runtime_sha256": "98e63a94b85fd74b445c61f32ee7147181c527acf8311a23f2a6c6600ff7afdf",
+      "prefab": "godot/scenes/underwater/submerged_city/street.tscn",
+      "prefab_sha256": "aff6d36bcac133171611b7f77729b5986d766021f6727e1ed022764b5622ca71",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/street.glb",
+      "runtime_sha256": "1ff5cdfcd84c71b4d77a3af6d6826e7da2a2c3e87804767d77cf9293d6933109",
+      "triangles": 132
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/street_lod1.glb",
+      "runtime_sha256": "6a14b86fc7374d2307d2face6e838c7cae6eaaa8236dfba011d472acfa589e50",
+      "triangles": 60
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/street_lod2.glb",
+      "runtime_sha256": "1bc5e1b76ac2fa11f517e3e05381013d2d7e93e52c45607c7760f1d5b4f9f318",
+      "triangles": 36
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-STREET",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 132,
+  "bounds_blender_m": [
+    [
+      -6.0,
+      -23.0,
+      0.0
+    ],
+    [
+      6.0,
+      23.0,
+      0.305
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

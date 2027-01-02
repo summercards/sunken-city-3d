@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-CAR",
+  "name": "家用轿车",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/car.blend",
+  "source_sha256": "76064d71ab642cd38308d5a6511709baa07bb3040fd44e5c7bd09be0d8b774df",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/car.json",
+  "runtime_path": "godot/assets/models/submerged_city/car.glb",
+  "runtime_sha256": "02a55d1bfc5cf9cd0b65adbeb90315a576ad70ca57f175654dc8ce6f64410620",
+  "prefab": "godot/scenes/underwater/submerged_city/car.tscn",
+  "prefab_sha256": "546849eb101211923d66a6e5991e5e17bda0e039a399963de75e1e0cd38bf615",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "car",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-CAR",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 652,
+  "bounds_blender_m": [
+    [
+      -1.0175,
+      -2.3175,
+      0.0
+    ],
+    [
+      1.0175,
+      2.3175,
+      1.595
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

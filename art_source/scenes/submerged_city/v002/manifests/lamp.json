@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-LAMP",
+  "name": "街灯",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/lamp.blend",
+  "source_sha256": "710bf93de83f16b4e3e6fff2bdd6d730f4f8c65d4b4cd5409df8661f002b8703",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/lamp.json",
+  "runtime_path": "godot/assets/models/submerged_city/lamp.glb",
+  "runtime_sha256": "61a4fdfbd71a46520ef4f845fe4b49063834380a647c37df5961e687a6ab9f5f",
+  "prefab": "godot/scenes/underwater/submerged_city/lamp.tscn",
+  "prefab_sha256": "ea33a507cd01501061f4da46e85bdcd3c03eb71f07d00f1874fe65c9b610d116",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "lamp",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/lamp.blend",
+      "source_sha256": "02c46e4076ba7b1d5fa253f075a0232975a79b926ce168cde8ea3ce7699566eb",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/lamp.json",
+      "runtime_path": "godot/assets/models/submerged_city/lamp.glb",
+      "runtime_sha256": "88e653d6cfaa15348896f0a1ae5df00600153c47c8d3a8d2bdb25ff2a68b679e",
+      "prefab": "godot/scenes/underwater/submerged_city/lamp.tscn",
+      "prefab_sha256": "373f0f0eb88d775d278dd7d6c0dcf6602227fcd6496924c7fc08b12c578d6ea4",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/lamp.glb",
+      "runtime_sha256": "61a4fdfbd71a46520ef4f845fe4b49063834380a647c37df5961e687a6ab9f5f",
+      "triangles": 148
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/lamp_lod1.glb",
+      "runtime_sha256": "edebc41a6a6ccb9ffa5ca3f0be23cdb23b21b450f76e9057578612769249cb96",
+      "triangles": 76
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/lamp_lod2.glb",
+      "runtime_sha256": "5da253e9e2bb49afb1cf248a72328084d5adea8c4a52eaeead7db605761fe38b",
+      "triangles": 40
+    }
+  ],
+  "lod_range_m": [
+    22,
+    50
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-LAMP",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 148,
+  "bounds_blender_m": [
+    [
+      -0.215,
+      -1.0781,
+      0.0
+    ],
+    [
+      0.215,
+      1.0781,
+      6.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

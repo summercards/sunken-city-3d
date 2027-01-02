@@ -54,6 +54,7 @@ FAMILIES = [
     # 独立建筑外挂库不是建筑空间实体；人物碰撞由具体实例显式配置，
     # 不从资产家族自动生成水面阻挡/岸线/行走职责，亦不继承宿主水层。
     ('SEA-SCENE-BAT-', 'none', 'none'),
+    ('SEA-SCENE-SUBCITY-', 'none', 'none'),
     ('SEA-SCENE-TFL3-VINE', 'none', 'none'),
     ('SEA-SCENE-TFL3-POTTED-BLOOM', 'none', 'none'),
     ('SEA-SCENE-TFL3-ASSEMBLY', 'amphibious', 'entity'),
@@ -87,6 +88,7 @@ FAMILIES = [
     ('SEA-SCENE-GKS-', 'amphibious', 'assembly'),
     ('SEA-FISHERY-', 'amphibious', 'assembly'),
     ('SEA-SCENE-ORF7-ASSEMBLY', 'amphibious', 'entity'),
+    ('SEA-SCENE-ORF7-ROUND-STOREY', 'submerged', 'part'),
     ('SEA-SCENE-ORF7-DEEP-', 'submerged', 'part'),
     ('SEA-SCENE-ORF7-FLOWERS', 'none', 'none'),
     ('SEA-SCENE-ORF7-GREENS', 'none', 'none'),

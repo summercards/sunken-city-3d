@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-BRIDGE",
+  "name": "登船廊与开放式入口",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_bridge.blend",
+  "source_sha256": "6c79d7943a97fccc980df303e7502540cb2a3a83df5297086efc8823bd9a068a",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_bridge.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_bridge.glb",
+  "runtime_sha256": "67e25e34a0cf268be6633e02c1fce3f2060e4f364ba156e21b17e9d3d48970d0",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_bridge.tscn",
+  "prefab_sha256": "0023d9d3bd454a027f81aa28e21b16b97966f2b8681d94880b4a92545c0dc5f2",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_bridge",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-BRIDGE",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1100,
+  "bounds_blender_m": [
+    [
+      -8.5,
+      -2.76,
+      0.0
+    ],
+    [
+      8.5,
+      2.76,
+      4.315
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

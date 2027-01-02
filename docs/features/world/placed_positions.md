@@ -15,7 +15,7 @@
 
 | 节点（main.tscn） | 区块 id | 参考位（带入时） | 实测位（用户摆放） | 偏差 | 缩放确认 | 现状与结语 |
 |---|---|---|---|---|---|---|
-| `World/SeaStructures/rooftop_ranch` | `rooftop_ranch` | `(46, -55.92, -52)` | `(-76.98195, -79.10853, 6.71249)` | 138.237 m | **有意**；局部等比 1.405 | 2026-11-06 用户调整平面位置和朝向。2026-11-23 在同一实例内替换为 v010 整栋楼和设施。 |
+| `World/SeaStructures/rooftop_ranch` | `rooftop_ranch` | `(46, -55.92, -52)` | `(-84.98195, -79.10853, 6.71249)` | 145.400 m | **有意**；局部等比 1.405 | 2026-11-06 用户调整平面位置和朝向。2026-11-23 在同一实例内替换为 v010 整栋楼和设施。2026-12-27 同一实例接入 v015 圆楼及水下二十层。复核手摆位、偏差、朝向及缩放均未改变，沿用正面泊位。2026-12-28 同一手摆位接入 v016，圆心对准砖洞，直径 42.6 m。码头、转梯与西侧临时门随圆周调整，详见局部位置表。2026-12-28 v017 按用户要求沿地图正西平移 8 米，X 从 -76.98195 调至 -84.98195。高度、Z、方向和比例保持，水下楼层、泊位、居民锚点整体随行。 |
 | `World/SeaStructures/neon_garden_quarter` | `neon_garden_quarter` | `(156.149682, 1.12, 2.473711)` | `(135.51167, -24.35153, 11.03933)` | 33.884 m | 等比（无缩放） | 2026-11-07 18:58 只按当前TSCN同步用户手摆实测。上一行登记值为`(106.55533, -21.726082, 88.88402)`；参考位保持，未改main.tscn。 |
 | `World/SeaStructures/floating_rest_stop` | `retired_marine_rest_stop` | `(6.158, -1.134, 51.813)` | `(88.00403, -18.09790, 7.55589)` | 94.579 m | **有意**；局部等比 1.863 | 位置与三轴缩放 1.386／2.418／1.777 都是用户手动摆的，**按实测为准，不再当缺陷**。可航性不因此成立：甲板落在世界 -12 米量级、船位 Y=-12.4096，`floating-shop` 41 项 5 失败、`sea-supply` 37 项 8 失败（[11-02 清点](ledger.md)）仍如实挂着；用户明确「先不管」，故泊位、行走投影与这些断言**都不按参考位重算**，等实际用到补给站停靠时再按实测标高处理。 2026-11-07 降级为旧驿站景观，原模型及用户完整变换保留；不再拥有sea_supply身份、泊位、行走面或补给交互。 |
 | `World/SeaStructures/floating_shop` | `sea_supply` | `(48, 1.12, 88)` | `(127.61229, 1.12000, 62.41286)` | 83.623 m | 等比（无缩放） | 2026-11-30 用户手摆，实测位按主场景同步；参考位不动。|
@@ -90,6 +90,10 @@ python3 scripts/check_placed_positions.py
 |---|---|---|---|---|---|---|
 | `facilities/salvage_station.tscn#Walk_zone1_salvage/Landing_salvage` | zone1 | `(-11.6, 1.33, 12.6)` | `(-11.84749, 1.33, 12.84749)` | 0.350 m | 等比 | 2026-11-23 迁入打捞台，走域局部坐标系与原摆放对应。 |
 | `zones/zone2_yokohama_station.tscn#Models/unit_03/Walk_zone2_station/Landing_main` | zone2 | `(2.8, 2.78, 3.807)` | `(2.8, 2.78, 3.457)` | 0.350 m | 等比 | 2026-11-23 换算到西站台局部空间。 |
+| `facilities/rooftop_ranch.tscn#Models/Pier_Dock_123` | rooftop_ranch | `(17.54, 6.29, 9.53)` | `(14.315137, 6.29, 17.388086)` | 8.494 m | 等比 | 2026-12-28 相对 v015 右转 33.75°，子级落脚、船位和泊位触发区域整体跟随。 |
+| `facilities/rooftop_ranch.tscn#Models/Access_Stairs_124` | rooftop_ranch | `(12.5, 7.00871, 8.25)` | `(9.4134, 7.00871, 19.123879)` | 11.303 m | 等比 | 2026-12-28 相对 v015 右转 33.75°，保持两段上下梯和转台的高差。 |
+| `facilities/rooftop_ranch.tscn#Models/Continuous_connector_from_upper_landing_125` | rooftop_ranch | `(15.398, 9.867999, 7.35)` | `(11.322986, 9.867999, 16.765514)` | 10.260 m | 等比 | 2026-12-28 上层连桥随折返梯和护栏接入正圆外缘。 |
+| `facilities/rooftop_ranch.tscn#Models/WestGate` | rooftop_ranch | `(-14.98, 10.202, 6.6)` | `(-13.88334, 10.202, 15.547154)` | 9.014 m | **有意**，X 缩放 0.738824 | 2026-12-28 原首段护栏移至 -37.5°，覆盖西侧木梯入口。木梯开放时移除临时阻挡。 |
 | `facilities/rooftop_ranch.tscn#Models/Pier_Dock_123/Landing_main` | rooftop_ranch | `(8.04, 0.77, -7.98)` | `(0, 0.82, 0.4)` | 11.613 m | 等比 | 2026-11-24 旧参考位及现有落脚点换算到木码头局部空间。 |
 | `facilities/rooftop_ranch.tscn#Models/Pier_Dock_123/Landing_main/BoatPark` | rooftop_ranch | `(0, -0.30, 1.82)` | `(0, -0.31, 2.65)` | 0.830 m | 等比 | 2026-11-24 船位随木码头的上岸点保存。 |
 | `facilities/neon_garden_quarter.tscn#Visual/StairFoot/WalkLeftFloat/Landing_main` | neon_garden_quarter | `(6.613068, 14.11, 2.882)` | `(-0.45, 0, 0.1)` | 16.02 m | 等比 | 2026-11-23 迁入检修浮台。参考位为原屋顶标记换算至浮台局部。 |

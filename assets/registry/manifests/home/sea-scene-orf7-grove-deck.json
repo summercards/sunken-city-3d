@@ -1,21 +1,21 @@
 {
   "asset_id": "SEA-SCENE-ORF7-GROVE-DECK",
-  "source_id": "SEA-SCENE-ORF7-GROVE-DECK-SRC-V001",
+  "source_id": "SEA-SCENE-ORF7-GROVE-DECK-SRC-V002",
   "name": "西侧折梯与避风木台",
   "domain": "scenes",
   "category": "structure",
   "category_label": "建筑结构",
-  "version": "v001",
+  "version": "v002",
   "stage": "runtime_registered_rights_pending",
   "license": "pending_source_and_dependency_rights_review",
   "source": "godot/src/facilities/grove_deck.gd",
-  "source_sha256": "e99897db40a46dc4226e157eeae080b8758ef93f5c9428cffbe72f43a263fbb2",
+  "source_sha256": "144e55a2bd67b4059b9bfa536cb51904fa7e5e88aa3f423d8b8e83733f46124d",
   "manifest": "assets/registry/manifests/home/sea-scene-orf7-grove-deck.json",
   "runtime_path": "godot/src/facilities/grove_deck.gd",
   "consumer_features": [
     "SEA-RANCH"
   ],
-  "verification": "docs/development/2026-12-20_home_review.md",
+  "verification": "docs/development/2026-12-28_round_home.md",
   "water_layer": "surface",
   "water_layer_role": "part",
   "building_class": "above_water",
@@ -29,5 +29,11 @@
   "dependencies": [
     "godot/src/facilities/grove_geometry.gd",
     "godot/src/workshop/mesh_builder.gd"
-  ]
+  ],
+  "previous_source": {
+    "version": "v001",
+    "source_id": "SEA-SCENE-ORF7-GROVE-DECK-SRC-V001",
+    "source_sha256": "e99897db40a46dc4226e157eeae080b8758ef93f5c9428cffbe72f43a263fbb2",
+    "verification": "docs/development/2026-12-20_home_review.md"
+  }
 }

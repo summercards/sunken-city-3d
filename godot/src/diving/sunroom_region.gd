@@ -27,18 +27,14 @@ var _notice: Label
 const RegionCollision = preload("res://src/diving/sunroom_region_collision.gd")
 const DiveAirScript = preload("res://src/diving/dive_air.gd")
 const DiveControllerScript = preload("res://src/diving/dive_runtime_controller.gd")
-const MaterialLib = preload("res://src/diving/uw_materials.gd")
-const DAY_SUN_DIRECTION := Vector3(0.5191, 0.7787, -0.3523)
-const DAY_SUN_COLOR := Color(1.0, 0.955, 0.8)
-var _sun_direction := DAY_SUN_DIRECTION.normalized()
-var _sun_color := DAY_SUN_COLOR
-var _sun_strength := 1.0
+const Optics = preload("res://src/diving/underwater_optics.gd")
+var _optics := Optics.new()
+var _initial_light: Dictionary = {}
 var _enamel: ShaderMaterial
 var _palette_materials: Array[ShaderMaterial] = []
 var _surface_material: ShaderMaterial
 var _sky_material: ShaderMaterial
 var _fog_material: ShaderMaterial
-var _projection_ior := -1.0
 var _environment: Environment
 var collision_runtime: RegionCollision
 var dive_controller: Node
@@ -107,15 +103,17 @@ func _ready() -> void:
 	_localize_underwater_materials()
 	_environment = $WorldEnvironment.environment
 	_surface_material = $Water.material_override as ShaderMaterial
-	MaterialLib.configure_underside(_surface_material)
-	_sky_material = _environment.sky.sky_material as ShaderMaterial
-	_environment.sky.process_mode = Sky.PROCESS_MODE_REALTIME
-	_build_water_fog()
+	var direct: Array[ShaderMaterial] = []
+	if _enamel != null:
+		direct.append(_enamel)
+	_optics.bind($Camera, $SunRays, _environment, _surface_material, water_level, _palette_materials, direct)
+	_sky_material = _optics.sky
+	_fog_material = _optics.fog
 	$Atmosphere.configure_water(water_level)
 	$Atmosphere.use_screen_shafts()
 	$Atmosphere/LightShafts.visibility_changed.connect(_update_shaft_visibility)
 	_update_shaft_visibility()
-	_apply_underwater_light()
+	configure_underwater_light(_initial_light)
 	$Water.show()
 	collision_runtime = RegionCollision.new()
 	collision_runtime.name = "RegionCollision"
@@ -164,47 +162,21 @@ func underwater_far_fog_materials() -> Array[ShaderMaterial]:
 func underwater_surface_debug_runtime() -> Dictionary:
 	var viewer_y: float = dive_position().y if _diving else $Camera.global_position.y
 	return {"map": map_label, "water_level": water_level,
-		"view_depth": maxf(0.0, water_level - viewer_y), "sun_strength": _sun_strength}
+		"view_depth": maxf(0.0, water_level - viewer_y), "sun_strength": _optics.strength}
 
 func configure_underwater_light(profile: Dictionary) -> void:
-	var direction: Vector3 = profile.get("direction", DAY_SUN_DIRECTION)
-	_sun_direction = direction.normalized() if direction.is_finite() and direction.length_squared() > 0.000001 else DAY_SUN_DIRECTION.normalized()
-	_sun_color = profile.get("color", DAY_SUN_COLOR)
-	var strength: float = profile.get("strength", 1.0)
-	_sun_strength = clampf(strength, 0.0, 1.0) if is_finite(strength) else 0.0
-	if not profile.get("surface", {}).is_empty(): set_meta("underside_surface_profile", profile.surface.duplicate())
-	if Engine.is_editor_hint() or _surface_material == null: return
-	_apply_underwater_light()
+	if Engine.is_editor_hint() or _surface_material == null:
+		_initial_light = profile.duplicate(true)
+		return
+	_optics.configure(profile)
+	$Atmosphere.set_sunlight(_optics.strength)
 	_update_underwater_view()
-
-func _apply_underwater_light() -> void:
-	if has_meta("underside_surface_profile"):
-		MaterialLib.configure_underside(_surface_material, get_meta("underside_surface_profile"))
-	for mat in [_surface_material, _sky_material, _fog_material]:
-		mat.set_shader_parameter("water_level", water_level)
-		mat.set_shader_parameter("sun_direction", _sun_direction)
-		mat.set_shader_parameter("sun_color", _sun_color)
-		mat.set_shader_parameter("sun_strength", _sun_strength)
-	for mat in _palette_materials:
-		mat.set_shader_parameter("water_level", water_level)
-		mat.set_shader_parameter("sun_direction", _sun_direction)
-		mat.set_shader_parameter("sun_color", _sun_color)
-		mat.set_shader_parameter("sun_strength", _sun_strength)
-	# Align directional shadows with the shaft axis. Keep this light out of the sky pass.
-	var lateral := Vector2(_sun_direction.x, _sun_direction.z) / 1.333
-	var toward := Vector3(lateral.x, sqrt(maxf(0.01,1.0-lateral.length_squared())),lateral.y)
-	$SunRays.global_basis = Basis.looking_at(-toward, Vector3.FORWARD if toward.y>0.995 else Vector3.UP)
-	$Atmosphere.set_sunlight(_sun_strength)
 
 func _update_shaft_visibility() -> void:
 	_fog_material.set_shader_parameter("shaft_gain", 1.0 if $Atmosphere/LightShafts.is_visible_in_tree() else 0.0)
 
 func sample_underwater_optical_time(time: float) -> void:
-	_surface_material.set_shader_parameter("elapsed", time)
-	_fog_material.set_shader_parameter("elapsed", time)
-	for mat in _palette_materials:
-		mat.set_shader_parameter("elapsed", time)
-
+	_optics.sample_time(time)
 
 ## 鱼群路径发射器（FishPaths 下的每个 Path3D/Emitter）。
 ## 材质已由发射器自己向 MaterialLib 登记，这里只负责推进时钟与统一取样。
@@ -235,65 +207,12 @@ func _update_underwater_view() -> void:
 	var view_depth := maxf(0.0, water_level - viewer_y)
 	# Resolved only after the collision sweep. The held opening stays at zero.
 	var phase := dive_entry_progress() if _diving and entry_verified else 0.0
-	_surface_material.set_shader_parameter("entry_wake", Vector3(_entry_start.x, _entry_start.z, phase))
-	# ShaderMaterial can return null for implicit shader defaults (notably headless).
-	var ior_override: Variant = _surface_material.get_shader_parameter("underside_sun_ior")
-	var active_ior: float = 1.333 if ior_override == null else float(ior_override)
-	if not is_equal_approx(active_ior, _projection_ior):
-		_projection_ior = active_ior
-		_fog_material.set_shader_parameter("surface_ior", _projection_ior)
-		for mat in _palette_materials:
-			mat.set_shader_parameter("surface_ior", _projection_ior)
-	for mat in [_surface_material, _sky_material, _fog_material]:
-		mat.set_shader_parameter("view_depth", view_depth)
-		mat.set_shader_parameter("region_view_depth", view_depth)
-		mat.set_shader_parameter("dive_depth", view_depth)
+	_optics.update_view(view_depth, Vector3(_entry_start.x, _entry_start.z, phase), _diving and air.lamp)
 	$Atmosphere.set_view_depth(view_depth)
+	$Atmosphere.set_observer($Camera.global_position)
 	var sand := seabed_sand()
 	if sand != null:
 		sand.set_view(view_depth, water_level)
-	# 天空 cubemap 已经乘 uw_depth_light 与 sun_strength；环境能量只保留一次固定的浅层基准。
-	# 不在 CPU 侧重复乘深度/夜间系数，避免 10–20m 被二次压暗；曝光、头灯和设施灯不变。
-	_environment.ambient_light_energy = 2.16 / PI
-	var daylight := _sun_strength * smoothstep(.01,.2,_sun_direction.y)
-	var attenuation := smoothstep(5.0,120.0,view_depth)
-	# 上层保留一束有方向的暖白日光。建筑材质按自己的高度校正这项相机近似。
-	var shallows := 1.0 - smoothstep(5.0, 72.0, view_depth)
-	# Keep the real directional source present in the shallow layer, but do not
-	# amplify the same 5→10m ambient sample that the sky irradiance already owns.
-	# A short, bounded lift preserves readable near-surface geometry without
-	# reversing the depth attenuation of neutral material.
-	var beam := lerpf(.82, .33, attenuation) + 0.55 * shallows
-	$SunRays.light_energy = beam * daylight
-	$SunRays.shadow_opacity = .73 + .22 * shallows
-	$SunRays.light_color = Color(1.0, .94, .82).lerp(Color(.72, .91, 1.), attenuation) * _sun_color
-	if _enamel != null:
-		_enamel.set_shader_parameter("observer_beam", beam)
-	var camera: Camera3D = $Camera
-	$Atmosphere.set_observer(camera.global_position)
-	# 仅活动地图更新共享缓存，不向海面鱼群替换材质。
-	MaterialLib.set_depth(view_depth)
-	MaterialLib.set_water_level(water_level)
-	MaterialLib.set_sun(_sun_direction, _sun_color, _sun_strength)
-	MaterialLib.set_lamp(_diving and air.lamp, $Camera.global_position, -$Camera.global_basis.z)
-
-func _build_water_fog() -> void:
-	_environment.fog_enabled = false
-	var mesh := QuadMesh.new()
-	mesh.size = Vector2(2,2)
-	var pass_node := MeshInstance3D.new()
-	pass_node.name = "WaterFogPass"
-	pass_node.mesh = mesh
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://shaders/sunroom_underwater_fog.gdshader")
-	mat.render_priority = -128
-	pass_node.material_override = mat
-	_fog_material = mat
-	pass_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	pass_node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	pass_node.extra_cull_margin = 16384.0
-	$Camera.add_child(pass_node)
-	pass_node.position.z = -1.0
 
 func _localize_underwater_materials() -> void:
 	# Overrides belong only to this independent scene. Do not modify imported Mesh
@@ -805,14 +724,7 @@ func _face_city() -> void:
 		dive_controller.set_entry_view(Vector3(facing.x, 0.0, facing.y), _pitch)
 
 func _build_dive_lamp() -> void:
-	_lamp = SpotLight3D.new()
-	_lamp.name = "DiveLamp"
-	_lamp.light_color = Color(1.0,0.93,0.78)
-	_lamp.light_energy = 2.2
-	_lamp.spot_range = 26.0
-	_lamp.spot_angle = 40.0
-	_lamp.shadow_enabled = false
-	$Camera.add_child(_lamp)
+	_lamp = Optics.create_lamp($Camera)
 
 ## 地图层适配端口：沿用旧语义强制进入 exit；玩家“只能在水面附近上浮”由
 ## DiveSession 的公开命令先做门禁，不在地图层重复限制测试/工具。

@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-BUS",
+  "name": "低地板公交",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/s1_bus.blend",
+  "source_sha256": "d51e3c98526c18e8ca4aa36e76e77da4db3649698ccdc39f3c161cfdf1f8cc27",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_bus.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_bus.glb",
+  "runtime_sha256": "8287277237e30c7f28f58e490fa92a67b90cdb1773499aa5c940d1725ceea4bb",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_bus.tscn",
+  "prefab_sha256": "062a538044e375015c088b77c4f6d252050cb95d15384488402fb8fc5531ccf8",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_bus",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/s1_bus.blend",
+      "source_sha256": "79d3535754b19a458b786fb33f71874caaf85853ea471dddc2ea43bd2526da3c",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_bus.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_bus.glb",
+      "runtime_sha256": "41275642f848f5bd0e768da76af682922245fd3c17a67592df3c2a0ab8320c05",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_bus.tscn",
+      "prefab_sha256": "be5b7c4bdedc2230c0cd1da6e6d16be86e054f0bfb06c629a71fda13f985f078",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/s1_bus.glb",
+      "runtime_sha256": "8287277237e30c7f28f58e490fa92a67b90cdb1773499aa5c940d1725ceea4bb",
+      "triangles": 2700
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/s1_bus_lod1.glb",
+      "runtime_sha256": "e8c3ef05dde0f09d15b65fd97a27c04e3c0dd9e53bfa23de2aad3625c94c913f",
+      "triangles": 1548
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/s1_bus_lod2.glb",
+      "runtime_sha256": "6d02e3e1cd97c71f81ad804ca221ed8805f308b834acb796aac5ff507510ea68",
+      "triangles": 1132
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-BUS",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2700,
+  "bounds_blender_m": [
+    [
+      -1.531,
+      -6.06,
+      0.0
+    ],
+    [
+      1.531,
+      6.06,
+      4.28
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

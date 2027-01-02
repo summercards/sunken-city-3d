@@ -79,15 +79,24 @@ func _flower(at: Vector3, size: float, tint: Color) -> void:
 		_leaf(at,at+(dir+UP*.52)*size,size*.39,tint,.32)
 	_dome(at+UP*size*.28,Vector3.ONE*size*.33,Color("ffce4f"),.2,0,5)
 
-func _spray(at: Vector3, r: float, green: int, flowers: int = 0) -> void:
-	_dome(at, Vector3(1,.71,.92)*r,LEAVES[green],.35)
-	for i in 25:
+func _spray(at: Vector3, r: float, green: int, flowers: int = 0, canopy := false) -> void:
+	var shade: Color = LEAVES[green]
+	if canopy: shade = shade.lerp(LEAVES[green-1],.34)
+	_dome(at, Vector3(1,.71,.92)*r,shade,.35)
+	# A shaded core with overlapping sprays on the sunward edge. Keep these in
+	# the existing wind/depth batch so branches still reveal a passing player.
+	for i in (40 if canopy else 25):
 		var dir := _dir(i*2.4)
 		var pitch := rng.randf_range(-.55,1.34)
 		var radial := dir*cos(pitch)+UP*.72*sin(pitch)
 		var start := at+radial*r*.76
 		var tint: Color = LEAVES[clampi(green + (1 if pitch > .28 else 0),0,3)]
-		_leaf(start,start+(dir+UP*rng.randf_range(-.45,.9))*r*.58,r*.16,tint)
+		if canopy:
+			tint = tint.lerp(shade,rng.randf_range(.0,.5))
+			var reach := rng.randf_range(.35,.57)*r
+			_leaf(start,start+(dir+UP*rng.randf_range(-.48,.67))*reach,reach*.36,tint)
+		else:
+			_leaf(start,start+(dir+UP*rng.randf_range(-.45,.9))*r*.58,r*.16,tint)
 	for i in flowers:
 		var p := at+(_dir(i*2.4)*.72+UP*rng.randf_range(.46,.68))*r
 		_flower(p,clampf(r*.32,.13,.32),FLOWERS[rng.randi_range(0,4)])
@@ -149,8 +158,13 @@ func _nest_limb(stage: int, trunk: Vector3, radius: float) -> void:
 
 # Buttressed roots, irregular bark ridges and a continuous tapered stem.
 func _bole(path: Array[Vector3], r: float) -> void:
-	var widths: Array[float] = [r*1.05,r*.87,r*.76,r*.59,r*.4,.045]
-	_tube(path,widths,BARK,14)
+	# The bole crosses the old soil without an end cap on the surface.
+	var widths: Array[float] = [r*.86,r*.87,r*.76,r*.59,r*.4,.045]
+	var stem := path.duplicate()
+	var girth := widths.duplicate()
+	stem.push_front(Vector3.DOWN * r*.48)
+	girth.push_front(r*.69)
+	_tube(stem,girth,BARK,14)
 	for i in 11:
 		var a := i*TAU/11.0
 		var line: Array[Vector3] = []
@@ -159,26 +173,26 @@ func _bole(path: Array[Vector3], r: float) -> void:
 			line.append(path[j]+_dir(a+j*.087)*widths[j]*.934)
 			sizes.append(widths[j]*[.18,.15,.14,.104,.05][j])
 		_tube(line,sizes,Color("754430").lerp(Color("a05f3b"),rng.randf()),6)
-	# Roots spread over the neighbouring slabs, curling back into the joints.
+	# Only the collars are exposed. Limit each flare to the edge of the
+	# rectangular missing brick before letting it branch beneath the pavement.
 	for i in 9:
 		var a := i*TAU/9.0+.16
 		var side := 1.0 if i%2 else -1.0
-		var length := r*(1.76+.38*sin(i*2.7))
-		var points: Array[Vector3] = []
-		var sizes: Array[float] = []
-		for j in 18:
-			var u := j/17.0
-			var angle := a + side*(sin(u*5.0)*.21+.25*u)
-			var rise := r*(2.38*pow(1.0-u,4)+.11*sin(u*PI)+.12*pow(sin(u*PI*2),2))
-			var distance := lerpf(r*.57,length,pow(u,1.23))
-			points.append(_dir(angle)*distance + UP*(rise+.045-.085*smoothstep(.87,1.0,u)))
-			sizes.append(r*(.405*pow(1.0-u,.82)+.022))
-		_tube(points,sizes,BARK.lerp(Color("ac7144"),.14+.11*(i%3)),10)
-		if r<.48: continue
-		var branch := points[10]
-		var out := _dir(a+side*.72)
-		_tube([branch,branch+out*r*.32-UP*.06,branch+out*r*.63-UP*.13,points[16]+out*r*.39-UP*.11],
-			[r*.125,r*.111,r*.08,.014],Color("78452e"),7)
+		var d := _dir(a)
+		var edge := minf(1.08/maxf(absf(d.x),.01),1.15/maxf(absf(d.z),.01))
+		var reach := minf(r*1.57,edge-r*.208)
+		var joint := d*reach
+		var fork := joint + _dir(a+side*.21)*.49*r-UP*maxf(.28,r*.39)
+		var end := fork + (_dir(a-side*.19)*1.17-UP*.30)*r
+		_tube([(_dir(a-.18*side)*.67+UP*1.94)*r,
+			(_dir(a+.06*side)*.83+UP*.82)*r,joint*.94+UP*.36*r,joint,
+			joint-UP*maxf(.21,r*.24),fork,end],
+			[r*.27,r*.29,r*.198,r*.126,r*.135,r*.088,.013],
+			BARK.lerp(Color("ac7144"),.14+.11*(i%3)),9)
+		if r>=.48:
+			var out := _dir(a+side*.88)
+			_tube([fork,fork+(out*.4-UP*.15)*r,fork+(out*.85-UP*.38)*r],
+				[r*.07,r*.046,.009],Color("78452e"),6)
 
 # Tapered limbs follow a curved spine. A smaller spur carries a leaf rosette.
 func _limb(base: Vector3, elbow: Vector3, fork: Vector3, tip: Vector3, radius: float, axis: Vector3) -> void:
@@ -221,9 +235,8 @@ func _support_fork(stage: int, high: bool, from: Vector3) -> void:
 func shoot() -> ArrayMesh:
 	var p := Vector3(.07,.37,-.04)
 	_tube([Vector3.DOWN*.03,Vector3(-.03,.19,0),p],[.022,.015,.007],LEAVES[0],7)
-	for i in 5:
-		var base := p-Vector3(.02,.048,-.008)*i
-		_leaf(base,base+_dir(i*2.19)*(.15+i*.027)+UP*(.21-i*.038),.088,LEAVES[3-i%3],.55)
+	_leaf(p,p+Vector3(.26,.15,-.07),.105,LEAVES[3],.55)
+	_leaf(p,p+Vector3(-.24,.21,.11),.115,LEAVES[2],.55)
 	return bake()
 
 # Only this rectangular opening is exposed. Support remains part of the repaired
@@ -247,9 +260,11 @@ func _old_soil(stage: int) -> void:
 		var r := rng.randf_range(.022,.10)
 		_dome(spot,Vector3(1,.55,.81)*r,Color("76523a") if i%4 else Color("b39c7f"),0,0,5)
 	if stage>0:
-		for i in 24:
-			var p := _dir(i*2.4)*rng.randf_range(.81,1.04)
-			_spray(p+UP*.052,rng.randf_range(.14,.24),i%2,1 if stage>1 else 0)
+		# A few tufts in chipped corners leave the root collars readable.
+		for corner in [Vector3(-.92,0,-.96),Vector3(.88,0,.97),Vector3(.93,0,-.91)]:
+			for i in 3:
+				var p: Vector3 = corner+_dir(i*2.4)*.123
+				_spray(p+UP*.052,rng.randf_range(.095,.18),i%2,1 if stage>1 else 0)
 
 func tree(stage: int) -> ArrayMesh:
 	rng.seed = 48301
@@ -265,7 +280,7 @@ func tree(stage: int) -> ArrayMesh:
 	if stage==5: _support_fork(stage,false,trunk[1])
 	if stage >= 3:
 		for i in 72:
-			var t := i/72.0
+			var t := .1+.9*i/72.0
 			var root := trunk[0].lerp(trunk[2],t)
 			var axis := _dir(t*10.0+.15*sin(i*1.87))
 			var leaf := root+axis*radius*(1.01-t*.32)
@@ -289,12 +304,12 @@ func tree(stage: int) -> ArrayMesh:
 		elbow = base.bezier_interpolate(elbow,fork,tip,.4)
 		fork = base.bezier_interpolate(elbow,fork,tip,.68)
 		var r := w*rng.randf_range(.182,.252)
-		_spray(tip,r,1+tier/2)
+		_spray(tip,r,1+tier/2,0,true)
 		for side in [-1,1]:
 			var p := fork + Vector3(-axis.z*side,.65,axis.x*side)*r*1.06
 			_tube([elbow,fork,p],[radius*.17,radius*.14,.025],BARK,5)
-			_spray(p,r*.81,1+i%2)
-		_spray(tip+UP*r*.57,r*.74,2,4 if stage>=3 else 0)
+			_spray(p,r*.81,1+i%2,0,true)
+		_spray(tip+UP*r*.57,r*.74,2,4 if stage>=3 else 0,true)
 		if stage >= 3 and (tier==0 or i%4==1):
 			_blossoms(tip,r,stage,axis)
 		if stage>=4 and i%2==0:
@@ -315,63 +330,32 @@ func tree(stage: int) -> ArrayMesh:
 		_tube([trunk[2],hook+Vector3(-.46,-.28,-.56),hook,hook+Vector3(.48,.17,.45)],
 			[.34,.22,.128,.039],BARK,9)
 		_lantern(hook,1.24,.235)
-	_spray(trunk[-1],w*.31,2,6 if stage>=3 else 0)
+	_spray(trunk[-1],w*.31,2,6 if stage>=3 else 0,true)
 	return bake()
 
 func beds(stage: int, root: Vector3) -> ArrayMesh:
 	rng.seed = 8472
 	_old_soil(stage)
 	for index in v.size(): v[index] += root
-	if stage >= 2:
-		for i in 19:
-			var x := -15.9+i*1.78
-			_spray(Vector3(x,.74,-6.51),.77,1+i%2,3 if stage>=3 else 0)
 	if stage >= 3:
 		# Local eave of House_Roof_301, deliberately leave the chimney free.
 		for i in 14:
 			var roof_edge := Vector3(-11.2834,3.127,-3.049)+Vector3(i*.6-3.9,.34,2.42).rotated(UP,.12217)
 			_spray(roof_edge,.61,1+i%2,3)
 			if i%4==0: _trail(roof_edge+Vector3.FORWARD*-.21,.75,.28,true)
-		for i in 54:
-			var x := -16.62+i*.625
-			if x < -13.42 or absf(x-1.0)<1.22 or absf(x+4.1)<.71 or absf(x+1.05)<.71 or absf(x-7.5)<.81: continue
-			_spray(Vector3(x,.58,6.6),rng.randf_range(.37,.55),i%2,4)
-	if stage>=4:
-		for side in [-1,1]:
-			var outward := Vector3(0,0,side)
-			for i in 41:
-				rng.seed = 213+i*141+side
-				var x := -16.9+i*.836
-				if side>0 and x < -13.42: continue
-				var start := Vector3(x,.12,side*6.83)
-				var span := 1.1+pow(.5+.5*cos(x*1.45),2)*3.54
-				if stage==5 and i%5<2: span += 3.52
-				if side>0 and x<3.35: span = .91
-				_spray(start,.61,1+i%2,3)
-				_trail(start+outward*.17,span,.58,true)
-				if stage==5 and (side<0 or x>3.35):
-					_spray(start-UP*5.12,.53,i%2,2)
-					_trail(start-UP*5.12,span*.48,.39,false)
-			for j in 12:
-				if side>0 and j>6: continue # east landing and stairs
-				var at := Vector3(17.43*side,.1,-6+j)
-				_spray(at,.58,1,3)
-				_trail(at,1.7+sin(j*1.65)*.78,.46,true)
+	# Facade planting and exterior vines grow on the circular shell.
 	if stage == 5:
 		_lantern(Vector3(-10.09,3.19,-.65),.62,.19)
 		_lantern(Vector3(10.28,3.39,.92),.53,.19)
 		for j in 8:
 			var b := Vector3(6.62+j*.89,.32,1.14)
 			_spray(b,.54,j%3,4)
-		for side in [-1,1]:
-			for span in 4:
-				if side>0 and span==0: continue
-				var start := Vector3(-16.96+span*8.48,1.02,side*6.76)
-				var last := start
-				for k in range(1,13):
-					var t := k/12.0
-					var p := start+Vector3(8.48*t,-.72*sin(t*PI),0)
-					_tube([last,p],[.026,.026],BARK,4)
-					if k%2==1: _lantern(p,.18,.107)
-					last=p
+		for span in 4:
+			var last := Vector3.ZERO
+			for k in 13:
+				var angle := (-8.+span*4.+k/3.)*TAU/96.
+				var p := Vector3(root.x,.99-.52*sin(k*PI/12.),root.z)+Vector3.BACK.rotated(UP,angle)*21.15
+				if k>0: _tube([last,p],[.026,.026],BARK,4)
+				if k%2==1: _lantern(p,.18,.107)
+				last=p
 	return bake()

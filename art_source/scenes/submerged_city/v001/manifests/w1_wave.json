@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-WAVE",
+  "name": "双浪石页",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/w1_wave.blend",
+  "source_sha256": "3ae36bf51c11c7310faa5075ae935efcbaf1e733a25ea074960c45b61cd23db5",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_wave.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_wave.glb",
+  "runtime_sha256": "8420bb1cd7c3c1b31ad2096ea789100fa2cf1be2658560cd7b376040df2dd3e9",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_wave.tscn",
+  "prefab_sha256": "4940c9ad28973932031865540e8fcc60cd4946a6f321aaa056a1121aaa184641",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_wave",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-WAVE",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1972,
+  "bounds_blender_m": [
+    [
+      -6.49,
+      -6.49,
+      0.0
+    ],
+    [
+      6.49,
+      6.49,
+      16.235
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

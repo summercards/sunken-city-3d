@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-COURT",
+  "name": "滨海球场与阶梯看台",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/w1_court.blend",
+  "source_sha256": "1c1ca6261f9ca3943ca1958e51ff8e30b970ae483eddcd78abe1935cfac6d475",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_court.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_court.glb",
+  "runtime_sha256": "55077dbfe1252f657e284996099911df8114efadf8719b892b5e2d218335cc86",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_court.tscn",
+  "prefab_sha256": "0b25b65b6729b0f6b7942a97a7b73d3d7688c31a0a6aa98ddaaa7a826c66974d",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_court",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/w1_court.blend",
+      "source_sha256": "8b8c19e50e872b173689dbb75f0cc899404f7489286a4e0df65b301540573d54",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_court.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_court.glb",
+      "runtime_sha256": "674b35b50213ca9ce340dc5f748e7c065c8fbefd88206f42ffc3930d1d829986",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_court.tscn",
+      "prefab_sha256": "2a4d7d22aca0251dc52f2ad184f1690d732f2a82758c7371469a368415ee08b1",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/w1_court.glb",
+      "runtime_sha256": "55077dbfe1252f657e284996099911df8114efadf8719b892b5e2d218335cc86",
+      "triangles": 10056
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/w1_court_lod1.glb",
+      "runtime_sha256": "2ab116bd863d288b4cbf7236a103358d6ca75549bb7172e58e8e22bdb0659ef4",
+      "triangles": 5456
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/w1_court_lod2.glb",
+      "runtime_sha256": "ea5bfe5bf49065f0c0c94cf7c23407f0ae12e68745cf066cf497bca7bf984f38",
+      "triangles": 1604
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-COURT",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 10056,
+  "bounds_blender_m": [
+    [
+      -13.0,
+      -18.0,
+      0.0
+    ],
+    [
+      13.0,
+      18.0,
+      5.289
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

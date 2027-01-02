@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-STATION",
+  "name": "钟楼街站与双向扶梯",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/s1_station.blend",
+  "source_sha256": "e56a899fe5b75e5ba549425ca33011770a0dcc99b7cf64811e817cab4c35c563",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_station.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_station.glb",
+  "runtime_sha256": "e91aa88d52c5d4e0ea18f673482a6208a40324761cfe243c8b68233af858c0b6",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_station.tscn",
+  "prefab_sha256": "f262584ce17656bc06450afba7c3a516be4b47c683a0435bccdaaeae24a92248",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_station",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/s1_station.blend",
+      "source_sha256": "2287710353cba5f6567aa2cf8ee133d79634cd49dec7e14dbc3dedb3a38f20ed",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_station.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_station.glb",
+      "runtime_sha256": "61ba0df0d4cd5c4cfd49f5085246768489bb2aee38fdb3545df8dcee2368f761",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_station.tscn",
+      "prefab_sha256": "b841c9f5b18917d1dd9bc8e87c9064e33db96b361ff38734553cffa62d344331",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/s1_station.glb",
+      "runtime_sha256": "e91aa88d52c5d4e0ea18f673482a6208a40324761cfe243c8b68233af858c0b6",
+      "triangles": 21368
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/s1_station_lod1.glb",
+      "runtime_sha256": "cdb3c2daad2fe555a15d5073162a1aaa1a7df5e078c0dfe26e5ec10e5cb5aa24",
+      "triangles": 4488
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/s1_station_lod2.glb",
+      "runtime_sha256": "aee465edf65f0f7b432bc3f09699ccf3c5e5152be96e054f763e45376f24835a",
+      "triangles": 3448
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-STATION",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 21368,
+  "bounds_blender_m": [
+    [
+      -16.165,
+      -27.0,
+      0.0
+    ],
+    [
+      16.165,
+      27.0,
+      20.9073
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

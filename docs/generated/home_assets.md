@@ -2,7 +2,7 @@
 
 [家园设计](../systems/ranch.md) · [资产规范与范围](../../assets/registry/HOME.md) · [路由](../../assets/registry/ledger_index.json)
 
-由 `python3 scripts/check_home_assets.py --sync` 生成，共 152 条主记录。请在域账本维护。编号链接到来源清单，运行列优先打开场景。授权沿用主记录原文，接入状态不代表授权完成。
+由 `python3 scripts/check_home_assets.py --sync` 生成，共 154 条主记录。请在域账本维护。编号链接到来源清单，运行列优先打开场景。授权沿用主记录原文，接入状态不代表授权完成。
 
 ## 木屋、打捞台与种植地格（5）
 
@@ -101,11 +101,11 @@
 | 圆润浅水鱼 | [SEA-FISHERY-FISH](../../art_source/scenes/wild_fishery/v001/component_packages/fish/asset_manifest.json) | [v001](../../art_source/scenes/wild_fishery/v001/component_packages/fish/fish.blend) | [打开](../../godot/scenes/components/fishery/fish.tscn) | runtime_retired | pending_user_reference_rights_review |
 | 野外渔场升级装配 | [SEA-FISHERY-ASSEMBLY](../../art_source/scenes/wild_fishery/v001/asset_manifest.json) | [v001](../../art_source/scenes/wild_fishery/v001/wild_fishery.blend) | [打开](../../godot/scenes/facilities/wild_fishery.tscn) | runtime_verified_provenance_pending | pending_user_reference_rights_review |
 
-## 楼体与修缮组件（60）
+## 楼体与修缮组件（62）
 
 | 名称 | AssetID | 源 | 运行 | 接入阶段 | 授权 |
 |---|---|---|---|---|---|
-| 海上屋顶牧场 · 破损与重建 | [SEA-SCENE-ORF7-ASSEMBLY](../../art_source/scenes/ocean_rooftop_farm/v014/asset_manifest.json) | [v014](../../art_source/scenes/ocean_rooftop_farm/v014/ocean_rooftop_farm_v014.blend) | [打开](../../godot/scenes/facilities/rooftop_ranch.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
+| 海上圆楼 · 屋顶牧场与八阶段花园 | [SEA-SCENE-ORF7-ASSEMBLY](../../art_source/scenes/round_home/v003/asset_manifest.json) | [v017](../../art_source/scenes/round_home/v003/round_home.blend) | [打开](../../godot/scenes/facilities/rooftop_ranch.tscn) | runtime_integrated_verified | original_meshes; historical references and AI atlas commercial review pending |
 | 登顶折返楼梯 | [SEA-SCENE-ORF7-ACCESS-STAIRS](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/access_stairs/asset_manifest.json) | [v014](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/access_stairs/access_stairs.blend) | [打开](../../godot/scenes/components/facilities/rooftop_ranch/v014/access_stairs.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
 | 三色接水桶 | [SEA-SCENE-ORF7-BARRELS](../../art_source/scenes/ocean_rooftop_farm/v010/component_packages/barrels/asset_manifest.json) | [v010](../../art_source/scenes/ocean_rooftop_farm/v010/component_packages/barrels/barrels.blend) | [打开](../../godot/scenes/components/facilities/rooftop_ranch/v010/barrels.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
 | 底层楼板 | [SEA-SCENE-ORF7-BASE-SLAB](../../art_source/scenes/ocean_rooftop_farm/v011/component_packages/base_slab/asset_manifest.json) | [v011](../../art_source/scenes/ocean_rooftop_farm/v011/component_packages/base_slab/base_slab.blend) | [打开](../../godot/scenes/components/facilities/rooftop_ranch/v011/base_slab.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
@@ -165,6 +165,8 @@
 | 水下楼板 | [SEA-SCENE-ORF7-DEEP-PLATE](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/deep_plate/asset_manifest.json) | [v014](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/deep_plate/deep_plate.blend) | [打开](../../godot/scenes/components/facilities/rooftop_ranch/v014/deep_plate.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
 | 水下混凝土柱 | [SEA-SCENE-ORF7-DEEP-POST](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/deep_post/asset_manifest.json) | [v014](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/deep_post/deep_post.blend) | [打开](../../godot/scenes/components/facilities/rooftop_ranch/v014/deep_post.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
 | 断柱与钢筋 | [SEA-SCENE-ORF7-DEEP-POST-BROKEN](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/deep_post_broken/asset_manifest.json) | [v014](../../art_source/scenes/ocean_rooftop_farm/v014/component_packages/deep_post_broken/deep_post_broken.blend) | [打开](../../godot/scenes/components/facilities/rooftop_ranch/v014/deep_post_broken.tscn) | runtime_integrated_verified | original_meshes; commercial reference usage pending |
+| 海上圆楼 · 环廊、幕墙与屋顶设施 | [SEA-SCENE-ORF7-ROUND](../../assets/registry/manifests/round_home/envelope.json) | [v003](../../art_source/scenes/round_home/v003/round_home.blend) | [打开](../../godot/scenes/components/facilities/round_home/round_home.tscn) | runtime_integrated_verified | project_authored_geometry_ai_atlas_review_pending |
+| 海上圆楼 · 水下二十层观赏结构 | [SEA-SCENE-ORF7-ROUND-STOREY](../../assets/registry/manifests/round_home/submerged.json) | [v003](../../art_source/scenes/round_home/v003/round_home.blend) | [打开](../../godot/scenes/components/facilities/round_home/submerged.tscn) | runtime_integrated_verified | project_authored_geometry_ai_atlas_review_pending |
 
 ## 复用的鸟屋与楼顶环境鸟群（2）
 
@@ -177,17 +179,17 @@
 
 | 名称 | AssetID | 源 | 运行 | 接入阶段 | 授权 |
 |---|---|---|---|---|---|
-| 西侧折梯与避风木台 | [SEA-SCENE-ORF7-GROVE-DECK](../../assets/registry/manifests/home/sea-scene-orf7-grove-deck.json) | [v001](../../godot/src/facilities/grove_deck.gd) | [打开](../../godot/src/facilities/grove_deck.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
-| 砖下旧土、树根、树冠与花床 | [SEA-DECO-GROVE-TREE](../../assets/registry/manifests/home/sea-deco-grove-tree.json) | [v001](../../godot/src/facilities/grove_geometry.gd) | [打开](../../godot/src/facilities/grove_geometry.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
-| 木梯蓝星花与藤蔓 | [SEA-DECO-GROVE-TRELLIS](../../assets/registry/manifests/home/sea-deco-grove-trellis.json) | [v001](../../godot/src/facilities/grove_trellis.gd) | [打开](../../godot/src/facilities/grove_trellis.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
-| 晾布、补丁与临海汤桌 | [SEA-DECO-GROVE-PORCH](../../assets/registry/manifests/home/sea-deco-grove-porch.json) | [v001](../../godot/src/facilities/grove_porch.gd) | [打开](../../godot/src/facilities/grove_porch.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
-| 漂流猫、木筏和避风窝 | [SEA-DECO-GROVE-CATS](../../assets/registry/manifests/home/sea-deco-grove-cats.json) | [v001](../../godot/src/facilities/grove_cats.gd) | [打开](../../godot/src/facilities/grove_cats.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
+| 西侧折梯与避风木台 | [SEA-SCENE-ORF7-GROVE-DECK](../../assets/registry/manifests/home/sea-scene-orf7-grove-deck.json) | [v002](../../godot/src/facilities/grove_deck.gd) | [打开](../../godot/src/facilities/grove_deck.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
+| 砖下旧土、树根、树冠与花床 | [SEA-DECO-GROVE-TREE](../../assets/registry/manifests/home/sea-deco-grove-tree.json) | [v003](../../godot/src/facilities/grove_geometry.gd) | [打开](../../godot/src/facilities/grove_geometry.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
+| 木梯蓝星花与藤蔓 | [SEA-DECO-GROVE-TRELLIS](../../assets/registry/manifests/home/sea-deco-grove-trellis.json) | [v002](../../godot/src/facilities/grove_trellis.gd) | [打开](../../godot/src/facilities/grove_trellis.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
+| 晾布、补丁与临海汤桌 | [SEA-DECO-GROVE-PORCH](../../assets/registry/manifests/home/sea-deco-grove-porch.json) | [v002](../../godot/src/facilities/grove_porch.gd) | [打开](../../godot/src/facilities/grove_porch.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
+| 漂流猫、木筏和避风窝 | [SEA-DECO-GROVE-CATS](../../assets/registry/manifests/home/sea-deco-grove-cats.json) | [v002](../../godot/src/facilities/grove_cats.gd) | [打开](../../godot/src/facilities/grove_cats.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 衔枝白海鸟、巢与雏鸟 | [SEA-DECO-GROVE-SEABIRDS](../../assets/registry/manifests/home/sea-deco-grove-seabirds.json) | [v001](../../godot/src/facilities/grove_seabirds.gd) | [打开](../../godot/src/facilities/grove_seabirds.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 高枝燕子与低枝金雀 | [SEA-DECO-GROVE-COLONY](../../assets/registry/manifests/home/sea-deco-grove-colony.json) | [v001](../../godot/src/facilities/grove_colony.gd) | [打开](../../godot/src/facilities/grove_colony.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 小浪的停栖和绕飞装配 | [SEA-DECO-GROVE-PET](../../assets/registry/manifests/home/sea-deco-grove-pet.json) | [v001](../../godot/src/facilities/rooftop_pet_view.gd) | [打开](../../godot/src/facilities/rooftop_pet_view.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 四季桌椅、灯笼与浮球雪人 | [SEA-DECO-FEAST-TABLE](../../assets/registry/manifests/home/sea-deco-feast-table.json) | [v001](../../godot/src/facilities/season_table.gd) | [打开](../../godot/src/facilities/season_table.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 四季菜品与节前摆盘 | [SEA-DECO-FEAST-MENU](../../assets/registry/manifests/home/sea-deco-feast-menu.json) | [v001](../../godot/src/facilities/season_menu.gd) | [打开](../../godot/src/facilities/season_menu.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
-| 屋檐至树冠的节庆挂饰 | [SEA-DECO-FEAST-GARLANDS](../../assets/registry/manifests/home/sea-deco-feast-garlands.json) | [v001](../../godot/src/facilities/festival_garlands.gd) | [打开](../../godot/src/facilities/festival_garlands.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
+| 屋檐至树冠的节庆挂饰 | [SEA-DECO-FEAST-GARLANDS](../../assets/registry/manifests/home/sea-deco-feast-garlands.json) | [v002](../../godot/src/facilities/festival_garlands.gd) | [打开](../../godot/src/facilities/festival_garlands.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 引航夜星标与传光 | [SEA-DECO-WINTER-BEACONS](../../assets/registry/manifests/home/sea-deco-winter-beacons.json) | [v001](../../godot/src/ambient/festival_flotilla.gd) | [打开](../../godot/src/ambient/festival_flotilla.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 | 夏夜发光水母群 | [SEA-DECO-SUMMER-JELLIES](../../assets/registry/manifests/home/sea-deco-summer-jellies.json) | [v001](../../godot/src/ambient/summer_jellies.gd) | [打开](../../godot/src/ambient/summer_jellies.gd) | runtime_registered_rights_pending | pending_source_and_dependency_rights_review |
 

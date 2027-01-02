@@ -1,0 +1,114 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-STREET-SHIFT",
+  "name": "错台断路",
+  "domain": "scenes",
+  "version": "v004",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v004/components/street_shift.blend",
+  "source_sha256": "67ed2751fe38863fcc9fa7f394f6dfe8c7c31f894d35830dd0eb8adca62beade",
+  "manifest": "art_source/scenes/submerged_city/v004/manifests/street_shift.json",
+  "runtime_path": "godot/assets/models/submerged_city/street_shift.glb",
+  "runtime_sha256": "215e2d059f011165cc21e4a522d503aa39ae1cd8f09994217f9683190ef05a45",
+  "prefab": "godot/scenes/underwater/submerged_city/street_shift.tscn",
+  "prefab_sha256": "915959202aabfb84d7f79447335cc51a3a0beac9511528c26ce1e08684a775e5",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_road_shallows.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "category_label": "潜水场景组件",
+  "asset_key": "street_shift",
+  "note": "近海四区景观浅沉降，双端支承斜板和大块残片。三档模型共用固定碰撞。",
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/street_shift.glb",
+      "runtime_sha256": "215e2d059f011165cc21e4a522d503aa39ae1cd8f09994217f9683190ef05a45",
+      "triangles": 620
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/street_shift_lod1.glb",
+      "runtime_sha256": "78423f572a4ba9093b51ef2570a96693a7d2925549826ebbe11caa5f92a273db",
+      "triangles": 448
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/street_shift_lod2.glb",
+      "runtime_sha256": "d7a15736a3a0904bcc2881de3b25741c951186f70f418c4924d4891403c4af93",
+      "triangles": 328
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "version_history": [
+    {
+      "version": "v003",
+      "source": "art_source/scenes/submerged_city/v003/components/street_shift.blend",
+      "source_sha256": "c26b126d70bbafad15699f554cf234670e0ef87cfc6ea75b858462b756097506",
+      "manifest": "art_source/scenes/submerged_city/v003/manifests/street_shift.json",
+      "runtime_path": "godot/assets/models/submerged_city/street_shift.glb",
+      "runtime_sha256": "b455946067c3c90f091d9ee34ffc2fd04707da02199210b8c6df7ef07fe0dc19",
+      "prefab": "godot/scenes/underwater/submerged_city/street_shift.tscn",
+      "prefab_sha256": "fd7c42fe1cd261b39081cb070eb2b94c0c6b859bdc589ca5392f13bd98cba63e",
+      "verification": "docs/development/2026-12-30_road_falls.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/street_shift.glb",
+          "runtime_sha256": "b455946067c3c90f091d9ee34ffc2fd04707da02199210b8c6df7ef07fe0dc19",
+          "triangles": 1032
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/street_shift_lod1.glb",
+          "runtime_sha256": "12dcc35afff3535373102f5ec12e563704f8e1389e644b001d2e410fb28b0043",
+          "triangles": 872
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/street_shift_lod2.glb",
+          "runtime_sha256": "7cf670bb01b6c3abef80a63e8f72f3dfe8733edc6464ef757c91f4c6c2c991ab",
+          "triangles": 612
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-STREET-SHIFT",
+  "component_plan": "art_source/scenes/submerged_city/v004/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 620,
+  "collision_triangles": 436,
+  "bounds_blender_m": [
+    [
+      -6.0,
+      -23.0,
+      0.0
+    ],
+    [
+      6.0,
+      23.0,
+      2.1681
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v004/component_instances.json"
+}

@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-BRIDGE",
+  "name": "登船廊与开放式入口",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/n1_bridge.blend",
+  "source_sha256": "3c78ecd85c9fad37ebb32f94abd21acf8ee26ee1bb41721a3eafe9e13e46516d",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_bridge.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_bridge.glb",
+  "runtime_sha256": "910de68d99d3604a6124928d5d617d0498a967dfebb53bbd06699e1a30a56978",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_bridge.tscn",
+  "prefab_sha256": "b3a7ba7733ba6dd1093616558c979449db20683a13bb2b726440afd4f0c1f9a7",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_bridge",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_bridge.blend",
+      "source_sha256": "6c79d7943a97fccc980df303e7502540cb2a3a83df5297086efc8823bd9a068a",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_bridge.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_bridge.glb",
+      "runtime_sha256": "67e25e34a0cf268be6633e02c1fce3f2060e4f364ba156e21b17e9d3d48970d0",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_bridge.tscn",
+      "prefab_sha256": "0023d9d3bd454a027f81aa28e21b16b97966f2b8681d94880b4a92545c0dc5f2",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_bridge.glb",
+      "runtime_sha256": "910de68d99d3604a6124928d5d617d0498a967dfebb53bbd06699e1a30a56978",
+      "triangles": 2104
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_bridge_lod1.glb",
+      "runtime_sha256": "7c1ad15d44bb677a1eae4b3b8c9d663907153d7561015d7d1e38aa57be8ab3e7",
+      "triangles": 504
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_bridge_lod2.glb",
+      "runtime_sha256": "2a39d426c8fb97eb3878f6d82d58a4610a58f4f6005b75d220db0190eaa6f770",
+      "triangles": 408
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-BRIDGE",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2104,
+  "bounds_blender_m": [
+    [
+      -8.5,
+      -2.76,
+      0.0
+    ],
+    [
+      8.5,
+      2.76,
+      4.315
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

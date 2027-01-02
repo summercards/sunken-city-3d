@@ -1,0 +1,159 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-OFFICE",
+  "name": "商务楼",
+  "domain": "scenes",
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v006/components/office.blend",
+  "source_sha256": "79f87294f0dc7cbedf24045b91143e8f47d98e2c35881cf5ba787c348e8b0cf3",
+  "manifest": "art_source/scenes/submerged_city/v006/manifests/office.json",
+  "runtime_path": "godot/assets/models/submerged_city/office.glb",
+  "runtime_sha256": "e873f395e88ba76f00286b34b8e07ceff58aff19a1465f6a08ef910ff119a686",
+  "prefab": "godot/scenes/underwater/submerged_city/office.tscn",
+  "prefab_sha256": "7f4e987b03de0ac561f83addcfc5981d211e5de72a54f395517cbcee660b0dcb",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_coastal_native.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "office",
+  "note": "楼体去除临时叶片与叠盘。近海四区定点复用正式海草与草甸，撤除随机墙贴。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/office.blend",
+      "source_sha256": "0ba4313bfc137ef473eea484495558c062db2f4a541c368d2f51930ae2f2bc3b",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/office.json",
+      "runtime_path": "godot/assets/models/submerged_city/office.glb",
+      "runtime_sha256": "e209e0d12cfa69cac47726afc156e78b36b7d17e0393b220d710078b122c10ce",
+      "prefab": "godot/scenes/underwater/submerged_city/office.tscn",
+      "prefab_sha256": "9f2e57a589b7e9957eecb408983437928c9c3a9d055e98fa918d35e937fd4439",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/office.blend",
+      "source_sha256": "316a9aff34fa6013216586b3a438107956e7a9846b84fc5e7723955cf92b5f4c",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/office.json",
+      "runtime_path": "godot/assets/models/submerged_city/office.glb",
+      "runtime_sha256": "054acc7897d6bc170dea74ac4def4d6b1f9e4f80b51eeb601aec7ad3103ff377",
+      "prefab": "godot/scenes/underwater/submerged_city/office.tscn",
+      "prefab_sha256": "90f80b045a92f29ad7c9d6f4155847301d03c7dc2155d642026f9a3bf1b12038",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/office.glb",
+          "runtime_sha256": "054acc7897d6bc170dea74ac4def4d6b1f9e4f80b51eeb601aec7ad3103ff377",
+          "triangles": 15748
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/office_lod1.glb",
+          "runtime_sha256": "df1e57498dd6b9462f2e843877f6cac1d0dafb57dcc47ab218226472061edae3",
+          "triangles": 4036
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/office_lod2.glb",
+          "runtime_sha256": "f40472506ee49b4f3da94fe5b38edf80c26039e45529523d091c234a88ae63c0",
+          "triangles": 1176
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    },
+    {
+      "version": "v005",
+      "source": "art_source/scenes/submerged_city/v005/components/office.blend",
+      "source_sha256": "21d6bceec150dc06c655f963f953bbe548b0177db9ec658a3daba8175faf39e6",
+      "manifest": "art_source/scenes/submerged_city/v005/manifests/office.json",
+      "runtime_path": "godot/assets/models/submerged_city/office.glb",
+      "runtime_sha256": "2a9766a91daa3b1cd3a6ff036fb3a28698380f4b53e0cf275b40cf29e02565c1",
+      "prefab": "godot/scenes/underwater/submerged_city/office.tscn",
+      "prefab_sha256": "7f4e987b03de0ac561f83addcfc5981d211e5de72a54f395517cbcee660b0dcb",
+      "verification": "docs/development/2026-12-30_city_polish.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/office.glb",
+          "runtime_sha256": "2a9766a91daa3b1cd3a6ff036fb3a28698380f4b53e0cf275b40cf29e02565c1",
+          "triangles": 5072
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/office_lod1.glb",
+          "runtime_sha256": "5a68cc17e4454689a653b8f60fb8cccccb902bc6af5997826068b75691faadd4",
+          "triangles": 3796
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/office_lod2.glb",
+          "runtime_sha256": "bf364d10d47c3c290c3e6d1b876dd2c0fbc2fe61b394ef231c4832aab88bda78",
+          "triangles": 1200
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/office.glb",
+      "runtime_sha256": "e873f395e88ba76f00286b34b8e07ceff58aff19a1465f6a08ef910ff119a686",
+      "triangles": 4624
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/office_lod1.glb",
+      "runtime_sha256": "ac847760c0d13b9455593441fdba9db1fc857bac1a3ba117744590aa21b01e98",
+      "triangles": 3616
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/office_lod2.glb",
+      "runtime_sha256": "bf364d10d47c3c290c3e6d1b876dd2c0fbc2fe61b394ef231c4832aab88bda78",
+      "triangles": 1200
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-OFFICE",
+  "component_plan": "art_source/scenes/submerged_city/v006/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 4624,
+  "collision_triangles": 448,
+  "bounds_blender_m": [
+    [
+      -9.2201,
+      -9.1125,
+      0.0
+    ],
+    [
+      9.2201,
+      9.1125,
+      32.0
+    ]
+  ]
+}

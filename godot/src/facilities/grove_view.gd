@@ -33,6 +33,9 @@ func configure(zone: Node3D, focus: Callable) -> void:
 	transform = zone.get_node("Models").transform.translated_local(Vector3.UP * 10.2)
 	add_child(deck)
 	deck.configure(zone)
+	cats.transform = deck.transform
+	trellis.transform = deck.transform
+	porch.transform = deck.transform
 	add_child(cats)
 	add_child(colony)
 	colony.position = ROOT
@@ -157,6 +160,7 @@ func display(next: int, ground: int, animate: bool) -> void:
 	if next == stage and ground == soil:
 		return
 	stage = next
+	get_parent().get_node("Models/RoundHome").garden_stage(stage)
 	deck.display(stage)
 	cats.display(stage,animate)
 	soil = ground

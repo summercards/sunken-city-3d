@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-FLYOVER",
+  "name": "双音弧线高架",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/e1_flyover.blend",
+  "source_sha256": "2a996f8ca670abe4179afc3be8c51db8d2f9916d029dd61c38a2a451367f7ab7",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_flyover.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_flyover.glb",
+  "runtime_sha256": "2ae23d768b2966be5425f7550cfa28cc603c3f66b93d2bcb21158d0fdf7d7702",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_flyover.tscn",
+  "prefab_sha256": "1dfa1a4132c1b877d2b2f8e68685182219e1c2d235e3a606d76047770e6e0ee1",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_flyover",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-FLYOVER",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 12236,
+  "bounds_blender_m": [
+    [
+      -84.07,
+      -84.0606,
+      0.0
+    ],
+    [
+      35.9,
+      27.9,
+      31.81
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

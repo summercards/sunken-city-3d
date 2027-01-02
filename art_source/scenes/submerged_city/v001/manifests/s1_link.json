@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-LINK",
+  "name": "玻璃顶换乘天桥",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_link.blend",
+  "source_sha256": "1dcd5f132e79c8994d18c7cea8524e0e4ea4973e29db309a2e6a5a1a3f2194aa",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_link.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_link.glb",
+  "runtime_sha256": "510b3504f44e6c34fc6d6cc19545069e48bb27f9a8e2471796ee68682be0ffb5",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_link.tscn",
+  "prefab_sha256": "492c971c3abb2a1fa04c9e41f2af2f47e1011b77dbe2d708263c2134901c9598",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_link",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-LINK",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1444,
+  "bounds_blender_m": [
+    [
+      -9.7,
+      -3.45,
+      0.0
+    ],
+    [
+      9.7,
+      3.45,
+      5.89
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

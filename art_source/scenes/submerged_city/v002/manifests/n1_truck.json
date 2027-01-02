@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-TRUCK",
+  "name": "码头接驳货车",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/n1_truck.blend",
+  "source_sha256": "e7c1240f820952c9f62719765acf568d04dac71b584bcc4b911e2fcd27fd2cae",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_truck.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_truck.glb",
+  "runtime_sha256": "094ebdc3a5926a44d6111c6061fd5dbd537865e18dd1e78c244d2c32cd9e313a",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_truck.tscn",
+  "prefab_sha256": "db8028afce76e5a829fd5ca0e22253adb614bf5e90d9aec77fec8da13a981641",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_truck",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_truck.blend",
+      "source_sha256": "d4b1c1605169527abaddecf6b157a67e6388bd471250873363833f20e2d15d94",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_truck.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_truck.glb",
+      "runtime_sha256": "20fd840c503287715c62091b3e19da233e034cd3671dcd6811ae360f0bd0342d",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_truck.tscn",
+      "prefab_sha256": "c42806ef9e7f4f80819f7dd3cd1c7c1d9dfaa641e4585b71a0dde102975a7368",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_truck.glb",
+      "runtime_sha256": "094ebdc3a5926a44d6111c6061fd5dbd537865e18dd1e78c244d2c32cd9e313a",
+      "triangles": 1464
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_truck_lod1.glb",
+      "runtime_sha256": "78c1c1ae12dc134b48ce2e16297db61381ce80da1ecee8547fa452c9c3c05873",
+      "triangles": 560
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_truck_lod2.glb",
+      "runtime_sha256": "154ff5e39b1e4ccbbcbf0f640cb8e2b77acb201ee6c1c9088effe46767573a7a",
+      "triangles": 240
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-TRUCK",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1464,
+  "bounds_blender_m": [
+    [
+      -1.925,
+      -4.1175,
+      0.0
+    ],
+    [
+      1.925,
+      4.1175,
+      3.89
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-02",
+  "name": "浮箱锚座与编号 02",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_stay_02.blend",
+  "source_sha256": "2aef61126085e5e8d5c4e2d93ebafcec63652852837fea6ffc36c7e8cb914396",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_stay_02.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_stay_02.glb",
+  "runtime_sha256": "6a0d69b2d502b76b1c2625cea04968bfebe2b3d9bae6ae894703675200212a4b",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_stay_02.tscn",
+  "prefab_sha256": "bf8db4fc2bba6b5024bdf43fadf191a42b227f3b4c9683040dbf8689a4d8aa2b",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_stay_02",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-STAY-02",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 696,
+  "bounds_blender_m": [
+    [
+      -1.9121,
+      -1.914,
+      0.0
+    ],
+    [
+      2.5872,
+      1.27,
+      37.0575
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-GARDEN",
+  "name": "层盘珊瑚与鹿角珊瑚",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/garden.blend",
+  "source_sha256": "726cce9fb26c245fb646dfb2d3d14960024ad979cc9217634771326127a8b624",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/garden.json",
+  "runtime_path": "godot/assets/models/submerged_city/garden.glb",
+  "runtime_sha256": "8a0740234429fc67cb98e3dbbff0327ec87e105471373be8573523b90704cd73",
+  "prefab": "godot/scenes/underwater/submerged_city/garden.tscn",
+  "prefab_sha256": "1bd75fc22dc32c5d1867eb9219c6e6dff38787fff6c51e1f12c4944c1e071ec7",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "garden",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-GARDEN",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 2340,
+  "bounds_blender_m": [
+    [
+      -2.6653,
+      -2.1786,
+      -0.09
+    ],
+    [
+      2.7676,
+      1.7143,
+      3.3674
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

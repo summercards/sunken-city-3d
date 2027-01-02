@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-FERRY",
+  "name": "海湾客轮与环窗客舱",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/n1_ferry.blend",
+  "source_sha256": "5ef8ba49308600d8084701d6fefcccdb98282c1dd2ce454642af6bbd313be409",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_ferry.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_ferry.glb",
+  "runtime_sha256": "5ffe8a35126fe4ae4c52509e66017a41d755c044606e26aa6959b422447b2e07",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_ferry.tscn",
+  "prefab_sha256": "4b31b4e11bfda9cb31d85cce9ab17bbf4cfd63bfaa827155a6fe3f3313599bb1",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_ferry",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-FERRY",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 21984,
+  "bounds_blender_m": [
+    [
+      -8.16,
+      -21.42,
+      0
+    ],
+    [
+      8.16,
+      34.5576,
+      23.18
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

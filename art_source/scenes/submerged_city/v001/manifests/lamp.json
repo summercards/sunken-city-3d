@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-LAMP",
+  "name": "街灯",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/lamp.blend",
+  "source_sha256": "02c46e4076ba7b1d5fa253f075a0232975a79b926ce168cde8ea3ce7699566eb",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/lamp.json",
+  "runtime_path": "godot/assets/models/submerged_city/lamp.glb",
+  "runtime_sha256": "88e653d6cfaa15348896f0a1ae5df00600153c47c8d3a8d2bdb25ff2a68b679e",
+  "prefab": "godot/scenes/underwater/submerged_city/lamp.tscn",
+  "prefab_sha256": "373f0f0eb88d775d278dd7d6c0dcf6602227fcd6496924c7fc08b12c578d6ea4",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "lamp",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-LAMP",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 148,
+  "bounds_blender_m": [
+    [
+      -0.215,
+      -1.985,
+      0.0
+    ],
+    [
+      0.215,
+      0.1712,
+      6.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

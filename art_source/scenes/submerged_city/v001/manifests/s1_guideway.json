@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-GUIDEWAY",
+  "name": "跨街轻轨桥与断口",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_guideway.blend",
+  "source_sha256": "c118a723fb7034be3b0b7e6952c9860c81d221953b5742e3eb0e8e8e7bb06951",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_guideway.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_guideway.glb",
+  "runtime_sha256": "55e6c74b89f9da866e599e8ef232d031ba39829427c06012370f2b37d72495ad",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_guideway.tscn",
+  "prefab_sha256": "fec95c6f8dbb6dcace87643bd5a360205488be6f8cef00d73292e9c4aa9187cd",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_guideway",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-GUIDEWAY",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 7084,
+  "bounds_blender_m": [
+    [
+      -2.52,
+      -62.8406,
+      0.0
+    ],
+    [
+      2.52,
+      61.5,
+      12.15
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

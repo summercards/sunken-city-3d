@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-FLATS",
+  "name": "退台公寓",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/flats.blend",
+  "source_sha256": "5b994e9632a4462cc1dc6cc02724c25e37e4bba12c72808828542bfb528491dc",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/flats.json",
+  "runtime_path": "godot/assets/models/submerged_city/flats.glb",
+  "runtime_sha256": "1be21990cea7690958ce28f2eb5852baf0ec53c35f69dff84bff150b999ad9ff",
+  "prefab": "godot/scenes/underwater/submerged_city/flats.tscn",
+  "prefab_sha256": "f545de215accae8ecfed0555f69ba9c5a04d760dc9f78e2d66ba98d7fcc65fb9",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "flats",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/flats.blend",
+      "source_sha256": "502d55a55ee2c0662539d3c8773f1c321a81fb2dcf60cac022ab63de61e3c302",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/flats.json",
+      "runtime_path": "godot/assets/models/submerged_city/flats.glb",
+      "runtime_sha256": "c20ac6aeef600ed019022250e544f9284c8c0d2bf815a99abb66a97bedea9eeb",
+      "prefab": "godot/scenes/underwater/submerged_city/flats.tscn",
+      "prefab_sha256": "d92ab41f020287b85796ac7c35a0dcd26671e38768954c83a24e1042ca688869",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/flats.glb",
+      "runtime_sha256": "1be21990cea7690958ce28f2eb5852baf0ec53c35f69dff84bff150b999ad9ff",
+      "triangles": 13908
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/flats_lod1.glb",
+      "runtime_sha256": "6961ce9cf26c11b219cae8140496033f88a9fdfa71c13dc7b57eb3443530005c",
+      "triangles": 3828
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/flats_lod2.glb",
+      "runtime_sha256": "aa085190a37434d4763c5d1441828c9ac4c2d09b27a0cc776c9cf77b133aea84",
+      "triangles": 720
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-FLATS",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 13908,
+  "bounds_blender_m": [
+    [
+      -12.0,
+      -9.1125,
+      0.0
+    ],
+    [
+      12.0,
+      9.1125,
+      24.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

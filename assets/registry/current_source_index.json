@@ -5379,7 +5379,7 @@
     {
       "asset_id": "SEA-SCENE-SUNROOM-UNDERWATER-REGION",
       "source": "godot/scenes/underwater/sunroom_region.tscn",
-      "source_sha256": "37284dc2a2dbd1ba5a645ff3dc1517ba3c1f656040b790fa0e920f611d7d701d",
+      "source_sha256": "4e84cf6c714c8d9fa432ee9010f0593131b5f141df156c2e65b5ac793f2f1903",
       "manifest": "assets/registry/manifests/scene_components/sea-scene-sunroom-underwater-region.json"
     },
     {
@@ -6272,9 +6272,9 @@
     },
     {
       "asset_id": "SEA-SCENE-ORF7-ASSEMBLY",
-      "source": "art_source/scenes/ocean_rooftop_farm/v014/ocean_rooftop_farm_v014.blend",
-      "source_sha256": "d7d5714b2b4340b97e3a1223f2f7b7f3e55104a1d4a4c30be52452fe9d4cdb40",
-      "manifest": "art_source/scenes/ocean_rooftop_farm/v014/asset_manifest.json"
+      "source": "art_source/scenes/round_home/v003/round_home.blend",
+      "source_sha256": "18ecc87b74bc18a8781ca959abd6d7eac0669d4e16a2adcafb55c26095da6b24",
+      "manifest": "art_source/scenes/round_home/v003/asset_manifest.json"
     },
     {
       "asset_id": "SEA-SCENE-ORF7-ACCESS-STAIRS",
@@ -7683,31 +7683,31 @@
     {
       "asset_id": "SEA-SCENE-ORF7-GROVE-DECK",
       "source": "godot/src/facilities/grove_deck.gd",
-      "source_sha256": "e99897db40a46dc4226e157eeae080b8758ef93f5c9428cffbe72f43a263fbb2",
+      "source_sha256": "144e55a2bd67b4059b9bfa536cb51904fa7e5e88aa3f423d8b8e83733f46124d",
       "manifest": "assets/registry/manifests/home/sea-scene-orf7-grove-deck.json"
     },
     {
       "asset_id": "SEA-DECO-GROVE-TREE",
       "source": "godot/src/facilities/grove_geometry.gd",
-      "source_sha256": "8d81629e36270382be126458910a32ce5950536a4b5aa7485e06a9e6bd1377b0",
+      "source_sha256": "1adc5a7ad27bc29c015f23ee36ba092d383412611001fe238c5676c279e48b22",
       "manifest": "assets/registry/manifests/home/sea-deco-grove-tree.json"
     },
     {
       "asset_id": "SEA-DECO-GROVE-TRELLIS",
       "source": "godot/src/facilities/grove_trellis.gd",
-      "source_sha256": "d4f33ccc45f9046dba9378c9469f17a0e22331ea209eaaf4d3111f6d72440360",
+      "source_sha256": "e3b40a5fd44755bd0bdf4f2a8a5d2f1c99a13742e209f62a61e3815600283c0a",
       "manifest": "assets/registry/manifests/home/sea-deco-grove-trellis.json"
     },
     {
       "asset_id": "SEA-DECO-GROVE-PORCH",
       "source": "godot/src/facilities/grove_porch.gd",
-      "source_sha256": "e70b8c38a585a6ee5feeff0990af80898d39013649dd6e6a5c7b0c2abb5fda69",
+      "source_sha256": "a4ae139f1b112546ff0f418aff585923958cd35c301a6c1d8570eaba530f89c4",
       "manifest": "assets/registry/manifests/home/sea-deco-grove-porch.json"
     },
     {
       "asset_id": "SEA-DECO-GROVE-CATS",
       "source": "godot/src/facilities/grove_cats.gd",
-      "source_sha256": "e8791fd8f3f538bb0cc95f63b4a2298880a9e6a6f3c034cbf5de30a8f5016aa5",
+      "source_sha256": "263a29922397dd32940de076d238ac80849abf4b8cc85fe6ae31e73c06f4df98",
       "manifest": "assets/registry/manifests/home/sea-deco-grove-cats.json"
     },
     {
@@ -7743,7 +7743,7 @@
     {
       "asset_id": "SEA-DECO-FEAST-GARLANDS",
       "source": "godot/src/facilities/festival_garlands.gd",
-      "source_sha256": "3ea3f1a98622e20d1f91efa78c786edf5563bc30c651659abe5eea96af19a08c",
+      "source_sha256": "afc4ba98d540cf8b45638db5a657082221414396929b8283f0a3080062086707",
       "manifest": "assets/registry/manifests/home/sea-deco-feast-garlands.json"
     },
     {
@@ -7883,6 +7883,420 @@
       "source": "art_source/scenes/cottage_facade/v001/components/thatch_ne/thatch_ne.blend",
       "source_sha256": "b494d1fa2c11ceb6531665176d58e7c55a7667f1f5c33b5101c17ac17d22865d",
       "manifest": "art_source/scenes/cottage_facade/v001/components/thatch_ne/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-BUILDING-COURTYARD-HOUSE",
+      "source": "art_source/scenes/courtyard_house/v005/house_v5.blend",
+      "source_sha256": "228ee76421c198651af517816efc360b0241edf5958425fdb70830833b3efd9a",
+      "manifest": "art_source/scenes/courtyard_house/v005/asset_manifest.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-FLATS",
+      "source": "art_source/scenes/submerged_city/v006/components/flats.blend",
+      "source_sha256": "46d6039f8e3bd7dcc40f3dc26cac0c7bc2fc1283b8cd0a0272e6bd1ef63a811c",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/flats.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-OFFICE",
+      "source": "art_source/scenes/submerged_city/v006/components/office.blend",
+      "source_sha256": "79f87294f0dc7cbedf24045b91143e8f47d98e2c35881cf5ba787c348e8b0cf3",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/office.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-SHOP",
+      "source": "art_source/scenes/submerged_city/v006/components/shop.blend",
+      "source_sha256": "34c7cef8001be67fbbb54a80032a028331b2573e86848baaa03ca42c0660b57c",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/shop.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-CONDO",
+      "source": "art_source/scenes/submerged_city/v006/components/condo.blend",
+      "source_sha256": "09d71c5e702533df3e9fa9750c5198a3b551a53879814302ffe227c77aee54c0",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/condo.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-BLOCK",
+      "source": "art_source/scenes/submerged_city/v006/components/block.blend",
+      "source_sha256": "2ccd1d960e60f9591b3d0d468154a0cb52406daefd24927d6c0afbf5aca396b1",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/block.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-CAR",
+      "source": "art_source/scenes/submerged_city/v002/components/car.blend",
+      "source_sha256": "575e731cd34d8f05a78fb1889f1ddb74ebc232ed42f5a8dd191ea6b80f19e7d9",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/car.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-LAMP",
+      "source": "art_source/scenes/submerged_city/v002/components/lamp.blend",
+      "source_sha256": "710bf93de83f16b4e3e6fff2bdd6d730f4f8c65d4b4cd5409df8661f002b8703",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/lamp.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-STREET",
+      "source": "art_source/scenes/submerged_city/v002/components/street.blend",
+      "source_sha256": "d0327a31edcd1a32d6d1720dab7576e08e7db3705ceb8b34aa4cb344a8f5ef24",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/street.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-KELP",
+      "source": "art_source/scenes/submerged_city/v002/components/kelp.blend",
+      "source_sha256": "cdb10090a10ad968074880d9e4f22b7cee3c94eb1d3ab6af8cb6e0c403e84be1",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/kelp.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-MEADOW",
+      "source": "art_source/scenes/submerged_city/v002/components/meadow.blend",
+      "source_sha256": "414bb8d2d269f19ab5460bc5f0591e21258219a24f9668ab036dcee58250df8b",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/meadow.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-GARDEN",
+      "source": "art_source/scenes/submerged_city/v002/components/garden.blend",
+      "source_sha256": "2444236b7f0cdfc3cf2767a5c40b6dff86e6be4f62b89889aea4332bb338bbb2",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/garden.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-AVENUE",
+      "source": "art_source/scenes/submerged_city/v004/components/w1_avenue.blend",
+      "source_sha256": "6948da3a84cf094303e24439329ba3892ef85441d494a18794cf19a938b69fe9",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/w1_avenue.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-PARK",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_park.blend",
+      "source_sha256": "635f8cfd9f05345c4e927f0b78535d8c21a73fabac2cede487aa2fef75c8d000",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_park.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SEAT",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_seat.blend",
+      "source_sha256": "773c2a217d1f45348b266d1d0f2098c9a7399a15cbff54377c56968595b4fd71",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_seat.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-WAVE",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_wave.blend",
+      "source_sha256": "8b23619742f75196d0e4928fe81b5cb02a89fc7d085eaf49965080016152189f",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_wave.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SPIRAL",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_spiral.blend",
+      "source_sha256": "f5212854efc808e4f162604c3332a5bc658d66071cc7b0f16193dedde937d8e4",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_spiral.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SUN",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_sun.blend",
+      "source_sha256": "bdcca78e32b0612c0f022044ce44620ea940637100c19bac2bb4eedca36cc702",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_sun.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-GALLERY",
+      "source": "art_source/scenes/submerged_city/v006/components/w1_gallery.blend",
+      "source_sha256": "2b1a15cb04d6ea5878a7d8bdb371bb4a65fa159b01c2f10e6ffbf094ccbdc50d",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/w1_gallery.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-COURT",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_court.blend",
+      "source_sha256": "1c1ca6261f9ca3943ca1958e51ff8e30b970ae483eddcd78abe1935cfac6d475",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_court.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-BAYS",
+      "source": "art_source/scenes/submerged_city/v006/components/w1_bays.blend",
+      "source_sha256": "9a60c003c22ae78a5f052c0909e43c40f981031ce3677b9c37845bb69125db3a",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/w1_bays.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SLIP",
+      "source": "art_source/scenes/submerged_city/v006/components/w1_slip.blend",
+      "source_sha256": "3902dccb938745364ad656b17c8f20839c31daf3809103ec2abf9eb04ed9af0e",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/w1_slip.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-W1-STREETS",
+      "source": "art_source/scenes/submerged_city/v004/components/w1_streets.blend",
+      "source_sha256": "49f972b6f591ebd8541ae595d3ba9f3571ed3c30b3aba0cbe48cf7c917e7266c",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/w1_streets.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CROSSING",
+      "source": "art_source/scenes/submerged_city/v004/components/s1_crossing.blend",
+      "source_sha256": "7161a52858e27057355e21361a5537d5df9c29ea4594d7cdd8140efb0e9c497c",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/s1_crossing.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STOP",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_stop.blend",
+      "source_sha256": "581f19ce4376332317782fc7b8cf80ee7d6baccddb38f440380fe2506cc1065d",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_stop.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-SIGNAL",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_signal.blend",
+      "source_sha256": "782ef61bdae46f4b4173f7a358ff3fd5cb333602a7146a0a53cc59910f4377d9",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_signal.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LIBRARY",
+      "source": "art_source/scenes/submerged_city/v006/components/s1_library.blend",
+      "source_sha256": "24dfce3865aa900ac5d93e80abeca47092f2fab6b7bb9aa03c588a1bdc290577",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/s1_library.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-RETURN",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_return.blend",
+      "source_sha256": "1dbfd3de1de921ef99f7795e591ef83c111ff41bb21c758a57d64874e25a1aa1",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_return.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STATION",
+      "source": "art_source/scenes/submerged_city/v006/components/s1_station.blend",
+      "source_sha256": "3bb531c8759295d70c579de73b7d3ea2cdc1f78d6fbcf4270efe6000d0c182f5",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/s1_station.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LINK",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_link.blend",
+      "source_sha256": "3e20376e76fc413e207e6480a46e690509937408c658d7bddf04ae99442729a0",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_link.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CLOCK",
+      "source": "art_source/scenes/submerged_city/v006/components/s1_clock.blend",
+      "source_sha256": "a7b2a83f292b99343d297fddb1a030472ef3ca023902e03df0262a7b77200e46",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/s1_clock.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-DIAL",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_dial.blend",
+      "source_sha256": "6f1bd707e7930b0eb4dcfe918b340e7a316e11d3f39f223eb4090cba13547159",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_dial.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-GUIDEWAY",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_guideway.blend",
+      "source_sha256": "397a09d1cb874f47eb00080cb4713547ca78b0c92a2d8e3d0068bf3d3e6b1a8c",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_guideway.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-TRAIN",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_train.blend",
+      "source_sha256": "95cb6e8da6c9f87a86745d4a06142e0186293a01ec900024dbd7ed3fb23ba77e",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_train.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BUS",
+      "source": "art_source/scenes/submerged_city/v002/components/s1_bus.blend",
+      "source_sha256": "d51e3c98526c18e8ca4aa36e76e77da4db3649698ccdc39f3c161cfdf1f8cc27",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_bus.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CORNER",
+      "source": "art_source/scenes/submerged_city/v006/components/s1_corner.blend",
+      "source_sha256": "dd37e2ab2fcf07ff765f5744a79edb95631c475fd6750fc920e856af4499a70f",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/s1_corner.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BOOKS",
+      "source": "art_source/scenes/submerged_city/v006/components/s1_books.blend",
+      "source_sha256": "34dfce9bcea33e8e73739ced5ecd763a3d72d7d173b3c84414a5f99234b519ed",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/s1_books.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-AVENUE",
+      "source": "art_source/scenes/submerged_city/v004/components/e1_avenue.blend",
+      "source_sha256": "5d186991b42d0664f281f3622cc1a576e3f0a600cbbc74b688b0384b4080c118",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/e1_avenue.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-UNDERPASS",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_underpass.blend",
+      "source_sha256": "3b39829b978c3dc6de7a4d48a32b480db63b56d3d1907f60f065f2905ace03bd",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_underpass.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-FLYOVER",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_flyover.blend",
+      "source_sha256": "20344eba3e691672d2eea5a0b9a0f913950699306086e93e9be1dd56b2003f9f",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_flyover.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-SINGLE",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_single.blend",
+      "source_sha256": "8bda2c6c49644cb74b783ca1ba187713628c6c81ea667a947d51e96a4e81dbdb",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_single.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-DOUBLE",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_double.blend",
+      "source_sha256": "8b02b514be7ed4af3b8c95502ace7314196b67e29036c7afac0a6ee6227158ba",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_double.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PEAKS",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_peaks.blend",
+      "source_sha256": "916aa4b433017f886e591cddfad487e8ec845a807d5767f441f1e7373855f8a2",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_peaks.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LAB",
+      "source": "art_source/scenes/submerged_city/v006/components/e1_lab.blend",
+      "source_sha256": "0c72f357b8bcc99fc0f0f1613b517784d82afe5db2df9e76db42217ea7432f6e",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/e1_lab.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LINK",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_link.blend",
+      "source_sha256": "8df9389cefcd27cbd7e8da24d46f1b96d0151e3bbf79f9c7f24b7750c9160cc7",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_link.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PARKING",
+      "source": "art_source/scenes/submerged_city/v006/components/e1_parking.blend",
+      "source_sha256": "0fbd0ffb3c7426115cb4af2507db3bd77b0c72f6aedb7538210ac8f8691d20ce",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/e1_parking.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-QUAY",
+      "source": "art_source/scenes/submerged_city/v004/components/n1_quay.blend",
+      "source_sha256": "078e984ed131c71f880c47b7efef25a7eb0fa38de76a91598952d1f712617d89",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/n1_quay.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BUOY",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_buoy.blend",
+      "source_sha256": "f7f30112f4c2e5e1cc9da9acc1501ae1d26dfa15cfbc6fcf40b3d1da7e441d8a",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_buoy.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-01",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_01.blend",
+      "source_sha256": "18aaeeae98ddc09ddcb9cffb8d49527318cd0a0815824c96f078632e2722f053",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_01.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-02",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_02.blend",
+      "source_sha256": "7856206e06615eb73d06754ec89aebe334a27c05af107878a42d1c45fccb37b9",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_02.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-03",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_03.blend",
+      "source_sha256": "e728585f0e5f1082b1be897018405a2176e5c29a88debc7ca0cf9ce6a89c7061",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_03.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-04",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_04.blend",
+      "source_sha256": "d0546fce60ad4eb2d2da88c70ddc4ac789f684e0e784c7da353f8a20c8b251f2",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_04.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-05",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_05.blend",
+      "source_sha256": "e3efe070149b379a24c3597e46bd682deb3f2244bd25f7734c10f065e6dced10",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_05.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-06",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_06.blend",
+      "source_sha256": "1d66632b1721b27ef2e4fe380e0a5f3ba066ee38c7d6e4c4e03e1672f7872b99",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_06.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-07",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_07.blend",
+      "source_sha256": "624343b42f098f87421eedcd209354a8ffb8c7db953b5805a0db2a0299868c2c",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_07.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-08",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_stay_08.blend",
+      "source_sha256": "62e4cab2d9ea92cc10967bb5a2c9fc2f47f30217b8bfa038009ebca1a75c43e8",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_stay_08.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-CRANE",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_crane.blend",
+      "source_sha256": "ad3d893bca15c9ebaaeaf410905c63e13c4b48318633422c9855b56fa7779ecb",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_crane.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BOX",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_box.blend",
+      "source_sha256": "ef68ba84613f798fb8999372abe90b106880e8accecd7847f7a4375d3ef6a79f",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_box.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-CORAL-BOX",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_coral_box.blend",
+      "source_sha256": "ace3c8e86dd5e4435c6f28f1160b3dcd53cef401cd29671c5be816b8aa336026",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_coral_box.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-HANGAR",
+      "source": "art_source/scenes/submerged_city/v006/components/n1_hangar.blend",
+      "source_sha256": "d6cdf47e2c190528aed1f34d1b45c7bd4cc70198f0e13ef6702f68d65457f95e",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/n1_hangar.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TRUCK",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_truck.blend",
+      "source_sha256": "e7c1240f820952c9f62719765acf568d04dac71b584bcc4b911e2fcd27fd2cae",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_truck.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-FERRY",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_ferry.blend",
+      "source_sha256": "70e585ccd2e9f30a09a5357fffedf3c1e31271b32b64d8864eeadf4551a41d68",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_ferry.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TERMINAL",
+      "source": "art_source/scenes/submerged_city/v006/components/n1_terminal.blend",
+      "source_sha256": "6b8be37d20683d4799b52e1fd9e14f3b7297f7737e5c1153cfffa7c774b918a9",
+      "manifest": "art_source/scenes/submerged_city/v006/manifests/n1_terminal.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BRIDGE",
+      "source": "art_source/scenes/submerged_city/v002/components/n1_bridge.blend",
+      "source_sha256": "3c78ecd85c9fad37ebb32f94abd21acf8ee26ee1bb41721a3eafe9e13e46516d",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_bridge.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND",
+      "source": "art_source/scenes/round_home/v003/round_home.blend",
+      "source_sha256": "18ecc87b74bc18a8781ca959abd6d7eac0669d4e16a2adcafb55c26095da6b24",
+      "manifest": "assets/registry/manifests/round_home/envelope.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-ORF7-ROUND-STOREY",
+      "source": "art_source/scenes/round_home/v003/round_home.blend",
+      "source_sha256": "18ecc87b74bc18a8781ca959abd6d7eac0669d4e16a2adcafb55c26095da6b24",
+      "manifest": "assets/registry/manifests/round_home/submerged.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-STREET-FOLD",
+      "source": "art_source/scenes/submerged_city/v004/components/street_fold.blend",
+      "source_sha256": "e240fbe1109ed3a1ee8015eaaf320b4069fa5b2052605d7581c13da93dc09c1b",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/street_fold.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-STREET-SCOUR",
+      "source": "art_source/scenes/submerged_city/v004/components/street_scour.blend",
+      "source_sha256": "0447f345edadf3219e3fdc351072be8332431a8b13e4166af128fb0f263e8f93",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/street_scour.json"
+    },
+    {
+      "asset_id": "SEA-SCENE-SUBCITY-STREET-SHIFT",
+      "source": "art_source/scenes/submerged_city/v004/components/street_shift.blend",
+      "source_sha256": "67ed2751fe38863fcc9fa7f394f6dfe8c7c31f894d35830dd0eb8adca62beade",
+      "manifest": "art_source/scenes/submerged_city/v004/manifests/street_shift.json"
     },
     {
       "asset_id": "UI-FONT-LXGW975YUAN-SC-700",

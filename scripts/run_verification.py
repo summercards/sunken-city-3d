@@ -42,11 +42,16 @@ TESTS = {
     'canopy': ('tests/test_canopy.gd', r'\[canopy\] [1-9]\d* checks, 0 failures'),
     'season-festivals': ('tests/test_season_festivals.gd', r'\[seasons\] [1-9]\d* checks, 0 failures'),
     'visual-four-seasons': ('tools/record_four_seasons.gd', r'\[year-film\] [1-9]\d* checks, 0 failures'),
+    'visual-round-home': ('tools/record_round_home.gd', r'\[round-home-film\] [1-9]\d* checks, 0 failures'),
     'visual-canopy': ('tools/record_canopy.gd', r'\[canopy-film\] [1-9]\d* checks, 0 failures'),
     'building-comfort': ('tests/test_building_comfort.gd', r'\[building-comfort\] [1-9]\d* checks, 0 failures'),
     'building-life': ('tests/test_building_life.gd', r'\[building-life\] [1-9]\d* checks, 0 failures'),
     'building-interior': ('tests/test_building_interior.gd', r'\[building-interior\] [1-9]\d* checks, 0 failures'),
     'building-estate': ('tests/test_building_estate.gd', r'\[building-estate\] [1-9]\d* checks, 0 failures'),
+    'round-home-bake': ('tools/bake_round_home.gd', r'\[round-home-bake\] [1-9]\d* parts, 20 levels'),
+    'courtyard-bake': ('tools/bake_courtyard.gd', r'\[courtyard-bake\] 165 parts, 9 lamps, 3 leaves'),
+    'courtyard-house': ('tests/test_courtyard_house.gd', r'\[courtyard-house\] [1-9]\d* checks, 0 failures'),
+    'visual-courtyard-house': ('tools/record_courtyard_house.gd', r'\[courtyard-film\] [1-9]\d* checks, 0 failures'),
     'visual-estate': ('tools/record_estate.gd', r'\[estate\] [1-9]\d* checks, 0 failures'),
     'visual-harbor-home': ('tools/record_harbor_home.gd', r'\[harbor-home\] [1-9]\d* checks, 0 failures'),
     'home-projects': ('tests/test_home_projects.gd', r'\[home-projects\] [1-9]\d* checks, 0 failures'),
@@ -141,6 +146,8 @@ TESTS = {
     'fleet': ('tests/test_fleet.gd', r'\[fleet\] [1-9]\d* checks, 0 failures'),
     'visual-fleet': ('tools/record_fleet.gd', r'\[fleet-film\] [1-9]\d* checks, 0 failures'),
     'visual-sea-weather': ('tools/record_sea_weather.gd', r'\[sea-weather-film\] [1-9]\d* checks, 0 failures'),
+    'submerged-city': ('tools/review_city_levels.gd', r'\[city-levels\] [1-9]\d* checks, 0 failures'),
+    'visual-submerged-city': ('tools/review_city_levels.gd', r'\[city-levels\] [1-9]\d* checks, 0 failures'),
     'offshore-grid': ('tests/test_offshore_grid.gd', r'\[offshore-grid\] [1-9]\d* checks, 0 failures'),
     'visual-offshore': ('tools/record_offshore.gd', r'\[offshore-video\] [1-9]\d* checks, 0 failures'),
     'dive-maps': ('tests/test_dive_maps.gd', r'\[dive-maps\] \d+ checks, 0 failures'),
@@ -430,6 +437,7 @@ TESTS.update({
     'sea-supply': ('tests/test_gift_kiosk.gd', r'\[sea-supply\] \d+ checks, 0 failures'),
     # 顶层牧场：原顶部梯段不挪位，整楼下沉至仅最后一段在水上，登陆可达屋顶。
     'rooftop-ranch': ('tests/test_rooftop_ranch.gd', r'\[rooftop-ranch\] \d+ checks, 0 failures'),
+    'round-home': ('tests/test_round_home.gd', r'\[round-home\] [1-9]\d* checks, 0 failures'),
     'rooftop-ranch-safety': ('tests/test_rooftop_ranch_safety.gd', r'\[rooftop-ranch-safety\] \d+ checks, 0 failures'),
     'rooftop-house-repair': ('tests/test_rooftop_ranch.gd', r'\[rooftop-ranch\] \d+ checks, 0 failures'),
     'visual-rooftop-house-repair': ('tests/test_rooftop_ranch.gd', r'\[rooftop-ranch\] \d+ checks, 0 failures'),
@@ -1180,7 +1188,7 @@ def main():
                 cmd += ['--resolution', '1280x800']
             # 性能专项需要真实wall-clock帧间隔，不能用固定步长模拟帧率。
             if name not in ATTACHMENT_CHECKS and name not in ['plant-performance', 'plant-canopy', 'plant-canopy-preview']:
-                cmd += ['--fixed-fps', '24' if name in ('visual-wild', 'visual-cape', 'visual-voyage', 'visual-fleet', 'visual-sea-weather', 'visual-offshore', 'visual-tideward', 'visual-sunroom-600m', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-story-opening-video', 'visual-story-duals-video', 'visual-surface-fish-video', 'visual-gull-flocks-video', 'visual-surface-ripple-off-video', 'visual-journey-unlock-video', 'visual-ranch-life-video', 'visual-home-projects-video', 'visual-estate', 'visual-harbor-home', 'visual-canopy', 'visual-four-seasons') else '60']
+                cmd += ['--fixed-fps', '24' if name in ('visual-wild', 'visual-cape', 'visual-voyage', 'visual-fleet', 'visual-sea-weather', 'visual-submerged-city', 'visual-offshore', 'visual-tideward', 'visual-sunroom-600m', 'visual-reef-trip', 'visual-tide-interface', 'visual-first-dive', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-story-opening-video', 'visual-story-duals-video', 'visual-surface-fish-video', 'visual-gull-flocks-video', 'visual-surface-ripple-off-video', 'visual-journey-unlock-video', 'visual-ranch-life-video', 'visual-home-projects-video', 'visual-estate', 'visual-courtyard-house', 'visual-harbor-home', 'visual-canopy', 'visual-round-home', 'visual-four-seasons') else '60']
         if args.compile_only and name == 'editor-workshop-surface':
             cmd = [exe, '--headless', '--path', str(project), '--check-only', '--script', 'res://addons/building_workshop/surface_paint_verification.gd']
             marker = r'Godot Engine v'
@@ -1204,7 +1212,7 @@ def main():
             cmd.append('--')
         if name in ('ninth-picture', 'ninth-picture-seed', 'ninth-picture-restart'):
             cmd += ['--nosave', '--picture-phase=' + name]
-        if name in ('visual-wild', 'visual-cape', 'visual-voyage', 'visual-fleet', 'visual-sea-weather', 'visual-offshore', 'visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-seabed-polish-video', 'visual-story-opening-video', 'visual-story-duals-video', 'visual-surface-fish-video', 'visual-gull-flocks-video', 'visual-surface-ripple-off-video', 'visual-journey-unlock-video', 'visual-ranch-life-video', 'visual-home-projects-video', 'visual-estate', 'visual-harbor-home', 'visual-canopy', 'visual-four-seasons'):
+        if name in ('visual-wild', 'visual-cape', 'visual-voyage', 'visual-fleet', 'visual-sea-weather', 'visual-offshore', 'visual-legacy-surface-reference', 'visual-coffehouse', 'visual-fishing-scene', 'visual-fish-codex', 'visual-dive-entry-video', 'visual-keepsake-story-video', 'visual-tide-post-video', 'visual-seabed-polish-video', 'visual-story-opening-video', 'visual-story-duals-video', 'visual-surface-fish-video', 'visual-gull-flocks-video', 'visual-surface-ripple-off-video', 'visual-journey-unlock-video', 'visual-ranch-life-video', 'visual-home-projects-video', 'visual-estate', 'visual-courtyard-house', 'visual-harbor-home', 'visual-canopy', 'visual-round-home', 'visual-four-seasons'):
             if '--' not in cmd: cmd.append('--')
             cmd.append('--nosave')
         if name == 'build-attachment-library':

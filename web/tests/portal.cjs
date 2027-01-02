@@ -37,7 +37,15 @@ assert.equal(M.stats.features, 50, '50 features indexed');
 assert.equal(M.features.length, 50, '50 feature cards');
 assert.equal(new Set(M.features.map((f) => f.id)).size, 50, 'feature IDs unique');
 assert.equal(M.systems.length, 7, '7 system entries');
-assert.equal(M.standards.length, 5, '5 standard entries');
+assert.equal(M.standards.length, 6, '6 standard entries');
+const houseGuide = 'docs/standards/海上整屋制作流程.md';
+assert.ok(M.standards.some((item) => item.source === houseGuide), 'house workflow opens from standards');
+assert.equal(D.docs[houseGuide], fs.readFileSync(path.join(root, '..', houseGuide), 'utf8'), 'latest house workflow bundled');
+assert.equal((D.docs[houseGuide].match(/^## /gm) || []).length, 3, 'three production steps');
+assert.ok(M.previews['docs/standards/sea-house/collision.svg'], 'door and stair diagram');
+for (const img of ['courtyard', 'atlas', 'assembly']) {
+  assert.ok(M.previews[`docs/standards/sea-house/${img}.jpg`], `house workflow image: ${img}`);
+}
 assert.equal(M.topics.length, 12, '12 topic entries');
 assert.equal(M.framework.chapters.length, 12, '12 GDD chapters');
 assert.ok(M.framework.coreFantasy && M.framework.loop, 'framework excerpts present');

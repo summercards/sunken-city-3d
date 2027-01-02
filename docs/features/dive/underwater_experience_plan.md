@@ -2,6 +2,8 @@
 
 [SEA-DIVE 功能文档](spec.md) · [SEA-DIVE 独立账本](ledger.md) · [SEA-CAMERA 规划](../camera/spec.md#2026-11-14-水下体验镜头与轻潜水镜设计规划planned) · [SEA-MOVE 规划](../move/spec.md#2026-11-14-潜水角色动画3c承接设计规划planned) · [SEA-SAVE 规划](../save/spec.md#2026-11-14-潜水远征照片与采集存读设计规划planned) · [本轮开发记录](../../development/2026-11-14_underwater_experience_plan.md)
 
+本文保留玩家体验方案的原始设计状态。新建与复验独立海底关卡请从[海底场景制作流程](../../standards/海底场景制作流程.md)开始，并按区记录采集和返船实测。
+
 ## 1. 交付边界
 
 本轮交付为**可进入开发的详细设计**，更新主方案、GDD、四功能 spec/ledger 和开发记录；不改游戏代码、场景/TSCN、资产、root v4 或玩家存档。目标是在现有 `DiveSession`、Shared DiveRuntimeController、Map 适配、圆幕过场、Inventory、WorldClock 和 SaveGame 框架上，设计一次可重复的 **3–5 分钟潜水短体验**：电影化入水 → 选择一项主活动并顺路探索 → 打捞／拍照／抄网捕鱼 → 电影化出水 → 收获与观察记录按既有保存意愿持久化。不是每次必须完成三项活动。

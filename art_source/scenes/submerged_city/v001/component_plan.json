@@ -1,0 +1,1208 @@
+{
+  "version": "v001",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "components": [
+    {
+      "key": "flats",
+      "name": "退台公寓",
+      "asset_id": "SEA-SCENE-SUBCITY-FLATS",
+      "triangles": 3016,
+      "collision_triangles": 312,
+      "bounds_blender_m": [
+        [
+          -12.0,
+          -9.225,
+          0.0
+        ],
+        [
+          12.0,
+          9.0,
+          24.0
+        ]
+      ]
+    },
+    {
+      "key": "office",
+      "name": "商务楼",
+      "asset_id": "SEA-SCENE-SUBCITY-OFFICE",
+      "triangles": 2112,
+      "collision_triangles": 288,
+      "bounds_blender_m": [
+        [
+          -9.0,
+          -9.225,
+          0.0
+        ],
+        [
+          9.0,
+          9.0,
+          32.0
+        ]
+      ]
+    },
+    {
+      "key": "shop",
+      "name": "社区店铺",
+      "asset_id": "SEA-SCENE-SUBCITY-SHOP",
+      "triangles": 2960,
+      "collision_triangles": 144,
+      "bounds_blender_m": [
+        [
+          -8.0,
+          -6.35,
+          0.0
+        ],
+        [
+          8.0,
+          6.0,
+          9.0
+        ]
+      ]
+    },
+    {
+      "key": "condo",
+      "name": "海湾高层",
+      "asset_id": "SEA-SCENE-SUBCITY-CONDO",
+      "triangles": 4356,
+      "collision_triangles": 492,
+      "bounds_blender_m": [
+        [
+          -11.0,
+          -8.225,
+          0.0
+        ],
+        [
+          11.0,
+          8.0,
+          43.0
+        ]
+      ]
+    },
+    {
+      "key": "block",
+      "name": "错层街坊",
+      "asset_id": "SEA-SCENE-SUBCITY-BLOCK",
+      "triangles": 2212,
+      "collision_triangles": 204,
+      "bounds_blender_m": [
+        [
+          -12.0,
+          -10.225,
+          0.0
+        ],
+        [
+          12.0,
+          10.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "key": "car",
+      "name": "家用轿车",
+      "asset_id": "SEA-SCENE-SUBCITY-CAR",
+      "triangles": 652,
+      "collision_triangles": 212,
+      "bounds_blender_m": [
+        [
+          -1.0175,
+          -2.3175,
+          0.0
+        ],
+        [
+          1.0175,
+          2.3175,
+          1.595
+        ]
+      ]
+    },
+    {
+      "key": "lamp",
+      "name": "街灯",
+      "asset_id": "SEA-SCENE-SUBCITY-LAMP",
+      "triangles": 148,
+      "collision_triangles": 104,
+      "bounds_blender_m": [
+        [
+          -0.215,
+          -1.985,
+          0.0
+        ],
+        [
+          0.215,
+          0.1712,
+          6.0
+        ]
+      ]
+    },
+    {
+      "key": "street",
+      "name": "双车道与路缘",
+      "asset_id": "SEA-SCENE-SUBCITY-STREET",
+      "triangles": 132,
+      "collision_triangles": 36,
+      "bounds_blender_m": [
+        [
+          -6.0,
+          -23.0,
+          -0.06
+        ],
+        [
+          6.0,
+          23.0,
+          0.245
+        ]
+      ]
+    },
+    {
+      "key": "kelp",
+      "name": "波叶巨藻",
+      "asset_id": "SEA-SCENE-SUBCITY-KELP",
+      "triangles": 1224,
+      "collision_triangles": 0,
+      "bounds_blender_m": [
+        [
+          -2.7746,
+          -2.2395,
+          -0.08
+        ],
+        [
+          3.2536,
+          1.4495,
+          7.0425
+        ]
+      ]
+    },
+    {
+      "key": "meadow",
+      "name": "海草丛",
+      "asset_id": "SEA-SCENE-SUBCITY-MEADOW",
+      "triangles": 1224,
+      "collision_triangles": 0,
+      "bounds_blender_m": [
+        [
+          -1.8414,
+          -0.967,
+          -0.08
+        ],
+        [
+          1.8967,
+          1.6163,
+          2.0377
+        ]
+      ]
+    },
+    {
+      "key": "garden",
+      "name": "层盘珊瑚与鹿角珊瑚",
+      "asset_id": "SEA-SCENE-SUBCITY-GARDEN",
+      "triangles": 2340,
+      "collision_triangles": 0,
+      "bounds_blender_m": [
+        [
+          -2.6653,
+          -2.1786,
+          -0.09
+        ],
+        [
+          2.7676,
+          1.7143,
+          3.3674
+        ]
+      ]
+    },
+    {
+      "key": "w1_avenue",
+      "name": "潮痕大道与沉降车道",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-AVENUE",
+      "triangles": 11860,
+      "collision_triangles": 9908,
+      "bounds_blender_m": [
+        [
+          -85,
+          -12.08,
+          -0.25
+        ],
+        [
+          85,
+          12.08,
+          14.84
+        ]
+      ]
+    },
+    {
+      "key": "w1_park",
+      "name": "雕塑公园与折线滨海步道",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-PARK",
+      "triangles": 2420,
+      "collision_triangles": 420,
+      "bounds_blender_m": [
+        [
+          -25.5,
+          -24.875,
+          0.0
+        ],
+        [
+          25.5,
+          22.5,
+          2.23
+        ]
+      ]
+    },
+    {
+      "key": "w1_seat",
+      "name": "滨海长椅",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SEAT",
+      "triangles": 408,
+      "collision_triangles": 216,
+      "bounds_blender_m": [
+        [
+          -1.63,
+          -0.645,
+          0.0
+        ],
+        [
+          1.63,
+          0.5826,
+          1.6658
+        ]
+      ]
+    },
+    {
+      "key": "w1_wave",
+      "name": "双浪石页",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-WAVE",
+      "triangles": 1972,
+      "collision_triangles": 1132,
+      "bounds_blender_m": [
+        [
+          -6.49,
+          -6.49,
+          0.0
+        ],
+        [
+          6.49,
+          6.49,
+          16.235
+        ]
+      ]
+    },
+    {
+      "key": "w1_spiral",
+      "name": "潮涡石页",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SPIRAL",
+      "triangles": 2128,
+      "collision_triangles": 1132,
+      "bounds_blender_m": [
+        [
+          -6.49,
+          -6.49,
+          0.0
+        ],
+        [
+          6.49,
+          6.49,
+          16.465
+        ]
+      ]
+    },
+    {
+      "key": "w1_sun",
+      "name": "日轮石页",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SUN",
+      "triangles": 1912,
+      "collision_triangles": 1132,
+      "bounds_blender_m": [
+        [
+          -6.49,
+          -6.49,
+          0.0
+        ],
+        [
+          6.49,
+          6.49,
+          16.695
+        ]
+      ]
+    },
+    {
+      "key": "w1_gallery",
+      "name": "滨海美术馆与双排架空廊",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-GALLERY",
+      "triangles": 14632,
+      "collision_triangles": 5076,
+      "bounds_blender_m": [
+        [
+          -23.94,
+          -14.375,
+          0.0
+        ],
+        [
+          23.94,
+          14.375,
+          26.93
+        ]
+      ]
+    },
+    {
+      "key": "w1_court",
+      "name": "滨海球场与阶梯看台",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-COURT",
+      "triangles": 9600,
+      "collision_triangles": 1548,
+      "bounds_blender_m": [
+        [
+          -13.0,
+          -18.0,
+          0.0
+        ],
+        [
+          13.0,
+          18.0,
+          5.289
+        ]
+      ]
+    },
+    {
+      "key": "w1_bays",
+      "name": "错层阳台住宅",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-BAYS",
+      "triangles": 16088,
+      "collision_triangles": 3520,
+      "bounds_blender_m": [
+        [
+          -15.22,
+          -9.955,
+          0.0
+        ],
+        [
+          15.22,
+          9.955,
+          35.31
+        ]
+      ]
+    },
+    {
+      "key": "w1_slip",
+      "name": "西岸倾斜塔楼",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-SLIP",
+      "triangles": 30596,
+      "collision_triangles": 6456,
+      "bounds_blender_m": [
+        [
+          -10.22,
+          -9.955,
+          0.0
+        ],
+        [
+          10.22,
+          9.955,
+          63.87
+        ]
+      ]
+    },
+    {
+      "key": "w1_streets",
+      "name": "球场支路与滨海住宅支路",
+      "asset_id": "SEA-SCENE-SUBCITY-W1-STREETS",
+      "triangles": 3844,
+      "collision_triangles": 336,
+      "bounds_blender_m": [
+        [
+          -56.0,
+          -85.0,
+          -0.9628
+        ],
+        [
+          74.5,
+          85.0,
+          2.2828
+        ]
+      ]
+    },
+    {
+      "key": "s1_crossing",
+      "name": "钟楼街与缆车路",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CROSSING",
+      "triangles": 7212,
+      "collision_triangles": 960,
+      "bounds_blender_m": [
+        [
+          -85.0,
+          -85.0,
+          0.0
+        ],
+        [
+          85.0,
+          85.0,
+          1.86
+        ]
+      ]
+    },
+    {
+      "key": "s1_stop",
+      "name": "玻璃公交站亭与候车椅",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STOP",
+      "triangles": 1408,
+      "collision_triangles": 504,
+      "bounds_blender_m": [
+        [
+          -4.0,
+          -1.59,
+          0.0
+        ],
+        [
+          4.0,
+          1.5,
+          3.88
+        ]
+      ]
+    },
+    {
+      "key": "s1_signal",
+      "name": "悬臂交通灯",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-SIGNAL",
+      "triangles": 644,
+      "collision_triangles": 368,
+      "bounds_blender_m": [
+        [
+          -0.28,
+          -0.662,
+          0.0
+        ],
+        [
+          6.45,
+          0.28,
+          7.76
+        ]
+      ]
+    },
+    {
+      "key": "s1_library",
+      "name": "市图书馆与退台阅览厅",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LIBRARY",
+      "triangles": 14908,
+      "collision_triangles": 4164,
+      "bounds_blender_m": [
+        [
+          -22.0,
+          -33.0,
+          0.0
+        ],
+        [
+          22.0,
+          25.0,
+          27.42
+        ]
+      ]
+    },
+    {
+      "key": "s1_return",
+      "name": "共时钟与自助还书口",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-RETURN",
+      "triangles": 2508,
+      "collision_triangles": 344,
+      "bounds_blender_m": [
+        [
+          -2.71,
+          -1.4988,
+          0.0
+        ],
+        [
+          2.71,
+          0.815,
+          6.29
+        ]
+      ]
+    },
+    {
+      "key": "s1_station",
+      "name": "钟楼街站与双向扶梯",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-STATION",
+      "triangles": 12620,
+      "collision_triangles": 4088,
+      "bounds_blender_m": [
+        [
+          -16.3,
+          -27.0,
+          -0.6523
+        ],
+        [
+          16.03,
+          27.0,
+          20.255
+        ]
+      ]
+    },
+    {
+      "key": "s1_link",
+      "name": "玻璃顶换乘天桥",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-LINK",
+      "triangles": 1444,
+      "collision_triangles": 532,
+      "bounds_blender_m": [
+        [
+          -9.7,
+          -3.45,
+          0.0
+        ],
+        [
+          9.7,
+          3.45,
+          5.89
+        ]
+      ]
+    },
+    {
+      "key": "s1_clock",
+      "name": "双面站钟与玻璃升降井",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CLOCK",
+      "triangles": 4572,
+      "collision_triangles": 1108,
+      "bounds_blender_m": [
+        [
+          -6.87,
+          -6.8402,
+          0.0
+        ],
+        [
+          6.86,
+          5.85,
+          39.675
+        ]
+      ]
+    },
+    {
+      "key": "s1_dial",
+      "name": "东向站钟",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-DIAL",
+      "triangles": 1772,
+      "collision_triangles": 188,
+      "bounds_blender_m": [
+        [
+          -3.922,
+          -1.2136,
+          0.038
+        ],
+        [
+          3.922,
+          0.259,
+          7.882
+        ]
+      ]
+    },
+    {
+      "key": "s1_guideway",
+      "name": "跨街轻轨桥与断口",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-GUIDEWAY",
+      "triangles": 7084,
+      "collision_triangles": 2924,
+      "bounds_blender_m": [
+        [
+          -2.52,
+          -62.8406,
+          0.0
+        ],
+        [
+          2.52,
+          61.5,
+          12.15
+        ]
+      ]
+    },
+    {
+      "key": "s1_train",
+      "name": "橙带轻轨车厢",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-TRAIN",
+      "triangles": 2660,
+      "collision_triangles": 1748,
+      "bounds_blender_m": [
+        [
+          -1.901,
+          -9.17,
+          0.0
+        ],
+        [
+          1.901,
+          9.17,
+          4.99
+        ]
+      ]
+    },
+    {
+      "key": "s1_bus",
+      "name": "低地板公交",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BUS",
+      "triangles": 2380,
+      "collision_triangles": 1660,
+      "bounds_blender_m": [
+        [
+          -1.551,
+          -6.06,
+          0.0
+        ],
+        [
+          1.551,
+          6.06,
+          4.28
+        ]
+      ]
+    },
+    {
+      "key": "s1_corner",
+      "name": "转角便利店与弧角阳台公寓",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-CORNER",
+      "triangles": 6704,
+      "collision_triangles": 3520,
+      "bounds_blender_m": [
+        [
+          -10.01,
+          -9.5,
+          0.0
+        ],
+        [
+          10.03,
+          9.5,
+          28.07
+        ]
+      ]
+    },
+    {
+      "key": "s1_books",
+      "name": "社区书店",
+      "asset_id": "SEA-SCENE-SUBCITY-S1-BOOKS",
+      "triangles": 3908,
+      "collision_triangles": 300,
+      "bounds_blender_m": [
+        [
+          -11.5,
+          -8.166,
+          0.0
+        ],
+        [
+          11.5,
+          8.0,
+          11.03
+        ]
+      ]
+    },
+    {
+      "key": "e1_avenue",
+      "name": "科研环路与自行车道",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-AVENUE",
+      "triangles": 4144,
+      "collision_triangles": 276,
+      "bounds_blender_m": [
+        [
+          -84.2,
+          -84.0,
+          0.0
+        ],
+        [
+          84.2,
+          84.0,
+          0.565
+        ]
+      ]
+    },
+    {
+      "key": "e1_underpass",
+      "name": "下穿通道与东西向高架",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-UNDERPASS",
+      "triangles": 12608,
+      "collision_triangles": 4280,
+      "bounds_blender_m": [
+        [
+          -84.07,
+          -7.3028,
+          0.0
+        ],
+        [
+          84.07,
+          7.3028,
+          11.32
+        ]
+      ]
+    },
+    {
+      "key": "e1_flyover",
+      "name": "双音弧线高架",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-FLYOVER",
+      "triangles": 12236,
+      "collision_triangles": 4628,
+      "bounds_blender_m": [
+        [
+          -84.07,
+          -84.0606,
+          0.0
+        ],
+        [
+          35.9,
+          27.9,
+          31.81
+        ]
+      ]
+    },
+    {
+      "key": "e1_single",
+      "name": "单回音管珊瑚",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-SINGLE",
+      "triangles": 3488,
+      "collision_triangles": 1472,
+      "bounds_blender_m": [
+        [
+          -2.1481,
+          -2.1479,
+          0.0
+        ],
+        [
+          2.5486,
+          1.5416,
+          5.2352
+        ]
+      ]
+    },
+    {
+      "key": "e1_double",
+      "name": "双回音管珊瑚",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-DOUBLE",
+      "triangles": 3968,
+      "collision_triangles": 1952,
+      "bounds_blender_m": [
+        [
+          -2.1481,
+          -2.1479,
+          0.0
+        ],
+        [
+          2.5486,
+          1.5416,
+          5.986
+        ]
+      ]
+    },
+    {
+      "key": "e1_peaks",
+      "name": "石隙双峰标牌",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PEAKS",
+      "triangles": 208,
+      "collision_triangles": 96,
+      "bounds_blender_m": [
+        [
+          -3.3294,
+          -1.1889,
+          -0.4965
+        ],
+        [
+          3.4364,
+          1.7393,
+          3.63
+        ]
+      ]
+    },
+    {
+      "key": "e1_lab",
+      "name": "海洋声学实验楼",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LAB",
+      "triangles": 13892,
+      "collision_triangles": 1020,
+      "bounds_blender_m": [
+        [
+          -12.5,
+          -13.73,
+          0.0
+        ],
+        [
+          12.5,
+          10.0,
+          26.3278
+        ]
+      ]
+    },
+    {
+      "key": "e1_link",
+      "name": "通透斜撑连廊",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-LINK",
+      "triangles": 1768,
+      "collision_triangles": 872,
+      "bounds_blender_m": [
+        [
+          -15.2,
+          -2.7,
+          0.0
+        ],
+        [
+          15.2,
+          2.7,
+          4.315
+        ]
+      ]
+    },
+    {
+      "key": "e1_parking",
+      "name": "科研区螺旋停车楼",
+      "asset_id": "SEA-SCENE-SUBCITY-E1-PARKING",
+      "triangles": 14340,
+      "collision_triangles": 5760,
+      "bounds_blender_m": [
+        [
+          -16.135,
+          -23.66,
+          0.0
+        ],
+        [
+          16.135,
+          25.035,
+          16.0
+        ]
+      ]
+    },
+    {
+      "key": "n1_quay",
+      "name": "双岸堆场与防撞泊位",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-QUAY",
+      "triangles": 9748,
+      "collision_triangles": 4596,
+      "bounds_blender_m": [
+        [
+          -84.0,
+          -84.0,
+          0.0
+        ],
+        [
+          84.0,
+          84.0,
+          7.67
+        ]
+      ]
+    },
+    {
+      "key": "n1_buoy",
+      "name": "双箍浮箱",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BUOY",
+      "triangles": 528,
+      "collision_triangles": 96,
+      "bounds_blender_m": [
+        [
+          -3.77,
+          -2.03,
+          0.0
+        ],
+        [
+          3.77,
+          2.03,
+          3.7
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_01",
+      "name": "浮箱锚座与编号 01",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-01",
+      "triangles": 660,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          36.7575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_02",
+      "name": "浮箱锚座与编号 02",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-02",
+      "triangles": 696,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          37.0575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_03",
+      "name": "浮箱锚座与编号 03",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-03",
+      "triangles": 696,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          23.7575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_04",
+      "name": "浮箱锚座与编号 04",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-04",
+      "triangles": 684,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          16.7575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_05",
+      "name": "浮箱锚座与编号 05",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-05",
+      "triangles": 696,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          10.7575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_06",
+      "name": "浮箱锚座与编号 06",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-06",
+      "triangles": 708,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          15.0575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_07",
+      "name": "浮箱锚座与编号 07",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-07",
+      "triangles": 672,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          20.0575
+        ]
+      ]
+    },
+    {
+      "key": "n1_stay_08",
+      "name": "浮箱锚座与编号 08",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-STAY-08",
+      "triangles": 720,
+      "collision_triangles": 116,
+      "bounds_blender_m": [
+        [
+          -1.9121,
+          -1.914,
+          0.0
+        ],
+        [
+          2.5872,
+          1.27,
+          26.0575
+        ]
+      ]
+    },
+    {
+      "key": "n1_crane",
+      "name": "双轨岸桥",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-CRANE",
+      "triangles": 5688,
+      "collision_triangles": 1004,
+      "bounds_blender_m": [
+        [
+          -23.5,
+          -10.09,
+          0.0
+        ],
+        [
+          33.5,
+          10.09,
+          36.8
+        ]
+      ]
+    },
+    {
+      "key": "n1_box",
+      "name": "港区货柜蓝",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BOX",
+      "triangles": 892,
+      "collision_triangles": 12,
+      "bounds_blender_m": [
+        [
+          -6.01,
+          -1.368,
+          0.0
+        ],
+        [
+          6.01,
+          1.33,
+          2.9
+        ]
+      ]
+    },
+    {
+      "key": "n1_coral_box",
+      "name": "港区货柜橙",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-CORAL-BOX",
+      "triangles": 892,
+      "collision_triangles": 12,
+      "bounds_blender_m": [
+        [
+          -6.01,
+          -1.368,
+          0.0
+        ],
+        [
+          6.01,
+          1.33,
+          2.9
+        ]
+      ]
+    },
+    {
+      "key": "n1_hangar",
+      "name": "货运站与卷帘月台",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-HANGAR",
+      "triangles": 5396,
+      "collision_triangles": 1164,
+      "bounds_blender_m": [
+        [
+          -18.45,
+          -12.3,
+          0.0
+        ],
+        [
+          18.45,
+          9.9,
+          13.815
+        ]
+      ]
+    },
+    {
+      "key": "n1_truck",
+      "name": "码头接驳货车",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TRUCK",
+      "triangles": 1296,
+      "collision_triangles": 336,
+      "bounds_blender_m": [
+        [
+          -1.66,
+          -4.165,
+          0.0
+        ],
+        [
+          1.66,
+          4.07,
+          3.89
+        ]
+      ]
+    },
+    {
+      "key": "n1_ferry",
+      "name": "海湾客轮与环窗客舱",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-FERRY",
+      "triangles": 21984,
+      "collision_triangles": 13304,
+      "bounds_blender_m": [
+        [
+          -8.16,
+          -21.42,
+          0
+        ],
+        [
+          8.16,
+          34.5576,
+          23.18
+        ]
+      ]
+    },
+    {
+      "key": "n1_terminal",
+      "name": "客运码头候船楼",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-TERMINAL",
+      "triangles": 3264,
+      "collision_triangles": 480,
+      "bounds_blender_m": [
+        [
+          -16.5,
+          -15.6,
+          0.0
+        ],
+        [
+          16.5,
+          15.5,
+          13.11
+        ]
+      ]
+    },
+    {
+      "key": "n1_bridge",
+      "name": "登船廊与开放式入口",
+      "asset_id": "SEA-SCENE-SUBCITY-N1-BRIDGE",
+      "triangles": 1100,
+      "collision_triangles": 300,
+      "bounds_blender_m": [
+        [
+          -8.5,
+          -2.76,
+          0.0
+        ],
+        [
+          8.5,
+          2.76,
+          4.315
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-UNDERPASS",
+  "name": "下穿通道与东西向高架",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/e1_underpass.blend",
+  "source_sha256": "3b39829b978c3dc6de7a4d48a32b480db63b56d3d1907f60f065f2905ace03bd",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_underpass.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_underpass.glb",
+  "runtime_sha256": "955e0cb22dbc8b7be8cfc8f98d13bcb3ff6caa096fcc599ffebbcd1a1fd33988",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_underpass.tscn",
+  "prefab_sha256": "47256333e9a70abc69a909aaf57c0f0a0433842f5227dd965d6be29acfc49855",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_underpass",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/e1_underpass.blend",
+      "source_sha256": "18b0a60de6696d6ddcd870d587537eaa2277fe2bdddd4b210aa2a0b5fcc16d6a",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_underpass.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_underpass.glb",
+      "runtime_sha256": "b817a92033d73fe32b4a798c7d511ba754f7040e7df348c5aa126366b2bb8fb3",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_underpass.tscn",
+      "prefab_sha256": "4e2a555e9850cb250f9edba8d7e6eda8ffc25976e0eea8a328a73988d64ac7a1",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/e1_underpass.glb",
+      "runtime_sha256": "955e0cb22dbc8b7be8cfc8f98d13bcb3ff6caa096fcc599ffebbcd1a1fd33988",
+      "triangles": 17144
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/e1_underpass_lod1.glb",
+      "runtime_sha256": "2a4631b8449729e519545b04c1f5361c38ee2592ff32bb1db4fc2209a1486ead",
+      "triangles": 8432
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/e1_underpass_lod2.glb",
+      "runtime_sha256": "21964bcea2234e126042d186a42c0e798a8779622e6b9cffdc427d0b62c178fd",
+      "triangles": 4952
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-UNDERPASS",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 17144,
+  "bounds_blender_m": [
+    [
+      -84.07,
+      -7.397,
+      0.0
+    ],
+    [
+      84.07,
+      7.397,
+      11.32
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

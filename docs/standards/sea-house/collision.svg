@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="630" viewBox="0 0 1040 630" role="img" aria-labelledby="title desc">
+<title id="title">5 米套件的门洞与楼梯阻挡</title>
+<desc id="desc">俯视门框，左右墙各宽 1.575 米，中间净宽 1.85 米。楼梯侧视以连续斜面连接楼板，水平进深 5 米，爬升约 5.09 米。</desc>
+<defs>
+ <pattern id="hatch" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(35)"><rect width="11" height="11" fill="#ffe7d9"/><path d="M0 0V11" stroke="#d17c53" stroke-width="4"/></pattern>
+ <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0c766e"/></marker>
+ <style>text{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#15383f;font-size:23px}.heading{font-size:28px;font-weight:700}.note{font-size:21px;fill:#475b60}.dim{stroke:#687e7f;stroke-width:2;fill:none}.walk{stroke:#0c766e;stroke-width:7;fill:none}.route{stroke:#0c766e;stroke-width:4;stroke-dasharray:8 6;fill:none;marker-end:url(#arrow)}.solid{fill:url(#hatch);stroke:#a4522f;stroke-width:2.5}</style>
+</defs>
+<rect width="1040" height="630" rx="18" fill="#f5f4eb"/>
+<rect x="18" y="18" width="494" height="594" rx="14" fill="#fffefa"/>
+<rect x="528" y="18" width="494" height="594" rx="14" fill="#fffefa"/>
+<text class="heading" x="42" y="65">门洞 · 俯视</text>
+<text class="heading" x="552" y="65">楼梯 · 侧视</text>
+<path class="dim" d="M45 145v-20h440v20M45 134h440"/>
+<text x="265" y="116" text-anchor="middle">整跨 5 m</text>
+<rect x="184" y="158" width="162" height="306" fill="#def3eb"/>
+<path d="M203.1 158V464M326.9 158V464" stroke="#69a892" stroke-width="2" stroke-dasharray="6 5"/>
+<g class="solid"><rect x="45" y="276" width="138.6" height="17.6"/><rect x="346.4" y="276" width="138.6" height="17.6"/></g>
+<text x="114" y="255" text-anchor="middle">1.575 m</text><text x="416" y="255" text-anchor="middle">1.575 m</text>
+<text x="114" y="331" text-anchor="middle">左墙阻挡</text><text x="416" y="331" text-anchor="middle">右墙阻挡</text>
+<path class="route" d="M265 402V178"/>
+<circle cx="265" cy="417" r="19.36" fill="#b9ddce" stroke="#0c766e" stroke-width="3"/>
+<path class="dim" d="M184 469v22M346 469v22M184 482h162"/>
+<text x="265" y="521" text-anchor="middle">门洞净宽 1.85 m</text>
+<text x="265" y="574" text-anchor="middle" class="note">虚线内是扣除半径后的中心通道</text>
+<path d="M555 454H620V469H555ZM900 169H994V184H900Z" fill="#c7d7d3" stroke="#658580" stroke-width="2"/>
+<path d="M620 454v-28.5h28v-28.5h28v-28.5h28v-28.5h28v-28.5h28v-28.5h28v-28.5h28v-28.5h28v-28.5h28v-28.5h28" stroke="#b99b7c" stroke-width="4" fill="none"/>
+<path class="walk" d="M555 454H620L900 169H994"/>
+<path class="route" d="M631 386L838 175"/>
+<path class="dim" d="M624 454H766M700 454A80 80 0 0 0 676 397"/>
+<text x="709" y="426">45.49°</text>
+<rect x="923" y="96.2" width="24.64" height="72.8" rx="12.32" fill="#b9ddce" stroke="#0c766e" stroke-width="2"/>
+<text x="891" y="123" text-anchor="end">上层落点</text>
+<path class="dim" d="M980 202H960M970 202V454M960 454H980M620 469v22M900 469v22M620 482h280"/>
+<text x="941" y="329" text-anchor="end">高差约 5.09 m</text>
+<text x="760" y="521" text-anchor="middle">水平进深 5 m</text>
+<text x="775" y="574" text-anchor="middle" class="note">绿线为连续坡面，踏步数量已简化</text>
+</svg>

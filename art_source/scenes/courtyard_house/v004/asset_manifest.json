@@ -1,0 +1,43 @@
+{
+  "asset_id": "SEA-BUILDING-COURTYARD-HOUSE",
+  "name": "海心四合院小楼",
+  "domain": "scenes",
+  "version": "v004",
+  "stage": "runtime_prefab_verified",
+  "source": "art_source/scenes/courtyard_house/v004/house_v4.blend",
+  "source_sha256": "4fd2bc932791d3fe1b79572cab8f210d9b088596a119487e31529f6c68a288aa",
+  "manifest": "art_source/scenes/courtyard_house/v004/asset_manifest.json",
+  "runtime_path": "godot/assets/models/courtyard_house/courtyard.scn",
+  "runtime_sha256": "37d36af5986a91231bdc82e8b0913eeb23075c72c8c23efb498c47b6c5c79546",
+  "prefab": "godot/scenes/buildables/courtyard_house.tscn",
+  "prefab_sha256": "93585f930052b8402e1ce4cf38206f70aebe8ec40a6b1a049603e0503a92ed3b",
+  "license": "project_authored_geometry_ai_atlas_review_pending",
+  "consumer_features": [
+    "SEA-BUILDING"
+  ],
+  "verification": "docs/development/2026-12-27_courtyard_scale.md",
+  "water_layer": "surface",
+  "water_layer_role": "entity",
+  "building_class": "above_water",
+  "note": "V4 主体 25 × 25 m，码头另计。隔离 Main 验证成屋比例、通行、夜灯，整屋委托未接入。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-BUILDING-COURTYARD-HOUSE",
+  "parts": 165,
+  "actor_shapes": 178,
+  "screen": {
+    "leaves": 3,
+    "wood_depth_m": 0.0875,
+    "game_face_clearance_m": 0.18
+  },
+  "lamps": {
+    "outdoor": 7,
+    "bedside": 2,
+    "on_inclusive": 18,
+    "off_exclusive": 6
+  },
+  "previous_manifest": "art_source/scenes/courtyard_house/v003/asset_manifest.json",
+  "span_m": [
+    25,
+    25
+  ],
+  "scale_from_v3": 1.25
+}

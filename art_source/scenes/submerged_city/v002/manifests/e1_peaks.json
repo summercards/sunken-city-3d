@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-PEAKS",
+  "name": "石隙双峰标牌",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/e1_peaks.blend",
+  "source_sha256": "916aa4b433017f886e591cddfad487e8ec845a807d5767f441f1e7373855f8a2",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_peaks.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_peaks.glb",
+  "runtime_sha256": "df50ee10651d77486ade0858f2f08f10342c54da2235d4aea98987331cfd652e",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_peaks.tscn",
+  "prefab_sha256": "481cc8c2ce1dde76be80611e5bf5d0580de58da517722f078ed2b57ccb267d25",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_peaks",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/e1_peaks.blend",
+      "source_sha256": "00b10fdff1065f1859ce66a6e118b96a4031d2ae3e1a011a82242c97947034df",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_peaks.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_peaks.glb",
+      "runtime_sha256": "eb1309d34c2a1821810236d80e6d93bdcfb28e661a097b9ee69b37d58568226e",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_peaks.tscn",
+      "prefab_sha256": "110caae8adf03462080ad388c8bfd39f28435ac5b5d184f00c27d91e2d9901c7",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/e1_peaks.glb",
+      "runtime_sha256": "df50ee10651d77486ade0858f2f08f10342c54da2235d4aea98987331cfd652e",
+      "triangles": 272
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/e1_peaks_lod1.glb",
+      "runtime_sha256": "3f4dae7dbb06e862c9d17788370cf7233cd6391374509b4beb6c209d20c9ce25",
+      "triangles": 88
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/e1_peaks_lod2.glb",
+      "runtime_sha256": "9c64f7bde15047b8a03e6335b0fb26a85a3f0e3a04060172272b69cda06d9c8e",
+      "triangles": 80
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-PEAKS",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 272,
+  "bounds_blender_m": [
+    [
+      -3.3829,
+      -1.4641,
+      0.0
+    ],
+    [
+      3.3829,
+      1.4641,
+      4.1265
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

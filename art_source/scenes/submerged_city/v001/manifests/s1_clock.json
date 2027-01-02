@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-CLOCK",
+  "name": "双面站钟与玻璃升降井",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/s1_clock.blend",
+  "source_sha256": "fd66b543ed46e8f613f0f9e5a7bd375bb0f8352092aceceec93ff86b25dd654c",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_clock.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_clock.glb",
+  "runtime_sha256": "1f32049a06ffbe2e9df490a56df4fc69d45ffd8d9fbd3cd2167f7a39132303b3",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_clock.tscn",
+  "prefab_sha256": "7346c68e1cd948175ef9a0085a17484a011fade391f45f2ff630f5b5e5bf8506",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_clock",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-CLOCK",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 4572,
+  "bounds_blender_m": [
+    [
+      -6.87,
+      -6.8402,
+      0.0
+    ],
+    [
+      6.86,
+      5.85,
+      39.675
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

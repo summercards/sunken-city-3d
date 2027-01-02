@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-CORAL-BOX",
+  "name": "港区货柜橙",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/n1_coral_box.blend",
+  "source_sha256": "ace3c8e86dd5e4435c6f28f1160b3dcd53cef401cd29671c5be816b8aa336026",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_coral_box.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_coral_box.glb",
+  "runtime_sha256": "b6efe0215ffe4f04905cdc3d7cfbf443b7c8fa6c074a1216a59c4241e94eb7cd",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_coral_box.tscn",
+  "prefab_sha256": "3972fdc4f1373a8e800bbf53644895e8be236bd4e9fd7457112c8b1ede8a4beb",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_coral_box",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_coral_box.blend",
+      "source_sha256": "864688a307463ec479ad600c81e067391fa6518da6d877f71be7fed724574b44",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_coral_box.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_coral_box.glb",
+      "runtime_sha256": "a3dc38adc5f34efedd3e46fd967d764c2408935f75e498fea71c526989b5480e",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_coral_box.tscn",
+      "prefab_sha256": "8a512fe1f7389098aa9d6f7f2f1b6c26027e508d97a16592e65f8732a2985d8e",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_coral_box.glb",
+      "runtime_sha256": "b6efe0215ffe4f04905cdc3d7cfbf443b7c8fa6c074a1216a59c4241e94eb7cd",
+      "triangles": 1084
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_coral_box_lod1.glb",
+      "runtime_sha256": "ca0d0794e100296378460de95c337c80d6ab9cae068b58c1968bab2c411fe975",
+      "triangles": 812
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_coral_box_lod2.glb",
+      "runtime_sha256": "2a96a0722779b523d9ef8459a8417d9a9dc89e60e4cc6335ee7b15c0f6a8c7c6",
+      "triangles": 72
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-CORAL-BOX",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1084,
+  "bounds_blender_m": [
+    [
+      -6.065,
+      -1.365,
+      0.0
+    ],
+    [
+      6.065,
+      1.365,
+      2.9
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

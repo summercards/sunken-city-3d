@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-CAR",
+  "name": "家用轿车",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/car.blend",
+  "source_sha256": "575e731cd34d8f05a78fb1889f1ddb74ebc232ed42f5a8dd191ea6b80f19e7d9",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/car.json",
+  "runtime_path": "godot/assets/models/submerged_city/car.glb",
+  "runtime_sha256": "66efec692848de0dce627036707fd767230fee0f087edcc4f524379b5b46b336",
+  "prefab": "godot/scenes/underwater/submerged_city/car.tscn",
+  "prefab_sha256": "f6a2d25d4bdfe350a47786c94599d2aef2c3b9c4015fdb1898c72f55cd137d68",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "car",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/car.blend",
+      "source_sha256": "76064d71ab642cd38308d5a6511709baa07bb3040fd44e5c7bd09be0d8b774df",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/car.json",
+      "runtime_path": "godot/assets/models/submerged_city/car.glb",
+      "runtime_sha256": "02a55d1bfc5cf9cd0b65adbeb90315a576ad70ca57f175654dc8ce6f64410620",
+      "prefab": "godot/scenes/underwater/submerged_city/car.tscn",
+      "prefab_sha256": "546849eb101211923d66a6e5991e5e17bda0e039a399963de75e1e0cd38bf615",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/car.glb",
+      "runtime_sha256": "66efec692848de0dce627036707fd767230fee0f087edcc4f524379b5b46b336",
+      "triangles": 788
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/car_lod1.glb",
+      "runtime_sha256": "db351acf0f4e8b3d41517fc1a927b39b649b9ad5e4a970332c20181680bf704e",
+      "triangles": 356
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/car_lod2.glb",
+      "runtime_sha256": "8069922721f6787bc7340312e174e6c853b6544a54b8664cfb29ef116afd899b",
+      "triangles": 156
+    }
+  ],
+  "lod_range_m": [
+    22,
+    50
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-CAR",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 788,
+  "bounds_blender_m": [
+    [
+      -1.15,
+      -2.345,
+      0.0
+    ],
+    [
+      1.15,
+      2.345,
+      1.595
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

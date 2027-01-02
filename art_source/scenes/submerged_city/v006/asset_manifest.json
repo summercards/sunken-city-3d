@@ -1,0 +1,643 @@
+{
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "files": [
+    {
+      "path": "art_source/scenes/submerged_city/v006/README.md",
+      "sha256": "f1bb27cfc5963a910e78968aa97bc23ecf2da442860c0dae15eff2f4675a3c6c"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/build.py",
+      "sha256": "3e02911059223aba6401959ef87e4a5c4b90662aea7c69b83eb560ea86943f91"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/buildings_lod.blend",
+      "sha256": "2e71c12951a67654741af1a39cbad63e3edaf38b9b0ca2942fef20fa297e5d1e"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/component_plan.json",
+      "sha256": "43ba3c5719a1765e21bf12996d0e06aca020c7daf1f1d8679a63d37dd79a31d4"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/block.blend",
+      "sha256": "2ccd1d960e60f9591b3d0d468154a0cb52406daefd24927d6c0afbf5aca396b1"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/condo.blend",
+      "sha256": "09d71c5e702533df3e9fa9750c5198a3b551a53879814302ffe227c77aee54c0"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/e1_lab.blend",
+      "sha256": "0c72f357b8bcc99fc0f0f1613b517784d82afe5db2df9e76db42217ea7432f6e"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/e1_parking.blend",
+      "sha256": "0fbd0ffb3c7426115cb4af2507db3bd77b0c72f6aedb7538210ac8f8691d20ce"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/flats.blend",
+      "sha256": "46d6039f8e3bd7dcc40f3dc26cac0c7bc2fc1283b8cd0a0272e6bd1ef63a811c"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/n1_hangar.blend",
+      "sha256": "d6cdf47e2c190528aed1f34d1b45c7bd4cc70198f0e13ef6702f68d65457f95e"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/n1_terminal.blend",
+      "sha256": "6b8be37d20683d4799b52e1fd9e14f3b7297f7737e5c1153cfffa7c774b918a9"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/office.blend",
+      "sha256": "79f87294f0dc7cbedf24045b91143e8f47d98e2c35881cf5ba787c348e8b0cf3"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/s1_books.blend",
+      "sha256": "34dfce9bcea33e8e73739ced5ecd763a3d72d7d173b3c84414a5f99234b519ed"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/s1_clock.blend",
+      "sha256": "a7b2a83f292b99343d297fddb1a030472ef3ca023902e03df0262a7b77200e46"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/s1_corner.blend",
+      "sha256": "dd37e2ab2fcf07ff765f5744a79edb95631c475fd6750fc920e856af4499a70f"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/s1_library.blend",
+      "sha256": "24dfce3865aa900ac5d93e80abeca47092f2fab6b7bb9aa03c588a1bdc290577"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/s1_station.blend",
+      "sha256": "3bb531c8759295d70c579de73b7d3ea2cdc1f78d6fbcf4270efe6000d0c182f5"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/shop.blend",
+      "sha256": "34c7cef8001be67fbbb54a80032a028331b2573e86848baaa03ca42c0660b57c"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/w1_bays.blend",
+      "sha256": "9a60c003c22ae78a5f052c0909e43c40f981031ce3677b9c37845bb69125db3a"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/w1_gallery.blend",
+      "sha256": "2b1a15cb04d6ea5878a7d8bdb371bb4a65fa159b01c2f10e6ffbf094ccbdc50d"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/components/w1_slip.blend",
+      "sha256": "3902dccb938745364ad656b17c8f20839c31daf3809103ec2abf9eb04ed9af0e"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/block.json",
+      "sha256": "0c74da999425e4eae27ce95e896c77c99ba27d37e36b038ca89740623a546036"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/condo.json",
+      "sha256": "a31805fefbb967504c23407841071eb7d3ec441d22ed29edebac0d0bca7be846"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/e1_lab.json",
+      "sha256": "9c0ebff46a732300f5c973f12166ad645684803bfa96345b6e3d017536b3e5ce"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/e1_parking.json",
+      "sha256": "1e6a09e58510039dfbb24948a2ae8d69a40b1bced268a13c3f34c50b71de24de"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/flats.json",
+      "sha256": "51f7907d2a169471001c065781ac15c7e29210360883155fabc2d1abc43435b6"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/n1_hangar.json",
+      "sha256": "79914322c1a5c7335d8c865827443c1d68be1c72cd585fa3ffc7cf37669e8927"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/n1_terminal.json",
+      "sha256": "4b390ed287e12d47165fe719a1f6a3c37d0ea21556c7022fc566eddd964ac606"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/office.json",
+      "sha256": "bf81bd0b106988f384489a4cedc147a8c3c2040f6bb5a4a1f90428eca442774c"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/s1_books.json",
+      "sha256": "f60918a3e18aa61aa904e0c55f4e0a4db82214af65cbe9f8da5ec71831c3ea0d"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/s1_clock.json",
+      "sha256": "ed82ca0dbac3d39f4a40658e774e029cceb1567eb5943538fab47ad91ad35eb6"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/s1_corner.json",
+      "sha256": "1d244bcc48729379201937166e0194c6d96c5ac8cb635ee282e112febb04e3ad"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/s1_library.json",
+      "sha256": "5071d1ae3322890f9edc6f09779057bcab3dc1e71ef634bf3b1105874cc7c1d2"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/s1_station.json",
+      "sha256": "dcfb137dbf4ac5a1c99f2d7cc047ca420fdb8c395fa26fba6dc2b4ba81e236f2"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/shop.json",
+      "sha256": "fd1d22b881052d2776488418407ecb5d5dde56f05a04808ee26915132da9a6cb"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/w1_bays.json",
+      "sha256": "c792d738cd92bda13cf0cb09563f452b5ecc98da98d0073d4b6530c67b858b8a"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/w1_gallery.json",
+      "sha256": "4d21e85441e1cfa987c7ca8ae5b20351b65fdaf9285adc38f55b91457b7f50b9"
+    },
+    {
+      "path": "art_source/scenes/submerged_city/v006/manifests/w1_slip.json",
+      "sha256": "ab453796ed1c633905363cf49167522dd1f3475188f822cfdbf49486a187d60f"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/block.glb",
+      "sha256": "3b4dfad5097f608fc07fd39381ce4b0d4f92ba7f4310f9df1d1fb277162adea4"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/block.glb.import",
+      "sha256": "e97dbff672366e8f027e0ecb03afc970dd79c86855e194ae16c783e9386ebb6a"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/block_lod1.glb",
+      "sha256": "a89e0bad74ca3fda7e54b3d7a282e00f6a825e760b96f2d471af146eac5dc225"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/block_lod1.glb.import",
+      "sha256": "f8c6605d21f790cc36a75d841426adae5d7a1c91ac8fb32f4533d2aebafb93d6"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/block_lod2.glb",
+      "sha256": "4b2c9b2a81db870081d287c89d058c7be609e74e1e170d0e672a8324ced9faef"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/block_lod2.glb.import",
+      "sha256": "ef745dc42d95ba5eec1c5c3c71fadc8220d15d59a2b7f85dbc587cb5c42d5a35"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/condo.glb",
+      "sha256": "a640cd56b3026bb5cdaac61f7c65af572fee0c60f7e3faa910c4fe5a4a11d0c8"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/condo.glb.import",
+      "sha256": "fb7fcde0c6cfa5da6c37a76adfa725d70d06bdd29edf189f72bc452e2d37e620"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/condo_lod1.glb",
+      "sha256": "d63105c6863588ed2d5a7cd2c509aa298c116d74ad9edfcb6093fed8c62071a1"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/condo_lod1.glb.import",
+      "sha256": "ba1d5281bc839e90f9d06a9dde0e866eacee0a75ad2df489ea333e87ae06868a"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/condo_lod2.glb",
+      "sha256": "dac9ee3820e74f9806f20053381a44ec378afe3c47f374f73bf0c3fbcf41737f"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/condo_lod2.glb.import",
+      "sha256": "dd2a0e5581ef25fcd04f65ded89a59ba2f476dcb44a80741e69a4dd0d3fd478b"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_lab.glb",
+      "sha256": "23f1b54ddb2f3964a32df3de99ad6dba53edb37570fcdf09c09dfecac56b746b"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_lab.glb.import",
+      "sha256": "c07e6d69e9454ec4956be81d0a2d01b6256b31c8d26555e2dbc45ec7e9645be2"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_lab_lod1.glb",
+      "sha256": "9106c9c65584a4d0be2ab5d59fcc2b10ef5eb33d7b24d1f71d965b32c18b0992"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_lab_lod1.glb.import",
+      "sha256": "3163f4841a853f8e8159312e1dff6e5dac22ae96e6e2ea743d3efa22d4f9d3f4"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_lab_lod2.glb",
+      "sha256": "2ba7471ad067d9832e9137e0a82df3e3bdfcc5ea87ece6e6685ade308879155f"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_lab_lod2.glb.import",
+      "sha256": "e77d69e001d1cf4ff942af9c09b265aae9450ce6979145376dc23966d2a541f2"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_parking.glb",
+      "sha256": "433e37ec52084956b4c8375a6fd61f4215f975674417c0d85e5f8e6e7c654791"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_parking.glb.import",
+      "sha256": "11360049d1738f0ad3029ed108afef4b36b6919c136de25244d449bf6a5738de"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_parking_lod1.glb",
+      "sha256": "8bd9679604bfc81d62b1e29804ffcae64a9bfac46402da654d688d1eedab10cb"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_parking_lod1.glb.import",
+      "sha256": "487845713ed7e5338b32e21d707ea32ff5b8e5a24c2af566a84152de2265f4ab"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_parking_lod2.glb",
+      "sha256": "4749ecef3a51bb7e795598f19e053d205d311be981dffbba3254a5c92dfeb979"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/e1_parking_lod2.glb.import",
+      "sha256": "1e6a197d3040e054ee5b3fbff3d014c75b2ee6f13fd325d32a5f9378a1fe988d"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/flats.glb",
+      "sha256": "e47898eda5078aa6ca2b93d3f4fda9e4e16d0ce4fd70519d046bcce859a6dde6"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/flats.glb.import",
+      "sha256": "3c5adb653423096f932443fb0fcd040bbe0a0f6eeed4e300178cc681c2739113"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/flats_lod1.glb",
+      "sha256": "cde56194a20c5273879610631c7e686246dafd900f227502b16b13bc2de03982"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/flats_lod1.glb.import",
+      "sha256": "7c5afcf247e459d0c09c668cbe3b1a71bc2e90c8c0d8bc1e4bf6644647635c46"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/flats_lod2.glb",
+      "sha256": "ae9939d0971958974edd21cda86f9bd5cac6a7f427ff5f4f518aeb4e74c1bdd8"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/flats_lod2.glb.import",
+      "sha256": "537cd380221bb2bc9ebf8112dafba67cf9800dffb18cbc53a0845e5f2ac4f8d4"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_hangar.glb",
+      "sha256": "d229911ab4fa9800fb126d9f241aee83a24f4525656a335c4c341a04930a7f8a"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_hangar.glb.import",
+      "sha256": "fff3470af6273bdbfdbc5fcbf28dd9ccc09096bd86eb32508016930f199a4257"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_hangar_lod1.glb",
+      "sha256": "04aa57b6d1280091d544e19a6305ff49957180a1978c818b2bb2d96314329752"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_hangar_lod1.glb.import",
+      "sha256": "be45f2608bea32960794c6f09e3500ceaa98961a5c507fc6821585c1ae0c3724"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_hangar_lod2.glb",
+      "sha256": "62c1c630164d3262cd0b18d4dc407c1751b5a7aa4eeea675b1c80f7e62c089e6"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_hangar_lod2.glb.import",
+      "sha256": "8dddf4800a6001441f4c0027b33ebd009415006184e9ccfcff1c8a12f7890fb3"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_terminal.glb",
+      "sha256": "4c25b70f7f10e6f0dfecae9a7690d37c4e004d65324644136bac946a40fa5dfb"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_terminal.glb.import",
+      "sha256": "1e5e0f514e7283ef9aa491544be5bad425ccae582c7eb63c519ca7670060c73d"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_terminal_lod1.glb",
+      "sha256": "eb16c4c918756a6abfc8983b2cd7add80496bd35c77ffbfa3cd33125428064f9"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_terminal_lod1.glb.import",
+      "sha256": "67a339a2a8d4dbbdd3c4c5d574b7d5c9829f641ba2195cbe72a408e5542b4964"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_terminal_lod2.glb",
+      "sha256": "cb7ccee311c775ba4f531ae3d78925f31e9ce85999eb1b5f9d2d5f7f83ec85bf"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/n1_terminal_lod2.glb.import",
+      "sha256": "2ba66a3662eec6f34d880c1a7a3ca18af55fa33952be0b844073233e05a3968c"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/office.glb",
+      "sha256": "e873f395e88ba76f00286b34b8e07ceff58aff19a1465f6a08ef910ff119a686"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/office.glb.import",
+      "sha256": "e68b42429c87ea5dd131457fb8cb311401288ec3414320d2711bd5fc67f2ff19"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/office_lod1.glb",
+      "sha256": "ac847760c0d13b9455593441fdba9db1fc857bac1a3ba117744590aa21b01e98"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/office_lod1.glb.import",
+      "sha256": "517f21a1da9959ec805c27f85c55a9ceeca2e7b431cd5a73052a3eeabfd00da9"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/office_lod2.glb",
+      "sha256": "bf364d10d47c3c290c3e6d1b876dd2c0fbc2fe61b394ef231c4832aab88bda78"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/office_lod2.glb.import",
+      "sha256": "4b058fbff1828b9a4f72be672d1b54bee77418dd6834853c41eb4229594cf8ef"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_books.glb",
+      "sha256": "a9cbf875fbca9c9c614ac42956566d41ed3e895830e68e91bffa59bf8b25346b"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_books.glb.import",
+      "sha256": "aecc3bc8bd076831ccad0b436630cb7c41787070d32dea8ea74a9322a66a8872"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_books_lod1.glb",
+      "sha256": "71ed6dfc5ce2fadd618f72420486a15a32c57c83a22d9b8a9807fa81edc4b398"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_books_lod1.glb.import",
+      "sha256": "0c0caf566329617cee75b9267e66a8556a1b664da1453f86fbb958f7216a40ba"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_books_lod2.glb",
+      "sha256": "1d72b854250ecdb3bdaa2cc0cd1f8dffcf772a7709a273de15c026c50b628428"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_books_lod2.glb.import",
+      "sha256": "ee101800d85dfe8e96c93b207b630e6241dd344edae08529620aeaa2a8b4d143"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_clock.glb",
+      "sha256": "ca6b5b9f0c0aacc7150de6e067c17b05a88cb6e61c7ccae7ef91d050ec4911cc"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_clock.glb.import",
+      "sha256": "88c9dc5f8b903425c094a9ec50b994cfb0b561abdcdadd68aa0bd2524a38d1e9"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_clock_lod1.glb",
+      "sha256": "dfa2c064e0cebba91c1cd4b49b4e0db54851f55a5ce0994ac1e0db9acf0c4c3d"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_clock_lod1.glb.import",
+      "sha256": "7fce4236419577bace644917ef253b13fc03b17077de2d7414fb9a6464d35da5"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_clock_lod2.glb",
+      "sha256": "fe152e86f0e42ff98c2b8fd248c082529fd6ce50636458f19c59185ce0a8485d"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_clock_lod2.glb.import",
+      "sha256": "2f3f8bf73b4cbfa6a2f95436eaf0a94b767430a364123d0e8bbdf852aa67f756"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_corner.glb",
+      "sha256": "75fd213a7ae761624b4e910a0cd74abd7bd93ef980dae27793412053e8afafa5"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_corner.glb.import",
+      "sha256": "49252d0af64ceb2e28559524cb101810c4fb8e7c76971db9479de4b7f5fbd70c"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_corner_lod1.glb",
+      "sha256": "d93b9091c9d5568b26fb52e586c4ac8eb252df9301f1647cc962bbeb0656665d"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_corner_lod1.glb.import",
+      "sha256": "7e2f9e58ed3616037d660aa8b687634646bc45628a1a4679b3d4d6e433437583"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_corner_lod2.glb",
+      "sha256": "eb09d3ffa61379db20eac819f10b1c34bd75637885feea6c229a318d59ea476d"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_corner_lod2.glb.import",
+      "sha256": "778e63d548515ab4655b68380944b92bf3c14c1970f18a4baaa25bad408c2750"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_library.glb",
+      "sha256": "dbf924f384ff3944eddb8b848286b6e80a44b3bd2e3689ab6fa52c2a56927c47"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_library.glb.import",
+      "sha256": "3ae497f7866b42ae0159fbd9fdc7034241f55b0ac1ca1f51462e1cd619eab3d0"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_library_lod1.glb",
+      "sha256": "43012bdc67fde14d9ffdcf2460ef577d0b3cf25e1e598e523a4f6ed779cc2deb"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_library_lod1.glb.import",
+      "sha256": "10d1f185705311435a596fa68c96ca6b81c0eae935be27cda8c531fa358a3c20"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_library_lod2.glb",
+      "sha256": "fb06d4af1784c71fa57036f40dbe1237ea95a91b3e4fdf00e058c7b9db7620bf"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_library_lod2.glb.import",
+      "sha256": "93def6fb74528a983a96d22b3f96b017d6e4636b19c3c1e707a1441871c889ec"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_station.glb",
+      "sha256": "5a9d8016d4a258cdc249dd68ea9114275190da10145ed8937afe74b49daf5799"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_station.glb.import",
+      "sha256": "7a0497a7cd385856dd118630b2552536571256b293377f0de30ec368bcd94608"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_station_lod1.glb",
+      "sha256": "15eb0a832d048190eed6e951dd247c26515ff009593eb905955bac1cd72c7c21"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_station_lod1.glb.import",
+      "sha256": "f7ff4bc4a227c872c66984e4009581fbcca5f91a1f9a16764c2325d0b3df74b5"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_station_lod2.glb",
+      "sha256": "0590ee22fb249ef923321d68523de3a7e83cea4e8017a2363e8ffa4d2fd16d93"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/s1_station_lod2.glb.import",
+      "sha256": "b19a299a383d43526e434c98be3f9fd8131024bff07f9ba81341f44162272bc7"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/shop.glb",
+      "sha256": "a23dec112ae7068f04f6c5678b5023408c7d19fd7107720c345d5698f0440c75"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/shop.glb.import",
+      "sha256": "a98775a905dec0664dbf359164f9b0c977d3f3d85e6b08f1e88f8df330411fc9"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/shop_lod1.glb",
+      "sha256": "3696f1eaceb57922b4aa4988f47f9485ed59fca0c87f2b960fa1d7d6deb7f1b5"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/shop_lod1.glb.import",
+      "sha256": "376b414ebe9e45f3d607d1ee8ccdc244929f0671223ccdc93133f6274ac4dd7b"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/shop_lod2.glb",
+      "sha256": "d793ccf01cf14a5446bc96698682ebb450a7cbc627ae88bf695c522ac17f537b"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/shop_lod2.glb.import",
+      "sha256": "2a0335df86141022c612cfdb952fa2f16099962af172e2596f1c05176f90381f"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_bays.glb",
+      "sha256": "f4f8442f05ac79ecf7aeb66af3e15f22e97e0da32b525ce0e94517914dee7aa9"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_bays.glb.import",
+      "sha256": "674d906354bef7a57e4e42b814cabe59d8f9902a26bb8202d60b00cf014b6fa4"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_bays_lod1.glb",
+      "sha256": "a5ef6d6eab351978fb34c5ccdbd3186574f8da469f74af7ff108db33b99f46b3"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_bays_lod1.glb.import",
+      "sha256": "789dfde65e96c98e5d1c785d8f0444d17734b882a19603180a5bdef389c0a8c7"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_bays_lod2.glb",
+      "sha256": "079ed4282eecf0a87b480e491c2ef416380bc24c58abeb714c81bd0f9f7c8bdc"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_bays_lod2.glb.import",
+      "sha256": "16eca6fb816a5fee4fe2d9233027d84f0989d012cd96d2f52d6f67f39b4e1736"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_gallery.glb",
+      "sha256": "8b6406488d1129acf16073df6b71ed4fb7f97b7db084b3fee0432e109b9f3629"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_gallery.glb.import",
+      "sha256": "7b757702b2b2ed1524c9e6bbf49e84ddfb507abad2715e1dc240376bb357c296"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_gallery_lod1.glb",
+      "sha256": "fcfbaf6175f77c222c4fb5d4637e516666821d67fb9305db816c0b28c60314be"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_gallery_lod1.glb.import",
+      "sha256": "1e74a1a4d28aa66247ca75cbae82179d3826806eb6cfea5f4a900b0ddd359ec8"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_gallery_lod2.glb",
+      "sha256": "f90fd32e64ebff69a14f6ccf90585544a687cdab08adfdceb4a5fe23415f8819"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_gallery_lod2.glb.import",
+      "sha256": "0eb29c0249208324edf066af14c47655cf1f0933845623904064786b5b83df8e"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_slip.glb",
+      "sha256": "82141e77bd4a1508d413f3326d13ee5e4ecc9cbe1a2a07e9f71c9a0adef553cf"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_slip.glb.import",
+      "sha256": "602ebe8bd44289701be49da4fe6c81e6a162c553ff8f93695af959a9891aeda7"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_slip_lod1.glb",
+      "sha256": "80d6087c9e48ddf59dc75a912482e177c1194d9c82747ccf292abc81cd7956d8"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_slip_lod1.glb.import",
+      "sha256": "9d2948cb12838ef57050920529409d28d5a66b572729597c50e673a9bb7ed798"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_slip_lod2.glb",
+      "sha256": "de9ae2bcd61d0b8d02304d5d4b0cd494aa658f7b0979b5f0f87c8e50b3eab942"
+    },
+    {
+      "path": "godot/assets/models/submerged_city/w1_slip_lod2.glb.import",
+      "sha256": "c6e182814e58eeb1a8a6f3bbfb289d4fe016f16e3cae179be0f28e04e028129e"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/block.tscn",
+      "sha256": "5183cdb780dde4fd1170d3e86d13816de916fe076273f7e6eab0e80016512371"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/condo.tscn",
+      "sha256": "c51edae5b0a1de2bb9407ea164afaa5eb4feed255364e73ce69f2701a328367d"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/e1_lab.tscn",
+      "sha256": "c06cec59f1c9e286cdf48fcada4c2fb753e56b2507fea46098a0389586e13b81"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/e1_parking.tscn",
+      "sha256": "99af479011ecbd6ff14eae80efab21bb7047f622e352c6f296770c6b5185f6b0"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/flats.tscn",
+      "sha256": "93f4d22507910333f90260317cd243efc52b1695fabb567fbdbec84781b9cc28"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/n1_hangar.tscn",
+      "sha256": "4eec4d015b3d7215fbdf7a07fb2145569aa76381ec2520cefac02ce513608cf6"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/n1_terminal.tscn",
+      "sha256": "9cb2b771961689184b6f5581c4ad80b19c285e08faa91add7cc70343f0b84204"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/office.tscn",
+      "sha256": "7f4e987b03de0ac561f83addcfc5981d211e5de72a54f395517cbcee660b0dcb"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/s1_books.tscn",
+      "sha256": "5c35cb555ce801c60af7fdcf4aea6bd51f81f5997088ff14932692fe9078787a"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/s1_clock.tscn",
+      "sha256": "a19b0dc2fa1ee721a3c871f382228470ac4e775ab1d6c3eb63b87b64983d740b"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/s1_corner.tscn",
+      "sha256": "244d5e5c070f2e90a574b84fd2e4716c7485f9fa2f36e84cb3d31a68f6b69bc5"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/s1_library.tscn",
+      "sha256": "74cfec1f38c53740ab36f48ef25dcabd222ad7ac2f05b7689d02abcf6ae7414d"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/s1_station.tscn",
+      "sha256": "814ce026b0a6702855a361c1747802b5e4d69a3aa589b43fa149d66f61de85f3"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/shop.tscn",
+      "sha256": "f64cc7f88520b19b3f8237a47294b3eb9a56de3969909b22a0e6579c31d88ce2"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/w1_bays.tscn",
+      "sha256": "1941129b71e150f56e8a3e1d155f778fc12208922ef7c734c2e8f5f468451c10"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/w1_gallery.tscn",
+      "sha256": "b55f54e7e13e7710ecd35718d3df94bd528e7d650ec71b0a029b3badf1ed5590"
+    },
+    {
+      "path": "godot/scenes/underwater/submerged_city/w1_slip.tscn",
+      "sha256": "2302fa1976c9aadf163d2c25a1bba84a2b299042e65808a115219d745f40739b"
+    },
+    {
+      "path": "godot/src/diving/submerged_city_gardens.gd",
+      "sha256": "c3914a7758b5328f6fd12ebb0f18415f23949bd46c26f815f17f31820d2ffac5"
+    },
+    {
+      "path": "godot/tools/review_city_levels.gd",
+      "sha256": "06fc6121a31211bb738969bade5731e135bc6252e763d67577c166ac451d099b"
+    }
+  ]
+}

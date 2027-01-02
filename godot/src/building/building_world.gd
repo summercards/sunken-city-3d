@@ -1,5 +1,6 @@
 extends Node3D
 ## Layout projection: render, walk surfaces, farm registration. Owns no saved state.
+const LampPolicy = preload("res://src/building/building_lamp_policy.gd")
 const Catalog = preload("res://src/building/building_catalog.gd")
 const Space = preload("res://src/building/building_space.gd")
 const Deck = preload("res://scenes/buildables/wood_deck.tscn")
@@ -24,6 +25,7 @@ var home_action: Callable
 var _assembly_walk: Node3D
 
 func configure(model: RefCounted, site_zone: Node3D, ground: Node3D, farm_field: Node3D, bind: Callable, invalidate: Callable) -> void:
+	add_to_group("building_lamp_power")
 	zone = site_zone
 	service=model;area=ground;field=farm_field;bind_plot=bind;geometry_changed=invalidate
 	# These rectangles describe valid actor CENTERS, with body clearance already
@@ -209,24 +211,23 @@ var _lamps: Array[Node3D]=[]
 var _panels: Array[Node3D]=[]
 var _elapsed:=0.0
 
+func has_lamp_power(at: Vector3) -> bool:
+	return LampPolicy.solar_near(at, _panels)
+
 func _update_lights(delta: float) -> void:
 	if _lamps.is_empty(): return
 	_elapsed+=delta
 	var hour: float= get_parent().world_clock.seconds/3600.0 if "world_clock" in get_parent() else 12.0
-	var night:=hour>=18 or hour<6
+	var night := LampPolicy.night(hour)
 	for fixture in _lamps:
 		var lamp: OmniLight3D=fixture.get_node("WarmLamp")
-		var lit: bool=fixture.style_index==0 or (fixture.style_index==2 and night)
+		var lit := LampPolicy.enabled(fixture.style_index, night)
 		if lit!=lamp.visible:
 			lamp.visible=lit
 			for flame in fixture.get_node("Model").find_children("emission_flame*", "MeshInstance3D", true, false):
 				flame.visible=lit
 		if not lit: continue
-		var powered:=false
-		for panel in _panels:
-			if night and panel.style_index==1 and panel.global_position.distance_squared_to(fixture.global_position)<=900:
-				powered=true
-				break
+		var powered := night and has_lamp_power(fixture.global_position)
 		var t:=_elapsed*5+fixture.position.x*3+fixture.position.z
 		# Modest solar lift without washing out the deck or stacking broad pools of light.
 		lamp.light_energy=fixture.LAMP_ENERGY*(1.22 if powered else 1.0)*(1.0+0.022*sin(t)+0.012*sin(t*2.71))

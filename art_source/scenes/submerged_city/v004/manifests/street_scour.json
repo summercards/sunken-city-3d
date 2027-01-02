@@ -1,0 +1,114 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-STREET-SCOUR",
+  "name": "冲蚀浅槽",
+  "domain": "scenes",
+  "version": "v004",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v004/components/street_scour.blend",
+  "source_sha256": "0447f345edadf3219e3fdc351072be8332431a8b13e4166af128fb0f263e8f93",
+  "manifest": "art_source/scenes/submerged_city/v004/manifests/street_scour.json",
+  "runtime_path": "godot/assets/models/submerged_city/street_scour.glb",
+  "runtime_sha256": "5e5063498c63c90739ac2a5e59450ed4fa4a576d1d7458cd3c0ba17a6436132c",
+  "prefab": "godot/scenes/underwater/submerged_city/street_scour.tscn",
+  "prefab_sha256": "b6611a8ef906c6288e87fd4d4129bb85314dbf085a75fe5ae2c9765197c00c71",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_road_shallows.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "category_label": "潜水场景组件",
+  "asset_key": "street_scour",
+  "note": "近海四区景观浅沉降，双端支承斜板和大块残片。三档模型共用固定碰撞。",
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/street_scour.glb",
+      "runtime_sha256": "5e5063498c63c90739ac2a5e59450ed4fa4a576d1d7458cd3c0ba17a6436132c",
+      "triangles": 550
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/street_scour_lod1.glb",
+      "runtime_sha256": "0f0a3e52c07fed55dba539ba786d5510a16f4264d7399a8fe9d9f7938fb8434c",
+      "triangles": 408
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/street_scour_lod2.glb",
+      "runtime_sha256": "b9df6848c895c73c1b68504e286af2d6b96ed5a72a8bd1579a389a56e9c014d8",
+      "triangles": 312
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "version_history": [
+    {
+      "version": "v003",
+      "source": "art_source/scenes/submerged_city/v003/components/street_scour.blend",
+      "source_sha256": "a1406870ae5a7752b651b28c99c4506c994b7e8edf5e251fd476c35ad3f29646",
+      "manifest": "art_source/scenes/submerged_city/v003/manifests/street_scour.json",
+      "runtime_path": "godot/assets/models/submerged_city/street_scour.glb",
+      "runtime_sha256": "09510ca508189a69a8215d5d3d6d5a90a88f851c0e14604de528e75fec4b87fd",
+      "prefab": "godot/scenes/underwater/submerged_city/street_scour.tscn",
+      "prefab_sha256": "f88ce6a44087cbb0c363ac42eaab014be11ed092a6e91c12b869b63fdf855a46",
+      "verification": "docs/development/2026-12-30_road_falls.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/street_scour.glb",
+          "runtime_sha256": "09510ca508189a69a8215d5d3d6d5a90a88f851c0e14604de528e75fec4b87fd",
+          "triangles": 948
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/street_scour_lod1.glb",
+          "runtime_sha256": "cd171f0f08fd478bb232f872ce9abd7490cbc6ec1950a7a0f58ec405022381db",
+          "triangles": 800
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/street_scour_lod2.glb",
+          "runtime_sha256": "ea416184358b2130bad3557dff94de98346e8689531744ccaab45621d549e30c",
+          "triangles": 580
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-STREET-SCOUR",
+  "component_plan": "art_source/scenes/submerged_city/v004/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 550,
+  "collision_triangles": 390,
+  "bounds_blender_m": [
+    [
+      -6.0,
+      -23.0,
+      0.0
+    ],
+    [
+      6.0,
+      23.0,
+      1.6797
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v004/component_instances.json"
+}

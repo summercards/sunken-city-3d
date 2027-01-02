@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/round_home/Envelope.scn" id="envelope"]
+[ext_resource type="Script" path="res://src/facilities/round_home_surface.gd" id="surface"]
+[ext_resource type="Script" path="res://src/facilities/round_home.gd" id="home"]
+
+[node name="RoundHome" type="Node3D"]
+script = ExtResource("home")
+metadata/asset_id = "SEA-SCENE-ORF7-ROUND"
+
+[node name="Envelope" parent="." instance=ExtResource("envelope")]
+
+[node name="SurfaceCollision" type="Node3D" parent="."]
+script = ExtResource("surface")

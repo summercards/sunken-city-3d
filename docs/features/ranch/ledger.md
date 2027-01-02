@@ -16,6 +16,10 @@
     "godot/src/facilities/ranch_service.gd",
     "godot/src/facilities/ranch_controller.gd",
     "godot/src/facilities/rooftop_ranch_zone.gd",
+    "godot/src/facilities/round_home.gd",
+    "godot/src/facilities/round_home_surface.gd",
+    "godot/tests/test_round_home.gd",
+    "godot/tools/record_round_home.gd",
     "godot/src/facilities/rooftop_ranch_repair_prompt.gd",
     "godot/src/ui/ranch_panel.gd",
     "godot/tests/test_ranch_life.gd",
@@ -44,6 +48,7 @@
     "godot/src/ui/project_icon.gd"
   ],
   "verification": [
+    "round-home", "visual-round-home", "round-home-bake",
     "season-festivals",
     "visual-four-seasons",
     "ranch-life", "rooftop-ranch", "rooftop-ranch-safety", "journey", "save-reset", "visual-ranch-life-video", "home-projects", "visual-home-projects-video", "canopy", "grove-season", "visual-canopy", "grove-deck"]
@@ -198,3 +203,17 @@
 | 条款 | 实施与验证 |
 |---|---|
 | SEA-RANCH-R31 | SeasonGathering 传入当晚三人，SeasonFeast 交换原席位，TableGesture 挂在 Character 动作端口。回访、取消、换夜均不写角色位置或花园进度。season-festivals 逐夜查九个独立座位和说话动作，visual-four-seasons 检查实景。 |
+
+## 2026-12-27 · 圆形天台与临海平台
+
+承接 SEA-RANCH-R02、R07、R08、R14、R16、R22、R24、R30。圆楼装配升至 v015，保留原八区与五封来信，二十个沉水楼层仅供观赏。新增后廊、独立护栏、十二段船阻和按阶段变化的藤蔓。每期读档直接恢复。十组回归与实机录制见[分期和验收](../../development/2026-12-27_round_home.md)。
+
+## 2026-12-28 · 楼体与天台同心
+
+| 条款 | 实施与核验 |
+|---|---|
+| SEA-RANCH-R32 | v016 取代 v015 的直边前台。圆周按 96 段制作，保留八区修缮。RoundHomeSurface 管理坡面、圆周护栏和船阻，GroveDeck 控制左梯门。圆心与缺砖同位，旧档落脚点跟随新码头。详见[三阶段俯视、八阶段读档与实走](../../development/2026-12-28_round_home.md)。 |
+
+## 2026-12-28 · 窗带、楼板与西侧新泊位
+
+承接 SEA-RANCH-R32。正式装配 v017 采用内凹浅色窗带和分段窗楣，码头、上梯支架和楼板分别连接。五个修缮区域的破损表面独立消退，继续沿用原支撑判定。全楼沿地图西向移 8 米，主泊位、楼顶居民和猫台跟随。旧版在楼内、船停旧泊点的存档按新位置恢复。参见[制作与验证](../../development/2026-12-28_round_home_structure.md)。

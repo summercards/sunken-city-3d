@@ -59,13 +59,13 @@ func center() -> Vector3:
 	return (_cats[0].position+_cats[1].position)*.5+Vector3.UP*.34
 
 func shot_target() -> Vector3:
-	return center() - Vector3.UP*.055
+	return transform * (center() - Vector3.UP*.055)
 
 func shot_eye() -> Vector3:
 	var pan := smoothstep(1.15,4.48,_time)
 	var step := smoothstep(7.09,9.49,_time)
 	var moving := Vector3(-1.93*cos(pan*1.36),1.18+.93*pan,4.32*sin(pan*1.73-.5))
-	return center()+moving.lerp(Vector3(.28,.51,2.49),step)
+	return transform * (center()+moving.lerp(Vector3(.28,.51,2.49),step))
 
 func _piece(parent: Node3D, id: String, geo: Geometry) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()

@@ -1,0 +1,49 @@
+{
+  "asset_id": "SEA-BUILDING-COURTYARD-HOUSE",
+  "name": "海心四合院小楼",
+  "domain": "scenes",
+  "version": "v005",
+  "stage": "runtime_prefab_verified",
+  "source": "art_source/scenes/courtyard_house/v005/house_v5.blend",
+  "source_sha256": "228ee76421c198651af517816efc360b0241edf5958425fdb70830833b3efd9a",
+  "manifest": "art_source/scenes/courtyard_house/v005/asset_manifest.json",
+  "runtime_path": "godot/assets/models/courtyard_house/courtyard.scn",
+  "runtime_sha256": "e2eb4bbc16308f5ae54dda02bb889d14452bd81c305fb6811f7bb3e36581827f",
+  "prefab": "godot/scenes/buildables/courtyard_house.tscn",
+  "prefab_sha256": "93585f930052b8402e1ce4cf38206f70aebe8ec40a6b1a049603e0503a92ed3b",
+  "license": "project_authored_geometry_ai_atlas_review_pending",
+  "consumer_features": [
+    "SEA-BUILDING"
+  ],
+  "verification": "docs/development/2026-12-27_courtyard_uv.md",
+  "water_layer": "surface",
+  "water_layer_role": "entity",
+  "building_class": "above_water",
+  "note": "V5 修正格扇、桌椅和楼梯木纹及扶手分色。主体 25 × 25 m，阻挡及灯位沿用 V4。隔离 Main 已验，整屋委托未接入。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-BUILDING-COURTYARD-HOUSE",
+  "parts": 165,
+  "actor_shapes": 178,
+  "screen": {
+    "leaves": 3,
+    "wood_depth_m": 0.0875,
+    "game_face_clearance_m": 0.18
+  },
+  "lamps": {
+    "outdoor": 7,
+    "bedside": 2,
+    "on_inclusive": 18,
+    "off_exclusive": 6
+  },
+  "previous_manifest": "art_source/scenes/courtyard_house/v004/asset_manifest.json",
+  "span_m": [
+    25,
+    25
+  ],
+  "scale_from_v3": 1.25,
+  "atlas": {
+    "size": 1024,
+    "packed": true,
+    "base_color_sha256": "6e901902b6590600a4d470d52e8f72adbdc594f5ba3806f705d694948e94f05c",
+    "stair_trim": "wood tile x=176..255"
+  }
+}

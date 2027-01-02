@@ -5,6 +5,10 @@ signal repair_finished(area: StringName)
 
 const LAYOUT := preload("res://scenes/components/facilities/rooftop_ranch/v012/repair_layout.json")
 const ConstructionAnimation := preload("res://src/building/construction_animation.gd")
+# The v012 rectangular rails would seal the v016 promenade. The five
+# tracks that straightened damaged sections have no remaining targets.
+const RETIRED_RAILS := ["Rail_Section_009_090", "Rail_Section_011_094", "Rail_Section_012_096",
+	"Rail_Section_014_100", "Rail_Section_015_102"]
 const CONSTRUCTION := &"construction"
 const ACTOR_SOLID := 8192
 const FPS := 30.0
@@ -38,6 +42,13 @@ func _ready() -> void:
 		var end := int(window[1])
 		clip.length = (end - start) / FPS
 		clip.step = 1.0 / FPS
+		# A cracked screed conceals the displaced tiles until the upward
+		# stroke brings the new surface level. Support remains clip-owned.
+		var fracture: Node3D = $Models/RoundHome.fractured_floor(area)
+		if fracture != null:
+			var remove := _discrete(clip, NodePath(str(get_path_to(fracture)) + ":visible"))
+			clip.track_insert_key(remove, 0.0, true)
+			clip.track_insert_key(remove, 13.0 / FPS, false)
 		var growth := _ruin_growth(area)
 		if growth != null:
 			var clear := _discrete(clip, NodePath(str(get_path_to(growth)) + ":visible"))
@@ -45,18 +56,27 @@ func _ready() -> void:
 			clip.track_insert_key(clear, minf(7.0 / FPS, clip.length), false)
 		var parts: Array[Node3D] = []
 		for part: Dictionary in LAYOUT.data.placements:
-			if part.area != area:
+			if part.area != area or part.node in RETIRED_RAILS:
 				continue
 			var node := get_node(NodePath("Models/" + part.node)) as Node3D
 			parts.append(node)
-			# A damaged tile can be visible without offering any support.
+			# Store the ruin pose before the original visibility tracks take
+			# over. Do not overwrite the grove's missing-brick Visual child.
+			if fracture != null and str(part.key).begins_with("deck_"):
+				node.hide()
+			elif fracture != null and part.key == "rubble":
+				# Old freestanding debris is replaced by fragments on the broken face.
+				node.get_node("Visual").hide()
 			var body := node.get_node_or_null("Solid") as StaticBody3D
 			_damaged[node] = {"pose": node.transform, "visible": node.visible,
 				"layer": body.collision_layer if body != null else 0}
 			if area == CONSTRUCTION:
 				_add_construction(clip, node, part.states, start)
 				continue
-			_add_tracks(clip, node, part.states, start)
+			var reveal := 0.0
+			if fracture != null and str(part.key).begins_with("deck_"):
+				reveal = 9.0 / FPS
+			_add_tracks(clip, node, part.states, start, reveal)
 			# Solids on installed pieces join the roof when the clip completes.
 			# Clearing debris leaves its own solid in place until it disappears.
 			if not part.states.back()[4]:
@@ -136,6 +156,26 @@ func _state_pose(state: Array) -> Transform3D:
 	var s: Array = state[3]
 	return Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized())
 		.scaled_local(Vector3(s[0], s[1], s[2])), Vector3(p[0], p[1], p[2]))
+
+## The v016 roof overlaps the new one, so checking support alone can leave
+## a player ashore with the boat eight metres away from the boarding trigger.
+## Match the former berth only. A freely sailing boat never enters this branch.
+func relocate_v016(data: Dictionary) -> Dictionary:
+	if int(data.get("mode", 1)) != 0 or data.get("landing", "main") != "main":
+		return data
+	var boat: Array = data.get("boat", [])
+	var feet: Array = data.get("player", [])
+	if boat.size() != 4 or feet.size() != 3:
+		return data
+	var park := landing_point("main").get_node("BoatPark") as Marker3D
+	var shift := global_position - Vector3(-76.98195, -79.10853, 6.712494)
+	var previous := park.global_position - shift
+	if Vector2(boat[0], boat[2]).distance_to(Vector2(previous.x, previous.z)) > 0.05:
+		return data
+	var moved := data.duplicate()
+	moved.boat = [park.global_position.x, boat[1], park.global_position.z, park.global_rotation.y]
+	moved.player = [feet[0] + shift.x, feet[1] + shift.y, feet[2] + shift.z]
+	return moved
 
 ## Snapshot validation precedes restoration. Test only the candidate's settled
 ## deck triangles; the actor capsule is checked again after applying the save.
@@ -284,6 +324,7 @@ func _finish_repair(area: StringName) -> void:
 	repair_finished.emit(area)
 
 func _update_walk_surface() -> void:
+	$Models/RoundHome.restore_shell(_done)
 	var faces := PackedVector3Array()
 	for floor in _floors:
 		var body := floor.get_parent() as StaticBody3D
@@ -297,11 +338,12 @@ func _update_walk_surface() -> void:
 				and p.x < -7.0 and p.z < 0.1:
 			continue
 		var pose := _ground.global_transform.affine_inverse() * floor.global_transform
-		for point in (floor.shape as ConcavePolygonShape3D).get_faces():
-			faces.append(pose * point)
+		var surface: PackedVector3Array = floor.get_meta("walk_faces") if floor.has_meta("walk_faces") \
+				else (floor.shape as ConcavePolygonShape3D).get_faces()
+		faces.append_array(pose * surface)
 	_ground.surface_triangles = faces
 
-func _add_tracks(clip: Animation, node: Node3D, states: Array, start: int) -> void:
+func _add_tracks(clip: Animation, node: Node3D, states: Array, start: int, reveal: float) -> void:
 	var path := str(get_path_to(node))
 	var movement := clip.add_track(Animation.TYPE_POSITION_3D)
 	var rotation := clip.add_track(Animation.TYPE_ROTATION_3D)
@@ -318,7 +360,9 @@ func _add_tracks(clip: Animation, node: Node3D, states: Array, start: int) -> vo
 		var time := maxf((frame - start) / FPS, 0.0)
 		_transform_keys(clip, movement, rotation, sizing, time, state)
 		if previous.is_empty() or state[4] != previous[4]:
-			clip.track_insert_key(visibility, time, state[4])
+			if previous.is_empty() and reveal > 0.0:
+				clip.track_insert_key(visibility, 0.0, false)
+			clip.track_insert_key(visibility, maxf(time, reveal), state[4])
 		previous = state
 
 func _discrete(clip: Animation, path: NodePath) -> int:

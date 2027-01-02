@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-PARKING",
+  "name": "科研区螺旋停车楼",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/e1_parking.blend",
+  "source_sha256": "cde4dfbaef72ce41c3e681008bbf478648c9fa3dcb3f39335e557267b277dae7",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_parking.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_parking.glb",
+  "runtime_sha256": "9a632930637e6bcb71e053fa8e61d78b4ee5d572883212a44cf9d05edc94ae33",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_parking.tscn",
+  "prefab_sha256": "bc0e3105e39f1f351c387b8cdff669116b17b7961ad62fb3587613af8db3c417",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_parking",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-PARKING",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 14340,
+  "bounds_blender_m": [
+    [
+      -16.135,
+      -23.66,
+      0.0
+    ],
+    [
+      16.135,
+      25.035,
+      16.0
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

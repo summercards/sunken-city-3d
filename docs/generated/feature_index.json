@@ -816,7 +816,25 @@
         "godot/src/diving/outer_reef_landscape.gd",
         "godot/scenes/underwater/sunroom_region.tscn",
         "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
-        "godot/shaders/tideward.gdshader"
+        "godot/shaders/tideward.gdshader",
+        "godot/src/diving/submerged_city_life.gd",
+        "godot/tools/review_city_levels.gd",
+        "godot/scenes/underwater/offshore/w1.tscn",
+        "godot/scenes/underwater/offshore/s1.tscn",
+        "godot/scenes/underwater/offshore/e1.tscn",
+        "godot/scenes/underwater/offshore/n1.tscn",
+        "godot/src/diving/submerged_city_lod.gd",
+        "godot/shaders/submerged_city_water.gdshader",
+        "godot/src/diving/underwater_optics.gd",
+        "godot/src/diving/offshore_region.gd",
+        "godot/src/diving/submerged_city_region.gd",
+        "godot/src/diving/submerged_city_gardens.gd",
+        "godot/src/diving/seaweed_patch.gd",
+        "godot/src/diving/submerged_city_waterlife.gd",
+        "godot/shaders/coastal_plankton.gdshader",
+        "godot/tools/check_city_waterlife.gd",
+        "godot/tools/check_city_gardens.gd",
+        "godot/src/diving/submerged_city_floor.gd"
       ],
       "verification": [
         "seabed-materials",
@@ -860,7 +878,9 @@
         "visual-sand-match",
         "visual-seabed-polish-video",
         "home-seabed-keepsakes",
-        "visual-sunroom-600m"
+        "visual-sunroom-600m",
+        "submerged-city",
+        "visual-submerged-city"
       ]
     },
     {
@@ -1362,6 +1382,10 @@
         "godot/src/facilities/ranch_service.gd",
         "godot/src/facilities/ranch_controller.gd",
         "godot/src/facilities/rooftop_ranch_zone.gd",
+        "godot/src/facilities/round_home.gd",
+        "godot/src/facilities/round_home_surface.gd",
+        "godot/tests/test_round_home.gd",
+        "godot/tools/record_round_home.gd",
         "godot/src/facilities/rooftop_ranch_repair_prompt.gd",
         "godot/src/ui/ranch_panel.gd",
         "godot/tests/test_ranch_life.gd",
@@ -1392,6 +1416,9 @@
         "godot/src/facilities/festival_garlands.gd"
       ],
       "verification": [
+        "round-home",
+        "visual-round-home",
+        "round-home-bake",
         "season-festivals",
         "visual-four-seasons",
         "ranch-life",
@@ -1752,7 +1779,28 @@
         "art_source/tideward/variants.py",
         "art_source/tideward/build.py",
         "godot/scenes/underwater/sunroom_region.tscn",
-        "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn"
+        "godot/scenes/underwater/sunroom_region/outer_city_layout.tscn",
+        "art_source/scenes/submerged_city/v001/build.py",
+        "art_source/scenes/submerged_city/v001/audit.py",
+        "art_source/scenes/submerged_city/v001/component_plan.json",
+        "art_source/scenes/submerged_city/v001/component_instances.json",
+        "art_source/scenes/submerged_city/v001/assemble.py",
+        "godot/shaders/submerged_city.gdshader",
+        "art_source/scenes/submerged_city/v002/build.py",
+        "art_source/scenes/submerged_city/v002/audit.py",
+        "art_source/scenes/submerged_city/v002/assemble.py",
+        "art_source/scenes/submerged_city/v002/component_plan.json",
+        "art_source/scenes/submerged_city/v002/render.py",
+        "art_source/scenes/submerged_city/v002/asset_manifest.json",
+        "godot/assets/materials/underwater_environment.tres",
+        "godot/shaders/uw_direct_sun.gdshaderinc",
+        "godot/shaders/uw_water_color.gdshaderinc",
+        "godot/shaders/tideward.gdshader",
+        "godot/src/diving/submerged_city_gardens.gd",
+        "godot/src/diving/submerged_city_region.gd",
+        "godot/src/diving/outer_reef_landscape.gd",
+        "godot/src/diving/seaweed_patch.gd",
+        "godot/tools/review_city_levels.gd"
       ],
       "verification": [
         "building-construction",
@@ -1790,7 +1838,11 @@
         "visual-tide-post-video",
         "sunroom-ambience",
         "sunroom-collision",
-        "visual-sunroom-600m"
+        "visual-sunroom-600m",
+        "submerged-city",
+        "visual-submerged-city",
+        "offshore-grid",
+        "dive-maps"
       ]
     },
     {

@@ -1,0 +1,48 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-SEAT",
+  "name": "滨海长椅",
+  "domain": "scenes",
+  "version": "v001",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v001/components/w1_seat.blend",
+  "source_sha256": "04b8006afad3e4ed7184f135b1252b4f0698166bb3898cbe9113d1288b81eab6",
+  "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_seat.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_seat.glb",
+  "runtime_sha256": "f3fbb5ad82a2759b4e6221c06fbee6c87a142716b9e63b33ec1eee0a7e2ebc28",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_seat.tscn",
+  "prefab_sha256": "625953c53a7f0004a067f95b3843565d5c3d068dd424da845f196ce193ed9c6a",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_seat",
+  "note": "W1、S1、E1、N1 独立潜水关卡。组件仅供潜水场景使用。",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-SEAT",
+  "component_plan": "art_source/scenes/submerged_city/v001/component_plan.json",
+  "origin": "local site datum, metres",
+  "front_axis": "-Y (Blender), +Z (Godot)",
+  "material_roles": [
+    "SEA_Matte"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 408,
+  "bounds_blender_m": [
+    [
+      -1.63,
+      -0.645,
+      0.0
+    ],
+    [
+      1.63,
+      0.5826,
+      1.6658
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v001/component_instances.json"
+}

@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode diffuse_lambert, specular_schlick_ggx, cull_disabled, depth_draw_opaque;
 #include "res://shaders/uw_common.gdshaderinc"
+#include "res://shaders/coastal_foliage.gdshaderinc"
+uniform float coastal_wash : hint_range(0.0, 1.0) = 0.0;
 
 varying float rock;
 void vertex() {
@@ -15,6 +17,9 @@ void vertex() {
 	VERTEX=(inverse(MODEL_MATRIX)*vec4(v_world,1.)).xyz;
 	v_normal_w=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 	v_color=COLOR;
+	if (coastal_wash > 0.0 && rock < 0.5) {
+		v_color.rgb = coastal_foliage(v_color.rgb, INSTANCE_CUSTOM.y, coastal_wash);
+	}
 	v_color.rgb*=mix(.52,1.14,smoothstep(0.,.44,h))*mix(.91,1.09,INSTANCE_CUSTOM.z);
 	v_view_depth=-(MODELVIEW_MATRIX*vec4(VERTEX,1.)).z;
 }

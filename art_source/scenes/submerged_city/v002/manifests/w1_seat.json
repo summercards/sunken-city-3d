@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-SEAT",
+  "name": "滨海长椅",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/w1_seat.blend",
+  "source_sha256": "773c2a217d1f45348b266d1d0f2098c9a7399a15cbff54377c56968595b4fd71",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_seat.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_seat.glb",
+  "runtime_sha256": "4eb6f1118aac22500c89a0345da6c5a84ce1a400a8c5dd333267c54cabfa042d",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_seat.tscn",
+  "prefab_sha256": "d41ef4a1fa64df07f0e052a005f7ab86f4bd25aa21ef5ac13a5b9842cd7d386b",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_seat",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/w1_seat.blend",
+      "source_sha256": "04b8006afad3e4ed7184f135b1252b4f0698166bb3898cbe9113d1288b81eab6",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_seat.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_seat.glb",
+      "runtime_sha256": "f3fbb5ad82a2759b4e6221c06fbee6c87a142716b9e63b33ec1eee0a7e2ebc28",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_seat.tscn",
+      "prefab_sha256": "625953c53a7f0004a067f95b3843565d5c3d068dd424da845f196ce193ed9c6a",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/w1_seat.glb",
+      "runtime_sha256": "4eb6f1118aac22500c89a0345da6c5a84ce1a400a8c5dd333267c54cabfa042d",
+      "triangles": 632
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/w1_seat_lod1.glb",
+      "runtime_sha256": "343d13bd53abe267b06b4c9e0a1d3397b61a4a3cf514cc18ad510b7d8264499a",
+      "triangles": 216
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/w1_seat_lod2.glb",
+      "runtime_sha256": "3106fe9cfdbd820b689eab09d09e6ca1a42b6c7088f42290f6939fccc08dc207",
+      "triangles": 120
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-SEAT",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 632,
+  "bounds_blender_m": [
+    [
+      -1.63,
+      -0.6138,
+      0.0
+    ],
+    [
+      1.63,
+      0.6138,
+      1.6658
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

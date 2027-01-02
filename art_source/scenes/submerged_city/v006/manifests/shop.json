@@ -1,0 +1,159 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-SHOP",
+  "name": "社区店铺",
+  "domain": "scenes",
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v006/components/shop.blend",
+  "source_sha256": "34c7cef8001be67fbbb54a80032a028331b2573e86848baaa03ca42c0660b57c",
+  "manifest": "art_source/scenes/submerged_city/v006/manifests/shop.json",
+  "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+  "runtime_sha256": "a23dec112ae7068f04f6c5678b5023408c7d19fd7107720c345d5698f0440c75",
+  "prefab": "godot/scenes/underwater/submerged_city/shop.tscn",
+  "prefab_sha256": "f64cc7f88520b19b3f8237a47294b3eb9a56de3969909b22a0e6579c31d88ce2",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_coastal_native.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "shop",
+  "note": "楼体去除临时叶片与叠盘。近海四区定点复用正式海草与草甸，撤除随机墙贴。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/shop.blend",
+      "source_sha256": "2584f94083a3ce565d2ad5ace3f5df76200e3785f8fcb17a9797dca7492d56de",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/shop.json",
+      "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+      "runtime_sha256": "750c92a91dc62c193e4b0f1917375ea1e405dc095a2dbf3c2fe49d8cd445cb9d",
+      "prefab": "godot/scenes/underwater/submerged_city/shop.tscn",
+      "prefab_sha256": "83bc691ef9188b504729c59ef6eb187a99ad4b0ab49832633ee13e7731173647",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/shop.blend",
+      "source_sha256": "333258f289a85927b3c49d26791cc247a7d70e324f4315dc2e5880d053b98765",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/shop.json",
+      "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+      "runtime_sha256": "34bac1946f9f7458ddbfd1385985ec761fb2e7a7e37213c5828d794c95bef3cd",
+      "prefab": "godot/scenes/underwater/submerged_city/shop.tscn",
+      "prefab_sha256": "9f27aa3e7316a5ceb5ea908cf0d66b886f7bb48513f5ca36c87bad57120ac365",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+          "runtime_sha256": "34bac1946f9f7458ddbfd1385985ec761fb2e7a7e37213c5828d794c95bef3cd",
+          "triangles": 5004
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/shop_lod1.glb",
+          "runtime_sha256": "7da8659c869f72331a842a8a844cc10cb2f38accc3021520fd28feef1aefb788",
+          "triangles": 1244
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/shop_lod2.glb",
+          "runtime_sha256": "92fa957b20eabd7822b104534b821f311182e99c57f8beb946219035228be413",
+          "triangles": 456
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    },
+    {
+      "version": "v005",
+      "source": "art_source/scenes/submerged_city/v005/components/shop.blend",
+      "source_sha256": "3d05dc590c92b393cdcf31881af9b4c87da374f2afb458bea383b69ed9c85776",
+      "manifest": "art_source/scenes/submerged_city/v005/manifests/shop.json",
+      "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+      "runtime_sha256": "cd9eb7f6c43059389a387ab7b3ab8121a468b48eda217136db56ab649623c7cb",
+      "prefab": "godot/scenes/underwater/submerged_city/shop.tscn",
+      "prefab_sha256": "f64cc7f88520b19b3f8237a47294b3eb9a56de3969909b22a0e6579c31d88ce2",
+      "verification": "docs/development/2026-12-30_city_polish.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+          "runtime_sha256": "cd9eb7f6c43059389a387ab7b3ab8121a468b48eda217136db56ab649623c7cb",
+          "triangles": 2144
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/shop_lod1.glb",
+          "runtime_sha256": "1985d2c354ee3619fae6669984e43f4da679cd5a8f094c87935c191f4e5d603a",
+          "triangles": 1252
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/shop_lod2.glb",
+          "runtime_sha256": "d793ccf01cf14a5446bc96698682ebb450a7cbc627ae88bf695c522ac17f537b",
+          "triangles": 468
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/shop.glb",
+      "runtime_sha256": "a23dec112ae7068f04f6c5678b5023408c7d19fd7107720c345d5698f0440c75",
+      "triangles": 1696
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/shop_lod1.glb",
+      "runtime_sha256": "3696f1eaceb57922b4aa4988f47f9485ed59fca0c87f2b960fa1d7d6deb7f1b5",
+      "triangles": 1072
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/shop_lod2.glb",
+      "runtime_sha256": "d793ccf01cf14a5446bc96698682ebb450a7cbc627ae88bf695c522ac17f537b",
+      "triangles": 468
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-SHOP",
+  "component_plan": "art_source/scenes/submerged_city/v006/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 1696,
+  "collision_triangles": 188,
+  "bounds_blender_m": [
+    [
+      -8.0,
+      -6.175,
+      0.0
+    ],
+    [
+      8.0,
+      6.175,
+      9.0
+    ]
+  ]
+}

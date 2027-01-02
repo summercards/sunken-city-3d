@@ -1,0 +1,159 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-W1-SLIP",
+  "name": "西岸倾斜塔楼",
+  "domain": "scenes",
+  "version": "v006",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v006/components/w1_slip.blend",
+  "source_sha256": "3902dccb938745364ad656b17c8f20839c31daf3809103ec2abf9eb04ed9af0e",
+  "manifest": "art_source/scenes/submerged_city/v006/manifests/w1_slip.json",
+  "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+  "runtime_sha256": "82141e77bd4a1508d413f3326d13ee5e4ecc9cbe1a2a07e9f71c9a0adef553cf",
+  "prefab": "godot/scenes/underwater/submerged_city/w1_slip.tscn",
+  "prefab_sha256": "2302fa1976c9aadf163d2c25a1bba84a2b299042e65808a115219d745f40739b",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_coastal_native.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "w1_slip",
+  "note": "楼体去除临时叶片与叠盘。近海四区定点复用正式海草与草甸，撤除随机墙贴。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/w1_slip.blend",
+      "source_sha256": "8baca5adddaf487330d30c5baeadf14722db978e71fbfb1e8a4eede225cfb9f2",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/w1_slip.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+      "runtime_sha256": "11691927835f1103bafd9c5be61efcf263273650d3d5671ece488a506c89586d",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_slip.tscn",
+      "prefab_sha256": "2a4850eba22aaab6615ed7be26a5202f851a093c450416a99ae8ca678660aa12",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/w1_slip.blend",
+      "source_sha256": "2c2d69072454fb1f4d035577436ed7de73bfca8de3b1372e522d61e5b9c5f077",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/w1_slip.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+      "runtime_sha256": "dd178a3febc5ea8f25099054c6d340c1257e179a29843c0d4fa1e984be36bf48",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_slip.tscn",
+      "prefab_sha256": "94c0c926049bbe82516e7aeaf7e80477040076989b124b0c7368f557d02d8293",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+          "runtime_sha256": "dd178a3febc5ea8f25099054c6d340c1257e179a29843c0d4fa1e984be36bf48",
+          "triangles": 41568
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/w1_slip_lod1.glb",
+          "runtime_sha256": "697de4433385e6853d79fc3c9dd59769cb53a32ffb01d8a7bcd638d3ea0df82b",
+          "triangles": 9128
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/w1_slip_lod2.glb",
+          "runtime_sha256": "f531d97e0230287c2cb2e94859d64ae2092796dca2f6d09bb1b34bbec08dcbd0",
+          "triangles": 6500
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    },
+    {
+      "version": "v005",
+      "source": "art_source/scenes/submerged_city/v005/components/w1_slip.blend",
+      "source_sha256": "f97af7baba256c00c1db96f5d49acc584e21a4c03044efee117c8252ddba383a",
+      "manifest": "art_source/scenes/submerged_city/v005/manifests/w1_slip.json",
+      "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+      "runtime_sha256": "57634a6be9db4cbf6461efeaedc67638cb6d1a87421c896e3202c4b3fabf73bd",
+      "prefab": "godot/scenes/underwater/submerged_city/w1_slip.tscn",
+      "prefab_sha256": "2302fa1976c9aadf163d2c25a1bba84a2b299042e65808a115219d745f40739b",
+      "verification": "docs/development/2026-12-30_city_polish.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+          "runtime_sha256": "57634a6be9db4cbf6461efeaedc67638cb6d1a87421c896e3202c4b3fabf73bd",
+          "triangles": 14332
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/w1_slip_lod1.glb",
+          "runtime_sha256": "91251374727c78356bc7ab6d0a9f71278929c3d2630b878a2d481e2c8b674eec",
+          "triangles": 6584
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/w1_slip_lod2.glb",
+          "runtime_sha256": "de9ae2bcd61d0b8d02304d5d4b0cd494aa658f7b0979b5f0f87c8e50b3eab942",
+          "triangles": 5084
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/w1_slip.glb",
+      "runtime_sha256": "82141e77bd4a1508d413f3326d13ee5e4ecc9cbe1a2a07e9f71c9a0adef553cf",
+      "triangles": 12792
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/w1_slip_lod1.glb",
+      "runtime_sha256": "80d6087c9e48ddf59dc75a912482e177c1194d9c82747ccf292abc81cd7956d8",
+      "triangles": 5924
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/w1_slip_lod2.glb",
+      "runtime_sha256": "de9ae2bcd61d0b8d02304d5d4b0cd494aa658f7b0979b5f0f87c8e50b3eab942",
+      "triangles": 5084
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-W1-SLIP",
+  "component_plan": "art_source/scenes/submerged_city/v006/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 12792,
+  "collision_triangles": 4932,
+  "bounds_blender_m": [
+    [
+      -10.22,
+      -9.955,
+      0.0
+    ],
+    [
+      10.22,
+      9.955,
+      63.87
+    ]
+  ]
+}

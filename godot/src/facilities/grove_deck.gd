@@ -3,7 +3,11 @@ extends Node3D
 ## One flight to the refuge and one to the sea. No new boat landing.
 const Timber := preload("res://src/workshop/mesh_builder.gd")
 const Plant := preload("res://src/facilities/grove_geometry.gd")
-const TOP := .36 # west terrace stands proud of the central paving
+const TOP := 0.0
+const CENTER := Vector3(-1.075,0,-1.145)
+const ANGLE := -37.5 * PI / 180.0
+const RUN := -19.5 * PI / 180.0
+const ENTRY := Vector3(-14.95,0,6.87)
 const MID := -1.58
 const LOW := -3.12
 const SEA := -3.34
@@ -20,10 +24,20 @@ var _mat := {}
 var _flowers: MeshInstance3D
 var _grass: MeshInstance3D
 
+# The stair turns 18 degrees at its head to hug the arc. Every attachment,
+# including the animals, takes the same local frame as the walking surfaces.
+static func pose() -> Transform3D:
+	var basis := Basis(Vector3.UP,RUN)
+	return Transform3D(basis,CENTER+Vector3.BACK.rotated(Vector3.UP,ANGLE)*22.85-basis*ENTRY)
+
+static func head(offset: float, radius := 21.17) -> Vector3:
+	return pose().affine_inverse()*(CENTER+Vector3(offset,TOP,radius).rotated(Vector3.UP,ANGLE))
+
 func configure(zone: Node3D) -> void:
 	name = "SeaTerrace"
 	_zone = zone
-	_gate = zone.get_node("Models/Rail_Section_067")
+	_gate = zone.get_node("Models/WestGate")
+	transform = pose()
 	hide()
 	_body.collision_layer = 0
 	_body.collision_mask = 0
@@ -34,6 +48,11 @@ func configure(zone: Node3D) -> void:
 	_hull.collision_mask = 0
 	add_child(_hull)
 	# Keep the footprint available for preflight when loading a newer save.
+	var a := head(-1.55)
+	var b := head(1.55)
+	var c := Vector3(-13.4,TOP,6.78)
+	var d := Vector3(-16.5,TOP,6.78)
+	_faces.append_array(PackedVector3Array([a,b,d,b,c,d]))
 	_surface(-16.55,-14.8,6.78,11.35,TOP,TOP)
 	_surface(-14.8,-13.35,6.78,8.81,TOP,TOP)
 	_surface(-14.8,-12,8.81,11.35,TOP,MID)
@@ -91,20 +110,44 @@ func _surface(left: float, right: float, back: float, front: float, start: float
 	var b := Vector3(right,finish,front)
 	_faces.append_array(PackedVector3Array([a,b,Vector3(left,start,front),a,Vector3(right,finish,back),b]))
 
-func _box(body: StaticBody3D, p: Vector3, size: Vector3, roll := 0.0) -> void:
+func _box(body: StaticBody3D, p: Vector3, size: Vector3, roll := 0.0, yaw := 0.0) -> void:
 	var node := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = size
 	node.shape = shape
 	node.position = p
 	node.rotation.z = roll
+	node.rotation.y = yaw
 	body.add_child(node)
 
-func _board(p: Vector3, size: Vector3, color := "timber", roll := 0.0) -> void:
+func _board(p: Vector3, size: Vector3, color := "timber", roll := 0.0, yaw := 0.0) -> void:
 	var key := str(size)+color
 	if not _stock.has(key):
 		_stock[key] = Timber.rounded_box(size,.021,1,color,0,_mat).mesh
-	_parts.append_from(_stock[key],0,Transform3D(Basis(Vector3.BACK,roll),p))
+	_parts.append_from(_stock[key],0,Transform3D(Basis(Vector3.UP,yaw)*Basis(Vector3.BACK,roll),p))
+
+func _bridge() -> void:
+	# Fan narrow boards between the radial opening and the skewed shore flight.
+	var left := head(-1.55)
+	var right := head(1.55)
+	var end_left := Vector3(-16.5,TOP,6.78)
+	var end_right := Vector3(-13.4,TOP,6.78)
+	for i in 12:
+		var t := (i+.5)/12.
+		var a := left.lerp(right,t)
+		var b := end_left.lerp(end_right,t)
+		var axis := b-a
+		_board((a+b)*.5-Vector3.UP*.076,Vector3(axis.length()+.041,.15,.256),
+			"timber" if i%3 else "slab",0,-atan2(axis.z,axis.x))
+	for side: float in [-1.,1.]:
+		var a := head(side*1.55,21.0)
+		var b := Vector3(ENTRY.x+side*1.55,TOP,6.78)
+		var axis := b-a
+		var yaw := -atan2(axis.z,axis.x)
+		_box(_body,(a+b)*.5+Vector3.UP*.4,Vector3(axis.length()+.06,.84,.14),0,yaw)
+		for height: float in [.29,.69]:
+			_board((a+b)*.5+Vector3.UP*height,Vector3(axis.length()+.035,.096,.12),"timber_dark",0,yaw)
+		_board(a+Vector3.UP*.36,Vector3(.13,.86,.13),"plant_stem")
 
 func _platform(x: float, end: float, y: float, z: float, far: float, count: int) -> void:
 	var pitch := (end-x)/count
@@ -175,6 +218,7 @@ func _refuge() -> void:
 
 func _build() -> void:
 	_parts.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_bridge()
 	_platform(-16.55,-14.8,TOP,6.78,11.35,3)
 	_platform(-14.8,-13.35,TOP,6.78,8.81,3)
 	_platform(-12,-5.2,MID,7.05,11.35,12)

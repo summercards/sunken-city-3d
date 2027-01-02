@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-S1-SIGNAL",
+  "name": "悬臂交通灯",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/s1_signal.blend",
+  "source_sha256": "782ef61bdae46f4b4173f7a358ff3fd5cb333602a7146a0a53cc59910f4377d9",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/s1_signal.json",
+  "runtime_path": "godot/assets/models/submerged_city/s1_signal.glb",
+  "runtime_sha256": "87c4d2f68193a85f44cc2fd1c4a1d393384b956975bc715f4af053db1f96c36d",
+  "prefab": "godot/scenes/underwater/submerged_city/s1_signal.tscn",
+  "prefab_sha256": "6ac803611eb8c30871c2ac25974d5cec45410231012e0153a5936512f2ecdd34",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "s1_signal",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/s1_signal.blend",
+      "source_sha256": "1e43c03c9799a1518dc474ab2cecf70a218c1d0baaa893c2a081ebcede53cc88",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/s1_signal.json",
+      "runtime_path": "godot/assets/models/submerged_city/s1_signal.glb",
+      "runtime_sha256": "4d4df943634bc81b047f3d42adcaa0b8327ae630fb782c5a130837d67ba48a48",
+      "prefab": "godot/scenes/underwater/submerged_city/s1_signal.tscn",
+      "prefab_sha256": "9e183be6b292992fa4f5b2c1fb6a68d46163bb2598e2b9f1bd23e89d0ea203be",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/s1_signal.glb",
+      "runtime_sha256": "87c4d2f68193a85f44cc2fd1c4a1d393384b956975bc715f4af053db1f96c36d",
+      "triangles": 644
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/s1_signal_lod1.glb",
+      "runtime_sha256": "8adfe254798843eccf262f2f1cb33eb4ed14e15583035a5adde3cdc9bb3866d9",
+      "triangles": 332
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/s1_signal_lod2.glb",
+      "runtime_sha256": "5ba81d1ef2d101edca48049c8655401ea55e18c3c7c53a1b7ed9f2f7b7a58fe4",
+      "triangles": 188
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-S1-SIGNAL",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 644,
+  "bounds_blender_m": [
+    [
+      -3.365,
+      -0.471,
+      0.0
+    ],
+    [
+      3.365,
+      0.471,
+      7.76
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}

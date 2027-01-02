@@ -1,0 +1,125 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-E1-AVENUE",
+  "name": "科研环路与自行车道",
+  "domain": "scenes",
+  "version": "v003",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v003/components/e1_avenue.blend",
+  "source_sha256": "ca66461f993affdfa9687b563b049ed0476b9749482c95431ae4ff653864ba4c",
+  "manifest": "art_source/scenes/submerged_city/v003/manifests/e1_avenue.json",
+  "runtime_path": "godot/assets/models/submerged_city/e1_avenue.glb",
+  "runtime_sha256": "804e3fa27af352ba6b3273c04a831263f4e8922e86f2f5112f7bc4a2458fb03e",
+  "prefab": "godot/scenes/underwater/submerged_city/e1_avenue.tscn",
+  "prefab_sha256": "0888d6f9d4fd918281610160d4a80db9c65cce65e4d2fa9a888928e7458615a7",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-30_road_falls.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "e1_avenue",
+  "note": "近海潜图路面塌陷、斜搭断板和大块废墟，三档模型共用固定碰撞。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/e1_avenue.blend",
+      "source_sha256": "04e0e2900133769a054ab60e29753a06211b3d8a18649097650c6a816b907176",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/e1_avenue.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_avenue.glb",
+      "runtime_sha256": "fd921f7849450d039a47933d1da790f58c81d0ce96abb7c135c4d8aad28f1e68",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_avenue.tscn",
+      "prefab_sha256": "560113986a5fb60e36daacda2917435084a4e737d0a62330e6244f8fa3261ce3",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    },
+    {
+      "version": "v002",
+      "source": "art_source/scenes/submerged_city/v002/components/e1_avenue.blend",
+      "source_sha256": "ff830509abd80c1a6ef599054f271e10bc9903683fc884903d79ca38fdde13fd",
+      "manifest": "art_source/scenes/submerged_city/v002/manifests/e1_avenue.json",
+      "runtime_path": "godot/assets/models/submerged_city/e1_avenue.glb",
+      "runtime_sha256": "7176b048fbeb34cadb005136653f71856f61484c3ed0dc28fdce403eb7116ebe",
+      "prefab": "godot/scenes/underwater/submerged_city/e1_avenue.tscn",
+      "prefab_sha256": "31685f34225d3a3d219a2a838adbdd6bd4f4cdf491f469b9e7b7c220e677db8e",
+      "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+      "lods": [
+        {
+          "level": 0,
+          "runtime_path": "godot/assets/models/submerged_city/e1_avenue.glb",
+          "runtime_sha256": "7176b048fbeb34cadb005136653f71856f61484c3ed0dc28fdce403eb7116ebe",
+          "triangles": 4528
+        },
+        {
+          "level": 1,
+          "runtime_path": "godot/assets/models/submerged_city/e1_avenue_lod1.glb",
+          "runtime_sha256": "595b5dd8c1560a0956caa54ad25c757e3b9396074dc77772f12c56ebd2368a9f",
+          "triangles": 3024
+        },
+        {
+          "level": 2,
+          "runtime_path": "godot/assets/models/submerged_city/e1_avenue_lod2.glb",
+          "runtime_sha256": "3e0110e4d7f63a0dcc67327802071a5cf230004cb27f476b5b6892993dd7b785",
+          "triangles": 708
+        }
+      ],
+      "lod_range_m": [
+        42,
+        94
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/e1_avenue.glb",
+      "runtime_sha256": "804e3fa27af352ba6b3273c04a831263f4e8922e86f2f5112f7bc4a2458fb03e",
+      "triangles": 6752
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/e1_avenue_lod1.glb",
+      "runtime_sha256": "2dbdb1af0c6a63e0d979736a4e5e58d6294c456077d8bb03b38e182be37ab9cc",
+      "triangles": 5036
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/e1_avenue_lod2.glb",
+      "runtime_sha256": "7f1f1d73cc3dcfea2e84b2ac278a41e48e8f13a6659459f55257e7600c3e4be2",
+      "triangles": 2300
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "category_label": "潜水场景组件",
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-E1-AVENUE",
+  "component_plan": "art_source/scenes/submerged_city/v003/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 6752,
+  "collision_triangles": 2672,
+  "bounds_blender_m": [
+    [
+      -84.2,
+      -84.0,
+      0.0
+    ],
+    [
+      84.2,
+      84.0,
+      9.3294
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v003/component_instances.json"
+}

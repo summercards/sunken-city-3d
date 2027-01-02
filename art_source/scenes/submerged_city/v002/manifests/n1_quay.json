@@ -1,0 +1,88 @@
+{
+  "asset_id": "SEA-SCENE-SUBCITY-N1-QUAY",
+  "name": "双岸堆场与防撞泊位",
+  "domain": "scenes",
+  "version": "v002",
+  "stage": "runtime_integrated_provenance_review_pending",
+  "source": "art_source/scenes/submerged_city/v002/components/n1_quay.blend",
+  "source_sha256": "a9313bc38b9c57422391adbf7e12fb6e8fec5548595fe39f60646cf57e2f1986",
+  "manifest": "art_source/scenes/submerged_city/v002/manifests/n1_quay.json",
+  "runtime_path": "godot/assets/models/submerged_city/n1_quay.glb",
+  "runtime_sha256": "0258fe4e3a7a018bc153ae7144d8c7afa687677499038dbeb1c72ecaba53252c",
+  "prefab": "godot/scenes/underwater/submerged_city/n1_quay.tscn",
+  "prefab_sha256": "a3f2541026b791ebea6b73dd4910597ac00cbb8e8c2fcab42ce207469071d742",
+  "license": "pending_provenance_review",
+  "consumer_features": [
+    "SEA-ASSET",
+    "SEA-DIVE"
+  ],
+  "verification": "docs/development/2026-12-27_submerged_city_lod.md",
+  "water_layer": "none",
+  "water_layer_role": "none",
+  "building_class": null,
+  "category": "dive_scene_component",
+  "asset_key": "n1_quay",
+  "note": "W1、S1、E1、N1 三档模型、固定碰撞，鱼群复用潜水鱼库。",
+  "version_history": [
+    {
+      "version": "v001",
+      "source": "art_source/scenes/submerged_city/v001/components/n1_quay.blend",
+      "source_sha256": "b3ce334a1d5f317390e042587ab1b9a3b62aa92fc8ab64f300efed2922bda9c0",
+      "manifest": "art_source/scenes/submerged_city/v001/manifests/n1_quay.json",
+      "runtime_path": "godot/assets/models/submerged_city/n1_quay.glb",
+      "runtime_sha256": "820c350c48a1bccf0ad76dcb8e14927ef03909733edb62f27dfe31b72c56bb18",
+      "prefab": "godot/scenes/underwater/submerged_city/n1_quay.tscn",
+      "prefab_sha256": "9dc24e219f52cf2ce5c6a834f3bfc49c670a578c8d1d3028563fd162edb2c2a6",
+      "verification": "docs/development/2026-12-27_submerged_city.md"
+    }
+  ],
+  "lods": [
+    {
+      "level": 0,
+      "runtime_path": "godot/assets/models/submerged_city/n1_quay.glb",
+      "runtime_sha256": "0258fe4e3a7a018bc153ae7144d8c7afa687677499038dbeb1c72ecaba53252c",
+      "triangles": 9876
+    },
+    {
+      "level": 1,
+      "runtime_path": "godot/assets/models/submerged_city/n1_quay_lod1.glb",
+      "runtime_sha256": "0acd5862a63f7dad027a00f609642b4b44974ea634b11acfcf774e46a4ef1001",
+      "triangles": 4276
+    },
+    {
+      "level": 2,
+      "runtime_path": "godot/assets/models/submerged_city/n1_quay_lod2.glb",
+      "runtime_sha256": "9e47efd08e9e19fa84bb017c3f86598b0e816d1c254dbd560aab16efae5c50e3",
+      "triangles": 2704
+    }
+  ],
+  "lod_range_m": [
+    42,
+    94
+  ],
+  "asset_ledger": "assets/registry/ledgers/scenes.json#SEA-SCENE-SUBCITY-N1-QUAY",
+  "component_plan": "art_source/scenes/submerged_city/v002/component_plan.json",
+  "origin": "bottom_center",
+  "front_axis": "-Y",
+  "material_roles": [
+    "SEA_Matte",
+    "SEA_Metal",
+    "SEA_Gloss",
+    "SEA_Emission"
+  ],
+  "palette": "art_source/shared/palettes/sea_cozy_8x8_512.png",
+  "triangles": 9876,
+  "bounds_blender_m": [
+    [
+      -84.0,
+      -84.0,
+      0.0
+    ],
+    [
+      84.0,
+      84.0,
+      7.67
+    ]
+  ],
+  "instance_manifest": "art_source/scenes/submerged_city/v002/component_instances.json"
+}
